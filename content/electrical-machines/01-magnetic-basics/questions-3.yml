@@ -3,7 +3,7 @@
 
 - key: gate-1996-transformer-oil
   topic: em1-transformer-principle
-  sources: [{code: GATE-1996, q: "~transformer-oil", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-function-of-oil-in-a-transformer-is-1996-marks-1-pqw2uxi19sbdtrip.htm"}]
+  sources: [{code: GATE-1996, q: "1.13", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-function-of-oil-in-a-transformer-is-1996-marks-1-pqw2uxi19sbdtrip.htm"}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -11,18 +11,16 @@
   stem: |
     The function of oil in a transformer is
   options:
-    - {label: A, md: "to provide insulation only"}
-    - {label: B, md: "to provide cooling only"}
-    - {label: C, md: "to provide insulation and cooling", correct: true}
-    - {label: D, md: "to lubricate the core and the windings"}
+    - {label: A, md: "to provide insulation and cooling", correct: true}
+    - {label: B, md: "to provide protection against lightning"}
+    - {label: C, md: "to provide protection against short circuit"}
+    - {label: D, md: "to provide lubrication"}
   solution: |
     **Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*).
 
-    Transformer oil does two jobs: it **insulates** the windings from each other and from the tank and core, and it **cools** them by carrying heat to the tank walls and radiators. There is nothing to lubricate in a static machine.
+    Transformer oil does two jobs: it **insulates** the windings from each other and from the tank and core, and it **cools** them by carrying heat to the tank walls and radiators. There is nothing to lubricate in a static machine, and protection against lightning and short circuits comes from surge arresters and relays, not from the oil.
 
-    *The examside page shows only the stem of this 1996 question, without its options. The four options here are ours, written around the standard answer.*
-
-    **Answer: (C).** *(Our solution.)*
+    **Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
 
 - key: ese-2018-88
   topic: em1-transformer-principle
@@ -148,7 +146,7 @@
 
 - key: gate-1997-half-frequency
   topic: em1-emf-equation
-  sources: [{code: GATE-1997, q: "~half-frequency", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-low-voltage-winding-of-a-400230v-1-phase-50-1997-marks-1-p3fiz0xujmaibcjo.htm"}]
+  sources: [{code: GATE-1997, q: "1.19", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-low-voltage-winding-of-a-400230v-1-phase-50-1997-marks-1-p3fiz0xujmaibcjo.htm"}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -157,9 +155,9 @@
     The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
   options:
     - {label: A, md: "230 V"}
-    - {label: B, md: "115 V", correct: true}
-    - {label: C, md: "460 V"}
-    - {label: D, md: "200 V"}
+    - {label: B, md: "460 V"}
+    - {label: C, md: "115 V", correct: true}
+    - {label: D, md: "65 V"}
   solution: |
     **Idea used:** $B_m \propto V/f$; to keep the flux (and so the magnetising current) the same, keep V/f constant (see *EMF equation of a transformer → The core flux is set by the supply*).
 
@@ -175,13 +173,13 @@
 
     Applying the full 230 V at 25 Hz would double the flux density, push the core deep into saturation and draw a very large magnetising current.
 
-    *The examside page shows this 1997 stem only up to "the supply voltage should be", without its options. The last words of the stem ("In order to keep the magnetization current ...") and the four options are ours, written around the standard answer.*
+    *The printed paper reads "... is to be connected to a 25 Hz supply at 25 Hz, the supply voltage should be": a line seems lost in print. The words "In order to keep the magnetization current at the same level as that for normal operation at 50 Hz" are ours, to make the intended question clear. The options are the paper's.*
 
-    **Answer: (B).** *(Our solution.)*
+    **Answer: (C).** *(Our solution; GATE 1997 key not in the dump.)*
 
 - key: gate-2001-core-flux-load
   topic: em1-emf-equation
-  sources: [{code: GATE-2001, q: "~core-flux-resistive-load", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-core-flux-of-a-practical-transformer-with-a-resistive-lo-gate-ee-2001-marks-1-5a9dc686b955d.htm"}]
+  sources: [{code: GATE-2001, q: "1.9", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-core-flux-of-a-practical-transformer-with-a-resistive-lo-gate-ee-2001-marks-1-5a9dc686b955d.htm"}]
   type: MCQ
   nature: THEORY
   difficulty: 2
@@ -240,7 +238,7 @@
 
 - key: gate-1998-magnetising-harmonic
   topic: em1-emf-equation
-  sources: [{code: GATE-1998, q: "~magnetising-current-harmonic", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-magnetizing-current-in-a-transformer-is-rich-in-gate-ee-1998-marks-1-5a9d8de2c4f81.htm"}]
+  sources: [{code: GATE-1998, q: "1.9", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-magnetizing-current-in-a-transformer-is-rich-in-gate-ee-1998-marks-1-5a9d8de2c4f81.htm"}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -261,7 +259,7 @@
 
 - key: gate-2002-saturation-waveform
   topic: em1-emf-equation
-  sources: [{code: GATE-2002, q: "~saturation-not-sinusoidal", marks: 1, url: "https://questions.examside.com/past-years/gate/question/a-1-kva-230v100v-single-phase-50-hz-transformer-having-negli-gate-ee-2002-marks-1-5a9dc70a2aaa0.htm"}]
+  sources: [{code: GATE-2002, q: "1.8", marks: 1, url: "https://questions.examside.com/past-years/gate/question/a-1-kva-230v100v-single-phase-50-hz-transformer-having-negli-gate-ee-2002-marks-1-5a9dc70a2aaa0.htm"}]
   type: MCQ
   nature: THEORY
   difficulty: 2
@@ -380,7 +378,7 @@
 
 - key: gate-2001-hysteresis-loop
   topic: em1-core-losses
-  sources: [{code: GATE-2001, q: "~hysteresis-loop-5cm2", marks: 2, url: "https://questions.examside.com/past-years/gate/question/the-hysteresis-loop-of-a-magnetic-material-has-an-area-of-5-gate-ee-2001-marks-2-5aa060ec343c1.htm"}]
+  sources: [{code: GATE-2001, q: "2.5", marks: 2, url: "https://questions.examside.com/past-years/gate/question/the-hysteresis-loop-of-a-magnetic-material-has-an-area-of-5-gate-ee-2001-marks-2-5aa060ec343c1.htm"}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -623,7 +621,7 @@
 
 - key: gate-1998-45hz-90pc
   topic: em1-core-losses
-  sources: [{code: GATE-1998, q: "~core-loss-45hz", marks: 2, url: "https://questions.examside.com/past-years/gate/question/a-50-hz-transformer-having-equal-hysteresis-and-eddy-current-gate-ee-1998-marks-2-5aa26184c156c.htm"}]
+  sources: [{code: GATE-1998, q: "2.6", marks: 2, url: "https://questions.examside.com/past-years/gate/question/a-50-hz-transformer-having-equal-hysteresis-and-eddy-current-gate-ee-1998-marks-2-5aa26184c156c.htm"}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

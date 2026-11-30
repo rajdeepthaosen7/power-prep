@@ -186,6 +186,9 @@ def main(subject):
                 f"((SELECT id FROM source WHERE code = {q(s['code'])}), {q(str(s['q']))}, qid, {q(s.get('marks'))}, {q(bool(primary))}, {q(s.get('url'))}) "
                 f"ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, "
                 f"is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;")
+        # placeholder numbers ("~slug", used before a paper was in the dump) are dropped once the item gives the real number
+        kept = ", ".join(q(str(s["q"])) for s in it["sources"]) or "NULL"
+        blk.append(f"  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ({kept});")
         labels = [o["label"] for o in opts]
         blk.append(f"  DELETE FROM question_option WHERE question_id = qid"
                    + (f" AND label NOT IN ({', '.join(q(l) for l in labels)});" if labels else ";"))

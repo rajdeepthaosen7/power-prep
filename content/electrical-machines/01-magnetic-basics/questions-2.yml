@@ -3,7 +3,7 @@
 
 - key: gate-1998-faraday-lenz
   topic: em1-induced-emf
-  sources: [{code: GATE-1998, q: "~faraday-lenz", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-laws-of-electromagnetic-induction-faradays-and-lenzs-law-gate-ee-1998-marks-1-5a9d8c26726a4.htm"}]
+  sources: [{code: GATE-1998, q: "1.5", marks: 1, url: "https://questions.examside.com/past-years/gate/question/the-laws-of-electromagnetic-induction-faradays-and-lenzs-law-gate-ee-1998-marks-1-5a9d8c26726a4.htm"}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -11,18 +11,18 @@
   stem: |
     The laws of electromagnetic induction (Faraday's and Lenz's law) are summarized in the following equation:
   options:
-    - {label: A, md: '$e = -\dfrac{d\lambda}{dt}$', correct: true}
-    - {label: B, md: '$e = \lambda\,\dfrac{di}{dt}$'}
-    - {label: C, md: '$e = -\dfrac{d\phi}{d\lambda}$'}
-    - {label: D, md: '$e = \dfrac{1}{\lambda}\,\dfrac{d\phi}{dt}$'}
+    - {label: A, md: '$e = iR$'}
+    - {label: B, md: '$e = L\dfrac{di}{dt}$'}
+    - {label: C, md: '$e = -\dfrac{d\psi}{dt}$', correct: true}
+    - {label: D, md: "None of the above"}
   solution: |
     **Idea used:** Faraday's second law with Lenz's minus sign (see *Induced EMF and inductance → Faraday's laws and Lenz's law*).
 
-    The EMF equals the rate of change of flux linkage $\lambda = N\phi$ (Faraday); the minus sign says it opposes the change (Lenz): $e = -\dfrac{d\lambda}{dt} = -N\dfrac{d\phi}{dt}$.
+    The EMF equals the rate of change of flux linkage (Faraday); the minus sign says it opposes the change (Lenz). With the flux linkage written $\psi$ (the same as our $\lambda = N\phi$): $e = -\dfrac{d\psi}{dt} = -N\dfrac{d\phi}{dt}$.
 
-    *The examside page shows only the stem of this 1998 question, without its options. The four options here are ours, written around the standard answer.*
+    **Option elimination:** $e = iR$ is Ohm's law; $e = L\,di/dt$ is the size of a self-induced EMF only (it has no minus sign and covers only flux made by the coil's own current).
 
-    **Answer: (A).** *(Our solution.)*
+    **Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
 
 - key: gate-2008-25
   topic: em1-induced-emf
@@ -63,7 +63,7 @@
 
 - key: apgcl-2023-100
   topic: em1-induced-emf
-  sources: [{code: APGCL-2023, q: "100", primary: true}, {code: GATE-2004, q: "~long-solenoid", marks: 1, primary: false}]
+  sources: [{code: APGCL-2023, q: "100", primary: true}, {code: GATE-2004, q: "3", marks: 1, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
