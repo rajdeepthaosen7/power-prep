@@ -1,6 +1,7 @@
 # GATE EE 2016, Set 1 (2nd stage). Source: EE2016.pdf in the dump, with the official answer key at its end.
 # Q15 and Q17 are written in Circuits Ch2 (questions-2.yml, questions-1.yml), so they are not here.
 # Q25 and Q46 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
+# Q8 and Q9 are written in Signals & Systems Ch1 (questions-2.yml, questions-1.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 1
@@ -177,54 +178,6 @@ questions:
       **Without a calculator:** three equal poles share the $180^\circ$ equally, $60^\circ$ each, and $\tan 60^\circ = \sqrt3$ is a value you know.
 
       **Answer: (A) $\sqrt3$ rad/s.**
-  - n: 8
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    stem: |
-      Consider a continuous-time system with input $x(t)$ and output $y(t)$ given by
-      $$y(t) = x(t)\cos(t)$$
-      This system is
-    options:
-      - {label: A, md: "linear and time-invariant"}
-      - {label: B, md: "non-linear and time-invariant"}
-      - {label: C, md: "linear and time-varying", correct: true}
-      - {label: D, md: "non-linear and time-varying"}
-    solution: |
-      **Idea used:** test the two properties one by one.
-
-      1. **Linear?** Feed $a x_1 + b x_2$: the output is $(a x_1 + b x_2)\cos t = a\,x_1\cos t + b\,x_2\cos t$, which is $a y_1 + b y_2$. Yes, linear.
-      2. **Time-invariant?** Delay the input by $T$: the output is $x(t - T)\cos t$. But the delayed output would be $y(t - T) = x(t - T)\cos(t - T)$.
-         These are not the same ($\cos t \ne \cos(t - T)$), so it is **time-varying**.
-
-      **Without a calculator:** multiplying the input by a fixed function of time (here $\cos t$, an AM modulator) is always linear,
-      and always time-varying, because the multiplier "knows" what time it is.
-
-      **Answer: (C).**
-  - n: 9
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      The value of $\displaystyle\int_{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is
-    options:
-      - {label: A, md: "$\\dfrac{1}{2e}$", correct: true}
-      - {label: B, md: "$\\dfrac{2}{e}$"}
-      - {label: C, md: "$\\dfrac{1}{e^2}$"}
-      - {label: D, md: "$\\dfrac{1}{2e^2}$"}
-    solution: |
-      **Idea used:** scaling of the delta function, $\delta(at) = \dfrac{1}{|a|}\delta(t)$, then the sifting property
-      $\int f(t)\,\delta(t - t_0)\,dt = f(t_0)$.
-
-      1. $\delta(2t - 2) = \delta\big(2(t - 1)\big) = \tfrac12\,\delta(t - 1)$.
-      2. The integral becomes $\tfrac12 \int e^{-t}\,\delta(t - 1)\,dt = \tfrac12\,e^{-1}$.
-
-      So the value is $\dfrac{1}{2e}$.
-
-      **Without a calculator:** the spike sits where $2t - 2 = 0$, i.e. $t = 1$, so the answer carries $e^{-1}$ (out go C and D).
-      Squeezing time by 2 makes the spike's area half, so $\tfrac12$, not 2.
-
-      **Answer: (A).**
   - n: 10
     marks: 1
     type: MCQ

@@ -1,0 +1,63 @@
+# Signals & Systems (subject slug: signals-systems) - chapter plan.
+# Order: signals and system properties first (no transforms), then LTI systems and convolution, then the transforms
+# (Fourier series, Fourier transform, Laplace, sampling and DTFT, z-transform). Chapter 1 needs no other subject.
+# `topics` are new topics written for this portal (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to the chapter until it is rewritten.
+
+subject: signals-systems
+chapters:
+  - slug: signals-basics
+    name: Signals and system properties
+    sort: 1
+    description: Continuous and discrete signals; kinds of signals (even/odd, periodic, causal); step, impulse, ramp, exponential and sinusoid; time shift, reversal and scaling; energy and power; average and RMS values; properties of systems (memory, causality, linearity, time invariance, stability, invertibility).
+    dir: 01-signals-basics
+    topics:
+      - {slug: sg1-what-are-signals, name: "Signals and systems: the words", note: 01-what-are-signals.md}
+      - {slug: sg1-kinds-of-signals, name: "Kinds of signals: even, odd, periodic, causal", note: 02-kinds-of-signals.md}
+      - {slug: sg1-basic-signals, name: "Basic signals: step, ramp, impulse, exponential", note: 03-basic-signals.md}
+      - {slug: sg1-operations, name: "Operations on signals: shift, reversal, scaling", note: 04-operations.md}
+      - {slug: sg1-energy-power, name: "Energy and power signals", note: 05-energy-power.md}
+      - {slug: sg1-average-rms, name: "Average and RMS values of waveforms", note: 06-average-rms.md}
+      - {slug: sg1-system-properties, name: "Properties of systems", note: 07-system-properties.md}
+      - {slug: sg1-chapter-summary, name: "Chapter 1 at a glance", note: 08-chapter-summary.md}
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [energy-and-power-signals-54, signal-operations-shift-scale-204, system-properties-linear-time-invariant-50,
+                           rms-average-of-periodic-waveform-57]
+
+  - slug: lti-convolution
+    name: LTI systems and convolution
+    sort: 2
+    description: Impulse response, convolution (continuous and discrete), properties of convolution, step response, causality and stability from h(t), eigen-signals and the response to sinusoids.
+    legacy_topics: [impulse-step-functions-and-response-137, convolution-191, convolution-properties-266, causality-and-stability-92,
+                    lti-system-eigen-signals-293, lti-systems-eigenfunction-309, lti-response-to-sinusoid-174, lti-filtering-of-sinusoids-341]
+
+  - slug: fourier-series
+    name: Fourier series
+    sort: 3
+    description: Trigonometric and exponential Fourier series, symmetry (even, odd, half-wave), Parseval's theorem, power spectrum.
+    legacy_topics: [fourier-series-symmetry-periodicity-55]
+
+  - slug: fourier-transform
+    name: Fourier transform and frequency response
+    sort: 4
+    description: Fourier transform and its properties, common pairs, frequency response, filters, distortionless transmission.
+    legacy_topics: [fourier-transform-properties-51, distortionless-transmission-linear-phase-201, filters-type-from-transfer-function-333,
+                    transfer-function-filter-type-313]
+
+  - slug: laplace-transform
+    name: Laplace transform of signals and systems
+    sort: 5
+    description: Laplace transform, region of convergence, inverse transform, initial and final value theorems, transfer function and system response.
+    legacy_topics: [laplace-transform-incl-final-value-theorem-58, lti-system-response-laplace-52]
+
+  - slug: sampling-dtft
+    name: Sampling and discrete-time Fourier analysis
+    sort: 6
+    description: Sampling theorem, Nyquist rate, aliasing, reconstruction; DTFT and DFT basics; frequency response of discrete systems.
+    legacy_topics: [sampling-theorem-nyquist-rate-56, frequency-response-dtft-93]
+
+  - slug: z-transform
+    name: Z-transform
+    sort: 7
+    description: Z-transform, region of convergence, properties, inverse z-transform, system function, stability and causality of discrete systems.
+    legacy_topics: [z-transform-53, region-of-convergence-roc-95]

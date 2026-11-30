@@ -1,0 +1,758 @@
+# Signals & Systems Chapter 1 PYQs, part 2: average and RMS values, properties of systems.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: apgcl-2023-5
+  topic: sg1-average-rms
+  sources: [{code: APGCL-2023, q: "5", primary: true}, {code: GATE-2004, q: "37", marks: 1, primary: false}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is
+  options:
+    - {label: A, md: "10 A"}
+    - {label: B, md: "14.14 A"}
+    - {label: C, md: "15 A"}
+    - {label: D, md: "17.32 A", correct: true}
+  solution: |
+    **Idea used:** DC plus a sinusoid: the mean squares add (see *Average and RMS values of waveforms → Worked example 3*).
+
+    ```example Working
+    :::given DC 10 A; sinusoid of peak 20 A
+    :::find $I_{\text{rms}}$
+    :::step Mean square of the DC.
+    $10^2 = 100$
+    :::step Mean square of the sinusoid. $\fx{I_m^2/2}$
+    $20^2/2 = 400/2 = 200$
+    :::step Add and take the root.
+    $I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
+    :::answer $\ans{17.32\ \text{A}}$
+    ```
+
+    **Option elimination:** 14.14 A is the RMS of the AC part alone; adding RMS values would give $10 + 14.14 = 24.1$ A (not offered).
+
+    **Asked before:** GATE EE 2004 Q37 (word for word, options 14.1 / 17.3 / 22.4 / 30.0 A).
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: apgcl-2023-6
+  topic: sg1-average-rms
+  sources: [{code: APGCL-2023, q: "6", primary: true}, {code: GATE-1999, q: "1.10", marks: 1, primary: false}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The r.m.s. value of the half-wave rectified symmetrical square wave current of 2 A is
+  options:
+    - {label: A, md: '$\sqrt2$ A', correct: true}
+    - {label: B, md: "1 A"}
+    - {label: C, md: '$\dfrac{1}{\sqrt2}$ A'}
+    - {label: D, md: '$\sqrt3$ A'}
+  solution: |
+    **Idea used:** pulse of height $A$ and duty $D$ has RMS $A\sqrt D$ (see *Average and RMS values of waveforms → Worked example 2*).
+
+    A symmetrical square wave of 2 A is +2 A for half the period and −2 A for the other half. Half-wave rectifying removes the negative half: **2 A for half the time, 0 for the other half** ($D = \tfrac12$).
+
+    ```example Working
+    :::given height 2 A, on for half of each period
+    :::find $I_{\text{rms}}$
+    :::step Mean square. $\fx{A^2 D}$
+    $2^2 \times \tfrac12 = 4 \times 0.5 = 2$
+    :::step Square root.
+    $I_{\text{rms}} = \sqrt2 \approx 1.414$ A
+    :::answer $\ans{\sqrt2\ \text{A}}$
+    ```
+
+    **Option elimination:** 1 A is the **average** value ($2 \times \tfrac12$).
+
+    **Asked before:** GATE EE 1999 Q1.10 (word for word).
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: apgcl-2023-10
+  topic: sg1-average-rms
+  sources: [{code: APGCL-2023, q: "10", primary: true}, {code: GATE-2004, q: "31", marks: 2, primary: false}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The r.m.s. value of the periodic waveform given in the figure below is
+
+    ![One period: during the first half (0 to T/2) the current falls as a straight line from 0 to −6 A; during the second half (T/2 to T) it is +6 A](fig:q-gate2004-31)
+  options:
+    - {label: A, md: '$2\sqrt6$ A', correct: true}
+    - {label: B, md: '$6\sqrt2$ A'}
+    - {label: C, md: '$\sqrt{\dfrac43}$ A'}
+    - {label: D, md: "1.5 A"}
+  solution: |
+    **Idea used:** piece-by-piece mean square: flat $A$ gives $A^2$, ramp 0 → $A$ gives $A^2/3$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+
+    ```example Working
+    :::given ramp 0 → −6 A for $T/2$; flat +6 A for $T/2$
+    :::find $I_{\text{rms}}$
+    :::step Mean square of the ramp piece. $\fx{A^2/3}$
+    $6^2/3 = 36/3 = 12$
+    :::step Mean square of the flat piece.
+    $6^2 = 36$
+    :::step Each lasts half the period.
+    $\tfrac12 \times 12 + \tfrac12 \times 36 = 6 + 18 = 24$
+    :::step Square root.
+    $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
+    :::answer $\ans{2\sqrt6\ \text{A}}$
+    ```
+
+    **Sense check:** the RMS must lie between the RMS of the ramp half ($6/\sqrt3 = 3.46$) and the flat half (6). $4.9$ ✓. (B) $6\sqrt2 = 8.5$ is above the peak 6, impossible.
+
+    **Asked before:** GATE EE 2004 Q31 (word for word).
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: apdcl-2023-65
+  topic: sg1-average-rms
+  sources: [{code: APDCL-2023, q: "65"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The average value of current $i$ is
+
+    ![A sawtooth current rising in a straight line from 0 to 50 A in 4 s, then dropping back to 0, repeating every 4 s](fig:q-apdcl2023-65)
+  options:
+    - {label: A, md: "25 A", correct: true}
+    - {label: B, md: "50 A"}
+    - {label: C, md: "100 A"}
+    - {label: D, md: "200 A"}
+  solution: |
+    **Idea used:** average of a ramp from $a$ to $b$ is $\dfrac{a + b}{2}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+
+    One period is a single ramp from 0 to 50 A: average $= \dfrac{0 + 50}{2} = 25$ A. (Area of the triangle $\tfrac12 \times 4 \times 50 = 100$ A·s, divided by the period 4 s: 25 A. ✓)
+
+    For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-1995-1-5
+  topic: sg1-average-rms
+  sources: [{code: GATE-1995, q: "1.5", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The rms value of the periodic waveform $e(t)$, shown in figure is:
+
+    ![e(t) rises as a straight line from 0 to +A between t = 0 and T/2, then stays at −A from T/2 to T; the pattern repeats](fig:q-gate1995-1-5)
+  options:
+    - {label: A, md: '$\sqrt{\dfrac32}\,A$'}
+    - {label: B, md: '$\sqrt{\dfrac23}\,A$', correct: true}
+    - {label: C, md: '$\sqrt{\dfrac13}\,A$'}
+    - {label: D, md: '$\sqrt2\,A$'}
+  solution: |
+    **Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → Worked example 1*, the same shape with $A = 4$).
+
+    ```example Working
+    :::given ramp 0 → $A$ for $T/2$; flat $-A$ for $T/2$
+    :::find $E_{\text{rms}}$
+    :::step Mean squares of the pieces.
+    ramp: $A^2/3$; flat: $(-A)^2 = A^2$
+    :::step Weight each by ½ and add.
+    $\tfrac12 \cdot \tfrac{A^2}{3} + \tfrac12 A^2 = \tfrac{A^2}{6} + \tfrac{3A^2}{6} = \tfrac{4A^2}{6} = \tfrac{2A^2}{3}$
+    :::step Square root.
+    $E_{\text{rms}} = \sqrt{2/3}\,A$
+    :::answer $\ans{\sqrt{\tfrac23}\,A}$
+    ```
+
+    **Option elimination:** the RMS cannot exceed the peak $A$, so (A) $1.22A$ and (D) $1.41A$ are out; (C) $0.58A$ is the RMS of the ramp alone.
+
+    **Answer: (B).** *(Our solution; GATE 1995 key not in the dump.)*
+
+- key: gate-2002-1-24
+  topic: sg1-average-rms
+  sources: [{code: GATE-2002, q: "1.24", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What is the rms value of the voltage waveform shown in Fig. 1.24?
+
+    ![A rectangular voltage that is +100 V from 0 to π/3, −100 V from π/3 to 2π/3, +100 V from 2π/3 to 4π/3, −100 V from 4π/3 to 5π/3 and +100 V from 5π/3 to 2π](fig:q-gate2002-1-24)
+  options:
+    - {label: A, md: '$\dfrac{200}{\pi}$ V'}
+    - {label: B, md: '$\dfrac{100}{\pi}$ V'}
+    - {label: C, md: "200 V"}
+    - {label: D, md: "100 V", correct: true}
+  solution: |
+    **Idea used:** RMS is worked out from $v^2$ (see *Average and RMS values of waveforms*, small number check at the start).
+
+    The voltage is always either +100 V or −100 V. Its square is therefore $100^2 = 10\,000$ **all the time**, whatever the widths of the pieces. So the mean square is 10 000 and $V_{\text{rms}} = 100$ V.
+
+    **Trap:** the widths matter for the **average** (here $(100 \times 4\pi/3 - 100 \times 2\pi/3)/2\pi = 100/3$ V), not for the RMS.
+
+    **Answer: (D).** *(Our solution; GATE 2002 key not in the dump.)*
+
+- key: gate-2005-2
+  topic: sg1-average-rms
+  sources: [{code: GATE-2005, q: "2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The RMS value of the voltage $u(t) = 3 + 4\cos(3t)$ is:
+  options:
+    - {label: A, md: '$\sqrt{17}$ V', correct: true}
+    - {label: B, md: "5 V"}
+    - {label: C, md: "7 V"}
+    - {label: D, md: '$(3 + 2\sqrt2)$ V'}
+  solution: |
+    **Idea used:** DC plus a sinusoid: $V_{\text{rms}}^2 = V_0^2 + V_m^2/2$ (see *Average and RMS values of waveforms → DC plus sinusoids*).
+
+    ```example Working
+    :::given DC 3 V; cosine of peak 4 V
+    :::find $V_{\text{rms}}$
+    :::step Mean squares.
+    $3^2 = 9$; $4^2/2 = 16/2 = 8$
+    :::step Add and take the root.
+    $\sqrt{9 + 8} = \sqrt{17} \approx 4.12$ V
+    :::answer $\ans{\sqrt{17}\ \text{V}}$
+    ```
+
+    **Option elimination:** 5 V treats it like a right triangle ($\sqrt{9 + 16}$, forgetting the ½); 7 V is the peak; $(3 + 2\sqrt2)$ adds the DC to the RMS of the AC.
+
+    **Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+
+- key: gate-2005-33
+  topic: sg1-average-rms
+  sources: [{code: GATE-2005, q: "33", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the triangular waveform shown in Fig. Q33, the RMS value of the voltage is equal to
+
+    ![v(t) rises as a straight line from 0 to 1 between t = 0 and T/2, drops to 0 and stays 0 until T; the pattern repeats every T](fig:q-gate2005-33)
+  options:
+    - {label: A, md: '$\sqrt{\dfrac16}$', correct: true}
+    - {label: B, md: '$\sqrt{\dfrac13}$'}
+    - {label: C, md: '$\dfrac13$'}
+    - {label: D, md: '$\sqrt{\dfrac23}$'}
+  solution: |
+    **Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → The piece-by-piece method*).
+
+    ```example Working
+    :::given ramp 0 → 1 for $T/2$; zero for $T/2$
+    :::find $V_{\text{rms}}$
+    :::step Mean square of the ramp piece. $\fx{A^2/3}$
+    $1^2/3 = 1/3$
+    :::step The ramp lasts half the period; the zero part adds nothing.
+    $\tfrac12 \times \tfrac13 = \tfrac16$
+    :::step Square root.
+    $V_{\text{rms}} = \sqrt{1/6} \approx 0.41$
+    :::answer $\ans{\sqrt{\tfrac16}}$
+    ```
+
+    **Trap:** $\sqrt{1/3}$ is the RMS of a sawtooth with **no** gap (ramp for the whole period).
+
+    **Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+
+- key: gate-2017-s2-23
+  topic: sg1-average-rms
+  sources: [{code: GATE-2017_2, q: "23", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 6, max: 6}
+  stem: |
+    The mean square value of the given periodic waveform $f(t)$ is _______
+
+    ![f(t) is 4 from −0.3 to 0.7, −2 from 0.7 to 2.7, 0 from 2.7 to 3.7, then 4 again from 3.7 to 4.7 and so on (it is −2 from −3.3 to −1.3 and 0 from −1.3 to −0.3)](fig:q-gate2017-s2-23)
+  options:
+    - {label: A, md: "4"}
+    - {label: B, md: "5"}
+    - {label: C, md: "6", correct: true}
+    - {label: D, md: "8"}
+  solution: |
+    **Idea used:** mean square of flat pieces = $\sum (\text{level}^2 \times \text{fraction of period})$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+
+    ```example Working
+    :::given levels 4 (1 s), −2 (2 s), 0 (1 s)
+    :::find the mean square
+    :::step Period: from −0.3 to 3.7.
+    $T = 3.7 - (-0.3) = 4$ s
+    :::step Area under $f^2$ in one period.
+    $4^2 \times 1 = 16$
+    $(-2)^2 \times 2 = 8$
+    $0^2 \times 1 = 0$
+    total $= 24$
+    :::step Divide by the period.
+    $24/4 = 6$
+    :::answer $\ans{\text{mean square} = 6}$ (RMS $= \sqrt6 \approx 2.45$)
+    ```
+
+    **Trap:** the question asks for the **mean square**, not the RMS; do not take the square root.
+
+    **Answer: 6.** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2020-6
+  topic: sg1-average-rms
+  sources: [{code: GATE-2020, q: "6", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    $x_R$ and $x_A$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $y_R$ and $y_A$ are, respectively, the rms and average values of $y(t) = kx(t)$. $k$, $T$ are independent of $t$. Which of the following is true?
+  options:
+    - {label: A, md: '$y_A = kx_A$; $y_R = kx_R$'}
+    - {label: B, md: '$y_A = kx_A$; $y_R \ne kx_R$', correct: true}
+    - {label: C, md: '$y_A \ne kx_A$; $y_R = kx_R$'}
+    - {label: D, md: '$y_A \ne kx_A$; $y_R \ne kx_R$'}
+  solution: |
+    **Idea used:** effect of scaling on average and RMS (see *Average and RMS values of waveforms → Effect of shifting and scaling*).
+
+    $x(t) = x(t - T)$ only says that $x$ is periodic with period $T$.
+
+    - **Average:** $y_A = \dfrac1T\int_0^T kx\,dt = k\,x_A$, for every $k$ (positive or negative).
+    - **RMS:** $y_R = \sqrt{\dfrac1T\int_0^T k^2x^2\,dt} = |k|\,x_R$. This equals $k\,x_R$ only when $k \ge 0$. Nothing in the question makes $k$ positive, and an RMS value can never be negative, so in general $y_R \ne k\,x_R$.
+
+    **Example:** $x = \sin t$ ($x_R = 0.707$), $k = -2$: $y_R = 1.414$ but $k\,x_R = -1.414$.
+
+    **Answer: (B).** *(Our solution; check with the official GATE 2020 key.)*
+
+- key: gate-2021-48
+  topic: sg1-average-rms
+  sources: [{code: GATE-2021, q: "48", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 1.2, max: 1.22}
+  stem: |
+    The waveform shown in solid line is obtained by clipping a full-wave rectified sinusoid (shown dashed). The ratio of the RMS value of the full-wave rectified waveform to the RMS value of the clipped waveform is _____. (Round off to 2 decimal places.)
+
+    ![A full-wave rectified sine of peak Vm (dashed) clipped flat at 0.707 Vm between ωt = π/4 and 3π/4 in each half cycle (solid)](fig:q-gate2021-48)
+  options:
+    - {label: A, md: "1.00"}
+    - {label: B, md: "1.21", correct: true}
+    - {label: C, md: "1.41"}
+    - {label: D, md: "0.83"}
+  solution: |
+    **Idea used:** RMS from pieces of a sine, using $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$ (see *Average and RMS values of waveforms → Worked example 4*).
+
+    The period is $\pi$. On $(0, \pi/4)$ and $(3\pi/4, \pi)$ the wave is $V_m\sin\theta$; on $(\pi/4, 3\pi/4)$ it is flat at $0.707V_m = V_m/\sqrt2$.
+
+    ```example Working
+    :::given full-wave rectified sine, clipped at $V_m/\sqrt2$
+    :::find $\dfrac{V_{\text{rms, full}}}{V_{\text{rms, clipped}}}$
+    :::step RMS of the full-wave rectified sine (same as a sine).
+    $V_m/\sqrt2$, mean square $V_m^2/2 = 0.5V_m^2$
+    :::step Area under $\sin^2$ from 0 to $\pi/4$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin2\theta}{4}}$
+    $\tfrac{\pi}{8} - \tfrac{\sin(\pi/2)}{4} = \tfrac{\pi}{8} - \tfrac14$
+    two sine pieces: $2 \times (\tfrac{\pi}{8} - \tfrac14) = \tfrac{\pi}{4} - \tfrac12$ (times $V_m^2$)
+    :::step Area under the flat part: height² × width.
+    $\tfrac{V_m^2}{2} \times \tfrac{\pi}{2} = \tfrac{\pi}{4}V_m^2$
+    :::step Mean square of the clipped wave (divide by the period $\pi$).
+    $\left(\tfrac{\pi}{4} - \tfrac12 + \tfrac{\pi}{4}\right)V_m^2 \div \pi = \left(\tfrac{\pi}{2} - \tfrac12\right)\tfrac{V_m^2}{\pi}$
+    $= \left(0.5 - \tfrac{1}{2\pi}\right)V_m^2 = (0.5 - 0.159)V_m^2 = 0.341V_m^2$
+    :::step Ratio of the RMS values.
+    $\sqrt{0.5/0.341} = \sqrt{1.467} \approx 1.21$
+    :::answer $\ans{\approx 1.21}$
+    ```
+
+    **Sense check:** clipping removes only the tops, so the clipped RMS is a little below the full one; the ratio is a little above 1. ✓
+
+    **Answer: 1.21.** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2025-30
+  topic: sg1-average-rms
+  sources: [{code: GATE-2025, q: "30", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 7, max: 7}
+  stem: |
+    A continuous time periodic signal $x(t)$ is
+
+    $$x(t) = 1 + 2\cos 2\pi t + 2\cos 4\pi t + 2\cos 6\pi t$$
+
+    The mean square value of $x(t)$ over one period is _____ (rounded off to the nearest integer).
+  options:
+    - {label: A, md: "3"}
+    - {label: B, md: "4"}
+    - {label: C, md: "7", correct: true}
+    - {label: D, md: "13"}
+  solution: |
+    **Idea used:** DC plus sinusoids of different frequencies: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*).
+
+    ```example Working
+    :::given DC 1; three cosines of peak 2 at different frequencies (1, 2 and 3 Hz)
+    :::find the mean square
+    :::step DC part.
+    $1^2 = 1$
+    :::step Each cosine. $\fx{A^2/2}$
+    $2^2/2 = 2$, three of them: $3 \times 2 = 6$
+    :::step Add.
+    $1 + 6 = 7$
+    :::answer $\ans{7}$
+    ```
+
+    **Trap:** squaring the peak sum $(1 + 2 + 2 + 2)^2 = 49$ uses the value at $t = 0$ only, not the average.
+
+    **Answer: 7.** *(Our solution; the official key is not in the dump yet.)*
+
+- key: ese-2019-87
+  topic: sg1-system-properties
+  sources: [{code: ESE-2019, q: "87", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The response of the system $y(n) = x(n)$ to the following input signal
+
+    $$x(n) = \begin{cases} |n|, & -3 \le n \le 3 \\ 0, & \text{otherwise} \end{cases}$$
+  options:
+    - {label: A, md: "Is delayed from input"}
+    - {label: B, md: "Is exactly same as the input", correct: true}
+    - {label: C, md: "Leads the input"}
+    - {label: D, md: "Varies with signal"}
+  solution: |
+    **Idea used:** reading an input-output relation (see *Signals and systems: the words → What a system is*).
+
+    $y(n) = x(n)$ is the **identity** system: every output sample equals the input sample at the same $n$. So for this input, $y(n) = \{3, 2, 1, 0, 1, 2, 3\}$ for $n = -3$ to $3$, exactly the input, with no delay or lead. (A delay would be $y(n) = x(n - 1)$, a lead $y(n) = x(n + 1)$.)
+
+    **Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2008-29
+  topic: sg1-system-properties
+  sources: [{code: GATE-2008, q: "29", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A system with input $x(t)$ and output $y(t)$ is defined by the input-output relation:
+
+    $$y(t) = \int_{-\infty}^{-2t} x(\tau)\,d\tau$$
+
+    The system will be
+  options:
+    - {label: A, md: "causal, time-invariant and unstable"}
+    - {label: B, md: "causal, time-invariant and stable"}
+    - {label: C, md: "non-causal, time-invariant and unstable"}
+    - {label: D, md: "non-causal, time-variant and unstable", correct: true}
+  solution: |
+    **Idea used:** tests for causality, time invariance and stability (see *Properties of systems*, Worked example 1 is this system's causality).
+
+    - **Causal?** At $t = -1$ the upper limit is $+2$: $y(-1)$ needs future input. **Non-causal.**
+    - **Time-invariant?** The upper limit is $-2t$, not $t$ + constant: time is reversed and scaled. With $x$ delayed by $t_0$, $y$ becomes $\int_{-\infty}^{-2t - t_0}x$, but $y(t - t_0) = \int_{-\infty}^{-2t + 2t_0}x$; not equal. **Time-variant.**
+    - **Stable?** Take $x = 1$ (bounded): $y = \int_{-\infty}^{-2t}1\,d\tau = \infty$. **Unstable** (like any integrator).
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: apgcl-2023-11
+  topic: sg1-system-properties
+  sources: [{code: APGCL-2023, q: "11", primary: true}, {code: GATE-2009, q: "11", marks: 1, primary: false}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied to a system with impulse response $h(t - \tau)$, the output will be
+  options:
+    - {label: A, md: '$y(\tau)$'}
+    - {label: B, md: '$y(2(t - \tau))$'}
+    - {label: C, md: '$y(t - \tau)$'}
+    - {label: D, md: '$y(t - 2\tau)$', correct: true}
+  solution: |
+    **Idea used:** time invariance, and a system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a delay $\tau$ (see *Properties of systems → LTI systems and delays*).
+
+    ```example Working
+    :::given $x(t) \to h(t) \to y(t)$
+    :::find the output of $h(t - \tau)$ for input $x(t - \tau)$
+    :::step Delay the input by $\tau$; time invariance delays the output of $h(t)$ by $\tau$.
+    $x(t - \tau) \to h(t) \to y(t - \tau)$
+    :::step The system $h(t - \tau)$ adds a further delay of $\tau$.
+    $y(t - \tau) \to \text{delay } \tau \to y(t - 2\tau)$
+    :::answer $\ans{y(t - 2\tau)}$
+    ```
+
+    (In Chapter 2 language: $x(t - \tau) * h(t - \tau) = y(t - 2\tau)$; the delays add.)
+
+    **Asked before:** GATE EE 2009 Q11 (word for word).
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-2010-4
+  topic: sg1-system-properties
+  sources: [{code: GATE-2010, q: "4", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The system represented by the input-output relationship $y(t) = \displaystyle\int_{-\infty}^{5t} x(\tau)\,d\tau$, $t > 0$ is
+  options:
+    - {label: A, md: "Linear and causal"}
+    - {label: B, md: "Linear but not causal", correct: true}
+    - {label: C, md: "Causal but not linear"}
+    - {label: D, md: "Neither linear nor causal"}
+  solution: |
+    **Idea used:** tests for linearity and causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+
+    - **Linear:** $x$ appears to the first power inside an integral. Zero input gives zero output; scaling or adding inputs scales or adds outputs. **Linear.**
+    - **Causal?** For $t > 0$, $5t > t$. Example: $y(1)$ needs $x$ up to $\tau = 5$. **Not causal.**
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2012-44
+  topic: sg1-system-properties
+  sources: [{code: GATE-2012, q: "44", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is
+  options:
+    - {label: A, md: "time-invariant and stable"}
+    - {label: B, md: "stable and not time-invariant"}
+    - {label: C, md: "time-invariant and not stable"}
+    - {label: D, md: "not time-invariant and not stable", correct: true}
+  solution: |
+    **Idea used:** a weight tied to clock time makes a system time-varying; an integrator is unstable (see *Properties of systems → 4. Time invariance* and *5. Stability*).
+
+    - **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
+    - **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2016-s1-q8
+  topic: sg1-system-properties
+  sources: [{code: GATE-2016, q: "S1-Q8", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Consider a continuous-time system with input $x(t)$ and output $y(t)$ given by
+
+    $$y(t) = x(t)\cos(t)$$
+
+    This system is
+  options:
+    - {label: A, md: "linear and time-invariant"}
+    - {label: B, md: "non-linear and time-invariant"}
+    - {label: C, md: "linear and time-varying", correct: true}
+    - {label: D, md: "non-linear and time-varying"}
+  solution: |
+    **Idea used:** multiplying by a function of time keeps linearity but breaks time invariance (see *Properties of systems → 3. Linearity* and *4. Time invariance*).
+
+    - **Linear:** $a x_1 + b x_2 \to (a x_1 + b x_2)\cos t = a y_1 + b y_2$. ✓
+    - **Time-varying:** a delayed input gives $x(t - t_0)\cos t$, but the delayed output is $x(t - t_0)\cos(t - t_0)$. Different. (It is an AM modulator: what it does depends on the clock.)
+
+    **Answer: (C).** *(Official GATE 2016 key.)*
+
+- key: gate-2017-s1-7
+  topic: sg1-system-properties
+  sources: [{code: GATE-2017_1, q: "7", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the system with following input-output relation
+
+    $$y[n] = (1 + (-1)^n)\,x[n]$$
+
+    where, $x[n]$ is the input and $y[n]$ is the output. The system is
+  options:
+    - {label: A, md: "invertible and time invariant"}
+    - {label: B, md: "invertible and time varying"}
+    - {label: C, md: "non-invertible and time invariant"}
+    - {label: D, md: "non-invertible and time varying", correct: true}
+  solution: |
+    **Idea used:** invertibility and time invariance (see *Properties of systems → 4* and *6*).
+
+    $1 + (-1)^n$ is 2 for even $n$ and 0 for odd $n$. So $y[n] = 2x[n]$ for even $n$ and $y[n] = 0$ for odd $n$.
+
+    - **Non-invertible:** every odd-numbered sample of the input is multiplied by 0 and lost; two inputs that differ only at odd $n$ give the same output.
+    - **Time-varying:** the multiplier depends on $n$ (on the clock). Delay $x = \delta[n]$ by one sample: $\delta[n]$ gives $2\delta[n]$, but $\delta[n - 1]$ gives $0$, not $2\delta[n - 1]$.
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2021-6
+  topic: sg1-system-properties
+  sources: [{code: GATE-2021, q: "6", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \max(0, x(t))$, then the system is
+  options:
+    - {label: A, md: "linear and time-variant"}
+    - {label: B, md: "linear and time-invariant"}
+    - {label: C, md: "non-linear and time-variant"}
+    - {label: D, md: "non-linear and time-invariant", correct: true}
+  solution: |
+    **Idea used:** one counter-example proves non-linearity; no $t$ outside $x$ means time-invariant (see *Properties of systems → Worked example 2*).
+
+    - **Non-linear:** $x = 1$ gives 1, but $x = -1$ gives 0, not $-1$.
+    - **Time-invariant:** the rule "keep the positive part" does not depend on the time; a delayed input gives $\max(0, x(t - t_0)) = y(t - t_0)$.
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2022-48
+  topic: sg1-system-properties
+  sources: [{code: GATE-2022, q: "48", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the system as shown below, $x(t) \to \boxed{\ \ } \to y(t)$, where $y(t) = x(e^{t})$. The system is
+  options:
+    - {label: A, md: "linear and causal."}
+    - {label: B, md: "linear and non-causal.", correct: true}
+    - {label: C, md: "non-linear and causal."}
+    - {label: D, md: "non-linear and non-causal."}
+  solution: |
+    **Idea used:** changing the time inside $x$ keeps linearity; compare the argument with $t$ for causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+
+    - **Linear:** $a x_1(e^t) + b x_2(e^t) = a y_1 + b y_2$. ✓
+    - **Non-causal:** $e^{t} > t$ for every $t$ (e.g. $t = 0$: $e^0 = 1 > 0$; $t = 1$: $e = 2.72 > 1$). So $y(t)$ always uses a **future** value of $x$.
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2024-37
+  topic: sg1-system-properties
+  sources: [{code: GATE-2024, q: "37", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The input $x(t)$ and the output $y(t)$ of a system are related as
+
+    $$y(t) = e^{-t}\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau, \qquad -\infty < t < \infty.$$
+
+    The system is
+  options:
+    - {label: A, md: "nonlinear."}
+    - {label: B, md: "linear and time-invariant.", correct: true}
+    - {label: C, md: "linear but not time-invariant."}
+    - {label: D, md: "noncausal."}
+  solution: |
+    **Idea used:** take the outside factor inside the integral before judging time invariance (see *Properties of systems → Worked example 4*, which is this system).
+
+    $y(t) = \int_{-\infty}^{t} e^{-(t - \tau)}x(\tau)\,d\tau$. The weight depends only on $t - \tau$ (how long ago), so the system is **time-invariant**; $x$ appears linearly, so it is **linear**; the integral stops at $t$, so it is **causal** (D is false).
+
+    **Physical picture:** this is an RC low-pass filter with $RC = 1$ s (impulse response $e^{-t}u(t)$).
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2024-38
+  topic: sg1-system-properties
+  sources: [{code: GATE-2024, q: "38", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the discrete-time systems $T_1$ and $T_2$ defined as follows:
+
+    $$\{T_1x\}[n] = x[0] + x[1] + \dots + x[n]$$
+    $$\{T_2x\}[n] = x[0] + \frac12 x[1] + \dots + \frac{1}{2^n}x[n]$$
+
+    Which one of the following statements is true?
+  options:
+    - {label: A, md: '$T_1$ and $T_2$ are BIBO stable.'}
+    - {label: B, md: '$T_1$ and $T_2$ are not BIBO stable.'}
+    - {label: C, md: '$T_1$ is BIBO stable but $T_2$ is not BIBO stable.'}
+    - {label: D, md: '$T_1$ is not BIBO stable but $T_2$ is BIBO stable.', correct: true}
+  solution: |
+    **Idea used:** BIBO test with the bounded input $x = 1$, and a geometric series bound (see *Properties of systems → Worked example 5*, which is $T_2$).
+
+    - **$T_1$:** input $x[n] = 1$ gives $y[n] = n + 1$, growing without limit. **Not BIBO stable** (an accumulator).
+    - **$T_2$:** if $|x| \le M$, then $|y[n]| \le M(1 + \tfrac12 + \tfrac14 + \dots) < 2M$. **BIBO stable.**
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2025-42
+  topic: sg1-system-properties
+  sources: [{code: GATE-2025, q: "42", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The continuous-time unit impulse signal is applied as an input to a continuous-time linear time-invariant system $\boldsymbol{S}$. The output is observed to be the continuous-time unit step signal $u(t)$. Which one of the following statements is true?
+  options:
+    - {label: A, md: 'Every bounded input signal applied to $\boldsymbol{S}$ results in a bounded output signal.'}
+    - {label: B, md: 'It is possible to find a bounded input signal which when applied to $\boldsymbol{S}$ results in an unbounded output signal.', correct: true}
+    - {label: C, md: 'On applying any input signal to $\boldsymbol{S}$, the output signal is always bounded.'}
+    - {label: D, md: 'On applying any input signal to $\boldsymbol{S}$ the output signal is always unbounded.'}
+  solution: |
+    **Idea used:** a system whose impulse response is $u(t)$ is the integrator, which is not BIBO stable (see *Properties of systems → 5. Stability*).
+
+    The integrator turns $\delta(t)$ into $\int\delta = u(t)$, exactly as observed. Feed it the bounded input $u(t)$: the output is the ramp $t\,u(t)$, which grows without limit. So (B) is true and (A) is false.
+
+    **Option elimination:** (C) is false (the step input already gives an unbounded output). (D) is false (the impulse input gave the bounded output $u(t)$; a short pulse also gives a bounded output).
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2006-25
+  topic: sg1-system-properties
+  sources: [{code: GATE-2006, q: "25", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A continuous-time system is described by $y(t) = e^{-|x(t)|}$, where $y(t)$ is the output and $x(t)$ is the input. $y(t)$ is bounded
+  options:
+    - {label: A, md: 'only when $x(t)$ is bounded'}
+    - {label: B, md: 'only when $x(t)$ is non-negative'}
+    - {label: C, md: 'only for $t \ge 0$ if $x(t)$ is bounded for $t \ge 0$'}
+    - {label: D, md: 'even when $x(t)$ is not bounded', correct: true}
+  solution: |
+    **Idea used:** BIBO stability looks at the size of the output (see *Properties of systems → 5. Stability*).
+
+    $|x(t)| \ge 0$ always, so $-|x(t)| \le 0$ and $0 < e^{-|x(t)|} \le e^{0} = 1$. The output stays between 0 and 1 for **every** input, even one that grows without limit (then $y \to 0$).
+
+    **Answer: (D).** *(Our solution; GATE 2006 key not in the dump.)*
+
+- key: apdcl-2023-57
+  topic: sg1-system-properties
+  sources: [{code: APDCL-2023, q: "57"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For input $x(t)$, an ideal impulse system produces the output
+
+    $$y(t) = \sum_{k=-\infty}^{\infty} x(kT)\,\delta(t - kT)$$
+
+    where $\delta(t)$ is the Dirac delta function. The system is
+  options:
+    - {label: A, md: "non-linear and time invariant"}
+    - {label: B, md: "non-linear and time varying"}
+    - {label: C, md: "linear and time invariant"}
+    - {label: D, md: "linear and time varying", correct: true}
+  solution: |
+    **Idea used:** tests for linearity and time invariance (see *Properties of systems*, table of common systems: the sampler).
+
+    - **Linear:** each output impulse has area $x(kT)$, the input value to the first power; $a x_1 + b x_2$ gives areas $a x_1(kT) + b x_2(kT)$. ✓
+    - **Time-varying:** the sampling instants $kT$ are fixed to the clock. Delay the input by $T/2$: the sampler reads $x(kT - T/2)$ at the **same** instants $kT$, which is not the old output shifted by $T/2$ (that would have impulses at $kT + T/2$).
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*

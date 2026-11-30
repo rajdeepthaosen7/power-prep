@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 160">
+<line x1="40.0" y1="72.1" x2="340.5" y2="72.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.5,72.1 336.5,69.1 336.5,75.1" fill="currentColor"/>
+<line x1="40.0" y1="138.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="348.5" y="72.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">e(t)</text>
+<text x="33.0" y="83.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="106.6" y1="69.1" x2="106.6" y2="75.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="106.6" y="128.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<line x1="173.3" y1="69.1" x2="173.3" y2="75.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="173.3" y="128.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="37.0" y1="33.5" x2="43.0" y2="33.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="33.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+A</text>
+<line x1="37.0" y1="110.8" x2="43.0" y2="110.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="110.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−A</text>
+<polyline points="40.0,72.1 106.6,33.5 106.6,110.8 173.3,110.8 173.3,72.1 239.9,33.5 239.9,110.8 306.5,110.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>

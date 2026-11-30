@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 150">
+<line x1="40.0" y1="102.0" x2="200.5" y2="102.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.5,102.0 196.5,99.0 196.5,105.0" fill="currentColor"/>
+<line x1="40.0" y1="118.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="208.5" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f(t)</text>
+<text x="33.0" y="113.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="106.6" y1="99.0" x2="106.6" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="106.6" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="37.0" y1="42.0" x2="43.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="42.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,102.0 40.0,42.0 106.6,42.0 106.6,102.0 173.2,102.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="280.0" y1="102.0" x2="540.5" y2="102.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.5,102.0 536.5,99.0 536.5,105.0" fill="currentColor"/>
+<line x1="280.0" y1="118.0" x2="280.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="280.0,6.0 277.0,12.0 283.0,12.0" fill="currentColor"/>
+<text x="548.5" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="286.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">g(t)</text>
+<text x="273.0" y="113.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="395.5" y1="99.0" x2="395.5" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="395.5" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="472.6" y1="99.0" x2="472.6" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="472.6" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="277.0" y1="42.0" x2="283.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="274.0" y="42.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="280.0,102.0 395.5,102.0 395.5,42.0 472.6,42.0 472.6,102.0 511.1,102.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>

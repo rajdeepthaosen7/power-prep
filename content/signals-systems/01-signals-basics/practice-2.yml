@@ -1,0 +1,469 @@
+# Our own APSC-style questions, set 2: a second question on each concept, used in the MIXED mock (so it never repeats the FRESH mock).
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style. Shown only inside mock tests.
+
+- key: sg1-p-052
+  topic: sg1-what-are-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The output of an analog-to-digital converter (sampled in time and rounded to fixed levels) is a
+  options:
+    - {label: A, md: "continuous-time analog signal"}
+    - {label: B, md: "continuous-time digital signal"}
+    - {label: C, md: "discrete-time digital signal", correct: true}
+    - {label: D, md: "discrete-time analog signal"}
+  solution: |
+    **Idea used:** continuous/discrete is about time; analog/digital is about the values (see *Signals and systems: the words → Analog and digital*). Sampling makes the time discrete; rounding to fixed levels makes the values digital.
+
+    **Answer: (C).**
+
+- key: sg1-p-053
+  topic: sg1-kinds-of-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The product of an even signal and an odd signal is
+  options:
+    - {label: A, md: "even"}
+    - {label: B, md: "odd", correct: true}
+    - {label: C, md: "neither even nor odd"}
+    - {label: D, md: "always zero"}
+  solution: |
+    **Idea used:** like multiplying + and − numbers: even × odd = odd (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). Example: $\cos t \times \sin t = \tfrac12\sin 2t$, odd.
+
+    **Answer: (B).**
+
+- key: sg1-p-054
+  topic: sg1-kinds-of-signals
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The fundamental period of $x(t) = \cos(10\pi t)\cos(4\pi t)$ is
+  options:
+    - {label: A, md: "0.1 s"}
+    - {label: B, md: "0.2 s"}
+    - {label: C, md: "0.5 s"}
+    - {label: D, md: "1 s", correct: true}
+  solution: |
+    **Idea used:** turn the product into a sum, then take the HCF of the frequencies (see *Kinds of signals: even, odd, periodic, causal → watch-out after Worked example 3*).
+
+    ```example Working
+    :::given $\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]$
+    :::find $T_0$
+    :::step Sum form.
+    $x = \tfrac12[\cos 6\pi t + \cos 14\pi t]$
+    :::step HCF of $6\pi$ and $14\pi$.
+    $\omega_0 = 2\pi$ rad/s
+    :::step Period.
+    $T_0 = 2\pi/2\pi = 1$ s
+    :::answer $\ans{T_0 = 1\ \text{s}}$
+    ```
+
+    **Check:** in 1 s, $\cos 6\pi t$ does 3 cycles and $\cos 14\pi t$ does 7. ✓
+
+    **Answer: (D).**
+
+- key: sg1-p-055
+  topic: sg1-kinds-of-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The value of an odd signal at $t = 0$ is
+  options:
+    - {label: A, md: "always 1"}
+    - {label: B, md: "always 0", correct: true}
+    - {label: C, md: "always negative"}
+    - {label: D, md: "any value"}
+  solution: |
+    **Idea used:** $x(-0) = -x(0)$ means $x(0) = -x(0)$, so $x(0) = 0$ (see *Kinds of signals: even, odd, periodic, causal → watch-out box under Even and odd signals*).
+
+    **Answer: (B).**
+
+- key: sg1-p-056
+  topic: sg1-basic-signals
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The value of $\displaystyle\int_{-\infty}^{\infty} e^{2t}\,\delta(3t + 6)\,dt$ is
+  options:
+    - {label: A, md: '$e^{-4}$'}
+    - {label: B, md: '$\tfrac13 e^{-4}$', correct: true}
+    - {label: C, md: '$3e^{-4}$'}
+    - {label: D, md: '$\tfrac13 e^{-6}$'}
+  solution: |
+    **Idea used:** scaling, then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+
+    ```example Working
+    :::given $\delta(3t + 6)$
+    :::find the integral
+    :::step Take out the 3.
+    $3t + 6 = 3(t + 2)$
+    $\delta(3(t + 2)) = \tfrac13\delta(t + 2)$
+    :::step Sift at $t = -2$.
+    $\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
+    :::answer $\ans{\tfrac13 e^{-4}}$
+    ```
+
+    **Answer: (B).**
+
+- key: sg1-p-057
+  topic: sg1-basic-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    $x(t)\,\delta(t - 2)$ is equal to
+  options:
+    - {label: A, md: '$x(t)$'}
+    - {label: B, md: '$x(2)\,\delta(t - 2)$', correct: true}
+    - {label: C, md: '$x(2)$'}
+    - {label: D, md: '$x(t - 2)$'}
+  solution: |
+    **Idea used:** product (sampling) property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 3). The impulse is zero except at $t = 2$, so only $x(2)$ matters; the result is still an impulse at $t = 2$, now of area $x(2)$. (C) is the value of the **integral** (sifting), not of the product.
+
+    **Answer: (B).**
+
+- key: sg1-p-058
+  topic: sg1-basic-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The derivative of $x(t) = 5u(t - 1)$ is
+  options:
+    - {label: A, md: '$5u(t - 1)$'}
+    - {label: B, md: '$5\delta(t - 1)$', correct: true}
+    - {label: C, md: '$\delta(t - 5)$'}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** $du/dt = \delta$ (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2). A jump of 5 at $t = 1$ has a slope that is an impulse of area 5 at $t = 1$. Everywhere else the signal is flat (slope 0), so (D) misses the jump.
+
+    **Answer: (B).**
+
+- key: sg1-p-059
+  topic: sg1-basic-signals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The signal $e^{-2t}\cos(10t)\,u(t)$ is
+  options:
+    - {label: A, md: "a sinusoid of growing amplitude"}
+    - {label: B, md: "a damped (decaying) sinusoid that starts at t = 0", correct: true}
+    - {label: C, md: "a periodic signal"}
+    - {label: D, md: "an odd signal"}
+  solution: |
+    **Idea used:** see *Basic signals: step, ramp, impulse, exponential → Exponential and sinusoidal signals*. The factor $e^{-2t}$ shrinks the cosine as time goes on, and $u(t)$ switches it on at $t = 0$. Its size keeps falling, so it does not repeat (not periodic); it is zero for $t < 0$, so it is not odd.
+
+    **Answer: (B).**
+
+- key: sg1-p-060
+  topic: sg1-operations
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A signal $x(t)$ is non-zero only for $2 < t < 4$. The signal $x(2t + 2)$ is non-zero only for
+  options:
+    - {label: A, md: '$0 < t < 1$', correct: true}
+    - {label: B, md: '$2 < t < 3$'}
+    - {label: C, md: '$-1 < t < 0$'}
+    - {label: D, md: '$6 < t < 10$'}
+  solution: |
+    **Idea used:** a point of $x$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Shift and scale together*).
+
+    ```example Working
+    :::given $a = 2$, $b = 2$; $x$ non-zero for $2 < t_x < 4$
+    :::find the new range
+    :::step Start. $\fx{t = (t_x - b)/a}$
+    $(2 - 2)/2 = 0$
+    :::step End.
+    $(4 - 2)/2 = 1$
+    :::answer $\ans{0 < t < 1}$
+    ```
+
+    **Trap:** (B) scales by 2 first and then shifts the wrong way.
+
+    **Answer: (A).**
+
+- key: sg1-p-061
+  topic: sg1-operations
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The signal $x(t/3)$ compared with $x(t)$ is
+  options:
+    - {label: A, md: "compressed by a factor of 3"}
+    - {label: B, md: "expanded (stretched) by a factor of 3", correct: true}
+    - {label: C, md: "delayed by 3 s"}
+    - {label: D, md: "reduced in amplitude by 3"}
+  solution: |
+    **Idea used:** $x(at)$ with $0 < a < 1$ stretches the signal (see *Operations on signals: shift, reversal, scaling → Time scaling*). What $x$ does at $t = 1$, $x(t/3)$ does at $t = 3$: it happens three times slower.
+
+    **Answer: (B).**
+
+- key: sg1-p-062
+  topic: sg1-energy-power
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The average power of $x(t) = 4 + 6\cos(20t)$ is
+  options:
+    - {label: A, md: "34", correct: true}
+    - {label: B, md: "52"}
+    - {label: C, md: "100"}
+    - {label: D, md: "22"}
+  solution: |
+    **Idea used:** DC and a sinusoid: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*; power = mean square). $4^2 + 6^2/2 = 16 + 18 = 34$. (B) forgets the ½; (C) squares the peak sum.
+
+    **Answer: (A).**
+
+- key: sg1-p-063
+  topic: sg1-energy-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The signal $x(t) = t\,u(t)$ is
+  options:
+    - {label: A, md: "an energy signal"}
+    - {label: B, md: "a power signal"}
+    - {label: C, md: "neither an energy signal nor a power signal", correct: true}
+    - {label: D, md: "both an energy and a power signal"}
+  solution: |
+    **Idea used:** see *Energy and power signals*. The ramp grows without limit, so both its energy and its power are infinite. (D) is impossible for any signal.
+
+    **Answer: (C).**
+
+- key: sg1-p-064
+  topic: sg1-energy-power
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The energy of a triangular pulse that rises linearly from 0 to 3 V in 1 s and falls linearly back to 0 in the next 1 s is
+  options:
+    - {label: A, md: "3 J"}
+    - {label: B, md: "6 J", correct: true}
+    - {label: C, md: "9 J"}
+    - {label: D, md: "18 J"}
+  solution: |
+    **Idea used:** a ramp from 0 to $A$ over $T$ has energy $A^2T/3$ (see *Energy and power signals → Worked example 3*).
+
+    Each half: $3^2 \times 1/3 = 3$ J; two halves: 6 J. (D) treats it as a rectangle of height 3 lasting 2 s.
+
+    **Answer: (B).**
+
+- key: sg1-p-065
+  topic: sg1-energy-power
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The energy of the discrete signal $x[n] = (0.5)^n u[n]$ is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "4/3", correct: true}
+    - {label: C, md: "2"}
+    - {label: D, md: "infinite"}
+  solution: |
+    **Idea used:** $E = \sum x^2[n]$ and the geometric series $1 + r + r^2 + \dots = \dfrac{1}{1 - r}$ for $|r| < 1$ (see *Energy and power signals*).
+
+    ```example Working
+    :::given $x[n] = 0.5^n$ for $n \ge 0$
+    :::find $E$
+    :::step Squares.
+    $x^2[n] = 0.25^n$: $1, 0.25, 0.0625, \dots$
+    :::step Geometric series with $r = 0.25$. $\fx{1/(1 - r)}$
+    $E = \dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = \dfrac43$
+    :::answer $\ans{E = 4/3}$
+    ```
+
+    (C) sums the values instead of their squares.
+
+    **Answer: (B).**
+
+- key: sg1-p-066
+  topic: sg1-average-rms
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The average value of a full-wave rectified sine wave of peak 100 V is about
+  options:
+    - {label: A, md: "31.8 V"}
+    - {label: B, md: "63.7 V", correct: true}
+    - {label: C, md: "70.7 V"}
+    - {label: D, md: "50 V"}
+  solution: |
+    **Idea used:** full-wave: average $2V_m/\pi$ (see *Average and RMS values of waveforms → Standard results*). $2 \times 100/\pi = 63.7$ V. (A) is the half-wave value; (C) is the RMS.
+
+    **Answer: (B).**
+
+- key: sg1-p-067
+  topic: sg1-average-rms
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A triangular wave varies linearly between −6 V and +6 V. Its RMS value is
+  options:
+    - {label: A, md: "6 V"}
+    - {label: B, md: "3 V"}
+    - {label: C, md: '$2\sqrt3$ V', correct: true}
+    - {label: D, md: '$3\sqrt2$ V'}
+  solution: |
+    **Idea used:** a ramp from $a$ to $b$ has mean square $\dfrac{a^2 + ab + b^2}{3}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+
+    Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $= \sqrt{12} = 2\sqrt3 \approx 3.46$ V (that is $A/\sqrt3$ with $A = 6$).
+
+    **Answer: (C).**
+
+- key: sg1-p-068
+  topic: sg1-average-rms
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The RMS value of $i(t) = 3\sin\omega t + 4\sin 3\omega t$ A is
+  options:
+    - {label: A, md: "5 A"}
+    - {label: B, md: "7 A"}
+    - {label: C, md: '$5/\sqrt2$ A', correct: true}
+    - {label: D, md: '$7/\sqrt2$ A'}
+  solution: |
+    **Idea used:** different frequencies: add the mean squares (see *Average and RMS values of waveforms → DC plus sinusoids*). $\dfrac{9}{2} + \dfrac{16}{2} = 12.5$; RMS $= \sqrt{12.5} = 5/\sqrt2 \approx 3.54$ A. (D) would be right only if both had the same frequency and phase.
+
+    **Answer: (C).**
+
+- key: sg1-p-069
+  topic: sg1-average-rms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The RMS value of a periodic current is the value of the direct current that
+  options:
+    - {label: A, md: "gives the same average charge per cycle"}
+    - {label: B, md: "produces the same heat in a given resistor in the same time", correct: true}
+    - {label: C, md: "is equal to the peak value"}
+    - {label: D, md: "gives the same magnetic field at the peak"}
+  solution: |
+    **Idea used:** physical meaning of RMS (see *Average and RMS values of waveforms → Two numbers for a periodic waveform*). Equal charge per cycle (A) defines the **average** value.
+
+    **Answer: (B).**
+
+- key: sg1-p-070
+  topic: sg1-system-properties
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The system $y(t) = x(t)\,x(t - 1)$ is
+  options:
+    - {label: A, md: "linear and time-invariant"}
+    - {label: B, md: "non-linear and time-invariant", correct: true}
+    - {label: C, md: "linear and time-varying"}
+    - {label: D, md: "non-linear and time-varying"}
+  solution: |
+    **Idea used:** a product of input values is non-linear; no $t$ outside $x$ and the arguments are $t$ + constants, so time-invariant (see *Properties of systems → 3* and *4*). Doubling the input multiplies the output by 4, not 2.
+
+    **Answer: (B).**
+
+- key: sg1-p-071
+  topic: sg1-system-properties
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The system $y(t) = x(t^2)$ is
+  options:
+    - {label: A, md: "causal and time-invariant"}
+    - {label: B, md: "non-causal and time-varying", correct: true}
+    - {label: C, md: "non-linear"}
+    - {label: D, md: "memoryless"}
+  solution: |
+    **Idea used:** check the argument (see *Properties of systems → 2. Causality*). At $t = 2$, $y = x(4)$: future input, so non-causal. The argument $t^2$ is not $t$ + constant, so time-varying. It is linear ($x$ appears to the first power), so (C) is false; it uses other instants, so (D) is false.
+
+    **Answer: (B).**
+
+- key: sg1-p-072
+  topic: sg1-system-properties
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The discrete accumulator $y[n] = \sum_{k=-\infty}^{n} x[k]$ is
+  options:
+    - {label: A, md: "linear, time-invariant, causal and unstable", correct: true}
+    - {label: B, md: "linear, time-invariant, causal and stable"}
+    - {label: C, md: "linear, time-varying, causal and unstable"}
+    - {label: D, md: "non-linear, time-invariant, non-causal and unstable"}
+  solution: |
+    **Idea used:** the accumulator is the discrete integrator (see *Properties of systems → 5. Stability*). It is linear (a sum), time-invariant (the sum always runs over all past samples up to now), causal (stops at $n$), but the bounded input $u[n]$ gives $y[n] = n + 1$, unbounded.
+
+    **Answer: (A).**
+
+- key: sg1-p-073
+  topic: sg1-system-properties
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A system is said to be BIBO stable if
+  options:
+    - {label: A, md: "every bounded input produces a bounded output", correct: true}
+    - {label: B, md: "some bounded input produces a bounded output"}
+    - {label: C, md: "every input produces a bounded output"}
+    - {label: D, md: "the output is zero for zero input"}
+  solution: |
+    **Idea used:** definition (see *Properties of systems → 5. Stability*). Note the word **every**: one bounded input that gives an unbounded output makes the system unstable. (C) is too strong (it would demand a bounded output even for an unbounded input); (D) is a linearity test.
+
+    **Answer: (A).**
+
+- key: sg1-p-074
+  topic: sg1-system-properties
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The differentiator $y(t) = \dfrac{dx(t)}{dt}$ is
+  options:
+    - {label: A, md: "invertible"}
+    - {label: B, md: "non-invertible, because a constant added to the input is lost", correct: true}
+    - {label: C, md: "non-linear"}
+    - {label: D, md: "non-causal"}
+  solution: |
+    **Idea used:** see *Properties of systems → 6. Invertibility*. $x(t)$ and $x(t) + 5$ have the same derivative, so the input cannot be found back from the output. The differentiator is linear and causal.
+
+    **Answer: (B).**

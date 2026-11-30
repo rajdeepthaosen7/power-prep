@@ -55,14 +55,17 @@ def arrow_head(x, y, direction, size=6):
 
 
 def plot(series, *, xmax, ymin, ymax, w=240, h=130, xlabel="t", ylabel="", xticks=(), yticks=(),
-         guides=(), xmin=0.0, ox=0, oy=0, lw=2.0, label_origin=True, notes=(), left=40):
+         guides=(), xmin=0.0, ox=0, oy=0, lw=2.0, label_origin=True, notes=(), left=40,
+         impulses=(), stems=(), dashed=(), xtick_y=None):
     """Return an SVG <g> for a small hand-drawn style graph.
 
     series: list of point lists [(x, y), ...] in data units (each drawn as one polyline).
     xticks / yticks: [(value, "label"), ...]; guides: [((x1, y1), (x2, y2)), ...] dashed lines.
     notes: [(x, y, "text", anchor)] in data units.
+    impulses: [(x, height, "label")] drawn as arrows from the axis (Dirac impulses); stems: [(n, value)] for
+    discrete-time signals (a line with a dot on top); dashed: point lists drawn dashed (e.g. the original signal).
     """
-    L, R, T, B = left, 22 + 6.5 * len(xlabel or ""), 18, 26  # margins inside the group
+    L, R, T, B = left, 26 + 7.5 * len(xlabel or ""), 18, 26  # margins inside the group
     pw, ph = w - L - R, h - T - B
 
     def X(x):
@@ -87,7 +90,7 @@ def plot(series, *, xmax, ymin, ymax, w=240, h=130, xlabel="t", ylabel="", xtick
         out.append(text(x0 - 7, y0 + 11, "0", size=12))
     for v, lab in xticks:
         out.append(f'<line x1="{X(v):.1f}" y1="{y0 - 3:.1f}" x2="{X(v):.1f}" y2="{y0 + 3:.1f}" stroke="currentColor" stroke-width="1.2"/>')
-        out.append(text(X(v), y0 + 13, lab, size=12))
+        out.append(text(X(v), (Y(xtick_y) + 12) if xtick_y is not None else (y0 + 13), lab, size=12))
     for v, lab in yticks:
         out.append(f'<line x1="{x0 - 3:.1f}" y1="{Y(v):.1f}" x2="{x0 + 3:.1f}" y2="{Y(v):.1f}" stroke="currentColor" stroke-width="1.2"/>')
         out.append(text(x0 - 6, Y(v), lab, size=12, anchor="end"))
@@ -96,6 +99,18 @@ def plot(series, *, xmax, ymin, ymax, w=240, h=130, xlabel="t", ylabel="", xtick
     for pts in series:
         p = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)
         out.append(f'<polyline points="{p}" fill="none" stroke="currentColor" stroke-width="{lw}" stroke-linejoin="round"/>')
+    for pts in dashed:
+        p = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)
+        out.append(f'<polyline points="{p}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>')
+    for x, hgt, lab in impulses:
+        tip = Y(hgt) + (6 if hgt > 0 else -6)
+        out.append(f'<line x1="{X(x):.1f}" y1="{Y(0):.1f}" x2="{X(x):.1f}" y2="{tip:.1f}" stroke="currentColor" stroke-width="{lw}"/>')
+        out.append(arrow_head(X(x), Y(hgt), "up" if hgt > 0 else "down", size=8))
+        if lab:
+            out.append(text(X(x) + 8, Y(hgt) + (2 if hgt > 0 else -2), lab, size=12, anchor="start"))
+    for n, v in stems:
+        out.append(f'<line x1="{X(n):.1f}" y1="{Y(0):.1f}" x2="{X(n):.1f}" y2="{Y(v):.1f}" stroke="currentColor" stroke-width="1.6"/>')
+        out.append(f'<circle cx="{X(n):.1f}" cy="{Y(v):.1f}" r="3.6" fill="currentColor"/>')
     for x, y, s, anc in notes:
         out.append(text(X(x), Y(y), s, size=12, anchor=anc))
     return "\n".join(out)

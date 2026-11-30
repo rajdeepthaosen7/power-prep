@@ -1,0 +1,563 @@
+# Signals & Systems Chapter 1 PYQs, part 1: kinds of signals, basic signals, operations, energy and power.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: ese-2023-136
+  topic: sg1-kinds-of-signals
+  sources: [{code: ESE-2023, q: "136", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The fundamental period of complex signal $x(t) = e^{j\omega_0 t}$ is
+  options:
+    - {label: A, md: '$2\pi/\omega_0$', correct: true}
+    - {label: B, md: '$\pi/\omega_0$'}
+    - {label: C, md: '$2\pi\omega_0$'}
+    - {label: D, md: '$\pi\omega_0$'}
+  solution: |
+    **Idea used:** periods to remember (see *Kinds of signals: even, odd, periodic, causal → Periodic signals*).
+
+    $e^{j\omega_0 t} = \cos\omega_0 t + j\sin\omega_0 t$. Both the cosine and the sine repeat when $\omega_0 t$ grows by $2\pi$, that is after $T_0 = 2\pi/\omega_0$.
+
+    **Check with a number:** $\omega_0 = 2\pi \times 50$ rad/s gives $T_0 = 1/50 = 0.02$ s, the period of 50 Hz. ✓
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2026-12
+  topic: sg1-kinds-of-signals
+  sources: [{code: GATE-2026, q: "12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $x_c(t)$ be any continuous-time periodic signal with period $T$. It is sampled uniformly with a sampling period $T_s$ where $T_s \ne T$, resulting in the discrete sequence
+
+    $$x[n] = x_c(nT_s), \text{ where } n \text{ is an integer.}$$
+
+    Which one of the following statements is correct about $x[n]$?
+  options:
+    - {label: A, md: '$x[n]$ will always be periodic with period $T/T_s$ for all values of $T/T_s$'}
+    - {label: B, md: '$x[n]$ will always be periodic with period 1 for all values of $T/T_s$'}
+    - {label: C, md: '$x[n]$ will never be periodic'}
+    - {label: D, md: '$x[n]$ will be periodic if and only if $T/T_s$ is a rational number', correct: true}
+  solution: |
+    **Idea used:** periodic discrete signals; a DT period must be a **whole number** of samples (see *Kinds of signals: even, odd, periodic, causal → Periodic discrete signals*).
+
+    $x[n + N] = x_c(nT_s + NT_s)$. This equals $x_c(nT_s)$ for every $n$ when $NT_s$ is a whole number of periods: $NT_s = kT$ for whole numbers $N$ and $k$, that is
+
+    $$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
+
+    **Example:** $T = 1$ s, $T_s = 0.4$ s: $T/T_s = 5/2$, so $N = 5$ samples cover $2$ whole periods: periodic with $N_0 = 5$. With $T/T_s = \sqrt2$ no whole $N$ works (like $\cos n$, which never repeats).
+
+    **Option elimination:** (A) fails because $T/T_s$ need not be a whole number (5/2 above). (B) a period of 1 sample means a constant. (C) the example above is periodic.
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: ese-2020-87
+  topic: sg1-basic-signals
+  sources: [{code: ESE-2020, q: "87", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A discrete time signal is said to be a unit sample sequence if
+  options:
+    - {label: A, md: '$\delta(n) = 1$ for $n = 0$; $= 0$ for $n \ne 0$', correct: true}
+    - {label: B, md: '$\delta(n) = 2$ for $n = 0$; $= 0$ for $n \ne 0$'}
+    - {label: C, md: '$\delta(n) = -1$ for $n = 0$; $= 0$ for $n \ne 0$'}
+    - {label: D, md: '$\delta(n) = -2$ for $n = 0$; $= 0$ for $n \ne 0$'}
+  solution: |
+    **Idea used:** definition of the unit sample (see *Basic signals: step, ramp, impulse, exponential → Discrete impulse and step*). "Unit" means its value at $n = 0$ is 1; every other sample is 0.
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: aegcl-2023-99
+  topic: sg1-basic-signals
+  sources: [{code: AEGCL-2023, q: "99"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The area under the curve
+
+    $$\int_{-\infty}^{\infty} \delta(t)\,dt$$
+
+    is
+  options:
+    - {label: A, md: "infinity"}
+    - {label: B, md: "unity", correct: true}
+    - {label: C, md: "zero"}
+    - {label: D, md: "undefined"}
+  solution: |
+    **Idea used:** the unit impulse is the limit of a pulse of width $\varepsilon$ and height $1/\varepsilon$, whose area is always $\varepsilon \times 1/\varepsilon = 1$ (see *Basic signals: step, ramp, impulse, exponential → Unit impulse*). Its height is "infinite" but its **area** is exactly 1; that is why it is called the **unit** impulse.
+
+    **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: ese-2025-86
+  topic: sg1-basic-signals
+  sources: [{code: ESE-2025, q: "86", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The relationship between the unit step and delta function is
+  options:
+    - {label: A, md: '$\int u(t)\,dt = \delta(t)$'}
+    - {label: B, md: '$\int \delta(t)\,dt = r(t)$'}
+    - {label: C, md: '$\int r(t)\,dt = r(t)$'}
+    - {label: D, md: '$\int \delta(t)\,dt = u(t)$', correct: true}
+  solution: |
+    **Idea used:** step and impulse (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2).
+
+    The running area of $\delta$ is 0 before $t = 0$ and 1 after it, which is the unit step: $\int_{-\infty}^{t}\delta(\tau)\,d\tau = u(t)$. Going the other way, $du/dt = \delta(t)$.
+
+    **Option elimination:** integrating the step gives the **ramp** ($\int u = r$), not $\delta$, so (A) is upside down; (B) mixes the two steps; (C) is false (the integral of a ramp is $t^2/2$).
+
+    **Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+
+- key: ese-2023-138
+  topic: sg1-basic-signals
+  sources: [{code: ESE-2023, q: "138", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is a useful property of the unit impulse signal $\delta(t)$?
+  options:
+    - {label: A, md: '$\delta(at) = a\,\delta(t)$'}
+    - {label: B, md: '$\delta(at) = \delta(t)$'}
+    - {label: C, md: '$\delta(at) = [\delta(t)]^{-a}$'}
+    - {label: D, md: '$\delta(at) = \dfrac{1}{|a|}\,\delta(t)$', correct: true}
+  solution: |
+    **Idea used:** scaling property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 5).
+
+    $\delta(at)$ is the same narrow pulse squeezed in width by $|a|$, with the same height, so its area is $1/|a|$:
+
+    ```example Working
+    :::given $\delta(at)$, $a \ne 0$
+    :::find its area
+    :::step Substitute $\tau = at$ (take $a > 0$), so $dt = d\tau/a$.
+    $\int_{-\infty}^{\infty}\delta(at)\,dt = \int_{-\infty}^{\infty}\delta(\tau)\,\dfrac{d\tau}{a} = \dfrac{1}{a}$
+    :::step For $a < 0$ the limits swap and the sign comes back, giving $1/|a|$.
+    area $= 1/|a|$
+    :::answer $\ans{\delta(at) = \dfrac{1}{|a|}\delta(t)}$
+    ```
+
+    **Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2016-s1-q9
+  topic: sg1-basic-signals
+  sources: [{code: GATE-2016, q: "S1-Q9", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The value of $\displaystyle\int_{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is
+  options:
+    - {label: A, md: '$\dfrac{1}{2e}$', correct: true}
+    - {label: B, md: '$\dfrac{2}{e}$'}
+    - {label: C, md: '$\dfrac{1}{e^2}$'}
+    - {label: D, md: '$\dfrac{1}{2e^2}$'}
+  solution: |
+    **Idea used:** scaling then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+
+    ```example Working
+    :::given $e^{-t}\,\delta(2t - 2)$
+    :::find the integral
+    :::step Take 2 out of the bracket.
+    $2t - 2 = 2(t - 1)$
+    $\delta(2(t - 1)) = \tfrac12\,\delta(t - 1)$
+    :::step Sifting at $t = 1$. $\fx{\int x(t)\delta(t - t_0)dt = x(t_0)}$
+    $\tfrac12 \times e^{-1}$
+    :::answer $\ans{\dfrac{1}{2e}}$
+    ```
+
+    **Option elimination:** forgetting the $\tfrac12$ gives $1/e$ (not offered); putting the impulse at $t = 2$ gives $e^{-2}$ terms (C, D).
+
+    **Answer: (A).** *(Official GATE 2016 key.)*
+
+- key: gate-2025-21
+  topic: sg1-basic-signals
+  sources: [{code: GATE-2025, q: "21", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a continuous-time signal
+
+    $$x(t) = -t^2\{u(t + 4) - u(t - 4)\}$$
+
+    where $u(t)$ is the continuous-time unit step function. Let $\delta(t)$ be the continuous-time unit impulse function. The value of
+
+    $$\int_{-\infty}^{\infty} x(t)\,\delta(t + 3)\,dt$$
+
+    is
+  options:
+    - {label: A, md: '$-9$', correct: true}
+    - {label: B, md: '$9$'}
+    - {label: C, md: '$3$'}
+    - {label: D, md: '$-3$'}
+  solution: |
+    **Idea used:** sifting property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse* and the watch-out box after Worked example 2).
+
+    ```example Working
+    :::given $x(t) = -t^2$ for $-4 < t < 4$ (the bracket of steps is 1 there), 0 outside; impulse at $t = -3$
+    :::find $\int x(t)\delta(t + 3)\,dt = x(-3)$
+    :::step Is $t = -3$ inside the window $-4 < t < 4$?
+    yes, so the bracket $\{u(t + 4) - u(t - 4)\} = 1$ at $t = -3$
+    :::step Value of $x$ there.
+    $x(-3) = -(-3)^2 = -9$
+    :::answer $\ans{-9}$
+    ```
+
+    **Trap:** $-t^2$ means "minus (t squared)", so it is $-9$, not $+9$.
+
+    **Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2014-s1-q33
+  topic: sg1-basic-signals
+  sources: [{code: GATE-2014, q: "S1-Q33", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The function shown in the figure can be represented as
+
+    ![A waveform equal to 1 from t = 0 to T, dropping to 0 at t = T, rising as a straight line to 1 at t = 2T and staying at 1 after that](fig:q-gate2014-s1-33)
+  options:
+    - {label: A, md: '$u(t) - u(t - T) + \dfrac{(t - T)}{T}u(t - T) - \dfrac{(t - 2T)}{T}u(t - 2T)$', correct: true}
+    - {label: B, md: '$u(t) + \dfrac{t}{T}u(t - T) - \dfrac{t}{T}u(t - 2T)$'}
+    - {label: C, md: '$u(t) - u(t - T) + \dfrac{(t - T)}{T}u(t) - \dfrac{(t - 2T)}{T}u(t)$'}
+    - {label: D, md: '$u(t) + \dfrac{(t - T)}{T}u(t - T) - 2\dfrac{(t - 2T)}{T}u(t - 2T)$'}
+  solution: |
+    **Idea used:** building waveforms from steps (for jumps) and ramps (for changes of slope) (see *Basic signals: step, ramp, impulse, exponential → Building waveforms from steps and ramps*).
+
+    ```example Working
+    :::given 1 on $(0, T)$; drops to 0 at $T$; ramp up to 1 at $2T$ (slope $1/T$); then 1
+    :::find the sum of steps and ramps
+    :::step Jump of +1 at $t = 0$.
+    $+u(t)$
+    :::step Jump of −1 at $t = T$.
+    $-u(t - T)$
+    :::step Slope changes from 0 to $1/T$ at $t = T$. $\fx{\Delta m\,(t - a)u(t - a)}$
+    $+\dfrac{1}{T}(t - T)u(t - T)$
+    :::step Slope changes from $1/T$ back to 0 at $t = 2T$.
+    $-\dfrac{1}{T}(t - 2T)u(t - 2T)$
+    :::step Check at $t = 3T$ (should be 1).
+    $1 - 1 + \dfrac{2T}{T} - \dfrac{T}{T} = 0 + 2 - 1 = 1$ ✓
+    :::answer $\ans{\text{option (A)}}$
+    ```
+
+    **Option elimination:** (B) at $t = 0.5T$ gives 1, fine, but at $t = 1.5T$ gives $1 + 1.5 = 2.5$, wrong. (C) uses $u(t)$ for the ramps, so they would start at $t = 0$. (D) has no drop at $T$.
+
+    **Answer: (A).** *(Official GATE 2014 key.)*
+
+- key: ese-2022-132
+  topic: sg1-basic-signals
+  sources: [{code: ESE-2022, q: "132", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If a discrete signal represented by $x(n) = a^n u(n)$, then what is the value of the signal $g(n) = x(n) - a\,x(n - 1)$?
+  options:
+    - {label: A, md: '$g(n) = \delta(n)$', correct: true}
+    - {label: B, md: '$g(n) = \delta(n - 1)$'}
+    - {label: C, md: '$g(n) = a\,\delta(n - 1)$'}
+    - {label: D, md: '$g(n) = \delta(n - a)$'}
+  solution: |
+    **Idea used:** $u[n] - u[n - 1] = \delta[n]$ and the product property (see *Basic signals: step, ramp, impulse, exponential → Worked example 3*).
+
+    ```example Working
+    :::given $x(n) = a^n u(n)$
+    :::find $g(n) = x(n) - a\,x(n - 1)$
+    :::step $a\,x(n - 1) = a \cdot a^{n - 1}u(n - 1)$.
+    $= a^n u(n - 1)$
+    :::step Subtract.
+    $g(n) = a^n\{u(n) - u(n - 1)\} = a^n\delta(n)$
+    :::step Only $n = 0$ survives, where $a^0 = 1$.
+    $g(n) = \delta(n)$
+    :::answer $\ans{g(n) = \delta(n)}$
+    ```
+
+    **Check with numbers** ($a = 3$): $x = 1, 3, 9, 27, \dots$; $g(0) = 1$, $g(1) = 3 - 3 \times 1 = 0$, $g(2) = 9 - 3 \times 3 = 0$. ✓
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2008-28
+  topic: sg1-operations
+  sources: [{code: GATE-2008, q: "28", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Given a sequence $x[n]$, to generate the sequence $y[n] = x[3 - 4n]$, which one of the following procedures would be correct?
+  options:
+    - {label: A, md: 'First delay $x[n]$ by 3 samples to generate $z_1[n]$, then pick every 4th sample of $z_1[n]$ to generate $z_2[n]$, and then finally time reverse $z_2[n]$ to obtain $y[n]$'}
+    - {label: B, md: 'First advance $x[n]$ by 3 samples to generate $z_1[n]$, then pick every 4th sample of $z_1[n]$ to generate $z_2[n]$, and then finally time reverse $z_2[n]$ to obtain $y[n]$', correct: true}
+    - {label: C, md: 'First pick every fourth sample of $x[n]$ to generate $v_1[n]$, time-reverse $v_1[n]$ to obtain $v_2[n]$, and finally advance $v_2[n]$ by 3 samples to obtain $y[n]$'}
+    - {label: D, md: 'First pick every fourth sample of $x[n]$ to generate $v_1[n]$, time-reverse $v_1[n]$ to obtain $v_2[n]$, and finally delay $v_2[n]$ by 3 samples to obtain $y[n]$'}
+  solution: |
+    **Idea used:** each step replaces $n$ in the current signal (see *Operations on signals: shift, reversal, scaling → Worked example 2*).
+
+    **(B):** advance by 3: $z_1[n] = x[n + 3]$; every 4th sample: $z_2[n] = z_1[4n] = x[4n + 3]$; reverse: $z_2[-n] = x[-4n + 3] = x[3 - 4n]$. ✓
+
+    **Check the others:**
+    - (A): $x[n - 3] \to x[4n - 3] \to x[-4n - 3]$ ✗
+    - (C): $x[4n] \to x[-4n] \to$ advance: $x[-4(n + 3)] = x[-4n - 12]$ ✗
+    - (D): $x[4n] \to x[-4n] \to$ delay: $x[-4(n - 3)] = x[12 - 4n]$ ✗
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2010-50
+  topic: sg1-operations
+  sources: [{code: GATE-2010, q: "50", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    **Common data for Questions 50 and 51:** Given $f(t)$ and $g(t)$ as shown below:
+
+    ![f(t) is 1 from t = 0 to t = 1 and zero elsewhere; g(t) is 1 from t = 3 to t = 5 and zero elsewhere](fig:q-gate2010-50)
+
+    $g(t)$ can be expressed as
+  options:
+    - {label: A, md: '$g(t) = f(2t - 3)$'}
+    - {label: B, md: '$g(t) = f\left(\dfrac{t}{2} - 3\right)$'}
+    - {label: C, md: '$g(t) = f\left(2t - \dfrac{3}{2}\right)$'}
+    - {label: D, md: '$g(t) = f\left(\dfrac{t}{2} - \dfrac{3}{2}\right)$', correct: true}
+  solution: |
+    **Idea used:** in $f(at + b)$ a point of $f$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Worked example 1*).
+
+    $f$ is 1 while its bracket is between 0 and 1. For each option, find where the bracket is 0 and 1:
+
+    | Option | bracket = 0 at | bracket = 1 at | $g$ on |
+    |---|---|---|---|
+    | (A) $2t - 3$ | $t = 1.5$ | $t = 2$ | (1.5, 2) ✗ |
+    | (B) $t/2 - 3$ | $t = 6$ | $t = 8$ | (6, 8) ✗ |
+    | (C) $2t - 3/2$ | $t = 0.75$ | $t = 1.25$ | (0.75, 1.25) ✗ |
+    | (D) $t/2 - 3/2$ | $t = 3$ | $t = 5$ | (3, 5) ✓ |
+
+    **Quick way:** $g$ is twice as wide as $f$, so the bracket must start with $t/2$ (B or D); then $t = 3$ must make it zero: $3/2 - 3/2 = 0$. ✓
+
+    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: gate-2018-38
+  topic: sg1-energy-power
+  sources: [{code: GATE-2018, q: "38", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the two continuous-time signals defined below:
+
+    $$x_1(t) = \begin{cases} |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}, \qquad x_2(t) = \begin{cases} 1 - |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}$$
+
+    These signals are sampled with a sampling period of $T = 0.25$ seconds to obtain discrete-time signals $x_1[n]$ and $x_2[n]$, respectively. Which one of the following statements is true?
+  options:
+    - {label: A, md: 'The energy of $x_1[n]$ is greater than the energy of $x_2[n]$.', correct: true}
+    - {label: B, md: 'The energy of $x_2[n]$ is greater than the energy of $x_1[n]$.'}
+    - {label: C, md: '$x_1[n]$ and $x_2[n]$ have equal energies.'}
+    - {label: D, md: 'Neither $x_1[n]$ nor $x_2[n]$ is a finite-energy signal.'}
+  solution: |
+    **Idea used:** energy of a discrete signal $E = \sum x^2[n]$ (see *Energy and power signals → Worked example 6*, which is this question worked in full).
+
+    ```example Working
+    :::given nine samples at $t = -1, -0.75, \dots, 1$
+    :::find $E_1$ and $E_2$
+    :::step $x_1$ samples: $1, 0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75, 1$.
+    $E_1 = 2(1 + 0.5625 + 0.25 + 0.0625) = 2 \times 1.875 = 3.75$
+    :::step $x_2$ samples: $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$.
+    $E_2 = 1 + 2(0.5625 + 0.25 + 0.0625) = 1 + 1.75 = 2.75$
+    :::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
+    ```
+
+    **Quick way:** both lists use the same values except that $x_1$ has the value 1 twice (and 0 once) while $x_2$ has 1 once (and 0 twice). So $E_1 - E_2 = 1$.
+
+    **Answer: (A).** *(Official GATE 2018 key.)*
+
+- key: gate-2018-39
+  topic: sg1-energy-power
+  sources: [{code: GATE-2018, q: "39", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The signal energy of the continuous-time signal
+
+    $$x(t) = [(t - 1)u(t - 1)] - [(t - 2)u(t - 2)] - [(t - 3)u(t - 3)] + [(t - 4)u(t - 4)]$$
+
+    is
+  options:
+    - {label: A, md: '11/3'}
+    - {label: B, md: '7/3'}
+    - {label: C, md: '1/3'}
+    - {label: D, md: '5/3', correct: true}
+  solution: |
+    **Idea used:** first draw the signal from its ramps, then add the energies of its pieces (see *Basic signals: step, ramp, impulse, exponential → Worked example 4* for the shape and *Energy and power signals → Worked example 3* for the energy).
+
+    ```example Working
+    :::given four shifted ramps
+    :::find the energy
+    :::step Shape: slope +1 from 1 to 2, 0 from 2 to 3, −1 from 3 to 4.
+    a trapezoid: ramp 0 → 1, flat at 1 for 1 s, ramp 1 → 0
+    :::step Energy of the flat part. $\fx{A^2T}$
+    $1^2 \times 1 = 1$
+    :::step Energy of each ramp (0 to 1 in 1 s). $\fx{A^2T/3}$
+    $1^2 \times 1/3 = 1/3$ each, two ramps: $2/3$
+    :::step Add.
+    $E = 1 + 2/3 = 5/3$
+    :::answer $\ans{E = 5/3}$
+    ```
+
+    **Answer: (D).** *(Official GATE 2018 key.)*
+
+- key: gate-2024-53
+  topic: sg1-energy-power
+  sources: [{code: GATE-2024, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 1.95, max: 2.05}
+  stem: |
+    If the energy of a continuous-time signal $x(t)$ is $E$ and the energy of the signal $2x(2t - 1)$ is $cE$, then $c$ is _____ (rounded off to 1 decimal place).
+  options:
+    - {label: A, md: "0.5"}
+    - {label: B, md: "1.0"}
+    - {label: C, md: "2.0", correct: true}
+    - {label: D, md: "4.0"}
+  solution: |
+    **Idea used:** energy of $A\,x(at + b)$ is $\dfrac{A^2}{|a|}E$ (see *Energy and power signals → Worked example 4*, which is this question).
+
+    ```example Working
+    :::given $A = 2$, $a = 2$, $b = -1$
+    :::find $c$
+    :::step Shift: no change.
+    $E$
+    :::step Squeeze by 2: energy halves.
+    $E/2$
+    :::step Values doubled: energy × 4.
+    $4 \times E/2 = 2E$
+    :::answer $\ans{c = 2.0}$
+    ```
+
+    **Check by substitution:** $\int [2x(2t - 1)]^2 dt$; put $\tau = 2t - 1$, $dt = d\tau/2$: $4 \times \tfrac12\int x^2(\tau)\,d\tau = 2E$. ✓
+
+    **Answer: 2.0.** *(Our solution; the official key is not in the dump yet.)*
+
+- key: ese-2023-137
+  topic: sg1-energy-power
+  sources: [{code: ESE-2023, q: "137", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The energy contained of the signal $x(t) = e^{-2t}u(t)$ is
+  options:
+    - {label: A, md: '$\dfrac12$'}
+    - {label: B, md: '$2$'}
+    - {label: C, md: '$\dfrac14$', correct: true}
+    - {label: D, md: '$4$'}
+  solution: |
+    **Idea used:** $E = \int x^2\,dt$; for $e^{-at}u(t)$, $E = 1/2a$ (see *Energy and power signals → Worked example 1*, which is this signal).
+
+    $E = \int_0^{\infty} e^{-4t}\,dt = \dfrac14$.
+
+    **Trap:** integrating $e^{-2t}$ instead of its square gives $\tfrac12$ (option A).
+
+    **Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+
+- key: ese-2021-135
+  topic: sg1-energy-power
+  sources: [{code: ESE-2021, q: "135", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding power of a continuous-time and discrete-time signals:
+
+    1. Power is the time average of energy.
+    2. A signal with finite energy has zero power.
+    3. A signal with finite power has infinite energy.
+    4. All finite periodic signals are power signals.
+
+    Which of the above statements are correct?
+  options:
+    - {label: A, md: "1, 2, 3 and 4", correct: true}
+    - {label: B, md: "1, 2 and 3 only"}
+    - {label: C, md: "2, 3 and 4 only"}
+    - {label: D, md: "1 and 4 only"}
+  solution: |
+    **Idea used:** definitions of energy and power signals (see *Energy and power signals → Where the formulas come from*).
+
+    1. True: $P = \lim \frac{1}{2T}\int_{-T}^{T}x^2$ is the energy in the window divided by its length.
+    2. True: finite energy divided by an endless time gives 0.
+    3. True (for non-zero power): energy = power × endless time = ∞.
+    4. True: a periodic signal has the same energy in every period, so its average power is the energy of one period ÷ the period, finite (and non-zero unless the signal is zero).
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: apgcl-2023-14
+  topic: sg1-energy-power
+  sources: [{code: APGCL-2023, q: "14"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is
+  options:
+    - {label: A, md: "both energy and power signal"}
+    - {label: B, md: "energy signal only"}
+    - {label: C, md: "power signal only"}
+    - {label: D, md: "neither energy signal nor power signal", correct: true}
+  solution: |
+    **Idea used:** some signals are neither (see *Energy and power signals → Where the formulas come from*).
+
+    For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). Its square $A^2e^{2t}$ grows even faster, so the energy is infinite, and the energy per second also grows without limit, so the power is infinite too.
+
+    **Option elimination:** (A) is impossible for any signal. (B) would need a **decaying** exponential like $e^{-t}u(t)$.
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: apdcl-2023-61
+  topic: sg1-energy-power
+  sources: [{code: APDCL-2023, q: "61"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Pick the incorrect statement from the options given below.
+  options:
+    - {label: A, md: '$x[n] = \sin(\omega_0 n) \cdot u[n]$ is a power signal.'}
+    - {label: B, md: '$x[n] = e^{-|n|}$ is an energy signal.'}
+    - {label: C, md: '$x[n] = n\,u[n]$ is neither energy signal nor power signal.'}
+    - {label: D, md: "None of the above", correct: true}
+  solution: |
+    **Idea used:** energy and power of discrete signals (see *Energy and power signals → Worked example 5* and the lines after it).
+
+    - (A) $\sin(\omega_0 n)u[n]$ goes on for ever with size up to 1 but is on for half of all time: power $\tfrac12 \times \tfrac12 = \tfrac14$, finite. A power signal. **Correct statement.**
+    - (B) $e^{-|n|}$: energy $= 1 + 2(e^{-2} + e^{-4} + \dots) = 1 + \dfrac{2e^{-2}}{1 - e^{-2}} \approx 1.31$, finite. An energy signal. **Correct.**
+    - (C) $n\,u[n]$ grows without limit: infinite energy and infinite power. **Correct.**
+
+    All three statements are correct, so none is "incorrect".
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*

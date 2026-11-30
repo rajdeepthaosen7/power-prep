@@ -4,3 +4,4 @@ target/
 dump/
 .env
 sources/
+__pycache__/

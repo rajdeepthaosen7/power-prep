@@ -269,8 +269,8 @@ Power Systems Ch12: Power system stability,no,APGCL,40,Stability - transient sta
 "Power Systems Ch14: Symmetrical components, unsymmetrical faults and neutral grounding",no,APGCL,36,Symmetrical components / sequence impedance,GATE-EE 2005,Same question,2,
 Signals & Systems: Causality and stability,no,AEGCL,1,Causality and stability,Classic textbook fact (BIBO: sum of abs(h[k]) finite),Same idea,,
 Signals & Systems: Causality and stability,no,APGCL,12,Causality and stability,Question bank (byjus; listed as a related GATE-type question),Found in a question bank (exam not named),,
-Signals & Systems: Energy and power signals,no,APDCL,61,Energy and power signals,,Not traced,,
-Signals & Systems: Energy and power signals,no,APGCL,14,Energy and power signals,Classic textbook fact (Ae^-t u(t) is an energy signal),Same idea,,
+Signals & Systems Ch1: Signals and system properties,yes,APDCL,61,Energy and power signals,,Not traced,,apdcl-2023-61
+Signals & Systems Ch1: Signals and system properties,yes,APGCL,14,Energy and power signals,Classic textbook fact (Ae^-t u(t) is an energy signal),Same idea,,apgcl-2023-14
 Signals & Systems: Fourier series (symmetry / periodicity),no,AEGCL,3,Fourier series (symmetry / periodicity),GATE EC 2009,Same question,,
 Signals & Systems: Fourier series (symmetry / periodicity),no,APDCL,63,Fourier series (symmetry / periodicity),ISRO TA (Electronics) 2021,Same question,,
 Signals & Systems: Fourier series (symmetry / periodicity),no,APGCL,19,Fourier series (symmetry / periodicity),GATE EC 2002,Same idea,,
@@ -279,23 +279,23 @@ Signals & Systems: Fourier transform properties,no,APDCL,58,Fourier transform pr
 Signals & Systems: Frequency response (DTFT),no,AEGCL,2,Frequency response (DTFT),Classic textbook fact (DTFT period 2 pi),Same idea,,
 Signals & Systems: Frequency response (DTFT),no,APGCL,13,Frequency response (DTFT),,Not traced,,
 Signals & Systems: Impulse / step functions and response,no,AEGCL,4,Impulse / step functions and response,GATE-EE 2013 Q41,Same question,2,
-Signals & Systems: Impulse / step functions and response,no,AEGCL,99,Impulse / step functions and response,Classic textbook fact (area under unit impulse is 1),Same idea,,
+Signals & Systems Ch1: Signals and system properties,yes,AEGCL,99,Impulse / step functions and response,Classic textbook fact (area under unit impulse is 1),Same idea,,aegcl-2023-99
 Signals & Systems: LTI system response (Laplace),no,APDCL,59,LTI system response (Laplace),GATE EC 2010,Same question,,
 Signals & Systems: LTI system response (Laplace),no,APGCL,15,LTI system response (Laplace),GATE-EE 2008 Q64,Same question,2,
 Signals & Systems: Laplace transform (incl. final value theorem),no,AEGCL,98,Laplace transform (incl. final value theorem),GATE EC 2007,Same question,,
 Signals & Systems: Laplace transform (incl. final value theorem),no,AEGCL,100,Laplace transform (incl. final value theorem),Classic textbook fact (L{u(t-T)} = e^-sT / s),Same idea,,
 Signals & Systems: Laplace transform (incl. final value theorem),no,APDCL,66,Laplace transform (incl. final value theorem),Classic textbook fact (Laplace pair),Same idea,,
 Signals & Systems: Laplace transform (incl. final value theorem),no,APGCL,20,Laplace transform (incl. final value theorem),,Not traced,,
-Signals & Systems: RMS / average of periodic waveform,no,APDCL,65,RMS / average of periodic waveform,,Not traced,,
-Signals & Systems: RMS / average of periodic waveform,no,APGCL,5,RMS / average of periodic waveform,GATE-EE 2004,Same question,2,
-Signals & Systems: RMS / average of periodic waveform,no,APGCL,6,RMS / average of periodic waveform,GATE-EE 1999,Same question,1,
-Signals & Systems: RMS / average of periodic waveform,no,APGCL,10,RMS / average of periodic waveform,GATE-EE 2004,Same question,2 (unsure),
+Signals & Systems Ch1: Signals and system properties,yes,APDCL,65,RMS / average of periodic waveform,,Not traced,,apdcl-2023-65
+Signals & Systems Ch1: Signals and system properties,yes,APGCL,5,RMS / average of periodic waveform,GATE-EE 2004,Same question,2,apgcl-2023-5
+Signals & Systems Ch1: Signals and system properties,yes,APGCL,6,RMS / average of periodic waveform,GATE-EE 1999,Same question,1,apgcl-2023-6
+Signals & Systems Ch1: Signals and system properties,yes,APGCL,10,RMS / average of periodic waveform,GATE-EE 2004,Same question,2 (unsure),apgcl-2023-10
 Signals & Systems: Region of convergence (ROC),no,AEGCL,5,Region of convergence (ROC),Classic textbook fact (ROC of 2^n u[n] is abs(z)>2),Same idea,,
 Signals & Systems: Region of convergence (ROC),no,APGCL,18,Region of convergence (ROC),,Not traced,,
 Signals & Systems: Sampling theorem / Nyquist rate,no,AEGCL,6,Sampling theorem / Nyquist rate,GATE EC 2010,Same question,,
 Signals & Systems: Sampling theorem / Nyquist rate,no,APDCL,64,Sampling theorem / Nyquist rate,"Textbook: Proakis and Manolakis, Digital Signal Processing (Ch 1 sampling example)",Same question,,
-Signals & Systems: System properties (linear / time-invariant),no,APDCL,57,System properties (linear / time-invariant),,Not traced,,
-Signals & Systems: System properties (linear / time-invariant),no,APGCL,11,System properties (linear / time-invariant),GATE-EE 2009 Q11,Same question,1,
+Signals & Systems Ch1: Signals and system properties,yes,APDCL,57,System properties (linear / time-invariant),,Not traced,,apdcl-2023-57
+Signals & Systems Ch1: Signals and system properties,yes,APGCL,11,System properties (linear / time-invariant),GATE-EE 2009 Q11,Same question,1,apgcl-2023-11
 Signals & Systems: Z-transform,no,APDCL,60,Z-transform,In a bank (exam tag not read),Found in a question bank (exam not named),,
 Signals & Systems: Z-transform,no,APDCL,62,Z-transform,Classic textbook fact (Z-transform of u[n]),Same idea,,
 Signals & Systems: Z-transform,no,APGCL,17,Z-transform,,Not traced,,

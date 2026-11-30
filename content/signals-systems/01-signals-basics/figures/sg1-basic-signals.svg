@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 160">
+<line x1="89.1" y1="76.9" x2="170.5" y2="76.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="172.5,76.9 166.5,73.9 166.5,79.9" fill="currentColor"/>
+<line x1="89.1" y1="128.0" x2="89.1" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="89.1,6.0 86.1,12.0 92.1,12.0" fill="currentColor"/>
+<text x="178.5" y="76.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="95.1" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">u(t)</text>
+<line x1="86.1" y1="37.6" x2="92.1" y2="37.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="83.1" y="37.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="43.1,76.9 89.1,76.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="89.1,37.6 150.4,37.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="279.1" y1="76.9" x2="360.5" y2="76.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.5,76.9 356.5,73.9 356.5,79.9" fill="currentColor"/>
+<line x1="279.1" y1="128.0" x2="279.1" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="279.1,6.0 276.1,12.0 282.1,12.0" fill="currentColor"/>
+<text x="368.5" y="76.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="285.1" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r(t)</text>
+<line x1="309.7" y1="73.9" x2="309.7" y2="79.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="309.7" y="89.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="276.1" y1="37.6" x2="282.1" y2="37.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="273.1" y="37.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="309.7" y1="76.9" x2="309.7" y2="37.6" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="279.1" y1="37.6" x2="309.7" y2="37.6" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="233.1,76.9 279.1,76.9 322.0,21.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="469.1" y1="76.9" x2="550.5" y2="76.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="552.5,76.9 546.5,73.9 546.5,79.9" fill="currentColor"/>
+<line x1="469.1" y1="128.0" x2="469.1" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="469.1,6.0 466.1,12.0 472.1,12.0" fill="currentColor"/>
+<text x="558.5" y="76.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="475.1" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ(t)</text>
+<polyline points="423.1,76.9 530.4,76.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="469.1" y1="76.9" x2="469.1" y2="35.8" stroke="currentColor" stroke-width="2.0"/>
+<polygon points="469.1,29.8 465.1,37.8 473.1,37.8" fill="currentColor"/>
+<text x="477.1" y="31.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(1)</text>
+<line x1="659.1" y1="76.9" x2="740.5" y2="76.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="742.5,76.9 736.5,73.9 736.5,79.9" fill="currentColor"/>
+<line x1="659.1" y1="128.0" x2="659.1" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="659.1,6.0 656.1,12.0 662.1,12.0" fill="currentColor"/>
+<text x="748.5" y="76.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="665.1" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">sgn(t)</text>
+<line x1="656.1" y1="37.6" x2="662.1" y2="37.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="653.1" y="37.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="613.1,116.1 659.1,116.1" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="659.1,37.6 720.4,37.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="666.7" y="116.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−1</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="62.0" y1="85.8" x2="420.5" y2="85.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.5,85.8 416.5,82.8 416.5,88.8" fill="currentColor"/>
+<line x1="62.0" y1="168.0" x2="62.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="62.0,6.0 59.0,12.0 65.0,12.0" fill="currentColor"/>
+<text x="428.5" y="85.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θ</text>
+<text x="68.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="55.0" y="96.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="115.4" y1="82.8" x2="115.4" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.4" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/3</text>
+<line x1="168.8" y1="82.8" x2="168.8" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="168.8" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π/3</text>
+<line x1="222.2" y1="82.8" x2="222.2" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="222.2" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="275.6" y1="82.8" x2="275.6" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="275.6" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π/3</text>
+<line x1="329.1" y1="82.8" x2="329.1" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="329.1" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5π/3</text>
+<line x1="382.5" y1="82.8" x2="382.5" y2="88.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="382.5" y="156.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="59.0" y1="33.6" x2="65.0" y2="33.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="56.0" y="33.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="59.0" y1="137.9" x2="65.0" y2="137.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="56.0" y="137.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−100 V</text>
+<polyline points="62.0,33.6 115.4,33.6 115.4,137.9 168.8,137.9 168.8,33.6 275.6,33.6 275.6,137.9 329.1,137.9 329.1,33.6 382.5,33.6 382.5,85.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>
