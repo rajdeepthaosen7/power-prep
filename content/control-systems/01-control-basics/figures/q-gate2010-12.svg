@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 180">
+<circle cx="60" cy="95" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="60.0,108.0 60.0,82.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="60.0,82.0 62.9,88.4 57.1,88.4" fill="currentColor"/>
+<polyline points="60.0,79.0 60.0,30.0 130.0,30.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect x="220.0" y="18.0" width="60.0" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="250.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<rect x="380.0" y="18.0" width="60.0" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="410.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<polyline points="130.0,30.0 220.0,30.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="280.0,30.0 380.0,30.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="440.0,30.0 500.0,30.0 500.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect x="138.0" y="65.0" width="24.0" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<rect x="318.0" y="65.0" width="24.0" height="60" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="330.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<polyline points="150.0,30.0 150.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="330.0,30.0 330.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="150.0" cy="30.0" r="2.8" fill="currentColor"/>
+<circle cx="330.0" cy="30.0" r="2.8" fill="currentColor"/>
+<polyline points="150.0,125.0 150.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="330.0,125.0 330.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="60.0,111.0 60.0,150.0 500.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="280.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) electrical equivalent</text>
+</svg>

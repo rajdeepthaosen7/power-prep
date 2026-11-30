@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 230">
+<text x="20.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Open loop</text>
+<rect x="170.0" y="43.0" width="100.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="220.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Controller</text>
+<rect x="355.0" y="43.0" width="90.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="400.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Plant</text>
+<polyline points="60.0,60.0 170.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="170.0,60.0 163.6,62.9 163.6,57.1" fill="currentColor"/>
+<text x="40.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r(t)</text>
+<polyline points="270.0,60.0 355.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="355.0,60.0 348.6,62.9 348.6,57.1" fill="currentColor"/>
+<polyline points="445.0,60.0 560.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="560.0,60.0 553.6,62.9 553.6,57.1" fill="currentColor"/>
+<text x="575.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<text x="20.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Closed loop</text>
+<circle cx="120.0" cy="165.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="103.0" y="156.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="129.0" y="184.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="200.0" y="148.0" width="100.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="250.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Controller</text>
+<rect x="375.0" y="148.0" width="90.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="420.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Plant</text>
+<polyline points="50.0,165.0 109.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="109.0,165.0 102.6,167.9 102.6,162.1" fill="currentColor"/>
+<text x="40.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r(t)</text>
+<polyline points="131.0,165.0 200.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="200.0,165.0 193.6,167.9 193.6,162.1" fill="currentColor"/>
+<text x="170.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e(t)</text>
+<polyline points="300.0,165.0 375.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="375.0,165.0 368.6,167.9 368.6,162.1" fill="currentColor"/>
+<polyline points="465.0,165.0 560.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="560.0,165.0 553.6,167.9 553.6,162.1" fill="currentColor"/>
+<text x="575.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<circle cx="510.0" cy="165.0" r="2.8" fill="currentColor"/>
+<polyline points="510.0,165.0 510.0,210.0 120.0,210.0 120.0,176.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="120.0,176.0 122.9,182.4 117.1,182.4" fill="currentColor"/>
+<text x="320.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feedback (measured output)</text>
+</svg>

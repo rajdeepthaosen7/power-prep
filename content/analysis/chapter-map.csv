@@ -29,13 +29,13 @@ Analog & Digital: Op-amp active filters,no,APGCL,74,Op-amp active filters,GATE-E
 "Analog & Digital: Op-amp basics (ideal, GBW, instrumentation amp)",no,APDCL,10,"Op-amp basics (ideal, GBW, instrumentation amp)",GATE-EE 2015 Set-1 Q17,Same question,1,
 "Analog & Digital: Op-amp basics (ideal, GBW, instrumentation amp)",no,APGCL,75,"Op-amp basics (ideal, GBW, instrumentation amp)",GATE-EE 2001,Same question,not shown,
 Analog & Digital: Zener regulator,no,AEGCL,70,Zener regulator,,Not traced,,
-Control Systems: Analogous systems,no,APGCL,73,Analogous systems,"Question bank (testbook/sarthaks, force-voltage analogy)",Same idea,,
-Control Systems: Block diagram / signal flow graph,no,APGCL,51,Block diagram / signal flow graph,GATE-EE 1992,Same question,1,
+"Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,APGCL,73,Analogous systems,"Question bank (testbook/sarthaks, force-voltage analogy)",Same idea,,apgcl-2023-73
+"Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,APGCL,51,Block diagram / signal flow graph,GATE-EE 1992,Same question,1,apgcl-2023-51
 "Control Systems: Bode plot (slopes, margins)",no,AEGCL,51,"Bode plot (slopes, margins)",,Not traced,,
 "Control Systems: Bode plot (slopes, margins)",no,APDCL,88,"Bode plot (slopes, margins)",,Not traced,,
 "Control Systems: Bode plot (slopes, margins)",no,APDCL,96,"Bode plot (slopes, margins)",GATE EC 2014 (Set 4),Same question,,
-Control Systems: Closed-loop poles,no,AEGCL,47,Closed-loop poles,ESE Electronics (E&T) 2014 Paper 2,"Same question, numbers changed",,
-Control Systems: Feedback - effects of negative feedback,no,AEGCL,46,Feedback - effects of negative feedback,GATE EC 2015 (Set 1),Same question,,
+"Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,AEGCL,47,Closed-loop poles,ESE Electronics (E&T) 2014 Paper 2,"Same question, numbers changed",,aegcl-2023-47
+"Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,AEGCL,46,Feedback - effects of negative feedback,GATE EC 2015 (Set 1),Same question,,aegcl-2023-46
 Control Systems: First-order system - time constant,no,APDCL,90,First-order system - time constant,,Not traced,,
 Control Systems: Frequency response (sinusoidal steady state),no,APGCL,59,Frequency response (sinusoidal steady state),GATE-EE 2004,Same question,2,
 Control Systems: Lead / lag compensators,no,AEGCL,53,Lead / lag compensators,BSNL JE (TTA) 2016,Same question,,
@@ -59,7 +59,7 @@ Control Systems: State space,no,APDCL,92,State space,,Not traced,,
 Control Systems: State space,no,APDCL,95,State space,,Not traced,,
 Control Systems: State space,no,APGCL,62,State space,GATE-EE 2016 Set-2 Q49,Same question,2,
 Control Systems: State space,no,APGCL,63,State space,GATE-EE 1994,Same idea,1,
-Control Systems: Transfer function basics (type / order),no,APDCL,91,Transfer function basics (type / order),In a bank (exam tag not read),Same idea,,
+"Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,APDCL,91,Transfer function basics (type / order),In a bank (exam tag not read),Same idea,,apdcl-2023-91
 Electric Circuits Ch1: Circuit elements and sources,yes,AEGCL,81,Power in resistive loads (lamps),GATE-EE 2009 Q10,Same question,1,gate-2009-10
 Electric Circuits Ch1: Circuit elements and sources,yes,AEGCL,83,R-L-C element relations (v = Ri + L di/dt),,Not traced,,aegcl-2023-83
 Electric Circuits Ch1: Circuit elements and sources,yes,AEGCL,84,Inductors in series-parallel / coupled coils,"Question bank (Sanfoundry-type, on sarthaks)","Same question, numbers changed",,aegcl-2023-84

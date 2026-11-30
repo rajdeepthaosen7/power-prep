@@ -85,9 +85,10 @@ Marks 2, but its link says marks-1.
 | Power Systems Ch1: Generation and economics | 5 | Written. All 5 in the portal |
 | Electrical Machines Ch1: Magnetic circuits and transformer basics | 6 | Written. All 6 in the portal (AEGCL Q90, Q97 and APGCL Q100 moved here from EMF: magnetic circuits are taught in Machines Ch1) |
 | Signals & Systems Ch1: Signals and system properties | 9 | Written. All 9 in the portal (APGCL Q5, Q6, Q10, Q11 merged with their GATE EE originals 2004 Q37, 1999 Q1.10, 2004 Q31, 2009 Q11) |
+| Control Systems Ch1: Control basics, block diagrams and signal flow graphs | 5 | Written. All 5 in the portal |
 | Circuits Ch3–11 | 16 | Not written yet; listed in the map |
 | Power Systems Ch2–17 | 42 | Not written yet; listed in the map (chapter numbers follow the 27 Nov 2026 reorder) |
-| Other subjects | 211 | Chapters not planned yet; listed in the map by subject and topic |
+| Other subjects | 206 | Chapters not planned yet; listed in the map by subject and topic |
 
 The coupled-coil questions (APDCL Q43, AEGCL Q84) sit in Circuits Ch1 ("Mutual inductance: a first look"); when Ch9
 (Magnetically coupled circuits) is written, link to them rather than adding them again.

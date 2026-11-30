@@ -1,0 +1,324 @@
+# Control Systems Chapter 1 PYQs, part 1: Laplace toolkit, transfer function, poles and zeros.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2015-s2-q34
+  topic: ct1-laplace-toolkit
+  sources: [{code: GATE-2015, q: "S2-Q34", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.23, max: 0.25}
+  stem: |
+    An open loop control system results in a response of $e^{-2t}(\sin 5t + \cos 5t)$ for a unit impulse input. The DC gain of the control system is _______.
+  options:
+    - {label: A, md: "0.20"}
+    - {label: B, md: "0.24", correct: true}
+    - {label: C, md: "0.28"}
+    - {label: D, md: "1.00"}
+  solution: |
+    **Idea used:** the transfer function is the Laplace transform of the impulse response; DC gain $= G(0)$ (see *Laplace transform: the toolkit for control → Worked example 2*, which is this signal).
+
+    ```example Working
+    :::given $g(t) = e^{-2t}(\sin 5t + \cos 5t)$
+    :::find $G(0)$
+    :::step Transform (damped sine + damped cosine, $a = 2$, $\omega = 5$).
+    $G(s) = \dfrac{5}{(s + 2)^2 + 25} + \dfrac{s + 2}{(s + 2)^2 + 25} = \dfrac{s + 7}{(s + 2)^2 + 25}$
+    :::step Put $s = 0$.
+    $G(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29}$
+    :::step Decimal (no calculator: $7/28 = 0.25$, a little less).
+    $\approx 0.241$
+    :::answer $\ans{\text{DC gain} \approx 0.24}$
+    ```
+
+    **Answer: 0.24** (accepted range 0.23 to 0.25). *(Official GATE 2015 key.)*
+
+- key: ese-2025-98
+  topic: ct1-transfer-function
+  sources: [{code: ESE-2025, q: "98", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transfer function of a linear time-invariant system is defined to be the ratio of the Laplace transform of
+  options:
+    - {label: A, md: "the output variable to the Laplace transform of the input variable under the assumption that all the initial conditions are zero", correct: true}
+    - {label: B, md: "the input variable to the Laplace transform of the output variable under the assumption that all the initial conditions are not zero"}
+    - {label: C, md: "the output variable to the Laplace transform of the input variable under the assumption that all the initial conditions are not zero"}
+    - {label: D, md: "the input variable to the Laplace transform of the output variable under the assumption that all the initial conditions are zero"}
+  solution: |
+    **Idea used:** definition (see *Transfer function, poles, zeros, order and type → The transfer function*). Output over input, with **zero** initial conditions, so that it describes the system alone.
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2000-1-25
+  topic: ct1-transfer-function
+  sources: [{code: GATE-2000, q: "1.25", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A linear time-invariant system initially at rest, when subjected to a unit-step input, gives a response $y(t) = te^{-t}$, $t > 0$. The transfer function of the system is:
+  options:
+    - {label: A, md: '$\dfrac{1}{(s + 1)^2}$'}
+    - {label: B, md: '$\dfrac{1}{s(s + 1)^2}$'}
+    - {label: C, md: '$\dfrac{s}{(s + 1)^2}$', correct: true}
+    - {label: D, md: '$\dfrac{1}{s(s + 1)}$'}
+  solution: |
+    **Idea used:** from a step response, $G(s) = Y(s) \div \tfrac1s = s\,Y(s)$ (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+
+    ```example Working
+    :::given $y(t) = te^{-t}$ for a unit step
+    :::find $G(s)$
+    :::step Transform the output. $\fx{te^{-at} \to \frac{1}{(s + a)^2}}$
+    $Y(s) = \dfrac{1}{(s + 1)^2}$
+    :::step Divide by $R(s) = 1/s$.
+    $G(s) = s \times \dfrac{1}{(s + 1)^2} = \dfrac{s}{(s + 1)^2}$
+    :::answer $\ans{G(s) = \dfrac{s}{(s + 1)^2}}$
+    ```
+
+    **Trap:** (A) is $Y(s)$ itself, the transform of the **step** response, not the transfer function.
+
+    **Answer: (C).** *(Our solution; GATE 2000 key not in the dump.)*
+
+- key: gate-2002-2-19
+  topic: ct1-transfer-function
+  sources: [{code: GATE-2002, q: "2.19", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is
+  options:
+    - {label: A, md: '$\dfrac{(s + 2)}{(s^2 + s)}$', correct: true}
+    - {label: B, md: '$\dfrac{(s + 1)}{(s^2 + s)}$'}
+    - {label: C, md: '$\dfrac{2}{(s^2 + s)}$'}
+    - {label: D, md: '$\dfrac{2s}{(s^2 + s)}$'}
+  solution: |
+    **Idea used:** $d/dt \to s$ with zero initial conditions (see *Transfer function, poles, zeros, order and type → Worked example 1*).
+
+    Left: $(s^2 + s)Y(s)$. Right: $(s + 2)U(s)$. So $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$.
+
+    **Answer: (A).** *(Our solution; GATE 2002 key not in the dump.)*
+
+- key: gate-2020-10
+  topic: ct1-transfer-function
+  sources: [{code: GATE-2020, q: "10", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a linear time-invariant system whose input $r(t)$ and output $y(t)$ are related by the following differential equation:
+
+    $$\frac{d^2y(t)}{dt^2} + 4y(t) = 6r(t)$$
+
+    The poles of this system are at
+  options:
+    - {label: A, md: '$+2j, -2j$', correct: true}
+    - {label: B, md: '$+2, -2$'}
+    - {label: C, md: '$+4, -4$'}
+    - {label: D, md: '$+4j, -4j$'}
+  solution: |
+    **Idea used:** poles are the roots of the characteristic equation (see *Transfer function, poles, zeros, order and type → Worked example 4*).
+
+    $G(s) = \dfrac{6}{s^2 + 4}$; $s^2 + 4 = 0$ gives $s^2 = -4$, $s = \pm j2$. (Marginally stable: a steady oscillation at 2 rad/s.)
+
+    **Trap:** $s^2 + 4 = 0$ is not $s = \pm 2$ (that would be $s^2 - 4 = 0$).
+
+    **Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: aegcl-2023-47
+  topic: ct1-transfer-function
+  sources: [{code: AEGCL-2023, q: "47"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The open-loop transfer function of a unit feedback control system is
+
+    $$GH(s) = \frac{5}{s(s + 4)}$$
+
+    The closed-loop poles are
+  options:
+    - {label: A, md: '$-2 + j$ and $-2 - j$', correct: true}
+    - {label: B, md: '$0$ and $-4$'}
+    - {label: C, md: '$0$, $-2 + j$ and $-2 - j$'}
+    - {label: D, md: '$2 - j$ and $2 + j$'}
+  solution: |
+    **Idea used:** closed-loop poles are the roots of $1 + G(s)H(s) = 0$ (see *Block diagram reduction → The three basic rules* and *Transfer function, poles, zeros, order and type*).
+
+    ```example Working
+    :::given $GH = \dfrac{5}{s(s + 4)}$, unity feedback
+    :::find the closed-loop poles
+    :::step Characteristic equation. $\fx{1 + GH = 0}$
+    $1 + \dfrac{5}{s(s + 4)} = 0 \Rightarrow s(s + 4) + 5 = 0$
+    $s^2 + 4s + 5 = 0$
+    :::step Quadratic formula.
+    $s = \dfrac{-4 \pm \sqrt{16 - 20}}{2} = \dfrac{-4 \pm \sqrt{-4}}{2} = \dfrac{-4 \pm j2}{2}$
+    $s = -2 \pm j1$
+    :::answer $\ans{-2 \pm j}$
+    ```
+
+    **Option elimination:** (B) gives the **open-loop** poles; a second-order system has two closed-loop poles, so (C) is out; (D) would be unstable, impossible here since all coefficients of $s^2 + 4s + 5$ are positive.
+
+    **Asked before:** ESE (E&T) 2014 Paper 2, with other numbers.
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: apdcl-2023-91
+  topic: ct1-transfer-function
+  sources: [{code: APDCL-2023, q: "91"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is most appropriate?
+  options:
+    - {label: A, md: "The number of poles at the origin is said to be type of a transfer function."}
+    - {label: B, md: "The total number of poles is said to be order of a transfer function."}
+    - {label: C, md: "If poles of open-loop transfer function lie in right-half s-plane, the system response will be increasing and oscillatory as time increases."}
+    - {label: D, md: "All of the above", correct: true}
+  solution: |
+    **Idea used:** order, type and pole positions (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type* and *Where the poles lie*).
+
+    - (A) is the definition of **type**. True.
+    - (B) is the definition of **order**. True.
+    - (C) A right-half pole gives a growing term $e^{+at}$ in the system's response, so the response increases with time. (Strictly, it oscillates only if the right-half poles are a complex pair; a single real right-half pole grows without oscillating. The statement is meant in the broad sense "grows, unstable".)
+
+    Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is "All of the above".
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-2011-21
+  topic: ct1-transfer-function
+  sources: [{code: GATE-2011, q: "21", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An open loop system represented by the transfer function $G(s) = \dfrac{(s - 1)}{(s + 2)(s + 3)}$ is
+  options:
+    - {label: A, md: "stable and of the minimum phase type"}
+    - {label: B, md: "stable and of the non-minimum phase type", correct: true}
+    - {label: C, md: "unstable and of the minimum phase type"}
+    - {label: D, md: "unstable and of the non-minimum phase type"}
+  solution: |
+    **Idea used:** stability depends on the **poles**; minimum phase needs no right-half **poles or zeros** (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+
+    - Poles $-2$, $-3$: both in the left half: **stable**.
+    - Zero $+1$: in the right half: **non-minimum phase**.
+
+    **Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+
+- key: ese-2021-84
+  topic: ct1-transfer-function
+  sources: [{code: ESE-2021, q: "84", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In minimum phase transfer function, the transfer functions have
+  options:
+    - {label: A, md: "neither poles nor zeros in the right-half s-plane.", correct: true}
+    - {label: B, md: "poles in right-half s-plane and zeros in left-half s-plane."}
+    - {label: C, md: "poles in left-half s-plane and zeros in right-half s-plane."}
+    - {label: D, md: "poles and zeros in the right-half s-plane."}
+  solution: |
+    **Idea used:** definition (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: ese-2022-111
+  topic: ct1-transfer-function
+  sources: [{code: ESE-2022, q: "111", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements for minimum and non-minimum phase systems:
+
+    1. Non-minimum phase systems have poles and/or zeros in the right half of the s-plane (RHP) of their transfer functions.
+    2. Minimum phase systems have no poles or zeros in the right half of the s-plane (RHP) of their transfer functions.
+    3. The modulus of the phase response for a non-minimum phase system is always larger than that for a system with minimum phase behaviour, though both may have the same amplitude response.
+
+    Which of the above statements are correct?
+  options:
+    - {label: A, md: "1 and 2 only"}
+    - {label: B, md: "2 and 3 only"}
+    - {label: C, md: "1 and 3 only"}
+    - {label: D, md: "1, 2 and 3", correct: true}
+  solution: |
+    **Idea used:** see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*.
+
+    1 and 2 are the definitions. 3 is the reason for the name: among all systems with the same magnitude response, the minimum-phase one has the **least** phase shift, so a non-minimum-phase system always has a larger phase (in size). Example: $\frac{1 - s}{1 + s}$ and $1$ have the same magnitude (1) but the first has phase $-2\tan^{-1}\omega$.
+
+    **Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+
+- key: ese-2026-26
+  topic: ct1-transfer-function
+  sources: [{code: ESE-2026, q: "26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What is the DC gain (zero frequency) for a system which has a transfer function of $G(s) = \dfrac{(s + 2)}{(s + 1)(s + 3)(s + 4)}$?
+  options:
+    - {label: A, md: "1/6", correct: true}
+    - {label: B, md: "2/3"}
+    - {label: C, md: "1/3"}
+    - {label: D, md: "1/2"}
+  solution: |
+    **Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*, which uses this function).
+
+    $G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{2}{12} = \dfrac16$.
+
+    **Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+
+- key: gate-2020-35
+  topic: ct1-transfer-function
+  sources: [{code: GATE-2020, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following options is correct for the system shown below?
+
+    ![Unity-sign negative feedback loop: R(s) to a summing point (+), then blocks 1/(s+1) and 1/s² in series to Y(s); Y(s) fed back through 20/(s+20) to the summing point (−)](fig:q-gate2020-35)
+  options:
+    - {label: A, md: "4th order and stable"}
+    - {label: B, md: "3rd order and stable"}
+    - {label: C, md: "4th order and unstable", correct: true}
+    - {label: D, md: "3rd order and unstable"}
+  solution: |
+    **Idea used:** closed-loop denominator from $1 + GH = 0$; quick stability test: every power of $s$ must be present (see *Transfer function, poles, zeros, order and type → Where the poles lie*).
+
+    ```example Working
+    :::given $G = \dfrac{1}{(s + 1)s^2}$, $H = \dfrac{20}{s + 20}$
+    :::find order and stability
+    :::step Characteristic equation. $\fx{1 + GH = 0}$
+    $(s + 1)s^2(s + 20) + 20 = 0$
+    :::step Multiply out.
+    $(s + 1)(s + 20) = s^2 + 21s + 20$
+    $s^2(s^2 + 21s + 20) = s^4 + 21s^3 + 20s^2$
+    $s^4 + 21s^3 + 20s^2 + 0\cdot s + 20 = 0$
+    :::step Order: highest power.
+    4
+    :::step The $s^1$ term is missing.
+    not stable
+    :::answer $\ans{\text{4th order and unstable}}$
+    ```
+
+    (Routh's table, Chapter 3, confirms two right-half poles.)
+
+    **Answer: (C).** *(Our solution; the official key is not in the dump yet.)*

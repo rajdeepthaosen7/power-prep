@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 190">
+<circle cx="90.0" cy="90.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="73.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="109.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="157.0" y="73.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="180.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<circle cx="270.0" cy="90.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="253.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="279.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="337.0" y="73.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="360.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<rect x="467.0" y="73.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="490.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₃</text>
+<polyline points="25.0,90.0 79.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="79.0,90.0 72.6,92.9 72.6,87.1" fill="currentColor"/>
+<text x="35.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<polyline points="101.0,90.0 157.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="157.0,90.0 150.6,92.9 150.6,87.1" fill="currentColor"/>
+<polyline points="203.0,90.0 259.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="259.0,90.0 252.6,92.9 252.6,87.1" fill="currentColor"/>
+<polyline points="281.0,90.0 337.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="337.0,90.0 330.6,92.9 330.6,87.1" fill="currentColor"/>
+<polyline points="383.0,90.0 467.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="467.0,90.0 460.6,92.9 460.6,87.1" fill="currentColor"/>
+<polyline points="513.0,90.0 610.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="610.0,90.0 603.6,92.9 603.6,87.1" fill="currentColor"/>
+<text x="605.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C(s)</text>
+<circle cx="570.0" cy="90.0" r="2.8" fill="currentColor"/>
+<rect x="397.0" y="18.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="420.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₂</text>
+<polyline points="570.0,90.0 570.0,35.0 443.0,35.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="443.0,35.0 449.4,32.1 449.4,37.9" fill="currentColor"/>
+<polyline points="397.0,35.0 270.0,35.0 270.0,79.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,79.0 267.1,72.6 272.9,72.6" fill="currentColor"/>
+<circle cx="425.0" cy="90.0" r="2.8" fill="currentColor"/>
+<rect x="237.0" y="133.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="260.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₁</text>
+<polyline points="425.0,90.0 425.0,150.0 283.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="283.0,150.0 289.4,147.1 289.4,152.9" fill="currentColor"/>
+<polyline points="237.0,150.0 90.0,150.0 90.0,101.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="90.0,101.0 92.9,107.4 87.1,107.4" fill="currentColor"/>
+</svg>

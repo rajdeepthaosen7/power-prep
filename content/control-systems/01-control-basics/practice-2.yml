@@ -1,0 +1,284 @@
+# Our own APSC-style questions, set 2: a second question on each concept, used in the MIXED mock (so it never repeats the FRESH mock).
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style. Shown only inside mock tests.
+
+- key: ct1-p-037
+  topic: ct1-control-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The main disadvantage of a closed-loop system compared with an open-loop system is
+  options:
+    - {label: A, md: "poor accuracy"}
+    - {label: B, md: "possibility of instability (oscillation)", correct: true}
+    - {label: C, md: "high sensitivity to disturbances"}
+    - {label: D, md: "small bandwidth"}
+  solution: |
+    **Idea used:** see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*. Feedback improves accuracy, disturbance rejection and bandwidth, but it can over-correct and oscillate.
+
+    **Answer: (B).**
+
+- key: ct1-p-038
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Laplace transform of $e^{-t}\sin 2t$ is
+  options:
+    - {label: A, md: '$\dfrac{2}{(s + 1)^2 + 4}$', correct: true}
+    - {label: B, md: '$\dfrac{s + 1}{(s + 1)^2 + 4}$'}
+    - {label: C, md: '$\dfrac{2}{s^2 + 4}$'}
+    - {label: D, md: '$\dfrac{2}{(s - 1)^2 + 4}$'}
+  solution: |
+    **Idea used:** $e^{-at}$ shifts $s$ to $s + a$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\sin 2t \to \frac{2}{s^2 + 4}$; with $e^{-t}$: $\frac{2}{(s + 1)^2 + 4}$. (B) is the damped cosine.
+
+    **Answer: (A).**
+
+- key: ct1-p-039
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The initial value $f(0^+)$ of the function whose Laplace transform is $F(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$ is
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "0.2"}
+    - {label: C, md: "4", correct: true}
+    - {label: D, md: "infinite"}
+  solution: |
+    **Idea used:** initial value theorem $f(0^+) = \lim_{s\to\infty} sF(s)$ (see *Laplace transform: the toolkit for control → Properties we need*). $sF(s) = \frac{4s^2 + s}{s^2 + 2s + 5} \to 4$ as $s \to \infty$ (ratio of the leading terms).
+
+    **Answer: (C).**
+
+- key: ct1-p-040
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The transfer function of a system is defined only when the system is
+  options:
+    - {label: A, md: "non-linear"}
+    - {label: B, md: "linear and time-invariant", correct: true}
+    - {label: C, md: "time-varying"}
+    - {label: D, md: "unstable"}
+  solution: |
+    **Idea used:** see *Transfer function, poles, zeros, order and type → The transfer function*. The Laplace method and $C = GR$ need linearity and constant coefficients. Unstable LTI systems also have transfer functions, so (D) is wrong as "only when".
+
+    **Answer: (B).**
+
+- key: ct1-p-041
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The closed-loop poles of a unity negative feedback system with $G(s) = \dfrac{6}{s(s + 5)}$ are
+  options:
+    - {label: A, md: '$0$ and $-5$'}
+    - {label: B, md: '$-2$ and $-3$', correct: true}
+    - {label: C, md: '$-1$ and $-6$'}
+    - {label: D, md: '$2$ and $3$'}
+  solution: |
+    **Idea used:** $1 + G = 0$ (see *Block diagram reduction → The three basic rules*). $s(s + 5) + 6 = s^2 + 5s + 6 = (s + 2)(s + 3)$. (A) are the open-loop poles.
+
+    **Answer: (B).**
+
+- key: ct1-p-042
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A system has poles at $s = \pm j3$ and no other poles. Its natural response is
+  options:
+    - {label: A, md: "a decaying exponential"}
+    - {label: B, md: "a growing oscillation"}
+    - {label: C, md: "a sustained oscillation at 3 rad/s", correct: true}
+    - {label: D, md: "a constant"}
+  solution: |
+    **Idea used:** poles on the $j\omega$ axis give $\sin 3t$ terms that neither grow nor die (see *Transfer function, poles, zeros, order and type → Worked example 4*). The system is marginally stable.
+
+    **Answer: (C).**
+
+- key: ct1-p-043
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two blocks $G_1 = \dfrac{1}{s + 1}$ and $G_2 = \dfrac{1}{s + 2}$ are in parallel, with their outputs added. The equivalent transfer function is
+  options:
+    - {label: A, md: '$\dfrac{1}{(s + 1)(s + 2)}$'}
+    - {label: B, md: '$\dfrac{2s + 3}{(s + 1)(s + 2)}$', correct: true}
+    - {label: C, md: '$\dfrac{2}{2s + 3}$'}
+    - {label: D, md: '$\dfrac{1}{2s + 3}$'}
+  solution: |
+    **Idea used:** parallel blocks add (see *Block diagram reduction → The three basic rules*). $\frac{1}{s + 1} + \frac{1}{s + 2} = \frac{(s + 2) + (s + 1)}{(s + 1)(s + 2)}$. (A) is the series product.
+
+    **Answer: (B).**
+
+- key: ct1-p-044
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A take-off point is moved from the input side of a block $G$ to its output side. The signal in the taken-off line must now pass through a block of
+  options:
+    - {label: A, md: '$G$'}
+    - {label: B, md: '$\dfrac1G$', correct: true}
+    - {label: C, md: '$-G$'}
+    - {label: D, md: "unity (no change needed)"}
+  solution: |
+    **Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move the taken-off signal has been multiplied by $G$; divide by $G$ to get the old signal back.
+
+    **Answer: (B).**
+
+- key: ct1-p-045
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    An inner loop with forward gain $\dfrac{1}{s}$ and negative feedback 2 is placed in series with a gain of 4, and the whole is closed with unity negative feedback. The overall transfer function is
+  options:
+    - {label: A, md: '$\dfrac{4}{s + 6}$', correct: true}
+    - {label: B, md: '$\dfrac{4}{s + 2}$'}
+    - {label: C, md: '$\dfrac{4}{s + 4}$'}
+    - {label: D, md: '$\dfrac{4}{s^2 + 2s + 4}$'}
+  solution: |
+    **Idea used:** close the inner loop first, then the outer one (see *Block diagram reduction → usual order of work*).
+
+    ```example Working
+    :::given inner: $\frac1s$ with feedback 2; then gain 4; outer unity feedback
+    :::find $C/R$
+    :::step Inner loop. $\fx{\frac{G}{1 + GH}}$
+    $\dfrac{1/s}{1 + 2/s} = \dfrac{1}{s + 2}$
+    :::step Series with 4.
+    $\dfrac{4}{s + 2}$
+    :::step Outer unity loop.
+    $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
+    :::answer $\ans{\dfrac{4}{s + 6}}$
+    ```
+
+    **Answer: (A).**
+
+- key: ct1-p-046
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In a signal flow graph, two forward paths have gains $P_1 = 2$ and $P_2 = 3$, and there is a single loop of gain $-4$ that touches both paths. The transfer function is
+  options:
+    - {label: A, md: "1", correct: true}
+    - {label: B, md: "5/3"}
+    - {label: C, md: "−5/3"}
+    - {label: D, md: "5"}
+  solution: |
+    **Idea used:** Mason with two paths (see *Signal flow graphs and Mason's gain formula*). $\Delta = 1 - (-4) = 5$; $\Delta_1 = \Delta_2 = 1$; $T = \frac{2 + 3}{5} = 1$. (C) puts the loop in with the wrong sign.
+
+    **Answer: (A).**
+
+- key: ct1-p-047
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In Mason's gain formula, $\Delta_k$ is obtained from $\Delta$ by
+  options:
+    - {label: A, md: "removing the loops that touch the k-th forward path", correct: true}
+    - {label: B, md: "keeping only the loops that touch the k-th forward path"}
+    - {label: C, md: "removing all non-touching loop pairs"}
+    - {label: D, md: "multiplying by the k-th path gain"}
+  solution: |
+    **Idea used:** see *Signal flow graphs and Mason's gain formula → Mason's gain formula*. $\Delta_k$ is the determinant of the part of the graph that does not touch path $k$; if every loop touches it, $\Delta_k = 1$.
+
+    **Answer: (A).**
+
+- key: ct1-p-048
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An amplifier of gain 1000 is used with negative feedback $H = 0.009$. If the amplifier gain falls by 20 %, the overall gain falls by about
+  options:
+    - {label: A, md: "20 %"}
+    - {label: B, md: "10 %"}
+    - {label: C, md: "2 %", correct: true}
+    - {label: D, md: "0.2 %"}
+  solution: |
+    **Idea used:** sensitivity $\frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 0.1$; $0.1 \times 20\% = 2\%$.
+
+    **Answer: (C).**
+
+- key: ct1-p-049
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The sensitivity of an open-loop system to changes in its forward transfer function $G$ is
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "1", correct: true}
+    - {label: C, md: '$\dfrac{1}{1 + G}$'}
+    - {label: D, md: "infinite"}
+  solution: |
+    **Idea used:** $T = G$, so a $x$ % change in $G$ is a $x$ % change in $T$ (see *Effects of feedback → Sensitivity*).
+
+    **Answer: (B).**
+
+- key: ct1-p-050
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the force–current analogy, mass is analogous to
+  options:
+    - {label: A, md: "inductance"}
+    - {label: B, md: "capacitance", correct: true}
+    - {label: C, md: "resistance"}
+    - {label: D, md: "conductance"}
+  solution: |
+    **Idea used:** F–I table (see *Mechanical systems and electrical analogies*): $M \to C$, $B \to 1/R$, $K \to 1/L$.
+
+    **Answer: (B).**
+
+- key: ct1-p-051
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A mechanical system has $M = 4$ kg, $B = 6$ N·s/m and $K = 2$ N/m. In the force–voltage analogy, the equivalent capacitance is
+  options:
+    - {label: A, md: "2 F"}
+    - {label: B, md: "0.5 F", correct: true}
+    - {label: C, md: "0.25 F"}
+    - {label: D, md: "6 F"}
+  solution: |
+    **Idea used:** $K \to 1/C$ in F–V (see *Mechanical systems and electrical analogies → Worked example 1*). $1/C = 2$, $C = 0.5$ F.
+
+    **Answer: (B).**

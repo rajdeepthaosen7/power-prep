@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 150">
+<rect x="115.0" y="38.0" width="50.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<circle cx="240.0" cy="55.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="223.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="249.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<rect x="315.0" y="38.0" width="50.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="340.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<circle cx="440.0" cy="55.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="423.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="449.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="45.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<polyline points="30.0,55.0 115.0,55.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="115.0,55.0 108.6,57.9 108.6,52.1" fill="currentColor"/>
+<polyline points="165.0,55.0 229.0,55.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="229.0,55.0 222.6,57.9 222.6,52.1" fill="currentColor"/>
+<polyline points="251.0,55.0 315.0,55.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="315.0,55.0 308.6,57.9 308.6,52.1" fill="currentColor"/>
+<polyline points="365.0,55.0 429.0,55.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="429.0,55.0 422.6,57.9 422.6,52.1" fill="currentColor"/>
+<polyline points="451.0,55.0 560.0,55.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="560.0,55.0 553.6,57.9 553.6,52.1" fill="currentColor"/>
+<text x="550.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C(s)</text>
+<circle cx="75.0" cy="55.0" r="2.8" fill="currentColor"/>
+<polyline points="75.0,55.0 75.0,120.0 440.0,120.0 440.0,66.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="440.0,66.0 442.9,72.4 437.1,72.4" fill="currentColor"/>
+<circle cx="240.0" cy="120.0" r="2.8" fill="currentColor"/>
+<polyline points="240.0,120.0 240.0,66.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="240.0,66.0 242.9,72.4 237.1,72.4" fill="currentColor"/>
+</svg>

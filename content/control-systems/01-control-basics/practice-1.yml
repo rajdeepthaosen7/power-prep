@@ -1,0 +1,678 @@
+# Our own APSC-style questions for the Chapter 1 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style (one-line facts and short textbook numericals). Shown only inside mock tests.
+
+- key: ct1-p-001
+  topic: ct1-control-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following is an open-loop control system?
+  options:
+    - {label: A, md: "Thermostat-controlled room heater"}
+    - {label: B, md: "Automatic voltage regulator of an alternator"}
+    - {label: C, md: "Electric toaster working on a timer", correct: true}
+    - {label: D, md: "Speed governor of a turbine"}
+  solution: |
+    **Idea used:** open loop = no measurement of the output (see *Control systems: open loop and closed loop*). The toaster does not check the colour of the bread; it switches off after a set time. The others measure the output (temperature, voltage, speed).
+
+    **Answer: (C).**
+
+- key: ct1-p-002
+  topic: ct1-control-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Compared with an open-loop system, a closed-loop system is
+  options:
+    - {label: A, md: "less accurate and less expensive"}
+    - {label: B, md: "more accurate but may become unstable", correct: true}
+    - {label: C, md: "always stable"}
+    - {label: D, md: "more sensitive to parameter changes"}
+  solution: |
+    **Idea used:** the comparison table (see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*). Feedback corrects errors (accurate, less sensitive) but can over-correct and oscillate.
+
+    **Answer: (B).**
+
+- key: ct1-p-003
+  topic: ct1-control-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A feedback control system whose output is a mechanical position that must follow a changing reference is called a
+  options:
+    - {label: A, md: "regulator"}
+    - {label: B, md: "servomechanism", correct: true}
+    - {label: C, md: "process controller"}
+    - {label: D, md: "open-loop system"}
+  solution: |
+    **Idea used:** see *Control systems: open loop and closed loop → Servomechanisms and regulators*. A regulator holds a constant output (AVR, governor).
+
+    **Answer: (B).**
+
+- key: ct1-p-004
+  topic: ct1-control-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a closed-loop control system, the signal that actuates the controller is the
+  options:
+    - {label: A, md: "reference input"}
+    - {label: B, md: "controlled output"}
+    - {label: C, md: "error (difference between reference and fed-back output)", correct: true}
+    - {label: D, md: "disturbance"}
+  solution: |
+    **Idea used:** $e(t) = r(t) - c(t)$ drives the controller (see *Control systems: open loop and closed loop*). That is what makes the system self-correcting.
+
+    **Answer: (C).**
+
+- key: ct1-p-005
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The Laplace transform of the unit ramp $t\,u(t)$ is
+  options:
+    - {label: A, md: '$\dfrac1s$'}
+    - {label: B, md: '$\dfrac{1}{s^2}$', correct: true}
+    - {label: C, md: '$s$'}
+    - {label: D, md: '$1$'}
+  solution: |
+    **Idea used:** standard pairs (see *Laplace transform: the toolkit for control → Standard pairs*). $\delta \to 1$, $u \to 1/s$, $t \to 1/s^2$.
+
+    **Answer: (B).**
+
+- key: ct1-p-006
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The Laplace transform of $e^{-3t}$ is
+  options:
+    - {label: A, md: '$\dfrac{1}{s - 3}$'}
+    - {label: B, md: '$\dfrac{1}{s + 3}$', correct: true}
+    - {label: C, md: '$\dfrac{3}{s}$'}
+    - {label: D, md: '$\dfrac{s}{s + 3}$'}
+  solution: |
+    **Idea used:** $e^{-at} \to \dfrac{1}{s + a}$ (see *Laplace transform: the toolkit for control → Standard pairs*). With $a = 3$: $\frac{1}{s + 3}$.
+
+    **Answer: (B).**
+
+- key: ct1-p-007
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Laplace transform of $\cos 4t$ is
+  options:
+    - {label: A, md: '$\dfrac{4}{s^2 + 16}$'}
+    - {label: B, md: '$\dfrac{s}{s^2 + 16}$', correct: true}
+    - {label: C, md: '$\dfrac{s}{s^2 + 4}$'}
+    - {label: D, md: '$\dfrac{s}{s^2 - 16}$'}
+  solution: |
+    **Idea used:** $\cos\omega t \to \dfrac{s}{s^2 + \omega^2}$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\omega^2 = 16$. (A) is $\sin 4t$.
+
+    **Answer: (B).**
+
+- key: ct1-p-008
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    If $Y(s) = \dfrac{10}{s(s + 5)}$, the final value of $y(t)$ is
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "2", correct: true}
+    - {label: C, md: "5"}
+    - {label: D, md: "10"}
+  solution: |
+    **Idea used:** final value theorem $y(\infty) = \lim_{s \to 0} sY(s)$ (see *Laplace transform: the toolkit for control → Properties we need*).
+
+    $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left half, so $y$ does settle.)
+
+    **Answer: (B).**
+
+- key: ct1-p-009
+  topic: ct1-laplace-toolkit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a block diagram, a block with transfer function $\dfrac1s$ represents
+  options:
+    - {label: A, md: "a differentiator"}
+    - {label: B, md: "an integrator", correct: true}
+    - {label: C, md: "a pure delay"}
+    - {label: D, md: "a constant gain"}
+  solution: |
+    **Idea used:** integration in time ↔ division by $s$ (see *Laplace transform: the toolkit for control → Properties we need*, item 3). A differentiator is $s$; a delay is $e^{-sT}$.
+
+    **Answer: (B).**
+
+- key: ct1-p-010
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The transfer function of a system is the Laplace transform of its
+  options:
+    - {label: A, md: "step response"}
+    - {label: B, md: "ramp response"}
+    - {label: C, md: "impulse response", correct: true}
+    - {label: D, md: "sinusoidal response"}
+  solution: |
+    **Idea used:** for $r = \delta(t)$, $R(s) = 1$, so $C(s) = G(s)$ (see *Transfer function, poles, zeros, order and type → The transfer function*).
+
+    **Answer: (C).**
+
+- key: ct1-p-011
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The type and order of $G(s)H(s) = \dfrac{5(s + 3)}{s(s + 1)(s + 4)}$ are respectively
+  options:
+    - {label: A, md: "type 1, order 3", correct: true}
+    - {label: B, md: "type 3, order 1"}
+    - {label: C, md: "type 1, order 1"}
+    - {label: D, md: "type 0, order 3"}
+  solution: |
+    **Idea used:** type = poles at the origin; order = total poles (see *Transfer function, poles, zeros, order and type → Worked example 3*). One pole at 0 (type 1); three poles in all (order 3).
+
+    **Answer: (A).**
+
+- key: ct1-p-012
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The transfer function of the system $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 3x$ (zero initial conditions) is
+  options:
+    - {label: A, md: '$\dfrac{3}{(s + 2)(s + 3)}$', correct: true}
+    - {label: B, md: '$\dfrac{3}{(s - 2)(s - 3)}$'}
+    - {label: C, md: '$\dfrac{1}{(s + 2)(s + 3)}$'}
+    - {label: D, md: '$\dfrac{3s}{(s + 2)(s + 3)}$'}
+  solution: |
+    **Idea used:** $d/dt \to s$ (see *Transfer function, poles, zeros, order and type → Worked example 1*). $(s^2 + 5s + 6)Y = 3X$; $s^2 + 5s + 6 = (s + 2)(s + 3)$.
+
+    **Answer: (A).**
+
+- key: ct1-p-013
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A system initially at rest gives the output $y(t) = 2(1 - e^{-4t})$ for a unit step input. Its transfer function is
+  options:
+    - {label: A, md: '$\dfrac{2}{s + 4}$'}
+    - {label: B, md: '$\dfrac{8}{s + 4}$', correct: true}
+    - {label: C, md: '$\dfrac{8}{s(s + 4)}$'}
+    - {label: D, md: '$\dfrac{2}{s(s + 4)}$'}
+  solution: |
+    **Idea used:** $G = s \times Y(s)$ for a unit step (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+
+    ```example Working
+    :::given $y = 2 - 2e^{-4t}$
+    :::find $G(s)$
+    :::step Transform.
+    $Y = \dfrac2s - \dfrac{2}{s + 4} = \dfrac{2(s + 4) - 2s}{s(s + 4)} = \dfrac{8}{s(s + 4)}$
+    :::step Multiply by $s$.
+    $G = \dfrac{8}{s + 4}$
+    :::answer $\ans{G = \dfrac{8}{s + 4}}$
+    ```
+
+    **Check:** DC gain $G(0) = 8/4 = 2$, the final value of the step response. ✓ (C) is $Y(s)$.
+
+    **Answer: (B).**
+
+- key: ct1-p-014
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The poles and zero of $G(s) = \dfrac{s + 2}{s^2 + 4s + 3}$ are
+  options:
+    - {label: A, md: "poles −1, −3; zero −2", correct: true}
+    - {label: B, md: "poles 1, 3; zero 2"}
+    - {label: C, md: "poles −2; zeros −1, −3"}
+    - {label: D, md: "poles −1, −2; zero −3"}
+  solution: |
+    **Idea used:** poles = roots of the denominator; zeros = roots of the numerator (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type*). $s^2 + 4s + 3 = (s + 1)(s + 3)$.
+
+    **Answer: (A).**
+
+- key: ct1-p-015
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A system with characteristic equation $s^3 + 2s^2 + 5 = 0$ is
+  options:
+    - {label: A, md: "stable"}
+    - {label: B, md: "not stable", correct: true}
+    - {label: C, md: "marginally stable with poles at the origin"}
+    - {label: D, md: "stable only for positive inputs"}
+  solution: |
+    **Idea used:** quick test: every power of $s$ must be present with the same sign (see *Transfer function, poles, zeros, order and type → Where the poles lie*). The $s^1$ term is missing, so the system cannot be stable.
+
+    **Answer: (B).**
+
+- key: ct1-p-016
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The transfer function $\dfrac{s - 3}{(s + 1)(s + 5)}$ represents a system that is
+  options:
+    - {label: A, md: "unstable and minimum phase"}
+    - {label: B, md: "stable and minimum phase"}
+    - {label: C, md: "stable and non-minimum phase", correct: true}
+    - {label: D, md: "unstable and non-minimum phase"}
+  solution: |
+    **Idea used:** stability from poles; minimum phase needs no right-half zeros either (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*). Poles $-1$, $-5$: stable. Zero $+3$: non-minimum phase.
+
+    **Answer: (C).**
+
+- key: ct1-p-017
+  topic: ct1-transfer-function
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The DC gain of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2", correct: true}
+    - {label: C, md: "6"}
+    - {label: D, md: "12"}
+  solution: |
+    **Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*). $12/(2 \times 3) = 2$.
+
+    **Answer: (B).**
+
+- key: ct1-p-018
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Two blocks $G_1 = \dfrac{2}{s + 1}$ and $G_2 = \dfrac{3}{s}$ are connected in cascade. The overall transfer function is
+  options:
+    - {label: A, md: '$\dfrac{6}{s(s + 1)}$', correct: true}
+    - {label: B, md: '$\dfrac{5s + 3}{s(s + 1)}$'}
+    - {label: C, md: '$\dfrac{6}{2s + 1}$'}
+    - {label: D, md: '$\dfrac{2}{3s(s + 1)}$'}
+  solution: |
+    **Idea used:** series blocks multiply (see *Block diagram reduction → The three basic rules*). $\frac{2}{s + 1} \times \frac3s = \frac{6}{s(s + 1)}$. (B) is the parallel sum.
+
+    **Answer: (A).**
+
+- key: ct1-p-019
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A unity negative feedback system has forward transfer function $G(s) = \dfrac{4}{s(s + 2)}$. The closed-loop transfer function is
+  options:
+    - {label: A, md: '$\dfrac{4}{s^2 + 2s + 4}$', correct: true}
+    - {label: B, md: '$\dfrac{4}{s^2 + 2s}$'}
+    - {label: C, md: '$\dfrac{4}{s^2 + 2s - 4}$'}
+    - {label: D, md: '$\dfrac{s^2 + 2s}{s^2 + 2s + 4}$'}
+  solution: |
+    **Idea used:** $\frac{G}{1 + G}$ for unity feedback (see *Block diagram reduction → The three basic rules*).
+
+    $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$: $\dfrac{4}{s^2 + 2s + 4}$. (C) is positive feedback; (D) is the error $E/R$.
+
+    **Answer: (A).**
+
+- key: ct1-p-020
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A summing point is moved from the output side of a block $G$ to its input side. To keep the signals unchanged, the other input of the summing point must be passed through a block of
+  options:
+    - {label: A, md: '$G$'}
+    - {label: B, md: '$\dfrac1G$', correct: true}
+    - {label: C, md: '$1 + G$'}
+    - {label: D, md: '$G^2$'}
+  solution: |
+    **Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move, the other input will also pass through $G$, so it must first be divided by $G$.
+
+    **Answer: (B).**
+
+- key: ct1-p-021
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For a negative feedback system with forward path $G$ and feedback path $H$, the ratio of error to input $E(s)/R(s)$ is
+  options:
+    - {label: A, md: '$\dfrac{G}{1 + GH}$'}
+    - {label: B, md: '$\dfrac{1}{1 + GH}$', correct: true}
+    - {label: C, md: '$\dfrac{H}{1 + GH}$'}
+    - {label: D, md: '$\dfrac{GH}{1 + GH}$'}
+  solution: |
+    **Idea used:** see *Block diagram reduction → Worked example 1*. $E = R - HGE$, so $E/R = 1/(1 + GH)$.
+
+    **Answer: (B).**
+
+- key: ct1-p-022
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A positive feedback loop has forward gain $G = 5$ and feedback gain $H = 0.1$. The closed-loop gain is
+  options:
+    - {label: A, md: "3.33"}
+    - {label: B, md: "10", correct: true}
+    - {label: C, md: "5.5"}
+    - {label: D, md: "2.5"}
+  solution: |
+    **Idea used:** positive feedback: $\frac{G}{1 - GH}$ (see *Block diagram reduction → The three basic rules*). $GH = 0.5$; $\frac{5}{1 - 0.5} = 10$. (A) is negative feedback, $5/1.5$.
+
+    **Answer: (B).**
+
+- key: ct1-p-023
+  topic: ct1-block-diagrams
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    In a unity negative feedback loop, the forward path is $G_1G_2$ and a disturbance $D$ enters between $G_1$ and $G_2$. The output due to $D$ alone ($R = 0$) is
+  options:
+    - {label: A, md: '$\dfrac{G_1G_2}{1 + G_1G_2}D$'}
+    - {label: B, md: '$\dfrac{G_2}{1 + G_1G_2}D$', correct: true}
+    - {label: C, md: '$\dfrac{G_1}{1 + G_1G_2}D$'}
+    - {label: D, md: '$G_2D$'}
+  solution: |
+    **Idea used:** superposition; the forward path from $D$ to $C$ is only $G_2$; the loop is still $G_1G_2$ (see *Block diagram reduction → Several inputs*). (D) is the no-feedback answer.
+
+    **Answer: (B).**
+
+- key: ct1-p-024
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a signal flow graph, the signal at a node is equal to
+  options:
+    - {label: A, md: "the product of all incoming signals"}
+    - {label: B, md: "the sum of all incoming signals", correct: true}
+    - {label: C, md: "the sum of all outgoing signals"}
+    - {label: D, md: "the largest incoming signal"}
+  solution: |
+    **Idea used:** definition of a node (see *Signal flow graphs and Mason's gain formula → A lighter drawing*). Outgoing branches do not affect a node's value.
+
+    **Answer: (B).**
+
+- key: ct1-p-025
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Two loops of a signal flow graph are called non-touching when they
+  options:
+    - {label: A, md: "have no common branch"}
+    - {label: B, md: "have no common node", correct: true}
+    - {label: C, md: "have equal gains"}
+    - {label: D, md: "are both negative feedback loops"}
+  solution: |
+    **Idea used:** see *Signal flow graphs and Mason's gain formula → watch-out box*. Sharing even one node makes two loops touch.
+
+    **Answer: (B).**
+
+- key: ct1-p-026
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A signal flow graph has one forward path of gain 10 and two loops of gains −2 and −3 that touch each other and the forward path. The transfer function is
+  options:
+    - {label: A, md: "10/6", correct: true}
+    - {label: B, md: "10/4"}
+    - {label: C, md: "10/12"}
+    - {label: D, md: "10/(−4)"}
+  solution: |
+    **Idea used:** Mason: $\Delta = 1 - (L_1 + L_2)$ (see *Signal flow graphs and Mason's gain formula → Mason's gain formula*). $\Delta = 1 - (-2 - 3) = 6$; $\Delta_1 = 1$; $T = 10/6$. (If the loops were non-touching, $+L_1L_2 = 6$ would be added, giving $10/12$, option C.)
+
+    **Answer: (A).**
+
+- key: ct1-p-027
+  topic: ct1-signal-flow-graphs
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    A signal flow graph has one forward path $P_1 = 12$ and two loops $L_1 = -1$ and $L_2 = -2$ that do not touch each other. Both touch the forward path. The transfer function is
+  options:
+    - {label: A, md: "4"}
+    - {label: B, md: "12/7"}
+    - {label: C, md: "2.4"}
+    - {label: D, md: "2", correct: true}
+  solution: |
+    **Idea used:** add the product of non-touching loop pairs (see *Signal flow graphs and Mason's gain formula → Worked example 3*).
+
+    ```example Working
+    :::given $L_1 = -1$, $L_2 = -2$, non-touching; $P_1 = 12$
+    :::find $T$
+    :::step Determinant. $\fx{\Delta = 1 - (L_1 + L_2) + L_1L_2}$
+    $1 - (-3) + (-1)(-2) = 1 + 3 + 2 = 6$
+    :::step Mason ($\Delta_1 = 1$).
+    $T = 12/6 = 2$
+    :::answer $\ans{T = 2}$
+    ```
+
+    (A) forgets the $L_1L_2$ term ($12/3$); (B) adds $1$ wrongly ($12/7$).
+
+    **Answer: (D).**
+
+- key: ct1-p-028
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Negative feedback in a control system
+  options:
+    - {label: A, md: "increases the overall gain"}
+    - {label: B, md: "increases the bandwidth", correct: true}
+    - {label: C, md: "increases sensitivity to parameter changes"}
+    - {label: D, md: "always makes the system unstable"}
+  solution: |
+    **Idea used:** see *Effects of feedback → What negative feedback buys*. Gain and sensitivity fall; bandwidth rises; stability may change either way.
+
+    **Answer: (B).**
+
+- key: ct1-p-029
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    For a closed-loop system with $G = 50$ and $H = 0.18$, the sensitivity of the overall gain to changes in $G$ is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "0.1", correct: true}
+    - {label: C, md: "0.18"}
+    - {label: D, md: "9"}
+  solution: |
+    **Idea used:** $S_G^T = \frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 1/10 = 0.1$. (1 is the open-loop value.)
+
+    **Answer: (B).**
+
+- key: ct1-p-030
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In a closed-loop system with high loop gain, the overall transfer function is most sensitive to changes in the
+  options:
+    - {label: A, md: "forward path elements"}
+    - {label: B, md: "feedback path elements", correct: true}
+    - {label: C, md: "reference input"}
+    - {label: D, md: "disturbance"}
+  solution: |
+    **Idea used:** $S_H^T \approx -1$ while $S_G^T = \frac{1}{1 + GH}$ is small (see *Effects of feedback → Sensitivity*). With large $GH$, $T \approx 1/H$: the feedback element sets the gain, so it must be accurate.
+
+    **Answer: (B).**
+
+- key: ct1-p-031
+  topic: ct1-feedback-effects
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    $G(s) = \dfrac{20}{s + 2}$ is placed in a unity negative feedback loop. The closed-loop pole is at
+  options:
+    - {label: A, md: '$s = -2$'}
+    - {label: B, md: '$s = -22$', correct: true}
+    - {label: C, md: '$s = -20$'}
+    - {label: D, md: '$s = -10$'}
+  solution: |
+    **Idea used:** feedback moves the pole left (faster) (see *Effects of feedback → Worked example 2*). $T = \frac{20}{s + 2 + 20} = \frac{20}{s + 22}$: pole at $-22$.
+
+    **Answer: (B).**
+
+- key: ct1-p-032
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the force–voltage analogy, mass is analogous to
+  options:
+    - {label: A, md: "capacitance"}
+    - {label: B, md: "inductance", correct: true}
+    - {label: C, md: "resistance"}
+    - {label: D, md: "conductance"}
+  solution: |
+    **Idea used:** analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). F–V: $M \to L$, $B \to R$, $K \to 1/C$. (In F–I, $M \to C$.)
+
+    **Answer: (B).**
+
+- key: ct1-p-033
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the force–current analogy, the spring constant $K$ is analogous to
+  options:
+    - {label: A, md: '$C$'}
+    - {label: B, md: '$\dfrac1L$', correct: true}
+    - {label: C, md: '$\dfrac1C$'}
+    - {label: D, md: '$R$'}
+  solution: |
+    **Idea used:** analogy table (see *Mechanical systems and electrical analogies*). F–I: $M \to C$, $B \to 1/R$, $K \to 1/L$. ($1/C$ is the F–V analogue.)
+
+    **Answer: (B).**
+
+- key: ct1-p-034
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the force–voltage analogy, the velocity of a mass is analogous to
+  options:
+    - {label: A, md: "voltage"}
+    - {label: B, md: "charge"}
+    - {label: C, md: "current", correct: true}
+    - {label: D, md: "flux linkage"}
+  solution: |
+    **Idea used:** displacement ↔ charge, so velocity (its rate of change) ↔ current (see *Mechanical systems and electrical analogies*).
+
+    **Answer: (C).**
+
+- key: ct1-p-035
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The transfer function $\dfrac{X(s)}{F(s)}$ of a mass–spring–damper with $M = 1$ kg, $B = 3$ N·s/m and $K = 2$ N/m is
+  options:
+    - {label: A, md: '$\dfrac{1}{s^2 + 3s + 2}$', correct: true}
+    - {label: B, md: '$\dfrac{1}{s^2 + 2s + 3}$'}
+    - {label: C, md: '$\dfrac{s}{s^2 + 3s + 2}$'}
+    - {label: D, md: '$s^2 + 3s + 2$'}
+  solution: |
+    **Idea used:** $\frac{X}{F} = \frac{1}{Ms^2 + Bs + K}$ (see *Mechanical systems and electrical analogies → Mechanical elements*). $1s^2 + 3s + 2$.
+
+    **Answer: (A).**
+
+- key: ct1-p-036
+  topic: ct1-analogous-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the electrical analogy of a liquid-level system, a storage tank corresponds to
+  options:
+    - {label: A, md: "a resistance"}
+    - {label: B, md: "a capacitance", correct: true}
+    - {label: C, md: "an inductance"}
+    - {label: D, md: "a voltage source"}
+  solution: |
+    **Idea used:** tanks store liquid as capacitors store charge (see *Mechanical systems and electrical analogies → Liquid-level and thermal systems*). Valves and pipes are resistances.
+
+    **Answer: (B).**
