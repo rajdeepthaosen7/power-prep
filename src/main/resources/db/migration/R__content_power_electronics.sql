@@ -1844,7 +1844,7 @@ BEGIN
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
 
-**Answer: (B).** *(Our solution; GATE 2012 key not in the dump.)*
+**Answer: (B).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The typical ratio of latching current to holding current in a 20 A thyristor is'), stem_md = 'The typical ratio of latching current to holding current in a 20 A thyristor is
@@ -1852,7 +1852,7 @@ BEGIN
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
 
-**Answer: (B).** *(Our solution; GATE 2012 key not in the dump.)*
+**Answer: (B).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

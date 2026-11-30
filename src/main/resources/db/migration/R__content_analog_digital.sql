@@ -1511,14 +1511,14 @@ BEGIN
     VALUES (subj, tid, 'NUMERICAL', 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are', 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
 ', '**Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
 
-**Answer: (A).** *(Our solution; GATE 2012 key not in the dump. APGCL 2023 Q79 copied this question word for word.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-7', 'PYQ') RETURNING id INTO qid;
+**Answer: (A).** *(Official GATE 2012 key. APGCL 2023 Q79 copied this question word for word.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are'), stem_md = 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
 ', solution_md = '**Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
 
-**Answer: (A).** *(Our solution; GATE 2012 key not in the dump. APGCL 2023 Q79 copied this question word for word.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (A).** *(Official GATE 2012 key. APGCL 2023 Q79 copied this question word for word.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '79', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

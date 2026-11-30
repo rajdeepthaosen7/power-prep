@@ -255,7 +255,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
   options:
@@ -266,7 +266,7 @@
   solution: |
     **Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
 
-    **Answer: (A).** *(Our solution; GATE 2012 key not in the dump. APGCL 2023 Q79 copied this question word for word.)*
+    **Answer: (A).** *(Official GATE 2012 key. APGCL 2023 Q79 copied this question word for word.)*
 
 - key: gate-2010-52
   topic: ad1-k-maps

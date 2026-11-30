@@ -2458,8 +2458,8 @@ $(50 - 10 + 40)/20 = 80/20 = 4$ V
 :::answer $\ans{4\ \text{V}}$
 ```
 
-**Answer: (A).** *(Our solution; GATE 2012 key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-12', 'PYQ') RETURNING id INTO qid;
+**Answer: (A).** *(Official GATE 2012 key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads'), stem_md = 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads
 
@@ -2480,8 +2480,8 @@ $(50 - 10 + 40)/20 = 80/20 = 4$ V
 :::answer $\ans{4\ \text{V}}$
 ```
 
-**Answer: (A).** *(Our solution; GATE 2012 key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (A).** *(Official GATE 2012 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
@@ -4049,7 +4049,7 @@ Sense check: 40 kΩ lies between 20 and 80 kΩ, so the reading must lie between 
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q37, word for word.
 
-**Answer: (D).** *(Our solution; GATE 2012 key not in the dump.)*
+**Answer: (D).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2012-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An analog voltmeter uses external multiplier settings. With a multiplier setting of 20 kΩ, it reads 440 V and with a multiplier setting of 80 kΩ, it reads...'), stem_md = 'An analog voltmeter uses external multiplier settings. With a multiplier setting of 20 kΩ, it reads 440 V and with a multiplier setting of 80 kΩ, it reads 352 V. For a multiplier setting of 40 kΩ, the voltmeter reads
@@ -4077,7 +4077,7 @@ Sense check: 40 kΩ lies between 20 and 80 kΩ, so the reading must lie between 
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q37, word for word.
 
-**Answer: (D).** *(Our solution; GATE 2012 key not in the dump.)*
+**Answer: (D).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2012-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

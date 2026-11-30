@@ -3827,8 +3827,8 @@ BEGIN
 - **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
 - **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-44', 'PYQ') RETURNING id INTO qid;
+**Answer: (D).** *(Official GATE 2012 key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is'), stem_md = 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is
 ', solution_md = '**Idea used:** a weight tied to clock time makes a system time-varying; an integrator is unstable (see *Properties of systems → 4. Time invariance* and *5. Stability*).
@@ -3836,8 +3836,8 @@ BEGIN
 - **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
 - **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (D).** *(Official GATE 2012 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');

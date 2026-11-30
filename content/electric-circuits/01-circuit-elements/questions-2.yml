@@ -226,7 +226,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In the following figure, C₁ and C₂ are ideal capacitors. C₁ has been charged to 12 V before the ideal switch S is closed at t = 0. The current i(t) for all t is
 
@@ -246,7 +246,7 @@
 
     So $i(t) = q\,\delta(t)$: an impulse. (Option C would be correct only if there were a resistance in the loop.)
 
-    **Answer: (D) an impulse function.**
+    **Answer: (D) an impulse function.** *(Official GATE 2012 key.)*
 
 - key: apgcl-2023-2
   topic: ec1-capacitor

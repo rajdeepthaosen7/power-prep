@@ -145,7 +145,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads
 
@@ -172,7 +172,7 @@
     :::answer $\ans{4\ \text{V}}$
     ```
 
-    **Answer: (A).** *(Our solution; GATE 2012 key not in the dump.)*
+    **Answer: (A).** *(Official GATE 2012 key.)*
 
 - key: gate-2013-14
   topic: me1-pmmc
@@ -955,7 +955,7 @@
 
     **Asked before (APSC):** APSC JE (PHE) 2025 Q37, word for word.
 
-    **Answer: (D).** *(Our solution; GATE 2012 key not in the dump.)*
+    **Answer: (D).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 
 - key: gate-2014-s2-q48
   topic: me1-range-extension

@@ -519,7 +519,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is
   options:
@@ -533,7 +533,7 @@
     - **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
     - **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
 
-    **Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+    **Answer: (D).** *(Official GATE 2012 key.)*
 
 - key: gate-2016-s1-q8
   topic: sg1-system-properties

@@ -7,7 +7,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 3
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If $V_A - V_B = 6$ V, then $V_C - V_D$ is
 
@@ -37,7 +37,7 @@
 
     **Without a calculator:** $6/2 = 3$; $3 + 2 = 5$; sign from the direction.
 
-    **Answer: (A) −5 V.**
+    **Answer: (A) −5 V.** *(Official GATE 2012 key.)*
 
 - key: gate-2014-s3-30
   topic: ec2-kirchhoffs-laws
