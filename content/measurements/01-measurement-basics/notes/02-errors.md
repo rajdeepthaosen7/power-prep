@@ -1,0 +1,139 @@
+## Types of error
+
+Every reading has some error. Errors are of three kinds.
+
+```definition
+- **Gross errors**: human mistakes. Reading the wrong scale, writing 31.5 as 35.1, wrong connection. Cure: care, and taking each reading more than once.
+- **Systematic errors**: errors that repeat in the same way every time. Three kinds:
+  - **Instrumental**: faults of the instrument itself (friction, a weak spring, wrong calibration, **loading**).
+  - **Environmental**: due to surroundings (temperature, humidity, stray magnetic and electric fields).
+  - **Observational**: due to the observer, for example **parallax** (looking at the pointer from a slant). A mirror behind the pointer removes parallax.
+- **Random errors**: small errors that remain after all the above are removed; their cause is not known and they change from reading to reading. Cure: take many readings and use statistics (mean, standard deviation).
+```
+
+## Guaranteed accuracy and limiting error
+
+Makers of analog meters state the accuracy as a **percentage of full-scale reading** (FSR). A 0–150 V meter "accurate to ±1 % of full scale" can be wrong by up to $1\% \times 150 = 1.5$ V **anywhere on its scale**. This fixed number of volts is the **limiting error** (guarantee error).
+
+```formula
+- Limiting error in units $= \pm(\text{\% accuracy}) \times (\text{full scale})$, the same at every reading.
+- Limiting error as a % of the reading $= \dfrac{\text{limiting error in units}}{\text{reading}} \times 100$.
+```
+
+```watchout
+The same 1.5 V is a small part of a big reading but a big part of a small reading. So **the percentage error rises as the reading falls**. That is why we choose a range in which the reading is near full scale (above about two-thirds of the scale).
+```
+
+```example Worked example 1: limiting error at a low reading
+A 0–150 V voltmeter has a guaranteed accuracy of 1 % of full-scale reading. It reads 75 V. Find the limiting error in percent.
+:::given range $\given{150}$ V, accuracy $\given{1\%}$ of full scale, reading $\given{75}$ V
+:::find percentage limiting error at 75 V
+:::step Error in volts. $\fx{\delta A = 1\% \times 150}$
+$0.01 \times 150 = 1.5$ V
+:::step As a part of the reading.
+$1.5/75 = 0.02$
+:::step In percent.
+$0.02 \times 100 = 2\%$
+:::answer $\ans{\pm 2\%}$
+Half scale gives double the percentage error. At 83 V it would be $1.5/83 \approx 1.8\%$.
+```
+
+```example Worked example 2: range of the reading
+A 0–300 V voltmeter has an error of ±2 % of full scale. The true voltage is 30 V. Between what values can the reading lie?
+:::given range $\given{300}$ V, $\given{\pm 2\%}$ of full scale, true $\given{30}$ V
+:::find range of the reading
+:::step Error in volts.
+$0.02 \times 300 = 6$ V
+:::step Lowest reading.
+$30 - 6 = 24$ V
+:::step Highest reading.
+$30 + 6 = 36$ V
+:::answer $\ans{24\ \text{V to}\ 36\ \text{V}}$
+That is ±20 % of the 30 V reading: a big range on a small reading, as the watch-out said.
+```
+
+## How errors combine (limiting errors)
+
+When a result is worked out from several measured quantities, their errors add up. "Limiting" means we assume the worst case: all errors push the same way.
+
+```formula
+- **Sum or difference** $y = x_1 \pm x_2$: add the errors **in units**: $\delta y = \delta x_1 + \delta x_2$.
+- **Product or quotient** $y = x_1x_2$ or $y = x_1/x_2$: add the **percentage** (relative) errors: $\dfrac{\delta y}{y} = \dfrac{\delta x_1}{x_1} + \dfrac{\delta x_2}{x_2}$.
+- **Power** $y = x^n$: relative error is $n$ times: $\dfrac{\delta y}{y} = n\dfrac{\delta x}{x}$.
+- Errors **always add** in the worst case, even when the formula divides or subtracts.
+```
+
+```example Worked example 3: power from V and I
+$V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$, and wattmeter reading $W = 555\ \text{W} \pm 2\%$. Power factor is worked out as $\cos\phi = W/(VI)$. Find the worst-case error in the power factor.
+:::given $V$: $\given{1\%}$, $I$: $\given{1\%}$, $W$: $\given{2\%}$
+:::find worst error of $W/(VI)$
+:::step It is a product and quotient, so add the percentages.
+$2\% + 1\% + 1\%$
+:::step Total.
+$4\%$
+:::answer $\ans{\pm 4.0\%}$
+Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add.
+```
+
+### Resistors in parallel: a special case
+
+For $R = \dfrac{R_1R_2}{R_1 + R_2}$, $R_1$ appears on top and bottom, so the simple "add percentages" rule overstates the error. The true worst case is found by putting the extreme values:
+
+- smallest $R$ comes from both resistors at their smallest values;
+- largest $R$ comes from both at their largest values.
+
+```remember
+- If both resistors have the **same** percentage tolerance, the parallel (and the series) combination has the **same** percentage tolerance. Two 1 % resistors in parallel give a 1 % result.
+- If the tolerances differ, the result lies between them, nearer the tolerance of the **smaller** resistor (it carries more current, it decides more).
+```
+
+```example Worked example 4: 100 Ω and 900 Ω in parallel, each ±5 %
+:::given $\given{R_1 = 100\ \Omega}$, $\given{R_2 = 900\ \Omega}$, each $\given{\pm 5\%}$
+:::find maximum % error of the parallel value
+:::step Nominal value.
+$\dfrac{100 \times 900}{100 + 900} = \dfrac{90\,000}{1000} = 90\ \Omega$
+:::step Largest values.
+$R_1 = 105$, $R_2 = 945$
+:::step Largest parallel value.
+$\dfrac{105 \times 945}{105 + 945} = \dfrac{99\,225}{1050} = 94.5\ \Omega$
+:::step Change.
+$94.5 - 90 = 4.5\ \Omega$
+:::step As a percentage.
+$4.5/90 \times 100 = 5\%$
+:::answer $\ans{5\%}$
+Both are 5 %, so the result is 5 %: the rule in the box.
+```
+
+## Statistics of random errors
+
+When many readings $x_1, x_2, \dots, x_n$ are taken:
+
+```formula
+- **Arithmetic mean** $\bar x = \dfrac{x_1 + x_2 + \dots + x_n}{n}$: the best estimate of the true value.
+- **Deviation** of a reading $d_i = x_i - \bar x$ (the deviations add up to zero).
+- **Standard deviation** $\sigma = \sqrt{\dfrac{\sum d_i^2}{n - 1}}$ (for a small number of readings; $n$ in place of $n - 1$ for a very large number). **Variance** $= \sigma^2$.
+- **Probable error** $= 0.6745\,\sigma$ (half the readings lie within it).
+- When independent errors combine **as standard deviations** (not worst case), they add as squares: for $y = f(x_1, x_2)$, $\sigma_y = \sqrt{\left(\dfrac{\partial y}{\partial x_1}\sigma_1\right)^2 + \left(\dfrac{\partial y}{\partial x_2}\sigma_2\right)^2}$. For a plain sum, $\sigma_y = \sqrt{\sigma_1^2 + \sigma_2^2}$.
+```
+
+```example Worked example 5: currents with standard deviations
+Three parallel branches carry $50 \pm 2$ A, $100 \pm 3$ A and $200 \pm 5$ A, the errors being standard deviations. Find the total current.
+:::given $\sigma$: $\given{2}$, $\given{3}$, $\given{5}$ A
+:::find total and its standard deviation
+:::step Total current.
+$50 + 100 + 200 = 350$ A
+:::step Squares of the deviations.
+$2^2 + 3^2 + 5^2 = 4 + 9 + 25 = 38$
+:::step Square root ($6^2 = 36$, $6.2^2 = 38.4$).
+$\sqrt{38} \approx 6.16$
+:::answer $\ans{350 \pm 6.16\ \text{A}}$
+Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
+```
+
+## Summary of this topic
+
+- Gross (human), systematic (instrumental, environmental, observational), random (statistics).
+- Limiting error is fixed in volts or amperes ($\%$ × full scale); its percentage grows as the reading falls.
+- Sum/difference: add units; product/quotient: add percentages; power $n$: $n$ times.
+- Same % tolerance in parallel or series gives the same %.
+- Standard deviations add as squares; worst-case errors add directly.

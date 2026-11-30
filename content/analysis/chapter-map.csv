@@ -174,18 +174,18 @@ Measurements: DC potentiometer,no,APDCL,1,DC potentiometer,GATE-EE 1992,Same que
 Measurements: DC potentiometer,no,APGCL,68,DC potentiometer,GATE-EE 1994,Same question,2,
 Measurements: Energy meter constant (rev/kWh),no,AEGCL,59,Energy meter constant (rev/kWh),GATE-EE 2016 Set-2 Q54,"Same question, numbers changed",2,
 Measurements: Energy meter constant (rev/kWh),no,APDCL,3,Energy meter constant (rev/kWh),GATE-EE 2016 Set-2 Q54,"Same question, numbers changed",2,
-Measurements: Errors / tolerance,no,AEGCL,55,Errors / tolerance,LPSC ISRO Technical Assistant Electronics 2020,Same question,,
-Measurements: Errors / tolerance,no,APGCL,64,Errors / tolerance,GATE-EE 2001,Same question,2,
-Measurements: Instrument types (MI / PMMC / dynamometer / thermocouple),no,AEGCL,57,Instrument types (MI / PMMC / dynamometer / thermocouple),,Not traced,,
-Measurements: Instrument types (MI / PMMC / dynamometer / thermocouple),no,APDCL,97,Instrument types (MI / PMMC / dynamometer / thermocouple),Question bank (testbook),Same idea,,
-Measurements: Instrument types (MI / PMMC / dynamometer / thermocouple),no,APDCL,99,Instrument types (MI / PMMC / dynamometer / thermocouple),DSSSB JE (ME) 2019,Same question,,
-Measurements: Instrument types (MI / PMMC / dynamometer / thermocouple),no,APGCL,65,Instrument types (MI / PMMC / dynamometer / thermocouple),GATE-EE 1994,Same question,1,
-Measurements: Instrument types (MI / PMMC / dynamometer / thermocouple),no,APGCL,67,Instrument types (MI / PMMC / dynamometer / thermocouple),GATE-EE 2004,Same question,2,
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,AEGCL,55,Errors / tolerance,LPSC ISRO Technical Assistant Electronics 2020,Same question,,aegcl-2023-55
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APGCL,64,Errors / tolerance,GATE-EE 2001,Same question,2,gate-2001-2-18
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,AEGCL,57,Instrument types (MI / PMMC / dynamometer / thermocouple),,Not traced,,aegcl-2023-57
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APDCL,97,Instrument types (MI / PMMC / dynamometer / thermocouple),Question bank (testbook),Same idea,,apdcl-2023-97
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APDCL,99,Instrument types (MI / PMMC / dynamometer / thermocouple),DSSSB JE (ME) 2019,Same question,,apdcl-2023-99
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APGCL,65,Instrument types (MI / PMMC / dynamometer / thermocouple),GATE-EE 1994,Same question,1,gate-1994-1-14
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APGCL,67,Instrument types (MI / PMMC / dynamometer / thermocouple),GATE-EE 2004,Same question,2,gate-2004-79
 Measurements: Power measurement - Blondel / two-wattmeter,no,AEGCL,58,Power measurement - Blondel / two-wattmeter,GATE-EE 2018 Q5,Same question,1,
 Measurements: Power measurement - Blondel / two-wattmeter,no,APGCL,55,Power measurement - Blondel / two-wattmeter,GATE-EE 2001,Same question,1,
 Measurements: Power measurement - Blondel / two-wattmeter,no,APGCL,69,Power measurement - Blondel / two-wattmeter,GATE-EE 2014 Set-1 Q19,Same question,1,
-Measurements: Range extension - shunt / multiplier,no,AEGCL,54,Range extension - shunt / multiplier,GATE-EE 2010 Q9,Same question,1,
-Measurements: Range extension - shunt / multiplier,no,APGCL,70,Range extension - shunt / multiplier,GATE-EE 2005,Same question,2,
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,AEGCL,54,Range extension - shunt / multiplier,GATE-EE 2010 Q9,Same question,1,gate-2010-9
+"Measurements Ch1: Measurement basics, errors and indicating instruments",yes,APGCL,70,Range extension - shunt / multiplier,GATE-EE 2005,Same question,2,gate-2005-65
 Measurements: Transducers (strain gauge / LVDT),no,AEGCL,61,Transducers (strain gauge / LVDT),,Not traced,,
 Measurements: Transducers (strain gauge / LVDT),no,APGCL,66,Transducers (strain gauge / LVDT),GATE-EE 1993,Same question,1,
 Measurements: Wattmeter calibration - phantom loading,no,APDCL,2,Wattmeter calibration - phantom loading,Question bank (collegedunia; exam not named),Found in a question bank (exam not named),,

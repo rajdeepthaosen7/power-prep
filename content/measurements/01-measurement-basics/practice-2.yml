@@ -1,0 +1,505 @@
+# Our own APSC-style questions for the Chapter 1 MIXED mock (none of them is in the fresh mock): every concept again.
+
+- key: me1-p-051
+  topic: me1-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Calibrating an instrument against a standard improves its
+  options:
+    - {label: A, md: "precision"}
+    - {label: B, md: "accuracy", correct: true}
+    - {label: C, md: "resolution"}
+    - {label: D, md: "threshold"}
+  solution: |
+    **Idea used:** calibration finds and removes the constant (systematic) error (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*). The spread of repeated readings (precision) and the smallest readable step (resolution) do not change.
+
+    **Answer: (B).**
+
+- key: me1-p-052
+  topic: me1-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The smallest input, increased slowly from zero, that produces a detectable output of an instrument is its
+  options:
+    - {label: A, md: "resolution"}
+    - {label: B, md: "threshold", correct: true}
+    - {label: C, md: "dead zone"}
+    - {label: D, md: "sensitivity"}
+  solution: |
+    **Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. "From zero" is the key word for threshold; resolution is the smallest change at any point of the scale.
+
+    **Answer: (B).**
+
+- key: me1-p-053
+  topic: me1-basics
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In India the primary standards of electrical units are kept at
+  options:
+    - {label: A, md: "every calibration laboratory"}
+    - {label: B, md: "the National Physical Laboratory, New Delhi", correct: true}
+    - {label: C, md: "the State Electricity Boards"}
+    - {label: D, md: "the instrument makers' factories"}
+  solution: |
+    **Idea used:** the chain of standards (see *Measurement basics: accuracy, precision, sensitivity → Standards of measurement*). Calibration labs hold secondary standards; factories and labs use working standards.
+
+    **Answer: (B).**
+
+- key: me1-p-054
+  topic: me1-errors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Three readings of a length are 10, 12 and 14 cm. The standard deviation (using $n - 1$) is
+  options:
+    - {label: A, md: "1 cm"}
+    - {label: B, md: "1.63 cm"}
+    - {label: C, md: "2 cm", correct: true}
+    - {label: D, md: "4 cm"}
+  solution: |
+    **Idea used:** $\sigma = \sqrt{\sum d^2/(n - 1)}$ (see *Errors, limiting error and combination of errors → Statistics of random errors*).
+
+    ```example Working
+    :::given $\given{10, 12, 14}$ cm
+    :::find $\sigma$
+    :::step Mean.
+    $(10 + 12 + 14)/3 = 36/3 = 12$
+    :::step Deviations.
+    $-2, 0, +2$
+    :::step Squares and sum.
+    $4 + 0 + 4 = 8$
+    :::step Divide by $n - 1 = 2$.
+    $8/2 = 4$
+    :::step Root.
+    $\sqrt4 = 2$ cm
+    :::answer $\ans{\sigma = 2\ \text{cm}}$
+    ```
+
+    (B) divides by $n = 3$; (D) is the variance.
+
+    **Answer: (C).**
+
+- key: me1-p-055
+  topic: me1-errors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Power is calculated from $P = V^2/R$ with $V$ measured to ±1 % and $R$ known to ±2 %. The maximum error in $P$ is
+  options:
+    - {label: A, md: "±1 %"}
+    - {label: B, md: "±3 %"}
+    - {label: C, md: "±4 %", correct: true}
+    - {label: D, md: "±0 %"}
+  solution: |
+    **Idea used:** square doubles the % error; dividing by $R$ still adds its error (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+
+    ```example Working
+    :::given $V$: $\given{1\%}$, $R$: $\given{2\%}$
+    :::find % error of $V^2/R$
+    :::step $V^2$.
+    $2 \times 1\% = 2\%$
+    :::step Add $R$.
+    $2\% + 2\% = 4\%$
+    :::answer $\ans{\pm 4\%}$
+    ```
+
+    (D) wrongly lets the two cancel.
+
+    **Answer: (C).**
+
+- key: me1-p-056
+  topic: me1-errors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    An error caused by the loading effect of a voltmeter is classed as
+  options:
+    - {label: A, md: "a gross error"}
+    - {label: B, md: "a random error"}
+    - {label: C, md: "a systematic (instrumental) error", correct: true}
+    - {label: D, md: "an observational error"}
+  solution: |
+    **Idea used:** see *Errors, limiting error and combination of errors → Types of error*. Loading repeats the same way every time and comes from the instrument (its finite resistance).
+
+    **Answer: (C).**
+
+- key: me1-p-057
+  topic: me1-instrument-torques
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For quick and steady readings, the moving system of an indicating instrument is designed to be
+  options:
+    - {label: A, md: "heavily over-damped"}
+    - {label: B, md: "undamped"}
+    - {label: C, md: "slightly under-damped", correct: true}
+    - {label: D, md: "critically damped with no controlling torque"}
+  solution: |
+    **Idea used:** see *Indicating instruments: the three torques → Damping torque*. Slightly less than critical damping reaches the reading fastest with only a small overshoot; over-damping is sluggish; no damping swings for long.
+
+    **Answer: (C).**
+
+- key: me1-p-058
+  topic: me1-instrument-torques
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a spring-controlled instrument the controlling torque is proportional to
+  options:
+    - {label: A, md: '$\sin\theta$'}
+    - {label: B, md: '$\theta$', correct: true}
+    - {label: C, md: '$\theta^2$'}
+    - {label: D, md: '$\cos\theta$'}
+  solution: |
+    **Idea used:** $T_c = k\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*). $\sin\theta$ is gravity control.
+
+    **Answer: (B).**
+
+- key: me1-p-059
+  topic: me1-instrument-torques
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A high torque-to-weight ratio in an indicating instrument is desirable because it
+  options:
+    - {label: A, md: "increases the power consumption"}
+    - {label: B, md: "reduces the error due to friction", correct: true}
+    - {label: C, md: "makes the scale uniform"}
+    - {label: D, md: "removes the need for damping"}
+  solution: |
+    **Idea used:** friction is set by the weight of the moving system; a large operating torque makes it small in comparison (see *Indicating instruments: the three torques → Torque, weight and friction*).
+
+    **Answer: (B).**
+
+- key: me1-p-060
+  topic: me1-pmmc
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A half-wave rectified sine voltage of peak 31.4 V is applied to a PMMC voltmeter. It reads
+  options:
+    - {label: A, md: "10 V", correct: true}
+    - {label: B, md: "20 V"}
+    - {label: C, md: "15.7 V"}
+    - {label: D, md: "22.2 V"}
+  solution: |
+    **Idea used:** PMMC reads average; half-wave average $= V_m/\pi$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+
+    ```example Working
+    :::given $\given{V_m = 31.4}$ V, half wave
+    :::find average
+    :::step $V_m/\pi$.
+    $31.4/3.14 = 10$ V
+    :::answer $\ans{10\ \text{V}}$
+    ```
+
+    (B) is the full-wave average $2V_m/\pi$; (D) is the rms of the full sine.
+
+    **Answer: (A).**
+
+- key: me1-p-061
+  topic: me1-pmmc
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A full-wave rectifier-type voltmeter, calibrated for sine waves, is connected to a square wave of ±10 V. It reads
+  options:
+    - {label: A, md: "10 V"}
+    - {label: B, md: "11.1 V", correct: true}
+    - {label: C, md: "9 V"}
+    - {label: D, md: "7.07 V"}
+  solution: |
+    **Idea used:** the meter shows $1.11 \times$ (average of the rectified wave) (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+
+    ```example Working
+    :::given square wave $\given{\pm 10}$ V
+    :::find reading
+    :::step Rectified square wave is a steady 10 V: average.
+    $10$ V
+    :::step Scale factor for sine waves.
+    $1.11 \times 10 = 11.1$ V
+    :::answer $\ans{11.1\ \text{V (true rms is 10 V: an 11 \% form-factor error)}}$
+    ```
+
+    **Answer: (B).**
+
+- key: me1-p-062
+  topic: me1-pmmc
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The radial magnetic field in the air gap of a PMMC instrument is obtained with the help of
+  options:
+    - {label: A, md: "a fixed soft-iron cylindrical core between the pole pieces", correct: true}
+    - {label: B, md: "the control springs"}
+    - {label: C, md: "an aluminium former"}
+    - {label: D, md: "a manganin swamp resistance"}
+  solution: |
+    **Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*. The core and curved pole pieces make a uniform radial field, so the torque does not depend on the angle and the scale is uniform. The former is for damping.
+
+    **Answer: (A).**
+
+- key: me1-p-063
+  topic: me1-moving-iron
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A moving-iron voltmeter reads low at high frequencies mainly because
+  options:
+    - {label: A, md: "the coil's reactance rises with frequency", correct: true}
+    - {label: B, md: "the spring becomes stiffer"}
+    - {label: C, md: "hysteresis disappears"}
+    - {label: D, md: "the iron loses its magnetism"}
+  solution: |
+    **Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. The impedance rises, the current falls, the reading falls. A capacitor across part of the series resistance compensates.
+
+    **Answer: (A).**
+
+- key: me1-p-064
+  topic: me1-moving-iron
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A square wave that is +5 V for half of each period and −5 V for the other half is applied to a moving-iron voltmeter. It reads
+  options:
+    - {label: A, md: "0 V"}
+    - {label: B, md: "3.54 V"}
+    - {label: C, md: "5 V", correct: true}
+    - {label: D, md: "7.07 V"}
+  solution: |
+    **Idea used:** MI reads rms; $v^2 = 25$ at every instant (see *Moving-iron instruments → Reading of an MI meter: rms*). rms $= \sqrt{25} = 5$ V. (A) is the PMMC reading; (B) uses the sine factor.
+
+    **Answer: (C).**
+
+- key: me1-p-065
+  topic: me1-moving-iron
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The hysteresis error of a moving-iron instrument is reduced by making the iron of
+  options:
+    - {label: A, md: "cast iron"}
+    - {label: B, md: "nickel-iron alloy with a narrow hysteresis loop", correct: true}
+    - {label: C, md: "permanent-magnet steel"}
+    - {label: D, md: "copper"}
+  solution: |
+    **Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. A narrow loop means little leftover magnetism, so the readings going up and coming down agree.
+
+    **Answer: (B).**
+
+- key: me1-p-066
+  topic: me1-moving-iron
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A spring-controlled moving-iron ammeter reads 5 A at a deflection of 30°. Assuming $dL/d\theta$ is the same at both points, the current for a deflection of 120° is
+  options:
+    - {label: A, md: "20 A"}
+    - {label: B, md: "10 A", correct: true}
+    - {label: C, md: "7.07 A"}
+    - {label: D, md: "2.5 A"}
+  solution: |
+    **Idea used:** $\theta \propto I^2$ when $dL/d\theta$ is constant (see *Moving-iron instruments → Deflecting torque*).
+
+    ```example Working
+    :::given $\given{5}$ A at $\given{30°}$; new deflection $\given{120°}$
+    :::find current
+    :::step Deflection ratio.
+    $120/30 = 4$
+    :::step Current ratio is the square root.
+    $\sqrt4 = 2$
+    :::step New current.
+    $2 \times 5 = 10$ A
+    :::answer $\ans{10\ \text{A}}$
+    ```
+
+    (A) treats the scale as linear (true only for PMMC).
+
+    **Answer: (B).**
+
+- key: me1-p-067
+  topic: me1-dynamometer-others
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A thermocouple-type ammeter carries $i = 2 + 2\sqrt2\sin\omega t$ A. It reads about
+  options:
+    - {label: A, md: "2 A"}
+    - {label: B, md: "2.83 A", correct: true}
+    - {label: C, md: "4 A"}
+    - {label: D, md: "4.83 A"}
+  solution: |
+    **Idea used:** true rms (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+
+    ```example Working
+    :::given dc $\given{2}$ A, sine peak $\given{2\sqrt2}$ A
+    :::find rms
+    :::step Mean square.
+    $2^2 + (2\sqrt2)^2/2 = 4 + 4 = 8$
+    :::step Root.
+    $\sqrt8 = 2\sqrt2 \approx 2.83$ A
+    :::answer $\ans{\approx 2.83\ \text{A}}$
+    ```
+
+    (C) adds the dc and the sine's rms (2 + 2); rms values add as squares.
+
+    **Answer: (B).**
+
+- key: me1-p-068
+  topic: me1-dynamometer-others
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    When an electrodynamometer instrument is used as an ammeter, its deflection is proportional to
+  options:
+    - {label: A, md: "the average current"}
+    - {label: B, md: "the square of the rms current", correct: true}
+    - {label: C, md: "the peak current"}
+    - {label: D, md: "the reciprocal of the current"}
+  solution: |
+    **Idea used:** fixed and moving coils in series carry the same current: $\theta \propto I^2\,dM/d\theta$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*). So the scale reads rms and is non-uniform.
+
+    **Answer: (B).**
+
+- key: me1-p-069
+  topic: me1-range-extension
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A 0–1 mA meter of resistance 100 Ω is to be used as a 0–10 V voltmeter. The required series resistance is
+  options:
+    - {label: A, md: "10 kΩ"}
+    - {label: B, md: "9.9 kΩ", correct: true}
+    - {label: C, md: "1 kΩ"}
+    - {label: D, md: "99.9 kΩ"}
+  solution: |
+    **Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+
+    ```example Working
+    :::given $\given{1}$ mA, $\given{100\ \Omega}$, $\given{10}$ V
+    :::find $R_{se}$
+    :::step Total.
+    $10/0.001 = 10\,000\ \Omega$
+    :::step Minus meter.
+    $10\,000 - 100 = 9900\ \Omega$
+    :::answer $\ans{9.9\ \text{k}\Omega}$
+    ```
+
+    **Answer: (B).**
+
+- key: me1-p-070
+  topic: me1-range-extension
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A 0–1 mA meter of resistance 99 Ω is to read 0–100 mA. The shunt resistance is
+  options:
+    - {label: A, md: "0.99 Ω"}
+    - {label: B, md: "1 Ω", correct: true}
+    - {label: C, md: "0.1 Ω"}
+    - {label: D, md: "9.9 Ω"}
+  solution: |
+    **Idea used:** $R_{sh} = R_m/(m - 1)$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+
+    ```example Working
+    :::given $\given{R_m = 99\ \Omega}$, $\given{m = 100}$
+    :::find shunt
+    :::step Formula.
+    $99/(100 - 1) = 99/99 = 1\ \Omega$
+    :::answer $\ans{1\ \Omega}$
+    ```
+
+    (A) divides by $m$ instead of $m - 1$.
+
+    **Answer: (B).**
+
+- key: me1-p-071
+  topic: me1-range-extension
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    To keep the loading error small, an ammeter and a voltmeter should have respectively
+  options:
+    - {label: A, md: "high and low resistance"}
+    - {label: B, md: "low and high resistance", correct: true}
+    - {label: C, md: "low and low resistance"}
+    - {label: D, md: "high and high resistance"}
+  solution: |
+    **Idea used:** an ammeter goes in series (it should add almost no resistance); a voltmeter goes in parallel (it should take almost no current) (see *Shunts, multipliers, ohms per volt and loading → Loading effect of a voltmeter*).
+
+    **Answer: (B).**
+
+- key: me1-p-072
+  topic: me1-range-extension
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two 100 V voltmeters of 20 kΩ/V and 5 kΩ/V are connected in series. The largest dc voltage that can be measured without overloading either meter is
+  options:
+    - {label: A, md: "200 V"}
+    - {label: B, md: "125 V", correct: true}
+    - {label: C, md: "100 V"}
+    - {label: D, md: "150 V"}
+  solution: |
+    **Idea used:** they share by resistance; the bigger one reaches 100 V first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+
+    ```example Working
+    :::given $\given{20}$ and $\given{5}$ kΩ/V, both $\given{100}$ V range
+    :::find maximum total
+    :::step Resistances.
+    $2$ MΩ and $0.5$ MΩ
+    :::step The 2 MΩ meter takes $2/2.5 = 0.8$ of the total; set that to 100 V.
+    total $= 100/0.8 = 125$ V
+    :::step The other then reads.
+    $125 - 100 = 25$ V
+    :::answer $\ans{125\ \text{V}}$
+    ```
+
+    **Answer: (B).**

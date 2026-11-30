@@ -1,0 +1,63 @@
+# Measurements (subject slug: measurements) - chapter plan.
+# Order: basics of measurement and the indicating instruments first (they are used everywhere else), then bridges and
+# potentiometers, power and energy, instrument transformers, CRO and digital meters, transducers.
+# `topics` are new topics written for this portal (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to the chapter until it is rewritten.
+
+subject: measurements
+chapters:
+  - slug: measurement-basics
+    name: Measurement basics, errors and indicating instruments
+    sort: 1
+    description: Accuracy, precision, resolution, sensitivity and standards; types of error, limiting error and how errors combine; the three torques of an indicating instrument; PMMC, rectifier-type, moving-iron, dynamometer, thermocouple and electrostatic instruments; ammeter shunts, voltmeter multipliers, ohms per volt and loading.
+    dir: 01-measurement-basics
+    topics:
+      - {slug: me1-basics, name: "Measurement basics: accuracy, precision, sensitivity", note: 01-basics.md}
+      - {slug: me1-errors, name: "Errors, limiting error and combination of errors", note: 02-errors.md}
+      - {slug: me1-instrument-torques, name: "Indicating instruments: the three torques", note: 03-instrument-torques.md}
+      - {slug: me1-pmmc, name: "PMMC instrument and rectifier-type meters", note: 04-pmmc.md}
+      - {slug: me1-moving-iron, name: "Moving-iron instruments", note: 05-moving-iron.md}
+      - {slug: me1-dynamometer-others, name: "Dynamometer, thermocouple and electrostatic instruments", note: 06-dynamometer-others.md}
+      - {slug: me1-range-extension, name: "Shunts, multipliers, ohms per volt and loading", note: 07-range-extension.md}
+      - {slug: me1-chapter-summary, name: "Chapter 1 at a glance", note: 08-chapter-summary.md}
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [errors-tolerance-122, instrument-types-mi-pmmc-dynamometer-thermocouple-85, range-extension-shunt-multiplier-124]
+
+  - slug: bridges-potentiometers
+    name: Bridges and potentiometers
+    sort: 2
+    description: Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.
+    legacy_topics: [dc-bridges-wheatstone-sensitivity-272, wheatstone-bridge-balance-sensitivity-365, ac-bridge-balance-condition-5,
+                    ac-bridges-which-bridge-measures-what-4, capacitor-loss-tan-delta-230, dc-potentiometer-1]
+
+  - slug: power-energy
+    name: Measurement of power and energy
+    sort: 3
+    description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.
+    legacy_topics: [power-measurement-blondel-two-wattmeter-120, wattmeter-connections-errors-86, wattmeter-calibration-phantom-loading-2,
+                    three-voltmeter-method-238, energy-meter-constant-rev-kwh-3]
+
+  - slug: instrument-transformers
+    name: Instrument transformers
+    sort: 4
+    description: Current and potential transformers, ratio and phase angle errors, burden, why a CT secondary must never be opened.
+    legacy_topics: [instrument-transformers-ct-pt-271, instrument-transformers-ct-burden-319]
+
+  - slug: cro-digital
+    name: CRO and digital instruments
+    sort: 5
+    description: Cathode ray oscilloscope, time base and triggering, Lissajous figures, probes; digital voltmeters, resolution and counts, frequency and period counters.
+    legacy_topics: [cro-6, digital-meters-timer-counter-306]
+
+  - slug: transducers
+    name: Transducers
+    sort: 6
+    description: Strain gauge and gauge factor, LVDT, thermistor, thermocouple and RTD, transducer bridges.
+    legacy_topics: [transducers-strain-gauge-lvdt-123]
+
+# one-off re-tagging of questions left in the retired topics
+fixes:
+  # three moving-iron voltmeters on a capacitor and an inductor in series: a phasor-addition question, taught in Circuits
+  - {source: GATE-2013, q: "22", subject: electric-circuits, topic: ac-phasor-circuits-impedance-35}
+  # diode current uncertainty: needs the diode equation; kept in the errors topic, to be written with Analog Ch1
+  - {source: GATE-2020, q: "52", topic: me1-errors}

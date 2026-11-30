@@ -1,0 +1,1356 @@
+# Measurements Chapter 1 PYQs, part 2: PMMC and rectifier meters, moving iron, dynamometer and others, shunts and multipliers.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2004-79
+  topic: me1-pmmc
+  sources:
+    - {code: GATE-2004, q: "79", marks: 2, primary: true}
+    - {code: APGCL-2023, q: "67"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving coil of a meter has 100 turns, and a length and depth of 10 mm and 20 mm respectively. It is positioned in a uniform radial flux density of 200 mT. The coil carries a current of 50 mA. The torque on the coil is
+  options:
+    - {label: A, md: "200 μNm", correct: true}
+    - {label: B, md: "100 μNm"}
+    - {label: C, md: "1000 μNm"}
+    - {label: D, md: "1 μNm"}
+  solution: |
+    **Idea used:** $T_d = NBIA$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{N = 100}$, $\given{A = 10 \times 20\ \text{mm}^2}$, $\given{B = 0.2}$ T, $\given{I = 0.05}$ A
+    :::find torque
+    :::step Area.
+    $A = 10 \times 10^{-3} \times 20 \times 10^{-3} = 2 \times 10^{-4}\ \text{m}^2$
+    :::step $N \times B \times I$.
+    $100 \times 0.2 \times 0.05 = 1$
+    :::step $\times A$.
+    $1 \times 2 \times 10^{-4} = 200 \times 10^{-6}$ N m
+    :::answer $\ans{200\ \mu\text{N m}}$
+    ```
+
+    **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q67 copied this question; its options are 200, 100, 2 and 1 μN-m.)*
+
+- key: aegcl-2023-57
+  topic: me1-pmmc
+  sources: [{code: AEGCL-2023, q: "57"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading of MI type is 230 V, the reading of PMMC type is
+  options:
+    - {label: A, md: "230 V"}
+    - {label: B, md: "higher than MI type"}
+    - {label: C, md: "zero", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** a PMMC meter reads the average; a pure sine wave averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
+
+    The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 100 times a second and the pointer stays at **zero** (it may vibrate slightly).
+
+    **Answer: (C).** *(Our solution; APSC key not in the dump.)*
+
+- key: ese-2025-40
+  topic: me1-pmmc
+  sources: [{code: ESE-2025, q: "40", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The basic permanent magnet moving coil (PMMC) mechanism is often called
+  options:
+    - {label: A, md: "d'Arsonval movement", correct: true}
+    - {label: B, md: "G Arsonval movement"}
+    - {label: C, md: "current sensitivity"}
+    - {label: D, md: "voltage sensitivity"}
+  solution: |
+    **Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-38
+  topic: me1-pmmc
+  sources: [{code: ESE-2019, q: "38", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following materials is used for the swamping resistance of moving coil instruments?
+  options:
+    - {label: A, md: "Carbon"}
+    - {label: B, md: "Manganin", correct: true}
+    - {label: C, md: "Silver"}
+    - {label: D, md: "Brass"}
+  solution: |
+    **Idea used:** the swamping resistor must hardly change with temperature (see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*).
+
+    Manganin (copper–manganese–nickel) has an almost zero temperature coefficient of resistance.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-39
+  topic: me1-pmmc
+  sources: [{code: ESE-2019, q: "39", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a PMMC instrument, the swamping resistor is used to
+  options:
+    - {label: A, md: "Increase the damping of the instrument"}
+    - {label: B, md: "Reduce the current within safe limits"}
+    - {label: C, md: "Compensate for temperature variations", correct: true}
+    - {label: D, md: "Increase the full-scale sensitivity"}
+  solution: |
+    **Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+
+    A manganin resistor several times bigger than the copper coil, in series with it, makes the total resistance nearly independent of temperature.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q22, "A small swamping resistance is put in series with operating coil of a moving-coil ammeter in order to compensate for the effect of" (answer: temperature variation).
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2003-24
+  topic: me1-pmmc
+  sources: [{code: GATE-2003, q: "24", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
+  options:
+    - {label: A, md: "minimize the effect of temperature variation", correct: true}
+    - {label: B, md: "obtain large deflecting torque"}
+    - {label: C, md: "reduce the size of the meter"}
+    - {label: D, md: "minimize the effect of stray magnetic fields"}
+  solution: |
+    **Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+
+    In an ammeter the copper coil and the manganin shunt would share current differently as the coil warms up. The manganin swamp resistance in series with the coil keeps the coil branch's resistance (and so the sharing) nearly constant.
+
+    **Answer: (A).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: gate-2012-12
+  topic: me1-pmmc
+  sources: [{code: GATE-2012, q: "12", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads
+
+    ![A periodic waveform of period 20 ms: a ramp from 0 to 10 V between 0 and 10 ms, then −5 V from 10 to 12 ms, then +5 V from 12 to 20 ms](fig:q-gate2012-q12)
+  options:
+    - {label: A, md: "4 V", correct: true}
+    - {label: B, md: "5 V"}
+    - {label: C, md: "8 V"}
+    - {label: D, md: "10 V"}
+  solution: |
+    **Idea used:** a PMMC meter reads the average = area of one period ÷ period (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*, Worked example 2, which is this question).
+
+    ```example Working
+    :::given period $\given{20}$ ms
+    :::find average
+    :::step Ramp area (triangle).
+    $\tfrac12 \times 10 \times 10 = 50$ V ms
+    :::step −5 V for 2 ms.
+    $-10$ V ms
+    :::step +5 V for 8 ms.
+    $+40$ V ms
+    :::step Total ÷ period.
+    $(50 - 10 + 40)/20 = 80/20 = 4$ V
+    :::answer $\ans{4\ \text{V}}$
+    ```
+
+    **Answer: (A).** *(Our solution; GATE 2012 key not in the dump.)*
+
+- key: gate-2013-14
+  topic: me1-pmmc
+  sources: [{code: GATE-2013, q: "14", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The input impedance of the permanent magnet moving coil (PMMC) voltmeter is infinite. Assuming that the diode shown in the figure below is ideal, the reading of the voltmeter in Volts is
+
+    ![Source 14.14 sin(314t) V in series with 1 kΩ feeds a node; from that node to ground: an ideal diode (anode at the node, cathode to ground), a 100 kΩ resistor, and the PMMC voltmeter with its − terminal at the node and + terminal at ground](fig:q-gate2013-q14)
+  options:
+    - {label: A, md: "4.46", correct: true}
+    - {label: B, md: "3.15"}
+    - {label: C, md: "2.23"}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** the PMMC voltmeter reads the average of the voltage between its + and − terminals (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*). Half-wave average $= V_m/\pi$.
+
+    ```example Working
+    :::given source peak $\given{14.14}$ V, $\given{1\ \text{k}\Omega}$ series, $\given{100\ \text{k}\Omega}$ load, ideal diode from the node to ground
+    :::find average of $v_{+} - v_{-}$ = $-v_{node}$
+    :::step Positive half cycle: the diode conducts and holds the node at 0 V.
+    $v_{node} = 0$
+    :::step Negative half cycle: the diode is off; the 1 kΩ and 100 kΩ divide the source.
+    $v_{node} = 14.14\sin(314t) \times \dfrac{100}{101}$ (negative)
+    :::step Peak at the node in that half.
+    $14.14 \times 100/101 \approx 14.0$ V
+    :::step The meter sees $-v_{node}$: positive half-sine pulses of 14.0 V peak, every other half cycle. Average of half-wave pulses. $\fx{V_m/\pi}$
+    $14.0/3.1416 \approx 4.46$ V
+    :::answer $\ans{4.46\ \text{V}}$
+    ```
+
+    The meter's + terminal is at ground, so the negative half cycles give a positive reading: the answer is not 0.
+
+    **Answer: (A).** *(Our solution; GATE 2013 key not in the dump.)*
+
+- key: gate-2009-49
+  topic: me1-pmmc
+  sources: [{code: GATE-2009, q: "49", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An average-reading digital multimeter reads 10 V when fed with a triangular wave, symmetric about the time-axis. For the same input an rms-reading meter will read
+  options:
+    - {label: A, md: '$\dfrac{20}{\sqrt3}$', correct: true}
+    - {label: B, md: '$\dfrac{10}{\sqrt3}$'}
+    - {label: C, md: '$20\sqrt3$'}
+    - {label: D, md: '$10\sqrt3$'}
+  solution: |
+    **Idea used:** for a triangular wave, average (of the rectified wave) $= V_m/2$ and rms $= V_m/\sqrt3$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 4, which is this question).
+
+    ```example Working
+    :::given average reading $\given{10}$ V, triangular wave
+    :::find rms
+    :::step Average $= V_m/2$.
+    $V_m/2 = 10$
+    :::step Peak.
+    $V_m = 20$ V
+    :::step rms.
+    $20/\sqrt3$ V
+    :::answer $\ans{20/\sqrt3 \approx 11.5\ \text{V}}$
+    ```
+
+    The question (and its options) take "average-reading" to show the true average. A real average-reading meter scaled for sine waves would show $1.11 \times 10 = 11.1$ V instead, and the rms would then be $20/(1.11\sqrt3)$, which is not among the options.
+
+    **Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+
+- key: ese-2022-29
+  topic: me1-pmmc
+  sources: [{code: ESE-2022, q: "29", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A half-wave rectifier type a.c. voltmeter is fed with a 20 V r.m.s. signal. What is the equivalent d.c. output voltage?
+  options:
+    - {label: A, md: "6.4 V"}
+    - {label: B, md: "9 V", correct: true}
+    - {label: C, md: "12.8 V"}
+    - {label: D, md: "18 V"}
+  solution: |
+    **Idea used:** half-wave average $= 0.45 \times$ rms (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 3, which is this question).
+
+    ```example Working
+    :::given $\given{V_{rms} = 20}$ V
+    :::find average of the half-wave output
+    :::step Peak.
+    $\sqrt2 \times 20 = 28.28$ V
+    :::step Average $V_m/\pi$.
+    $28.28/3.1416 = 9.0$ V
+    :::answer $\ans{9\ \text{V}}$
+    ```
+
+    (D) is the full-wave value ($0.9 \times 20$).
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-78
+  topic: me1-pmmc
+  sources:
+    - {code: ESE-2024, q: "78", marks: 2, primary: true}
+    - {code: ESE-2026, q: "117", marks: 2}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The coil of a moving-coil voltmeter is 40 mm long and 30 mm wide, and has 100 turns on it. The control spring exerts a torque of $240 \times 10^{-6}$ N-m when the deflection is 100 divisions on full scale. If the flux density of the magnetic field in the air gap is 1.0 Wb/m², what is the value of the resistance that must be put in series with the coil to give one volt per division by neglecting the resistance of the voltmeter coil?
+  options:
+    - {label: A, md: "5 kΩ"}
+    - {label: B, md: "15 kΩ"}
+    - {label: C, md: "50 kΩ", correct: true}
+    - {label: D, md: "75 kΩ"}
+  solution: |
+    **Idea used:** at full scale $NBIA$ equals the spring torque; then a multiplier $R = V/I$ (see *PMMC instrument and rectifier-type meters → Deflecting torque* and *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+
+    ```example Working
+    :::given $\given{N = 100}$, $\given{A = 40 \times 30\ \text{mm}^2}$, $\given{B = 1}$ T, full-scale torque $\given{240 \times 10^{-6}}$ N m, 100 divisions at 1 V each
+    :::find series resistance
+    :::step Area.
+    $40 \times 10^{-3} \times 30 \times 10^{-3} = 1200 \times 10^{-6} = 1.2 \times 10^{-3}\ \text{m}^2$
+    :::step $NBA$.
+    $100 \times 1 \times 1.2 \times 10^{-3} = 0.12$
+    :::step Full-scale current. $\fx{I = T/(NBA)}$
+    $240 \times 10^{-6}/0.12 = 2 \times 10^{-3}$ A
+    :::step Full-scale voltage.
+    $100 \times 1 = 100$ V
+    :::step Resistance.
+    $100/(2 \times 10^{-3}) = 50\,000\ \Omega$
+    :::answer $\ans{50\ \text{k}\Omega}$
+    ```
+
+    ESE 2026 Q117 repeated this question with options $120 \times 10^3$, $50 \times 10^3$, $5 \times 10^3$ and $12 \times 10^3$ Ω (answer $50 \times 10^3$ Ω).
+
+    **Answer: (C).** *(Our solution; UPSC keys not in the dump.)*
+
+- key: apdcl-2023-97
+  topic: me1-moving-iron
+  sources: [{code: APDCL-2023, q: "97"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving-iron instrument can be used for
+  options:
+    - {label: A, md: "d.c. only"}
+    - {label: B, md: "a.c. only"}
+    - {label: C, md: "both d.c. and a.c.", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** $T_d \propto I^2$, so the deflection is the same way for either polarity (see *Moving-iron instruments → Deflecting torque*).
+
+    **Answer: (C).** *(Our solution; APSC key not in the dump.)*
+
+- key: ese-2017-72
+  topic: me1-moving-iron
+  sources: [{code: ESE-2017, q: "72", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements with regard to Moving Iron (MI) instruments:
+
+    1. These instruments possess high operating torque.
+    2. These instruments can be used in ac and dc circuits.
+    3. Power consumption in these instruments is lower for low voltage range.
+
+    Which of the above statements are correct?
+  options:
+    - {label: A, md: "1 and 2 only", correct: true}
+    - {label: B, md: "1 and 3 only"}
+    - {label: C, md: "2 and 3 only"}
+    - {label: D, md: "1, 2 and 3"}
+  solution: |
+    **Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*.
+
+    - 1: MI instruments are robust with a large operating torque. Correct.
+    - 2: $T_d \propto I^2$, so ac and dc. Correct.
+    - 3: an MI meter needs a fixed number of ampere-turns for full scale, so a **low-range voltmeter** draws a large current and its power consumption is **high**, not low. Wrong.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2017-73
+  topic: me1-moving-iron
+  sources: [{code: ESE-2017, q: "73", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A current of $(10 + 5\sin\omega t + 3\sin2\omega t)$ is measured using a moving iron instrument. The reading would be
+  options:
+    - {label: A, md: "8.82 A"}
+    - {label: B, md: "10.00 A"}
+    - {label: C, md: "10.82 A", correct: true}
+    - {label: D, md: "12.75 A"}
+  solution: |
+    **Idea used:** an MI meter reads rms: $\sqrt{I_0^2 + \sum I_m^2/2}$ (see *Moving-iron instruments → Reading of an MI meter: rms*).
+
+    ```example Working
+    :::given $\given{I_0 = 10}$, peaks $\given{5}$ and $\given{3}$ A
+    :::find rms
+    :::step dc squared.
+    $10^2 = 100$
+    :::step Harmonics: (peak)²/2.
+    $25/2 + 9/2 = 12.5 + 4.5 = 17$
+    :::step Sum.
+    $100 + 17 = 117$
+    :::step Root ($10.8^2 = 116.64$).
+    $\sqrt{117} \approx 10.82$ A
+    :::answer $\ans{10.82\ \text{A}}$
+    ```
+
+    (B) is the PMMC reading.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-41
+  topic: me1-moving-iron
+  sources: [{code: ESE-2019, q: "41", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A moving iron instrument has full scale current of 100 mA. It is converted into a 250 V voltmeter by using a series resistance made of a material having negligible resistance temperature coefficient. The meter has a resistance of 320 Ω at 20 °C. After carrying a steady current of 100 mA for a long time, the resistance of the coil increases to 369 Ω due to self heating. When a voltage of 250 V is applied continuously, the error due to self-heating will be nearly
+  options:
+    - {label: A, md: "−1.1%"}
+    - {label: B, md: "−1.9%", correct: true}
+    - {label: C, md: "−2.5%"}
+    - {label: D, md: "−3.3%"}
+  solution: |
+    **Idea used:** the reading follows the current, which falls as the coil heats (see *Moving-iron instruments → Errors of moving-iron meters*, Worked example 5, which is this question).
+
+    ```example Working
+    :::given $\given{I_{fs} = 0.1}$ A, $\given{250}$ V, coil $\given{320 \to 369\ \Omega}$
+    :::find % error
+    :::step Total (cold).
+    $250/0.1 = 2500\ \Omega$
+    :::step Series resistor.
+    $2500 - 320 = 2180\ \Omega$
+    :::step Total (hot).
+    $2180 + 369 = 2549\ \Omega$
+    :::step Fractional fall in current.
+    $\dfrac{2549 - 2500}{2549} = \dfrac{49}{2549} \approx 0.0192$
+    :::answer $\ans{\approx -1.9\%}$
+    ```
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2021-16
+  topic: me1-moving-iron
+  sources: [{code: ESE-2021, q: "16", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following instruments is the most sensitive of the moving iron mechanism and has the most linear scale?
+  options:
+    - {label: A, md: "Moving coil"}
+    - {label: B, md: "Hot wire"}
+    - {label: C, md: "Electrodynamometer"}
+    - {label: D, md: "Radial vane repulsion", correct: true}
+  solution: |
+    **Idea used:** see *Moving-iron instruments → The moving-iron (MI) instrument*. Only (D) is a moving-iron mechanism at all; among MI types the radial-vane repulsion type is the most sensitive and most linear.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-79
+  topic: me1-moving-iron
+  sources: [{code: ESE-2024, q: "79", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is correct regarding moving-iron instrument when voltages or currents are measured?
+  options:
+    - {label: A, md: "It indicates the same value of the measurement for both ascending and descending values."}
+    - {label: B, md: "It indicates the higher value of the measurement for ascending values."}
+    - {label: C, md: "It indicates the higher value of the measurement for descending values.", correct: true}
+    - {label: D, md: "It indicates the lower value of the measurement for descending values."}
+  solution: |
+    **Idea used:** hysteresis in the iron (see *Moving-iron instruments → Errors of moving-iron meters*).
+
+    When the current is coming down, the iron keeps some of the magnetism it had at the higher current, so the force (and the reading) is a little **higher** than for the same current going up.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2026-118
+  topic: me1-moving-iron
+  sources: [{code: ESE-2026, q: "118", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding moving-iron instruments:
+
+    1. Moving-iron instruments have their deflection proportional to the square of the current flowing through the coil.
+    2. Moving-iron instruments have uniform scale marking.
+    3. Whatever be the polarity of the current in the coil, the deflection of a moving-iron instrument is in the same direction.
+
+    Which of the above statements is/are correct?
+  options:
+    - {label: A, md: "2 and 3"}
+    - {label: B, md: "2 only"}
+    - {label: C, md: "1 only"}
+    - {label: D, md: "1 and 3", correct: true}
+  solution: |
+    **Idea used:** $\theta \propto I^2$ (see *Moving-iron instruments → Deflecting torque*).
+
+    1 is true; 3 follows from 1 (the square is positive for either polarity); 2 is false: the square law makes the scale non-uniform (cramped at the start).
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2014-s2-q19
+  topic: me1-moving-iron
+  sources: [{code: GATE-2014, q: "S2-Q19", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 56, max: 59}
+  stem: |
+    The saw-tooth voltage waveform shown in the figure is fed to a moving iron voltmeter. Its reading would be close to __________.
+
+    ![Saw-tooth voltage: rises linearly from 0 to 100 V in 20 ms, drops to 0, rises again to 100 V at 40 ms](fig:q-gate2014-s2-q19)
+  options:
+    - {label: A, md: "50.0"}
+    - {label: B, md: "57.7", correct: true}
+    - {label: C, md: "70.7"}
+    - {label: D, md: "100"}
+  solution: |
+    **Idea used:** an MI meter reads rms; rms of a saw-tooth (ramp) $= V_m/\sqrt3$ (see *Moving-iron instruments → Reading of an MI meter: rms*, Worked example 4, which is this question).
+
+    ```example Working
+    :::given ramp to $\given{100}$ V
+    :::find rms
+    :::step Average of $v^2$ for a ramp.
+    $100^2/3$
+    :::step Root.
+    $100/\sqrt3 = 100/1.732 \approx 57.7$ V
+    :::answer $\ans{\approx 57.7\ \text{V}}$
+    ```
+
+    (A) is the average (a PMMC would read it); (C) uses the sine-wave factor.
+
+    **Answer: about 57.7 V (key range 56 to 59).** *(Official GATE 2014 key.)*
+
+- key: gate-2014-s3-q47
+  topic: me1-moving-iron
+  sources: [{code: GATE-2014, q: "S3-Q47", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A periodic waveform observed across a load is represented by
+    $$V(t) = \begin{cases} 1 + \sin\omega t & 0 \le \omega t < 6\pi \\ -1 + \sin\omega t & 6\pi \le \omega t < 12\pi \end{cases}$$
+    The measured value, using moving iron voltmeter connected across the load, is
+  options:
+    - {label: A, md: '$\sqrt{\dfrac32}$', correct: true}
+    - {label: B, md: '$\sqrt{\dfrac23}$'}
+    - {label: C, md: '$\dfrac32$'}
+    - {label: D, md: '$\dfrac23$'}
+  solution: |
+    **Idea used:** rms of dc + sine is $\sqrt{V_0^2 + V_m^2/2}$; the sign of the dc part does not matter once squared (see *Moving-iron instruments → Reading of an MI meter: rms*).
+
+    ```example Working
+    :::given first half: $\given{+1 + \sin\omega t}$; second half: $\given{-1 + \sin\omega t}$ (each lasts whole sine cycles)
+    :::find rms
+    :::step Mean square of $+1 + \sin\omega t$.
+    $1^2 + \tfrac12 = 1.5$
+    :::step Mean square of $-1 + \sin\omega t$ (the cross term $\mp2\sin\omega t$ averages to zero over whole cycles).
+    $(-1)^2 + \tfrac12 = 1.5$
+    :::step Both halves have mean square 1.5, so the whole period does too. Root.
+    $\sqrt{1.5} = \sqrt{3/2}$
+    :::answer $\ans{\sqrt{3/2}\ \text{V}}$
+    ```
+
+    **Answer: (A).** *(Official GATE 2014 key.)*
+
+- key: gate2016-s1-q53
+  topic: me1-moving-iron
+  sources: [{code: GATE-2016, q: "S1-Q53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.30, max: 0.33}
+  stem: |
+    A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by moving-coil and moving-iron voltmeters, show readings of $V_1$ and $V_2$ respectively. The value of $V_2 - V_1$, in volts, is __________.
+  options:
+    - {label: A, md: "0.31", correct: true}
+    - {label: B, md: "0"}
+    - {label: C, md: "7.9"}
+    - {label: D, md: "0.62"}
+  solution: |
+    **Idea used:** moving coil (PMMC) reads the average; moving iron reads the rms (see *Moving-iron instruments → Reading of an MI meter: rms*).
+
+    ```example Working
+    :::given $\given{V_0 = 100}$, sine peaks $\given{10}$ and $\given{5}$ V
+    :::find $V_2 - V_1$
+    :::step Moving coil: sines average to zero.
+    $V_1 = 100$ V
+    :::step Moving iron: mean square.
+    $100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2} = 10\,000 + 50 + 12.5 = 10\,062.5$
+    :::step Square root without a calculator: $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{200}$, with $\Delta = 62.5$.
+    $V_2 \approx 100 + 62.5/200 = 100.31$ V
+    :::step Difference.
+    $100.31 - 100 = 0.31$ V
+    :::answer $\ans{V_2 - V_1 \approx 0.31\ \text{V}}$
+    ```
+
+    (C) is the rms of the ripple alone ($\sqrt{62.5}$); (D) forgets the ½ in the sine's mean square.
+
+    **Answer: about 0.31 V (key range 0.30 to 0.33).** *(Official GATE 2016 key.)*
+
+- key: gate-2003-81
+  topic: me1-moving-iron
+  sources: [{code: GATE-2003, q: "81", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The inductance of a certain moving-iron ammeter is expressed as $L = 10 + 3\theta - \dfrac{\theta^2}{4}\ \mu\text{H}$, where $\theta$ is the deflection in radian from the zero position. The control spring torque is $25 \times 10^{-6}$ Nm/radian. The deflection of the pointer in radian when the meter carries a current of 5 A, is
+  options:
+    - {label: A, md: "2.4"}
+    - {label: B, md: "2.0"}
+    - {label: C, md: "1.2", correct: true}
+    - {label: D, md: "1.0"}
+  solution: |
+    **Idea used:** $\tfrac12I^2\,dL/d\theta = k\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 2, which is this question).
+
+    ```example Working
+    :::given $\given{dL/d\theta = 3 - \theta/2}$ μH/rad, $\given{k = 25}$ μN m/rad, $\given{I = 5}$ A
+    :::find $\theta$
+    :::step Balance (micro-units cancel).
+    $\tfrac12 \times 25 \times (3 - 0.5\theta) = 25\theta$
+    :::step Left side.
+    $37.5 - 6.25\theta = 25\theta$
+    :::step Collect.
+    $37.5 = 31.25\theta$
+    :::step Divide.
+    $\theta = 1.2$ rad
+    :::answer $\ans{1.2\ \text{rad}}$
+    ```
+
+    (B) comes from forgetting the $-\theta/2$ term ($37.5/25 = 1.5$ is not even an option), (A) from dropping the ½.
+
+    **Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: gate-2004-81
+  topic: me1-moving-iron
+  sources: [{code: GATE-2004, q: "81", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A moving iron ammeter produces a full-scale torque of 240 μNm with a deflection of 120° at a current of 10 A. The rate of change of self inductance (μH/radian) of the instrument at full scale is
+  options:
+    - {label: A, md: "2.0 μH/radian"}
+    - {label: B, md: "4.8 μH/radian", correct: true}
+    - {label: C, md: "12.0 μH/radian"}
+    - {label: D, md: "114.6 μH/radian"}
+  solution: |
+    **Idea used:** $T_d = \tfrac12I^2\,dL/d\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{T = 240}$ μN m, $\given{I = 10}$ A
+    :::find $dL/d\theta$
+    :::step Rearrange.
+    $dL/d\theta = 2T/I^2$
+    :::step Numbers.
+    $2 \times 240/100 = 4.8$ μH/rad
+    :::answer $\ans{4.8\ \mu\text{H/rad}}$
+    ```
+
+    **Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+
+- key: apdcl-2023-99
+  topic: me1-dynamometer-others
+  sources: [{code: APDCL-2023, q: "99"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following types of instrument is used to measure very small currents of high frequency?
+  options:
+    - {label: A, md: "Induction type instrument"}
+    - {label: B, md: "Dynamometer type instrument"}
+    - {label: C, md: "Permanent magnet moving-coil type instrument"}
+    - {label: D, md: "Thermocouple type instrument", correct: true}
+  solution: |
+    **Idea used:** heating depends only on $I^2R$, not on frequency (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+
+    **Asked before:** DSSSB JE 2019 (traced in our APSC 2023 analysis).
+
+    **Answer: (D).** *(Our solution; APSC key not in the dump.)*
+
+- key: ese-2020-40
+  topic: me1-dynamometer-others
+  sources: [{code: ESE-2020, q: "40", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    True RMS-reading voltmeter
+
+    1. Measures the RMS value of voltage accurately.
+    2. Eliminates the error due to waveform.
+    3. Uses the thermocouple for heating.
+
+    Which of the above statements are correct?
+  options:
+    - {label: A, md: "1 and 2 only"}
+    - {label: B, md: "1 and 3 only"}
+    - {label: C, md: "2 and 3 only"}
+    - {label: D, md: "1, 2 and 3", correct: true}
+  solution: |
+    **Idea used:** a true-rms voltmeter senses heating with a thermocouple (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+
+    Heating gives true rms for any waveform (1, 2). The thermocouple (with its heater) is the sensing element (3; the wording "for heating" is loose but this is the intended statement).
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2022-34
+  topic: me1-dynamometer-others
+  sources: [{code: ESE-2022, q: "34", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is not correct for electrodynamometer type instrument?
+  options:
+    - {label: A, md: "It can measure a range of currents and voltages up to 10 A and 600 V respectively."}
+    - {label: B, md: "The deflecting torque is inversely proportional to the square of the current.", correct: true}
+    - {label: C, md: "It can be used for both a.c. and d.c. systems."}
+    - {label: D, md: "It has the same calibration for d.c. instruments as well as a.c. measurements."}
+  solution: |
+    **Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*.
+
+    As an ammeter the torque is **directly** proportional to $I^2$, so (B) is the wrong statement. (A), (C), (D) are true.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2026-119
+  topic: me1-dynamometer-others
+  sources: [{code: ESE-2026, q: "119", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    What is the equation for deflection of the pointer in an electrodynamometer-type instrument when it is operated with AC?
+  options:
+    - {label: A, md: '$\theta = \dfrac{I_1I_2}{k}\cos\phi\dfrac{dM}{d\theta}$', correct: true}
+    - {label: B, md: '$\theta = \dfrac{I^2}{k}\dfrac{dM}{d\theta}\displaystyle\int_0^T i^2\,dt$'}
+    - {label: C, md: '$\theta = \dfrac{I_1I_2}{k}\dfrac{dM}{d\theta}$'}
+    - {label: D, md: '$\theta = \dfrac{1}{k}\dfrac{dM}{d\theta}\dfrac{1}{T}\displaystyle\int_0^T i^2\,dt$'}
+  solution: |
+    **Idea used:** on ac the average of $i_1i_2$ is $I_1I_2\cos\phi$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*).
+
+    (C) is the dc equation. (D) is the special case of one current through both coils (an ammeter), not the general ac equation asked. (B) mixes units.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2014-s1-q48
+  topic: me1-dynamometer-others
+  sources: [{code: GATE-2014, q: "S1-Q48", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  nat: {min: 3.0, max: 3.4}
+  stem: |
+    The dc current flowing in a circuit is measured by two ammeters, one PMMC and another electrodynamometer type, connected in series. The PMMC meter contains 100 turns in the coil, the flux density in the air gap is 0.2 Wb/m², and the area of the coil is 80 mm². The electrodynamometer ammeter has a change in mutual inductance with respect to deflection of 0.5 mH/deg. The spring constants of both the meters are equal. The value of current, at which the deflections of the two meters are same, is __________.
+  options:
+    - {label: A, md: "0.32"}
+    - {label: B, md: "1.6"}
+    - {label: C, md: "3.2", correct: true}
+    - {label: D, md: "6.4"}
+  solution: |
+    **Idea used:** PMMC torque $NBAI$; dynamometer torque $I^2\,dM/d\theta$; equal springs and equal deflection mean equal torques (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{NBA = 100 \times 0.2 \times 80 \times 10^{-6}}$; $\given{dM/d\theta = 0.5 \times 10^{-3}}$ per degree
+    :::find $I$
+    :::step PMMC constant.
+    $100 \times 0.2 = 20$; $20 \times 80 \times 10^{-6} = 1.6 \times 10^{-3}$
+    :::step Equate torques.
+    $1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
+    :::step Divide.
+    $I = 1.6/0.5 = 3.2$ A
+    :::answer $\ans{3.2\ \text{A}}$
+    ```
+
+    The key takes both torques "per degree" with the same spring constant, exactly as above.
+
+    **Answer: about 3.2 A (key range 3.0 to 3.4).** *(Official GATE 2014 key.)*
+
+- key: gate-2015-s2-q15
+  topic: me1-dynamometer-others
+  sources: [{code: GATE-2015, q: "S2-Q15", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Match the following.
+
+    | Instrument Type | Used for |
+    |---|---|
+    | P. Permanent magnet moving coil | 1. DC Only |
+    | Q. Moving iron connected through current transformer | 2. AC Only |
+    | R. Rectifier | 3. AC and DC |
+    | S. Electrodynamometer | |
+  options:
+    - {label: A, md: "P-1, Q-2, R-1, S-3"}
+    - {label: B, md: "P-1, Q-3, R-1, S-2"}
+    - {label: C, md: "P-1, Q-2, R-3, S-3", correct: true}
+    - {label: D, md: "P-3, Q-1, R-2, S-1"}
+  solution: |
+    **Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Which instrument for what*.
+
+    - P: PMMC → dc only (1).
+    - Q: a current transformer passes only ac → ac only (2).
+    - R: a rectifier instrument is a PMMC with a rectifier: it reads ac, and dc passes through the rectifier too → ac and dc (3).
+    - S: dynamometer → ac and dc (3).
+
+    **Answer: (C).** *(Official GATE 2015 key.)*
+
+- key: gate-1999-2-21
+  topic: me1-dynamometer-others
+  sources: [{code: GATE-1999, q: "2.21", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A current of $\left[2 + \sqrt2\sin(314t + 30°) + 2\sqrt2\cos(952t + 45°)\right]$ is measured with a thermocouple type, 5 A full-scale, class 1 meter. The meter reading would lie in the range
+  options:
+    - {label: A, md: "5 A ± 1%"}
+    - {label: B, md: '$(2 + 3\sqrt2)$ A ± 1%'}
+    - {label: C, md: "3 A ± 1.7%", correct: true}
+    - {label: D, md: "2 A ± 2.5%"}
+  solution: |
+    **Idea used:** a thermocouple meter reads true rms; class 1 means ±1 % of **full scale** (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments* and *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+
+    ```example Working
+    :::given dc $\given{2}$ A; sine peaks $\given{\sqrt2}$ and $\given{2\sqrt2}$ A; 5 A full scale, class 1
+    :::find reading and its % error
+    :::step Mean square.
+    $2^2 + \dfrac{(\sqrt2)^2}{2} + \dfrac{(2\sqrt2)^2}{2} = 4 + 1 + 4 = 9$
+    :::step rms.
+    $\sqrt9 = 3$ A
+    :::step Error: 1 % of 5 A.
+    $0.05$ A
+    :::step As % of 3 A.
+    $0.05/3 \times 100 \approx 1.7\%$
+    :::answer $\ans{3\ \text{A} \pm 1.7\%}$
+    ```
+
+    The copy of the paper in our dump prints the expression with a stray "sin(" before the first sine term; the options fit only the expression as written above.
+
+    **Answer: (C).** *(Our solution; GATE 1999 key not in the dump.)*
+
+- key: gate-2010-9
+  topic: me1-range-extension
+  sources:
+    - {code: GATE-2010, q: "9", marks: 1, primary: true}
+    - {code: AEGCL-2023, q: "54"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An ammeter has a current range of 0–5 A, and its internal resistance is 0.2 Ω. In order to change the range to 0–25 A, we need to add a resistance of
+  options:
+    - {label: A, md: "0.8 Ω in series with the meter"}
+    - {label: B, md: "1.6 Ω in series with the meter"}
+    - {label: C, md: "0.04 Ω in parallel with the meter"}
+    - {label: D, md: "0.05 Ω in parallel with the meter", correct: true}
+  solution: |
+    **Idea used:** $R_{sh} = R_m/(m - 1)$, a low resistance in parallel (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{R_m = 0.2\ \Omega}$, $\given{m = 25/5 = 5}$
+    :::find shunt
+    :::step Formula.
+    $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
+    :::answer $\ans{0.05\ \Omega \text{ in parallel}}$
+    ```
+
+    (C) divides by $m$ instead of $m - 1$. Series resistors (A), (B) would only reduce the current.
+
+    **Answer: (D).** *(Our solution; GATE 2010 key not in the dump. AEGCL 2023 Q54 copied this question; its option (B) reads 1.0 Ω.)*
+
+- key: gate-2005-65
+  topic: me1-range-extension
+  sources:
+    - {code: GATE-2005, q: "65", marks: 2, primary: true}
+    - {code: APGCL-2023, q: "70"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC ammeter has a resistance of 0.1 Ω and its current range is 0–100 A. If the range is to be extended to 0–500 A, the meter requires the following shunt resistance:
+  options:
+    - {label: A, md: "0.010 Ω"}
+    - {label: B, md: "0.011 Ω"}
+    - {label: C, md: "0.025 Ω", correct: true}
+    - {label: D, md: "1.0 Ω"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+
+    ```example Working
+    :::given $\given{R_m = 0.1\ \Omega}$, $\given{m = 500/100 = 5}$
+    :::find shunt
+    :::step Formula.
+    $0.1/(5 - 1) = 0.1/4 = 0.025\ \Omega$
+    :::answer $\ans{0.025\ \Omega}$
+    ```
+
+    Check: the shunt carries 400 A, $400 \times 0.025 = 10$ V $= 100 \times 0.1$ V. ✓
+
+    **Answer: (C).** *(Our solution; GATE 2005 key not in the dump. APGCL 2023 Q70 copied this question word for word.)*
+
+- key: gate-2012-45
+  topic: me1-range-extension
+  sources: [{code: GATE-2012, q: "45", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    An analog voltmeter uses external multiplier settings. With a multiplier setting of 20 kΩ, it reads 440 V and with a multiplier setting of 80 kΩ, it reads 352 V. For a multiplier setting of 40 kΩ, the voltmeter reads
+  options:
+    - {label: A, md: "371 V"}
+    - {label: B, md: "383 V"}
+    - {label: C, md: "394 V"}
+    - {label: D, md: "406 V", correct: true}
+  solution: |
+    **Idea used:** the same voltage is applied each time; the deflection (reading) is proportional to the current $\dfrac{V}{R_m + R_{se}}$, with the meter's own resistance $R_m$ unknown (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+
+    ```example Working
+    :::given 440 V with $\given{20\ \text{k}\Omega}$, 352 V with $\given{80\ \text{k}\Omega}$; same voltage, reading $\propto$ current
+    :::find reading with 40 kΩ
+    :::step Reading × total resistance is the same each time (k includes $V$).
+    $440(20 + R_m) = 352(80 + R_m)$ (R in kΩ)
+    :::step Open brackets.
+    $8800 + 440R_m = 28\,160 + 352R_m$
+    :::step Collect.
+    $88R_m = 19\,360$
+    :::step Divide.
+    $R_m = 220$ kΩ
+    :::step The constant.
+    $440 \times (20 + 220) = 440 \times 240 = 105\,600$
+    :::step Reading with 40 kΩ.
+    $105\,600/(40 + 220) = 105\,600/260 \approx 406$ V
+    :::answer $\ans{406\ \text{V}}$
+    ```
+
+    Sense check: 40 kΩ lies between 20 and 80 kΩ, so the reading must lie between 352 and 440 V, nearer 440: 406 V fits.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q37, word for word.
+
+    **Answer: (D).** *(Our solution; GATE 2012 key not in the dump.)*
+
+- key: gate-2014-s2-q48
+  topic: me1-range-extension
+  sources: [{code: GATE-2014, q: "S2-Q48", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  nat: {min: 9.9, max: 10.3}
+  stem: |
+    Two ammeters X and Y have resistances of 1.2 Ω and 1.5 Ω respectively and they give full-scale deflection with 150 mA and 250 mA respectively. The ranges have been extended by connecting shunts so as to give full scale deflection with 15 A. The ammeters along with shunts are connected in parallel and then placed in a circuit in which the total current flowing is 15 A. The current in amperes indicated in ammeter X is __________.
+  options:
+    - {label: A, md: "5.0"}
+    - {label: B, md: "7.5"}
+    - {label: C, md: "10.1", correct: true}
+    - {label: D, md: "12.5"}
+  solution: |
+    **Idea used:** each ammeter-with-shunt is a resistance equal to (full-scale voltage)/(15 A); in parallel, current divides inversely as resistance (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+
+    ```example Working
+    :::given X: $\given{1.2\ \Omega}$, $\given{0.15}$ A; Y: $\given{1.5\ \Omega}$, $\given{0.25}$ A; both extended to 15 A
+    :::find current in X when 15 A total flows
+    :::step Full-scale voltage of X.
+    $1.2 \times 0.15 = 0.18$ V
+    :::step Resistance of X with its shunt.
+    $0.18/15 = 0.012\ \Omega$
+    :::step Full-scale voltage of Y.
+    $1.5 \times 0.25 = 0.375$ V
+    :::step Resistance of Y with its shunt.
+    $0.375/15 = 0.025\ \Omega$
+    :::step Current divider: X gets the share of the **other** resistance.
+    $15 \times \dfrac{0.025}{0.012 + 0.025} = 15 \times \dfrac{0.025}{0.037}$
+    :::step Work out ($25/37 \approx 0.676$).
+    $15 \times 0.676 \approx 10.1$ A
+    :::answer $\ans{\approx 10.1\ \text{A}}$
+    ```
+
+    Each meter reads its own current, because each is scaled to 15 A.
+
+    **Answer: about 10.1 A (key range 9.9 to 10.3).** *(Official GATE 2014 key.)*
+
+- key: gate-2015-s1-q16
+  topic: me1-range-extension
+  sources: [{code: GATE-2015, q: "S1-Q16", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 0.22, max: 0.23}
+  stem: |
+    A (0–50 A) moving coil ammeter has a voltage drop of 0.1 V across its terminals at full scale deflection. The external shunt resistance (in milliohms) needed to extend its range to (0–500 A) is __________.
+  options:
+    - {label: A, md: "0.20"}
+    - {label: B, md: "0.222", correct: true}
+    - {label: C, md: "0.25"}
+    - {label: D, md: "2.0"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 2, which is this question.
+
+    ```example Working
+    :::given full scale $\given{50}$ A at $\given{0.1}$ V; new range $\given{500}$ A
+    :::find $R_{sh}$ in mΩ
+    :::step Shunt current at full scale.
+    $500 - 50 = 450$ A
+    :::step Same 0.1 V across it.
+    $R_{sh} = 0.1/450\ \Omega$
+    :::step In mΩ.
+    $100/450 = 0.222$ mΩ
+    :::answer $\ans{\approx 0.222\ \text{m}\Omega}$
+    ```
+
+    (A) divides by 500 instead of 450.
+
+    **Answer: about 0.22 mΩ (key range 0.22 to 0.23).** *(Official GATE 2015 key.)*
+
+- key: gate-2018-27
+  topic: me1-range-extension
+  sources: [{code: GATE-2018, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A 0–1 Ampere moving iron ammeter has an internal resistance of 50 mΩ and inductance of 0.1 mH. A shunt coil is connected to extend its range to 0–10 Ampere for all operating frequencies. The time constant in milliseconds and resistance in mΩ of the shunt coil respectively are
+  options:
+    - {label: A, md: "2, 5.55", correct: true}
+    - {label: B, md: "2, 1"}
+    - {label: C, md: "2.18, 0.55"}
+    - {label: D, md: "11.1, 2"}
+  solution: |
+    **Idea used:** for all frequencies the shunt must have the meter's time constant (see *Shunts, multipliers, ohms per volt and loading → Shunt for ac (moving-iron ammeters)*, Worked example 4, which is this question).
+
+    ```example Working
+    :::given $\given{R_m = 0.05\ \Omega}$, $\given{L_m = 0.1}$ mH, $\given{m = 10}$
+    :::find $L/R$ and $R_{sh}$
+    :::step Meter time constant.
+    $0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
+    :::step Shunt resistance.
+    $50/9 \approx 5.55$ mΩ
+    :::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+    ```
+
+    **Answer: (A).** *(Official GATE 2018 key.)*
+
+- key: gate-2019-32
+  topic: me1-range-extension
+  sources: [{code: GATE-2019, q: "32", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
+  options:
+    - {label: A, md: "9 Ω"}
+    - {label: B, md: "99 Ω"}
+    - {label: C, md: "990 Ω"}
+    - {label: D, md: "9990 Ω", correct: true}
+  solution: |
+    **Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*, Worked example 5, which is this question).
+
+    ```example Working
+    :::given $\given{R_m = 10\ \Omega}$, $\given{I_m = 0.01}$ A, $\given{V = 100}$ V
+    :::find $R_{se}$
+    :::step Total.
+    $100/0.01 = 10\,000\ \Omega$
+    :::step Minus coil.
+    $10\,000 - 10 = 9990\ \Omega$
+    :::answer $\ans{9990\ \Omega}$
+    ```
+
+    **Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q14, word for word.
+
+    **Answer: (D).** *(Our solution; GATE 2019 key not in the dump.)*
+
+- key: gate-2001-2-17
+  topic: me1-range-extension
+  sources: [{code: GATE-2001, q: "2.17", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 100 μA ammeter has an internal resistance of 100 Ω. For extending its range to measure 500 μA, the shunt required is of resistance (in Ω)
+  options:
+    - {label: A, md: "20.0"}
+    - {label: B, md: "22.22"}
+    - {label: C, md: "25.0", correct: true}
+    - {label: D, md: "50.0"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+
+    ```example Working
+    :::given $\given{R_m = 100\ \Omega}$, $\given{m = 500/100 = 5}$
+    :::find shunt
+    :::step Formula.
+    $100/(5 - 1) = 25\ \Omega$
+    :::answer $\ans{25\ \Omega}$
+    ```
+
+    **Answer: (C).** *(Our solution; GATE 2001 key not in the dump.)*
+
+- key: gate-2004-26
+  topic: me1-range-extension
+  sources: [{code: GATE-2004, q: "26", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A galvanometer with a full-scale current of 10 mA has a resistance of 1000 Ω. The multiplying power (the ratio of measured current to galvanometer current) of a 100 Ω shunt with this galvanometer is
+  options:
+    - {label: A, md: "110"}
+    - {label: B, md: "100"}
+    - {label: C, md: "11", correct: true}
+    - {label: D, md: "10"}
+  solution: |
+    **Idea used:** $m = 1 + R_m/R_{sh}$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+
+    ```example Working
+    :::given $\given{R_m = 1000\ \Omega}$, $\given{R_{sh} = 100\ \Omega}$
+    :::find $m$
+    :::step Ratio.
+    $1000/100 = 10$
+    :::step Add 1 (the galvanometer's own current).
+    $m = 1 + 10 = 11$
+    :::answer $\ans{11}$
+    ```
+
+    (D) forgets the current through the galvanometer itself. The 10 mA is not needed.
+
+    **Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
+
+- key: gate-1998-1-18
+  topic: me1-range-extension
+  sources: [{code: GATE-1998, q: "1.18", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A d.c. voltmeter has a sensitivity of 1000 Ω/volt. When it measures half full scale in 100 V range, the current through the voltmeter is
+  options:
+    - {label: A, md: "100 mA"}
+    - {label: B, md: "1 mA"}
+    - {label: C, md: "0.5 mA", correct: true}
+    - {label: D, md: "50 mA"}
+  solution: |
+    **Idea used:** $R_V = (\Omega/\text{V}) \times$ range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*, Worked example 6, which is this question).
+
+    ```example Working
+    :::given $\given{1000}$ Ω/V, range $\given{100}$ V, reading $\given{50}$ V
+    :::find current
+    :::step Resistance.
+    $1000 \times 100 = 100\ \text{k}\Omega$
+    :::step Current.
+    $50/100\,000 = 0.5$ mA
+    :::answer $\ans{0.5\ \text{mA}}$
+    ```
+
+    (B) is the full-scale current.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q38, word for word.
+
+    **Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+
+- key: gate-1998-1-19
+  topic: me1-range-extension
+  sources: [{code: GATE-1998, q: "1.19", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving coil galvanometer is made into a d.c. ammeter by connecting
+  options:
+    - {label: A, md: "a low resistance across the meter", correct: true}
+    - {label: B, md: "a high resistance in series with the meter"}
+    - {label: C, md: "a pure inductance across the meter"}
+    - {label: D, md: "a capacitor in series with the meter"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*. (B) makes a voltmeter.
+
+    **Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+
+- key: gate-1999-2-23
+  topic: me1-range-extension
+  sources: [{code: GATE-1999, q: "2.23", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two 100 μA full-scale PMMC meters are employed to construct a 10 V and a 100 V full scale voltmeter. These meters will have figures of merit (sensitivities) as
+  options:
+    - {label: A, md: "10 kΩ/V and 10 kΩ/V", correct: true}
+    - {label: B, md: "100 kΩ/V and 10 kΩ/V"}
+    - {label: C, md: "10 kΩ/V and 100 kΩ/V"}
+    - {label: D, md: "10 kΩ/V and 1 kΩ/V"}
+  solution: |
+    **Idea used:** Ω/V $= 1/I_{fs}$, the same on every range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*).
+
+    ```example Working
+    :::given $\given{I_{fs} = 100\ \mu\text{A}}$ for both
+    :::find Ω/V
+    :::step Reciprocal.
+    $1/(100 \times 10^{-6}) = 10\,000$ Ω/V
+    :::answer $\ans{10\ \text{k}\Omega/\text{V for both}}$
+    ```
+
+    The range changes the total resistance (100 kΩ and 1 MΩ), not the Ω/V.
+
+    **Answer: (A).** *(Our solution; GATE 1999 key not in the dump.)*
+
+- key: gate-1995-2-17
+  topic: me1-range-extension
+  sources: [{code: GATE-1995, q: "2.17", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 150, max: 150}
+  stem: |
+    Two 100 V full scale PMMC type dc voltmeters having figure of merits (FOM) of 10 kΩ/V and 20 kΩ/V are connected in series. The series combination can be used to measure a maximum dc voltage of __________ (in volts).
+  options:
+    - {label: A, md: "100"}
+    - {label: B, md: "150", correct: true}
+    - {label: C, md: "200"}
+    - {label: D, md: "300"}
+  solution: |
+    **Idea used:** in series the voltage divides by resistance; the higher-resistance meter reaches full scale first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+
+    ```example Working
+    :::given both 100 V range; $\given{10}$ and $\given{20}$ kΩ/V
+    :::find largest total voltage
+    :::step Resistances.
+    $10 \times 100 = 1$ MΩ; $20 \times 100 = 2$ MΩ
+    :::step The 2 MΩ meter takes 2/3 of the total. It may take at most 100 V.
+    total $\times \tfrac23 = 100$
+    :::step Total.
+    $100 \times \tfrac32 = 150$ V
+    :::step The other meter then reads.
+    $150 - 100 = 50$ V (safe)
+    :::answer $\ans{150\ \text{V}}$
+    ```
+
+    (C) assumes both can reach full scale together; they cannot, because they share by resistance.
+
+    **Answer: 150 V.** *(Our solution; GATE 1995 key not in the dump.)*
+
+- key: ese-2021-14
+  topic: me1-range-extension
+  sources: [{code: ESE-2021, q: "14", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What is the value of shunt resistance of an ammeter, if the range is extended from 1 mA to 10 mA and metre has a resistance of 27 Ω?
+  options:
+    - {label: A, md: "3 Ω", correct: true}
+    - {label: B, md: "4 Ω"}
+    - {label: C, md: "2.5 Ω"}
+    - {label: D, md: "3.5 Ω"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+
+    ```example Working
+    :::given $\given{R_m = 27\ \Omega}$, $\given{m = 10}$
+    :::find shunt
+    :::step Formula.
+    $27/(10 - 1) = 27/9 = 3\ \Omega$
+    :::answer $\ans{3\ \Omega}$
+    ```
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2021-19
+  topic: me1-range-extension
+  sources: [{code: ESE-2021, q: "19", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving coil instrument gives full-scale deflection with 15 mA and has a resistance of 5 Ω. The value of resistance to be connected in series to enable it to read up to 100 V is
+  options:
+    - {label: A, md: "6666.66 Ω"}
+    - {label: B, md: "6660.66 Ω"}
+    - {label: C, md: "6661.60 Ω", correct: true}
+    - {label: D, md: "6662.60 Ω"}
+  solution: |
+    **Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+
+    ```example Working
+    :::given $\given{I_m = 0.015}$ A, $\given{R_m = 5\ \Omega}$, $\given{V = 100}$ V
+    :::find $R_{se}$
+    :::step Total ($100/0.015 = 100\,000/15$).
+    $6666.67\ \Omega$
+    :::step Minus coil.
+    $6666.67 - 5 = 6661.67\ \Omega$
+    :::answer $\ans{\approx 6661.67\ \Omega}$
+    ```
+
+    The paper's options are all printed with odd last digits; the exact value 6661.67 Ω is nearest (C). (A) forgets to subtract the coil.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2021-22
+  topic: me1-range-extension
+  sources: [{code: ESE-2021, q: "22", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving coil meter of 50 Ω resistance reads up to 25 mA. What is the value of series resistance, so that it can be read up to 10 V?
+  options:
+    - {label: A, md: "300 Ω"}
+    - {label: B, md: "250 Ω"}
+    - {label: C, md: "350 Ω", correct: true}
+    - {label: D, md: "400 Ω"}
+  solution: |
+    **Idea used:** see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*.
+
+    ```example Working
+    :::given $\given{R_m = 50\ \Omega}$, $\given{I_m = 0.025}$ A, $\given{V = 10}$ V
+    :::find $R_{se}$
+    :::step Total.
+    $10/0.025 = 400\ \Omega$
+    :::step Minus coil.
+    $400 - 50 = 350\ \Omega$
+    :::answer $\ans{350\ \Omega}$
+    ```
+
+    (D) is the total, not the series part.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*

@@ -1,0 +1,166 @@
+## The basic meter
+
+A PMMC movement gives **full-scale deflection** (FSD) for a small current $I_m$ (say 1 mA) and has a coil resistance $R_m$ (say 100 Ω). At full scale the voltage across it is only $I_mR_m = 1\ \text{mA} \times 100\ \Omega = 0.1$ V. To measure bigger currents we add a **shunt**; to measure voltages we add a **multiplier**.
+
+## Ammeter: the shunt
+
+![Ammeter with a shunt: the line current I divides into the meter current Im (through Rm) and the shunt current Ish (through Rsh)](fig:me1-shunt)
+
+The **shunt** is a **low resistance in parallel** with the meter. Most of the current goes through the shunt; only $I_m$ goes through the meter.
+
+```formula
+Meter and shunt are in parallel, so they have the same voltage:
+$$I_mR_m = I_{sh}R_{sh} = (I - I_m)R_{sh}$$
+$$R_{sh} = \frac{I_mR_m}{I - I_m} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}\ \text{(multiplying power)}$$
+- **Multiplying power** $m = 1 + \dfrac{R_m}{R_{sh}}$.
+- Shunts are made of **manganin** (resistance almost independent of temperature).
+- Combined resistance of the ammeter $= R_m \parallel R_{sh} = \dfrac{I_mR_m}{I}$ = (full-scale voltage)/(new full-scale current).
+```
+
+```example Worked example 1: extending an ammeter
+An ammeter has a range 0–5 A and internal resistance 0.2 Ω. What must be added to extend the range to 0–25 A?
+:::given $\given{I_m = 5}$ A, $\given{R_m = 0.2\ \Omega}$, $\given{I = 25}$ A
+:::find $R_{sh}$
+:::step Multiplying power.
+$m = 25/5 = 5$
+:::step Shunt. $\fx{R_{sh} = R_m/(m - 1)}$
+$0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
+:::answer $\ans{0.05\ \Omega\ \text{in parallel}}$
+Check: at 25 A the shunt takes 20 A; $20 \times 0.05 = 1$ V $= 5 \times 0.2$ V across the meter. ✓
+```
+
+```example Worked example 2: shunt from the full-scale voltage drop
+A 0–50 A moving-coil ammeter has a voltage drop of 0.1 V at full scale. Find the external shunt for 0–500 A, in milliohms.
+:::given $\given{I_m = 50}$ A at $\given{0.1}$ V, new range $\given{500}$ A
+:::find $R_{sh}$
+:::step Meter resistance.
+$R_m = 0.1/50 = 0.002\ \Omega = 2$ mΩ
+:::step Multiplying power.
+$m = 500/50 = 10$
+:::step Shunt.
+$R_{sh} = 2/(10 - 1) = 2/9 \approx 0.222$ mΩ
+:::answer $\ans{\approx 0.22\ \text{m}\Omega}$
+Quick way: the shunt carries $500 - 50 = 450$ A at 0.1 V, so $R_{sh} = 0.1/450$.
+```
+
+```example Worked example 3: two ammeters in parallel
+Two ammeters are in parallel: one 10 A full scale with 0.01 Ω, the other 15 A full scale with 0.005 Ω. What is the largest total current without either going off scale?
+:::given A: $\given{10}$ A, $\given{0.01\ \Omega}$; B: $\given{15}$ A, $\given{0.005\ \Omega}$
+:::find maximum total current
+:::step Full-scale voltage of A.
+$10 \times 0.01 = 0.1$ V
+:::step Full-scale voltage of B.
+$15 \times 0.005 = 0.075$ V
+:::step Same voltage across both, so the smaller one (0.075 V) is the limit. Current in A at 0.075 V.
+$0.075/0.01 = 7.5$ A
+:::step Current in B (full scale).
+$15$ A
+:::step Total.
+$7.5 + 15 = 22.5$ A
+:::answer $\ans{22.5\ \text{A}}$
+```
+
+### Shunt for ac (moving-iron ammeters)
+
+A moving-iron coil has inductance as well as resistance. For the current to divide in the **same ratio at every frequency**, the shunt must have the **same time constant** as the meter: $\dfrac{L_{sh}}{R_{sh}} = \dfrac{L_m}{R_m}$.
+
+```example Worked example 4: shunt coil for a moving-iron ammeter
+A 0–1 A MI ammeter has 50 mΩ and 0.1 mH. A shunt coil extends it to 0–10 A at all frequencies. Find the shunt's time constant and resistance.
+:::given $\given{R_m = 0.05\ \Omega}$, $\given{L_m = 0.1}$ mH, $\given{m = 10}$
+:::find $L_{sh}/R_{sh}$ and $R_{sh}$
+:::step Meter time constant.
+$L_m/R_m = 0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
+:::step Shunt resistance.
+$R_{sh} = 50/(10 - 1) = 50/9 \approx 5.55$ mΩ
+:::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+```
+
+## Voltmeter: the multiplier
+
+![Voltmeter: a high series resistance (multiplier) in series with the meter](fig:me1-multiplier)
+
+```formula
+For full scale at voltage $V$ the meter current must be $I_m$:
+$$V = I_m(R_m + R_{se})\quad\Rightarrow\quad R_{se} = \frac{V}{I_m} - R_m$$
+- Multiplying factor $m = \dfrac{V}{v}$ ($v = I_mR_m$, the meter's own full-scale voltage): $R_{se} = (m - 1)R_m$.
+- The multiplier is a **high resistance in series**.
+```
+
+```example Worked example 5: series resistance for a voltmeter
+A moving-coil instrument of 10 Ω gives full scale at 10 mA. Find the series resistance to read up to 100 V.
+:::given $\given{R_m = 10\ \Omega}$, $\given{I_m = 0.01}$ A, $\given{V = 100}$ V
+:::find $R_{se}$
+:::step Total resistance needed.
+$100/0.01 = 10\,000\ \Omega$
+:::step Subtract the coil.
+$10\,000 - 10 = 9990\ \Omega$
+:::answer $\ans{9990\ \Omega}$
+```
+
+## Sensitivity of a voltmeter: ohms per volt
+
+```formula
+- **Sensitivity** $S = \dfrac{1}{I_m}$ ohms per volt (Ω/V). A 100 μA movement: $S = 1/(100 \times 10^{-6}) = 10\,000$ Ω/V $= 10$ kΩ/V, **on every range**.
+- Total resistance of the voltmeter on a range $V_{range}$: $R_V = S \times V_{range}$.
+- Current through the voltmeter at any reading: $I = \dfrac{\text{reading}}{R_V}$; at full scale it is always $I_m = 1/S$.
+```
+
+```example Worked example 6: current at half scale
+A dc voltmeter has a sensitivity of 1000 Ω/V. It measures half full scale on the 100 V range. Find its current.
+:::given $\given{S = 1000}$ Ω/V, range $\given{100}$ V, reading $\given{50}$ V
+:::find current
+:::step Resistance on this range.
+$1000 \times 100 = 100\,000\ \Omega$
+:::step Current at 50 V.
+$50/100\,000 = 0.5 \times 10^{-3}$ A
+:::answer $\ans{0.5\ \text{mA}}$
+Full scale would be $1/1000$ A $= 1$ mA; half scale is half of it.
+```
+
+### Voltmeters in series
+
+Two voltmeters in series share the voltage in proportion to their **resistances** (not their ranges).
+
+```example Worked example 7: 500 V voltmeters in series
+Two 500 V full-scale voltmeters, $V_1$ of 200 kΩ/V and $V_2$ of 250 kΩ/V, are in series across 900 V. Find their readings.
+:::given $\given{S_1 = 200}$ kΩ/V, $\given{S_2 = 250}$ kΩ/V, range $\given{500}$ V, total $\given{900}$ V
+:::find readings
+:::step Resistances.
+$R_1 = 200 \times 500 = 100\,000$ kΩ; $R_2 = 250 \times 500 = 125\,000$ kΩ
+:::step Total.
+$100\,000 + 125\,000 = 225\,000$ kΩ
+:::step $V_1$ share.
+$900 \times 100/225 = 400$ V
+:::step $V_2$ share.
+$900 \times 125/225 = 500$ V
+:::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
+$V_2$ is just at full scale. The largest safe total is when the higher-resistance meter reaches full scale.
+```
+
+## Loading effect of a voltmeter
+
+A voltmeter across a high-resistance part of a circuit takes current and lowers the voltage there. The rule: the voltmeter's resistance must be **much larger** than the resistance it is connected across (as seen from its terminals).
+
+```example Worked example 8: voltmeter loading
+Two 100 kΩ resistors are in series across 100 V. A 10 kΩ/V voltmeter on its 50 V range is connected across one of them. What does it read?
+:::given $\given{100\ \text{k}\Omega}$ + $\given{100\ \text{k}\Omega}$ on $\given{100}$ V; meter $\given{10 \times 50 = 500\ \text{k}\Omega}$
+:::find reading
+:::step True voltage (no meter).
+$100/2 = 50$ V
+:::step Meter in parallel with the lower 100 kΩ. $\fx{R_p = R_1R_2/(R_1 + R_2)}$
+$\dfrac{100 \times 500}{600} = 83.3\ \text{k}\Omega$
+:::step Divider with the upper 100 kΩ.
+$100 \times \dfrac{83.3}{100 + 83.3} = 100 \times \dfrac{83.3}{183.3}$
+:::step Work out ($83.3/183.3 \approx 0.4545$).
+$\approx 45.5$ V
+:::answer $\ans{45.5\ \text{V instead of 50 V (9 \% low)}}$
+A higher Ω/V meter (or an electronic voltmeter) loads the circuit less.
+```
+
+## Summary of this topic
+
+- Shunt (low R, parallel): $R_{sh} = \dfrac{R_m}{m - 1}$; multiplying power $1 + R_m/R_{sh}$; manganin.
+- Multiplier (high R, series): $R_{se} = \dfrac{V}{I_m} - R_m = (m - 1)R_m$.
+- Ω/V $= 1/I_{fs}$, the same on every range; $R_V = S \times$ range.
+- Meters in parallel: same voltage; meters in series: same current, voltage shared by resistance.
+- MI shunt: same $L/R$ as the meter.

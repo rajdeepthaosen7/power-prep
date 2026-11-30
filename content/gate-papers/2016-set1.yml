@@ -2,6 +2,7 @@
 # Q15 and Q17 are written in Circuits Ch2 (questions-2.yml, questions-1.yml), so they are not here.
 # Q25 and Q46 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
 # Q8 and Q9 are written in Signals & Systems Ch1 (questions-2.yml, questions-1.yml), so they are not here.
+# Q53 is written in Measurements Ch1 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 1
@@ -1293,32 +1294,6 @@ questions:
       $10^6 \times 4 \times 10^{-3} \times 250 \times 10^{-6} = 1$ and $10^6 \times 0.5 \times 2 \times 10^{-6} = 1$.
 
       **Answer: 1 A.**
-  - n: 53
-    marks: 2
-    type: NAT
-    nat: {min: 0.30, max: 0.33}
-    difficulty: 2
-    stem: |
-      A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by
-      moving-coil and moving-iron voltmeters, show readings of $V_1$ and $V_2$ respectively. The value of $V_2 - V_1$, in volts, is _________.
-    options:
-      - {label: A, md: "0.31", correct: true}
-      - {label: B, md: "0"}
-      - {label: C, md: "7.9"}
-      - {label: D, md: "0.62"}
-    solution: |
-      **Idea used:** a moving-coil (PMMC) meter reads the **average** (dc) value; a moving-iron meter reads the **rms** value.
-
-      1. $V_1$ = average $= 100$ V (sine terms average to zero).
-      2. $V_2$ = rms $= \sqrt{100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2}} = \sqrt{10\,000 + 50 + 12.5} = \sqrt{10\,062.5}$.
-      3. $\sqrt{10\,062.5} \approx 100.31$ V.
-      4. $V_2 - V_1 \approx 0.31$ V.
-
-      **Without a calculator:** for a small addition $\Delta$ to $100^2$, $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{200}$.
-      Here $\Delta = 62.5$, so the difference is $62.5 / 200 \approx 0.31$. Option C is the rms of the ripple alone
-      ($\sqrt{62.5} \approx 7.9$); option D forgets the $\tfrac12$ in the sine rms.
-
-      **Answer: about 0.31 V.**
   - n: 54
     marks: 2
     type: NAT
