@@ -1,0 +1,562 @@
+# Our own APSC-style questions for the Chapter 2 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers. Where a question repeats one from another APSC paper, it keeps that wording and says so.
+
+- key: ps2-p-001
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following is correct about ACSR conductors?
+  options:
+    - {label: A, md: "All conductors are made up of aluminium"}
+    - {label: B, md: "Outer conductors are made up of aluminium", correct: true}
+    - {label: C, md: "Inner conductors are made up of aluminium"}
+    - {label: D, md: "No conductors are made up of aluminium"}
+  solution: |
+    **Idea used:** steel core for strength, aluminium outside to carry the current (see *Line conductors and supports → Conductor materials*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q31, word for word.
+
+    **Answer: (B).**
+
+- key: ps2-p-002
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Corona loss can be reduced by the use of hollow conductor because
+  options:
+    - {label: A, md: "the current density is reduced"}
+    - {label: B, md: "the eddy current in the conductor is eliminated"}
+    - {label: C, md: "for a given cross-section, the radius of the conductor is increased", correct: true}
+    - {label: D, md: "of better ventilation in the conductor"}
+  solution: |
+    **Idea used:** a larger radius lowers the surface voltage gradient (see *Line conductors and supports → Conductor materials*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q61, word for word.
+
+    **Answer: (C).**
+
+- key: ps2-p-003
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A stranded conductor has 3 layers of wires (the single centre wire counted as the first layer). The total number of strands is
+  options:
+    - {label: A, md: "7"}
+    - {label: B, md: "19", correct: true}
+    - {label: C, md: "37"}
+    - {label: D, md: "9"}
+  solution: |
+    **Idea used:** strands $= 3n^2 - 3n + 1$ (see *Line conductors and supports → Conductor materials*).
+
+    $3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
+
+    **Answer: (B).**
+
+- key: ps2-p-004
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The supports generally used for 220 kV and 400 kV transmission lines are
+  options:
+    - {label: A, md: "wooden poles"}
+    - {label: B, md: "RCC poles"}
+    - {label: C, md: "steel tubular poles"}
+    - {label: D, md: "steel lattice towers", correct: true}
+  solution: |
+    **Idea used:** see *Line conductors and supports → Line supports*.
+
+    **Answer: (D).**
+
+- key: ps2-p-005
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Stockbridge dampers are fitted on overhead line conductors to
+  options:
+    - {label: A, md: "reduce corona"}
+    - {label: B, md: "reduce wind-induced (aeolian) vibration", correct: true}
+    - {label: C, md: "reduce sag"}
+    - {label: D, md: "improve string efficiency"}
+  solution: |
+    **Idea used:** see *Line conductors and supports → Line supports*.
+
+    **Answer: (B).**
+
+- key: ps2-p-006
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A conductor weighing 0.6 kg/m is strung across a 200 m span between supports at the same level with a tension of 1500 kg. The sag is
+  options:
+    - {label: A, md: "1 m"}
+    - {label: B, md: "2 m", correct: true}
+    - {label: C, md: "4 m"}
+    - {label: D, md: "8 m"}
+  solution: |
+    **Idea used:** $S = \dfrac{wl^2}{8T}$ (see *Sag and tension → Supports at the same level*).
+
+    $\dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000} = 2$ m.
+
+    **Answer: (B).**
+
+- key: ps2-p-007
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the span length is doubled with no change in other factors, the sag of the line will become
+  options:
+    - {label: A, md: "0.5 time"}
+    - {label: B, md: "2 times"}
+    - {label: C, md: "4 times", correct: true}
+    - {label: D, md: "8 times"}
+  solution: |
+    **Idea used:** $S \propto l^2$ (see *Sag and tension → Supports at the same level*).
+
+    **Asked before (APSC):** APSC Range Forest Officer 2025 Q55, word for word.
+
+    **Answer: (C).**
+
+- key: ps2-p-008
+  topic: ps2-sag
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The knowledge of maximum sag is essential in determining the
+  options:
+    - {label: A, md: "ground clearance of the conductor", correct: true}
+    - {label: B, md: "maximum span of the conductor"}
+    - {label: C, md: "maximum stress of the conductor"}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** see *Sag and tension → Why a line sags*.
+
+    The lowest point must stay a safe height above the ground, so the maximum sag fixes the tower height.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q96, word for word.
+
+    **Answer: (A).**
+
+- key: ps2-p-009
+  topic: ps2-sag
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The sag of an overhead line conductor
+  options:
+    - {label: A, md: "increases in summer and decreases in winter", correct: true}
+    - {label: B, md: "decreases in summer and increases in winter"}
+    - {label: C, md: "is the same in all seasons"}
+    - {label: D, md: "depends only on the span"}
+  solution: |
+    **Idea used:** the conductor expands when hot (see *Sag and tension → Why a line sags*).
+
+    **Answer: (A).**
+
+- key: ps2-p-010
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A line with a span of 200 m has a sag of 2 m. The length of the conductor in the span is about
+  options:
+    - {label: A, md: "200.05 m", correct: true}
+    - {label: B, md: "200.5 m"}
+    - {label: C, md: "202 m"}
+    - {label: D, md: "204 m"}
+  solution: |
+    **Idea used:** $L = l + \dfrac{8S^2}{3l}$ (see *Sag and tension → Supports at the same level*).
+
+    $\dfrac{8 \times 4}{600} = 0.053$ m, so $L \approx 200.05$ m.
+
+    **Answer: (A).**
+
+- key: ps2-p-011
+  topic: ps2-sag
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For a span between supports at unequal levels, the lowest point of the conductor lies
+  options:
+    - {label: A, md: "exactly at mid-span"}
+    - {label: B, md: "nearer the higher support"}
+    - {label: C, md: "nearer the lower support", correct: true}
+    - {label: D, md: "always at the lower support"}
+  solution: |
+    **Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ from the lower support (see *Sag and tension → Supports at different levels*).
+
+    It can even fall outside the span if the height difference is large, but in general it shifts towards the lower support.
+
+    **Answer: (C).**
+
+- key: ps2-p-012
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Under wind loading, a conductor's weight is 0.8 kg/m and the wind force is 0.6 kg/m. If the slant sag is 5 m, the vertical sag is
+  options:
+    - {label: A, md: "3 m"}
+    - {label: B, md: "4 m", correct: true}
+    - {label: C, md: "5 m"}
+    - {label: D, md: "6.25 m"}
+  solution: |
+    **Idea used:** vertical sag $= S\cos\theta$, $\tan\theta = w_w/w$ (see *Sag and tension → Effect of wind and ice*).
+
+    $w_t = \sqrt{0.8^2 + 0.6^2} = 1$, so $\cos\theta = 0.8/1 = 0.8$; vertical sag $= 5 \times 0.8 = 4$ m.
+
+    **Answer: (B).**
+
+- key: ps2-p-013
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Pin type insulators are generally not used above
+  options:
+    - {label: A, md: "1 kV"}
+    - {label: B, md: "11 kV"}
+    - {label: C, md: "33 kV", correct: true}
+    - {label: D, md: "132 kV"}
+  solution: |
+    **Idea used:** above 33 kV pin insulators become too big, heavy and costly (see *Insulator types and materials → Types of insulators*).
+
+    **Answer: (C).**
+
+- key: ps2-p-014
+  topic: ps2-insulators
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If each disc of a suspension insulator is designed for about 11 kV, the approximate number of discs in a string for a 132 kV line (phase voltage about 76 kV) is
+  options:
+    - {label: A, md: "3"}
+    - {label: B, md: "7 to 9", correct: true}
+    - {label: C, md: "12"}
+    - {label: D, md: "20"}
+  solution: |
+    **Idea used:** discs ≈ phase voltage ÷ 11 kV, plus a margin (see *Insulator types and materials → Types of insulators*).
+
+    $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly divides the line voltage.
+
+    **Answer: (B).**
+
+- key: ps2-p-015
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For an insulator, the ratio of puncture strength to flashover voltage should be
+  options:
+    - {label: A, md: "less than 1"}
+    - {label: B, md: "equal to 1"}
+    - {label: C, md: "high (much more than 1)", correct: true}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** failure should be a flashover through air, not a puncture through the body (see *Insulator types and materials → What an insulator must do*).
+
+    **Answer: (C).**
+
+- key: ps2-p-016
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Insulator has ______ temperature coefficient of resistance.
+  options:
+    - {label: A, md: "zero"}
+    - {label: B, md: "negative", correct: true}
+    - {label: C, md: "positive"}
+    - {label: D, md: "infinite"}
+  solution: |
+    **Idea used:** the resistance of an insulating material falls as it gets hotter (see *Insulator types and materials → What an insulator must do*).
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q15.
+
+    **Answer: (B).**
+
+- key: ps2-p-017
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The material most commonly used for overhead line insulators is
+  options:
+    - {label: A, md: "mica"}
+    - {label: B, md: "porcelain", correct: true}
+    - {label: C, md: "PVC"}
+    - {label: D, md: "rubber"}
+  solution: |
+    **Idea used:** see *Insulator types and materials → Insulator materials*.
+
+    **Answer: (B).**
+
+- key: ps2-p-018
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a string of suspension insulators, the maximum voltage appears across the unit
+  options:
+    - {label: A, md: "nearest to the cross-arm"}
+    - {label: B, md: "nearest to the line conductor", correct: true}
+    - {label: C, md: "in the middle of the string"}
+    - {label: D, md: "all units share equal voltage"}
+  solution: |
+    **Idea used:** the disc nearest the line carries the charging current of every shunt capacitance above it (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    **Answer: (B).**
+
+- key: ps2-p-019
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A three-disc string has $m = 0.1$ (shunt capacitance ÷ self capacitance). The ratio of the voltage across the disc nearest the line to that across the disc nearest the cross-arm is
+  options:
+    - {label: A, md: "1.1"}
+    - {label: B, md: "1.21"}
+    - {label: C, md: "1.31", correct: true}
+    - {label: D, md: "1.3"}
+  solution: |
+    **Idea used:** $V_3 = V_1(1 + 3m + m^2)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    $1 + 0.3 + 0.01 = 1.31$. (B) wrongly uses $(1 + m)^2$.
+
+    **Answer: (C).**
+
+- key: ps2-p-020
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A string of 3 discs has $m = 0.1$. Its string efficiency is about
+  options:
+    - {label: A, md: "76%"}
+    - {label: B, md: "87%", correct: true}
+    - {label: C, md: "95%"}
+    - {label: D, md: "100%"}
+  solution: |
+    **Idea used:** $\eta = \dfrac{V}{nV_n}$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    ```example Working
+    :::given $\given{n = 3},\ \given{m = 0.1}$
+    :::find $\eta$
+    :::step Disc voltages.
+    $V_1,\ 1.1V_1,\ 1.31V_1$
+    :::step Total.
+    $V = 3.41V_1$
+    :::step Efficiency.
+    $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
+    :::answer $\ans{\eta \approx 87\%}$
+    ```
+
+    **Answer: (B).**
+
+- key: ps2-p-021
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A guard ring is used with a string of suspension insulators to
+  options:
+    - {label: A, md: "reduce the weight on the cross-arm"}
+    - {label: B, md: "make the voltage distribution across the discs more uniform", correct: true}
+    - {label: C, md: "increase the shunt capacitance to the tower"}
+    - {label: D, md: "reduce the sag"}
+  solution: |
+    **Idea used:** static shielding (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+
+    **Answer: (B).**
+
+- key: ps2-p-022
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In capacitance grading of a suspension string, the disc with the largest capacitance is placed
+  options:
+    - {label: A, md: "next to the cross-arm"}
+    - {label: B, md: "next to the line conductor", correct: true}
+    - {label: C, md: "in the middle"}
+    - {label: D, md: "anywhere; position does not matter"}
+  solution: |
+    **Idea used:** the disc that would get the most voltage gets the largest capacitance, so its share falls (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+
+    **Answer: (B).**
+
+- key: ps2-p-023
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Corona on an overhead line is seen as
+  options:
+    - {label: A, md: "a red glow with no sound"}
+    - {label: B, md: "a faint violet glow with a hissing sound and smell of ozone", correct: true}
+    - {label: C, md: "sparks between conductors"}
+    - {label: D, md: "heating of the conductor"}
+  solution: |
+    **Idea used:** see *Corona → What corona is*.
+
+    **Answer: (B).**
+
+- key: ps2-p-024
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The breakdown strength of air at normal temperature and pressure (rms value) used in corona calculations is about
+  options:
+    - {label: A, md: "3 kV/cm"}
+    - {label: B, md: "21.1 kV/cm", correct: true}
+    - {label: C, md: "30 kV/cm"}
+    - {label: D, md: "100 kV/cm"}
+  solution: |
+    **Idea used:** 30 kV/cm peak = 30/√2 ≈ 21.1 kV/cm rms (see *Corona → What corona is*).
+
+    (C) is the peak value.
+
+    **Answer: (B).**
+
+- key: ps2-p-025
+  topic: ps2-corona
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
+  options:
+    - {label: A, md: "1 kW/phase/km"}
+    - {label: B, md: "0.5 kW/phase/km"}
+    - {label: C, md: "0.667 kW/phase/km", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** Peek: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+
+    $\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q42, word for word.
+
+    **Answer: (C).**
+
+- key: ps2-p-026
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Corona loss in a transmission line increases when
+  options:
+    - {label: A, md: "the conductor diameter is increased"}
+    - {label: B, md: "the spacing between conductors is increased"}
+    - {label: C, md: "the air density decreases (as in hilly areas)", correct: true}
+    - {label: D, md: "the load current is increased"}
+  solution: |
+    **Idea used:** $V_d \propto \delta$; thin air breaks down more easily (see *Corona → Factors that affect corona*).
+
+    (A) and (B) reduce corona; (D) does not affect it.
+
+    **Answer: (C).**
+
+- key: ps2-p-027
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following is/are correct?
+
+    1. Bundle conductors reduce the corona loss.
+    2. Bundle conductors increase the inductance and reduce the capacitance.
+    3. Corona loss causes radio interference in adjoining telephone lines.
+  options:
+    - {label: A, md: "1 only"}
+    - {label: B, md: "1 and 2 only"}
+    - {label: C, md: "2 only"}
+    - {label: D, md: "1 and 3 only", correct: true}
+  solution: |
+    **Idea used:** see *Corona → Ways to reduce corona*.
+
+    Statement 2 is the wrong way round: bundling **reduces** inductance and **increases** capacitance.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q40, word for word.
+
+    **Answer: (D).**
+
+- key: ps2-p-028
+  topic: ps2-corona
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    For a smooth conductor of radius 1 cm with spacing 100 cm, $m_0 = 1$ and $\delta = 1$ ($\ln 100 = 4.6$), the critical disruptive voltage per phase is about
+  options:
+    - {label: A, md: "21 kV"}
+    - {label: B, md: "97 kV", correct: true}
+    - {label: C, md: "168 kV"}
+    - {label: D, md: "460 kV"}
+  solution: |
+    **Idea used:** $V_d = m_0g_0\delta r\ln(d/r)$ with $g_0 = 21.1$ kV/cm (see *Corona → Critical voltages*).
+
+    $1 \times 21.1 \times 1 \times 1 \times 4.6 \approx 97$ kV per phase. (C) is the line value.
+
+    **Answer: (B).**

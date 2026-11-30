@@ -1,0 +1,394 @@
+# Power Systems Chapter 2 PYQs: overhead line conductors, insulators, string efficiency and corona.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: apgcl-2023-50
+  topic: ps2-insulators
+  sources: [{code: APGCL-2023, q: "50"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of
+  options:
+    - {label: A, md: "pin type"}
+    - {label: B, md: "suspension type"}
+    - {label: C, md: "strain type", correct: true}
+    - {label: D, md: "shackle type"}
+  solution: |
+    **Idea used:** at a dead end or a sharp turn the insulator must take the full pull of the conductor (see *Insulator types and materials → Types of insulators*).
+
+    A strain insulator is a suspension-type string turned horizontal to carry that pull. Shackle insulators are for low-voltage lines.
+
+    **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: ese-2021-146
+  topic: ps2-insulators
+  sources: [{code: ESE-2021, q: "146", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    **Statement (I):** The inorganic materials are used to manufacture suspension insulators for high-voltage overhead lines and bushings on high-voltage transformers and switchgear.
+
+    **Statement (II):** The ceramic and glass materials are formed into a series of flanged discs to decrease the creepage distance along the surface of the complete insulator.
+  options:
+    - {label: A, md: "Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)"}
+    - {label: B, md: "Both Statement (I) and Statement (II) are individually true, but Statement (II) is NOT the correct explanation of Statement (I)"}
+    - {label: C, md: "Statement (I) is true, but Statement (II) is false", correct: true}
+    - {label: D, md: "Statement (I) is false, but Statement (II) is true"}
+  solution: |
+    **Idea used:** see *Insulator types and materials → What an insulator must do*.
+
+    - Statement (I): porcelain and glass (inorganic) are the usual materials for suspension discs and bushings. True.
+    - Statement (II): the flanged discs (sheds) are made to **increase** the creepage distance, not decrease it. False.
+
+    (The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: aegcl-2023-33
+  topic: ps2-string-efficiency
+  sources: [{code: AEGCL-2023, q: "33"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two insulator discs of identical capacitance value $C$ make up a string for a 22 kV, 50 Hz, single-phase overhead line insulation system. If the pin to earth capacitance is also $C$, then the string efficiency is
+  options:
+    - {label: A, md: "50%"}
+    - {label: B, md: "75%", correct: true}
+    - {label: C, md: "90%"}
+    - {label: D, md: "86%"}
+  solution: |
+    **Idea used:** $V_2 = V_1(1 + m)$ and $\eta = \dfrac{V}{nV_n}$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    ```example Working
+    :::given $\given{n = 2},\ \given{m = C/C = 1}$
+    :::find $\eta$
+    :::step Disc next to the line.
+    $V_2 = V_1(1 + 1) = 2V_1$
+    :::step Whole string.
+    $V = V_1 + V_2 = 3V_1$
+    :::step Efficiency.
+    $\eta = \dfrac{3V_1}{2 \times 2V_1} = 0.75$
+    :::answer $\ans{\eta = 75\%}$
+    ```
+
+    The 22 kV and 50 Hz do not matter: efficiency depends only on $m$ and $n$.
+
+    **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-2010-42
+  topic: ps2-string-efficiency
+  sources: [{code: GATE-2010, q: "42", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain insulators. The self capacitance of the insulator is 5 times the shunt capacitance between the link and the ground, as shown in the figure. The voltages across the two insulators are
+
+    *(Figure, in words: two discs of capacitance 5C in series from the earthed cross-arm down to the conductor; a capacitance C from the link between them to the tower. $e_1$ is the voltage across the lower disc, next to the conductor; $e_2$ across the upper disc, next to the cross-arm.)*
+  options:
+    - {label: A, md: '$e_1 = 3.74$ kV, $e_2 = 2.61$ kV'}
+    - {label: B, md: '$e_1 = 3.46$ kV, $e_2 = 2.89$ kV', correct: true}
+    - {label: C, md: '$e_1 = 6.0$ kV, $e_2 = 4.23$ kV'}
+    - {label: D, md: '$e_1 = 5.5$ kV, $e_2 = 5.5$ kV'}
+  solution: |
+    **Idea used:** across the string is the **phase** voltage; the disc next to the line takes more (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    ```example Working
+    :::given $\given{V_L = 11\ \text{kV}},\ \given{m = C/5C = 0.2}$
+    :::find $e_1$ (lower), $e_2$ (upper)
+    :::step Voltage across the string.
+    $V = 11/\sqrt3 = 6.35\ \text{kV}$
+    :::step Lower disc in terms of the upper one.
+    $e_1 = e_2(1 + m) = 1.2\,e_2$
+    :::step Add.
+    $e_2 + 1.2e_2 = 2.2e_2 = 6.35 \Rightarrow e_2 = 2.89\ \text{kV}$
+    :::step Lower disc.
+    $e_1 = 1.2 \times 2.89 = 3.46\ \text{kV}$
+    :::answer $\ans{e_1 = 3.46\ \text{kV},\ e_2 = 2.89\ \text{kV}}$
+    ```
+
+    **Without a calculator:** the two must add to 6.35 kV: only (A) and (B) do. With $m = 0.2$ the ratio is 1.2, which fits (B). (C) wrongly uses the line voltage.
+
+    **Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
+
+- key: ese-2017-118
+  topic: ps2-corona
+  sources: [{code: ESE-2017, q: "118", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following does *not* have an effect on corona?
+  options:
+    - {label: A, md: "Spacing between conductors"}
+    - {label: B, md: "Conductor size"}
+    - {label: C, md: "Line voltage"}
+    - {label: D, md: "Length of conductor", correct: true}
+  solution: |
+    **Idea used:** corona starts when the surface field exceeds the strength of air; $V_d = m_0g_0\delta r\ln(d/r)$ (see *Corona → Factors that affect corona*).
+
+    Spacing ($d$), size ($r$) and voltage all appear. The length only multiplies the total loss; it does not decide whether corona occurs.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2017-119
+  topic: ps2-corona
+  sources: [{code: ESE-2017, q: "119", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding corona:
+
+    1. It causes radio interference.
+    2. It attenuates lightning surges.
+    3. It causes power loss.
+    4. It is more prevalent in the middle conductor of a transmission line employing flat conductor configuration.
+
+    Which of the above statements are correct?
+  options:
+    - {label: A, md: "1, 2 and 3 only"}
+    - {label: B, md: "1, 2 and 4 only"}
+    - {label: C, md: "1, 2, 3 and 4", correct: true}
+    - {label: D, md: "3 and 4 only"}
+  solution: |
+    **Idea used:** see *Corona → Good and bad effects* and *Corona → Factors that affect corona*.
+
+    - 1: true (RIV and TV interference).
+    - 2: true: corona acts like a safety valve and reduces surges.
+    - 3: true.
+    - 4: true: in a flat arrangement the middle conductor has the highest surface gradient.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-1999-1-16
+  topic: ps2-corona
+  sources: [{code: GATE-1999, q: "1.16", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Corona losses are minimized when
+  options:
+    - {label: A, md: "conductor size is reduced"}
+    - {label: B, md: "smooth conductor is reduced", correct: true}
+    - {label: C, md: "sharp points are provided in the line hardware"}
+    - {label: D, md: "current density in conductors is reduced"}
+  solution: |
+    **Idea used:** a smooth surface (irregularity factor $m_0$ near 1) raises the critical disruptive voltage (see *Corona → Ways to reduce corona*).
+
+    Option (B) is printed this way in the source paper; it means "a smooth conductor is used". (A) and (C) increase corona; (D) does not matter, because corona depends on voltage, not current.
+
+    **Answer: (B).** *(Our solution; GATE 1999 key not in the dump.)*
+
+- key: gate-2000-2-16
+  topic: ps2-corona
+  sources: [{code: GATE-2000, q: "2.16", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The corona loss on a particular system at 50 Hz is 1 kW/km per phase. The corona loss at 60 Hz would be
+  options:
+    - {label: A, md: "1 kW/km per phase"}
+    - {label: B, md: "0.83 kW/km per phase"}
+    - {label: C, md: "1.2 kW/km per phase"}
+    - {label: D, md: "1.13 kW/km per phase", correct: true}
+  solution: |
+    **Idea used:** Peek's formula: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+
+    $\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $f$.
+
+    **Asked before (APSC):** APSC Range Forest Officer 2025 Q44, the same question.
+
+    **Answer: (D).** *(Our solution; GATE 2000 key not in the dump.)*
+
+- key: gate-2003-11
+  topic: ps2-corona
+  sources: [{code: GATE-2003, q: "11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Bundled conductors are mainly used in high voltage overhead transmission lines to
+  options:
+    - {label: A, md: "reduce transmission line losses"}
+    - {label: B, md: "increase mechanical strength of the line"}
+    - {label: C, md: "reduce corona", correct: true}
+    - {label: D, md: "reduce sag"}
+  solution: |
+    **Idea used:** a bundle acts like one conductor of large radius, so the surface gradient falls (see *Corona → Ways to reduce corona*).
+
+    **Asked before (APSC):** APSC UTO (Electrical) 2025 Q31 and APSC EI/PED 2024 Q94, the same question.
+
+    **Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: ese-2019-124
+  topic: ps2-corona
+  sources: [{code: ESE-2019, q: "124", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Radio influence voltage (RIV) generated on a transmission line conductor surface is not affected by
+  options:
+    - {label: A, md: "System voltage"}
+    - {label: B, md: "Corona discharges on the conductors"}
+    - {label: C, md: "Rain"}
+    - {label: D, md: "Nearby radio receivers", correct: true}
+  solution: |
+    **Idea used:** RIV is produced by corona, which depends on voltage and weather (see *Corona → What corona is*).
+
+    A radio set nearby **receives** the interference; it does not change what the line produces.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2020-123
+  topic: ps2-corona
+  sources: [{code: ESE-2020, q: "123", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following factors affect Corona?
+
+    1. Atmospheric conditions, temperature, humidity, moisture, ice and fog
+    2. Current of conductor
+    3. Waveform
+    4. Condition of surface of conductors, smoothness and dust
+  options:
+    - {label: A, md: "1, 2 and 3 only"}
+    - {label: B, md: "1, 3 and 4 only", correct: true}
+    - {label: C, md: "1, 2 and 4 only"}
+    - {label: D, md: "2, 3 and 4 only"}
+  solution: |
+    **Idea used:** corona depends on the voltage (and its waveform), the conductor surface and the air, not on the current (see *Corona → Factors that affect corona*).
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2021-63
+  topic: ps2-corona
+  sources: [{code: ESE-2021, q: "63", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is not correct regarding bundle conductors?
+  options:
+    - {label: A, md: "Voltage stress at the conductor surface is reduced by using bundle conductors."}
+    - {label: B, md: "Corona loss is smaller by using bundle conductors."}
+    - {label: C, md: "Current carrying capacity is decreased in bundle conductors as compared with a single conductor of equivalent cross-sectional area.", correct: true}
+    - {label: D, md: "The line having bundle conductors is less liable to cause radio interference."}
+  solution: |
+    **Idea used:** see *Corona → Ways to reduce corona*.
+
+    Several thinner sub-conductors have more surface to cool and less skin effect than one thick conductor of the same area, so the current-carrying capacity **increases**. (A), (B) and (D) are true.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2022-87
+  topic: ps2-corona
+  sources: [{code: ESE-2022, q: "87", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is not an advantage in using bundle conductors?
+  options:
+    - {label: A, md: "Reduced corona loss"}
+    - {label: B, md: "Reduced radio interference"}
+    - {label: C, md: "Increased voltage gradient", correct: true}
+    - {label: D, md: "Reduced surge impedance"}
+  solution: |
+    **Idea used:** bundling makes the conductor behave as one of larger radius, which **lowers** the surface voltage gradient (see *Corona → Ways to reduce corona*).
+
+    Lower surge impedance (D) is an advantage: it raises the surge impedance loading.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2023-97
+  topic: ps2-corona
+  sources: [{code: ESE-2023, q: "97", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is *not* correct?
+  options:
+    - {label: A, md: "The corona loss on the middle conductor is more as compared with the two outer conductors."}
+    - {label: B, md: "The corona loss is less in hilly areas than in plain areas.", correct: true}
+    - {label: C, md: "The rains increase the corona loss in transmission lines."}
+    - {label: D, md: "The height of the conductors from the ground has its effect on corona loss."}
+  solution: |
+    **Idea used:** thin air (low $\delta$) breaks down more easily (see *Corona → Factors that affect corona*).
+
+    In hilly areas the air pressure and density are lower, so $V_d \propto \delta$ falls and corona loss is **more**, not less. (A), (C) and (D) are true.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-117
+  topic: ps2-corona
+  sources: [{code: ESE-2024, q: "117", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is correct regarding reduction of corona loss?
+  options:
+    - {label: A, md: "Corona losses can be reduced by using large dia conductors, hollow conductors and bundled conductors", correct: true}
+    - {label: B, md: "Corona losses can be reduced by using small dia conductors, hollow conductors and bundled conductors"}
+    - {label: C, md: "Corona losses can be reduced by using large dia conductors, hollow conductors and single conductors"}
+    - {label: D, md: "Corona losses can be reduced by using large dia conductors, solid conductors and single conductors"}
+  solution: |
+    **Idea used:** every remedy increases the effective radius (see *Corona → Ways to reduce corona*).
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2026-53
+  topic: ps2-corona
+  sources: [{code: ESE-2026, q: "53", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If $d$ is the distance between the conductors and $e$ is the Euler's number, then the maximum critical disruptive voltage occurs when the radius ($r$) of the conductors is
+  options:
+    - {label: A, md: '$d \times e$'}
+    - {label: B, md: '$d/(1 - e)$'}
+    - {label: C, md: '$d/e$', correct: true}
+    - {label: D, md: '$d/(1 + e)$'}
+  solution: |
+    **Idea used:** $V_d \propto r\ln(d/r)$; set its derivative to zero (see *Corona → Critical voltages*).
+
+    ```example Working
+    :::given $\given{V_d = k\,r\ln(d/r)}$, $d$ fixed
+    :::find $r$ for maximum $V_d$
+    :::step Differentiate with respect to $r$ ($\ln(d/r) = \ln d - \ln r$).
+    $\dfrac{dV_d}{dr} = k\left[\ln\dfrac{d}{r} - 1\right]$
+    :::step Set to zero.
+    $\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
+    :::answer $\ans{r = d/e}$
+    ```
+
+    (A) and (B) give $r > d$ or a negative value, which are impossible.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*

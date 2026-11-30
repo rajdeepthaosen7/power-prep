@@ -30,8 +30,16 @@ chapters:
   - slug: overhead-lines-insulators
     name: Overhead lines, insulators and corona
     sort: 2
-    description: Line supports and conductors, sag, string insulators and string efficiency, corona.
-    legacy_topics: [overhead-insulators-117]
+    description: Line conductors (ACSR) and supports; sag and tension, supports at unequal levels, wind and ice; insulator materials and types; voltage across a suspension string, string efficiency, guard ring and grading; corona, critical voltages, Peek's loss formula and bundled conductors.
+    dir: 02-overhead-lines
+    topics:
+      - {slug: ps2-conductors-supports, name: "Line conductors and supports", note: 01-conductors-supports.md}
+      - {slug: ps2-sag, name: "Sag and tension", note: 02-sag.md}
+      - {slug: ps2-insulators, name: "Insulator types and materials", note: 03-insulators.md}
+      - {slug: ps2-string-efficiency, name: "Voltage across a string and string efficiency", note: 04-string-efficiency.md}
+      - {slug: ps2-corona, name: "Corona", note: 05-corona.md}
+      - {slug: ps2-chapter-summary, name: "Chapter 2 at a glance", note: 06-chapter-summary.md}
+    retire_legacy_topics: [overhead-insulators-117]
 
   - slug: cables-grounding
     name: Underground cables
@@ -129,3 +137,7 @@ chapters:
     description: HVDC links and their converters, advantages over AC; FACTS devices.
     legacy_topics: [hvdc-transmission-155, facts-voltage-source-converter-control-182]
 
+# one-off re-tagging of questions not yet written
+fixes:
+  # the field round a three-conductor bundle: needs the figure redrawn (points X, Y, Z, W), kept in its Chapter 2 topic
+  - {source: GATE-2007, q: "6", topic: ps2-corona}

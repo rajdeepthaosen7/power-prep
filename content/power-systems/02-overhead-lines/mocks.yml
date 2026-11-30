@@ -1,0 +1,87 @@
+# Chapter 2 mock tests (APSC format: 4-option MCQs, +1 / -0.25, about 72 seconds per question, no calculator).
+# Question count follows coverage: pyq = every Chapter 2 exam question; fresh = practice-1 (every concept at least once);
+# mix = every concept again, about half exam questions and half new ones from practice-2 (different from the fresh mock).
+
+- code: ps-ch2-mock-pyq
+  title: 'Chapter 2 mock: PYQs only'
+  variant: PYQ
+  description: All Chapter 2 exam questions (GATE EE 1999-2010, ESE 2017-2026, APSC 2023).
+  questions:
+  - apgcl-2023-50
+  - ese-2021-146
+  - aegcl-2023-33
+  - gate-2010-42
+  - ese-2017-118
+  - ese-2017-119
+  - gate-1999-1-16
+  - gate-2000-2-16
+  - gate-2003-11
+  - ese-2019-124
+  - ese-2020-123
+  - ese-2021-63
+  - ese-2022-87
+  - ese-2023-97
+  - ese-2024-117
+  - ese-2026-53
+
+- code: ps-ch2-mock-fresh
+  title: 'Chapter 2 mock: fresh questions'
+  variant: FRESH
+  description: New APSC-style questions (one-line facts and hand-worked numericals, some from other APSC papers), at least one for every concept of the chapter.
+  questions:
+  - ps2-p-001
+  - ps2-p-002
+  - ps2-p-003
+  - ps2-p-004
+  - ps2-p-005
+  - ps2-p-006
+  - ps2-p-007
+  - ps2-p-008
+  - ps2-p-009
+  - ps2-p-010
+  - ps2-p-011
+  - ps2-p-012
+  - ps2-p-013
+  - ps2-p-014
+  - ps2-p-015
+  - ps2-p-016
+  - ps2-p-017
+  - ps2-p-018
+  - ps2-p-019
+  - ps2-p-020
+  - ps2-p-021
+  - ps2-p-022
+  - ps2-p-023
+  - ps2-p-024
+  - ps2-p-025
+  - ps2-p-026
+  - ps2-p-027
+  - ps2-p-028
+
+- code: ps-ch2-mock-mix
+  title: 'Chapter 2 mock: mixed'
+  variant: MIX
+  description: 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).'
+  questions:
+  - ps2-p-029
+  - ps2-p-030
+  - ps2-p-031
+  - ps2-p-032
+  - ps2-p-033
+  - apgcl-2023-50
+  - ps2-p-034
+  - ps2-p-035
+  - aegcl-2023-33
+  - ps2-p-036
+  - ps2-p-037
+  - ps2-p-038
+  - ese-2017-118
+  - gate-1999-1-16
+  - gate-2003-11
+  - ese-2020-123
+  - ese-2022-87
+  - ese-2024-117
+  - ps2-p-039
+  - ps2-p-040
+  - ps2-p-041
+  - ps2-p-042

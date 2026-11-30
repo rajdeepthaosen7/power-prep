@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 310">
+<line x1="20" y1="30" x2="200" y2="30" stroke="currentColor" stroke-width="1.4"/>
+<line x1="40" y1="30" x2="40" y2="300" stroke="currentColor" stroke-width="1.4"/>
+<text x="46.0" y="296.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">tower</text>
+<text x="110.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cross-arm (earthed)</text>
+<line x1="200" y1="30" x2="200" y2="67.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="200" y1="73.0" x2="200" y2="110" stroke="currentColor" stroke-width="1.4"/>
+<line x1="189.0" y1="67.0" x2="211.0" y2="67.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="189.0" y1="73.0" x2="211.0" y2="73.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="218.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="270" y1="34" x2="270" y2="106" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,34.0 267.0,40.0 273.0,40.0" fill="currentColor"/>
+<polygon points="270.0,106.0 267.0,100.0 273.0,100.0" fill="currentColor"/>
+<text x="278.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V1</text>
+<line x1="200" y1="110" x2="200" y2="147.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="200" y1="153.0" x2="200" y2="190" stroke="currentColor" stroke-width="1.4"/>
+<line x1="189.0" y1="147.0" x2="211.0" y2="147.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="189.0" y1="153.0" x2="211.0" y2="153.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="218.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="270" y1="114" x2="270" y2="186" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,114.0 267.0,120.0 273.0,120.0" fill="currentColor"/>
+<polygon points="270.0,186.0 267.0,180.0 273.0,180.0" fill="currentColor"/>
+<text x="278.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V2</text>
+<line x1="200" y1="190" x2="200" y2="227.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="200" y1="233.0" x2="200" y2="270" stroke="currentColor" stroke-width="1.4"/>
+<line x1="189.0" y1="227.0" x2="211.0" y2="227.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="189.0" y1="233.0" x2="211.0" y2="233.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="218.0" y="230.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="270" y1="194" x2="270" y2="266" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,194.0 267.0,200.0 273.0,200.0" fill="currentColor"/>
+<polygon points="270.0,266.0 267.0,260.0 273.0,260.0" fill="currentColor"/>
+<text x="278.0" y="230.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V3</text>
+<circle cx="200" cy="110" r="3" fill="currentColor"/>
+<line x1="40" y1="110" x2="137" y2="110" stroke="currentColor" stroke-width="1.4"/>
+<line x1="143" y1="110" x2="200" y2="110" stroke="currentColor" stroke-width="1.4"/>
+<line x1="137.0" y1="100.0" x2="137.0" y2="120.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="143.0" y1="100.0" x2="143.0" y2="120.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="140.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">mC</text>
+<circle cx="200" cy="190" r="3" fill="currentColor"/>
+<line x1="40" y1="190" x2="137" y2="190" stroke="currentColor" stroke-width="1.4"/>
+<line x1="143" y1="190" x2="200" y2="190" stroke="currentColor" stroke-width="1.4"/>
+<line x1="137.0" y1="180.0" x2="137.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="143.0" y1="180.0" x2="143.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="140.0" y="174.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">mC</text>
+<circle cx="200" cy="270" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="200.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line conductor</text>
+<text x="310.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V = V1 + V2 + V3</text>
+<text x="310.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V3, next to the line,</text>
+<text x="310.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the largest</text>
+</svg>

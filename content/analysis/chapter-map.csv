@@ -225,8 +225,8 @@ Power Systems Ch1: Generation and economics,yes,AEGCL,27,Generation - hydro plan
 Power Systems Ch1: Generation and economics,yes,AEGCL,42,Generation - thermal plants,,Not traced,,aegcl-2023-42
 Power Systems Ch1: Generation and economics,yes,APDCL,81,Generation - hydro plants,,Not traced,,apdcl-2023-81
 Power Systems Ch1: Generation and economics,yes,APGCL,47,Generation - hydro plants,GATE-EE 2004 (Kaplan turbine),Same question,1,apgcl-2023-47
-"Power Systems Ch2: Overhead lines, insulators and corona",no,AEGCL,33,Overhead insulators,GATE-EE 1994,Same idea,2,
-"Power Systems Ch2: Overhead lines, insulators and corona",no,APGCL,50,Overhead insulators,"Question bank (testbook, edurev; V.K. Mehta objective wording)",Found in a question bank (exam not named),,
+"Power Systems Ch2: Overhead lines, insulators and corona",yes,AEGCL,33,Overhead insulators,GATE-EE 1994,Same idea,2,aegcl-2023-33
+"Power Systems Ch2: Overhead lines, insulators and corona",yes,APGCL,50,Overhead insulators,"Question bank (testbook, edurev; V.K. Mehta objective wording)",Found in a question bank (exam not named),,apgcl-2023-50
 Power Systems Ch3: Underground cables,no,APDCL,77,Underground cables,,Not traced,,
 "Power Systems Ch14: Symmetrical components, unsymmetrical faults and neutral grounding",no,APDCL,82,Neutral grounding,Question bank (testbook; exam not named),Same idea,,
 "Power Systems Ch5: Line parameters (R, L and C)",no,APGCL,98,Transmission line - inductance,GATE-EE 2001,Same question,2,

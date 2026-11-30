@@ -1,0 +1,265 @@
+# Our own APSC-style questions for the Chapter 2 MIXED mock (none of them is in the fresh mock): every concept again.
+
+- key: ps2-p-029
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The earth (ground) wire at the top of a transmission tower is mainly used to
+  options:
+    - {label: A, md: "carry the neutral current"}
+    - {label: B, md: "protect the line conductors from direct lightning strokes", correct: true}
+    - {label: C, md: "reduce corona"}
+    - {label: D, md: "support the tower mechanically"}
+  solution: |
+    **Idea used:** see *Line conductors and supports → Main parts of an overhead line*.
+
+    **Answer: (B).**
+
+- key: ps2-p-030
+  topic: ps2-conductors-supports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Compared with a copper conductor of the same resistance, an aluminium conductor is
+  options:
+    - {label: A, md: "smaller in diameter and heavier"}
+    - {label: B, md: "larger in diameter and lighter", correct: true}
+    - {label: C, md: "the same size and weight"}
+    - {label: D, md: "larger in diameter and heavier"}
+  solution: |
+    **Idea used:** aluminium has about 60% of copper's conductivity but about 1/3 of its density (see *Line conductors and supports → Conductor materials*).
+
+    It needs more cross-section, so it is larger in diameter, yet about half the weight. The larger diameter also reduces corona.
+
+    **Answer: (B).**
+
+- key: ps2-p-031
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the working tension of a line is doubled (everything else the same), the sag becomes
+  options:
+    - {label: A, md: "double"}
+    - {label: B, md: "half", correct: true}
+    - {label: C, md: "one-fourth"}
+    - {label: D, md: "four times"}
+  solution: |
+    **Idea used:** $S = \dfrac{wl^2}{8T}$, so $S \propto 1/T$ (see *Sag and tension → Supports at the same level*).
+
+    **Answer: (B).**
+
+- key: ps2-p-032
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Span 300 m, conductor weight 1 kg/m, tension 2250 kg. One support is 6 m higher than the other. The lowest point of the conductor is at a horizontal distance from the lower support of
+  options:
+    - {label: A, md: "150 m"}
+    - {label: B, md: "105 m", correct: true}
+    - {label: C, md: "195 m"}
+    - {label: D, md: "45 m"}
+  solution: |
+    **Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ (see *Sag and tension → Supports at different levels*).
+
+    $\dfrac{2250 \times 6}{300} = 45$; $x_1 = 150 - 45 = 105$ m. (C) is the distance from the higher support.
+
+    **Answer: (B).**
+
+- key: ps2-p-033
+  topic: ps2-sag
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A conductor has a breaking strength of 4000 kg. With a factor of safety of 2, the working tension used in sag calculations is
+  options:
+    - {label: A, md: "8000 kg"}
+    - {label: B, md: "4000 kg"}
+    - {label: C, md: "2000 kg", correct: true}
+    - {label: D, md: "1000 kg"}
+  solution: |
+    **Idea used:** $T$ = breaking strength ÷ factor of safety (see *Sag and tension → Why a line sags*).
+
+    **Answer: (C).**
+
+- key: ps2-p-034
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Shackle insulators are generally used for
+  options:
+    - {label: A, md: "400 kV lines"}
+    - {label: B, md: "low-voltage distribution lines", correct: true}
+    - {label: C, md: "river crossings on 220 kV lines"}
+    - {label: D, md: "substation bus bars"}
+  solution: |
+    **Idea used:** see *Insulator types and materials → Types of insulators*.
+
+    River crossings use strain strings; bus bars use post insulators.
+
+    **Answer: (B).**
+
+- key: ps2-p-035
+  topic: ps2-insulators
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The sheds (petticoats) on an insulator are provided to
+  options:
+    - {label: A, md: "reduce its weight"}
+    - {label: B, md: "increase the creepage (leakage) distance along the surface", correct: true}
+    - {label: C, md: "increase its capacitance"}
+    - {label: D, md: "reduce its puncture strength"}
+  solution: |
+    **Idea used:** see *Insulator types and materials → What an insulator must do*.
+
+    A longer surface path means less leakage and fewer flashovers in rain.
+
+    **Answer: (B).**
+
+- key: ps2-p-036
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A two-disc string has $m = 0.25$. If the voltage across the disc nearest the cross-arm is 8 kV, the voltage of the line conductor to earth is
+  options:
+    - {label: A, md: "16 kV"}
+    - {label: B, md: "18 kV", correct: true}
+    - {label: C, md: "10 kV"}
+    - {label: D, md: "20 kV"}
+  solution: |
+    **Idea used:** $V_2 = V_1(1 + m)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+
+    $V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
+
+    **Answer: (B).**
+
+- key: ps2-p-037
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The string efficiency of a suspension insulator string
+  options:
+    - {label: A, md: "increases with the number of discs"}
+    - {label: B, md: "decreases with the number of discs", correct: true}
+    - {label: C, md: "does not depend on the number of discs"}
+    - {label: D, md: "is always 100%"}
+  solution: |
+    **Idea used:** see *Voltage across a string and string efficiency → Improving the string efficiency*.
+
+    **Answer: (B).**
+
+- key: ps2-p-038
+  topic: ps2-string-efficiency
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    String efficiency can be improved by
+  options:
+    - {label: A, md: "using shorter cross-arms"}
+    - {label: B, md: "using longer cross-arms", correct: true}
+    - {label: C, md: "placing the largest-capacitance disc next to the cross-arm"}
+    - {label: D, md: "increasing the shunt capacitance"}
+  solution: |
+    **Idea used:** a longer cross-arm moves the string away from the tower, reducing $m$ (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+
+    **Answer: (B).**
+
+- key: ps2-p-039
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    One advantage of corona is that it
+  options:
+    - {label: A, md: "improves the power factor"}
+    - {label: B, md: "reduces the effect of lightning and switching surges", correct: true}
+    - {label: C, md: "reduces radio interference"}
+    - {label: D, md: "reduces line losses"}
+  solution: |
+    **Idea used:** see *Corona → Good and bad effects*.
+
+    **Answer: (B).**
+
+- key: ps2-p-040
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The air density factor $\delta$ is
+  options:
+    - {label: A, md: '$\dfrac{3.92\,b}{273 + t}$', correct: true}
+    - {label: B, md: '$\dfrac{273 + t}{3.92\,b}$'}
+    - {label: C, md: '$\dfrac{3.92\,t}{273 + b}$'}
+    - {label: D, md: '$3.92\,b\,(273 + t)$'}
+  solution: |
+    **Idea used:** density rises with pressure $b$ and falls with temperature $t$ (see *Corona → Critical voltages*).
+
+    At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
+
+    **Answer: (A).**
+
+- key: ps2-p-041
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The visual critical voltage of a line is
+  options:
+    - {label: A, md: "lower than the critical disruptive voltage"}
+    - {label: B, md: "equal to the critical disruptive voltage"}
+    - {label: C, md: "higher than the critical disruptive voltage", correct: true}
+    - {label: D, md: "unrelated to the critical disruptive voltage"}
+  solution: |
+    **Idea used:** corona starts at $V_d$, but the glow becomes visible only at a somewhat higher voltage (see *Corona → Critical voltages*).
+
+    **Answer: (C).**
+
+- key: ps2-p-042
+  topic: ps2-corona
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    According to Peek's formula, corona power loss varies as
+  options:
+    - {label: A, md: '$(V - V_d)$'}
+    - {label: B, md: '$(V - V_d)^2$', correct: true}
+    - {label: C, md: '$V^2$'}
+    - {label: D, md: '$1/(V - V_d)$'}
+  solution: |
+    **Idea used:** see *Corona → Critical voltages*.
+
+    **Answer: (B).**
