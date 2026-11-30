@@ -4,6 +4,7 @@
 # Q8 and Q9 are written in Signals & Systems Ch1 (questions-2.yml, questions-1.yml), so they are not here.
 # Q53 is written in Measurements Ch1 (questions-2.yml), so it is not here.
 # Q23 and Q45 are written in Power Electronics Ch1 (questions-1.yml), so they are not here.
+# Q13 and Q38 are written in EMF Ch1 (questions-1.yml, questions-2.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 1
@@ -263,30 +264,6 @@ questions:
       current (then $I_B = 1$ mA and $\beta = 9$), or forgetting the 0.6 V drop (then $\beta \approx 22$).
 
       **Answer: 19** (GATE accepted 18 to 20).
-  - n: 13
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    stem: |
-      In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a
-      continuous function of $r$ and $z$. Let $\vec{E}$ be the resulting electric field. Then the magnitude of $\nabla \times \vec{E}$
-    options:
-      - {label: A, md: "increases with $r$."}
-      - {label: B, md: "is 0.", correct: true}
-      - {label: C, md: "is 3."}
-      - {label: D, md: "decreases with $z$."}
-    solution: |
-      **Idea used:** an electrostatic field comes from a potential, $\vec{E} = -\nabla\varphi$, and the curl of a gradient is always zero.
-
-      1. $\vec{E} = -\nabla f(r, z)$.
-      2. $\nabla \times \vec{E} = -\nabla \times (\nabla f) = 0$, for any smooth $f$.
-
-      So the electrostatic field is **conservative** (irrotational) everywhere, whatever the shape of the charge.
-
-      **Without a calculator:** "static charge" and "potential is given" are the two clues. Static electric fields have zero curl
-      (Faraday's law with no changing magnetic field: $\nabla \times \vec{E} = -\partial\vec{B}/\partial t = 0$).
-
-      **Answer: (B) 0.**
   - n: 14
     marks: 1
     type: NAT
@@ -850,33 +827,6 @@ questions:
       out go (B) and (D). At full scale (111) $B_0 = 1$, but $X_2 \oplus X_1 = 0$ there, so (C) fails.
 
       **Answer: (A).**
-  - n: 38
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve
-      in the $x$-$y$ plane is
-    options:
-      - {label: A, md: "$x = -2$"}
-      - {label: B, md: "$y = 2$"}
-      - {label: C, md: "$x^2 + y^2 = 2$"}
-      - {label: D, md: "$(x + 2)^2 + y^2 = 16$", correct: true}
-    solution: |
-      **Idea used:** potential of a point charge is $\dfrac{kq}{r}$. Zero total potential needs the two terms to cancel.
-
-      1. At a point $(x, y)$: $r_1$ = distance from $(0, 0)$, $r_2$ = distance from $(6, 0)$.
-      2. $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$, so $r_2 = 2r_1$, i.e. $r_2^2 = 4r_1^2$.
-      3. $(x - 6)^2 + y^2 = 4(x^2 + y^2)$.
-      4. $x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2$, so $3x^2 + 3y^2 + 12x - 36 = 0$.
-      5. Divide by 3: $x^2 + y^2 + 4x - 12 = 0$. Complete the square: $(x + 2)^2 + y^2 = 16$.
-
-      A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
-
-      **Without a calculator:** test points. On the x-axis between the charges the zero point is where $r_2 = 2r_1$: $x = 2$
-      ($r_1 = 2$, $r_2 = 4$). Only (D) passes through $(2, 0)$: $(2 + 2)^2 + 0 = 16$. ✔
-
-      **Answer: (D).**
   - n: 39
     marks: 2
     type: NAT

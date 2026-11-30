@@ -2,6 +2,7 @@
 # Q23 is written in Circuits Ch1 (questions-3.yml), so it is not here.
 # Q3, Q42 and Q55 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
 # Q1 and Q26 are written in Analog & Digital Ch1 (questions-2.yml), so they are not here.
+# Q25 is written in EMF Ch1 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -542,33 +543,6 @@ questions:
       **Without a calculator:** KCL + KVL = branches. Option B uses $n$ (5) for KCL, forgetting the reference node.
 
       **Answer: (D).**
-  - n: 25
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will
-      be at the point
-
-      ![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
-    options:
-      - {label: A, md: "A", correct: true}
-      - {label: B, md: "B"}
-      - {label: C, md: "C"}
-      - {label: D, md: "D"}
-    solution: |
-      **Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there. Inside
-      a conductor the field is zero.
-
-      1. D is inside the electrode: field $= 0$.
-      2. B is on the flat (long) side: low curvature, low field.
-      3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little
-      potential difference, so the field near C is pushed down.
-      4. A is a sharp tip facing open space (towards lower potential far away). So A has the largest field.
-
-      **Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
-
-      **Answer: (A).**
   - n: 27
     marks: 2
     type: MCQ

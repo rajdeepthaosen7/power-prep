@@ -550,57 +550,6 @@ END $ppimport$;
 DO $ppimport$
 DECLARE qid int; tid int; subj int;
 BEGIN
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q13';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q13')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q13: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$...', 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a
-continuous function of $r$ and $z$. Let $\vec{E}$ be the resulting electric field. Then the magnitude of $\nabla \times \vec{E}$
-', '**Idea used:** an electrostatic field comes from a potential, $\vec{E} = -\nabla\varphi$, and the curl of a gradient is always zero.
-
-1. $\vec{E} = -\nabla f(r, z)$.
-2. $\nabla \times \vec{E} = -\nabla \times (\nabla f) = 0$, for any smooth $f$.
-
-So the electrostatic field is **conservative** (irrotational) everywhere, whatever the shape of the charge.
-
-**Without a calculator:** "static charge" and "potential is given" are the two clues. Static electric fields have zero curl
-(Faraday''s law with no changing magnetic field: $\nabla \times \vec{E} = -\partial\vec{B}/\partial t = 0$).
-
-**Answer: (B) 0.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q13', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$...'), stem_md = 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a
-continuous function of $r$ and $z$. Let $\vec{E}$ be the resulting electric field. Then the magnitude of $\nabla \times \vec{E}$
-', solution_md = '**Idea used:** an electrostatic field comes from a potential, $\vec{E} = -\nabla\varphi$, and the curl of a gradient is always zero.
-
-1. $\vec{E} = -\nabla f(r, z)$.
-2. $\nabla \times \vec{E} = -\nabla \times (\nabla f) = 0$, for any smooth $f$.
-
-So the electrostatic field is **conservative** (irrotational) everywhere, whatever the shape of the charge.
-
-**Without a calculator:** "static charge" and "potential is given" are the two clues. Static electric fields have zero curl
-(Faraday''s law with no changing magnetic field: $\nabla \times \vec{E} = -\partial\vec{B}/\partial t = 0$).
-
-**Answer: (B) 0.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increases with $r$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'is 0.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'is 3.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decreases with $z$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-END $ppimport$;
-DO $ppimport$
-DECLARE qid int; tid int; subj int;
-BEGIN
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -1915,63 +1864,6 @@ out go (B) and (D). At full scale (111) $B_0 = 1$, but $X_2 \oplus X_1 = 0$ ther
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2016-s1-q37', '<svg width="545" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-53.236000000000054 -23.9 474.1242863405995 425.94000000000005"><path d="M 0.0,-0.0 L -0,28.8 L 9,31.8 L -9,37.8 L 9,43.8 L -9,49.8 L 9,55.8 L -9,61.8 L -0,64.8 L -0,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -1.719404106002884e-14,93.60000000000001 L -0,122.4 L 9,125.4 L -9,131.4 L 9,137.4 L -9,143.4 L 9,149.4 L -9,155.4 L -0,158.4 L -0,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -3.438808212005768e-14,187.20000000000002 L -0,216 L 9,219 L -9,225 L 9,231 L -9,237 L 9,243 L -9,249 L -0,252 L -0,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -5.1582123180086515e-14,280.8 L -0,309.6 L 9,312.6 L -9,318.6 L 9,324.6 L -9,330.6 L 9,336.6 L -9,342.6 L -0,345.6 L -0,374.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -6.877616424011536e-14,374.40000000000003 L -0,388.8 L -9,388.8 L 9,388.8 M -6.3,393.12 L 6.3,393.12 M -1.8,397.44 L 1.8,397.44" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 137.7,116.10000000000001 L 137.7,71.1 L 215.642,116.1 L 137.7,161.1 L 137.7,116.1 M 215.642,116.1" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,93.60000000000001 L 151.043,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,138.6 L 151.043,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 147.4427857925749,142.20000000000002 L 147.443,135" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,93.60000000000001 L 137.7,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,138.6 L 137.7,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 215.64228634059947,116.10000000000001 L 238.142,116.1" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -1.719404106002884e-14,93.60000000000001 L 57.6,93.6 L 115.2,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,138.6 L 97.2,138.6 L 79.2,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 137.7,209.70000000000002 L 137.7,164.7 L 215.642,209.7 L 137.7,254.7 L 137.7,209.7 M 215.642,209.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,187.20000000000002 L 151.043,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,232.20000000000002 L 151.043,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 147.4427857925749,235.8 L 147.443,228.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,187.20000000000002 L 137.7,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,232.20000000000002 L 137.7,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 215.64228634059947,209.70000000000002 L 238.142,209.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -3.438808212005768e-14,187.20000000000002 L 57.6,187.2 L 115.2,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,232.20000000000002 L 97.2,232.2 L 79.2,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 137.7,303.3 L 137.7,258.3 L 215.642,303.3 L 137.7,348.3 L 137.7,303.3 M 215.642,303.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,280.8 L 151.043,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.84278579257494,325.8 L 151.043,325.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 147.4427857925749,329.40000000000003 L 147.443,322.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,280.8 L 137.7,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,325.8 L 137.7,325.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 215.64228634059947,303.3 L 238.142,303.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -5.1582123180086515e-14,280.8 L 57.6,280.8 L 115.2,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.19999999999999,325.8 L 97.2,325.8 L 79.2,325.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.19999999999999,138.6 L 79.2,238.5 L 79.2,338.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 238.14228634059947,116.10000000000001 L 263.342,116.1 L 288.542,116.1" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 238.14228634059947,209.70000000000002 L 263.342,209.7 L 288.542,209.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 238.14228634059947,303.3 L 263.342,303.3 L 288.542,303.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.5422863405995,87.3 L 328.142,87.3 L 367.742,87.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 367.74228634059943,87.3 L 367.742,209.7 L 367.742,332.1" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 367.74228634059943,332.1 L 328.142,332.1 L 288.542,332.1" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.5422863405995,332.1 L 288.542,209.7 L 288.542,87.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 367.74228634059943,191.70000000000005 L 382.142,191.7 L 396.542,191.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 367.74228634059943,227.70000000000005 L 382.142,227.7 L 396.542,227.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-12.600000000000007" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-12.600000000000007" dy="13">100 Ω</tspan></text><text x="-12.600000000000025" y="127.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-12.600000000000025" dy="13">200 Ω</tspan></text><text x="-12.60000000000004" y="221.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-12.60000000000004" dy="13">200 Ω</tspan></text><text x="-12.600000000000058" y="314.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-12.600000000000058" dy="13">100 Ω</tspan></text><text x="82.8" y="339.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="82.8" dy="13">VIN</tspan></text><text x="263.34228634059946" y="99.5" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="263.34228634059946" dy="13">X2</tspan></text><text x="263.34228634059946" y="193.10000000000002" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="263.34228634059946" dy="13">X1</tspan></text><text x="263.34228634059946" y="286.70000000000005" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="263.34228634059946" dy="13">X0</tspan></text><text x="324.5422863405995" y="182.30000000000007" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="324.5422863405995" dy="13">Digital</tspan></text><text x="324.5422863405995" y="203.90000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="324.5422863405995" dy="13">circuit</tspan></text><text x="400.14228634059947" y="178.70000000000005" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="400.14228634059947" dy="13">B1</tspan></text><text x="400.14228634059947" y="214.70000000000005" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="400.14228634059947" dy="13">B0</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="0.0" y="-19.3" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="0.0" dy="13">3 V</tspan></text><circle cx="-0" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="-0" cy="187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="-0" cy="280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="79.2" cy="138.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="79.2" cy="232.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="79.2" cy="325.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-END $ppimport$;
-DO $ppimport$
-DECLARE qid int; tid int; subj int;
-BEGIN
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q38';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q38')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q38: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is', 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve
-in the $x$-$y$ plane is
-', '**Idea used:** potential of a point charge is $\dfrac{kq}{r}$. Zero total potential needs the two terms to cancel.
-
-1. At a point $(x, y)$: $r_1$ = distance from $(0, 0)$, $r_2$ = distance from $(6, 0)$.
-2. $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$, so $r_2 = 2r_1$, i.e. $r_2^2 = 4r_1^2$.
-3. $(x - 6)^2 + y^2 = 4(x^2 + y^2)$.
-4. $x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2$, so $3x^2 + 3y^2 + 12x - 36 = 0$.
-5. Divide by 3: $x^2 + y^2 + 4x - 12 = 0$. Complete the square: $(x + 2)^2 + y^2 = 16$.
-
-A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
-
-**Without a calculator:** test points. On the x-axis between the charges the zero point is where $r_2 = 2r_1$: $x = 2$
-($r_1 = 2$, $r_2 = 4$). Only (D) passes through $(2, 0)$: $(2 + 2)^2 + 0 = 16$. ✔
-
-**Answer: (D).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q38', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is'), stem_md = 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve
-in the $x$-$y$ plane is
-', solution_md = '**Idea used:** potential of a point charge is $\dfrac{kq}{r}$. Zero total potential needs the two terms to cancel.
-
-1. At a point $(x, y)$: $r_1$ = distance from $(0, 0)$, $r_2$ = distance from $(6, 0)$.
-2. $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$, so $r_2 = 2r_1$, i.e. $r_2^2 = 4r_1^2$.
-3. $(x - 6)^2 + y^2 = 4(x^2 + y^2)$.
-4. $x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2$, so $3x^2 + 3y^2 + 12x - 36 = 0$.
-5. Divide by 3: $x^2 + y^2 + 4x - 12 = 0$. Complete the square: $(x + 2)^2 + y^2 = 16$.
-
-A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
-
-**Without a calculator:** test points. On the x-axis between the charges the zero point is where $r_2 = 2r_1$: $x = 2$
-($r_1 = 2$, $r_2 = 4$). Only (D) passes through $(2, 0)$: $(2 + 2)^2 + 0 = 16$. ✔
-
-**Answer: (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = -2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$y = 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x^2 + y^2 = 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(x + 2)^2 + y^2 = 16$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
 END $ppimport$;
 DO $ppimport$
 DECLARE qid int; tid int; subj int;
@@ -4028,76 +3920,6 @@ $= b - n + 1$ (one per loop, that is, per link of a tree).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4 and 3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-END $ppimport$;
-DO $ppimport$
-DECLARE qid int; tid int; subj int;
-BEGIN
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q25';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q25')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q25: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point', 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will
-be at the point
-
-![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
-', '**Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there. Inside
-a conductor the field is zero.
-
-1. D is inside the electrode: field $= 0$.
-2. B is on the flat (long) side: low curvature, low field.
-3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little
-potential difference, so the field near C is pushed down.
-4. A is a sharp tip facing open space (towards lower potential far away). So A has the largest field.
-
-**Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
-
-**Answer: (A).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q25', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point'), stem_md = 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will
-be at the point
-
-![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
-', solution_md = '**Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there. Inside
-a conductor the field is zero.
-
-1. D is inside the electrode: field $= 0$.
-2. B is on the flat (long) side: low curvature, low field.
-3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little
-potential difference, so the field near C is pushed down.
-4. A is a sharp tip facing open space (towards lower potential far away). So A has the largest field.
-
-**Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
-
-**Answer: (A).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2016-s2-q25', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 130">
-<ellipse cx="110" cy="60" rx="85" ry="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<ellipse cx="300" cy="60" rx="80" ry="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
-<circle cx="25" cy="60" r="3.2" fill="currentColor"/>
-<circle cx="195" cy="60" r="3.2" fill="currentColor"/>
-<circle cx="110" cy="100" r="3.2" fill="currentColor"/>
-<circle cx="110" cy="60" r="3.2" fill="currentColor"/>
-<text x="14.0" y="65.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
-<text x="205.0" y="50.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
-<text x="110.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
-<text x="122.0" y="65.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">D</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 END $ppimport$;
 DO $ppimport$
 DECLARE qid int; tid int; subj int;

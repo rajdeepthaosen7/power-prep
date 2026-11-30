@@ -1,0 +1,273 @@
+# Our own APSC-style questions for the Chapter 1 MIXED mock (none of them is in the fresh mock): every concept again.
+
+- key: ef1-p-029
+  topic: ef1-vectors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The magnitude of the vector $\vec A = 2\vec a_x - 6\vec a_y + 3\vec a_z$ is
+  options:
+    - {label: A, md: "11"}
+    - {label: B, md: "7", correct: true}
+    - {label: C, md: "49"}
+    - {label: D, md: "−1"}
+  solution: |
+    **Idea used:** $|\vec A| = \sqrt{A_x^2 + A_y^2 + A_z^2}$ (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+
+    $\sqrt{4 + 36 + 9} = \sqrt{49} = 7$. (A) just adds the sizes; (D) adds the components.
+
+    **Answer: (B).**
+
+- key: ef1-p-030
+  topic: ef1-vectors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    $\vec A = \vec a_x + 2\vec a_y$ and $\vec B = 3\vec a_x + \vec a_y$. The value of $\vec A \times \vec B$ is
+  options:
+    - {label: A, md: '$5\vec a_z$'}
+    - {label: B, md: '$-5\vec a_z$', correct: true}
+    - {label: C, md: '$7\vec a_z$'}
+    - {label: D, md: "5"}
+  solution: |
+    **Idea used:** in the x–y plane, $\vec A \times \vec B = (A_xB_y - A_yB_x)\vec a_z$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+
+    $(1 \times 1 - 2 \times 3)\vec a_z = -5\vec a_z$. (D) is the dot product, $3 + 2 = 5$.
+
+    **Answer: (B).**
+
+- key: ef1-p-031
+  topic: ef1-del-operator
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For any scalar field $V$, $\nabla \times (\nabla V)$ is
+  options:
+    - {label: A, md: '$\nabla^2 V$'}
+    - {label: B, md: "zero", correct: true}
+    - {label: C, md: '$\nabla V$'}
+    - {label: D, md: "a unit vector"}
+  solution: |
+    **Idea used:** the curl of a gradient is always zero (see *Gradient, divergence and curl → Curl and Stokes' theorem*).
+
+    **Answer: (B).**
+
+- key: ef1-p-032
+  topic: ef1-del-operator
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The total outward flux of $\vec v = x^2\vec a_x + y^2\vec a_y + z\,\vec a_z$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$ is
+  options:
+    - {label: A, md: '$\pi$'}
+    - {label: B, md: '$2\pi$', correct: true}
+    - {label: C, md: '$4\pi$'}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** divergence theorem (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+
+    $\nabla \cdot \vec v = 2x + 2y + 1$. Over a cylinder centred on the z-axis the $x$ and $y$ terms integrate to zero, leaving the volume $\pi \times 1^2 \times 2 = 2\pi$.
+
+    **Answer: (B).**
+
+- key: ef1-p-033
+  topic: ef1-del-operator
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The value of $c$ that makes $\vec F = (3x + y)\vec a_x + (2y - z)\vec a_y + (x + cz)\vec a_z$ solenoidal is
+  options:
+    - {label: A, md: "5"}
+    - {label: B, md: "−5", correct: true}
+    - {label: C, md: "−1"}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** solenoidal means $\nabla \cdot \vec F = 0$ (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+
+    $3 + 2 + c = 0 \Rightarrow c = -5$.
+
+    **Answer: (B).**
+
+- key: ef1-p-034
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The electric field at a distance of 3 m from a point charge of 2 μC in air is
+  options:
+    - {label: A, md: "6000 V/m"}
+    - {label: B, md: "2000 V/m", correct: true}
+    - {label: C, md: "667 V/m"}
+    - {label: D, md: "18 000 V/m"}
+  solution: |
+    **Idea used:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (see *Coulomb's law and electric field → Electric field intensity*).
+
+    $9 \times 10^9 \times 2 \times 10^{-6} / 9 = 18\,000 / 9 = 2000$ V/m. (A) divides by 3 instead of 9.
+
+    **Answer: (B).**
+
+- key: ef1-p-035
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The electric field near an infinite, uniformly charged plane sheet
+  options:
+    - {label: A, md: "falls as $1/r^2$"}
+    - {label: B, md: "falls as $1/r$"}
+    - {label: C, md: "does not depend on the distance from the sheet", correct: true}
+    - {label: D, md: "rises with distance"}
+  solution: |
+    **Idea used:** $E = \rho_s/2\varepsilon_0$ (see *Coulomb's law and electric field → Fields of standard charge shapes*).
+
+    **Answer: (C).**
+
+- key: ef1-p-036
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    At the centre of a uniformly charged ring of radius $a$ and charge $Q$,
+  options:
+    - {label: A, md: "both the field and the potential are zero"}
+    - {label: B, md: 'the field is zero and the potential is $\dfrac{Q}{4\pi\varepsilon_0 a}$', correct: true}
+    - {label: C, md: 'the field is $\dfrac{Q}{4\pi\varepsilon_0 a^2}$ and the potential is zero'}
+    - {label: D, md: "both the field and the potential are maximum"}
+  solution: |
+    **Idea used:** field contributions (vectors) cancel; potential contributions (scalars) add (see *Coulomb's law and electric field → Fields of standard charge shapes*).
+
+    Every bit of charge is at the same distance $a$, so $V = Q/(4\pi\varepsilon_0 a)$.
+
+    **Answer: (B).**
+
+- key: ef1-p-037
+  topic: ef1-gauss
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A charge $Q$ is placed at a corner of a cube. The electric flux through the whole cube is
+  options:
+    - {label: A, md: '$Q$'}
+    - {label: B, md: '$Q/2$'}
+    - {label: C, md: '$Q/8$', correct: true}
+    - {label: D, md: '$Q/6$'}
+  solution: |
+    **Idea used:** Gauss's law with symmetry (see *Electric flux and Gauss's law → Gauss's law*).
+
+    Eight such cubes placed around the corner would enclose the charge completely and share the flux $Q$ equally, so one cube gets $Q/8$. (D) is the flux through one face of a cube with $Q$ at its **centre**.
+
+    **Answer: (C).**
+
+- key: ef1-p-038
+  topic: ef1-gauss
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Gauss's law in point (differential) form is
+  options:
+    - {label: A, md: '$\nabla \times \vec D = \rho_v$'}
+    - {label: B, md: '$\nabla \cdot \vec D = \rho_v$', correct: true}
+    - {label: C, md: '$\nabla \cdot \vec D = 0$'}
+    - {label: D, md: '$\nabla \cdot \vec E = \rho_v$'}
+  solution: |
+    **Idea used:** see *Electric flux and Gauss's law → Gauss's law*.
+
+    (D) would need $\varepsilon$: $\nabla \cdot \vec E = \rho_v/\varepsilon$.
+
+    **Answer: (B).**
+
+- key: ef1-p-039
+  topic: ef1-gauss
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Extra charge given to an isolated solid metal sphere resides
+  options:
+    - {label: A, md: "at the centre"}
+    - {label: B, md: "uniformly throughout its volume"}
+    - {label: C, md: "on its outer surface", correct: true}
+    - {label: D, md: "half on the surface and half inside"}
+  solution: |
+    **Idea used:** $E = 0$ inside a conductor, so by Gauss's law there is no charge inside (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    **Answer: (C).**
+
+- key: ef1-p-040
+  topic: ef1-potential
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 2 μC charge is at the origin. The work done in moving a 5 μC charge from a point 6 m away to a point 3 m away, along any path, is
+  options:
+    - {label: A, md: "15 mJ", correct: true}
+    - {label: B, md: "30 mJ"}
+    - {label: C, md: "5 mJ"}
+    - {label: D, md: "it depends on the path"}
+  solution: |
+    **Idea used:** $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$, independent of the path (see *Electric potential → Potential and potential difference*).
+
+    $9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6} = 0.09$; $\tfrac{1}{3} - \tfrac{1}{6} = \tfrac{1}{6}$; $W = 0.015$ J = 15 mJ.
+
+    **Answer: (A).**
+
+- key: ef1-p-041
+  topic: ef1-potential
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The relation between electric field and potential is
+  options:
+    - {label: A, md: '$\vec E = \nabla V$'}
+    - {label: B, md: '$\vec E = -\nabla V$', correct: true}
+    - {label: C, md: '$\vec E = \nabla \times V$'}
+    - {label: D, md: '$\vec E = -\nabla^2 V$'}
+  solution: |
+    **Idea used:** the field points from high to low potential (see *Electric potential → E as the negative gradient of V*).
+
+    **Answer: (B).**
+
+- key: ef1-p-042
+  topic: ef1-potential
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    At the midpoint between two equal and opposite point charges $+q$ and $-q$,
+  options:
+    - {label: A, md: "both the field and the potential are zero"}
+    - {label: B, md: "the field is zero but the potential is not"}
+    - {label: C, md: "the potential is zero but the field is not", correct: true}
+    - {label: D, md: "neither is zero"}
+  solution: |
+    **Idea used:** potentials (scalars) add; fields (vectors) add with direction (see *Electric potential → Equipotential surfaces*).
+
+    $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q$, so they add.
+
+    **Answer: (C).**

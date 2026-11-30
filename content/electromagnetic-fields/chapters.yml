@@ -1,0 +1,56 @@
+# Electromagnetic Fields (subject slug: electromagnetic-fields) - chapter plan.
+# Order: vector tools and electrostatics first (Chapter 1 needs only school calculus), then conductors, dielectrics and
+# capacitance, then magnetostatics, then time-varying fields and Maxwell's equations.
+# Magnetic circuits, reluctance and the force on a current-carrying conductor are taught in Electrical Machines Ch1.
+# `topics` are new topics written for this portal (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to the chapter until it is rewritten.
+
+subject: electromagnetic-fields
+chapters:
+  - slug: vectors-electrostatics
+    name: Vectors, Coulomb's law, Gauss's law and potential
+    sort: 1
+    description: Vector algebra and coordinate systems; gradient, divergence, curl, divergence and Stokes' theorems, conservative and solenoidal fields; Coulomb's law and electric field of point, line, ring and sheet charges; electric flux, Gauss's law and conductors; electric potential, work and equipotentials.
+    dir: 01-vectors-electrostatics
+    topics:
+      - {slug: ef1-vectors, name: "Vector algebra and coordinate systems", note: 01-vectors.md}
+      - {slug: ef1-del-operator, name: "Gradient, divergence and curl", note: 02-del-operator.md}
+      - {slug: ef1-coulomb-field, name: "Coulomb's law and electric field", note: 03-coulomb-field.md}
+      - {slug: ef1-gauss, name: "Electric flux and Gauss's law", note: 04-gauss.md}
+      - {slug: ef1-potential, name: "Electric potential", note: 05-potential.md}
+      - {slug: ef1-chapter-summary, name: "Chapter 1 at a glance", note: 06-chapter-summary.md}
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [vector-algebra-169, conservative-fields-curl-divergence-45, coulomb-s-law-charges-magnetic-poles-166,
+                           electric-field-and-potential-167, gauss-s-law-and-applications-46, units-of-field-quantities-48]
+
+  - slug: conductors-dielectrics-capacitance
+    name: Conductors, dielectrics and capacitance
+    sort: 2
+    description: Current and conduction, method of images, dielectrics and polarisation, boundary conditions, capacitance of plate, coaxial and spherical capacitors, stored energy, dielectric strength and breakdown, Poisson's and Laplace's equations.
+    legacy_topics: [capacitance-stored-energy-breakdown-131, dielectric-boundary-conditions-278, dielectric-insulating-materials-249,
+                    poisson-laplace-equations-47]
+
+  - slug: magnetostatics
+    name: Magnetostatics
+    sort: 3
+    description: Biot-Savart and Ampere's laws, curl of H and current density, divergence of B, magnetic vector potential, Lorentz force, magnetic boundary conditions, self and mutual inductance.
+    legacy_topics: [biot-savart-ampere-s-law-49, curl-ampere-s-law-current-density-170, divergence-of-b-solenoidal-field-133,
+                    magnetic-vector-potential-44, magnetic-boundary-conditions-288, lorentz-force-charge-in-e-and-b-fields-351,
+                    lorentz-force-on-moving-charge-331, mutual-inductance-loop-and-wire-328, inductance-solenoid-136,
+                    force-on-current-carrying-conductor-168, magnetic-circuits-force-on-air-gap-200, magnetic-circuits-reluctance-171]
+
+  - slug: time-varying-fields
+    name: Time-varying fields and Maxwell's equations
+    sort: 4
+    description: Faraday's law and induced emf, displacement current, Maxwell's equations in point and integral form, continuity equation.
+    legacy_topics: [faraday-s-law-induced-emf-267, faraday-s-law-induced-emf-371, maxwell-s-equations-displacement-current-43]
+
+# one-off re-tagging of questions left in the retired topics
+fixes:
+  # method-of-images questions: taught with conductors in Chapter 2
+  - {source: GATE-2015, q: "S2-Q46", topic: poisson-laplace-equations-47}
+  - {source: GATE-2014, q: "S3-Q31", topic: poisson-laplace-equations-47}
+  - {source: GATE-2018, q: "10", topic: poisson-laplace-equations-47}
+  # questions whose options or data are drawings, kept in their Chapter 1 topic, not yet written
+  - {source: GATE-2017_2, q: "3", topic: ef1-del-operator}
+  - {source: GATE-2025, q: "25", topic: ef1-gauss}

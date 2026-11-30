@@ -134,26 +134,26 @@ Electromagnetic Fields: Biot-Savart / Ampere's law,no,AEGCL,95,Biot-Savart / Amp
 Electromagnetic Fields: Biot-Savart / Ampere's law,no,APDCL,55,Biot-Savart / Ampere's law,VIZAG MT Electrical 2017,"Same question, numbers changed",,
 Electromagnetic Fields: Capacitance / stored energy / breakdown,no,APGCL,93,Capacitance / stored energy / breakdown,GATE-EE 2003,Same question,2,
 Electromagnetic Fields: Capacitance / stored energy / breakdown,no,APGCL,95,Capacitance / stored energy / breakdown,GATE-EE 2011 Q40,Same question,2,
-Electromagnetic Fields: Conservative fields / curl-divergence,no,APDCL,49,Conservative fields / curl-divergence,UPPSC Polytechnic Lecturer (Electronics) 2022 Paper II,Same question,,
-Electromagnetic Fields: Coulomb's law (charges / magnetic poles),no,AEGCL,88,Coulomb's law (charges / magnetic poles),ESE-EE 2020 P2 Q32,Same question,,
-Electromagnetic Fields: Coulomb's law (charges / magnetic poles),no,AEGCL,93,Coulomb's law (charges / magnetic poles),"Question bank (Chegg copy of an exam set, ""Q.4"")",Found in a question bank (exam not named),,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,APDCL,49,Conservative fields / curl-divergence,UPPSC Polytechnic Lecturer (Electronics) 2022 Paper II,Same question,,apdcl-2023-49
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,88,Coulomb's law (charges / magnetic poles),ESE-EE 2020 P2 Q32,Same question,,ese-2020-32
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,93,Coulomb's law (charges / magnetic poles),"Question bank (Chegg copy of an exam set, ""Q.4"")",Found in a question bank (exam not named),,aegcl-2023-93
 Electromagnetic Fields: Curl / Ampere's law (current density),no,AEGCL,96,Curl / Ampere's law (current density),,Not traced,,
-Electromagnetic Fields: Divergence of B (solenoidal field),no,AEGCL,94,Divergence of B (solenoidal field),,Not traced,,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,94,Divergence of B (solenoidal field),,Not traced,,aegcl-2023-94
 Electromagnetic Fields: Divergence of B (solenoidal field),no,APGCL,97,Divergence of B (solenoidal field),GATE-EE 2013 Q10,Same question,1,
-Electromagnetic Fields: Electric field and potential,no,AEGCL,89,Electric field and potential,Classic textbook fact (E = V/d),Same idea,,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,89,Electric field and potential,Classic textbook fact (E = V/d),Same idea,,aegcl-2023-89
 Electrical Machines Ch1: Magnetic circuits and transformer basics,yes,AEGCL,90,Force on current-carrying conductor,"Classic textbook fact (F = BIL sin theta, zero when parallel)",Same idea,,aegcl-2023-90
-Electromagnetic Fields: Gauss's law and applications,no,AEGCL,91,Gauss's law and applications,GATE-EE 2007 Q25,Same question,2,
-Electromagnetic Fields: Gauss's law and applications,no,APDCL,52,Gauss's law and applications,,Not traced,,
-Electromagnetic Fields: Gauss's law and applications,no,APDCL,56,Gauss's law and applications,In a bank (exam tag not read),Same idea,,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,91,Gauss's law and applications,GATE-EE 2007 Q25,Same question,2,gate-2007-25
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,APDCL,52,Gauss's law and applications,,Not traced,,apdcl-2023-52
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,APDCL,56,Gauss's law and applications,In a bank (exam tag not read),Same idea,,apdcl-2023-56
 Electrical Machines Ch1: Magnetic circuits and transformer basics,yes,APGCL,100,Inductance (solenoid),GATE-EE 2004,Same question,1,apgcl-2023-100
 Electrical Machines Ch1: Magnetic circuits and transformer basics,yes,AEGCL,97,Magnetic circuits - reluctance,UPRVUNL JE EE 2014,Same question,,aegcl-2023-97
 Electromagnetic Fields: Magnetic vector potential,no,APDCL,48,Magnetic vector potential,GATE-EE 1993,Same idea,1,
-Electromagnetic Fields: Maxwell's equations / displacement current,no,APDCL,47,Maxwell's equations / displacement current,GATE-EE 1992,Same idea,1,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,APDCL,47,Maxwell's equations / displacement current,GATE-EE 1992,Same idea,1,apdcl-2023-47
 Electromagnetic Fields: Maxwell's equations / displacement current,no,APDCL,50,Maxwell's equations / displacement current,UPPSC Polytechnic Lecturer (Electronics) 2022 Paper II,Same question,,
 Electromagnetic Fields: Maxwell's equations / displacement current,no,APDCL,51,Maxwell's equations / displacement current,ESE EE 2013 Paper 1,Same idea,,
 Electromagnetic Fields: Poisson / Laplace equations,no,APDCL,53,Poisson / Laplace equations,,Not traced,,
-Electromagnetic Fields: Units of field quantities,no,APDCL,54,Units of field quantities,Classic textbook fact (unit of permittivity F/m),Same idea,,
-Electromagnetic Fields: Vector algebra,no,AEGCL,92,Vector algebra,Classic textbook fact (unit-vector cross/dot identities),Same idea,,
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,APDCL,54,Units of field quantities,Classic textbook fact (unit of permittivity F/m),Same idea,,apdcl-2023-54
+"EMF Ch1: Vectors, Coulomb's law, Gauss's law and potential",yes,AEGCL,92,Vector algebra,Classic textbook fact (unit-vector cross/dot identities),Same idea,,aegcl-2023-92
 Engineering Maths (not in APGCL syllabus): Calculus - chain rule,no,APDCL,32,Calculus - chain rule,,Not traced,,
 Engineering Maths (not in APGCL syllabus): Calculus - definite integral,no,APDCL,29,Calculus - definite integral,Question bank (sarthaks),Same idea,,
 Engineering Maths (not in APGCL syllabus): Complex variables - analytic functions,no,APDCL,33,Complex variables - analytic functions,Textbook property (complex variables),Same idea,,

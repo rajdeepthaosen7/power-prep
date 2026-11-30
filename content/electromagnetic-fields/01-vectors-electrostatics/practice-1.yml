@@ -1,0 +1,590 @@
+# Our own APSC-style questions for the Chapter 1 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers. Where a question repeats one from another APSC paper, it keeps that wording and says so.
+
+- key: ef1-p-001
+  topic: ef1-vectors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The unit vector directed from point $(1, 2, 3)$ towards point $(3, 0, 4)$ is
+  options:
+    - {label: A, md: '$\tfrac{1}{3}(2\vec a_x - 2\vec a_y + \vec a_z)$', correct: true}
+    - {label: B, md: '$\tfrac{1}{3}(-2\vec a_x + 2\vec a_y - \vec a_z)$'}
+    - {label: C, md: '$2\vec a_x - 2\vec a_y + \vec a_z$'}
+    - {label: D, md: '$\tfrac{1}{9}(2\vec a_x - 2\vec a_y + \vec a_z)$'}
+  solution: |
+    **Idea used:** distance vector = end − start, then divide by its length (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+
+    $\vec R = 2\vec a_x - 2\vec a_y + \vec a_z$, $|\vec R| = \sqrt{4 + 4 + 1} = 3$. (B) points the wrong way; (C) is not a unit vector; (D) divides by $|\vec R|^2$.
+
+    **Answer: (A).**
+
+- key: ef1-p-002
+  topic: ef1-vectors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The vectors $\vec A = 2\vec a_x + 3\vec a_y - \vec a_z$ and $\vec B = \vec a_x + k\vec a_y + 4\vec a_z$ are perpendicular. The value of $k$ is
+  options:
+    - {label: A, md: "−2"}
+    - {label: B, md: "2/3", correct: true}
+    - {label: C, md: "−2/3"}
+    - {label: D, md: "2"}
+  solution: |
+    **Idea used:** perpendicular vectors have zero dot product (see *Vector algebra and coordinate systems → Dot and cross products*).
+
+    $2 \times 1 + 3k + (-1) \times 4 = 0 \Rightarrow 3k = 2 \Rightarrow k = 2/3$.
+
+    **Answer: (B).**
+
+- key: ef1-p-003
+  topic: ef1-vectors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    $\vec a_z \times \vec a_x$ is equal to
+  options:
+    - {label: A, md: '$\vec a_y$', correct: true}
+    - {label: B, md: '$-\vec a_y$'}
+    - {label: C, md: "0"}
+    - {label: D, md: "1"}
+  solution: |
+    **Idea used:** cyclic order $x \to y \to z \to x$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+
+    $z$ then $x$ follows the cycle ($z \to x$), so the result is the third one, $+\vec a_y$.
+
+    **Answer: (A).**
+
+- key: ef1-p-004
+  topic: ef1-vectors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The cross product of two vectors is zero when the vectors are
+  options:
+    - {label: A, md: "perpendicular"}
+    - {label: B, md: "parallel", correct: true}
+    - {label: C, md: "at 45° to each other"}
+    - {label: D, md: "of equal size"}
+  solution: |
+    **Idea used:** $|\vec A \times \vec B| = AB\sin\theta$; $\sin 0° = 0$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+
+    Perpendicular vectors give the **dot** product zero.
+
+    **Answer: (B).**
+
+- key: ef1-p-005
+  topic: ef1-vectors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The small volume element $dv$ in spherical coordinates $(R, \theta, \phi)$ is
+  options:
+    - {label: A, md: '$dR\,d\theta\,d\phi$'}
+    - {label: B, md: '$R\,dR\,d\theta\,d\phi$'}
+    - {label: C, md: '$R^2\sin\theta\,dR\,d\theta\,d\phi$', correct: true}
+    - {label: D, md: '$R\sin\theta\,dR\,d\theta\,d\phi$'}
+  solution: |
+    **Idea used:** see *Vector algebra and coordinate systems → Coordinate systems*.
+
+    The three edges are $dR$, $R\,d\theta$ and $R\sin\theta\,d\phi$; multiply them.
+
+    **Answer: (C).**
+
+- key: ef1-p-006
+  topic: ef1-del-operator
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which one of the following gives a scalar?
+  options:
+    - {label: A, md: "Gradient of a scalar"}
+    - {label: B, md: "Divergence of a vector", correct: true}
+    - {label: C, md: "Curl of a vector"}
+    - {label: D, md: "Cross product of two vectors"}
+  solution: |
+    **Idea used:** a gradient gives a vector, a divergence gives a scalar and a curl gives a vector (see *Gradient, divergence and curl → Curl and Stokes' theorem*).
+
+    **Answer: (B).**
+
+- key: ef1-p-007
+  topic: ef1-del-operator
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The gradient of $V = x^2y + 3z$ at the point $(1, 2, 0)$ is
+  options:
+    - {label: A, md: '$4\vec a_x + \vec a_y + 3\vec a_z$', correct: true}
+    - {label: B, md: '$2\vec a_x + \vec a_y + 3\vec a_z$'}
+    - {label: C, md: '$4\vec a_x + 2\vec a_y$'}
+    - {label: D, md: "8"}
+  solution: |
+    **Idea used:** $\nabla V = (\partial V/\partial x, \partial V/\partial y, \partial V/\partial z)$ (see *Gradient, divergence and curl → Gradient*).
+
+    $\partial V/\partial x = 2xy = 4$, $\partial V/\partial y = x^2 = 1$, $\partial V/\partial z = 3$. A gradient is a vector, so (D) is out.
+
+    **Answer: (A).**
+
+- key: ef1-p-008
+  topic: ef1-del-operator
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The divergence of the vector field
+
+    $$V(x, y, z) = -(x\cos xy + y)\,i + (y\cos xy)\,j + (\sin z^2 + x^2 + y^2)\,k$$
+
+    is
+  options:
+    - {label: A, md: '$2z\cos z^2$', correct: true}
+    - {label: B, md: '$\sin xy + 2z\cos z^2$'}
+    - {label: C, md: '$x\sin xy - \cos z$'}
+    - {label: D, md: '$\sin xy$'}
+  solution: |
+    **Idea used:** add the "own-variable" derivatives (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+
+    ```example Working
+    :::given $\given{V_x = -(x\cos xy + y)},\ \given{V_y = y\cos xy},\ \given{V_z = \sin z^2 + x^2 + y^2}$
+    :::find $\nabla \cdot V$
+    :::step $\partial V_x/\partial x$ (product rule on $x\cos xy$).
+    $-(\cos xy - xy\sin xy)$
+    :::step $\partial V_y/\partial y$.
+    $\cos xy - xy\sin xy$
+    :::step $\partial V_z/\partial z$.
+    $2z\cos z^2$
+    :::step The first two cancel.
+    $\nabla \cdot V = 2z\cos z^2$
+    :::answer $\ans{2z\cos z^2}$
+    ```
+
+    **Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
+
+    **Answer: (A).**
+
+- key: ef1-p-009
+  topic: ef1-del-operator
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Stokes' theorem relates
+  options:
+    - {label: A, md: "a closed line integral to a surface integral of the curl", correct: true}
+    - {label: B, md: "a closed surface integral to a volume integral of the divergence"}
+    - {label: C, md: "a line integral to a volume integral"}
+    - {label: D, md: "the gradient to the Laplacian"}
+  solution: |
+    **Idea used:** $\oint \vec A \cdot d\vec l = \int (\nabla \times \vec A) \cdot d\vec S$ (see *Gradient, divergence and curl → Curl and Stokes' theorem*).
+
+    (B) is the divergence theorem.
+
+    **Answer: (A).**
+
+- key: ef1-p-010
+  topic: ef1-del-operator
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A vector field whose divergence is zero everywhere is called
+  options:
+    - {label: A, md: "conservative"}
+    - {label: B, md: "irrotational"}
+    - {label: C, md: "solenoidal", correct: true}
+    - {label: D, md: "harmonic"}
+  solution: |
+    **Idea used:** see *Gradient, divergence and curl → Conservative and solenoidal fields*.
+
+    Conservative and irrotational both mean **curl** = 0.
+
+    **Answer: (C).**
+
+- key: ef1-p-011
+  topic: ef1-del-operator
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The field $\vec F = (2y + az)\vec a_x + (bx + 3z)\vec a_y + (4x + 3y)\vec a_z$ is conservative. The values of $a$ and $b$ are
+  options:
+    - {label: A, md: '$a = 2,\ b = 4$'}
+    - {label: B, md: '$a = 4,\ b = 2$', correct: true}
+    - {label: C, md: '$a = 3,\ b = 3$'}
+    - {label: D, md: '$a = 0,\ b = 0$'}
+  solution: |
+    **Idea used:** zero curl (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+
+    $y$-part: $\partial F_x/\partial z - \partial F_z/\partial x = a - 4 = 0$. $z$-part: $\partial F_y/\partial x - \partial F_x/\partial y = b - 2 = 0$.
+
+    **Answer: (B).**
+
+- key: ef1-p-012
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Two point charges of $+2\ \mu$C and $+3\ \mu$C are 30 cm apart in air. The force between them is (take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$)
+  options:
+    - {label: A, md: "0.6 N, attractive"}
+    - {label: B, md: "0.6 N, repulsive", correct: true}
+    - {label: C, md: "0.18 N, repulsive"}
+    - {label: D, md: "6 N, repulsive"}
+  solution: |
+    **Idea used:** $F = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 r^2}$ (see *Coulomb's law and electric field → Coulomb's law*).
+
+    ```example Working
+    :::given $\given{Q_1 = 2 \times 10^{-6}\ \text{C}},\ \given{Q_2 = 3 \times 10^{-6}\ \text{C}},\ \given{r = 0.3\ \text{m}}$
+    :::find $F$
+    :::step Numerator.
+    $9 \times 10^9 \times 6 \times 10^{-12} = 0.054$
+    :::step Divide by $r^2 = 0.09$.
+    $0.054 / 0.09 = 0.6$
+    :::answer $\ans{F = 0.6\ \text{N}}$, repulsive (like charges)
+    ```
+
+    (C) forgets to square $r$.
+
+    **Answer: (B).**
+
+- key: ef1-p-013
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Two charges in air repel each other with a force $F$. If they are placed in oil of relative permittivity 4 and their distance is halved, the force becomes
+  options:
+    - {label: A, md: '$F$', correct: true}
+    - {label: B, md: '$F/4$'}
+    - {label: C, md: '$4F$'}
+    - {label: D, md: '$F/16$'}
+  solution: |
+    **Idea used:** $F \propto \dfrac{1}{\varepsilon_r r^2}$ (see *Coulomb's law and electric field → Coulomb's law*).
+
+    Halving $r$ multiplies $F$ by 4; $\varepsilon_r = 4$ divides it by 4. Net: no change.
+
+    **Answer: (A).**
+
+- key: ef1-p-014
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following numbers of electrons is equivalent to −3.941 C of charge?
+  options:
+    - {label: A, md: '$1.628 \times 10^{20}$'}
+    - {label: B, md: '$1.24 \times 10^{18}$'}
+    - {label: C, md: '$6.482 \times 10^{17}$'}
+    - {label: D, md: '$2.46 \times 10^{19}$', correct: true}
+  solution: |
+    **Idea used:** one electron carries $1.602 \times 10^{-19}$ C (see *Coulomb's law and electric field → Coulomb's law*).
+
+    $n = \dfrac{3.941}{1.602 \times 10^{-19}} \approx 2.46 \times 10^{19}$ (quick check: $3.941 / 1.602 \approx 2.46$).
+
+    **Asked before (APSC):** APSC UTO (Electrical) 2025 Q1, word for word.
+
+    **Answer: (D).**
+
+- key: ef1-p-015
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The electric field strength between two charges −5Q and +2Q separated by 50 cm is zero
+  options:
+    - {label: A, md: "at midway between them"}
+    - {label: B, md: "at perpendicular bisector"}
+    - {label: C, md: "beyond the positive charge", correct: true}
+    - {label: D, md: "beyond the negative charge"}
+  solution: |
+    **Idea used:** for unlike charges the zero-field point is outside, on the side of the smaller charge (see *Coulomb's law and electric field → Electric field intensity*).
+
+    Between the charges both fields point the same way, so they add. Outside, the point must be nearer the smaller charge (+2Q) so that its field can match the field of the larger, farther charge.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q14, word for word.
+
+    **Answer: (C).**
+
+- key: ef1-p-016
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The electric field of an infinite line charge at a distance $r$ from it varies as
+  options:
+    - {label: A, md: '$1/r^2$'}
+    - {label: B, md: '$1/r$', correct: true}
+    - {label: C, md: '$r$'}
+    - {label: D, md: "it does not depend on $r$"}
+  solution: |
+    **Idea used:** $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$ (see *Coulomb's law and electric field → Fields of standard charge shapes*).
+
+    (A) is a point charge; (D) is an infinite sheet.
+
+    **Answer: (B).**
+
+- key: ef1-p-017
+  topic: ef1-coulomb-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The unit of electric field intensity is
+  options:
+    - {label: A, md: "C/m²"}
+    - {label: B, md: "F/m"}
+    - {label: C, md: "V/m", correct: true}
+    - {label: D, md: "V·m"}
+  solution: |
+    **Idea used:** $E = F/q$ in N/C, which is the same as V/m (see *Coulomb's law and electric field → Electric field intensity*).
+
+    C/m² is the unit of $D$; F/m is the unit of $\varepsilon$.
+
+    **Answer: (C).**
+
+- key: ef1-p-018
+  topic: ef1-gauss
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A point charge of 6 μC is at the centre of a cube. The electric flux through one face of the cube is
+  options:
+    - {label: A, md: "6 μC"}
+    - {label: B, md: "3 μC"}
+    - {label: C, md: "1 μC", correct: true}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** total flux out of the closed cube = charge enclosed; by symmetry each of the 6 faces gets an equal share (see *Electric flux and Gauss's law → Gauss's law*).
+
+    $6\ \mu\text{C} \div 6 = 1\ \mu$C.
+
+    **Answer: (C).**
+
+- key: ef1-p-019
+  topic: ef1-gauss
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a dielectric of relative permittivity 5, the electric field is $10^4$ V/m. The electric flux density is about ($\varepsilon_0 = 8.85 \times 10^{-12}$ F/m)
+  options:
+    - {label: A, md: '$4.4 \times 10^{-7}$ C/m²', correct: true}
+    - {label: B, md: '$8.85 \times 10^{-8}$ C/m²'}
+    - {label: C, md: '$1.77 \times 10^{-8}$ C/m²'}
+    - {label: D, md: '$4.4 \times 10^{-11}$ C/m²'}
+  solution: |
+    **Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss's law → Electric flux and flux density*).
+
+    $8.85 \times 10^{-12} \times 5 \times 10^4 = 44.25 \times 10^{-8} \approx 4.4 \times 10^{-7}$ C/m². (B) forgets $\varepsilon_r$.
+
+    **Answer: (A).**
+
+- key: ef1-p-020
+  topic: ef1-gauss
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In free space $\vec D = 2x\,\vec a_x + 3y\,\vec a_y + z\,\vec a_z$ C/m². The volume charge density at any point is
+  options:
+    - {label: A, md: "6 C/m³", correct: true}
+    - {label: B, md: "5 C/m³"}
+    - {label: C, md: '$6\varepsilon_0$ C/m³'}
+    - {label: D, md: '$2x + 3y + z$ C/m³'}
+  solution: |
+    **Idea used:** $\rho_v = \nabla \cdot \vec D$ (see *Electric flux and Gauss's law → Gauss's law*).
+
+    $2 + 3 + 1 = 6$ C/m³. No $\varepsilon_0$ is needed, because the field given is $\vec D$, not $\vec E$.
+
+    **Answer: (A).**
+
+- key: ef1-p-021
+  topic: ef1-gauss
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For a uniformly charged solid insulating sphere of radius $R$, the electric field at distance $r$ from the centre
+  options:
+    - {label: A, md: "is zero inside and falls as $1/r^2$ outside"}
+    - {label: B, md: "rises in proportion to $r$ inside and falls as $1/r^2$ outside", correct: true}
+    - {label: C, md: "is constant inside and falls as $1/r$ outside"}
+    - {label: D, md: "falls as $1/r^2$ both inside and outside"}
+  solution: |
+    **Idea used:** see *Electric flux and Gauss's law → Using Gauss's law: sphere, line and sheet*.
+
+    Inside, the enclosed charge grows as $r^3$, so $E \propto r^3/r^2 = r$. (A) is true for a **conducting** sphere.
+
+    **Answer: (B).**
+
+- key: ef1-p-022
+  topic: ef1-gauss
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Just outside the surface of a charged conductor, the electric field is
+  options:
+    - {label: A, md: "parallel to the surface"}
+    - {label: B, md: "normal to the surface", correct: true}
+    - {label: C, md: "at 45° to the surface"}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** the surface of a conductor is an equipotential, and field lines are perpendicular to equipotentials (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    Its size is $\rho_s/\varepsilon_0$.
+
+    **Answer: (B).**
+
+- key: ef1-p-023
+  topic: ef1-gauss
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A closed surface encloses charges of $+5\ \mu$C, $-2\ \mu$C and $+1\ \mu$C. A charge of $+10\ \mu$C lies outside it. The total electric flux leaving the surface is
+  options:
+    - {label: A, md: "14 μC"}
+    - {label: B, md: "8 μC"}
+    - {label: C, md: "4 μC", correct: true}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** only the charge **inside** counts (see *Electric flux and Gauss's law → Gauss's law*).
+
+    $5 - 2 + 1 = 4\ \mu$C. The outside charge sends as much flux in as out.
+
+    **Answer: (C).**
+
+- key: ef1-p-024
+  topic: ef1-potential
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The potential at a distance of 9 cm from a point charge of 1 nC in air is
+  options:
+    - {label: A, md: "10 V"}
+    - {label: B, md: "100 V", correct: true}
+    - {label: C, md: "1000 V"}
+    - {label: D, md: "1111 V"}
+  solution: |
+    **Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+
+    $9 \times 10^9 \times 10^{-9} / 0.09 = 9 / 0.09 = 100$ V. (D) uses $r^2$.
+
+    **Answer: (B).**
+
+- key: ef1-p-025
+  topic: ef1-potential
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The potential in a region is $V = 3x^2y - 2yz$ volts. The electric field at $(1, 1, 1)$ is
+  options:
+    - {label: A, md: '$6\vec a_x + \vec a_y - 2\vec a_z$ V/m'}
+    - {label: B, md: '$-6\vec a_x - \vec a_y + 2\vec a_z$ V/m', correct: true}
+    - {label: C, md: '$-6\vec a_x - 3\vec a_y + 2\vec a_z$ V/m'}
+    - {label: D, md: '$-6\vec a_x + \vec a_y + 2\vec a_z$ V/m'}
+  solution: |
+    **Idea used:** $\vec E = -\nabla V$ (see *Electric potential → E as the negative gradient of V*).
+
+    $\partial V/\partial x = 6xy = 6$; $\partial V/\partial y = 3x^2 - 2z = 1$; $\partial V/\partial z = -2y = -2$. Change all signs. (A) forgets the minus sign.
+
+    **Answer: (B).**
+
+- key: ef1-p-026
+  topic: ef1-potential
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The work done in moving a charge of 2 C from a point at 10 V to a point at 25 V is
+  options:
+    - {label: A, md: "15 J"}
+    - {label: B, md: "30 J", correct: true}
+    - {label: C, md: "50 J"}
+    - {label: D, md: "70 J"}
+  solution: |
+    **Idea used:** $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+
+    $2 \times (25 - 10) = 30$ J.
+
+    **Answer: (B).**
+
+- key: ef1-p-027
+  topic: ef1-potential
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The work done in moving a charge along an equipotential surface is
+  options:
+    - {label: A, md: "maximum"}
+    - {label: B, md: "zero", correct: true}
+    - {label: C, md: "equal to the charge times the field"}
+    - {label: D, md: "infinite"}
+  solution: |
+    **Idea used:** $W = q\,\Delta V$ and $\Delta V = 0$ on an equipotential (see *Electric potential → Equipotential surfaces*).
+
+    **Answer: (B).**
+
+- key: ef1-p-028
+  topic: ef1-potential
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A potential difference of 200 V is applied across two parallel plates 4 mm apart. The electric field between them is
+  options:
+    - {label: A, md: "800 V/m"}
+    - {label: B, md: "50 V/m"}
+    - {label: C, md: "50 kV/m", correct: true}
+    - {label: D, md: "0.8 V/m"}
+  solution: |
+    **Idea used:** $E = V/d$ (see *Electric potential → Potential and potential difference*).
+
+    $200 / 0.004 = 50\,000$ V/m = 50 kV/m. (B) forgets to change mm to m.
+
+    **Answer: (C).**

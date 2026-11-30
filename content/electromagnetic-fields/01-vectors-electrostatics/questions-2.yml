@@ -1,0 +1,756 @@
+# EMF Chapter 1 PYQs, part 2: electric flux, Gauss's law, conductors, electric potential.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: ese-2017-16
+  topic: ef1-gauss
+  sources: [{code: ESE-2017, q: "16", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Gauss's theorem states that total electric flux $\psi$ emanating from a closed surface is equal to
+  options:
+    - {label: A, md: "Total current density on the surface"}
+    - {label: B, md: "Total charge enclosed by that surface", correct: true}
+    - {label: C, md: "Total current on the surface"}
+    - {label: D, md: "Total charge density within the surface"}
+  solution: |
+    **Idea used:** $\oint \vec D \cdot d\vec S = Q_{\text{enclosed}}$ (see *Electric flux and Gauss's law → Gauss's law*).
+
+    (D) is wrong because flux equals the total **charge**, not the charge **density**.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2017-62
+  topic: ef1-gauss
+  sources: [{code: ESE-2017, q: "62", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "Electric flux enclosed by a surface surrounding a charge is equal to the amount of charge enclosed." This is the statement of
+  options:
+    - {label: A, md: "Faraday's law"}
+    - {label: B, md: "Lenz's law"}
+    - {label: C, md: "Modified Ampere's law"}
+    - {label: D, md: "Gauss's law", correct: true}
+  solution: |
+    **Idea used:** see *Electric flux and Gauss's law → Gauss's law*.
+
+    **Asked before (APSC):** APSC UTO (Electrical) 2025 Q92 (options: Gauss's law, Maxwell's first law, Maxwell's second law, Coulomb's square law).
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: apdcl-2023-52
+  topic: ef1-gauss
+  sources: [{code: APDCL-2023, q: "52"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    According to Gauss' law of electrostatics
+  options:
+    - {label: A, md: "total flux out of a closed surface is equal to the net charge within the surface"}
+    - {label: B, md: "flux at any point in the hollow region of a hollow charged sphere is zero"}
+    - {label: C, md: "flux at any point in the hollow region between two concentric hollow charged spheres is only due to the charge present on the inner hollow sphere"}
+    - {label: D, md: "All of the above", correct: true}
+  solution: |
+    **Idea used:** the flux out of a closed surface depends only on the charge inside it (see *Electric flux and Gauss's law → Using Gauss's law: sphere, line and sheet*).
+
+    - (A) is the statement of the law. True.
+    - (B) A Gaussian sphere drawn in the hollow of a charged hollow sphere encloses no charge, so $D = 0$ there. True.
+    - (C) A Gaussian sphere drawn between the two spheres encloses only the inner sphere's charge; the outer sphere's charge is outside it. True.
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: ese-2020-31
+  topic: ef1-gauss
+  sources: [{code: ESE-2020, q: "31", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    According to Gauss's theorem, the surface integral of the normal component of electric flux density D over a closed surface, containing free charge is
+  options:
+    - {label: A, md: "Q", correct: true}
+    - {label: B, md: '$\dfrac{Q}{\varepsilon_0}$'}
+    - {label: C, md: '$\varepsilon_0 Q$'}
+    - {label: D, md: '$\dfrac{Q^2}{\varepsilon_0}$'}
+  solution: |
+    **Idea used:** $\oint \vec D \cdot d\vec S = Q$ (see *Electric flux and Gauss's law → Gauss's law*).
+
+    (B) is the flux of $\vec E$, not of $\vec D$.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2017-71
+  topic: ef1-gauss
+  sources: [{code: ESE-2017, q: "71", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following equations represent Gauss's law adapted to a homogeneous isotropic medium?
+
+    1. $\oint_S \vec D \cdot d\vec s = \int_V \rho\,dv$
+    2. $\nabla \times \vec H = \vec D$
+    3. $\nabla \cdot \vec J + \rho = 0$
+    4. $\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon}$
+    5. $\nabla^2\varphi = 0$
+  options:
+    - {label: A, md: "1 and 4 only", correct: true}
+    - {label: B, md: "2 and 3 only"}
+    - {label: C, md: "3 and 5 only"}
+    - {label: D, md: "1, 2, 4 and 5 only"}
+  solution: |
+    **Idea used:** Gauss's law in integral form and in point form (see *Electric flux and Gauss's law → Gauss's law*).
+
+    - 1: integral form. Yes.
+    - 2: looks like Ampere's law but is wrongly written. No.
+    - 3: a (wrongly written) continuity equation. No.
+    - 4: point form, $\nabla \cdot \vec D = \rho$ with $\vec D = \varepsilon\vec E$ and constant $\varepsilon$. Yes.
+    - 5: Laplace's equation (charge-free region). No.
+
+    **Asked before:** GATE EE 1992 Q1.16, the same four equations given as single options.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: apdcl-2023-47
+  topic: ef1-gauss
+  sources: [{code: APDCL-2023, q: "47"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Maxwell's divergence equation for electric field is
+  options:
+    - {label: A, md: '$\vec\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon_0}$', correct: true}
+    - {label: B, md: '$\vec\nabla \times \vec E = \dfrac{\rho}{\varepsilon_0}$'}
+    - {label: C, md: '$\vec\nabla \cdot \vec E = \dfrac{\rho}{2\pi\varepsilon_0}$'}
+    - {label: D, md: '$\vec\nabla\vec E = \dfrac{\rho}{\varepsilon_0}$'}
+  solution: |
+    **Idea used:** Gauss's law in point form, $\nabla \cdot \vec D = \rho$, so in free space $\nabla \cdot \vec E = \rho/\varepsilon_0$ (see *Electric flux and Gauss's law → Gauss's law*).
+
+    "Divergence" means the dot operator $\nabla \cdot$, so (B) (a curl) and (D) (no dot) are out; (C) has a wrong $2\pi$.
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-2006-5
+  topic: ef1-gauss
+  sources: [{code: GATE-2006, q: "5", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements holds for the divergence of electric and magnetic flux densities?
+  options:
+    - {label: A, md: "Both are zero"}
+    - {label: B, md: "These are zero for static densities but non zero for time varying densities"}
+    - {label: C, md: "It is zero for the electric flux density"}
+    - {label: D, md: "It is zero for the magnetic flux density", correct: true}
+  solution: |
+    **Idea used:** $\nabla \cdot \vec D = \rho_v$ but $\nabla \cdot \vec B = 0$ always (see *Electric flux and Gauss's law → Gauss's law*).
+
+    There are no magnetic "charges", so $\vec B$ lines always close on themselves, static or time-varying.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q17, the same question.
+
+    **Answer: (D).** *(Our solution; GATE 2006 key not in the dump.)*
+
+- key: ese-2022-43
+  topic: ef1-gauss
+  sources: [{code: ESE-2022, q: "43", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The relation between electric flux density (D) and field intensity (E) with absolute and relative permittivity is expressed as
+  options:
+    - {label: A, md: '$E = \dfrac{\varepsilon_0\varepsilon_r}{D}$'}
+    - {label: B, md: '$E = \dfrac{D}{\varepsilon_0\varepsilon_r}$', correct: true}
+    - {label: C, md: '$E = \dfrac{D\varepsilon_0}{\varepsilon_r}$'}
+    - {label: D, md: '$E = \dfrac{D\varepsilon_r}{\varepsilon_0}$'}
+  solution: |
+    **Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss's law → Electric flux and flux density*).
+
+    Divide both sides by $\varepsilon_0\varepsilon_r$.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2008-27
+  topic: ef1-gauss
+  sources: [{code: GATE-2008, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two point charges $Q_1 = 10\ \mu$C and $Q_2 = 20\ \mu$C are placed at coordinates (1, 1, 0) and (−1, −1, 0) respectively. The total electric flux passing through a plane z = 20 will be
+  options:
+    - {label: A, md: "7.5 μC"}
+    - {label: B, md: "13.5 μC"}
+    - {label: C, md: "15.0 μC", correct: true}
+    - {label: D, md: "22.5 μC"}
+  solution: |
+    **Idea used:** a charge lying in a plane sends half its flux to each side of that plane; an infinite parallel plane catches all of one side's flux (see *Electric flux and Gauss's law → Gauss's law*).
+
+    ```example Working
+    :::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in the plane $z = 0$
+    :::find flux through $z = 20$
+    :::step Half of each charge's flux goes up ($z > 0$); all of it crosses the infinite plane $z = 20$.
+    $\psi = \tfrac{1}{2}(Q_1 + Q_2)$
+    :::step Add.
+    $\psi = \tfrac{1}{2} \times 30\ \mu\text{C}$
+    :::answer $\ans{\psi = 15\ \mu\text{C}}$
+    ```
+
+    **Answer: (C).** *(Our solution; GATE 2008 key not in the dump.)*
+
+- key: gate-2020-40
+  topic: ef1-gauss
+  sources: [{code: GATE-2020, q: "40", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    Let $\mathbf a_r$, $\mathbf a_\phi$ and $\mathbf a_z$ be unit vectors along r, $\phi$ and z directions, respectively in the cylindrical coordinate system. For the electric flux density given by $\mathbf D = (\mathbf a_r 15 + \mathbf a_\phi 2r - \mathbf a_z 3rz)$ Coulomb/m², the total electric flux, in Coulomb, emanating from the volume enclosed by a solid cylinder of radius 3 m and height 5 m oriented along the z-axis with its base at the origin is:
+  options:
+    - {label: A, md: '$54\pi$'}
+    - {label: B, md: '$90\pi$'}
+    - {label: C, md: '$108\pi$'}
+    - {label: D, md: '$180\pi$', correct: true}
+  solution: |
+    **Idea used:** total flux = sum of the flux through the curved side and the two flat ends (Gauss's law with the divergence theorem gives the same) (see *Electric flux and Gauss's law → Electric flux and flux density*).
+
+    ```example Working
+    :::given $\given{D_r = 15},\ \given{D_\phi = 2r},\ \given{D_z = -3rz}$; cylinder $\given{r = 3},\ \given{0 \le z \le 5}$
+    :::find total outward flux
+    :::step Curved side ($r = 3$): only $D_r$ crosses it; area $= 2\pi \times 3 \times 5 = 30\pi$.
+    $15 \times 30\pi = 450\pi$
+    :::step Top ($z = 5$, outward $+\vec a_z$): $D_z = -15r$; $\int_0^3 (-15r)\,2\pi r\,dr = -30\pi \times \dfrac{27}{3}$.
+    $-270\pi$
+    :::step Bottom ($z = 0$): $D_z = 0$.
+    $0$
+    :::step $D_\phi$ runs along every surface, so it adds nothing. Total:
+    $450\pi - 270\pi$
+    :::answer $\ans{\psi = 180\pi\ \text{C}}$
+    ```
+
+    **Check with divergence:** $\nabla \cdot \vec D = \dfrac{15}{r} - 3r$; $\int_0^5\!\int_0^{2\pi}\!\int_0^3 \left(\dfrac{15}{r} - 3r\right) r\,dr\,d\phi\,dz = 10\pi(45 - 27) = 180\pi$. ✓
+
+    **Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
+
+- key: gate-2020-33
+  topic: ef1-gauss
+  sources: [{code: GATE-2020, q: "33", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The static electric field inside a dielectric medium with relative permittivity, $\varepsilon_r = 2.25$, expressed in cylindrical coordinate system is given by the following expression
+
+    $$\mathbf E = \mathbf a_r 2r + \mathbf a_\varphi\left(\frac{3}{r}\right) + \mathbf a_z 6$$
+
+    where $\mathbf a_r, \mathbf a_\varphi, \mathbf a_z$ are unit vectors along r, $\varphi$ and z directions, respectively. If the above expression represents a valid electrostatic field inside the medium, then the volume charge density associated with this field in terms of free space permittivity, $\varepsilon_0$, in SI units is given by:
+  options:
+    - {label: A, md: '$3\varepsilon_0$'}
+    - {label: B, md: '$4\varepsilon_0$'}
+    - {label: C, md: '$5\varepsilon_0$'}
+    - {label: D, md: '$9\varepsilon_0$', correct: true}
+  solution: |
+    **Idea used:** $\rho_v = \nabla \cdot \vec D = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$ (see *Electric flux and Gauss's law → Gauss's law*).
+
+    ```example Working
+    :::given $\given{\varepsilon_r = 2.25},\ \given{E_r = 2r},\ \given{E_\varphi = 3/r},\ \given{E_z = 6}$
+    :::find $\rho_v$
+    :::step Cylindrical divergence: $\dfrac{1}{r}\dfrac{\partial(rE_r)}{\partial r} + \dfrac{1}{r}\dfrac{\partial E_\varphi}{\partial\varphi} + \dfrac{\partial E_z}{\partial z}$.
+    $\dfrac{1}{r}\dfrac{d(2r^2)}{dr} + 0 + 0 = \dfrac{4r}{r} = 4$
+    :::step Multiply by $\varepsilon_0\varepsilon_r$.
+    $\rho_v = 2.25 \times 4\,\varepsilon_0$
+    :::answer $\ans{\rho_v = 9\varepsilon_0}$
+    ```
+
+    (B) $4\varepsilon_0$ forgets $\varepsilon_r$.
+
+    **Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
+
+- key: gate-2007-25
+  topic: ef1-gauss
+  sources:
+    - {code: GATE-2007, q: "25", marks: 2, primary: true}
+    - {code: AEGCL-2023, q: "91"}
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the electric field intensity, $E$, at a distance $r$ $(0 < r < R)$ inside the sphere?
+  options:
+    - {label: A, md: '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$', correct: true}
+    - {label: B, md: '$\dfrac{3}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$'}
+    - {label: C, md: '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}$'}
+    - {label: D, md: '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{QR}{r^3}$'}
+  solution: |
+    **Idea used:** Gauss's law with a sphere of radius $r$; only the charge inside it counts (see *Electric flux and Gauss's law → Using Gauss's law: sphere, line and sheet*).
+
+    ```example Working
+    :::given $\given{Q}$ spread uniformly in radius $\given{R}$; point at $\given{r < R}$
+    :::find $E$
+    :::step Charge inside radius $r$ (volume ratio).
+    $Q_{\text{enc}} = Q\dfrac{r^3}{R^3}$
+    :::step Gauss: $\varepsilon_0 E \cdot 4\pi r^2 = Q_{\text{enc}}$.
+    $E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
+    :::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$
+    ```
+
+    (C) is the field **outside** the sphere.
+
+    APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
+
+    **Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q64, the same question.
+
+    **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
+
+- key: gate-2017_2-2
+  topic: ef1-gauss
+  sources: [{code: GATE-2017_2, q: "2", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a solid sphere of radius 5 cm made of a perfect electric conductor. If one million electrons are added to this sphere, these electrons will be distributed
+  options:
+    - {label: A, md: "uniformly over the entire volume of the sphere"}
+    - {label: B, md: "uniformly over the outer surface of the sphere", correct: true}
+    - {label: C, md: "concentrated around the centre of the sphere"}
+    - {label: D, md: "along a straight line passing through the centre of the sphere"}
+  solution: |
+    **Idea used:** inside a conductor $E = 0$, so by Gauss's law there is no charge inside; extra charge sits on the outer surface (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    The electrons repel one another and move as far apart as they can: to the outer surface. On a sphere, by symmetry, they spread uniformly.
+
+    **Answer: (B).** *(Our solution; GATE 2017 key not in the dump.)*
+
+- key: apdcl-2023-56
+  topic: ef1-gauss
+  sources: [{code: APDCL-2023, q: "56"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Electric field inside a hollow metallic charged sphere is
+  options:
+    - {label: A, md: "increasing towards centre"}
+    - {label: B, md: "decreasing towards centre"}
+    - {label: C, md: "uniform in everywhere"}
+    - {label: D, md: "zero", correct: true}
+  solution: |
+    **Idea used:** a Gaussian sphere inside the hollow encloses no charge (all the charge is on the metal), so $E = 0$ (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: ese-2018-44
+  topic: ef1-gauss
+  sources: [{code: ESE-2018, q: "44", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A hollow metallic sphere of radius $R$ is charged to a surface density of $\sigma$. The strength of the electric field inside the sphere at a radius $r\ (< R)$ is
+  options:
+    - {label: A, md: '$\dfrac{\sigma}{\varepsilon_0}$'}
+    - {label: B, md: '$\dfrac{\sigma}{2\pi r^2}$'}
+    - {label: C, md: '$\dfrac{\sigma}{4\pi r^2}$'}
+    - {label: D, md: "zero", correct: true}
+  solution: |
+    **Idea used:** no charge inside a Gaussian sphere of radius $r < R$, so $E = 0$ (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    (A) $\sigma/\varepsilon_0$ is the field just **outside** the surface.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-1996-1-10
+  topic: ef1-gauss
+  sources: [{code: GATE-1996, q: "1.10", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Inside a hollow conducting sphere
+  options:
+    - {label: A, md: "electric field is zero", correct: true}
+    - {label: B, md: "electric field is a non-zero constant"}
+    - {label: C, md: "electric field changes with the magnitude of the charge given to the conductor"}
+    - {label: D, md: "electric field changes with distance from the centre of the sphere"}
+  solution: |
+    **Idea used:** see *Electric flux and Gauss's law → Conductors in electrostatics*.
+
+    Whatever charge is given to the sphere stays on its surface, and the field inside stays zero.
+
+    **Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
+
+- key: ese-2017-63
+  topic: ef1-gauss
+  sources: [{code: ESE-2017, q: "63", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If a positively charged body is placed inside a spherical hollow conductor, what will be the polarity of charge inside and outside the hollow conductor?
+  options:
+    - {label: A, md: "Inside positive, outside negative"}
+    - {label: B, md: "Inside negative, outside positive", correct: true}
+    - {label: C, md: "Both negative"}
+    - {label: D, md: "Both positive"}
+  solution: |
+    **Idea used:** $E = 0$ inside the metal, so a Gaussian surface inside the metal must enclose zero net charge (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    1. A Gaussian surface inside the metal wall encloses the body's $+q$. For zero flux, $-q$ must sit on the **inner** wall.
+    2. The conductor was neutral, so $+q$ appears on the **outer** wall.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2014-s3-q7
+  topic: ef1-gauss
+  sources: [{code: GATE-2014, q: "S3-Q7", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A hollow metallic sphere of radius $r$ is kept at potential of 1 Volt. The total electric flux coming out of the concentric spherical surface of radius $R\ (> r)$ is
+  options:
+    - {label: A, md: '$4\pi\varepsilon_0 r$', correct: true}
+    - {label: B, md: '$4\pi\varepsilon_0 r^2$'}
+    - {label: C, md: '$4\pi\varepsilon_0 R$'}
+    - {label: D, md: '$4\pi\varepsilon_0 R^2$'}
+  solution: |
+    **Idea used:** potential of a charged sphere $V = \dfrac{Q}{4\pi\varepsilon_0 r}$; flux out of any closed surface around it = $Q$ (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    ```example Working
+    :::given $\given{V = 1\ \text{V}}$ on a sphere of radius $\given{r}$
+    :::find flux through radius $R > r$
+    :::step Charge on the sphere.
+    $Q = 4\pi\varepsilon_0 rV = 4\pi\varepsilon_0 r$
+    :::step Gauss: the flux through any enclosing sphere is the charge enclosed, whatever its radius $R$.
+    $\psi = Q$
+    :::answer $\ans{\psi = 4\pi\varepsilon_0 r}$
+    ```
+
+    (C) and (D) depend on $R$, but the flux does not.
+
+    **Answer: (A).** *(Official GATE 2014 key.)*
+
+- key: gate2016-s2-q25
+  topic: ef1-gauss
+  sources: [{code: GATE-2016, q: "S2-Q25", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point
+
+    ![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
+  options:
+    - {label: A, md: "A", correct: true}
+    - {label: B, md: "B"}
+    - {label: C, md: "C"}
+    - {label: D, md: "D"}
+  solution: |
+    **Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there; inside a conductor the field is zero (see *Electric flux and Gauss's law → Conductors in electrostatics*).
+
+    1. D is inside the electrode: field $= 0$.
+    2. B is on the flat (long) side: low curvature, low field.
+    3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little potential difference, so the field near C is pushed down.
+    4. A is a sharp tip facing open space. So A has the largest field.
+
+    **Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
+
+    **Answer: (A).** *(Official GATE 2016 key.)*
+
+- key: aegcl-2023-89
+  topic: ef1-potential
+  sources: [{code: AEGCL-2023, q: "89"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is
+  options:
+    - {label: A, md: '$E = \dfrac{V}{d}$', correct: true}
+    - {label: B, md: '$E = V \times d$'}
+    - {label: C, md: '$E = \dfrac{V}{d^2}$'}
+    - {label: D, md: '$E = V \times d^2$'}
+  solution: |
+    **Idea used:** between parallel plates the field is uniform, so $V = Ed$ (see *Electric potential → Potential and potential difference*).
+
+    Check the units: E is in V/m, so it must be V divided by a length.
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+
+- key: gate-1997-1-13
+  topic: ef1-potential
+  sources: [{code: GATE-1997, q: "1.13", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a uniform electric field, field lines and equipotentials
+  options:
+    - {label: A, md: "are parallel to one another"}
+    - {label: B, md: "intersect at 45°"}
+    - {label: C, md: "intersect at 30°"}
+    - {label: D, md: "are orthogonal", correct: true}
+  solution: |
+    **Idea used:** $\vec E = -\nabla V$, and a gradient is perpendicular to the surfaces of constant $V$ (see *Electric potential → Equipotential surfaces*).
+
+    This is true in every field, uniform or not.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q18, the same question.
+
+    **Answer: (D).** *(Our solution; GATE 1997 key not in the dump.)*
+
+- key: ese-2020-30
+  topic: ef1-potential
+  sources: [{code: ESE-2020, q: "30", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A point charge of $10^{-9}$ C is placed at a point A in the free space. The potential difference between the two points 20 cm and 10 cm away from the charge at A will be
+  options:
+    - {label: A, md: "40 V"}
+    - {label: B, md: "45 V", correct: true}
+    - {label: C, md: "50 V"}
+    - {label: D, md: "55 V"}
+  solution: |
+    **Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+
+    ```example Working
+    :::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_1 = 0.1\ \text{m}},\ \given{r_2 = 0.2\ \text{m}}$
+    :::find potential difference
+    :::step $\dfrac{Q}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-9}$.
+    $= 9$
+    :::step Potentials.
+    $V_1 = 9/0.1 = 90$ V, $V_2 = 9/0.2 = 45$ V
+    :::step Difference.
+    $90 - 45$
+    :::answer $\ans{45\ \text{V}}$
+    ```
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2003-38
+  topic: ef1-potential
+  sources: [{code: GATE-2003, q: "38", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
+
+    *(Figure, in words: the 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.)*
+  options:
+    - {label: A, md: "0.22 kV"}
+    - {label: B, md: "−225 V", correct: true}
+    - {label: C, md: "−2.24 kV"}
+    - {label: D, md: "15 V"}
+  solution: |
+    **Idea used:** potential depends only on the distance from the charge, not on the direction (see *Electric potential → Potential and potential difference*).
+
+    ```example Working
+    :::given $\given{Q = 10^{-9}\ \text{C}},\ \given{\varepsilon = 8.85 \times 10^{-12}\ \text{F/m}},\ \given{r_P = 0.04\ \text{m}},\ \given{r_Q = 0.02\ \text{m}}$
+    :::find $V_{PQ} = V_P - V_Q$
+    :::step $\dfrac{Q}{4\pi\varepsilon} = \dfrac{10^{-9}}{4\pi \times 8.85 \times 10^{-12}}$.
+    $\approx 9.0$ V·m
+    :::step Potentials.
+    $V_P = 9/0.04 = 225$ V, $V_Q = 9/0.02 = 450$ V
+    :::step Difference.
+    $225 - 450$
+    :::answer $\ans{V_{PQ} \approx -225\ \text{V}}$
+    ```
+
+    P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$ is negative. (A) has the right size but the wrong sign.
+
+    **Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: ese-2022-42
+  topic: ef1-potential
+  sources: [{code: ESE-2022, q: "42", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is not correct regarding potential due to a point charge?
+  options:
+    - {label: A, md: "It is directly proportional to the magnitude of the charge."}
+    - {label: B, md: "It is inversely proportional to the distance from the charge."}
+    - {label: C, md: "It is inversely proportional to the relative permittivity of the medium in which the charge is placed."}
+    - {label: D, md: "It is directly proportional to the electric field intensity.", correct: true}
+  solution: |
+    **Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r}$ while $E = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r^2}$ (see *Electric potential → Equipotential surfaces*).
+
+    (A), (B), (C) follow straight from the formula for $V$. $V$ goes as $1/r$ but $E$ as $1/r^2$, so $V$ is not proportional to $E$ ($V = Er$, and $r$ changes). (D) is the wrong statement.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-1995-1-6
+  topic: ef1-potential
+  sources: [{code: GATE-1995, q: "1.6", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A spherical conductor of radius '$a$' with charge '$q$' is placed concentrically inside an uncharged and unearthed spherical conducting shell of inner and outer radii $r_1$ and $r_2$ respectively. Taking potential to be zero at infinity, the potential at any point P within the shell $(r_1 < r < r_2)$ will be:
+  options:
+    - {label: A, md: '$\dfrac{q}{4\pi\varepsilon_0 r}$'}
+    - {label: B, md: '$\dfrac{q}{4\pi\varepsilon_0 a}$'}
+    - {label: C, md: '$\dfrac{q}{4\pi\varepsilon_0 r_2}$', correct: true}
+    - {label: D, md: '$\dfrac{q}{4\pi\varepsilon_0 r_1}$'}
+  solution: |
+    **Idea used:** a conductor is an equipotential; outside everything, the system looks like a point charge (see *Electric potential → Equipotential surfaces*).
+
+    ```example Working
+    :::given inner sphere $\given{q}$; neutral shell between $\given{r_1}$ and $\given{r_2}$
+    :::find $V$ inside the shell's metal
+    :::step Charges on the shell: $-q$ on the inner wall, $+q$ on the outer wall (net zero).
+    total charge seen from outside $= q$
+    :::step Outside $r_2$ the field is that of $q$ at the centre, so the outer surface is at
+    $V(r_2) = \dfrac{q}{4\pi\varepsilon_0 r_2}$
+    :::step Inside the metal $E = 0$, so the potential stays the same as at its outer surface.
+    $V(r) = V(r_2)$ for $r_1 < r < r_2$
+    :::answer $\ans{V = \dfrac{q}{4\pi\varepsilon_0 r_2}}$
+    ```
+
+    **Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
+
+- key: gate2016-s1-q38
+  topic: ef1-potential
+  sources: [{code: GATE-2016, q: "S1-Q38", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is
+  options:
+    - {label: A, md: '$x = -2$'}
+    - {label: B, md: '$y = 2$'}
+    - {label: C, md: '$x^2 + y^2 = 2$'}
+    - {label: D, md: '$(x + 2)^2 + y^2 = 16$', correct: true}
+  solution: |
+    **Idea used:** potential of a point charge is $\dfrac{kq}{r}$; zero total potential needs the two terms to cancel (see *Electric potential → Equipotential surfaces*).
+
+    ```example Working
+    :::given $\given{q \text{ at } (0, 0)},\ \given{-2q \text{ at } (6, 0)}$
+    :::find the curve $V = 0$
+    :::step $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$.
+    $r_2 = 2r_1$, so $r_2^2 = 4r_1^2$
+    :::step Put in the distances.
+    $(x - 6)^2 + y^2 = 4(x^2 + y^2)$
+    :::step Expand.
+    $x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2 \Rightarrow 3x^2 + 3y^2 + 12x - 36 = 0$
+    :::step Divide by 3 and complete the square.
+    $x^2 + 4x + y^2 = 12 \Rightarrow (x + 2)^2 + y^2 = 16$
+    :::answer $\ans{(x + 2)^2 + y^2 = 16}$
+    ```
+
+    A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
+
+    **Without a calculator:** on the x-axis between the charges, $r_2 = 2r_1$ at $x = 2$. Only (D) passes through $(2, 0)$.
+
+    **Answer: (D).** *(Official GATE 2016 key.)*
+
+- key: gate-2021-17
+  topic: ef1-potential
+  sources: [{code: GATE-2021, q: "17", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 8.99, max: 9.01}
+  stem: |
+    A 1 μC point charge is held at the origin of a cartesian coordinate system. If a second point charge of 10 μC is moved from (0, 10, 0) to (5, 5, 5) and subsequently to (5, 0, 0), then the total work done is ________ mJ. (Round off to 2 decimal places).
+
+    Take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ in SI units. All coordinates are in meters.
+  options:
+    - {label: A, md: "4.50"}
+    - {label: B, md: "9.00", correct: true}
+    - {label: C, md: "13.50"}
+    - {label: D, md: "18.00"}
+  solution: |
+    **Idea used:** the electrostatic field is conservative, so work depends only on the start and end points: $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+
+    ```example Working
+    :::given $\given{Q = 1\ \mu\text{C}}$ at origin; $\given{q = 10\ \mu\text{C}}$; start distance $\given{10\ \text{m}}$, end distance $\given{5\ \text{m}}$
+    :::find $W$
+    :::step The middle point (5, 5, 5) does not matter.
+    $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{5} - \dfrac{1}{10}\right)$
+    :::step $\dfrac{Qq}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-6} \times 10^{-5}$.
+    $= 0.09$
+    :::step Bracket.
+    $0.2 - 0.1 = 0.1$
+    :::answer $\ans{W = 0.009\ \text{J} = 9.00\ \text{mJ}}$
+    ```
+
+    **Answer: 9.00 mJ (B).** *(Our solution; GATE 2021 key not in the dump.)*
+
+- key: gate-2026-63
+  topic: ef1-potential
+  sources: [{code: GATE-2026, q: "63", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 0.39, max: 0.41}
+  stem: |
+    A uniform spherical volume charge distribution of radius 2 m, centered at the origin, has a strength of $\dfrac{3}{\pi} \times 10^{-6}$ C/m³. A point charge of strength $\pi \times 8.854 \times 10^{-12}$ C is moved from (−3, 0, −4) to (0, 0, 4) in Cartesian coordinate system. The relative permittivity of the medium is 1 and the coordinate values are in meters.
+
+    The work done during the process is ________ µJ (Round off to two decimal places)
+  options:
+    - {label: A, md: "0.20"}
+    - {label: B, md: "0.40", correct: true}
+    - {label: C, md: "0.80"}
+    - {label: D, md: "1.60"}
+  solution: |
+    **Idea used:** outside a uniformly charged sphere, the potential is that of a point charge at the centre; work $= q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+
+    ```example Working
+    :::given $\given{\rho_v = \tfrac{3}{\pi} \times 10^{-6}\ \text{C/m}^3},\ \given{R = 2\ \text{m}},\ \given{q = \pi\varepsilon_0}$ (since $\varepsilon_0 = 8.854 \times 10^{-12}$)
+    :::find $W$
+    :::step Total charge of the sphere.
+    $Q = \rho_v \cdot \tfrac{4}{3}\pi R^3 = \tfrac{3}{\pi} \times 10^{-6} \times \tfrac{4}{3}\pi \times 8 = 32 \times 10^{-6}$ C
+    :::step Distances: start $\sqrt{9 + 16} = 5$ m, end $4$ m. Both are outside the sphere.
+    $r_A = 5,\ r_B = 4$
+    :::step $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$ with $q = \pi\varepsilon_0$.
+    $\dfrac{32 \times 10^{-6} \times \pi\varepsilon_0}{4\pi\varepsilon_0} = 8 \times 10^{-6}$
+    :::step Bracket.
+    $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
+    :::answer $\ans{W = 8 \times 10^{-6} \times 0.05 = 0.4 \times 10^{-6}\ \text{J} = 0.40\ \mu\text{J}}$
+    ```
+
+    **Without a calculator:** the odd-looking numbers ($3/\pi$ and $\pi \times 8.854 \times 10^{-12}$) are chosen so that $\pi$ and $\varepsilon_0$ cancel.
+
+    **Answer: 0.40 µJ (B).** *(Our solution; GATE 2026 key not in the dump.)*
