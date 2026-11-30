@@ -1,0 +1,695 @@
+# Our own APSC-style questions for the Chapter 1 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style. Shown only inside mock tests.
+# Where a question repeats one from another APSC paper, it keeps that paper's wording and says so.
+
+- key: pe1-p-001
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Power electronic converters have a high efficiency mainly because their devices
+  options:
+    - {label: A, md: "work as linear amplifiers"}
+    - {label: B, md: "are operated as switches, either fully ON or fully OFF", correct: true}
+    - {label: C, md: "have no on-state voltage drop at all"}
+    - {label: D, md: "carry only small currents"}
+  solution: |
+    **Idea used:** in both states $v \times i$ is nearly zero (see *Power electronics and power switches → What power electronics does*). Real devices do have a small on-state drop, so (C) is false.
+
+    **Answer: (B).**
+
+- key: pe1-p-002
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Thyristor is nothing but a/an
+  options:
+    - {label: A, md: "controlled switch", correct: true}
+    - {label: B, md: "controlled transistor"}
+    - {label: C, md: "amplifier with large current rating"}
+    - {label: D, md: "amplifier with higher gain"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. It is a switch turned on by its gate, not an amplifier.
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q79, word for word.
+
+    **Answer: (A).**
+
+- key: pe1-p-003
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A p-n junction acts as a
+  options:
+    - {label: A, md: "controlled switch"}
+    - {label: B, md: "bidirectional switch"}
+    - {label: C, md: "unidirectional switch", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** a diode conducts one way only and has no control terminal (see *Power diode and reverse recovery → The power diode*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q71, word for word.
+
+    **Answer: (C).**
+
+- key: pe1-p-004
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which one of the following is a fully controlled device?
+  options:
+    - {label: A, md: "Power diode"}
+    - {label: B, md: "SCR"}
+    - {label: C, md: "TRIAC"}
+    - {label: D, md: "IGBT", correct: true}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The IGBT is turned on and off by its gate; SCR and TRIAC only on; the diode not at all.
+
+    **Answer: (D).**
+
+- key: pe1-p-005
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
+  options:
+    - {label: A, md: "Thyristor"}
+    - {label: B, md: "TRIAC"}
+    - {label: C, md: "UJT"}
+    - {label: D, md: "MOSFET", correct: true}
+  solution: |
+    **Idea used:** high frequency, low to medium voltage: MOSFET (see *Power electronics and power switches → Choosing a device*).
+
+    **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q85, word for word.
+
+    **Answer: (D).**
+
+- key: pe1-p-006
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The switches of a voltage source inverter must carry load current in both directions but block only one polarity of voltage. Each switch is therefore made of
+  options:
+    - {label: A, md: "a transistor with a diode in series"}
+    - {label: B, md: "a transistor with a diode in anti-parallel", correct: true}
+    - {label: C, md: "two thyristors in series"}
+    - {label: D, md: "a diode alone"}
+  solution: |
+    **Idea used:** current-bidirectional switch (see *Power electronics and power switches → Switch quadrants*). A series diode (A) gives the opposite: one-way current, both-polarity blocking (current source inverter).
+
+    **Answer: (B).**
+
+- key: pe1-p-007
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which device has the highest voltage and current ratings and is used in HVDC converter valves?
+  options:
+    - {label: A, md: "MOSFET"}
+    - {label: B, md: "IGBT"}
+    - {label: C, md: "Thyristor", correct: true}
+    - {label: D, md: "BJT"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Choosing a device*. Thyristors reach several kV and several kA per device (light-triggered SCRs in HVDC).
+
+    **Answer: (C).**
+
+- key: pe1-p-008
+  topic: pe1-power-diode
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A power diode has a threshold of 0.8 V and a slope resistance of 0.01 Ω. Its conduction loss for a steady 20 A is
+  options:
+    - {label: A, md: "16 W"}
+    - {label: B, md: "18 W"}
+    - {label: C, md: "20 W", correct: true}
+    - {label: D, md: "4 W"}
+  solution: |
+    **Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+
+    ```example Working
+    :::given $\given{V_0 = 0.8}$ V, $\given{r = 0.01\ \Omega}$, $\given{I = 20}$ A
+    :::find loss
+    :::step $V_0I$.
+    $0.8 \times 20 = 16$ W
+    :::step $I^2r$.
+    $400 \times 0.01 = 4$ W
+    :::step Total.
+    $16 + 4 = 20$ W
+    :::answer $\ans{20\ \text{W}}$
+    ```
+
+    (A) forgets the resistance; (D) forgets the threshold.
+
+    **Answer: (C).**
+
+- key: pe1-p-009
+  topic: pe1-power-diode
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A diode has a reverse recovery time of 2 μs, and its current falls at 20 A/μs during turn-off. Taking the reverse current as a triangle, the peak reverse current and the stored charge are
+  options:
+    - {label: A, md: "40 A and 40 μC", correct: true}
+    - {label: B, md: "40 A and 80 μC"}
+    - {label: C, md: "20 A and 40 μC"}
+    - {label: D, md: "10 A and 20 μC"}
+  solution: |
+    **Idea used:** $I_{RR} = t_{rr}\,di/dt$, $Q_{RR} = \tfrac12 I_{RR}t_{rr}$ (see *Power diode and reverse recovery → Reverse recovery*).
+
+    ```example Working
+    :::given $\given{t_{rr} = 2\ \mu\text{s}}$, $\given{di/dt = 20\ \text{A}/\mu\text{s}}$
+    :::find $I_{RR}$, $Q_{RR}$
+    :::step Peak.
+    $2 \times 20 = 40$ A
+    :::step Charge.
+    $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
+    :::answer $\ans{40\ \text{A},\ 40\ \mu\text{C}}$
+    ```
+
+    (B) forgets the ½ of the triangle.
+
+    **Answer: (A).**
+
+- key: pe1-p-010
+  topic: pe1-power-diode
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The diode with practically no reverse recovery time, used in low-voltage high-frequency supplies, is the
+  options:
+    - {label: A, md: "general-purpose rectifier diode"}
+    - {label: B, md: "Zener diode"}
+    - {label: C, md: "Schottky diode", correct: true}
+    - {label: D, md: "avalanche diode"}
+  solution: |
+    **Idea used:** a metal–semiconductor junction has only majority carriers, so no stored charge (see *Power diode and reverse recovery → The power diode*).
+
+    **Answer: (C).**
+
+- key: pe1-p-011
+  topic: pe1-power-diode
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A power diode can block a high reverse voltage because it has
+  options:
+    - {label: A, md: "a thick, lightly doped drift region", correct: true}
+    - {label: B, md: "a heavily doped thin middle region"}
+    - {label: C, md: "a metal gate"}
+    - {label: D, md: "no p-n junction"}
+  solution: |
+    **Idea used:** the depletion layer spreads into a thick lightly doped region (see *Power diode and reverse recovery → The power diode*). Conductivity modulation then keeps its drop small when it conducts.
+
+    **Answer: (A).**
+
+- key: pe1-p-012
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
+  options:
+    - {label: A, md: "fundamental current"}
+    - {label: B, md: "base current"}
+    - {label: C, md: "holding current", correct: true}
+    - {label: D, md: "latching current"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Holding current: keep conducting. Latching current: the current needed while the gate pulse is still on, to stay on once it ends.
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q100, word for word.
+
+    **Answer: (C).**
+
+- key: pe1-p-013
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    When an SCR is in the forward blocking state,
+  options:
+    - {label: A, md: "all three junctions are forward biased"}
+    - {label: B, md: "the two outer junctions are forward biased and the middle junction is reverse biased", correct: true}
+    - {label: C, md: "all three junctions are reverse biased"}
+    - {label: D, md: "only the middle junction is forward biased"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. The reverse-biased middle junction $J_2$ blocks the forward voltage.
+
+    **Answer: (B).**
+
+- key: pe1-p-014
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Increasing the gate current of an SCR
+  options:
+    - {label: A, md: "raises its forward breakover voltage"}
+    - {label: B, md: "lowers its forward breakover voltage", correct: true}
+    - {label: C, md: "raises its holding current"}
+    - {label: D, md: "has no effect on its turn-on"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. With enough gate current the SCR turns on at a small forward voltage.
+
+    **Answer: (B).**
+
+- key: pe1-p-015
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    False turning-on of an SCR by a fast rise of anode voltage is prevented by
+  options:
+    - {label: A, md: "a series inductor"}
+    - {label: B, md: "an RC snubber across the SCR", correct: true}
+    - {label: C, md: "a fuse"}
+    - {label: D, md: "a larger gate current"}
+  solution: |
+    **Idea used:** dv/dt protection (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*). A series inductor (A) limits **di/dt**.
+
+    **Answer: (B).**
+
+- key: pe1-p-016
+  topic: pe1-scr
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    An SCR on a 200 V dc supply has a 20 μH inductor in series to protect it. The maximum rate of rise of anode current is
+  options:
+    - {label: A, md: "1 A/μs"}
+    - {label: B, md: "10 A/μs", correct: true}
+    - {label: C, md: "100 A/μs"}
+    - {label: D, md: "4 A/μs"}
+  solution: |
+    **Idea used:** $(di/dt)_{max} = V/L$ (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*).
+
+    ```example Working
+    :::given $\given{V = 200}$ V, $\given{L = 20\ \mu\text{H}}$
+    :::find $di/dt$
+    :::step Divide (V/μH = A/μs).
+    $200/20 = 10\ \text{A}/\mu\text{s}$
+    :::answer $\ans{10\ \text{A}/\mu\text{s}}$
+    ```
+
+    **Answer: (B).**
+
+- key: pe1-p-017
+  topic: pe1-scr
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An SCR with a latching current of 50 mA connects a 100 V dc supply to a pure inductance of 0.5 H. The minimum gate pulse width is
+  options:
+    - {label: A, md: "25 μs"}
+    - {label: B, md: "250 μs", correct: true}
+    - {label: C, md: "2.5 ms"}
+    - {label: D, md: "100 μs"}
+  solution: |
+    **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+
+    ```example Working
+    :::given $\given{L = 0.5}$ H, $\given{I_L = 0.05}$ A, $\given{V = 100}$ V
+    :::find $t$
+    :::step Top.
+    $0.5 \times 0.05 = 0.025$
+    :::step Divide.
+    $0.025/100 = 0.00025$ s $= 250\ \mu\text{s}$
+    :::answer $\ans{250\ \mu\text{s}}$
+    ```
+
+    **Answer: (B).**
+
+- key: pe1-p-018
+  topic: pe1-scr
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The capacitance of the middle junction of an SCR is 20 pF and it turns on falsely when the charging current reaches 4 mA. The critical dv/dt is
+  options:
+    - {label: A, md: "20 V/μs"}
+    - {label: B, md: "80 V/μs"}
+    - {label: C, md: "200 V/μs", correct: true}
+    - {label: D, md: "2000 V/μs"}
+  solution: |
+    **Idea used:** $dv/dt = i/C_j$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*).
+
+    ```example Working
+    :::given $\given{C_j = 20 \times 10^{-12}}$ F, $\given{i = 4 \times 10^{-3}}$ A
+    :::find $dv/dt$
+    :::step Divide.
+    $\dfrac{4 \times 10^{-3}}{20 \times 10^{-12}} = 0.2 \times 10^9$ V/s
+    :::step In V/μs.
+    $200$ V/μs
+    :::answer $\ans{200\ \text{V}/\mu\text{s}}$
+    ```
+
+    **Answer: (C).**
+
+- key: pe1-p-019
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The thyristors used in HVDC converter valves are often fired by
+  options:
+    - {label: A, md: "temperature rise"}
+    - {label: B, md: "light (light-triggered thyristors)", correct: true}
+    - {label: C, md: "forward breakover"}
+    - {label: D, md: "dv/dt"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Light through optical fibres gives complete isolation from the high-voltage valve.
+
+    **Answer: (B).**
+
+- key: pe1-p-020
+  topic: pe1-scr
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Ten thyristors, each rated 1 kV, are connected in series in a string that works at 8 kV. The derating factor of the string is
+  options:
+    - {label: A, md: "0.8"}
+    - {label: B, md: "0.2", correct: true}
+    - {label: C, md: "0.25"}
+    - {label: D, md: "0.1"}
+  solution: |
+    **Idea used:** string efficiency = actual ÷ (n × one rating); derating = 1 − efficiency (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*).
+
+    ```example Working
+    :::given $\given{n = 10}$, $\given{1}$ kV each, string $\given{8}$ kV
+    :::find DRF
+    :::step String efficiency.
+    $8/(10 \times 1) = 0.8$
+    :::step Derating factor.
+    $1 - 0.8 = 0.2$
+    :::answer $\ans{0.2}$
+    ```
+
+    (A) is the string efficiency.
+
+    **Answer: (B).**
+
+- key: pe1-p-021
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which semiconductor device behaves like two SCRs?
+  options:
+    - {label: A, md: "TRIAC", correct: true}
+    - {label: B, md: "MOSFET"}
+    - {label: C, md: "JFET"}
+    - {label: D, md: "UJT"}
+  solution: |
+    **Idea used:** two thyristors in anti-parallel on one chip (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
+
+    **Answer: (A).**
+
+- key: pe1-p-022
+  topic: pe1-commutation
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Forced commutation is needed for a thyristor when it works on
+  options:
+    - {label: A, md: "an ac supply with a resistive load"}
+    - {label: B, md: "a dc supply", correct: true}
+    - {label: C, md: "a phase-controlled rectifier"}
+    - {label: D, md: "an ac voltage controller"}
+  solution: |
+    **Idea used:** on dc the current never falls to zero by itself (see *Turning a thyristor off: commutation → Natural and forced commutation*). The other three use natural (line) commutation.
+
+    **Answer: (B).**
+
+- key: pe1-p-023
+  topic: pe1-commutation
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Force-commutated current source inverters need
+  options:
+    - {label: A, md: "capacitors for their commutation", correct: true}
+    - {label: B, md: "inductors for their commutation"}
+    - {label: C, md: "diodes for their commutation"}
+    - {label: D, md: "only resistors for their commutation"}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. A charged capacitor applies the reverse voltage that turns the outgoing thyristor off.
+
+    **Asked before (APSC):** APDCL 2023 Q25, word for word (that question belongs to the inverters chapter of our map; it is repeated here for the commutation idea).
+
+    **Answer: (A).**
+
+- key: pe1-p-024
+  topic: pe1-commutation
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A thyristor in series with $L = 4\ \mu\text{H}$ and $C = 1\ \mu\text{F}$ is fired on a dc supply, the capacitor being uncharged. It conducts for about
+  options:
+    - {label: A, md: "2 μs"}
+    - {label: B, md: "6.28 μs", correct: true}
+    - {label: C, md: "12.6 μs"}
+    - {label: D, md: "4 μs"}
+  solution: |
+    **Idea used:** half a period of the LC ring, $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*).
+
+    ```example Working
+    :::given $\given{L = 4\ \mu\text{H}}$, $\given{C = 1\ \mu\text{F}}$
+    :::find conduction time
+    :::step $LC$.
+    $4 \times 10^{-6} \times 1 \times 10^{-6} = 4 \times 10^{-12}$
+    :::step Root.
+    $2 \times 10^{-6}$ s
+    :::step $\times \pi$.
+    $6.28\ \mu\text{s}$
+    :::answer $\ans{\approx 6.28\ \mu\text{s}}$
+    ```
+
+    (A) is $\sqrt{LC}$ only; (C) is a full cycle.
+
+    **Answer: (B).**
+
+- key: pe1-p-025
+  topic: pe1-commutation
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In complementary commutation (class C),
+  options:
+    - {label: A, md: "the ac supply turns the thyristor off"}
+    - {label: B, md: "firing one thyristor turns off another through a capacitor", correct: true}
+    - {label: C, md: "an external pulse source is used"}
+    - {label: D, md: "the load resonates"}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation* (the class table).
+
+    **Answer: (B).**
+
+- key: pe1-p-026
+  topic: pe1-transistors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The power MOSFET is a
+  options:
+    - {label: A, md: "current-controlled, minority-carrier device"}
+    - {label: B, md: "voltage-controlled, majority-carrier device", correct: true}
+    - {label: C, md: "current-controlled, majority-carrier device"}
+    - {label: D, md: "voltage-controlled, minority-carrier device"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*. (D) describes the IGBT.
+
+    **Answer: (B).**
+
+- key: pe1-p-027
+  topic: pe1-transistors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A BJT carries a collector current of 40 A with $\beta = 20$ and is driven with a base current of 4 A. Its overdrive factor is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2", correct: true}
+    - {label: C, md: "10"}
+    - {label: D, md: "0.5"}
+  solution: |
+    **Idea used:** ODF $= I_B/I_{BS}$ with $I_{BS} = I_C/\beta$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power BJT*).
+
+    ```example Working
+    :::given $\given{I_C = 40}$ A, $\given{\beta = 20}$, $\given{I_B = 4}$ A
+    :::find ODF
+    :::step Base current needed for saturation.
+    $40/20 = 2$ A
+    :::step Ratio.
+    $4/2 = 2$
+    :::answer $\ans{\text{ODF} = 2}$
+    ```
+
+    (C) is the forced gain $I_C/I_B$.
+
+    **Answer: (B).**
+
+- key: pe1-p-028
+  topic: pe1-transistors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A MOSFET with $R_{DS(on)} = 0.1\ \Omega$ carries a steady 10 A. Its conduction loss is
+  options:
+    - {label: A, md: "1 W"}
+    - {label: B, md: "10 W", correct: true}
+    - {label: C, md: "100 W"}
+    - {label: D, md: "0.1 W"}
+  solution: |
+    **Idea used:** $P = I^2R_{DS(on)}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*): $100 \times 0.1 = 10$ W.
+
+    **Answer: (B).**
+
+- key: pe1-p-029
+  topic: pe1-transistors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The IGBT has
+  options:
+    - {label: A, md: "a bipolar input and a MOS output"}
+    - {label: B, md: "a MOS (high-impedance) input and a bipolar output", correct: true}
+    - {label: C, md: "a current-controlled gate"}
+    - {label: D, md: "the highest switching speed of all devices"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → IGBT*. The MOSFET is faster.
+
+    **Answer: (B).**
+
+- key: pe1-p-030
+  topic: pe1-transistors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A GTO carries 300 A and has a turn-off gain of 5. The negative gate current needed to turn it off is
+  options:
+    - {label: A, md: "1500 A"}
+    - {label: B, md: "60 A", correct: true}
+    - {label: C, md: "5 A"}
+    - {label: D, md: "300 A"}
+  solution: |
+    **Idea used:** turn-off gain $= I_A/I_{G,off}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*): $300/5 = 60$ A, a large gate current.
+
+    **Answer: (B).**
+
+- key: pe1-p-031
+  topic: pe1-transistors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A switch loses 2 mJ at each turn-on and 3 mJ at each turn-off. Its switching loss at 10 kHz is
+  options:
+    - {label: A, md: "5 W"}
+    - {label: B, md: "20 W"}
+    - {label: C, md: "50 W", correct: true}
+    - {label: D, md: "500 W"}
+  solution: |
+    **Idea used:** switching loss $= (E_{on} + E_{off}) \times f$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*).
+
+    ```example Working
+    :::given $\given{2}$ mJ + $\given{3}$ mJ per cycle, $\given{10\,000}$ cycles per second
+    :::find power
+    :::step Energy per cycle.
+    $5$ mJ $= 0.005$ J
+    :::step × frequency.
+    $0.005 \times 10\,000 = 50$ W
+    :::answer $\ans{50\ \text{W}}$
+    ```
+
+    Doubling the frequency doubles this loss: why high-power devices switch slowly.
+
+    **Answer: (C).**
+
+- key: pe1-p-032
+  topic: pe1-transistors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A DIAC is commonly used to
+  options:
+    - {label: A, md: "trigger a TRIAC", correct: true}
+    - {label: B, md: "rectify high currents"}
+    - {label: C, md: "turn off a GTO"}
+    - {label: D, md: "regulate voltage"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*. The DIAC breaks over in either direction and gives a sharp pulse to the TRIAC's gate (fan regulators, dimmers).
+
+    **Answer: (A).**

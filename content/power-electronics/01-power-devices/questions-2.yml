@@ -1,0 +1,496 @@
+# Power Electronics Chapter 1 PYQs, part 2: the thyristor (SCR), triggering and commutation.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2009-16
+  topic: pe1-scr
+  sources:
+    - {code: GATE-2009, q: "16", marks: 1, primary: true}
+    - {code: APDCL-2023, q: "17"}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An SCR is considered to be a semi-controlled device because
+  options:
+    - {label: A, md: "it can be turned OFF but not ON with a gate pulse"}
+    - {label: B, md: "it conducts only during one half-cycle of an alternating current wave"}
+    - {label: C, md: "it can be turned ON but not OFF with a gate pulse", correct: true}
+    - {label: D, md: "it can be turned ON only during one half-cycle of an alternating voltage wave"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Once latched, the gate loses control; the circuit must bring the current below the holding current.
+
+    **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q30, word for word.
+
+    **Answer: (C).** *(Our solution; GATE 2009 key not in the dump. APDCL 2023 Q17 copied this question word for word.)*
+
+- key: gate-2012-24
+  topic: pe1-scr
+  sources: [{code: GATE-2012, q: "24", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The typical ratio of latching current to holding current in a 20 A thyristor is
+  options:
+    - {label: A, md: "5.0"}
+    - {label: B, md: "2.0", correct: true}
+    - {label: C, md: "1.0"}
+    - {label: D, md: "0.5"}
+  solution: |
+    **Idea used:** latching current is about 2 to 3 times the holding current (see *The thyristor (SCR): characteristics and triggering → V-I characteristic*). Ratios of 1 or less are impossible ($I_L > I_H$).
+
+    **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
+
+    **Answer: (B).** *(Our solution; GATE 2012 key not in the dump.)*
+
+- key: gate-2003-27
+  topic: pe1-scr
+  sources: [{code: GATE-2003, q: "27", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the thyristor is turned on and conducting
+
+    *(Figure, in words: layers from the anode down: P, N, P (gate), N (cathode). J3 is the junction next to the anode, J2 the middle one, J1 the junction next to the cathode.)*
+  options:
+    - {label: A, md: "J1 and J2 are forward biased and J3 is reverse biased"}
+    - {label: B, md: "J1 and J3 are forward biased and J2 is reverse biased"}
+    - {label: C, md: "J1 is forward biased and J2 and J3 are reverse biased"}
+    - {label: D, md: "J1, J2 and J3 are all forward biased", correct: true}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. In conduction the middle junction is flooded with carriers and becomes forward biased too. (B) is the **forward blocking** state.
+
+    **Answer: (D).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: aegcl-2023-74
+  topic: pe1-scr
+  sources: [{code: AEGCL-2023, q: "74"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?
+  options:
+    - {label: A, md: "Forward conduction"}
+    - {label: B, md: "Forward blocking"}
+    - {label: C, md: "Reverse breakdown"}
+    - {label: D, md: "Latching", correct: true}
+  solution: |
+    **Idea used:** regenerative (two-transistor) action latches a thyristor on (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). Transistors stay on only while the base/gate signal is there.
+
+    **Answer: (D).** *(Our solution; APSC key not in the dump.)*
+
+- key: aegcl-2023-77
+  topic: pe1-scr
+  sources: [{code: AEGCL-2023, q: "77"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
+  options:
+    - {label: A, md: "25 pF", correct: true}
+    - {label: B, md: "2.5 pF"}
+    - {label: C, md: "25 μF"}
+    - {label: D, md: "2.5 μF"}
+  solution: |
+    **Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
+    :::find $C$
+    :::step Divide.
+    $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
+    :::answer $\ans{25\ \text{pF}}$
+    ```
+
+    **Answer: (A).** *(Our solution; APSC key not in the dump.)*
+
+- key: apdcl-2023-22
+  topic: pe1-scr
+  sources: [{code: APDCL-2023, q: "22"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current required to turn on the SCR is
+  options:
+    - {label: A, md: "100 μsec", correct: true}
+    - {label: B, md: "100 msec"}
+    - {label: C, md: "50 msec"}
+    - {label: D, md: "0.1 msec"}
+  solution: |
+    **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+
+    The paper does not print the value of the latching current. The time per milliampere of latching current is $L/V = 0.2/200 = 1$ ms per ampere, i.e. **1 μs per mA**. The options can only fit a latching current of 100 mA:
+
+    ```example Working
+    :::given $\given{V = 200}$ V, $\given{L = 0.2}$ H, $I_L$ not printed
+    :::find $t$
+    :::step $L/V$.
+    $0.2/200 = 0.001$ s per ampere
+    :::step For $I_L = 100$ mA (the value the options are built on).
+    $0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
+    :::answer $\ans{100\ \mu\text{s}}$
+    ```
+
+    Note: (D) 0.1 ms is the same time as (A) 100 μs. Mark (A) in the exam; the printed question has a misprint.
+
+    **Answer: (A) (same as D).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2014-s2-q55
+  topic: pe1-scr
+  sources: [{code: GATE-2014, q: "S2-Q55", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  nat: {min: 6055, max: 6065}
+  stem: |
+    The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
+
+    *(Figure, in words: a 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.)*
+  options:
+    - {label: A, md: "2500"}
+    - {label: B, md: "4000"}
+    - {label: C, md: "6060", correct: true}
+    - {label: D, md: "10000"}
+  solution: |
+    **Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+
+    ```example Working
+    :::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
+    :::find maximum $R$
+    :::step RL time constant.
+    $0.2/500 = 400\ \mu\text{s}$
+    :::step RL current at 50 μs.
+    $0.2 \times (1 - e^{-0.125}) = 0.2 \times 0.1175 = 23.5$ mA
+    :::step R branch must give the rest.
+    $40 - 23.5 = 16.5$ mA
+    :::step $R$.
+    $100/0.0165 \approx 6060\ \Omega$
+    :::answer $\ans{\approx 6060\ \Omega}$
+    ```
+
+    (A) ignores the RL branch ($100/0.040 = 2500\ \Omega$); (D) would add only 10 mA, giving 33.5 mA, below the latching current.
+
+    **Answer: about 6060 Ω (key range 6055 to 6065).** *(Official GATE 2014 key.)*
+
+- key: gate-2007-74
+  topic: pe1-scr
+  sources: [{code: GATE-2007, q: "74", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    **Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
+
+    *(Figure, in words: a +10 V supply feeds the pulse transformer's primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.)*
+
+    The resistance R should be
+  options:
+    - {label: A, md: "4.7 kΩ"}
+    - {label: B, md: "470 Ω"}
+    - {label: C, md: "47 Ω", correct: true}
+    - {label: D, md: "4.7 Ω"}
+  solution: |
+    **Idea used:** gate resistor $= (\text{supply} - \text{drops})/I_G$, keeping $I_G$ within its limits (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+
+    ```example Working
+    :::given $\given{10}$ V supply; drops: transistor, diode, gate each $\given{1}$ V; $\given{I_{Gmax} = 150}$ mA, $\given{I_{Gmin} = 100}$ mA
+    :::find $R$
+    :::step Voltage left for R.
+    $10 - 1 - 1 - 1 = 7$ V
+    :::step R for the largest allowed gate current (smallest R).
+    $7/0.15 \approx 46.7\ \Omega$
+    :::step Gate current with 47 Ω.
+    $7/47 \approx 0.149$ A, between 100 and 150 mA ✓
+    :::answer $\ans{R \approx 47\ \Omega}$
+    ```
+
+    470 Ω would give only about 15 mA, too little to fire.
+
+    **Answer: (C).** *(Our solution; GATE 2007 key not in the dump.)*
+
+- key: gate-2007-75
+  topic: pe1-scr
+  sources: [{code: GATE-2007, q: "75", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    (Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
+
+    The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
+  options:
+    - {label: A, md: "2000 μV-s", correct: true}
+    - {label: B, md: "200 μV-s"}
+    - {label: C, md: "20 μV-s"}
+    - {label: D, md: "2.0 μV-s"}
+  solution: |
+    **Idea used:** the gate pulse must last until the anode current reaches the latching current, $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+
+    ```example Working
+    :::given $\given{L = 0.15}$ H, $\given{I_L = 0.25}$ A, $\given{V \approx 200}$ V; pulse voltage on the transformer about $\given{9}$ V (10 V less the transistor drop)
+    :::find volt-seconds
+    :::step Pulse width.
+    $t = \dfrac{0.15 \times 0.25}{200} = \dfrac{0.0375}{200} = 187.5\ \mu\text{s}$
+    :::step Volt-seconds.
+    $9 \times 187.5 \times 10^{-6} \approx 1700\ \mu\text{V s}$
+    :::answer $\ans{\approx 2000\ \mu\text{V s (next rating above)}}$
+    ```
+
+    The smaller options would end the pulse long before the current latches.
+
+    **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
+
+- key: gate-2004-29
+  topic: pe1-scr
+  sources: [{code: GATE-2004, q: "29", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required for the thyristor to turn on reliably under all conditions of $V_b$ variation is
+
+    *(Figure, in words: the gate is fed from a supply $V_b = 12 \pm 4$ V through the resistance R; the thyristor controls a load on 100 V.)*
+  options:
+    - {label: A, md: "10000 Ω"}
+    - {label: B, md: "1600 Ω"}
+    - {label: C, md: "1200 Ω"}
+    - {label: D, md: "800 Ω", correct: true}
+  solution: |
+    **Idea used:** design for the **lowest** supply voltage (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+
+    ```example Working
+    :::given $V_b$ from $\given{8}$ to $\given{16}$ V; need $\given{10}$ mA
+    :::find $R$
+    :::step Lowest $V_b$.
+    $12 - 4 = 8$ V
+    :::step R that still gives 10 mA.
+    $8/0.01 = 800\ \Omega$
+    :::answer $\ans{800\ \Omega}$
+    ```
+
+    (C) uses the nominal 12 V and (B) the highest 16 V: at $V_b = 8$ V they would give less than 10 mA.
+
+    **Answer: (D).** *(Our solution; GATE 2004 key not in the dump.)*
+
+- key: gate-2001-1-23
+  topic: pe1-scr
+  sources: [{code: GATE-2001, q: "1.23", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The main reason for connecting a pulse transformer at the output stage of a thyristor triggering circuit is to
+  options:
+    - {label: A, md: "amplify the power of the triggering pulse"}
+    - {label: B, md: "provide electrical isolation", correct: true}
+    - {label: C, md: "reduce the turn on time of the thyristor"}
+    - {label: D, md: "avoid spurious triggering of the thyristor due to noise"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Gate circuit*.
+
+    **Answer: (B).** *(Our solution; GATE 2001 key not in the dump.)*
+
+- key: ese-2021-109
+  topic: pe1-scr
+  sources: [{code: ESE-2021, q: "109", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the latching current of thyristor is 80 mA?
+  options:
+    - {label: A, md: "More than 8 ms", correct: true}
+    - {label: B, md: "Less than 8 ms"}
+    - {label: C, md: "Exact 6 ms"}
+    - {label: D, md: "Less than 6 ms"}
+  solution: |
+    **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 2, which is this question).
+
+    $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2023-111
+  topic: pe1-scr
+  sources: [{code: ESE-2023, q: "111", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    When the amplitude of the gate pulse to thyristor is increased,
+  options:
+    - {label: A, md: "the delay time would decrease, but the rise time would increase."}
+    - {label: B, md: "both delay time and rise time would increase."}
+    - {label: C, md: "the delay time would decrease, but the rise time remains unaffected.", correct: true}
+    - {label: D, md: "the delay time would increase, but the rise time would decrease."}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*. A stronger gate drive injects carriers faster (shorter delay); the rise of anode current is set mainly by the load circuit.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2025-134
+  topic: pe1-scr
+  sources: [{code: ESE-2025, q: "134", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be
+  options:
+    - {label: A, md: "8"}
+    - {label: B, md: "7"}
+    - {label: C, md: "6"}
+    - {label: D, md: "5", correct: true}
+  solution: |
+    **Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 4, which is this question).
+
+    ```example Working
+    :::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
+    :::find $n_s$
+    :::step Usable volts per device.
+    $800 \times 0.75 = 600$ V
+    :::step Number.
+    $3000/600 = 5$
+    :::answer $\ans{5}$
+    ```
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-135
+  topic: pe1-scr
+  sources: [{code: ESE-2019, q: "135", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The $v_g$–$i_g$ characteristic of a thyristor is a straight line passing through origin with a gradient of $2.5 \times 10^3$. If $P_g$ = 0.015 watt, the value of gate voltage will be nearly
+  options:
+    - {label: A, md: "5.0 V"}
+    - {label: B, md: "6.1 V", correct: true}
+    - {label: C, md: "7.5 V"}
+    - {label: D, md: "8.5 V"}
+  solution: |
+    **Idea used:** $V_g = kI_g$, so $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+
+    ```example Working
+    :::given $\given{k = 2500}$ (V per A), $\given{P_g = 0.015}$ W
+    :::find $V_g$
+    :::step $V_g^2 = P_gk$.
+    $0.015 \times 2500 = 37.5$
+    :::step Root ($6^2 = 36$, $6.1^2 = 37.2$).
+    $V_g \approx 6.12$ V
+    :::answer $\ans{\approx 6.1\ \text{V}}$
+    ```
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2011-25
+  topic: pe1-commutation
+  sources:
+    - {code: GATE-2011, q: "25", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "87"}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Circuit turn-off time of an SCR is defined as the time
+  options:
+    - {label: A, md: "taken by the SCR to turn off"}
+    - {label: B, md: "required for the SCR current to become zero"}
+    - {label: C, md: "for which the SCR is reverse biased by the commutation circuit", correct: true}
+    - {label: D, md: "for which the SCR is reverse biased to reduce its current below the holding current"}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*. (A) describes the **device** turn-off time.
+
+    **Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
+
+- key: gate-1998-1-25
+  topic: pe1-commutation
+  sources: [{code: GATE-1998, q: "1.25", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a commutation circuit employed to turn off an SCR, satisfactory turn-off is obtained when
+  options:
+    - {label: A, md: "circuit turn-off time < device turn-off time"}
+    - {label: B, md: "circuit turn-off time > device turn-off time", correct: true}
+    - {label: C, md: "circuit time constant > device turn-off time"}
+    - {label: D, md: "circuit time constant < device turn-off time"}
+  solution: |
+    **Idea used:** the circuit must keep the SCR reverse biased longer than the SCR needs to recover (see *Turning a thyristor off: commutation → Why commutation is needed*).
+
+    **Answer: (B).** *(Our solution; GATE 1998 key not in the dump.)*
+
+- key: apdcl-2023-18
+  topic: pe1-commutation
+  sources: [{code: APDCL-2023, q: "18"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Natural commutation of a thyristor occurs when
+  options:
+    - {label: A, md: "anode current becomes zero", correct: true}
+    - {label: B, md: "gate current becomes zero"}
+    - {label: C, md: "voltage across the device becomes zero"}
+    - {label: D, md: "voltage across the device becomes negative"}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. On ac the anode current falls to zero by itself; removing the gate current never turns a latched SCR off.
+
+    **Answer: (A).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2013-44
+  topic: pe1-commutation
+  sources: [{code: GATE-2013, q: "44", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
+
+    *(Figure, in words: a 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.)*
+  options:
+    - {label: A, md: "10 μs"}
+    - {label: B, md: "50 μs"}
+    - {label: C, md: "100 μs", correct: true}
+    - {label: D, md: "200 μs"}
+  solution: |
+    **Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{L = C = 100/\pi}$ (μH and μF)
+    :::find conduction time
+    :::step $\sqrt{LC}$.
+    $\dfrac{100}{\pi} \times 10^{-6}$ s
+    :::step $\times \pi$.
+    $100\ \mu\text{s}$
+    :::answer $\ans{100\ \mu\text{s}}$
+    ```
+
+    (A) is the gate pulse width; (D) is a full cycle (the SCR cannot carry the reverse half).
+
+    **Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*

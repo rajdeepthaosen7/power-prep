@@ -1,0 +1,78 @@
+# Power Electronics (subject slug: power-electronics) - chapter plan.
+# Order: the devices first (every converter is built from them), then diode rectifiers, controlled rectifiers, choppers,
+# inverters, ac voltage controllers and static VAR compensation, drives.
+# Chapter 1 needs no other subject (no phasors): devices, switching, losses, triggering and commutation in the time domain.
+# `topics` are new topics written for this portal (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to the chapter until it is rewritten.
+
+subject: power-electronics
+chapters:
+  - slug: power-devices
+    name: Power semiconductor devices
+    sort: 1
+    description: What power electronics does; the ideal switch and switch quadrants; power diode and reverse recovery; the thyristor (SCR), its characteristics, turn-on, gate circuits, ratings and protection; commutation and turn-off time; power BJT, MOSFET, IGBT, GTO, TRIAC; conduction and switching losses; choosing a device.
+    dir: 01-power-devices
+    topics:
+      - {slug: pe1-intro-devices, name: "Power electronics and power switches", note: 01-intro-devices.md}
+      - {slug: pe1-power-diode, name: "Power diode and reverse recovery", note: 02-power-diode.md}
+      - {slug: pe1-scr, name: "The thyristor (SCR): characteristics and triggering", note: 03-scr.md}
+      - {slug: pe1-commutation, name: "Turning a thyristor off: commutation", note: 04-commutation.md}
+      - {slug: pe1-transistors, name: "Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC", note: 05-transistors.md}
+      - {slug: pe1-chapter-summary, name: "Chapter 1 at a glance", note: 06-chapter-summary.md}
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [scr-characteristics-triggering-commutation-17, power-devices-conduction-loss-290, power-devices-diode-reverse-recovery-326,
+                           power-devices-selection-mosfet-igbt-scr-126, power-devices-switch-quadrants-characteristics-161,
+                           power-devices-switching-loss-295, power-devices-switching-transients-368]
+
+  - slug: diode-rectifiers
+    name: Diode rectifiers
+    sort: 2
+    description: Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, diode circuit states.
+    legacy_topics: [diode-rectifiers-with-r-load-338, diode-rectifiers-with-l-load-130, diode-rectifiers-battery-charging-187,
+                    diode-rectifiers-input-power-factor-307, diode-switch-circuit-states-352]
+
+  - slug: controlled-rectifiers
+    name: Controlled rectifiers
+    sort: 3
+    description: Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.
+    legacy_topics: [controlled-rectifiers-output-v-pf-overlap-18, harmonics-input-power-factor-234,
+                    input-power-factor-with-harmonics-distortion-factor-339, dual-converter-four-quadrant-20]
+
+  - slug: dc-dc-converters
+    name: DC-DC converters (choppers)
+    sort: 4
+    description: Buck, boost and buck-boost converters, chopper classes, thyristor choppers and their commutation.
+    legacy_topics: [dc-dc-choppers-buck-boost-19]
+
+  - slug: inverters
+    name: Inverters
+    sort: 5
+    description: Single-phase and three-phase voltage source inverters, square wave and PWM, harmonics, current source inverters.
+    legacy_topics: [inverters-21]
+
+  - slug: ac-controllers-svc
+    name: AC voltage controllers and static VAR compensation
+    sort: 6
+    description: Single-phase and three-phase ac voltage controllers, integral cycle control, TCR and TSC.
+    legacy_topics: [ac-voltage-controllers-202, static-var-compensation-tcr-tsc-22]
+
+  - slug: drives
+    name: Electric drives
+    sort: 7
+    description: Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.
+    legacy_topics: [drives-motor-load-dynamics-132, drives-converter-fed-dc-motor-135]
+
+# one-off re-tagging of questions left in the retired topics
+fixes:
+  # thyristor choppers with forced commutation: taught with the choppers
+  - {source: GATE-2007, q: "60", topic: dc-dc-choppers-buck-boost-19}
+  - {source: GATE-2009, q: "45", topic: dc-dc-choppers-buck-boost-19}
+  - {source: GATE-2024, q: "35", topic: dc-dc-choppers-buck-boost-19}
+  # figure-heavy questions kept in their Chapter 1 topic, not yet written (need their option figures redrawn)
+  - {source: GATE-2009, q: "46", topic: pe1-intro-devices}
+  - {source: GATE-2023, q: "26", topic: pe1-intro-devices}
+  - {source: GATE-2009, q: "3", topic: pe1-power-diode}
+  - {source: GATE-2020, q: "20", topic: pe1-power-diode}
+  - {source: GATE-2023, q: "55", topic: pe1-commutation}
+  - {source: GATE-2010, q: "55", topic: pe1-commutation}
+  - {source: GATE-2026, q: "28", topic: pe1-transistors}

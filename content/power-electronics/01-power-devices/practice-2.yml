@@ -1,0 +1,275 @@
+# Our own APSC-style questions for the Chapter 1 MIXED mock (none of them is in the fresh mock): every concept again.
+
+- key: pe1-p-033
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which one of the following devices is turned on by a gate pulse but cannot be turned off by its gate?
+  options:
+    - {label: A, md: "MOSFET"}
+    - {label: B, md: "IGBT"}
+    - {label: C, md: "GTO"}
+    - {label: D, md: "SCR", correct: true}
+  solution: |
+    **Idea used:** semi-controlled device (see *Power electronics and power switches → Three kinds of switch by control*).
+
+    **Answer: (D).**
+
+- key: pe1-p-034
+  topic: pe1-intro-devices
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Arranged from the fastest to the slowest, power devices of similar rating are
+  options:
+    - {label: A, md: "SCR, GTO, IGBT, MOSFET"}
+    - {label: B, md: "MOSFET, IGBT, GTO, SCR", correct: true}
+    - {label: C, md: "IGBT, MOSFET, SCR, GTO"}
+    - {label: D, md: "GTO, SCR, MOSFET, IGBT"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Choosing a device*.
+
+    **Answer: (B).**
+
+- key: pe1-p-035
+  topic: pe1-power-diode
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Because of the reverse recovery of a freewheeling diode, the switch that turns on against it must carry
+  options:
+    - {label: A, md: "only the load current"}
+    - {label: B, md: "the load current plus the diode's peak reverse recovery current", correct: true}
+    - {label: C, md: "no current until the diode recovers"}
+    - {label: D, md: "half the load current"}
+  solution: |
+    **Idea used:** see *Power diode and reverse recovery → Reverse recovery*. This is the 50 A overshoot in GATE 2016's turn-on waveform.
+
+    **Answer: (B).**
+
+- key: pe1-p-036
+  topic: pe1-power-diode
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A diode carries a current of 20 A for half of each period and zero for the other half. Its threshold is 1 V and slope resistance 0.02 Ω. Its average conduction loss is
+  options:
+    - {label: A, md: "14 W", correct: true}
+    - {label: B, md: "12 W"}
+    - {label: C, md: "28 W"}
+    - {label: D, md: "10 W"}
+  solution: |
+    **Idea used:** $P = V_0I_{avg} + I_{rms}^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+
+    ```example Working
+    :::given 20 A for half the period; $\given{V_0 = 1}$ V, $\given{r = 0.02\ \Omega}$
+    :::find average loss
+    :::step Average current.
+    $20/2 = 10$ A
+    :::step Mean square.
+    $400/2 = 200$
+    :::step Threshold part.
+    $1 \times 10 = 10$ W
+    :::step Resistance part.
+    $200 \times 0.02 = 4$ W
+    :::step Total.
+    $14$ W
+    :::answer $\ans{14\ \text{W}}$
+    ```
+
+    (B) uses $I_{avg}^2r$ (2 W) in place of $I_{rms}^2r$; (C) assumes 20 A all the time.
+
+    **Answer: (A).**
+
+- key: pe1-p-037
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The latching current of a thyristor is
+  options:
+    - {label: A, md: "smaller than its holding current"}
+    - {label: B, md: "larger than its holding current", correct: true}
+    - {label: C, md: "equal to its holding current"}
+    - {label: D, md: "the gate current needed to fire it"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Starting conduction needs more current than keeping it.
+
+    **Answer: (B).**
+
+- key: pe1-p-038
+  topic: pe1-scr
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The gate characteristic of an SCR is a straight line $V_g = 1000\,I_g$ (volts, amperes). If the gate power must be 0.1 W, the gate voltage is
+  options:
+    - {label: A, md: "1 V"}
+    - {label: B, md: "10 V", correct: true}
+    - {label: C, md: "100 V"}
+    - {label: D, md: "0.1 V"}
+  solution: |
+    **Idea used:** $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+
+    ```example Working
+    :::given $\given{k = 1000}$, $\given{P_g = 0.1}$ W
+    :::find $V_g$
+    :::step $V_g^2 = P_gk$.
+    $0.1 \times 1000 = 100$
+    :::step Root.
+    $10$ V
+    :::answer $\ans{V_g = 10\ \text{V}\ (I_g = 10\ \text{mA})}$
+    ```
+
+    **Answer: (B).**
+
+- key: pe1-p-039
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The regenerative action that latches a thyristor on can be explained with
+  options:
+    - {label: A, md: "the two-transistor (p-n-p and n-p-n) model", correct: true}
+    - {label: B, md: "the Zener effect"}
+    - {label: C, md: "Ohm's law alone"}
+    - {label: D, md: "the Hall effect"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Each transistor feeds the other's base: positive feedback.
+
+    **Answer: (A).**
+
+- key: pe1-p-040
+  topic: pe1-scr
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Thyristors connected in parallel need
+  options:
+    - {label: A, md: "static equalising resistors across each"}
+    - {label: B, md: "current-sharing reactors or small series resistors", correct: true}
+    - {label: C, md: "RC networks across each for voltage sharing"}
+    - {label: D, md: "nothing, they share current equally by themselves"}
+  solution: |
+    **Idea used:** see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*. (A) and (C) are for series strings.
+
+    **Answer: (B).**
+
+- key: pe1-p-041
+  topic: pe1-commutation
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For successful commutation of a thyristor, the circuit turn-off time $t_c$ and the device turn-off time $t_q$ must satisfy
+  options:
+    - {label: A, md: '$t_c < t_q$'}
+    - {label: B, md: '$t_c > t_q$', correct: true}
+    - {label: C, md: '$t_c = 0$'}
+    - {label: D, md: '$t_q = 0$'}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*.
+
+    **Answer: (B).**
+
+- key: pe1-p-042
+  topic: pe1-commutation
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Line commutation of thyristors is used in
+  options:
+    - {label: A, md: "dc choppers"}
+    - {label: B, md: "phase-controlled rectifiers", correct: true}
+    - {label: C, md: "thyristor dc-dc converters"}
+    - {label: D, md: "voltage source inverters fed from a battery"}
+  solution: |
+    **Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*.
+
+    **Answer: (B).**
+
+- key: pe1-p-043
+  topic: pe1-transistors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The device that suffers from second breakdown is the
+  options:
+    - {label: A, md: "MOSFET"}
+    - {label: B, md: "IGBT"}
+    - {label: C, md: "power BJT", correct: true}
+    - {label: D, md: "power diode"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power BJT*. MOSFET and IGBT are free from it.
+
+    **Answer: (C).**
+
+- key: pe1-p-044
+  topic: pe1-transistors
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    During turn-off, the voltage across a switch rises linearly from 0 to 400 V in 1 μs while the current stays at 50 A; then the current falls linearly from 50 A to 0 in 1 μs while the voltage stays at 400 V. The energy lost is
+  options:
+    - {label: A, md: "10 mJ"}
+    - {label: B, md: "20 mJ", correct: true}
+    - {label: C, md: "40 mJ"}
+    - {label: D, md: "5 mJ"}
+  solution: |
+    **Idea used:** energy interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*).
+
+    ```example Working
+    :::given interval 1: $v: 0 \to 400$, $\given{50}$ A; interval 2: $\given{400}$ V, $i: 50 \to 0$; each $\given{1\ \mu\text{s}}$
+    :::find energy
+    :::step Interval 1 (average 200 V).
+    $200 \times 50 \times 10^{-6} = 10$ mJ
+    :::step Interval 2 (average 25 A).
+    $400 \times 25 \times 10^{-6} = 10$ mJ
+    :::step Total.
+    $20$ mJ
+    :::answer $\ans{20\ \text{mJ}}$
+    ```
+
+    **Answer: (B).**
+
+- key: pe1-p-045
+  topic: pe1-transistors
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A MOSFET cannot block a reverse voltage because
+  options:
+    - {label: A, md: "its gate is insulated"}
+    - {label: B, md: "of its integral body diode, which conducts from source to drain", correct: true}
+    - {label: C, md: "it is a majority-carrier device"}
+    - {label: D, md: "its on-resistance is high"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*.
+
+    **Answer: (B).**

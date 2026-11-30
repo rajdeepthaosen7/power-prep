@@ -3,6 +3,7 @@
 # Q25 and Q46 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
 # Q8 and Q9 are written in Signals & Systems Ch1 (questions-2.yml, questions-1.yml), so they are not here.
 # Q53 is written in Measurements Ch1 (questions-2.yml), so it is not here.
+# Q23 and Q45 are written in Power Electronics Ch1 (questions-1.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 1
@@ -480,39 +481,6 @@ questions:
       Option B is $1 - D$ (the OFF fraction).
 
       **Answer: 0.4.**
-  - n: 23
-    marks: 1
-    type: NAT
-    nat: {min: 169, max: 171}
-    difficulty: 2
-    stem: |
-      A steady dc current of 100 A is flowing through a power module (S, D) as shown in Figure (a). The V-I characteristics of the IGBT
-      (S) and the diode (D) are shown in Figures (b) and (c), respectively. The conduction power loss in the power module (S, D), in
-      watts, is ________.
-
-      ![Figure (a): IGBT S with a diode D in anti-parallel; the 100 A enters at the emitter (bottom) terminal and leaves at the collector](fig:q-gate2016-s1-q23a)
-
-      ![Figures (b) and (c): IGBT turns on at 1 V with slope 0.02 ohm; diode turns on at 0.7 V with slope 0.01 ohm](fig:q-gate2016-s1-q23b)
-    options:
-      - {label: A, md: "70"}
-      - {label: B, md: "170", correct: true}
-      - {label: C, md: "300"}
-      - {label: D, md: "470"}
-    solution: |
-      **Idea used:** first find **which device carries the current**, then use its model: a fixed drop $V_o$ plus a resistance $r$,
-      so the loss is $P = V_o I + I^2 r$.
-
-      1. The 100 A flows **upward**, from the emitter end to the collector end. An IGBT cannot conduct in that direction, but the
-         anti-parallel diode can (its arrow points up). So **only the diode conducts**.
-      2. Diode: $V_o = 0.7$ V, $r = 0.01\ \Omega$.
-      3. $V_o I = 0.7 \times 100 = 70$ W.
-      4. $I^2 r = 100 \times 100 \times 0.01 = 100$ W.
-      5. Total $= 70 + 100 = 170$ W.
-
-      **Without a calculator:** numbers are round. The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (option C),
-      or adding both devices (470 W). Option A forgets the resistive part.
-
-      **Answer: 170 W.**
   - n: 24
     marks: 1
     type: MCQ
@@ -1096,36 +1064,6 @@ questions:
       $m_a \times V_{dc} = 400$ V (20 A).
 
       **Answer: 10 A.**
-  - n: 45
-    marks: 2
-    type: NAT
-    nat: {min: 74, max: 76}
-    difficulty: 2
-    stem: |
-      The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The
-      energy dissipated during the turn-ON transition, in mJ, is _______.
-
-      ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
-    options:
-      - {label: A, md: "45"}
-      - {label: B, md: "60"}
-      - {label: C, md: "75", correct: true}
-      - {label: D, md: "90"}
-    solution: |
-      **Idea used:** energy $= \int v\,i\,dt$. Split the transition into the two intervals and use average values where one quantity is
-      constant and the other changes in a straight line.
-
-      1. **Interval T1** (1 μs): $v_s = 600$ V constant; $i_s$ rises in a straight line from 0 to 150 A (the 100 A load current plus the
-         50 A overshoot), average 75 A.
-         $E_1 = 600 \times 75 \times 1\ \mu\text{s} = 45\,000\ \mu\text{J} = 45$ mJ.
-      2. **Interval T2** (1 μs): $i_s = 100$ A constant; $v_s$ falls in a straight line from 600 V to 0, average 300 V.
-         $E_2 = 300 \times 100 \times 1\ \mu\text{s} = 30$ mJ.
-      3. Total $= 45 + 30 = 75$ mJ.
-
-      **Without a calculator:** watts × microseconds = microjoules. Slips: forgetting the 50 A overshoot (peak 100 A gives
-      $E_1 = 30$ mJ and 60 mJ total), or taking only T1 (45 mJ).
-
-      **Answer: 75 mJ.**
   - n: 47
     marks: 2
     type: NAT

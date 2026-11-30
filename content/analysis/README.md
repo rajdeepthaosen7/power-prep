@@ -89,7 +89,8 @@ Marks 2, but its link says marks-1.
 | Measurements Ch1: Measurement basics, errors and indicating instruments | 9 | Written. All 9 in the portal (AEGCL Q54, APGCL Q64, Q65, Q67, Q70 merged with their GATE EE originals 2010 Q9, 2001 Q2.18, 1994 Q1.14, 2004 Q79, 2005 Q65) |
 | Circuits Ch3–11 | 16 | Not written yet; listed in the map |
 | Power Systems Ch2–17 | 42 | Not written yet; listed in the map (chapter numbers follow the 27 Nov 2026 reorder) |
-| Other subjects | 197 | Chapters not planned yet; listed in the map by subject and topic |
+| Power Electronics Ch1: Power semiconductor devices | 9 | Written. All 9 in the portal (APGCL Q76, Q87 and APDCL Q17 merged with their GATE EE originals 2022 Q22, 2011 Q25, 2009 Q16) |
+| Other subjects | 188 | Chapters not planned yet; listed in the map by subject and topic |
 
 The coupled-coil questions (APDCL Q43, AEGCL Q84) sit in Circuits Ch1 ("Mutual inductance: a first look"); when Ch9
 (Magnetically coupled circuits) is written, link to them rather than adding them again.

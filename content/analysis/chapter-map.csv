@@ -210,15 +210,15 @@ Power Electronics: Inverters,no,APDCL,23,Inverters,HPCL Engineer Electrical 2022
 Power Electronics: Inverters,no,APDCL,25,Inverters,,Not traced,,
 Power Electronics: Inverters,no,APGCL,91,Inverters,GATE-EE 2016 Set-1 Q50,Same question,2,
 Power Electronics: Inverters,no,APGCL,92,Inverters,GATE-EE 2005,Same question,1,
-Power Electronics: Power devices - selection (MOSFET / IGBT / SCR),no,AEGCL,72,Power devices - selection (MOSFET / IGBT / SCR),GATE-EE 2024 Q27,Same idea,1,
-Power Electronics: Power devices - selection (MOSFET / IGBT / SCR),no,APGCL,76,Power devices - selection (MOSFET / IGBT / SCR),GATE-EE 2022 Q22,Same question,1,
-Power Electronics: Power devices - switch quadrants / characteristics,no,AEGCL,69,Power devices - switch quadrants / characteristics,TSPSC AEE 2023 Paper II,Same question,,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,AEGCL,74,"SCR: characteristics, triggering, commutation",,Not traced,,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,AEGCL,77,"SCR: characteristics, triggering, commutation",UGC NET Electronic Science 2022,Same question,,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,APDCL,17,"SCR: characteristics, triggering, commutation",GATE-EE 2009 Q16,Same question,1,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,APDCL,18,"SCR: characteristics, triggering, commutation",Question bank (testbook),Same idea,,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,APDCL,22,"SCR: characteristics, triggering, commutation","Textbook worked example: Example 4.6 (wording of P.S. Bimbhra, Power Electronics)",Same question,,
-"Power Electronics: SCR: characteristics, triggering, commutation",no,APGCL,87,"SCR: characteristics, triggering, commutation",GATE-EE 2011 Q25,Same question,1,
+Power Electronics Ch1: Power semiconductor devices,yes,AEGCL,72,Power devices - selection (MOSFET / IGBT / SCR),GATE-EE 2024 Q27,Same idea,1,aegcl-2023-72
+Power Electronics Ch1: Power semiconductor devices,yes,APGCL,76,Power devices - selection (MOSFET / IGBT / SCR),GATE-EE 2022 Q22,Same question,1,gate-2022-22
+Power Electronics Ch1: Power semiconductor devices,yes,AEGCL,69,Power devices - switch quadrants / characteristics,TSPSC AEE 2023 Paper II,Same question,,aegcl-2023-69
+Power Electronics Ch1: Power semiconductor devices,yes,AEGCL,74,"SCR: characteristics, triggering, commutation",,Not traced,,aegcl-2023-74
+Power Electronics Ch1: Power semiconductor devices,yes,AEGCL,77,"SCR: characteristics, triggering, commutation",UGC NET Electronic Science 2022,Same question,,aegcl-2023-77
+Power Electronics Ch1: Power semiconductor devices,yes,APDCL,17,"SCR: characteristics, triggering, commutation",GATE-EE 2009 Q16,Same question,1,gate-2009-16
+Power Electronics Ch1: Power semiconductor devices,yes,APDCL,18,"SCR: characteristics, triggering, commutation",Question bank (testbook),Same idea,,apdcl-2023-18
+Power Electronics Ch1: Power semiconductor devices,yes,APDCL,22,"SCR: characteristics, triggering, commutation","Textbook worked example: Example 4.6 (wording of P.S. Bimbhra, Power Electronics)",Same question,,apdcl-2023-22
+Power Electronics Ch1: Power semiconductor devices,yes,APGCL,87,"SCR: characteristics, triggering, commutation",GATE-EE 2011 Q25,Same question,1,gate-2011-25
 Power Electronics: Static VAR compensation (TCR/TSC),no,APDCL,26,Static VAR compensation (TCR/TSC),Question bank (testbook; exam tag not read),Found in a question bank (exam not named),,
 Power Systems Ch1: Generation and economics,yes,AEGCL,26,Generation - load / demand factors,,Not traced,,aegcl-2023-26
 Power Systems Ch1: Generation and economics,yes,AEGCL,27,Generation - hydro plants,ESE EE 2015 Paper 2,Same question,,aegcl-2023-27

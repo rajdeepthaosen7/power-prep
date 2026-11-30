@@ -1,0 +1,590 @@
+# Power Electronics Chapter 1 PYQs, part 1: power switches, power diode, transistors and losses.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2018-4
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2018, q: "4", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Four power semiconductor devices are shown in the figure along with their relevant terminals. The device(s) that can carry dc current continuously in the direction shown when gated appropriately is (are)
+
+    *(Figure, in words: a thyristor with the current I entering at the cathode K and leaving at the anode A; a triac with I entering at MT2 and leaving at MT1; a GTO with I entering at K and leaving at A; a MOSFET with I entering at the source S and leaving at the drain D.)*
+  options:
+    - {label: A, md: "Triac only"}
+    - {label: B, md: "Triac and MOSFET", correct: true}
+    - {label: C, md: "Triac and GTO"}
+    - {label: D, md: "Thyristor and Triac"}
+  solution: |
+    **Idea used:** which switches conduct in both directions (see *Power electronics and power switches → Switch quadrants* and *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*).
+
+    - Thyristor and GTO: current only from anode to cathode. The arrows show cathode to anode: **no**.
+    - Triac: conducts both ways when gated: **yes**.
+    - MOSFET: source to drain current flows through the channel when gated (and through the body diode anyway): **yes**.
+
+    **Answer: (B).** *(Official GATE 2018 key.)*
+
+- key: gate-2014-s1-q25
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2014, q: "S1-Q25", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Figure shows four electronic switches (i), (ii), (iii) and (iv). Which of the switches can block voltages of either polarity (applied between terminals 'a' and 'b') when the active device is in the OFF state?
+
+    *(Figure, in words: (i) an IGBT from a to b with a diode in anti-parallel; (ii) an IGBT from a to b with a diode in series, pointing the same way; (iii) a thyristor from a to b; (iv) a thyristor from a to b with a diode in anti-parallel.)*
+  options:
+    - {label: A, md: "(i), (ii) and (iii)"}
+    - {label: B, md: "(ii), (iii) and (iv)"}
+    - {label: C, md: "(ii) and (iii)", correct: true}
+    - {label: D, md: "(i) and (iv)"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Switch quadrants*, Worked example 1, which is this question.
+
+    An anti-parallel diode conducts on reverse voltage, so (i) and (iv) cannot block it. The series diode in (ii) blocks reverse voltage; the thyristor in (iii) blocks both polarities by itself.
+
+    **Answer: (C).** *(Official GATE 2014 key.)*
+
+- key: gate-2010-24
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2010, q: "24", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Figure shows a composite switch consisting of a power transistor (BJT) in series with a diode. Assuming that the transistor switch and the diode are ideal, the I-V characteristic of the composite switch is
+
+    *(The four options are I-V sketches; in words, the thick lines show where the switch can operate.)*
+  options:
+    - {label: A, md: "the whole current axis (positive and negative I at V = 0) only"}
+    - {label: B, md: "the positive voltage axis and the negative current axis"}
+    - {label: C, md: "the whole voltage axis (positive and negative V at I = 0) and the positive current axis", correct: true}
+    - {label: D, md: "the positive current axis and the positive voltage axis only"}
+  solution: |
+    **Idea used:** a transistor in series with a diode conducts one way and blocks both polarities (see *Power electronics and power switches → Switch quadrants*).
+
+    - ON: current only in the forward direction ($I > 0$) with zero drop: the **positive current axis**.
+    - OFF: the transistor blocks positive voltage and the diode blocks negative voltage: the **whole voltage axis** at $I = 0$.
+
+    That is option (C).
+
+    **Answer: (C).** *(Our solution; GATE 2010 key not in the dump. The paper's options are drawings; they are described here in words.)*
+
+- key: gate-2011-13
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2011, q: "13", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S_1$ to $S_6$ are identical switches. The proper configuration for realizing switches $S_1$ to $S_6$ is
+
+    *(In the inverter, each switch carries the dc link current from terminal A to terminal B. The options are drawings; in words:)*
+  options:
+    - {label: A, md: "a diode in series (anode at A) with a MOSFET whose drain is towards A and which has its anti-parallel (body) diode", correct: true}
+    - {label: B, md: "a diode in series pointing from B to A with a MOSFET whose drain is towards A and which has its anti-parallel diode"}
+    - {label: C, md: "a MOSFET alone with its anti-parallel diode, drain at A"}
+    - {label: D, md: "a MOSFET alone with an extra diode in anti-parallel pointing from A to B"}
+  solution: |
+    **Idea used:** a current source inverter switch must carry current one way (A to B) and block **both** polarities of voltage: a transistor with a **series** diode (see *Power electronics and power switches → Switch quadrants*).
+
+    A MOSFET has a body diode that conducts from source to drain, so on its own it cannot block a reverse voltage. A diode in series, pointing from A to B, blocks that reverse voltage while letting the forward current pass. Only (A) has it the right way round.
+
+    **Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+
+- key: aegcl-2023-69
+  topic: pe1-intro-devices
+  sources: [{code: AEGCL-2023, q: "69"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which among the following is an example for a voltage bidirectional two-quadrant switch?
+  options:
+    - {label: A, md: "SCR", correct: true}
+    - {label: B, md: "BJT"}
+    - {label: C, md: "Diode"}
+    - {label: D, md: "MOSFET"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Switch quadrants*. The SCR conducts one way but blocks both forward and reverse voltage. A BJT or MOSFET blocks only forward voltage; a diode blocks only reverse voltage.
+
+    **Asked before:** TSPSC AEE 2023 Paper II (traced in our APSC 2023 analysis).
+
+    **Answer: (A).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-1998-1-23
+  topic: pe1-intro-devices
+  sources: [{code: GATE-1998, q: "1.23", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The uncontrolled electronic switch employed in power electronic converters is:
+  options:
+    - {label: A, md: "thyristor"}
+    - {label: B, md: "bipolar junction transistor"}
+    - {label: C, md: "diode", correct: true}
+    - {label: D, md: "MOSFET"}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The diode has no control terminal.
+
+    **Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+
+- key: gate-2017_1-15
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2017_1, q: "15", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the power semiconductor devices IGBT, MOSFET, Diode and Thyristor, which one of the following statements is TRUE?
+  options:
+    - {label: A, md: "All the four are majority carrier devices."}
+    - {label: B, md: "All the four are minority carrier devices."}
+    - {label: C, md: "IGBT and MOSFET are majority carrier devices, whereas Diode and Thyristor are minority carrier devices."}
+    - {label: D, md: "MOSFET is majority carrier device, whereas IGBT, Diode, Thyristor are minority carrier devices.", correct: true}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. Only the MOSFET carries current by one type of carrier. The IGBT has a MOS gate but a bipolar (minority-carrier) output, so (C) is the trap.
+
+    **Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+
+- key: ese-2022-79
+  topic: pe1-intro-devices
+  sources: [{code: ESE-2022, q: "79", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is a current-controlled device?
+  options:
+    - {label: A, md: "MOSFET"}
+    - {label: B, md: "SIT"}
+    - {label: C, md: "MCT"}
+    - {label: D, md: "GTO", correct: true}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*. MOSFET, SIT and MCT have insulated (voltage-driven) gates; the GTO needs gate **currents** to turn on and a large negative gate current to turn off.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2022-22
+  topic: pe1-intro-devices
+  sources:
+    - {code: GATE-2022, q: "22", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "76"}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching frequency of 200 kHz. Which power device is best suited for this purpose?
+  options:
+    - {label: A, md: "IGBT"}
+    - {label: B, md: "Thyristor"}
+    - {label: C, md: "MOSFET", correct: true}
+    - {label: D, md: "BJT"}
+  solution: |
+    **Idea used:** low voltage and very high frequency: the MOSFET (see *Power electronics and power switches → Choosing a device*).
+
+    200 kHz is too fast for an IGBT, BJT or thyristor; at 20 V the MOSFET's on-resistance is tiny.
+
+    **Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
+
+- key: gate-2024-27
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2024, q: "27", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the following switching devices have similar power ratings, which one of them is the fastest?
+  options:
+    - {label: A, md: "SCR"}
+    - {label: B, md: "GTO"}
+    - {label: C, md: "IGBT"}
+    - {label: D, md: "Power MOSFET", correct: true}
+  solution: |
+    **Idea used:** majority-carrier device, no stored charge (see *Power electronics and power switches → Choosing a device*).
+
+    **Answer: (D).** *(Our solution; GATE 2024 key not in the dump.)*
+
+- key: aegcl-2023-72
+  topic: pe1-intro-devices
+  sources: [{code: AEGCL-2023, q: "72"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which is the power semiconductor device having highest switching speed?
+  options:
+    - {label: A, md: "SCR"}
+    - {label: B, md: "CMOS"}
+    - {label: C, md: "IGBT"}
+    - {label: D, md: "MOSFET", correct: true}
+  solution: |
+    **Idea used:** see *Power electronics and power switches → Choosing a device*. CMOS is a logic technology, not a power device.
+
+    **Asked before:** GATE EE 2024 Q27 asks the same idea ("which one is the fastest": power MOSFET).
+
+    **Answer: (D).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2026-27
+  topic: pe1-power-diode
+  sources: [{code: GATE-2026, q: "27", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The figure shows a straight-line approximation for the forward characteristics of a power diode. A continuous on-state current of 15 A is flowing through the diode. What is the power loss in the diode?
+
+    *(Figure, in words: the current is zero up to 1.0 V, then rises in a straight line to 50 A at 1.8 V.)*
+  options:
+    - {label: A, md: "32.8 W"}
+    - {label: B, md: "21.2 W"}
+    - {label: C, md: "18.6 W", correct: true}
+    - {label: D, md: "23.1 W"}
+  solution: |
+    **Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{V_0 = 1.0}$ V, slope from (1.0 V, 0) to (1.8 V, 50 A), $\given{I = 15}$ A
+    :::find loss
+    :::step Slope resistance.
+    $0.8/50 = 0.016\ \Omega$
+    :::step $V_0I$.
+    $15$ W
+    :::step $I^2r$.
+    $225 \times 0.016 = 3.6$ W
+    :::step Total.
+    $18.6$ W
+    :::answer $\ans{18.6\ \text{W}}$
+    ```
+
+    **Answer: (C).** *(Our solution; GATE 2026 key not in the dump.)*
+
+- key: ese-2024-139
+  topic: pe1-power-diode
+  sources: [{code: ESE-2024, q: "139", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The reverse current reduces and the voltage across the power diode grows more negative during the turnoff process of the power diode. This time is called
+  options:
+    - {label: A, md: "fall time"}
+    - {label: B, md: "recovery time"}
+    - {label: C, md: "reverse recovery time", correct: true}
+    - {label: D, md: "rise time"}
+  solution: |
+    **Idea used:** see *Power diode and reverse recovery → Reverse recovery*.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-1997-1-10
+  topic: pe1-commutation
+  sources: [{code: GATE-1997, q: "1.10", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If a diode is connected in anti-parallel with a thyristor, then
+  options:
+    - {label: A, md: "both turn-off power loss and turn-off time decrease"}
+    - {label: B, md: "turn-off power loss decreases but turn-off time increases", correct: true}
+    - {label: C, md: "turn-off power loss increases, but turn-off time decreases"}
+    - {label: D, md: "both turn-off power loss and turn-off time increase"}
+  solution: |
+    **Idea used:** the diode clamps the thyristor's reverse voltage to about 1 V (see *Turning a thyristor off: commutation → Anti-parallel diode across a thyristor*).
+
+    Small reverse voltage → little reverse recovery current (less loss) but slower removal of stored charge (longer turn-off time).
+
+    **Answer: (B).** *(Our solution; GATE 1997 key not in the dump.)*
+
+- key: gate2016-s1-q23
+  topic: pe1-transistors
+  sources: [{code: GATE-2016, q: "S1-Q23", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 169, max: 171}
+  stem: |
+    A steady dc current of 100 A is flowing through a power module (S, D) as shown in Figure (a). The V-I characteristics of the IGBT (S) and the diode (D) are shown in Figures (b) and (c), respectively. The conduction power loss in the power module (S, D), in watts, is ________.
+
+    ![Figure (a): IGBT S with a diode D in anti-parallel; the 100 A enters at the emitter (bottom) terminal and leaves at the collector](fig:q-gate2016-s1-q23a)
+
+    ![Figures (b) and (c): IGBT turns on at 1 V with slope 0.02 ohm; diode turns on at 0.7 V with slope 0.01 ohm](fig:q-gate2016-s1-q23b)
+  options:
+    - {label: A, md: "70"}
+    - {label: B, md: "170", correct: true}
+    - {label: C, md: "300"}
+    - {label: D, md: "470"}
+  solution: |
+    **Idea used:** first find **which device carries the current**, then $P = V_0I + I^2r$ for that device (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → IGBT*).
+
+    ```example Working
+    :::given 100 A flowing from emitter to collector; diode $\given{V_0 = 0.7}$ V, $\given{r = 0.01\ \Omega}$
+    :::find conduction loss
+    :::step Direction: an IGBT cannot conduct from emitter to collector; the anti-parallel diode can.
+    only the diode conducts
+    :::step $V_0I$.
+    $0.7 \times 100 = 70$ W
+    :::step $I^2r$.
+    $100^2 \times 0.01 = 100$ W
+    :::step Total.
+    $70 + 100 = 170$ W
+    :::answer $\ans{170\ \text{W}}$
+    ```
+
+    The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); adding both gives 470 W (D); (A) forgets the resistive part.
+
+    **Answer: 170 W.** *(Official GATE 2016 key.)*
+
+- key: gate2016-s1-q45
+  topic: pe1-transistors
+  sources: [{code: GATE-2016, q: "S1-Q45", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 74, max: 76}
+  stem: |
+    The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated during the turn-ON transition, in mJ, is _______.
+
+    ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
+  options:
+    - {label: A, md: "45"}
+    - {label: B, md: "60"}
+    - {label: C, md: "75", correct: true}
+    - {label: D, md: "90"}
+  solution: |
+    **Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 2, which is this question).
+
+    ```example Working
+    :::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
+    :::find energy
+    :::step T1 (average current 75 A).
+    $600 \times 75 \times 10^{-6} = 45$ mJ
+    :::step T2 (average voltage 300 V).
+    $300 \times 100 \times 10^{-6} = 30$ mJ
+    :::step Total.
+    $75$ mJ
+    :::answer $\ans{75\ \text{mJ}}$
+    ```
+
+    Watts × microseconds = microjoules. Forgetting the 50 A overshoot gives 60 mJ (B); taking only T1 gives 45 mJ (A).
+
+    **Answer: 75 mJ.** *(Official GATE 2016 key.)*
+
+- key: gate-1998-1-24
+  topic: pe1-transistors
+  sources: [{code: GATE-1998, q: "1.24", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The MOSFET switch in its on-state may be considered equivalent to:
+  options:
+    - {label: A, md: "resistor", correct: true}
+    - {label: B, md: "inductor"}
+    - {label: C, md: "capacitor"}
+    - {label: D, md: "battery"}
+  solution: |
+    **Idea used:** the conducting channel is a resistance $R_{DS(on)}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*). A diode, BJT or IGBT behaves more like a small battery (threshold) plus a resistor.
+
+    **Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+
+- key: gate-2004-85
+  topic: pe1-transistors
+  sources: [{code: GATE-2004, q: "85", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the MOSFET is
+
+    *(Figure, in words: a rectangular current of 10 A that flows from $\omega t = 0$ to $\pi$, is zero from $\pi$ to $2\pi$, and repeats.)*
+  options:
+    - {label: A, md: "33.8 W"}
+    - {label: B, md: "15.0 W"}
+    - {label: C, md: "7.5 W", correct: true}
+    - {label: D, md: "3.8 W"}
+  solution: |
+    **Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
+    :::find average loss
+    :::step Mean square.
+    $100 \times \tfrac12 = 50$
+    :::step Loss.
+    $50 \times 0.15 = 7.5$ W
+    :::answer $\ans{7.5\ \text{W}}$
+    ```
+
+    (D) uses $I_{avg}^2$; (B) takes 10 A all the time; (A) uses the 15 A rating.
+
+    **Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
+
+- key: ese-2017-126
+  topic: pe1-transistors
+  sources: [{code: ESE-2017, q: "126", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements with regard to a GTO:
+
+    1. The turn-off gain of the GTO is large.
+    2. Large negative gate current pulses are required to turn off the GTO.
+    3. GTO has large reverse blocking capability.
+
+    Which of the above statements is/are correct?
+  options:
+    - {label: A, md: "1 only"}
+    - {label: B, md: "2 only", correct: true}
+    - {label: C, md: "3 only"}
+    - {label: D, md: "1, 2 and 3"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*.
+
+    1: the turn-off gain is **small** (3 to 5), wrong. 2: correct. 3: GTOs (asymmetric) have **little** reverse blocking, wrong.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-64
+  topic: pe1-transistors
+  sources: [{code: ESE-2019, q: "64", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The disadvantage of a typical MOSFET as compared to BJT is
+  options:
+    - {label: A, md: "Increased power-handling levels"}
+    - {label: B, md: "Reduced power-handling levels", correct: true}
+    - {label: C, md: "Increased voltage-handling levels"}
+    - {label: D, md: "Reduced voltage-handling levels"}
+  solution: |
+    **Idea used:** a MOSFET's on-resistance rises steeply with its voltage rating, so its power-handling is lower (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*). (A) and (C) are not disadvantages.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2023-110
+  topic: pe1-transistors
+  sources: [{code: ESE-2023, q: "110", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The overdrive factor (ODF) of a power transistor can be expressed as
+  options:
+    - {label: A, md: "base current required to operate in saturation ($I_{BS}$) : base current ($I_B$)"}
+    - {label: B, md: "base current ($I_B$) : base current required to operate in saturation ($I_{BS}$)", correct: true}
+    - {label: C, md: "base current required to operate in saturation ($I_{BS}$) : collector current ($I_C$)"}
+    - {label: D, md: "collector current ($I_C$) : base current ($I_B$)"}
+  solution: |
+    **Idea used:** ODF $= I_B/I_{BS}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power BJT*). (D) is the forced gain.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-140
+  topic: pe1-transistors
+  sources: [{code: ESE-2024, q: "140", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What are the significant advantages of MOS power transistor over bipolar power transistor in the pulse power supplies?
+  options:
+    - {label: A, md: "Very high input resistance and the input currents are of the order of nA", correct: true}
+    - {label: B, md: "Very low input resistance and the input currents are of the order of kA"}
+    - {label: C, md: "Very high input resistance and the input currents are of the order of kA"}
+    - {label: D, md: "Very low input resistance and the input currents are of the order of nA"}
+  solution: |
+    **Idea used:** insulated gate (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*).
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-141
+  topic: pe1-transistors
+  sources: [{code: ESE-2024, q: "141", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a gate turnoff thyristor, the turning-off is achieved by
+  options:
+    - {label: A, md: "latching current at gate"}
+    - {label: B, md: "holding current at gate"}
+    - {label: C, md: "positive current at gate"}
+    - {label: D, md: "negative current at gate", correct: true}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-150
+  topic: pe1-transistors
+  sources: [{code: ESE-2024, q: "150", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding IGBT:
+
+    1. It combines into it the advantages of both MOSFET and BJT.
+    2. It is free from second breakdown problem present in BJT.
+    3. It has low input impedance and high power loss.
+
+    Which of the above statements is/are correct?
+  options:
+    - {label: A, md: "1 only"}
+    - {label: B, md: "2 and 3 only"}
+    - {label: C, md: "1 and 2 only", correct: true}
+    - {label: D, md: "1, 2 and 3"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → IGBT*. Statement 3 is the opposite of the truth: the IGBT has a **high** input impedance (MOS gate) and low conduction loss.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2026-65
+  topic: pe1-transistors
+  sources: [{code: ESE-2026, q: "65", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following is not a limitation of MOSFET?
+  options:
+    - {label: A, md: "High on-state drop, as high as 10 V"}
+    - {label: B, md: "Unipolar voltage device"}
+    - {label: C, md: "Slower switching speed", correct: true}
+    - {label: D, md: "Lower off-state voltage capability"}
+  solution: |
+    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*. The MOSFET is the **fastest** power switch, so "slower switching speed" is not one of its limitations. A high on-state drop at high voltage, blocking only one polarity (body diode) and modest voltage ratings are real limitations.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
