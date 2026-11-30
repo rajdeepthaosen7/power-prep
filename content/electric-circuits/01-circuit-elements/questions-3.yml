@@ -222,7 +222,7 @@
 
 - key: gate-1999-r-sources
   topic: ec1-independent-sources
-  sources: [{code: GATE-1999, q: "~r-current-voltage-source", marks: 2, url: "https://questions.examside.com/past-years/gate/question/when-a-resistor-r-is-connected-to-a-current-source-it-c-1999-marks-2-uqzcpgtrmycupnfm.htm"}]
+  sources: [{code: GATE-1999, q: "2.20", marks: 2}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
@@ -476,7 +476,7 @@
 
 - key: gate-2003-segment
   topic: ec1-kcl-kvl-first-look
-  sources: [{code: GATE-2003, q: "~segment-vl", marks: 1, url: "https://questions.examside.com/past-years/gate/question/a-segment-of-a-circuit-is-shown-in-figure-vr-5v-2003-marks-1-qpuqiphfwklvmyzn.htm"}]
+  sources: [{code: GATE-2003, q: "2", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

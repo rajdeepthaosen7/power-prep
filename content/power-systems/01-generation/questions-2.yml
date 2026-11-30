@@ -5,7 +5,7 @@
 
 - key: gate-2004-feed-pump
   topic: ps1-thermal-plants
-  sources: [{code: GATE-2004, q: "~working-fluid-pressure", marks: 1, url: "https://questions.examside.com/past-years/gate/question/in-thermal-power-plants-the-pressure-in-the-working-fluid-cy-gate-ee-2004-marks-1-maitqbpg6b1ftxs5.htm"}]
+  sources: [{code: GATE-2004, q: "13", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -29,7 +29,7 @@
 
 - key: gate-2000-economiser
   topic: ps1-thermal-plants
-  sources: [{code: GATE-2000, q: "~economiser", marks: 1, url: "https://questions.examside.com/past-years/gate/question/in-a-thermal-power-plant-the-feed-water-coming-to-the-econom-gate-ee-2000-marks-1-70l3mam1aebrsn2r.htm"}]
+  sources: [{code: GATE-2000, q: "1.12", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -252,7 +252,7 @@
   topic: ps1-hydro-plants
   sources:
     - {code: APGCL-2023, q: "47", marks: 1.5, primary: true}
-    - {code: GATE-2004, q: "~kaplan", marks: 1, url: "https://questions.examside.com/past-years/gate/gate-ee/power-system-analysis/generating-power-station/marks-1"}
+    - {code: GATE-2004, q: "14", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -347,7 +347,7 @@
 
 - key: gate-1996-boron
   topic: ps1-nuclear-gas-diesel
-  sources: [{code: GATE-1996, q: "~control-rods", marks: 1, url: "https://questions.examside.com/past-years/gate/question/which-material-is-used-in-controlling-chain-reaction-in-a-nu-gate-ee-1996-marks-1-jh4u11d1cbcpv6r4.htm"}]
+  sources: [{code: GATE-1996, q: "1.36", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1

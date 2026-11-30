@@ -242,7 +242,7 @@
 
 - key: gate-2001-bulbs
   topic: ec1-resistor
-  sources: [{code: GATE-2001, q: "~bulbs-series", marks: 1, url: "https://questions.examside.com/past-years/gate/question/two-incandescent-light-bulbs-of-40-w-and-60-w-2001-marks-1-hoknj9dsqwdefaxh.htm"}]
+  sources: [{code: GATE-2001, q: "1.2", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -440,7 +440,7 @@
 
 - key: gate-1997-nonlinear-battery
   topic: ec1-resistor
-  sources: [{code: GATE-1997, q: "~nonlinear-load", marks: 2, url: "https://questions.examside.com/past-years/gate/question/a-10-v-battery-with-an-internal-resistance-of-1-1997-marks-5-7irufwqmec68qwpj.htm"}]
+  sources: [{code: GATE-1997, q: "2.3", marks: 2}]
   type: NAT
   nature: NUMERICAL
   difficulty: 2

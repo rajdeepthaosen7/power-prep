@@ -130,7 +130,7 @@
 
 - key: gate-1999-industrial-lf
   topic: ps1-load-curves-factors
-  sources: [{code: GATE-1999, q: "~industrial-load-factor", marks: 2, url: "https://questions.examside.com/past-years/gate/question/an-industrial-consumer-has-a-daily-load-pattern-of-2000-kw-0-gate-ee-1999-marks-2-0jnbwcchuhtetmol.htm"}]
+  sources: [{code: GATE-1999, q: "2.10", marks: 2}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -160,7 +160,7 @@
 - key: gate-1995-lf-df
   topic: ps1-economics-tariffs
   concepts: [ps1-economics-tariffs, ps1-load-curves-factors]
-  sources: [{code: GATE-1995, q: "~load-diversity-factor", marks: 1, url: "https://questions.examside.com/past-years/gate/question/in-order-to-have-a-lower-cost-of-electrical-energy-generatio-gate-ee-1995-marks-1-7x7s1rrnospur5iu.htm"}]
+  sources: [{code: GATE-1995, q: "1.14", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
