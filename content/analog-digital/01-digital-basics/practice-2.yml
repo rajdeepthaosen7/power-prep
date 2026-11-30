@@ -1,0 +1,175 @@
+# Our own APSC-style questions for the Chapter 1 MIXED mock (none of them is in the fresh mock): every concept again.
+
+- key: ad1-p-023
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The octal equivalent of the binary number 110101 is
+  options:
+    - {label: A, md: "65", correct: true}
+    - {label: B, md: "53"}
+    - {label: C, md: "35"}
+    - {label: D, md: "56"}
+  solution: |
+    **Idea used:** groups of 3 from the right: 110 101 = 6 5 (see *Number systems and codes → Conversions*). (B) is its decimal value.
+
+    **Answer: (A).**
+
+- key: ad1-p-024
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The binary equivalent of the decimal fraction 0.625 is
+  options:
+    - {label: A, md: "0.011"}
+    - {label: B, md: "0.101", correct: true}
+    - {label: C, md: "0.110"}
+    - {label: D, md: "0.111"}
+  solution: |
+    **Idea used:** multiply by 2, take the integer parts top to bottom (see *Number systems and codes → Conversions*).
+
+    ```example Working
+    :::given $\given{0.625}$
+    :::find binary
+    :::step $0.625 \times 2 = 1.25$.
+    bit 1
+    :::step $0.25 \times 2 = 0.5$.
+    bit 0
+    :::step $0.5 \times 2 = 1.0$.
+    bit 1
+    :::answer $\ans{0.101_2}$
+    ```
+
+    **Answer: (B).**
+
+- key: ad1-p-025
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A two-level circuit of NOR gates feeding a NOR gate is equivalent to
+  options:
+    - {label: A, md: "AND–OR"}
+    - {label: B, md: "OR–AND", correct: true}
+    - {label: C, md: "NAND–NAND"}
+    - {label: D, md: "XOR–XNOR"}
+  solution: |
+    **Idea used:** NOR–NOR = OR–AND (see *Logic gates → Universal gates*).
+
+    **Answer: (B).**
+
+- key: ad1-p-026
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    $A \oplus 1$ equals
+  options:
+    - {label: A, md: "A"}
+    - {label: B, md: '$\bar A$', correct: true}
+    - {label: C, md: "0"}
+    - {label: D, md: "1"}
+  solution: |
+    **Idea used:** XOR with 1 inverts (see *Logic gates → XOR: parity and special properties*).
+
+    **Answer: (B).**
+
+- key: ad1-p-027
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The expression $XY + \bar XZ + YZ$ simplifies to
+  options:
+    - {label: A, md: '$XY + \bar XZ$', correct: true}
+    - {label: B, md: '$XY + YZ$'}
+    - {label: C, md: '$Z + XY$'}
+    - {label: D, md: '$X + Z$'}
+  solution: |
+    **Idea used:** consensus: YZ is redundant (see *Boolean algebra → Laws of Boolean algebra*).
+
+    **Answer: (A).**
+
+- key: ad1-p-028
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The expression $A(A + B)$ simplifies to
+  options:
+    - {label: A, md: "A", correct: true}
+    - {label: B, md: "B"}
+    - {label: C, md: '$AB$'}
+    - {label: D, md: '$A + B$'}
+  solution: |
+    **Idea used:** absorption (see *Boolean algebra → Laws of Boolean algebra*).
+
+    **Answer: (A).**
+
+- key: ad1-p-029
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The maxterm $M_3$ of $F(A, B, C)$, with A as MSB, is
+  options:
+    - {label: A, md: '$A + \bar B + \bar C$', correct: true}
+    - {label: B, md: '$\bar ABC$'}
+    - {label: C, md: '$\bar A + B + C$'}
+    - {label: D, md: '$A\bar B\bar C$'}
+  solution: |
+    **Idea used:** 3 = 011; in a maxterm a 1 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (B) is the minterm $m_3$.
+
+    **Answer: (A).**
+
+- key: ad1-p-030
+  topic: ad1-k-maps
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A group of 4 adjacent 1s in a 4-variable K-map gives a product term with how many literals?
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2", correct: true}
+    - {label: C, md: "3"}
+    - {label: D, md: "4"}
+  solution: |
+    **Idea used:** a group of $2^k$ cells removes $k$ variables (see *Karnaugh maps → The Karnaugh map*): $4 - 2 = 2$.
+
+    **Answer: (B).**
+
+- key: ad1-p-031
+  topic: ad1-k-maps
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The minimal POS of $F(A, B, C) = \prod M(0, 1)$ is
+  options:
+    - {label: A, md: '$A + B$', correct: true}
+    - {label: B, md: '$\bar A + \bar B$'}
+    - {label: C, md: '$AB$'}
+    - {label: D, md: '$A + B + C$'}
+  solution: |
+    **Idea used:** group the zeros 000 and 001: A = 0, B = 0 fixed; in a POS they appear uncomplemented (see *Karnaugh maps → The Karnaugh map*).
+
+    **Answer: (A).**

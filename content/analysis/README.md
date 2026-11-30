@@ -90,7 +90,8 @@ Marks 2, but its link says marks-1.
 | Circuits Ch3–11 | 16 | Not written yet; listed in the map |
 | Power Systems Ch2–17 | 42 | Not written yet; listed in the map (chapter numbers follow the 27 Nov 2026 reorder) |
 | Power Electronics Ch1: Power semiconductor devices | 9 | Written. All 9 in the portal (APGCL Q76, Q87 and APDCL Q17 merged with their GATE EE originals 2022 Q22, 2011 Q25, 2009 Q16) |
-| Other subjects | 188 | Chapters not planned yet; listed in the map by subject and topic |
+| Analog & Digital Ch1: Number systems, logic gates, Boolean algebra and K-maps | 6 | Written. All 6 in the portal (APGCL Q77, Q79 and APDCL Q12 merged with their GATE EE originals 2004 Q66, 2012 Q7, 2014 Set-2 Q50) |
+| Other subjects | 182 | Chapters not planned yet; listed in the map by subject and topic |
 
 The coupled-coil questions (APDCL Q43, AEGCL Q84) sit in Circuits Ch1 ("Mutual inductance: a first look"); when Ch9
 (Magnetically coupled circuits) is written, link to them rather than adding them again.

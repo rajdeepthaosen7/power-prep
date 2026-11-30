@@ -1,38 +1,9 @@
 # GATE EE 2016, Set 2 (2nd stage). Source: EE2016.pdf in the dump (pages 24-35), with the official answer key at its end.
 # Q23 is written in Circuits Ch1 (questions-3.yml), so it is not here.
 # Q3, Q42 and Q55 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
+# Q1 and Q26 are written in Analog & Digital Ch1 (questions-2.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
-  - n: 1
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    stem: |
-      The output expression for the Karnaugh map shown below is
-
-      | A \ BC | 00 | 01 | 11 | 10 |
-      |---|---|---|---|---|
-      | **0** | 1 | 0 | 0 | 1 |
-      | **1** | 1 | 1 | 1 | 1 |
-    options:
-      - {label: A, md: "$A + \\bar{B}$"}
-      - {label: B, md: "$A + \\bar{C}$", correct: true}
-      - {label: C, md: "$\\bar{A} + \\bar{C}$"}
-      - {label: D, md: "$\\bar{A} + C$"}
-    solution: |
-      **Idea used:** make the largest groups of 1s (in powers of 2), remembering that the left and right columns are neighbours.
-
-      1. The whole row $A = 1$ is 1: one group of four, giving $A$.
-      2. In row $A = 0$, the 1s are at BC = 00 and BC = 10. These two columns wrap around, so they pair with the row below to make a
-         group of four: $BC = 00, 10$ for both rows. In both columns $C = 0$, so this group is $\bar{C}$.
-      3. $F = A + \bar{C}$.
-
-      **Check:** $A = 0, B = 0, C = 1$ (column 01): $0 + 0 = 0$. ✔ The map has 0 there.
-
-      **Without a calculator:** only two 0s, both with $A = 0$ and $C = 1$. So $F = 0$ exactly when $\bar{A}C = 1$, i.e.
-      $F = \overline{\bar{A}C} = A + \bar{C}$.
-
-      **Answer: (B).**
   - n: 2
     marks: 1
     type: MCQ
@@ -598,28 +569,6 @@ questions:
       **Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
 
       **Answer: (A).**
-  - n: 26
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    stem: |
-      The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
-    options:
-      - {label: A, md: "1"}
-      - {label: B, md: "$\\overline{a \\cdot b}$"}
-      - {label: C, md: "$a \\cdot b$"}
-      - {label: D, md: "0", correct: true}
-    solution: |
-      **Idea used:** $x + \bar x = 1$, and $1 + \text{anything} = 1$. Look for a variable and its complement inside the OR.
-
-      1. Remove the brackets: the OR inside the bar is $a + \bar b + c + \bar d + b + \bar c$.
-      2. It has $\bar b + b = 1$ (and also $c + \bar c = 1$).
-      3. So the whole OR $= 1$.
-      4. The bar on top: $\bar 1 = 0$.
-
-      **Without a calculator:** spot $b$ and $\bar b$ in the same OR; done. Option A forgets the bar on top.
-
-      **Answer: (D).**
   - n: 27
     marks: 2
     type: MCQ

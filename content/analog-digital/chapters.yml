@@ -1,0 +1,73 @@
+# Analog & Digital Electronics (subject slug: analog-digital) - chapter plan.
+# Order: digital first (Chapter 1 needs no other subject: number systems, gates and Boolean algebra are pure logic),
+# then combinational and sequential circuits, logic families and data converters; then the analog part: diodes,
+# transistors and amplifiers, op-amps and oscillators.
+# `topics` are new topics written for this portal (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to the chapter until it is rewritten.
+
+subject: analog-digital
+chapters:
+  - slug: digital-basics
+    name: Number systems, logic gates and Boolean algebra
+    sort: 1
+    description: Binary, octal, hexadecimal and BCD; complements and signed numbers; codes; logic gates and universal gates; XOR and parity; Boolean laws and De Morgan; SOP, POS, minterms and maxterms; Karnaugh maps with don't cares.
+    dir: 01-digital-basics
+    topics:
+      - {slug: ad1-number-systems, name: "Number systems and codes", note: 01-number-systems.md}
+      - {slug: ad1-logic-gates, name: "Logic gates", note: 02-logic-gates.md}
+      - {slug: ad1-boolean-algebra, name: "Boolean algebra", note: 03-boolean-algebra.md}
+      - {slug: ad1-k-maps, name: "Karnaugh maps", note: 04-k-maps.md}
+      - {slug: ad1-chapter-summary, name: "Chapter 1 at a glance", note: 05-chapter-summary.md}
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [number-systems-159, boolean-algebra-k-map-12, logic-gates-universal-gates-220, combinational-logic-gates-241,
+                           combinational-logic-xor-parity-179, logic-gates-equivalent-circuit-321]
+
+  - slug: combinational-circuits
+    name: Combinational circuits
+    sort: 2
+    description: Adders and subtractors, comparators, decoders and encoders, multiplexers and demultiplexers.
+    legacy_topics: [combinational-logic-adders-13, combinational-logic-comparator-127, combinational-logic-decoder-211, multiplexer-14]
+
+  - slug: sequential-circuits
+    name: Flip-flops, counters and timers
+    sort: 3
+    description: Latches and flip-flops, registers, counters and state diagrams, multivibrators and the 555 timer.
+    legacy_topics: [flip-flops-sequential-circuits-15, multivibrators-263, 555-timer-194]
+
+  - slug: logic-families-converters
+    name: Logic families and data converters
+    sort: 4
+    description: TTL, CMOS and open-collector gates, propagation delay, MOSFET switch logic; D/A and A/D converters.
+    legacy_topics: [logic-families-ttl-open-collector-94, logic-gates-mosfet-switch-logic-369, logic-gates-propagation-delay-226,
+                    a-d-converter-sar-16, a-d-converter-flash-294, a-d-converter-resolution-bits-287, a-d-converter-quantization-output-code-349]
+
+  - slug: diodes
+    name: Diodes and their circuits
+    sort: 5
+    description: Semiconductor basics, diode models, clippers, clampers, rectifiers and peak inverse voltage, Zener regulators.
+    legacy_topics: [diode-circuits-7, diode-rectifiers-peak-inverse-voltage-160, zener-regulator-162, semiconductor-devices-mos-capacitor-327]
+
+  - slug: transistors-amplifiers
+    name: Transistors and amplifiers
+    sort: 6
+    description: BJT and MOSFET biasing and regions, small-signal amplifiers, current mirrors, gain in dB, feedback amplifiers, power amplifiers.
+    legacy_topics: [bjt-biasing-region-of-operation-8, bjt-current-mirror-210, bjt-small-signal-amplifier-11, mosfet-region-of-operation-317,
+                    mosfet-small-signal-amplifier-325, mosfet-amplifiers-small-signal-334, amplifier-gain-in-db-158,
+                    feedback-amplifiers-impedance-240, power-amplifiers-push-pull-efficiency-178]
+
+  - slug: op-amps
+    name: Operational amplifiers and oscillators
+    sort: 7
+    description: Ideal op-amp, inverting and non-inverting circuits, difference and instrumentation amplifiers, active filters, comparators and Schmitt triggers, precision rectifiers, waveform generators and oscillators.
+    legacy_topics: [op-amp-basics-ideal-gbw-instrumentation-amp-10, op-amp-circuits-221, op-amp-active-filters-9, op-amp-feedback-topologies-219,
+                    op-amp-difference-amplifier-cmrr-362, op-amp-comparator-schmitt-trigger-181, op-amp-circuits-precision-rectifier-301,
+                    op-amp-circuits-saturation-limiting-335, op-amp-circuits-astable-multivibrator-281, op-amp-waveform-generator-212,
+                    schmitt-trigger-oscillator-332, oscillators-257, oscillators-wien-bridge-250]
+
+# one-off re-tagging of questions left in the retired topics
+fixes:
+  # questions whose options are circuit drawings, kept in their Chapter 1 topic, not yet written
+  - {source: GATE-2010, q: "53", topic: ad1-k-maps}
+  - {source: GATE-2014, q: "S1-Q50", topic: ad1-k-maps}
+  # GATE 2015 S1 Q48: the official key (A) is the complement of the listed maxterm function; kept unwritten until checked against the paper
+  - {source: GATE-2015, q: "S1-Q48", topic: ad1-k-maps}

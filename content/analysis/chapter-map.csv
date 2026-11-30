@@ -6,11 +6,11 @@ Analog & Digital: A/D converter (SAR),no,APGCL,81,A/D converter (SAR),GATE-EE 20
 Analog & Digital: Amplifier gain in dB,no,AEGCL,63,Amplifier gain in dB,,Not traced,,
 Analog & Digital: BJT biasing / region of operation,no,APDCL,8,BJT biasing / region of operation,Question bank (sarthaks; GATE EC-style figure question),Found in a question bank (exam not named),,
 Analog & Digital: BJT small-signal amplifier,no,APDCL,11,BJT small-signal amplifier,IndiaBix ECE exam-paper set (GATE EC type),Same question,,
-Analog & Digital: Boolean algebra / K-map,no,AEGCL,65,Boolean algebra / K-map,Classic textbook fact ((A+B)(A+C) = A+BC),Same idea,,
-Analog & Digital: Boolean algebra / K-map,no,APDCL,12,Boolean algebra / K-map,GATE-EE 2014 Set-2 Q50,Same question,2,
-Analog & Digital: Boolean algebra / K-map,no,APGCL,77,Boolean algebra / K-map,GATE-EE 2004,Same question,2,
-Analog & Digital: Boolean algebra / K-map,no,APGCL,78,Boolean algebra / K-map,GATE-EE 1999,Same question,2,
-Analog & Digital: Boolean algebra / K-map,no,APGCL,79,Boolean algebra / K-map,GATE-EE 2012 Q7,Same question,1,
+Analog & Digital Ch1: Digital basics,yes,AEGCL,65,Boolean algebra / K-map,Classic textbook fact ((A+B)(A+C) = A+BC),Same idea,,aegcl-2023-65
+Analog & Digital Ch1: Digital basics,yes,APDCL,12,Boolean algebra / K-map,GATE-EE 2014 Set-2 Q50,Same question,2,gate-2014-s2-q50
+Analog & Digital Ch1: Digital basics,yes,APGCL,77,Boolean algebra / K-map,GATE-EE 2004,Same question,2,gate-2004-66
+Analog & Digital Ch1: Digital basics,yes,APGCL,78,Boolean algebra / K-map,GATE-EE 1999,Same question,2,apgcl-2023-78
+Analog & Digital Ch1: Digital basics,yes,APGCL,79,Boolean algebra / K-map,GATE-EE 2012 Q7,Same question,1,gate-2012-7
 Analog & Digital: Combinational logic (adders),no,AEGCL,67,Combinational logic (adders),,Not traced,,
 Analog & Digital: Combinational logic (adders),no,APDCL,13,Combinational logic (adders),,Not traced,,
 Analog & Digital: Combinational logic (comparator),no,APGCL,80,Combinational logic (comparator),GATE-EE 2012 Q19,Same question,1,
@@ -22,7 +22,7 @@ Analog & Digital: Logic families (TTL / open collector),no,APGCL,16,Logic famili
 Analog & Digital: Logic families (TTL / open collector),no,APGCL,82,Logic families (TTL / open collector),GATE-EE 1998,Same question,1,
 Analog & Digital: Multiplexer,no,AEGCL,66,Multiplexer,In a bank (exam tag not read),Same idea,,
 Analog & Digital: Multiplexer,no,APDCL,14,Multiplexer,Classic textbook fact (16:1 MUX needs 4 select lines),Same idea,,
-Analog & Digital: Number systems,no,AEGCL,64,Number systems,Classic textbook fact (hex to binary conversion),Same idea,,
+Analog & Digital Ch1: Digital basics,yes,AEGCL,64,Number systems,Classic textbook fact (hex to binary conversion),Same idea,,aegcl-2023-64
 Analog & Digital: Op-amp active filters,no,APDCL,9,Op-amp active filters,GATE-EE 2016 Set-2 Q2,Same question,1,
 Analog & Digital: Op-amp active filters,no,APGCL,74,Op-amp active filters,GATE-EE 2011 Q11,Same question,1,
 "Analog & Digital: Op-amp basics (ideal, GBW, instrumentation amp)",no,AEGCL,62,"Op-amp basics (ideal, GBW, instrumentation amp)","Classic textbook fact (op-amp: high input, low output resistance)",Same idea,,

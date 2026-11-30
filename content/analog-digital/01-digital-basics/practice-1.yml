@@ -1,0 +1,440 @@
+# Our own APSC-style questions for the Chapter 1 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers. Where a question repeats one from another APSC paper, it keeps that wording and says so.
+
+- key: ad1-p-001
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The decimal equivalent of the binary number 101101 is
+  options:
+    - {label: A, md: "43"}
+    - {label: B, md: "45", correct: true}
+    - {label: C, md: "47"}
+    - {label: D, md: "54"}
+  solution: |
+    **Idea used:** place values (see *Number systems and codes → Positional number systems*): $32 + 0 + 8 + 4 + 0 + 1 = 45$.
+
+    **Answer: (B).**
+
+- key: ad1-p-002
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The 2's complement of 1010101 is
+  options:
+    - {label: A, md: "0101010"}
+    - {label: B, md: "1110011"}
+    - {label: C, md: "1101010"}
+    - {label: D, md: "0101011", correct: true}
+  solution: |
+    **Idea used:** invert, then add 1 (see *Number systems and codes → Complements and signed numbers*).
+
+    ```example Working
+    :::given $\given{1010101}$
+    :::find 2's complement
+    :::step 1's complement.
+    $0101010$
+    :::step Add 1.
+    $0101011$
+    :::answer $\ans{0101011}$
+    ```
+
+    (A) is only the 1's complement.
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q82, word for word.
+
+    **Answer: (D).**
+
+- key: ad1-p-003
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The decimal value of the 8-bit 2's complement number 11111010 is
+  options:
+    - {label: A, md: "250"}
+    - {label: B, md: "−6", correct: true}
+    - {label: C, md: "−5"}
+    - {label: D, md: "−122"}
+  solution: |
+    **Idea used:** MSB is the sign; take the 2's complement for the size (see *Number systems and codes → Complements and signed numbers*).
+
+    ```example Working
+    :::given $\given{11111010}$
+    :::find value
+    :::step Invert.
+    $00000101$
+    :::step Add 1.
+    $00000110 = 6$
+    :::answer $\ans{-6}$
+    ```
+
+    (A) reads it as unsigned; (C) forgets the +1.
+
+    **Answer: (B).**
+
+- key: ad1-p-004
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The decimal number 59 in BCD is
+  options:
+    - {label: A, md: "0011 1011"}
+    - {label: B, md: "0101 1001", correct: true}
+    - {label: C, md: "0111 0011"}
+    - {label: D, md: "1001 0101"}
+  solution: |
+    **Idea used:** BCD codes each decimal digit in 4 bits (see *Number systems and codes → Codes*): 5 = 0101, 9 = 1001. (A) is plain binary of 59.
+
+    **Answer: (B).**
+
+- key: ad1-p-005
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The hexadecimal equivalent of the decimal number 255 is
+  options:
+    - {label: A, md: "EF"}
+    - {label: B, md: "FE"}
+    - {label: C, md: "FF", correct: true}
+    - {label: D, md: "100"}
+  solution: |
+    **Idea used:** $255 = 15 \times 16 + 15$ (see *Number systems and codes → Conversions*): F F.
+
+    **Answer: (C).**
+
+- key: ad1-p-006
+  topic: ad1-number-systems
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In Gray code, two successive numbers differ in
+  options:
+    - {label: A, md: "one bit only", correct: true}
+    - {label: B, md: "two bits"}
+    - {label: C, md: "all bits"}
+    - {label: D, md: "the most significant bit only"}
+  solution: |
+    **Idea used:** see *Number systems and codes → Codes*.
+
+    **Answer: (A).**
+
+- key: ad1-p-007
+  topic: ad1-number-systems
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The range of numbers that an 8-bit 2's complement representation can hold is
+  options:
+    - {label: A, md: "0 to 255"}
+    - {label: B, md: "−127 to +127"}
+    - {label: C, md: "−128 to +127", correct: true}
+    - {label: D, md: "−128 to +128"}
+  solution: |
+    **Idea used:** $-2^{n-1}$ to $2^{n-1} - 1$ (see *Number systems and codes → Complements and signed numbers*). (B) is 1's complement or sign-magnitude.
+
+    **Answer: (C).**
+
+- key: ad1-p-008
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The output of a NOR gate is
+  options:
+    - {label: A, md: "high if all of its inputs are high"}
+    - {label: B, md: "low if all of its inputs are low"}
+    - {label: C, md: "high if all of its inputs are low", correct: true}
+    - {label: D, md: "high if only one of its inputs is low"}
+  solution: |
+    **Idea used:** see *Logic gates → The basic gates*.
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q77, word for word.
+
+    **Answer: (C).**
+
+- key: ad1-p-009
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In exclusive OR gate, when output is zero, the inputs are
+  options:
+    - {label: A, md: "0, 1"}
+    - {label: B, md: "1, 0"}
+    - {label: C, md: "1, 1", correct: true}
+    - {label: D, md: "1, X"}
+  solution: |
+    **Idea used:** XOR is 0 for equal inputs (see *Logic gates → The basic gates*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q80, word for word.
+
+    **Answer: (C).**
+
+- key: ad1-p-010
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is
+  options:
+    - {label: A, md: "OR"}
+    - {label: B, md: "AND"}
+    - {label: C, md: "NAND"}
+    - {label: D, md: "XOR", correct: true}
+  solution: |
+    **Idea used:** 1 when inputs differ (see *Logic gates → The basic gates*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q83 (truth table given as a figure).
+
+    **Answer: (D).**
+
+- key: ad1-p-011
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    To make a NOT gate from a two-input NAND gate,
+  options:
+    - {label: A, md: "connect both inputs together", correct: true}
+    - {label: B, md: "connect one input to ground"}
+    - {label: C, md: "leave one input open and ground the output"}
+    - {label: D, md: "it cannot be done"}
+  solution: |
+    **Idea used:** $\overline{AA} = \bar A$ (see *Logic gates → Universal gates*). Tying one input to logic 1 also works; tying it to 0 (B) gives a constant 1.
+
+    **Answer: (A).**
+
+- key: ad1-p-012
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The minimum number of two-input NAND gates needed to make a two-input OR gate is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2"}
+    - {label: C, md: "3", correct: true}
+    - {label: D, md: "4"}
+  solution: |
+    **Idea used:** invert each input, then NAND: $\overline{\bar A\bar B} = A + B$ (see *Logic gates → Universal gates*). Two NANDs as inverters + one NAND = 3.
+
+    **Answer: (C).**
+
+- key: ad1-p-013
+  topic: ad1-logic-gates
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A three-input XOR gate gives an output 1 when
+  options:
+    - {label: A, md: "all inputs are 1"}
+    - {label: B, md: "an odd number of inputs are 1", correct: true}
+    - {label: C, md: "an even number of inputs are 1"}
+    - {label: D, md: "exactly two inputs are 1"}
+  solution: |
+    **Idea used:** XOR of many inputs = odd parity (see *Logic gates → XOR: parity and special properties*). All three 1 is also odd, so (A) is a special case only.
+
+    **Answer: (B).**
+
+- key: ad1-p-014
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In Boolean algebra, $(A \cdot \bar A) + A = $ ?
+  options:
+    - {label: A, md: '$\bar A$'}
+    - {label: B, md: "1"}
+    - {label: C, md: "A", correct: true}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** $A\bar A = 0$, $0 + A = A$ (see *Boolean algebra → Laws of Boolean algebra*).
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q81, word for word.
+
+    **Answer: (C).**
+
+- key: ad1-p-015
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The expression $A + \bar AB$ simplifies to
+  options:
+    - {label: A, md: "A"}
+    - {label: B, md: "B"}
+    - {label: C, md: '$A + B$', correct: true}
+    - {label: D, md: '$AB$'}
+  solution: |
+    **Idea used:** redundant literal rule (see *Boolean algebra → Laws of Boolean algebra*). Check $A = 0, B = 1$: $0 + 1 = 1$, and $A + B = 1$. ✓
+
+    **Answer: (C).**
+
+- key: ad1-p-016
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    By De Morgan's theorem, $\overline{A + B + C}$ equals
+  options:
+    - {label: A, md: '$\bar A + \bar B + \bar C$'}
+    - {label: B, md: '$\bar A\,\bar B\,\bar C$', correct: true}
+    - {label: C, md: '$\overline{ABC}$'}
+    - {label: D, md: '$ABC$'}
+  solution: |
+    **Idea used:** break the bar and change OR to AND (see *Boolean algebra → Laws of Boolean algebra*).
+
+    **Answer: (B).**
+
+- key: ad1-p-017
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The minterm $m_6$ of a three-variable function $F(A, B, C)$, with A as MSB, is
+  options:
+    - {label: A, md: '$AB\bar C$', correct: true}
+    - {label: B, md: '$\bar A\bar BC$'}
+    - {label: C, md: '$\bar A + \bar B + C$'}
+    - {label: D, md: '$A + B + \bar C$'}
+  solution: |
+    **Idea used:** 6 = 110; a 0 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (C) is the maxterm $M_6$.
+
+    **Answer: (A).**
+
+- key: ad1-p-018
+  topic: ad1-boolean-algebra
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A three-variable function is $F = \sum m(0, 2, 5, 7)$. The same function as a product of maxterms is
+  options:
+    - {label: A, md: '$\prod M(0, 2, 5, 7)$'}
+    - {label: B, md: '$\prod M(1, 3, 4, 6)$', correct: true}
+    - {label: C, md: '$\prod M(1, 3, 5, 7)$'}
+    - {label: D, md: '$\prod M(0, 1, 2, 3)$'}
+  solution: |
+    **Idea used:** maxterms list the rows where F is 0 (see *Boolean algebra → Canonical forms: minterms and maxterms*). Missing from 0–7: 1, 3, 4, 6.
+
+    **Answer: (B).**
+
+- key: ad1-p-019
+  topic: ad1-k-maps
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The columns of a 4-variable Karnaugh map are labelled in the order
+  options:
+    - {label: A, md: "00, 01, 10, 11"}
+    - {label: B, md: "00, 01, 11, 10", correct: true}
+    - {label: C, md: "00, 10, 01, 11"}
+    - {label: D, md: "11, 10, 01, 00"}
+  solution: |
+    **Idea used:** Gray-code order so that neighbours differ in one bit (see *Karnaugh maps → The Karnaugh map*).
+
+    **Answer: (B).**
+
+- key: ad1-p-020
+  topic: ad1-k-maps
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The minimal SOP of $F(A, B, C) = \sum m(1, 3, 5, 7)$ is
+  options:
+    - {label: A, md: "A"}
+    - {label: B, md: "C", correct: true}
+    - {label: C, md: '$\bar C$'}
+    - {label: D, md: '$A + C$'}
+  solution: |
+    **Idea used:** 1, 3, 5, 7 are all the rows with C = 1: one group of four (see *Karnaugh maps → The Karnaugh map*).
+
+    **Answer: (B).**
+
+- key: ad1-p-021
+  topic: ad1-k-maps
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In a 4-variable K-map the four corner cells ($m_0, m_2, m_8, m_{10}$) are 1 and all others 0. The function is
+  options:
+    - {label: A, md: '$\bar B\bar D$', correct: true}
+    - {label: B, md: '$\bar A\bar C$'}
+    - {label: C, md: '$BD$'}
+    - {label: D, md: '$\bar A + \bar D$'}
+  solution: |
+    **Idea used:** the four corners are neighbours and form one group (see *Karnaugh maps → The Karnaugh map*).
+
+    ```example Working
+    :::given corners 0000, 0010, 1000, 1010
+    :::find the group's term
+    :::step Bits that stay the same: B = 0 and D = 0.
+    $\bar B\bar D$
+    :::answer $\ans{F = \bar B\bar D}$
+    ```
+
+    **Answer: (A).**
+
+- key: ad1-p-022
+  topic: ad1-k-maps
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In K-map simplification, don't-care cells are
+  options:
+    - {label: A, md: "always taken as 1"}
+    - {label: B, md: "always taken as 0"}
+    - {label: C, md: "taken as 1 only if they help make a larger group", correct: true}
+    - {label: D, md: "never used"}
+  solution: |
+    **Idea used:** see *Karnaugh maps → The Karnaugh map*.
+
+    **Answer: (C).**

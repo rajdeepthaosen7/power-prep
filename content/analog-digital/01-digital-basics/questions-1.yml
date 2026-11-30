@@ -1,0 +1,290 @@
+# Analog & Digital Chapter 1 PYQs, part 1: number systems and logic gates.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2007-33
+  topic: ad1-number-systems
+  sources: [{code: GATE-2007, q: "33", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The octal equivalent of the HEX number **AB.CD** is
+  options:
+    - {label: A, md: "253.314"}
+    - {label: B, md: "253.632", correct: true}
+    - {label: C, md: "526.314"}
+    - {label: D, md: "526.632"}
+  solution: |
+    **Idea used:** go through binary; group in 3s from the point outwards (see *Number systems and codes → Conversions*, Worked example 1, which is this question).
+
+    ```example Working
+    :::given $\given{AB.CD_{16}}$
+    :::find octal
+    :::step Binary.
+    $1010\,1011.1100\,1101$
+    :::step Integer in 3s from the point: $010\ 101\ 011$.
+    $253$
+    :::step Fraction in 3s from the point: $110\ 011\ 010$.
+    $.632$
+    :::answer $\ans{253.632}$
+    ```
+
+    (A) groups the fraction from the wrong end.
+
+    **Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
+
+- key: gate-2014-s2-q21
+  topic: ad1-number-systems
+  sources: [{code: GATE-2014, q: "S2-Q21", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following is an invalid state in an 8-4-2-1 Binary Coded Decimal counter
+  options:
+    - {label: A, md: "1 0 0 0"}
+    - {label: B, md: "1 0 0 1"}
+    - {label: C, md: "0 0 1 1"}
+    - {label: D, md: "1 1 0 0", correct: true}
+  solution: |
+    **Idea used:** BCD uses only 0000 to 1001 (see *Number systems and codes → Codes*). 1100 = 12 is not a decimal digit.
+
+    **Answer: (D).** *(Official GATE 2014 key.)*
+
+- key: aegcl-2023-64
+  topic: ad1-number-systems
+  sources: [{code: AEGCL-2023, q: "64"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The binary equivalent of hexadecimal number 4FAD is
+  options:
+    - {label: A, md: "0101 1111 0010 1100"}
+    - {label: B, md: "0100 1111 0010 1100"}
+    - {label: C, md: "0100 1111 1010 1101", correct: true}
+    - {label: D, md: "0100 1110 0010 1101"}
+  solution: |
+    **Idea used:** each hex digit is 4 bits (see *Number systems and codes → Conversions*).
+
+    $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
+
+    **Answer: (C).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2009-13
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2009, q: "13", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The complete set of only those Logic Gates designated as Universal Gates is
+  options:
+    - {label: A, md: "NOT, OR and AND Gates"}
+    - {label: B, md: "XNOR, NOR and NAND Gates"}
+    - {label: C, md: "NOR and NAND Gates", correct: true}
+    - {label: D, md: "XOR, NOR and NAND Gates"}
+  solution: |
+    **Idea used:** see *Logic gates → Universal gates*. XOR and XNOR cannot make every function on their own.
+
+    **Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+
+- key: gate-2013-16
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2013, q: "16", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A bulb in a staircase has two switches, one switch being at the ground floor and the other one at the first floor. The bulb can be turned ON and also can be turned OFF by any one of the switches irrespective of the state of the other switch. The logic of switching of the bulb resembles
+  options:
+    - {label: A, md: "an AND gate"}
+    - {label: B, md: "an OR gate"}
+    - {label: C, md: "an XOR gate", correct: true}
+    - {label: D, md: "a NAND gate"}
+  solution: |
+    **Idea used:** changing either input changes the output: XOR (see *Logic gates → The basic gates*).
+
+    **Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
+
+- key: gate-2014-s3-q21
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2014, q: "S3-Q21", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don't care condition, and Q is the output representing the state.
+
+    *(Figure, in words: from either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.)*
+
+    The logic gate represented by the state diagram is
+  options:
+    - {label: A, md: "XOR"}
+    - {label: B, md: "OR"}
+    - {label: C, md: "AND"}
+    - {label: D, md: "NAND", correct: true}
+  solution: |
+    **Idea used:** the output is 0 only for input 11 (see *Logic gates → The basic gates*).
+
+    Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
+
+    **Answer: (D).** *(Official GATE 2014 key.)*
+
+- key: gate-2011-24
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2011, q: "24", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output Y of the logic circuit given below is
+
+    *(Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)*
+  options:
+    - {label: A, md: "1", correct: true}
+    - {label: B, md: "0"}
+    - {label: C, md: "X"}
+    - {label: D, md: '$\bar X$'}
+  solution: |
+    **Idea used:** $X \oplus \bar X = 1$ (see *Logic gates → XOR: parity and special properties*, Worked example 1, which is this circuit).
+
+    **Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+
+- key: gate-2007-22
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2007, q: "22", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
+
+    *(Figure, in words: A XOR B and C XOR D feed a third XOR gate whose output is Y.)*
+  options:
+    - {label: A, md: "S is always either zero or odd"}
+    - {label: B, md: "S is always either zero or even", correct: true}
+    - {label: C, md: "S = 1 only if the sum of A, B, C and D is even"}
+    - {label: D, md: "S = 1 only if the sum of A, B, C and D is odd"}
+  solution: |
+    **Idea used:** $Y = A \oplus B \oplus C \oplus D$ is 1 when an odd number of inputs are 1 (see *Logic gates → XOR: parity and special properties*).
+
+    ```example Working
+    :::given $Y = A \oplus B \oplus C \oplus D$
+    :::find what kind of number $S = A + B + C + D + Y$ is
+    :::step If $A + B + C + D$ is odd, then $Y = 1$.
+    odd + 1 = even
+    :::step If $A + B + C + D$ is even, then $Y = 0$.
+    even + 0 = even (or zero)
+    :::answer $\ans{S \text{ is always zero or even}}$
+    ```
+
+    Y is an even-parity bit.
+
+    **Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
+
+- key: gate-2019-36
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2019, q: "36", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
+
+    *(Figure, in words: one AND gate gets $\bar X$ (X through a NOT gate) and Y; a second AND gate gets X and $\bar Y$ (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.)*
+  options:
+    - {label: A, md: "NAND gate"}
+    - {label: B, md: "NOR gate"}
+    - {label: C, md: "XOR gate", correct: true}
+    - {label: D, md: "XNOR gate"}
+  solution: |
+    **Idea used:** $\bar XY + X\bar Y = X \oplus Y$ (see *Logic gates → The basic gates*).
+
+    **Answer: (C).** *(Our solution; GATE 2019 key not in the dump.)*
+
+- key: gate-2018-14
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2018, q: "14", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the logic circuit shown in the figure, Y is given by
+
+    *(Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.)*
+  options:
+    - {label: A, md: "Y = ABCD"}
+    - {label: B, md: "Y = (A + B)(C + D)"}
+    - {label: C, md: "Y = A + B + C + D"}
+    - {label: D, md: "Y = AB + CD", correct: true}
+  solution: |
+    **Idea used:** NAND–NAND = AND–OR (see *Logic gates → Universal gates*).
+
+    $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
+
+    **Answer: (D).** *(Official GATE 2018 key.)*
+
+- key: gate-2001-1-20
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2001, q: "1.20", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either
+  options:
+    - {label: A, md: "a NAND or an EX-OR gate"}
+    - {label: B, md: "a NOR or an EX-OR gate"}
+    - {label: C, md: "an AND or an EX-NOR gate"}
+    - {label: D, md: "a NOR or an EX-NOR gate", correct: true}
+  solution: |
+    **Idea used:** see *Logic gates → The basic gates*. With all inputs 0: NAND, NOR and EX-NOR give 1; EX-OR and AND give 0. Only (D) has both gates right.
+
+    **Answer: (D).** *(Our solution; GATE 2001 key not in the dump.)*
+
+- key: gate-2026-45
+  topic: ad1-logic-gates
+  sources: [{code: GATE-2026, q: "45", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The digital circuit shown has 3 inputs (x, y, and z).
+
+    *(Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets $\bar y$ and x; a second AND gate gets $\bar y$ and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.)*
+
+    The simplified logical expression for the output (OUT) is:
+  options:
+    - {label: A, md: '$\bar x\,\overline{yz}$'}
+    - {label: B, md: "0", correct: true}
+    - {label: C, md: '$\bar x(y + z)$'}
+    - {label: D, md: "1"}
+  solution: |
+    **Idea used:** an AND output can be 1 only when every input is 1 (see *Logic gates → The basic gates*).
+
+    ```example Working
+    :::given NOR output $\bar x\bar y\bar z$; OR output $x\bar y + \bar yz$
+    :::find OUT
+    :::step The NOR output is 1 only for $x = y = z = 0$.
+    $\bar x\bar y\bar z$
+    :::step At $x = y = z = 0$ the OR branch is $0 \cdot 1 + 1 \cdot 0$.
+    $0$
+    :::step So the final AND never has both inputs 1.
+    $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
+    :::answer $\ans{\text{OUT} = 0}$
+    ```
+
+    **Answer: (B).** *(Our solution from our reading of the figure; GATE 2026 key not in the dump.)*

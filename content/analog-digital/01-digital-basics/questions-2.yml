@@ -1,0 +1,484 @@
+# Analog & Digital Chapter 1 PYQs, part 2: Boolean algebra and Karnaugh maps.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2017_1-13
+  topic: ad1-boolean-algebra
+  sources: [{code: GATE-2017_1, q: "13", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Boolean expression $AB + A\bar C + BC$ simplifies to
+  options:
+    - {label: A, md: '$BC + A\bar C$', correct: true}
+    - {label: B, md: '$AB + A\bar C + B$'}
+    - {label: C, md: '$AB + A\bar C$'}
+    - {label: D, md: '$AB + BC$'}
+  solution: |
+    **Idea used:** consensus theorem (see *Boolean algebra → Laws of Boolean algebra*, Worked example 1, which is this expression).
+
+    $AB$ is the consensus of $A\bar C$ and $BC$, so it is redundant.
+
+    **Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+
+- key: gate2016-s2-q26
+  topic: ad1-boolean-algebra
+  sources: [{code: GATE-2016, q: "S2-Q26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: '$\overline{a \cdot b}$'}
+    - {label: C, md: '$a \cdot b$'}
+    - {label: D, md: "0", correct: true}
+  solution: |
+    **Idea used:** $x + \bar x = 1$ and $1 + \text{anything} = 1$ (see *Boolean algebra → Laws of Boolean algebra*).
+
+    ```example Working
+    :::given $\overline{a + \bar b + c + \bar d + b + \bar c}$
+    :::find simplest form
+    :::step Inside the bar there are $b$ and $\bar b$.
+    $\bar b + b = 1$
+    :::step So the whole OR is 1.
+    $\bar 1 = 0$
+    :::answer $\ans{0}$
+    ```
+
+    (A) forgets the bar on top.
+
+    **Answer: (D).** *(Official GATE 2016 key.)*
+
+- key: aegcl-2023-65
+  topic: ad1-boolean-algebra
+  sources: [{code: AEGCL-2023, q: "65"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Boolean expression $Y = (A + B)(A + C)$ is equivalent to
+  options:
+    - {label: A, md: '$AB + C$'}
+    - {label: B, md: '$AC + B$'}
+    - {label: C, md: '$A + BC$', correct: true}
+    - {label: D, md: '$ABC$'}
+  solution: |
+    **Idea used:** the second distributive law $A + BC = (A + B)(A + C)$ (see *Boolean algebra → Laws of Boolean algebra*).
+
+    ```example Working
+    :::given $(A + B)(A + C)$
+    :::find simplest form
+    :::step Multiply out.
+    $AA + AC + AB + BC$
+    :::step $AA = A$.
+    $A + AC + AB + BC$
+    :::step $A + AC + AB = A$ (absorption).
+    $A + BC$
+    :::answer $\ans{A + BC}$
+    ```
+
+    **Answer: (C).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2004-66
+  topic: ad1-boolean-algebra
+  sources:
+    - {code: GATE-2004, q: "66", marks: 2, primary: true}
+    - {code: APGCL-2023, q: "77"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as
+  options:
+    - {label: A, md: '$\bar A\cdot D + \bar B\cdot\bar C\cdot D$', correct: true}
+    - {label: B, md: '$AD + B\cdot\bar C\cdot D$'}
+    - {label: C, md: '$(\bar A + D)(\bar B\cdot C + \bar D)$'}
+    - {label: D, md: '$A\cdot\bar D + BC\cdot\bar D$'}
+  solution: |
+    **Idea used:** multiply out, drop terms with $X\bar X$, then absorb (see *Boolean algebra → Laws of Boolean algebra*, Worked example 2, which is this expression).
+
+    ```example Working
+    :::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
+    :::find simplest form
+    :::step The four products.
+    $\bar ABCD + 0 + \bar AD + \bar B\bar CD$
+    :::step $\bar ABCD$ is inside $\bar AD$.
+    $\bar AD + \bar B\bar CD$
+    :::answer $\ans{\bar AD + \bar B\bar CD}$
+    ```
+
+    **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q77 copied this question with the same options.)*
+
+- key: apgcl-2023-78
+  topic: ad1-boolean-algebra
+  sources: [{code: APGCL-2023, q: "78"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as
+  options:
+    - {label: A, md: '$f = (x + y) + (\bar x \cdot \bar y)$'}
+    - {label: B, md: '$f = \overline{(\bar x + \bar y)(x + y)}$', correct: true}
+    - {label: C, md: '$f = \overline{(x \cdot y)}(\bar x \cdot \bar y)$'}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** $x\bar y + \bar xy$ is XOR, and $(\bar x + \bar y)(x + y)$ multiplies out to the same XOR (see *Boolean algebra → Laws of Boolean algebra*).
+
+    ```example Working
+    :::given $f = \overline{x\bar y + \bar xy}$ (XNOR)
+    :::find which option equals it
+    :::step Multiply out the bracket in (B).
+    $(\bar x + \bar y)(x + y) = \bar xx + \bar xy + x\bar y + \bar yy$
+    :::step $\bar xx = 0$ and $\bar yy = 0$.
+    $\bar xy + x\bar y$
+    :::step So (B) is the complement of the same XOR.
+    $\overline{x\bar y + \bar xy}$
+    :::answer $\ans{(B)}$
+    ```
+
+    Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
+
+    **Asked before:** GATE EE 1999 Q2.6, the same function (traced in our APSC 2023 analysis).
+
+    **Answer: (B).** *(Our solution; APSC key not in the dump.)*
+
+- key: gate-2025-37
+  topic: ad1-boolean-algebra
+  sources: [{code: GATE-2025, q: "37", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A Boolean function is given as
+    $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
+    The simplified form of this function is represented by
+
+    *(The options are gate drawings; in words:)*
+  options:
+    - {label: A, md: "an OR gate whose inputs are u and w, each through a NOT gate", correct: true}
+    - {label: B, md: "an OR gate whose inputs are u and w"}
+    - {label: C, md: "an OR gate whose inputs are v and x, each through a NOT gate"}
+    - {label: D, md: "an OR gate whose inputs are v and x"}
+  solution: |
+    **Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
+
+    ```example Working
+    :::given four sum terms, all containing $\bar u + \bar w$
+    :::find simplest form
+    :::step First two factors: same except $x$ and $\bar x$.
+    $(\bar u + \bar v + \bar w)$
+    :::step Last two factors likewise.
+    $(\bar u + v + \bar w)$
+    :::step Now they differ only in $v$ and $\bar v$.
+    $\bar u + \bar w$
+    :::answer $\ans{f = \bar u + \bar w}$
+    ```
+
+    That is an OR gate fed with $\bar u$ and $\bar w$.
+
+    **Answer: (A).** *(Our solution; GATE 2025 key not in the dump.)*
+
+- key: gate-2015-s2-q23
+  topic: ad1-boolean-algebra
+  sources: [{code: GATE-2015, q: "S2-Q23", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the following Sum of Products expression, F.
+    $$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$$
+    The equivalent Product of Sums expression is
+  options:
+    - {label: A, md: '$F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$', correct: true}
+    - {label: B, md: '$F = (A + \bar B + \bar C)(A + B + C)(\bar A + \bar B + \bar C)$'}
+    - {label: C, md: '$F = (\bar A + B + \bar C)(A + \bar B + \bar C)(A + B + C)$'}
+    - {label: D, md: '$F = (\bar A + \bar B + C)(A + B + \bar C)(A + B + C)$'}
+  solution: |
+    **Idea used:** POS = product of maxterms of the missing minterms (see *Boolean algebra → Canonical forms: minterms and maxterms*, Worked example 3, which is this function).
+
+    Minterms present: 7, 1, 5, 3, 0. Missing: 2, 4, 6, giving $M_2 = A + \bar B + C$, $M_4 = \bar A + B + C$, $M_6 = \bar A + \bar B + C$.
+
+    **Answer: (A).** *(Official GATE 2015 key.)*
+
+- key: gate-2024-24
+  topic: ad1-boolean-algebra
+  sources: [{code: GATE-2024, q: "24", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Simplified form of the Boolean function
+    $$F(P, Q, R, S) = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$$
+    is
+  options:
+    - {label: A, md: '$\bar PS + \bar Q\bar S$', correct: true}
+    - {label: B, md: '$\bar P\bar Q + \bar Q\bar S$'}
+    - {label: C, md: '$\bar PQ + R\bar S$'}
+    - {label: D, md: '$P\bar S + Q\bar R$'}
+  solution: |
+    **Idea used:** factor, use $A + \bar AB = A + B$, then consensus (see *Boolean algebra → Laws of Boolean algebra*).
+
+    ```example Working
+    :::given $\bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$
+    :::find simplest form
+    :::step First two terms: $\bar P(\bar Q + QS)$.
+    $\bar P(\bar Q + S) = \bar P\bar Q + \bar PS$
+    :::step Last two terms: $P\bar Q\bar S(\bar R + R)$.
+    $P\bar Q\bar S$
+    :::step So far.
+    $F = \bar P\bar Q + \bar PS + P\bar Q\bar S$
+    :::step $\bar P\bar Q\bar S + P\bar Q\bar S = \bar Q\bar S$, so $\bar Q\bar S$ is an implicant; and $\bar P\bar Q$ is the consensus of $\bar PS$ and $\bar Q\bar S$.
+    $F = \bar PS + \bar Q\bar S$
+    :::answer $\ans{\bar PS + \bar Q\bar S}$
+    ```
+
+    Check $P = 0, Q = 0, S = 0$: original $\bar P\bar Q = 1$; answer $0 + 1 = 1$. ✓
+
+    **Answer: (A).** *(Our solution; GATE 2024 key not in the dump.)*
+
+- key: gate-2012-7
+  topic: ad1-k-maps
+  sources:
+    - {code: GATE-2012, q: "7", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "79"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
+  options:
+    - {label: A, md: '$\bar XY,\ X\bar Y$', correct: true}
+    - {label: B, md: '$\bar XY,\ X\bar Y\bar Z,\ X\bar YZ$'}
+    - {label: C, md: '$\bar XY\bar Z,\ \bar XYZ,\ X\bar Y$'}
+    - {label: D, md: '$\bar XY\bar Z,\ \bar XYZ,\ X\bar Y\bar Z,\ X\bar YZ$'}
+  solution: |
+    **Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
+
+    **Answer: (A).** *(Our solution; GATE 2012 key not in the dump. APGCL 2023 Q79 copied this question word for word.)*
+
+- key: gate-2010-52
+  topic: ad1-k-maps
+  sources: [{code: GATE-2010, q: "52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The following Karnaugh map represents a function F.
+
+    | X \ YZ | 00 | 01 | 11 | 10 |
+    |---|---|---|---|---|
+    | **0** | 1 | 1 | 1 | 0 |
+    | **1** | 0 | 0 | 1 | 0 |
+
+    A minimized form of the function F is
+  options:
+    - {label: A, md: '$F = \bar XY + YZ$'}
+    - {label: B, md: '$F = \bar X\bar Y + YZ$', correct: true}
+    - {label: C, md: '$F = \bar X\bar Y + Y\bar Z$'}
+    - {label: D, md: '$F = \bar X\bar Y + \bar YZ$'}
+  solution: |
+    **Idea used:** largest groups (see *Karnaugh maps → The Karnaugh map*).
+
+    ```example Working
+    :::given 1s at $X = 0$: YZ = 00, 01, 11; at $X = 1$: YZ = 11
+    :::find minimal SOP
+    :::step Row $X = 0$, columns 00 and 01 ($Y = 0$).
+    $\bar X\bar Y$
+    :::step Column 11 in both rows ($Y = 1, Z = 1$).
+    $YZ$
+    :::answer $\ans{F = \bar X\bar Y + YZ}$
+    ```
+
+    **Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
+
+- key: gate-2014-s2-q50
+  topic: ad1-k-maps
+  sources:
+    - {code: GATE-2014, q: "S2-Q50", marks: 2, primary: true}
+    - {code: APDCL-2023, q: "12"}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent minimized expression of the function is
+  options:
+    - {label: A, md: '$(\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)$', correct: true}
+    - {label: B, md: '$(\bar B + C)(\bar A + C)(\bar A + \bar C)(\bar C + D)$'}
+    - {label: C, md: '$(\bar B + C)(\bar A + C)(\bar A + \bar C)(\bar C + \bar D)$'}
+    - {label: D, md: '$(\bar B + C)(A + \bar B)(\bar A + \bar B)(\bar C + D)$'}
+  solution: |
+    **Idea used:** group the zeros for a POS (see *Karnaugh maps → The Karnaugh map*, Worked example 3, which is this function).
+
+    Zero groups: 4, 5, 12, 13 → $(\bar B + C)$; 8, 9, 12, 13 → $(\bar A + C)$; 12–15 → $(\bar A + \bar B)$; 2, 6, 10, 14 → $(\bar C + D)$.
+
+    Quick check of (B): at $m_{11} = 1011$, $(\bar A + \bar C) = 0 + 0 = 0$, but F must be 1. So (B) is out; (C) also contains $(\bar A + \bar C)$.
+
+    **Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
+
+- key: gate-2017_1-36
+  topic: ad1-k-maps
+  sources: [{code: GATE-2017_1, q: "36", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The output expression for the Karnaugh map shown below is
+
+    | AB \ CD | 00 | 01 | 11 | 10 |
+    |---|---|---|---|---|
+    | **00** | 0 | 0 | 0 | 0 |
+    | **01** | 1 | 0 | 0 | 1 |
+    | **11** | 1 | 0 | 1 | 1 |
+    | **10** | 0 | 0 | 0 | 0 |
+  options:
+    - {label: A, md: '$B\bar D + BCD$'}
+    - {label: B, md: '$B\bar D + AB$'}
+    - {label: C, md: '$\bar BD + ABC$'}
+    - {label: D, md: '$B\bar D + ABC$', correct: true}
+  solution: |
+    **Idea used:** edge columns 00 and 10 are neighbours (see *Karnaugh maps → The Karnaugh map*).
+
+    ```example Working
+    :::given 1s: rows 01 and 11 in columns 00 and 10; and row 11, column 11
+    :::find minimal SOP
+    :::step Rows 01, 11 ($B = 1$) × columns 00, 10 ($D = 0$): a group of 4.
+    $B\bar D$
+    :::step The 1 at $ABCD = 1111$ pairs with $1110$ ($A = 1, B = 1, C = 1$).
+    $ABC$
+    :::answer $\ans{B\bar D + ABC}$
+    ```
+
+    (A) would also cover $0111$, which is 0.
+
+    **Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+
+- key: gate-2017_2-10
+  topic: ad1-k-maps
+  sources: [{code: GATE-2017_2, q: "10", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For a 3-input logic circuit shown below, the output Z can be expressed as
+
+    *(Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.)*
+  options:
+    - {label: A, md: '$Q + \bar R$'}
+    - {label: B, md: '$P\bar Q + R$'}
+    - {label: C, md: '$\bar Q + R$', correct: true}
+    - {label: D, md: '$P + \bar Q + R$'}
+  solution: |
+    **Idea used:** De Morgan on the output NAND (see *Logic gates → XOR: parity and special properties*, Worked example 2, which is this circuit).
+
+    $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
+
+    **Answer: (C).** *(Our solution; GATE 2017 key not in the dump.)*
+
+- key: gate-2018-37
+  topic: ad1-k-maps
+  sources: [{code: GATE-2018, q: "37", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Digital input signals A, B, C with A as the MSB and C as the LSB are used to realize the Boolean function $F = m_0 + m_2 + m_3 + m_5 + m_7$, where $m_i$ denotes the $i^{th}$ minterm. In addition, F has a don't care for $m_1$. The simplified expression for F is given by
+  options:
+    - {label: A, md: '$\bar A\bar C + \bar BC + AC$'}
+    - {label: B, md: '$\bar A + C$', correct: true}
+    - {label: C, md: '$\bar C + A$'}
+    - {label: D, md: '$\bar AC + BC + A\bar C$'}
+  solution: |
+    **Idea used:** use the don't care to make groups of four (see *Karnaugh maps → The Karnaugh map*, Worked example 2, which is this function).
+
+    $\bar A$ covers 0, 1, 2, 3; $C$ covers 1, 3, 5, 7.
+
+    **Answer: (B).** *(Official GATE 2018 key.)*
+
+- key: gate-2019-35
+  topic: ad1-k-maps
+  sources: [{code: GATE-2019, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The output expression for the Karnaugh map shown below is
+
+    | RS \ PQ | 00 | 01 | 11 | 10 |
+    |---|---|---|---|---|
+    | **00** | 0 | 1 | 1 | 0 |
+    | **01** | 1 | 1 | 1 | 1 |
+    | **11** | 1 | 1 | 1 | 1 |
+    | **10** | 0 | 0 | 0 | 0 |
+  options:
+    - {label: A, md: '$Q\bar R + S$', correct: true}
+    - {label: B, md: '$Q\bar R + \bar S$'}
+    - {label: C, md: '$QR + S$'}
+    - {label: D, md: '$QR + \bar S$'}
+  solution: |
+    **Idea used:** the two middle rows (RS = 01, 11) are a group of 8 (see *Karnaugh maps → The Karnaugh map*).
+
+    ```example Working
+    :::given rows RS = 01 and 11 all 1; row 00 has 1s at PQ = 01, 11
+    :::find minimal SOP
+    :::step Rows 01 and 11: $S = 1$.
+    $S$
+    :::step In row 00, PQ = 01 and 11 ($Q = 1$) pair with row 01 below: group $Q = 1$, $R = 0$.
+    $Q\bar R$
+    :::answer $\ans{Q\bar R + S}$
+    ```
+
+    **Answer: (A).** *(Our solution; GATE 2019 key not in the dump.)*
+
+- key: gate2016-s2-q1
+  topic: ad1-k-maps
+  sources: [{code: GATE-2016, q: "S2-Q1", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The output expression for the Karnaugh map shown below is
+
+    | A \ BC | 00 | 01 | 11 | 10 |
+    |---|---|---|---|---|
+    | **0** | 1 | 0 | 0 | 1 |
+    | **1** | 1 | 1 | 1 | 1 |
+  options:
+    - {label: A, md: '$A + \bar B$'}
+    - {label: B, md: '$A + \bar C$', correct: true}
+    - {label: C, md: '$\bar A + \bar C$'}
+    - {label: D, md: '$\bar A + C$'}
+  solution: |
+    **Idea used:** largest groups; the left and right columns are neighbours (see *Karnaugh maps → The Karnaugh map*).
+
+    ```example Working
+    :::given row $A = 1$ all 1s; row $A = 0$: 1s at BC = 00 and 10
+    :::find minimal SOP
+    :::step Whole row $A = 1$.
+    $A$
+    :::step Columns 00 and 10 in both rows ($C = 0$): a group of 4 round the edge.
+    $\bar C$
+    :::answer $\ans{A + \bar C}$
+    ```
+
+    Check: the only 0s are at $A = 0, C = 1$, so $F = \overline{\bar AC} = A + \bar C$. ✓
+
+    **Answer: (B).** *(Official GATE 2016 key.)*

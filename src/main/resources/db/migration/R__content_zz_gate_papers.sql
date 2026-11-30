@@ -2859,69 +2859,6 @@ END $ppimport$;
 DO $ppimport$
 DECLARE qid int; tid int; subj int;
 BEGIN
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q1';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q1: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The output expression for the Karnaugh map shown below is | A \ BC | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 0 | 1 | 0 | 0 | 1 | | 1 | 1 | 1 | 1 | 1 |', 'The output expression for the Karnaugh map shown below is
-
-| A \ BC | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| **0** | 1 | 0 | 0 | 1 |
-| **1** | 1 | 1 | 1 | 1 |
-', '**Idea used:** make the largest groups of 1s (in powers of 2), remembering that the left and right columns are neighbours.
-
-1. The whole row $A = 1$ is 1: one group of four, giving $A$.
-2. In row $A = 0$, the 1s are at BC = 00 and BC = 10. These two columns wrap around, so they pair with the row below to make a
-   group of four: $BC = 00, 10$ for both rows. In both columns $C = 0$, so this group is $\bar{C}$.
-3. $F = A + \bar{C}$.
-
-**Check:** $A = 0, B = 0, C = 1$ (column 01): $0 + 0 = 0$. ✔ The map has 0 there.
-
-**Without a calculator:** only two 0s, both with $A = 0$ and $C = 1$. So $F = 0$ exactly when $\bar{A}C = 1$, i.e.
-$F = \overline{\bar{A}C} = A + \bar{C}$.
-
-**Answer: (B).**
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q1', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output expression for the Karnaugh map shown below is | A \ BC | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 0 | 1 | 0 | 0 | 1 | | 1 | 1 | 1 | 1 | 1 |'), stem_md = 'The output expression for the Karnaugh map shown below is
-
-| A \ BC | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| **0** | 1 | 0 | 0 | 1 |
-| **1** | 1 | 1 | 1 | 1 |
-', solution_md = '**Idea used:** make the largest groups of 1s (in powers of 2), remembering that the left and right columns are neighbours.
-
-1. The whole row $A = 1$ is 1: one group of four, giving $A$.
-2. In row $A = 0$, the 1s are at BC = 00 and BC = 10. These two columns wrap around, so they pair with the row below to make a
-   group of four: $BC = 00, 10$ for both rows. In both columns $C = 0$, so this group is $\bar{C}$.
-3. $F = A + \bar{C}$.
-
-**Check:** $A = 0, B = 0, C = 1$ (column 01): $0 + 0 = 0$. ✔ The map has 0 there.
-
-**Without a calculator:** only two 0s, both with $A = 0$ and $C = 1$. So $F = 0$ exactly when $\bar{A}C = 1$, i.e.
-$F = \overline{\bar{A}C} = A + \bar{C}$.
-
-**Answer: (B).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$A + \bar{B}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$A + \bar{C}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\bar{A} + \bar{C}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\bar{A} + C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-END $ppimport$;
-DO $ppimport$
-DECLARE qid int; tid int; subj int;
-BEGIN
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4161,53 +4098,6 @@ potential difference, so the field near C is pushed down.
 <text x="122.0" y="65.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">D</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-END $ppimport$;
-DO $ppimport$
-DECLARE qid int; tid int; subj int;
-BEGIN
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q26';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q26')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q26: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to', 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
-', '**Idea used:** $x + \bar x = 1$, and $1 + \text{anything} = 1$. Look for a variable and its complement inside the OR.
-
-1. Remove the brackets: the OR inside the bar is $a + \bar b + c + \bar d + b + \bar c$.
-2. It has $\bar b + b = 1$ (and also $c + \bar c = 1$).
-3. So the whole OR $= 1$.
-4. The bar on top: $\bar 1 = 0$.
-
-**Without a calculator:** spot $b$ and $\bar b$ in the same OR; done. Option A forgets the bar on top.
-
-**Answer: (D).**
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q26', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to'), stem_md = 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
-', solution_md = '**Idea used:** $x + \bar x = 1$, and $1 + \text{anything} = 1$. Look for a variable and its complement inside the OR.
-
-1. Remove the brackets: the OR inside the bar is $a + \bar b + c + \bar d + b + \bar c$.
-2. It has $\bar b + b = 1$ (and also $c + \bar c = 1$).
-3. So the whole OR $= 1$.
-4. The bar on top: $\bar 1 = 0$.
-
-**Without a calculator:** spot $b$ and $\bar b$ in the same OR; done. Option A forgets the bar on top.
-
-**Answer: (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\overline{a \cdot b}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$a \cdot b$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
 END $ppimport$;
 DO $ppimport$
 DECLARE qid int; tid int; subj int;
