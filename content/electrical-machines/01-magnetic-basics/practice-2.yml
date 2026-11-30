@@ -1,0 +1,657 @@
+# Our own APSC-style questions, set 2: a second question on each concept, used in the MIXED mock (so it never repeats the FRESH mock).
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style. Shown only inside mock tests.
+
+- key: em1-p-058
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A magnetising force of 500 A/m produces a flux density of 0.628 T in a material. The relative permeability of the material is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
+  options:
+    - {label: A, md: "100"}
+    - {label: B, md: "500"}
+    - {label: C, md: "1000", correct: true}
+    - {label: D, md: "1256"}
+  solution: |
+    **Idea used:** $B = \mu_0 \mu_r H$, so $\mu_r = B/(\mu_0 H)$ (see *Magnetic field, flux and permeability → Permeability*).
+
+    ```example Working
+    :::given $H = \given{500\ \text{A/m}}$, $B = \given{0.628\ \text{T}}$
+    :::find $\mu_r$
+    :::step Bottom of the formula.
+    $\mu_0 H = 4\pi \times 10^{-7} \times 500$
+    $4\pi \approx 12.57$, so $12.57 \times 500 = 6283$
+    $\mu_0 H = 6283 \times 10^{-7} = 6.283 \times 10^{-4}$
+    :::step Divide.
+    $\mu_r = 0.628 \div (6.283 \times 10^{-4})$
+    $0.628 \div 6.283 = 0.1$
+    $\mu_r = 0.1 \times 10^{4} = 1000$
+    :::answer $\ans{\mu_r = 1000}$
+    ```
+
+    **Answer: (C).**
+
+- key: em1-p-059
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The relative permeability of a material is
+  options:
+    - {label: A, md: "measured in henry per metre"}
+    - {label: B, md: "a pure number with no unit", correct: true}
+    - {label: C, md: "measured in tesla"}
+    - {label: D, md: "measured in ampere per metre"}
+  solution: |
+    **Idea used:** $\mu_r = \mu/\mu_0$, a ratio of two quantities in H/m, so it has no unit (see *Magnetic field, flux and permeability → Permeability*). The **absolute** permeability $\mu$ is in H/m.
+
+    **Answer: (B).**
+
+- key: em1-p-060
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Magnetic lines of force
+  options:
+    - {label: A, md: "start at the S pole and end at the N pole inside and outside the magnet"}
+    - {label: B, md: "can cross one another"}
+    - {label: C, md: "form closed loops and never cross one another", correct: true}
+    - {label: D, md: "exist only outside the magnet"}
+  solution: |
+    **Idea used:** properties of field lines (see *Magnetic field, flux and permeability → The magnetic field and field lines*). Outside the magnet they go from N to S; inside, from S to N, so each line is a closed loop. If two lines crossed, the field would have two directions at one point, which is impossible.
+
+    **Answer: (C).**
+
+- key: em1-p-061
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An iron ring has a reluctance of $2 \times 10^{5}$ AT/Wb. A coil of 400 turns on it carries 1 A. The flux in the ring is
+  options:
+    - {label: A, md: "0.5 mWb"}
+    - {label: B, md: "2 mWb", correct: true}
+    - {label: C, md: "5 mWb"}
+    - {label: D, md: "80 Wb"}
+  solution: |
+    **Idea used:** $\Phi = F/S$ with $F = NI$ (see *The magnetic circuit and reluctance → Worked example 2*).
+
+    ```example Working
+    :::given $S = \given{2 \times 10^{5}\ \text{AT/Wb}}$, $N = \given{400}$, $I = \given{1\ \text{A}}$
+    :::find $\Phi$
+    :::step MMF.
+    $F = 400 \times 1 = 400\ \text{AT}$
+    :::step Divide by the reluctance.
+    $\Phi = 400 \div (2 \times 10^{5}) = 200 \times 10^{-5} = 2 \times 10^{-3}\ \text{Wb}$
+    :::answer $\ans{2\ \text{mWb}}$
+    ```
+
+    Option D multiplies instead of dividing.
+
+    **Answer: (B).**
+
+- key: em1-p-062
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A magnetic circuit is made of an iron part of reluctance $1 \times 10^{5}$ AT/Wb in series with an air gap of reluctance $9 \times 10^{5}$ AT/Wb. The MMF needed for a flux of 1 mWb is
+  options:
+    - {label: A, md: "100 AT"}
+    - {label: B, md: "900 AT"}
+    - {label: C, md: "1000 AT", correct: true}
+    - {label: D, md: "90 AT"}
+  solution: |
+    **Idea used:** series reluctances add, then $F = \Phi S$ (see *The magnetic circuit and reluctance → Series magnetic circuit*).
+
+    ```example Working
+    :::given $S_{\text{iron}} = \given{1 \times 10^{5}}$, $S_{\text{gap}} = \given{9 \times 10^{5}}$ AT/Wb, $\Phi = \given{1\ \text{mWb}}$
+    :::find MMF
+    :::step Total reluctance.
+    $1 \times 10^{5} + 9 \times 10^{5} = 10 \times 10^{5} = 10^{6}\ \text{AT/Wb}$
+    :::step MMF.
+    $F = 10^{-3} \times 10^{6} = 1000\ \text{AT}$
+    :::answer $\ans{1000\ \text{AT}}$ (900 AT of it for the gap)
+    ```
+
+    Option B is only the gap's share.
+
+    **Answer: (C).**
+
+- key: em1-p-063
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which statement about magnetic and electric circuits is correct?
+  options:
+    - {label: A, md: "Energy is spent all the time that flux is kept up in a magnetic circuit, as in an electric circuit"}
+    - {label: B, md: "Once flux is set up, no energy is needed to keep it, unlike current in a resistive circuit", correct: true}
+    - {label: C, md: "Reluctance of iron is constant like resistance at fixed temperature"}
+    - {label: D, md: "There are good magnetic insulators just as there are electric insulators"}
+  solution: |
+    **Idea used:** differences between the two circuits (see *The magnetic circuit and reluctance → How magnetic circuits differ from electric circuits*). Flux does not "flow"; keeping it needs no energy (the loss in the coil is $I^2R$ of the copper, not of the flux). Iron's reluctance changes with flux density (saturation), and there is no magnetic insulator.
+
+    **Answer: (B).**
+
+- key: em1-p-064
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The reciprocal of reluctance is called
+  options:
+    - {label: A, md: "permittivity"}
+    - {label: B, md: "permeance", correct: true}
+    - {label: C, md: "retentivity"}
+    - {label: D, md: "susceptibility"}
+  solution: |
+    **Idea used:** permeance $= 1/S$, in Wb/AT, like conductance $= 1/R$ (see *The magnetic circuit and reluctance → The idea*).
+
+    **Answer: (B).**
+
+- key: em1-p-065
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The value of reverse magnetising force needed to bring the residual flux density to zero is called
+  options:
+    - {label: A, md: "retentivity"}
+    - {label: B, md: "coercive force (coercivity)", correct: true}
+    - {label: C, md: "reluctance"}
+    - {label: D, md: "saturation"}
+  solution: |
+    **Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Retentivity is the left-over B at H = 0; coercivity is the reverse H that removes it.
+
+    **Answer: (B).**
+
+- key: em1-p-066
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A material for a good permanent magnet should have
+  options:
+    - {label: A, md: "low retentivity and low coercivity"}
+    - {label: B, md: "high retentivity and high coercivity", correct: true}
+    - {label: C, md: "high retentivity and low coercivity"}
+    - {label: D, md: "a very narrow hysteresis loop"}
+  solution: |
+    **Idea used:** hard magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). High retentivity gives a strong magnet; high coercivity keeps it from being demagnetised easily. Soft iron has high retentivity but **low** coercivity (option C), so it loses its magnetism easily.
+
+    **Answer: (B).**
+
+- key: em1-p-067
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    CRGO steel used in transformer cores stands for
+  options:
+    - {label: A, md: "cold rolled grain oriented steel", correct: true}
+    - {label: B, md: "chrome rich grain ordered steel"}
+    - {label: C, md: "cast rolled graded oxide steel"}
+    - {label: D, md: "cold rolled grain ordinary steel"}
+  solution: |
+    **Idea used:** see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*. Cold rolling lines up the grains, so the steel magnetises easily (low loss, high permeability) along the rolling direction. The flux must therefore run along the length of each lamination.
+
+    **Answer: (A).**
+
+- key: em1-p-068
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    As the magnetising force on a piece of iron is increased from zero, its relative permeability
+  options:
+    - {label: A, md: "stays constant"}
+    - {label: B, md: "only falls"}
+    - {label: C, md: "first rises to a maximum and then falls", correct: true}
+    - {label: D, md: "only rises"}
+  solution: |
+    **Idea used:** $\mu_r = B/(\mu_0 H)$ along the B-H curve (see *B-H curve, saturation and hysteresis → μr is not constant*). At first the curve bends upward (domains swing easily), so $\mu_r$ rises; beyond the knee B hardly grows, so $\mu_r$ falls.
+
+    **Answer: (C).**
+
+- key: em1-p-069
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The current in a coil of inductance 0.5 H changes uniformly from 10 A to 2 A in 0.1 s. The average EMF induced in the coil is
+  options:
+    - {label: A, md: "4 V"}
+    - {label: B, md: "40 V", correct: true}
+    - {label: C, md: "80 V"}
+    - {label: D, md: "60 V"}
+  solution: |
+    **Idea used:** $e = L\,\Delta I/\Delta t$ (see *Induced EMF and inductance → Self-inductance*).
+
+    ```example Working
+    :::given $L = \given{0.5\ \text{H}}$, $I$: 10 → 2 A, $\Delta t = \given{0.1\ \text{s}}$
+    :::find average EMF
+    :::step Change in current.
+    $10 - 2 = 8\ \text{A}$
+    :::step Rate of change.
+    $8 \div 0.1 = 80\ \text{A/s}$
+    :::step Multiply by L.
+    $e = 0.5 \times 80 = 40\ \text{V}$
+    :::answer $\ans{40\ \text{V}}$
+    ```
+
+    Option C forgets L; option D uses 12 A (10 + 2).
+
+    **Answer: (B).**
+
+- key: em1-p-070
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A coil of 500 turns produces a flux of 2 mWb when it carries 4 A. Its self-inductance is
+  options:
+    - {label: A, md: "0.25 H", correct: true}
+    - {label: B, md: "4 H"}
+    - {label: C, md: "1 H"}
+    - {label: D, md: "0.025 H"}
+  solution: |
+    **Idea used:** $L = N\Phi/I$, flux linkage per ampere (see *Induced EMF and inductance → Self-inductance*).
+
+    ```example Working
+    :::given $N = \given{500}$, $\Phi = \given{2\ \text{mWb}}$, $I = \given{4\ \text{A}}$
+    :::find $L$
+    :::step Flux linkage.
+    $N\Phi = 500 \times 0.002 = 1\ \text{Wb-turn}$
+    :::step Divide by the current.
+    $L = 1 \div 4 = 0.25\ \text{H}$
+    :::answer $\ans{0.25\ \text{H}}$
+    ```
+
+    Option B multiplies by the current; C forgets to divide by it.
+
+    **Answer: (A).**
+
+- key: em1-p-071
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two coils are connected in series so that their fluxes aid. Their self-inductances are 0.3 H and 0.5 H and the mutual inductance is 0.2 H. The total inductance is
+  options:
+    - {label: A, md: "0.8 H"}
+    - {label: B, md: "1.0 H"}
+    - {label: C, md: "1.2 H", correct: true}
+    - {label: D, md: "0.4 H"}
+  solution: |
+    **Idea used:** series aiding: $L = L_1 + L_2 + 2M$; opposing: $L_1 + L_2 - 2M$ (see *Induced EMF and inductance → Mutual inductance*).
+
+    $0.3 + 0.5 + 2 \times 0.2 = 0.8 + 0.4 = 1.2$ H. Option D is the opposing connection; B adds M only once.
+
+    **Answer: (C).**
+
+- key: em1-p-072
+  topic: em1-induced-emf
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    When two coils are so placed that all the flux of one links the other, the coefficient of coupling is
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "0.5"}
+    - {label: C, md: "1", correct: true}
+    - {label: D, md: "more than 1"}
+  solution: |
+    **Idea used:** $k$ is the fraction of flux that links both coils, $0 \le k \le 1$ (see *Induced EMF and inductance → Mutual inductance*). All the flux linking means $k = 1$ (tight coupling); no flux linking means $k = 0$.
+
+    **Answer: (C).**
+
+- key: em1-p-073
+  topic: em1-force-energy
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The energy stored per cubic metre in an air gap where the flux density is 1 T is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
+  options:
+    - {label: A, md: '$4 \times 10^{5}$ J/m³', correct: true}
+    - {label: B, md: '$8 \times 10^{5}$ J/m³'}
+    - {label: C, md: '$4 \times 10^{-7}$ J/m³'}
+    - {label: D, md: "0.5 J/m³"}
+  solution: |
+    **Idea used:** energy density $w = B^2/(2\mu_0)$ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+
+    ```example Working
+    :::given $B = \given{1\ \text{T}}$
+    :::find energy per m³
+    :::step $1/\mu_0$.
+    $1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
+    :::step Times $B^2/2$.
+    $w = \tfrac{1^2}{2} \times 7.96 \times 10^{5} \approx 3.98 \times 10^{5}\ \text{J/m}^3$
+    :::answer $\ans{\approx 4 \times 10^{5}\ \text{J/m}^3}$
+    ```
+
+    Option B forgets the ½.
+
+    **Answer: (A).**
+
+- key: em1-p-074
+  topic: em1-force-energy
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A rectangular coil of 50 turns, 0.2 m long and 0.1 m wide, carries 2 A in a uniform field of 0.5 T. The plane of the coil is parallel to the field. The torque on the coil is
+  options:
+    - {label: A, md: "0.5 N·m"}
+    - {label: B, md: "1 N·m", correct: true}
+    - {label: C, md: "0.01 N·m"}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** $T = NBIA$ when the plane of the coil is parallel to the field (see *Force, torque and stored energy → Torque on a coil*).
+
+    ```example Working
+    :::given $N = \given{50}$, $A = \given{0.2 \times 0.1}$ m², $I = \given{2\ \text{A}}$, $B = \given{0.5\ \text{T}}$
+    :::find torque
+    :::step Area.
+    $A = 0.2 \times 0.1 = 0.02\ \text{m}^2$
+    :::step Multiply.
+    $N B I = 50 \times 0.5 \times 2 = 50$
+    $T = 50 \times 0.02 = 1\ \text{N·m}$
+    :::answer $\ans{1\ \text{N·m}}$
+    ```
+
+    Option A drops the factor 2 of the current; option D is the torque when the plane of the coil is **at right angles** to the field (no turning force there).
+
+    **Answer: (B).**
+
+- key: em1-p-075
+  topic: em1-force-energy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Two long parallel conductors carry currents in the same direction. They
+  options:
+    - {label: A, md: "attract each other", correct: true}
+    - {label: B, md: "repel each other"}
+    - {label: C, md: "have no force between them"}
+    - {label: D, md: "rotate about each other"}
+  solution: |
+    **Idea used:** each conductor lies in the field of the other; the force rule gives attraction for like currents and repulsion for unlike currents (see *Force, torque and stored energy → Force on a current-carrying conductor*). This is why the windings of a transformer feel large forces under short circuit.
+
+    **Answer: (A).**
+
+- key: em1-p-076
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The core of a transformer is laminated in order to reduce
+  options:
+    - {label: A, md: "hysteresis loss"}
+    - {label: B, md: "eddy current loss", correct: true}
+    - {label: C, md: "copper loss"}
+    - {label: D, md: "leakage flux"}
+  solution: |
+    **Idea used:** see *The transformer: principle and construction → Why the core is laminated*. Thin insulated sheets cut the long eddy-current paths, so $P_e \propto t^2$ falls. Hysteresis loss is reduced by the choice of material (silicon steel), not by laminating.
+
+    **Answer: (B).**
+
+- key: em1-p-077
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A stepped core is used in large core-type transformers mainly to
+  options:
+    - {label: A, md: "reduce the length of mean turn of the winding and so the copper used", correct: true}
+    - {label: B, md: "increase the leakage reactance"}
+    - {label: C, md: "make the core easier to earth"}
+    - {label: D, md: "increase the eddy current loss"}
+  solution: |
+    **Idea used:** see *The transformer: principle and construction → Stepped core*. Round coils fit a round-ish (stepped) core with less wasted space, so for the same core area the coil diameter and mean turn are smaller: less copper and less copper loss.
+
+    **Answer: (A).**
+
+- key: em1-p-078
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The Buchholz relay in a transformer is used to
+  options:
+    - {label: A, md: "absorb moisture from the air"}
+    - {label: B, md: "give a warning of, or trip for, internal faults (gas formed in the oil)", correct: true}
+    - {label: C, md: "control the cooling fans"}
+    - {label: D, md: "change the tap"}
+  solution: |
+    **Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). An internal fault heats and breaks down the oil; the gas collects in the Buchholz relay (in the pipe to the conservator) and operates its alarm or trip contacts.
+
+    **Answer: (B).**
+
+- key: em1-p-079
+  topic: em1-emf-equation
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 50 Hz transformer has a core of cross-section 200 cm² and a maximum flux density of 1 T. The EMF per turn is about
+  options:
+    - {label: A, md: "2.22 V"}
+    - {label: B, md: "4.44 V", correct: true}
+    - {label: C, md: "44.4 V"}
+    - {label: D, md: "6.28 V"}
+  solution: |
+    **Idea used:** EMF per turn $= 4.44 f B_m A$ (see *EMF equation of a transformer → Deriving the EMF equation*).
+
+    ```example Working
+    :::given $f = \given{50\ \text{Hz}}$, $A = \given{200\ \text{cm}^2}$, $B_m = \given{1\ \text{T}}$
+    :::find EMF per turn
+    :::step Area in m² and the flux.
+    $A = 200 \times 10^{-4} = 0.02\ \text{m}^2$
+    $\Phi_m = 1 \times 0.02 = 0.02\ \text{Wb}$
+    :::step EMF per turn. $\fx{E/N = 4.44 f \Phi_m}$
+    $4.44 \times 50 = 222$
+    $222 \times 0.02 = 4.44\ \text{V}$
+    :::answer $\ans{4.44\ \text{V per turn}}$
+    ```
+
+    Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
+
+    **Answer: (B).**
+
+- key: em1-p-080
+  topic: em1-emf-equation
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The no-load (magnetising) current of a transformer working near saturation is rich in the
+  options:
+    - {label: A, md: "second harmonic"}
+    - {label: B, md: "third harmonic", correct: true}
+    - {label: C, md: "DC component"}
+    - {label: D, md: "fourth harmonic"}
+  solution: |
+    **Idea used:** see *EMF equation of a transformer → Why the magnetising current is not a sine wave*. A sine-wave flux in saturating iron needs a peaky current, which is symmetrical in the two halves; so it has odd harmonics only, the third being the largest. (Inrush current, which is one-sided, is the one rich in the **second** harmonic.)
+
+    **Answer: (B).**
+
+- key: em1-p-081
+  topic: em1-core-losses
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In Steinmetz's formula for hysteresis loss, $P_h = \eta B_m^{\,x} f V$, the value of the exponent $x$ is usually taken as
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "1.6", correct: true}
+    - {label: C, md: "2"}
+    - {label: D, md: "3"}
+  solution: |
+    **Idea used:** see *Core losses: hysteresis and eddy current → Steinmetz's formula*. The Steinmetz exponent is about 1.6 (between 1.5 and 2.5 for modern steels). Eddy loss goes exactly as $B_m^2$.
+
+    **Answer: (B).**
+
+- key: em1-p-082
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The laminations of a transformer core are made half as thick (same total core, same supply). The eddy current loss becomes
+  options:
+    - {label: A, md: "half"}
+    - {label: B, md: "one-fourth", correct: true}
+    - {label: C, md: "double"}
+    - {label: D, md: "unchanged"}
+  solution: |
+    **Idea used:** $P_e \propto t^2$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). $t \to t/2$ gives $(1/2)^2 = 1/4$.
+
+    **Answer: (B).**
+
+- key: em1-p-083
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A transformer has a hysteresis loss of 200 W at its rated voltage and frequency. If the supply voltage is raised by 10 % at the same frequency, the hysteresis loss becomes about (Steinmetz exponent 2 for simple working)
+  options:
+    - {label: A, md: "220 W"}
+    - {label: B, md: "242 W", correct: true}
+    - {label: C, md: "200 W"}
+    - {label: D, md: "266 W"}
+  solution: |
+    **Idea used:** same $f$, so $B_m \propto V$; with exponent 2, $P_h \propto B_m^2 \propto V^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*).
+
+    ```example Working
+    :::given $P_h = \given{200\ \text{W}}$; V × 1.1, same f; exponent 2
+    :::find new $P_h$
+    :::step Ratio of $B_m$.
+    $B_m$ × 1.1
+    :::step Square it.
+    $1.1^2 = 1.21$
+    :::step New loss.
+    $200 \times 1.21 = 242\ \text{W}$
+    :::answer $\ans{242\ \text{W}}$
+    ```
+
+    Option A takes the loss as going simply with V. (With the true exponent 1.6, the answer would be about 233 W; the nearest option is still 242 W.)
+
+    **Answer: (B).**
+
+- key: em1-p-084
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 10 kVA, 2000/200 V single-phase transformer (taken as ideal) is fully loaded. Its rated primary and secondary currents are
+  options:
+    - {label: A, md: "5 A and 50 A", correct: true}
+    - {label: B, md: "50 A and 5 A"}
+    - {label: C, md: "0.5 A and 5 A"}
+    - {label: D, md: "5 A and 5 A"}
+  solution: |
+    **Idea used:** $I = S/V$ on each side (see *The ideal transformer → Load impedance from the rating*).
+
+    ```example Working
+    :::given $S = \given{10\ \text{kVA}}$, $V_1 = \given{2000\ \text{V}}$, $V_2 = \given{200\ \text{V}}$
+    :::find $I_1$, $I_2$
+    :::step Primary.
+    $I_1 = 10\,000 \div 2000 = 5\ \text{A}$
+    :::step Secondary.
+    $I_2 = 10\,000 \div 200 = 50\ \text{A}$
+    :::answer $\ans{I_1 = 5\ \text{A},\ I_2 = 50\ \text{A}}$
+    ```
+
+    **Check:** $I_1/I_2 = 1/10 = V_2/V_1$ ✓.
+
+    **Answer: (A).**
+
+- key: em1-p-085
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a transformer, the dot convention is used to show
+  options:
+    - {label: A, md: "the earthing points of the windings"}
+    - {label: B, md: "the winding ends that have the same polarity at the same instant", correct: true}
+    - {label: C, md: "the number of turns"}
+    - {label: D, md: "the tap positions"}
+  solution: |
+    **Idea used:** see *The ideal transformer → Polarity and the dot convention*. Dotted ends go positive together; this matters when transformers are put in parallel or windings are joined in series.
+
+    **Answer: (B).**
+
+- key: em1-p-086
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A resistance of 1000 Ω connected on the HV side of an ideal 1000/100 V transformer is referred to the LV side. Its value on the LV side is
+  options:
+    - {label: A, md: "100 Ω"}
+    - {label: B, md: "10 Ω", correct: true}
+    - {label: C, md: "1 Ω"}
+    - {label: D, md: "10 000 Ω"}
+  solution: |
+    **Idea used:** going from the HV side to the LV side divides by $a^2$ (see *The ideal transformer → Referring an impedance to the other side*).
+
+    $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $a$ only; D multiplies (the wrong way).
+
+    **Answer: (B).**

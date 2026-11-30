@@ -4,6 +4,13 @@ Every file the owner dumps (Google Drive `dump` / repo `dump/`), and whether it 
 
 | Dumped | File | What it is | Status |
 |---|---|---|---|
+| 28 Nov 2026 | GATE-Electrical-Engineering-1992/1993/1994.pdf, EE-1995.pdf, GATE_1996_..._QUESTION_PAPER_....pdf, EE-1997.pdf ... EE-2006.pdf | GATE EE question papers 1992-2006 (15 years; 1992-94, 1996, 1997, 2006 are scans) | Copied to the workspace and read into text (OCR for the scans), 30 Nov 2026; used chapter by chapter from now on (old GATE questions so far came from examside.com lists) |
+| 27 Nov 2026 | 1429purl_ec-gate_pyq_1987-1994.pdf | GATE EC papers 1987-1994 (83 pages, scan) | Read into text (OCR), 30 Nov 2026; for Signals, Control, Analog & Digital |
+| 28 Nov 2026 | EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf, EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf | APSC Junior Manager (Electrical) 2023 papers, APGCL and AEGCL | Read into text (OCR), 30 Nov 2026; to be used as "Asked before" APSC sources chapter by chapter |
+| 28 Nov 2026 | Elect_Engg_AE_PHE_28_2023_14062024.pdf, JE_PHE_Elec_QP_27_2025.pdf, UTO_Elect_Engg_Question_Paper_29_2025.pdf, GS&EI_ElectEngg_14_2024_16012025.pdf, Forest_Ranger_Elec_Engg_QP_22_2025.pdf | Other APSC electrical papers (AE PHE 2023, JE PHE 2025, UTO 2025, GS&EI 2024, Forest Ranger 2025) | Read into text (OCR where needed), 30 Nov 2026; used chapter by chapter as APSC sources |
+| 28 Nov 2026 | Asst_Manager_APGCL_GS_11_2023.pdf, Asst_Mana_APDCL_GS_06_2023.pdf, AM_AEGCL_GS_13_2023.pdf, Asst_Mana_HR_GS_APDCL_07_2023.pdf | APSC General Studies papers 2023 (APGCL, APDCL, AEGCL, APDCL HR) | Read into text, 30 Nov 2026; for Paper II (GS), not covered yet (TODO.md) |
+| 28 Nov 2026 | syll_28-2023_AE_ELECTRICAL.pdf, syll_28-2023_AE_GS.pdf, APGCL_JM_Elec_Engg_Syllabus_10_2026.pdf, EE_GATE2027_Syllabus.pdf | Syllabi: APSC AE (PHE) 2023 Electrical and GS, APGCL Junior Manager 2026, GATE EE 2027 | Read, 30 Nov 2026; for checking the Syllabus tab |
+| 28 Nov 2026 | APGCL_AM_Elec_Engg_Syllabus (1).pdf, APGCL_AM_GS_Syllabus (1).pdf | Same size as the files already listed | Duplicates; nothing to do |
 | 26 Nov 2026 | APGCL_AM_Elec_Engg_Syllabus.pdf | APSC No.8 PSC/CON/Exam-13/2026-2027: APGCL AM Paper I (Electrical) syllabus, Sections 1-9 | Done: Syllabus tab (`content/syllabus/apgcl-am-2026.yml`) |
 | 26 Nov 2026 | APGCL_AM_GS_Syllabus.pdf | APSC No.25PSC/CON/Exam-13/2026-2027: APGCL AM Paper II (GS & General English) syllabus | Noted in TODO.md; not covered yet |
 | 24 Nov 2026 | Asst_Manager_APGCL_ELECTRICAL_11_2023.pdf | APGCL 2023 paper (100 Q) | Tagged to subjects; 14 Q written so far (chapter by chapter); source of each Q traced (`content/analysis/`) |
@@ -17,6 +24,6 @@ Every file the owner dumps (Google Drive `dump` / repo `dump/`), and whether it 
 
 | Needed | Why | Status |
 |---|---|---|
-| GATE EE papers 1991-2006 (with figures and answer keys) | 43 APGCL 2023 questions are word-for-word from these years (Analysis 1-to-1) | Not dumped; only examside.com question lists used so far |
+| GATE EE 1991 paper, and answer keys for 1992-2006 | 1992-2006 papers were dumped on 28 Nov 2026; 1991 and the official keys are still missing | Not dumped |
 | APSC 2023 answer keys (APGCL, APDCL, AEGCL) | Mark those questions as official | Not dumped (see TODO.md) |
-| GATE EC papers (any years; 2002-2017 matter most) | Second source after GATE EE: 10 APSC 2023 questions (docs/pyq-plan.md) | Not dumped; optional |
+| GATE EC papers 2002-2017 | Second source after GATE EE: 10 APSC 2023 questions (docs/pyq-plan.md) | Only 1987-1994 dumped (28 Nov 2026); optional |

@@ -1,0 +1,1164 @@
+# Our own APSC-style questions for the Chapter 1 FRESH and MIXED mocks: one or more per concept of the chapter.
+# 4-option MCQs, hand-workable numbers, APDCL/AEGCL style (one-line facts and short textbook numericals). Shown only inside mock tests.
+
+- key: em1-p-001
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The SI unit of magnetic flux is
+  options:
+    - {label: A, md: "tesla"}
+    - {label: B, md: "weber", correct: true}
+    - {label: C, md: "henry"}
+    - {label: D, md: "ampere-turn"}
+  solution: |
+    **Idea used:** see *Magnetic field, flux and permeability → Magnetic flux*. Flux is in weber; flux **density** is in tesla (Wb/m²); inductance in henry; MMF in ampere-turn.
+
+    **Answer: (B).**
+
+- key: em1-p-002
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    One tesla is equal to
+  options:
+    - {label: A, md: "1 Wb/m"}
+    - {label: B, md: "1 Wb/m²", correct: true}
+    - {label: C, md: "1 A/m"}
+    - {label: D, md: "1 H/m"}
+  solution: |
+    **Idea used:** $B = \Phi/A$ (see *Magnetic field, flux and permeability → Flux density*). Flux (Wb) per area (m²): 1 T = 1 Wb/m². A/m is the unit of H; H/m of permeability.
+
+    **Answer: (B).**
+
+- key: em1-p-003
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A flux of 2.4 mWb passes through a core of cross-section 20 cm². The flux density in the core is
+  options:
+    - {label: A, md: "0.12 T"}
+    - {label: B, md: "1.2 T", correct: true}
+    - {label: C, md: "12 T"}
+    - {label: D, md: "0.012 T"}
+  solution: |
+    **Idea used:** $B = \Phi/A$, with areas changed to m² (see *Magnetic field, flux and permeability → Worked example 1*).
+
+    ```example Working
+    :::given $\Phi = \given{2.4\ \text{mWb}}$, $A = \given{20\ \text{cm}^2}$
+    :::find $B$
+    :::step SI units.
+    $\Phi = 2.4 \times 10^{-3}\ \text{Wb}$
+    $A = 20 \times 10^{-4} = 2 \times 10^{-3}\ \text{m}^2$
+    :::step Divide.
+    $B = (2.4 \times 10^{-3}) \div (2 \times 10^{-3}) = 1.2\ \text{T}$
+    :::answer $\ans{1.2\ \text{T}}$
+    ```
+
+    Options A, C and D come from slipping a power of 10 while changing cm² to m² (1 cm² = $10^{-4}$ m²). Check: 1.2 T is a normal value for an iron core.
+
+    **Answer: (B).**
+
+- key: em1-p-004
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A coil of 250 turns carrying 2 A is wound uniformly on a ring of mean length 50 cm. The magnetising force in the ring is
+  options:
+    - {label: A, md: "250 A/m"}
+    - {label: B, md: "500 A/m"}
+    - {label: C, md: "1000 A/m", correct: true}
+    - {label: D, md: "10 A/m"}
+  solution: |
+    **Idea used:** $H = NI/l$ (see *Magnetic field, flux and permeability → Magnetising force*).
+
+    ```example Working
+    :::given $N = \given{250}$, $I = \given{2\ \text{A}}$, $l = \given{50\ \text{cm}}$
+    :::find $H$
+    :::step Ampere-turns.
+    $NI = 250 \times 2 = 500\ \text{AT}$
+    :::step Divide by the length in metres.
+    $l = 0.5\ \text{m}$
+    $H = 500 \div 0.5 = 1000\ \text{A/m}$
+    :::answer $\ans{1000\ \text{A/m}}$
+    ```
+
+    Option D divides by 50 (cm left as cm); B forgets to divide by the length.
+
+    **Answer: (C).**
+
+- key: em1-p-005
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The permeability of free space $\mu_0$ is
+  options:
+    - {label: A, md: '$4\pi \times 10^{-7}$ H/m', correct: true}
+    - {label: B, md: '$8.854 \times 10^{-12}$ F/m'}
+    - {label: C, md: '$4\pi \times 10^{7}$ H/m'}
+    - {label: D, md: "1 H/m"}
+  solution: |
+    **Idea used:** see *Magnetic field, flux and permeability → Permeability*. $\mu_0 = 4\pi \times 10^{-7}$ H/m. Option B is the permittivity of free space $\varepsilon_0$ (an electric quantity). For air, the **relative** permeability is 1, not the permeability.
+
+    **Answer: (A).**
+
+- key: em1-p-006
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A material whose relative permeability is slightly less than 1 and whose susceptibility is small and negative is
+  options:
+    - {label: A, md: "ferromagnetic"}
+    - {label: B, md: "paramagnetic"}
+    - {label: C, md: "diamagnetic", correct: true}
+    - {label: D, md: "ferrimagnetic"}
+  solution: |
+    **Idea used:** kinds of magnetic materials (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Diamagnetic: $\mu_r$ just below 1, χ small and negative (copper, bismuth). Paramagnetic: just above 1, χ small and positive (aluminium).
+
+    **Answer: (C).**
+
+- key: em1-p-007
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following is a ferromagnetic material?
+  options:
+    - {label: A, md: "Copper"}
+    - {label: B, md: "Aluminium"}
+    - {label: C, md: "Nickel", correct: true}
+    - {label: D, md: "Bismuth"}
+  solution: |
+    **Idea used:** ferromagnetism is found almost only in iron, nickel and cobalt and their alloys (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Copper and bismuth are diamagnetic; aluminium is paramagnetic.
+
+    **Answer: (C).**
+
+- key: em1-p-008
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    When a ferromagnetic material is heated above its Curie temperature, it becomes
+  options:
+    - {label: A, md: "diamagnetic"}
+    - {label: B, md: "paramagnetic", correct: true}
+    - {label: C, md: "more strongly ferromagnetic"}
+    - {label: D, md: "a superconductor"}
+  solution: |
+    **Idea used:** Curie temperature (see *B-H curve, saturation and hysteresis → Curie temperature*). Above it the domains break up and the material behaves as a paramagnetic one ($\mu_r$ just above 1).
+
+    **Answer: (B).**
+
+- key: em1-p-009
+  topic: em1-magnetic-field
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Ferrite cores are preferred for high-frequency transformers mainly because ferrites have
+  options:
+    - {label: A, md: "very high saturation flux density"}
+    - {label: B, md: "very high electrical resistivity", correct: true}
+    - {label: C, md: "very low permeability"}
+    - {label: D, md: "very low Curie temperature"}
+  solution: |
+    **Idea used:** ferrites are ceramics with very high resistivity, so eddy currents (which grow as $f^2$) stay tiny (see *B-H curve, saturation and hysteresis → Ferrites*). Their saturation flux density is actually **lower** than iron's.
+
+    **Answer: (B).**
+
+- key: em1-p-010
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the analogy between electric and magnetic circuits, reluctance corresponds to
+  options:
+    - {label: A, md: "current"}
+    - {label: B, md: "EMF"}
+    - {label: C, md: "resistance", correct: true}
+    - {label: D, md: "conductance"}
+  solution: |
+    **Idea used:** the analogy table (see *The magnetic circuit and reluctance → The idea*). MMF ↔ EMF, flux ↔ current, reluctance ↔ resistance, permeance ↔ conductance.
+
+    **Answer: (C).**
+
+- key: em1-p-011
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The unit of reluctance is
+  options:
+    - {label: A, md: "weber per ampere-turn"}
+    - {label: B, md: "ampere-turn per weber", correct: true}
+    - {label: C, md: "henry"}
+    - {label: D, md: "tesla per metre"}
+  solution: |
+    **Idea used:** $S = F/\Phi$ (MMF ÷ flux), so AT/Wb (see *The magnetic circuit and reluctance → Reluctance*). Wb/AT is the unit of **permeance**, the inverse of reluctance. (AT/Wb is also equal to 1/H, not H.)
+
+    **Answer: (B).**
+
+- key: em1-p-012
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An iron core has a mean length of 50 cm, a cross-section of 10 cm² and a relative permeability of 1000. Its reluctance is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
+  options:
+    - {label: A, md: '$4 \times 10^{3}$ AT/Wb'}
+    - {label: B, md: '$4 \times 10^{5}$ AT/Wb', correct: true}
+    - {label: C, md: '$4 \times 10^{7}$ AT/Wb'}
+    - {label: D, md: '$4 \times 10^{8}$ AT/Wb'}
+  solution: |
+    **Idea used:** $S = l/(\mu_0 \mu_r A)$ (see *The magnetic circuit and reluctance → Worked example 1*).
+
+    ```example Working
+    :::given $l = \given{0.5\ \text{m}}$, $A = \given{10\ \text{cm}^2} = 10^{-3}\ \text{m}^2$, $\mu_r = \given{1000}$
+    :::find $S$
+    :::step Bottom of the formula.
+    $\mu_0 \mu_r = 4\pi \times 10^{-7} \times 10^{3} = 4\pi \times 10^{-4} \approx 12.57 \times 10^{-4}$
+    $\mu_0 \mu_r A = 12.57 \times 10^{-4} \times 10^{-3} = 12.57 \times 10^{-7}$
+    :::step Divide.
+    $S = 0.5 \div (12.57 \times 10^{-7})$
+    $0.5 \div 12.57 = 0.0398$
+    $S = 0.0398 \times 10^{7} \approx 4 \times 10^{5}\ \text{AT/Wb}$
+    :::answer $\ans{\approx 4 \times 10^{5}\ \text{AT/Wb}}$
+    ```
+
+    **Answer: (B).**
+
+- key: em1-p-013
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A magnetic circuit has a reluctance of $5 \times 10^{5}$ AT/Wb. The MMF needed to set up a flux of 2 mWb in it is
+  options:
+    - {label: A, md: "250 AT"}
+    - {label: B, md: "1000 AT", correct: true}
+    - {label: C, md: "2500 AT"}
+    - {label: D, md: "10 000 AT"}
+  solution: |
+    **Idea used:** $F = \Phi S$, the magnetic Ohm's law (see *The magnetic circuit and reluctance → Reluctance*).
+
+    $F = 2 \times 10^{-3} \times 5 \times 10^{5} = 10 \times 10^{2} = 1000$ AT.
+
+    **Answer: (B).**
+
+- key: em1-p-014
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A flux density of 1 T is to be set up across an air gap 2 mm long (ideal iron, no fringing). The MMF needed for the gap is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
+  options:
+    - {label: A, md: "160 AT"}
+    - {label: B, md: "800 AT"}
+    - {label: C, md: "1600 AT", correct: true}
+    - {label: D, md: "16 000 AT"}
+  solution: |
+    **Idea used:** with ideal iron only the gap counts: $NI = B l_g/\mu_0$ (see *The magnetic circuit and reluctance → The air gap needs most of the MMF*).
+
+    ```example Working
+    :::given $B = \given{1\ \text{T}}$, $l_g = \given{2\ \text{mm}} = 2 \times 10^{-3}\ \text{m}$
+    :::find MMF for the gap
+    :::step H in the gap. $\fx{H = B/\mu_0}$
+    $1/\mu_0 = 1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
+    $H \approx 7.96 \times 10^{5}\ \text{A/m}$
+    :::step MMF. $\fx{F = H l_g}$
+    $F = 7.96 \times 10^{5} \times 2 \times 10^{-3}$
+    $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
+    :::answer $\ans{\approx 1600\ \text{AT}}$
+    ```
+
+    **Remember:** $1/\mu_0 \approx 8 \times 10^{5}$; so each millimetre of air at 1 T needs about 800 AT.
+
+    **Answer: (C).**
+
+- key: em1-p-015
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Leakage flux cannot be avoided in a magnetic circuit because
+  options:
+    - {label: A, md: "iron has a very high permeability"}
+    - {label: B, md: "there is no perfect magnetic insulator", correct: true}
+    - {label: C, md: "flux always follows the longest path"}
+    - {label: D, md: "the MMF is always too small"}
+  solution: |
+    **Idea used:** even air carries flux ($\mu_r = 1$, not 0), so some flux always closes through the surroundings (see *The magnetic circuit and reluctance → Leakage and fringing*).
+
+    **Answer: (B).**
+
+- key: em1-p-016
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The effect of fringing at an air gap is to
+  options:
+    - {label: A, md: "increase the effective area of the gap and so reduce the gap flux density", correct: true}
+    - {label: B, md: "reduce the effective area of the gap and so increase the gap flux density"}
+    - {label: C, md: "increase the length of the gap"}
+    - {label: D, md: "increase the reluctance of the gap"}
+  solution: |
+    **Idea used:** flux bulges outwards at a gap (see *The magnetic circuit and reluctance → Leakage and fringing*). A wider effective area means a lower flux density and a slightly **lower** gap reluctance.
+
+    **Answer: (A).**
+
+- key: em1-p-017
+  topic: em1-magnetic-circuit
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a magnetic circuit with two parts in series (iron and an air gap), the
+  options:
+    - {label: A, md: "flux in both parts is the same and the reluctances add", correct: true}
+    - {label: B, md: "MMF across both parts is the same and the fluxes add"}
+    - {label: C, md: "flux density is always the same in both parts"}
+    - {label: D, md: "total reluctance is less than the smaller one"}
+  solution: |
+    **Idea used:** series magnetic circuit (see *The magnetic circuit and reluctance → Series magnetic circuit*). Same flux through each part (like the same current in series resistors); reluctances add. The flux density is equal only if the areas are equal.
+
+    **Answer: (A).**
+
+- key: em1-p-018
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The flux density remaining in a magnetic material after the magnetising force is reduced to zero is called
+  options:
+    - {label: A, md: "coercive force"}
+    - {label: B, md: "residual flux density (retentivity)", correct: true}
+    - {label: C, md: "saturation flux density"}
+    - {label: D, md: "permeance"}
+  solution: |
+    **Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Left-over B at H = 0 is the residual flux density (remanence, retentivity). The reverse H needed to remove it is the coercive force.
+
+    **Answer: (B).**
+
+- key: em1-p-019
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The area of the hysteresis loop of a material represents
+  options:
+    - {label: A, md: "the permeability of the material"}
+    - {label: B, md: "the energy lost per unit volume per cycle of magnetisation", correct: true}
+    - {label: C, md: "the residual flux density"}
+    - {label: D, md: "the eddy current loss"}
+  solution: |
+    **Idea used:** loop area on B-H axes = J/m³ per cycle (see *B-H curve, saturation and hysteresis* and *Core losses: hysteresis and eddy current → 1. Hysteresis loss*).
+
+    **Answer: (B).**
+
+- key: em1-p-020
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A material with a narrow hysteresis loop, low coercivity and high permeability is best suited for
+  options:
+    - {label: A, md: "permanent magnets"}
+    - {label: B, md: "transformer cores", correct: true}
+    - {label: C, md: "magnetic shielding of DC fields only"}
+    - {label: D, md: "electrical insulation"}
+  solution: |
+    **Idea used:** soft magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). A narrow loop means low hysteresis loss when magnetised 50 times a second: ideal for cores. Permanent magnets need the opposite (broad loop).
+
+    **Answer: (B).**
+
+- key: em1-p-021
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of the following is a hard magnetic material?
+  options:
+    - {label: A, md: "Silicon steel"}
+    - {label: B, md: "Soft iron"}
+    - {label: C, md: "Alnico", correct: true}
+    - {label: D, md: "Permalloy"}
+  solution: |
+    **Idea used:** examples of hard materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). Alnico (aluminium-nickel-cobalt alloy) makes permanent magnets. The others are soft core materials.
+
+    **Answer: (C).**
+
+- key: em1-p-022
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Silicon is added to the steel used for transformer cores mainly to
+  options:
+    - {label: A, md: "increase its mechanical strength"}
+    - {label: B, md: "reduce hysteresis loss and increase resistivity", correct: true}
+    - {label: C, md: "increase its saturation flux density"}
+    - {label: D, md: "make it easier to bend"}
+  solution: |
+    **Idea used:** silicon steel (see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*). About 3 to 4 % silicon narrows the loop (less hysteresis loss) and raises resistivity (less eddy loss). It makes the steel more **brittle**, not easier to bend.
+
+    **Answer: (B).**
+
+- key: em1-p-023
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 50 Hz transformer hums mainly at a frequency of
+  options:
+    - {label: A, md: "25 Hz"}
+    - {label: B, md: "50 Hz"}
+    - {label: C, md: "100 Hz", correct: true}
+    - {label: D, md: "150 Hz"}
+  solution: |
+    **Idea used:** magnetostriction (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*). The core stretches once in the positive and once in the negative half of each cycle (the change of length does not depend on the direction of B), so it vibrates at twice the supply frequency.
+
+    **Answer: (C).**
+
+- key: em1-p-024
+  topic: em1-bh-hysteresis
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Beyond the knee of its B-H curve, a piece of iron
+  options:
+    - {label: A, md: "needs a much larger increase in H for a small increase in B", correct: true}
+    - {label: B, md: "has a higher relative permeability than before the knee"}
+    - {label: C, md: "behaves like a diamagnetic material"}
+    - {label: D, md: "loses all its flux"}
+  solution: |
+    **Idea used:** saturation (see *B-H curve, saturation and hysteresis → The B-H curve*). Most domains are already lined up, so extra H gives little extra B; the relative permeability **falls**.
+
+    **Answer: (A).**
+
+- key: em1-p-025
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The flux linking a coil of 200 turns changes uniformly from 5 mWb to 1 mWb in 0.04 s. The average EMF induced is
+  options:
+    - {label: A, md: "5 V"}
+    - {label: B, md: "10 V"}
+    - {label: C, md: "20 V", correct: true}
+    - {label: D, md: "40 V"}
+  solution: |
+    **Idea used:** $e = N\,\Delta\Phi/\Delta t$ (see *Induced EMF and inductance → Worked example 1*).
+
+    ```example Working
+    :::given $N = \given{200}$, $\Phi$: 5 → 1 mWb, $\Delta t = \given{0.04\ \text{s}}$
+    :::find average EMF
+    :::step Change in flux.
+    $5 - 1 = 4\ \text{mWb} = 0.004\ \text{Wb}$
+    :::step Rate of change.
+    $0.004 \div 0.04 = 0.1\ \text{Wb/s}$
+    :::step Multiply by N.
+    $200 \times 0.1 = 20\ \text{V}$
+    :::answer $\ans{20\ \text{V}}$
+    ```
+
+    **Answer: (C).**
+
+- key: em1-p-026
+  topic: em1-induced-emf
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Lenz's law is a consequence of the law of conservation of
+  options:
+    - {label: A, md: "charge"}
+    - {label: B, md: "momentum"}
+    - {label: C, md: "energy", correct: true}
+    - {label: D, md: "mass"}
+  solution: |
+    **Idea used:** the induced EMF opposes the change; if it helped, energy would be created from nothing (see *Induced EMF and inductance → Faraday's laws and Lenz's law*).
+
+    **Answer: (C).**
+
+- key: em1-p-027
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A conductor 0.4 m long moves at 25 m/s at right angles to a uniform field of 0.5 T. The EMF induced in it is
+  options:
+    - {label: A, md: "2.5 V"}
+    - {label: B, md: "5 V", correct: true}
+    - {label: C, md: "10 V"}
+    - {label: D, md: "50 V"}
+  solution: |
+    **Idea used:** $e = Blv$ (see *Induced EMF and inductance → Dynamically induced EMF*).
+
+    $e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
+
+    **Answer: (B).**
+
+- key: em1-p-028
+  topic: em1-induced-emf
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The direction of the EMF induced in the conductors of a generator is given by
+  options:
+    - {label: A, md: "Fleming's left-hand rule"}
+    - {label: B, md: "Fleming's right-hand rule", correct: true}
+    - {label: C, md: "the right-hand grip rule"}
+    - {label: D, md: "Coulomb's law"}
+  solution: |
+    **Idea used:** right hand for generators, left hand for motors (see *Induced EMF and inductance → Dynamically induced EMF* and *Force, torque and stored energy*). The grip rule gives the direction of the field of a coil.
+
+    **Answer: (B).**
+
+- key: em1-p-029
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The number of turns of a coil on a given iron core (working in its linear range) is doubled. Its self-inductance becomes
+  options:
+    - {label: A, md: "half"}
+    - {label: B, md: "double"}
+    - {label: C, md: "four times", correct: true}
+    - {label: D, md: "unchanged"}
+  solution: |
+    **Idea used:** $L = N^2/S$ (see *Induced EMF and inductance → Inductance from the magnetic circuit*). Same core, same $S$; $N \to 2N$ gives $L \to 4L$.
+
+    **Answer: (C).**
+
+- key: em1-p-030
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A coil of inductance 0.2 H carries a current of 5 A. The energy stored in its magnetic field is
+  options:
+    - {label: A, md: "0.5 J"}
+    - {label: B, md: "1 J"}
+    - {label: C, md: "2.5 J", correct: true}
+    - {label: D, md: "5 J"}
+  solution: |
+    **Idea used:** $W = \tfrac12 LI^2$ (see *Induced EMF and inductance → Energy stored in an inductor*).
+
+    $W = 0.5 \times 0.2 \times 5^2 = 0.1 \times 25 = 2.5$ J. Option D forgets the ½.
+
+    **Answer: (C).**
+
+- key: em1-p-031
+  topic: em1-induced-emf
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two coils have self-inductances of 0.4 H and 0.9 H and a coefficient of coupling of 0.5. Their mutual inductance is
+  options:
+    - {label: A, md: "0.3 H", correct: true}
+    - {label: B, md: "0.6 H"}
+    - {label: C, md: "0.18 H"}
+    - {label: D, md: "0.65 H"}
+  solution: |
+    **Idea used:** $M = k\sqrt{L_1 L_2}$ (see *Induced EMF and inductance → Mutual inductance*).
+
+    ```example Working
+    :::given $L_1 = \given{0.4\ \text{H}}$, $L_2 = \given{0.9\ \text{H}}$, $k = \given{0.5}$
+    :::find $M$
+    :::step Product of the self-inductances.
+    $0.4 \times 0.9 = 0.36$
+    :::step Square root.
+    $\sqrt{0.36} = 0.6$
+    :::step Multiply by k.
+    $M = 0.5 \times 0.6 = 0.3\ \text{H}$
+    :::answer $\ans{0.3\ \text{H}}$
+    ```
+
+    Option B is the value for $k = 1$.
+
+    **Answer: (A).**
+
+- key: em1-p-032
+  topic: em1-induced-emf
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The EMF induced in the secondary of a transformer is an example of
+  options:
+    - {label: A, md: "dynamically induced EMF"}
+    - {label: B, md: "statically (mutually) induced EMF", correct: true}
+    - {label: C, md: "thermo-electric EMF"}
+    - {label: D, md: "motional EMF"}
+  solution: |
+    **Idea used:** in a transformer nothing moves; the flux changes because the primary current alternates. The EMF in the other coil is mutually induced, a kind of statically induced EMF (see *Induced EMF and inductance → Two ways to change the flux linkage*).
+
+    **Answer: (B).**
+
+- key: em1-p-033
+  topic: em1-force-energy
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A conductor 0.5 m long carrying 40 A lies at right angles to a field of 0.8 T. The force on it is
+  options:
+    - {label: A, md: "8 N"}
+    - {label: B, md: "16 N", correct: true}
+    - {label: C, md: "32 N"}
+    - {label: D, md: "64 N"}
+  solution: |
+    **Idea used:** $F = BIl$ at right angles (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+
+    $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
+
+    **Answer: (B).**
+
+- key: em1-p-034
+  topic: em1-force-energy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fleming's left-hand rule is used to find the
+  options:
+    - {label: A, md: "direction of induced EMF in a generator"}
+    - {label: B, md: "direction of force on a current-carrying conductor in a magnetic field", correct: true}
+    - {label: C, md: "direction of the magnetic field of a straight wire"}
+    - {label: D, md: "polarity of a transformer winding"}
+  solution: |
+    **Idea used:** left hand for motors: field, current → force (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+
+    **Answer: (B).**
+
+- key: em1-p-035
+  topic: em1-force-energy
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The flux density across the air gap of an electromagnet is raised from 0.5 T to 1 T (same pole area). The pull on the armature becomes
+  options:
+    - {label: A, md: "unchanged"}
+    - {label: B, md: "two times"}
+    - {label: C, md: "four times", correct: true}
+    - {label: D, md: "half"}
+  solution: |
+    **Idea used:** $F = B^2A/(2\mu_0)$, so $F \propto B^2$ (see *Force, torque and stored energy → The pull of an electromagnet*). Double B → $2^2 = 4$ times the force.
+
+    **Answer: (C).**
+
+- key: em1-p-036
+  topic: em1-force-energy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In a machine with an iron core and an air gap, most of the energy stored in the magnetic field is in the
+  options:
+    - {label: A, md: "iron core"}
+    - {label: B, md: "air gap", correct: true}
+    - {label: C, md: "copper windings"}
+    - {label: D, md: "insulation"}
+  solution: |
+    **Idea used:** energy density $B^2/(2\mu)$; air has $\mu$ thousands of times smaller than iron, so for the same B it stores thousands of times more energy per m³ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+
+    **Answer: (B).**
+
+- key: em1-p-037
+  topic: em1-force-energy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The torque developed between the stator field and the rotor field of a machine is maximum when the angle between the two fields is
+  options:
+    - {label: A, md: "0°"}
+    - {label: B, md: "45°"}
+    - {label: C, md: "90°", correct: true}
+    - {label: D, md: "180°"}
+  solution: |
+    **Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*). $\sin\delta$ is largest (1) at 90°; at 0° and 180° the torque is zero.
+
+    **Answer: (C).**
+
+- key: em1-p-038
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the primary of a transformer is connected to a DC supply of its rated voltage,
+  options:
+    - {label: A, md: "the secondary gives a DC voltage in the turns ratio"}
+    - {label: B, md: "the transformer works normally"}
+    - {label: C, md: "a large current flows and the primary may burn out", correct: true}
+    - {label: D, md: "the core loss becomes very high"}
+  solution: |
+    **Idea used:** a steady flux induces no back EMF; only the small winding resistance limits the current (see *The transformer: principle and construction → How it works*).
+
+    **Answer: (C).**
+
+- key: em1-p-039
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A transformer transfers electrical power from one circuit to another
+  options:
+    - {label: A, md: "with a change of frequency"}
+    - {label: B, md: "without a change of frequency", correct: true}
+    - {label: C, md: "only at unity power factor"}
+    - {label: D, md: "through an electrical connection between the windings"}
+  solution: |
+    **Idea used:** definition of a transformer (see *The transformer: principle and construction*). Same flux, same frequency; the windings are linked only magnetically.
+
+    **Answer: (B).**
+
+- key: em1-p-040
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a core-type transformer, the low-voltage winding is placed next to the core because
+  options:
+    - {label: A, md: "it carries a smaller current"}
+    - {label: B, md: "it needs less insulation from the earthed core", correct: true}
+    - {label: C, md: "it has more turns"}
+    - {label: D, md: "it produces the main flux"}
+  solution: |
+    **Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). The core is earthed; the LV winding needs the least insulation from it. (The LV winding actually carries the **larger** current.)
+
+    **Answer: (B).**
+
+- key: em1-p-041
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a shell-type transformer,
+  options:
+    - {label: A, md: "the windings surround the core"}
+    - {label: B, md: "the core surrounds the windings", correct: true}
+    - {label: C, md: "there is no central limb"}
+    - {label: D, md: "the leakage flux is more than in a core type"}
+  solution: |
+    **Idea used:** core type vs shell type (see *The transformer: principle and construction → Core-type and shell-type transformers*). Shell type: both windings on the central limb, enclosed by the core; less leakage.
+
+    **Answer: (B).**
+
+- key: em1-p-042
+  topic: em1-transformer-principle
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The silica gel in the breather of a transformer is used to
+  options:
+    - {label: A, md: "cool the oil"}
+    - {label: B, md: "absorb moisture from the air entering the conservator", correct: true}
+    - {label: C, md: "detect internal faults"}
+    - {label: D, md: "reduce the hum"}
+  solution: |
+    **Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). Moist air would spoil the insulating strength of the oil; silica gel dries it. Internal faults are sensed by the Buchholz relay.
+
+    **Answer: (B).**
+
+- key: em1-p-043
+  topic: em1-emf-equation
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The maximum flux in the core of a 50 Hz transformer is 4 mWb. The rms EMF induced in a winding of 500 turns is
+  options:
+    - {label: A, md: "222 V"}
+    - {label: B, md: "444 V", correct: true}
+    - {label: C, md: "314 V"}
+    - {label: D, md: "628 V"}
+  solution: |
+    **Idea used:** $E = 4.44 f N \Phi_m$ (see *EMF equation of a transformer*).
+
+    ```example Working
+    :::given $\Phi_m = \given{4\ \text{mWb}}$, $N = \given{500}$, $f = \given{50\ \text{Hz}}$
+    :::find rms EMF
+    :::step $f \times N \times \Phi_m$.
+    $50 \times 500 = 25\,000$
+    $25\,000 \times 0.004 = 100$
+    :::step Multiply by 4.44.
+    $E = 4.44 \times 100 = 444\ \text{V}$
+    :::answer $\ans{444\ \text{V}}$
+    ```
+
+    Option D is the **peak** EMF ($2\pi f N \Phi_m = 628$ V); 444 is that divided by $\sqrt2$.
+
+    **Answer: (B).**
+
+- key: em1-p-044
+  topic: em1-emf-equation
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 1100/220 V, 50 Hz transformer has 5 V per turn. The numbers of primary and secondary turns are
+  options:
+    - {label: A, md: "220 and 44", correct: true}
+    - {label: B, md: "44 and 220"}
+    - {label: C, md: "5500 and 1100"}
+    - {label: D, md: "110 and 22"}
+  solution: |
+    **Idea used:** EMF per turn is the same in both windings (see *EMF equation of a transformer*, Worked example 2).
+
+    $N_1 = 1100 \div 5 = 220$; $N_2 = 220 \div 5 = 44$. Check: $220/44 = 5 = 1100/220$ ✓.
+
+    **Answer: (A).**
+
+- key: em1-p-045
+  topic: em1-emf-equation
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 60 Hz transformer is operated on a 50 Hz supply of the same voltage. The peak flux density in its core will
+  options:
+    - {label: A, md: "decrease by about 17 %"}
+    - {label: B, md: "increase by 20 %", correct: true}
+    - {label: C, md: "remain the same"}
+    - {label: D, md: "increase by 44 %"}
+  solution: |
+    **Idea used:** $B_m \propto V/f$ (see *EMF equation of a transformer → The core flux is set by the supply*).
+
+    Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wrongly squares the ratio ($1.2^2 = 1.44$). Option A uses $50/60$ (the flux goes up, not down, when the frequency falls).
+
+    **Answer: (B).**
+
+- key: em1-p-046
+  topic: em1-emf-equation
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    To minimise the inrush current, a transformer should be switched on when the supply voltage is
+  options:
+    - {label: A, md: "passing through zero"}
+    - {label: B, md: "at its positive or negative peak", correct: true}
+    - {label: C, md: "at half its peak value"}
+    - {label: D, md: "at any instant; inrush does not depend on it"}
+  solution: |
+    **Idea used:** in steady running the flux is zero when the voltage is at a peak; switching on then lets the flux start on its normal path, with no doubling (see *EMF equation of a transformer → Inrush current when switching on*).
+
+    **Answer: (B).**
+
+- key: em1-p-047
+  topic: em1-core-losses
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The eddy current loss in a transformer core is proportional to
+  options:
+    - {label: A, md: "the thickness of the laminations"}
+    - {label: B, md: "the square of the thickness of the laminations", correct: true}
+    - {label: C, md: "the resistivity of the core material"}
+    - {label: D, md: "the square root of the frequency"}
+  solution: |
+    **Idea used:** $P_e = K_e B_m^2 f^2 t^2 V$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). It falls as resistivity rises (not proportional to it) and goes as $f^2$.
+
+    **Answer: (B).**
+
+- key: em1-p-048
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A transformer has a hysteresis loss of 300 W and an eddy current loss of 200 W at 50 Hz. If the voltage and frequency are both made 1.5 times (V/f constant), the total core loss becomes
+  options:
+    - {label: A, md: "750 W"}
+    - {label: B, md: "900 W", correct: true}
+    - {label: C, md: "1125 W"}
+    - {label: D, md: "500 W"}
+  solution: |
+    **Idea used:** at constant V/f, $P_h \propto f$ and $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes*).
+
+    ```example Working
+    :::given $P_h = \given{300\ \text{W}}$, $P_e = \given{200\ \text{W}}$; $f$ × 1.5, V/f constant
+    :::find new total core loss
+    :::step Hysteresis × 1.5.
+    $300 \times 1.5 = 450\ \text{W}$
+    :::step Eddy × $1.5^2 = 2.25$.
+    $200 \times 2.25 = 450\ \text{W}$
+    :::step Add.
+    $450 + 450 = 900\ \text{W}$
+    :::answer $\ans{900\ \text{W}}$
+    ```
+
+    Option A scales everything by 1.5; C by 2.25.
+
+    **Answer: (B).**
+
+- key: em1-p-049
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The eddy current loss of a transformer is 60 W at 230 V, 50 Hz. At 230 V, 60 Hz the eddy current loss will be
+  options:
+    - {label: A, md: "50 W"}
+    - {label: B, md: "60 W", correct: true}
+    - {label: C, md: "72 W"}
+    - {label: D, md: "86.4 W"}
+  solution: |
+    **Idea used:** $P_e \propto V^2$, independent of frequency (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*). Same voltage → same eddy loss. (A higher frequency lowers $B_m$ in the same ratio that $f^2$ raises the loss.) Option D wrongly uses $f^2$ at constant B.
+
+    **Answer: (B).**
+
+- key: em1-p-050
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The hysteresis loop of a core material has an area of 400 J/m³. The core volume is 0.002 m³ and the frequency 50 Hz. The hysteresis loss is
+  options:
+    - {label: A, md: "0.8 W"}
+    - {label: B, md: "20 W"}
+    - {label: C, md: "40 W", correct: true}
+    - {label: D, md: "400 W"}
+  solution: |
+    **Idea used:** loss = loop area × volume × frequency (see *Core losses: hysteresis and eddy current → Worked example 1*).
+
+    $400 \times 0.002 = 0.8$ J per cycle; $0.8 \times 50 = 40$ W. Option A forgets the frequency.
+
+    **Answer: (C).**
+
+- key: em1-p-051
+  topic: em1-core-losses
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    At constant V/f, the core loss of a transformer is 600 W at 50 Hz and 240 W at 25 Hz. Its hysteresis loss at 50 Hz is
+  options:
+    - {label: A, md: "200 W"}
+    - {label: B, md: "360 W", correct: true}
+    - {label: C, md: "240 W"}
+    - {label: D, md: "480 W"}
+  solution: |
+    **Idea used:** separation of losses: $P/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Worked example 6*).
+
+    ```example Working
+    :::given 600 W at 50 Hz; 240 W at 25 Hz; V/f constant
+    :::find $P_h$ at 50 Hz
+    :::step Divide by f.
+    $600 \div 50 = 12$, so $12 = A + 50B$
+    $240 \div 25 = 9.6$, so $9.6 = A + 25B$
+    :::step Subtract.
+    $2.4 = 25B$, so $B = 0.096$
+    $A = 9.6 - 25 \times 0.096 = 9.6 - 2.4 = 7.2$
+    :::step Hysteresis at 50 Hz. $\fx{P_h = Af}$
+    $7.2 \times 50 = 360\ \text{W}$
+    :::answer $\ans{360\ \text{W}}$ (eddy $= 0.096 \times 2500 = 240$ W)
+    ```
+
+    **Check:** $360 + 240 = 600$ ✓; at 25 Hz: $180 + 60 = 240$ ✓.
+
+    **Answer: (B).**
+
+- key: em1-p-052
+  topic: em1-core-losses
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The core loss of a transformer at constant supply voltage and frequency
+  options:
+    - {label: A, md: "increases with the square of the load current"}
+    - {label: B, md: "increases in proportion to the load current"}
+    - {label: C, md: "is practically constant at all loads", correct: true}
+    - {label: D, md: "is zero at no load"}
+  solution: |
+    **Idea used:** the core flux is set by V and f, not by the load (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*). Core loss is the **constant** loss; copper loss is the one that goes as the square of the load current.
+
+    **Answer: (C).**
+
+- key: em1-p-053
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    An ideal transformer has 400 primary turns and 100 secondary turns. With 240 V on the primary, the secondary voltage is
+  options:
+    - {label: A, md: "960 V"}
+    - {label: B, md: "60 V", correct: true}
+    - {label: C, md: "120 V"}
+    - {label: D, md: "24 V"}
+  solution: |
+    **Idea used:** $V_2 = V_1 N_2/N_1$ (see *The ideal transformer → Voltage ratio*). $240 \times 100/400 = 60$ V. Option A turns the ratio upside down.
+
+    **Answer: (B).**
+
+- key: em1-p-054
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A 2200/220 V ideal transformer supplies 50 A on its secondary side. The primary current is
+  options:
+    - {label: A, md: "500 A"}
+    - {label: B, md: "50 A"}
+    - {label: C, md: "5 A", correct: true}
+    - {label: D, md: "0.5 A"}
+  solution: |
+    **Idea used:** $I_1/I_2 = N_2/N_1 = V_2/V_1$ (see *The ideal transformer → Current ratio*). $50 \times 220/2200 = 5$ A. The high-voltage side carries the smaller current.
+
+    **Answer: (C).**
+
+- key: em1-p-055
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 10 Ω resistor is connected across the secondary of an ideal transformer with $N_1 : N_2 = 3 : 1$. The resistance seen from the primary is
+  options:
+    - {label: A, md: "3.33 Ω"}
+    - {label: B, md: "30 Ω"}
+    - {label: C, md: "90 Ω", correct: true}
+    - {label: D, md: "1.11 Ω"}
+  solution: |
+    **Idea used:** $Z' = a^2 Z$ with $a = N_1/N_2$ (see *The ideal transformer → Referring an impedance to the other side*). $3^2 \times 10 = 90$ Ω. Option B multiplies by $a$ only; D divides by $a^2$.
+
+    **Answer: (C).**
+
+- key: em1-p-056
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An amplifier of output resistance 400 Ω is to deliver maximum power to a 4 Ω speaker through an ideal transformer. The required turns ratio $N_1 : N_2$ is
+  options:
+    - {label: A, md: "100 : 1"}
+    - {label: B, md: "10 : 1", correct: true}
+    - {label: C, md: "1 : 10"}
+    - {label: D, md: "20 : 1"}
+  solution: |
+    **Idea used:** matching: $a^2 R_L = R_s$ (see *The ideal transformer → Worked example 2*). $a^2 = 400/4 = 100$, $a = 10$. Option A forgets the square root.
+
+    **Answer: (B).**
+
+- key: em1-p-057
+  topic: em1-ideal-transformer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In an ideal transformer the magnetising current is zero because
+  options:
+    - {label: A, md: "the winding resistance is zero"}
+    - {label: B, md: "the core has infinite permeability (zero reluctance)", correct: true}
+    - {label: C, md: "there is no leakage flux"}
+    - {label: D, md: "there is no core loss"}
+  solution: |
+    **Idea used:** magnetising current $= \Phi S/N$; with $S = 0$ (infinite permeability) no current is needed to set up the flux (see *The ideal transformer*). The other options are also features of an ideal transformer, but they are not the reason for zero magnetising current.
+
+    **Answer: (B).**

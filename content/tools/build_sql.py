@@ -223,7 +223,7 @@ def main(subject):
         for k in keys:
             it = by_key.get(k)
             assert it, f"mock {m['code']}: unknown question {k}"
-            assert it["type"] == "MCQ" or (it["type"] == "NAT" and it.get("options")), f"mock {m['code']}: {k} has no MCQ form"
+            assert it["type"] == "MCQ" or (it["type"] == "NAT" and it.get("options")) or (it["type"] == "MSQ" and it.get("mcq_options")), f"mock {m['code']}: {k} has no MCQ form"
             if m["variant"] == "PYQ":
                 assert it["_origin"] == "PYQ", f"PYQ mock {m['code']} has our question {k}"
             if m["variant"] == "FRESH":
