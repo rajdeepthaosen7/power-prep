@@ -34,10 +34,12 @@ chapters:
     name: Magnetostatics
     sort: 3
     description: Biot-Savart and Ampere's laws, curl of H and current density, divergence of B, magnetic vector potential, Lorentz force, magnetic boundary conditions, self and mutual inductance.
+    # magnetic circuits, reluctance, the force on an air gap and solenoid inductance are taught in Electrical Machines Ch1,
+    # so their old topics (inductance-solenoid-136, force-on-current-carrying-conductor-168,
+    # magnetic-circuits-force-on-air-gap-200, magnetic-circuits-reluctance-171) are not listed here any more.
     legacy_topics: [biot-savart-ampere-s-law-49, curl-ampere-s-law-current-density-170, divergence-of-b-solenoidal-field-133,
                     magnetic-vector-potential-44, magnetic-boundary-conditions-288, lorentz-force-charge-in-e-and-b-fields-351,
-                    lorentz-force-on-moving-charge-331, mutual-inductance-loop-and-wire-328, inductance-solenoid-136,
-                    force-on-current-carrying-conductor-168, magnetic-circuits-force-on-air-gap-200, magnetic-circuits-reluctance-171]
+                    lorentz-force-on-moving-charge-331, mutual-inductance-loop-and-wire-328]
 
   - slug: time-varying-fields
     name: Time-varying fields and Maxwell's equations
@@ -54,3 +56,7 @@ fixes:
   # questions whose options or data are drawings, kept in their Chapter 1 topic, not yet written
   - {source: GATE-2017_2, q: "3", topic: ef1-del-operator}
   - {source: GATE-2025, q: "25", topic: ef1-gauss}
+
+# empty leftovers of other chapters, removed once they hold nothing (their questions now live in Electrical Machines Ch1)
+delete_empty_topics: [inductance-solenoid-136, force-on-current-carrying-conductor-168,
+                      magnetic-circuits-force-on-air-gap-200, magnetic-circuits-reluctance-171]

@@ -84,14 +84,15 @@ sections:
   items:
   - text: Coulomb's Law, Electric Field Intensity, Electric Flux Density, Gauss's Law, Divergence
     topics:
-    - coulomb-s-law-charges-magnetic-poles-166
-    - gauss-s-law-and-applications-46
-    - conservative-fields-curl-divergence-45
-    - vector-algebra-169
-    - units-of-field-quantities-48
+    - ef1-coulomb-field
+    - ef1-gauss
+    - ef1-del-operator
+    - ef1-vectors
+    - ef1-chapter-summary
   - text: Electric field and potential due to point, line, plane and spherical charge distributions
     topics:
-    - electric-field-and-potential-167
+    - ef1-coulomb-field
+    - ef1-potential
     - poisson-laplace-equations-47
   - text: Effect of dielectric medium, Capacitance of simple configurations
     topics:
@@ -111,29 +112,32 @@ sections:
     - faraday-s-law-induced-emf-371
     - lorentz-force-charge-in-e-and-b-fields-351
     - lorentz-force-on-moving-charge-331
-    - force-on-current-carrying-conductor-168
     - maxwell-s-equations-displacement-current-43
   - text: Inductance, Magneto motive force, Reluctance, Magnetic circuits
+    subject: electrical-machines   # magnetic circuits, reluctance and the force on an air gap are taught in Electrical Machines Ch1
     topics:
-    - inductance-solenoid-136
-    - magnetic-circuits-reluctance-171
-    - magnetic-circuits-force-on-air-gap-200
+    - em1-magnetic-field
+    - em1-magnetic-circuit
+    - em1-force-energy
   - text: Self and Mutual inductance of simple configurations
     topics:
     - mutual-inductance-loop-and-wire-328
-    - inductance-solenoid-136
 - code: '3'
   subject: signals-systems
   text: Signals and Systems
   items:
   - text: Representation of continuous and discrete time signals, shifting and scaling properties
     topics:
-    - signal-operations-shift-scale-204
-    - energy-and-power-signals-54
+    - sg1-what-are-signals
+    - sg1-kinds-of-signals
+    - sg1-basic-signals
+    - sg1-operations
+    - sg1-chapter-summary
+    - sg1-energy-power
     - impulse-step-functions-and-response-137
   - text: Linear time invariant and causal systems
     topics:
-    - system-properties-linear-time-invariant-50
+    - sg1-system-properties
     - causality-and-stability-92
     - convolution-191
     - convolution-properties-266
@@ -166,12 +170,14 @@ sections:
   items:
   - text: 'Single phase transformer: equivalent circuit, phasor diagram, open circuit and short circuit tests, regulation and efficiency'
     topics:
-    - transformers-emf-equation-213
+    - em1-emf-equation
     - transformers-equivalent-circuit-262
     - transformers-equivalent-circuit-inductance-270
-    - transformers-impedance-referral-291
+    - em1-ideal-transformer
     - transformers-no-load-phasor-diagram-64
-    - transformers-magnetizing-self-inductance-353
+    - em1-magnetic-circuit
+    - em1-chapter-summary
+    - em1-transformer-principle
     - transformers-oc-sc-tests-65
     - transformers-voltage-regulation-177
     - transformers-losses-efficiency-100
@@ -187,6 +193,8 @@ sections:
     - transformers-autotransformer-141
   - text: Electromechanical energy conversion principles
     topics:
+    - em1-induced-emf
+    - em1-force-energy
     - electromechanical-energy-conversion-138
     - windings-pitch-distribution-factor-105
     - machine-construction-damper-bars-skewing-compensating-winding-329
@@ -241,6 +249,8 @@ sections:
     - synchronous-machines-voltage-regulation-305
   - text: Types of losses and efficiency calculations of electric machines
     topics:
+    - em1-bh-hysteresis
+    - em1-core-losses
     - dc-machines-losses-efficiency-361
     - transformers-losses-efficiency-100
 - code: '5'
@@ -268,7 +278,6 @@ sections:
     topics:
     - transmission-line-inductance-134
     - transmission-line-capacitance-256
-    - transmission-line-bundled-conductor-field-172
     - transmission-line-voltage-regulation-149
     - transmission-line-losses-efficiency-154
     - transmission-line-ferranti-effect-150
@@ -285,7 +294,14 @@ sections:
     - voltage-control-shunt-reactor-110
   - text: Electric field distribution and insulators
     topics:
-    - overhead-insulators-117
+    - ps2-conductors-supports
+    - ps2-sag
+    - ps2-insulators
+    - ps2-string-efficiency
+    - ps2-corona
+    - ps2-chapter-summary
+    note: APSC 2023 asked string efficiency (AEGCL Q33) and strain insulators (APGCL Q50). Sag, conductor types and corona
+      are not named in the APSC text but are asked by ESE and by other APSC papers, so Chapter 2 covers them too.
   - text: Distribution systems
     topics:
     - distribution-radial-system-losses-214
@@ -348,24 +364,29 @@ sections:
   items:
   - text: Mathematical modelling and representation of systems
     topics:
-    - analogous-systems-125
+    - ct1-control-basics
+    - ct1-laplace-toolkit
+    - ct1-analogous-systems
+    - ct1-chapter-summary
     - transfer-function-basics-type-order-81
   - text: Feedback principle, transfer function
     topics:
-    - feedback-effects-of-negative-feedback-156
+    - ct1-feedback-effects
     - feedback-tacho-derivative-feedback-233
     - transfer-function-basics-type-order-81
     - all-pass-system-poles-and-zeros-275
   - text: Block diagrams and Signal flow graphs
     topics:
-    - block-diagram-signal-flow-graph-118
+    - ct1-block-diagrams
+    - ct1-signal-flow-graphs
   - text: Transient and Steady-state analysis of linear time invariant systems
     topics:
     - first-order-system-time-constant-80
     - second-order-system-damping-overshoot-79
     - steady-state-error-196
     - steady-state-error-error-constants-312
-    - closed-loop-poles-157
+    - ct1-transfer-function
+    - ct1-feedback-effects
     - dominant-pole-approximation-357
     - frequency-response-sinusoidal-steady-state-121
   - text: Stability using Routh, Hurwitz and Nyquist criteria, plots
@@ -393,7 +414,7 @@ sections:
   - text: R.M.S. value, average value calculation for any general periodic waveform
     subject: signals-systems
     topics:
-    - rms-average-of-periodic-waveform-57
+    - sg1-average-rms
     note: The APSC text puts this line under Control Systems (GATE has it under Signals and Systems). It is taught in Signals.
 - code: '7'
   subject: measurements
@@ -409,8 +430,12 @@ sections:
     - capacitor-loss-tan-delta-230
   - text: Measurement of voltage, current, energy, power and power factor
     topics:
-    - instrument-types-mi-pmmc-dynamometer-thermocouple-85
-    - range-extension-shunt-multiplier-124
+    - me1-instrument-torques
+    - me1-pmmc
+    - me1-moving-iron
+    - me1-dynamometer-others
+    - me1-range-extension
+    - me1-chapter-summary
     - power-measurement-blondel-two-wattmeter-120
     - wattmeter-connections-errors-86
     - wattmeter-calibration-phantom-loading-2
@@ -433,7 +458,8 @@ sections:
     - cro-6
   - text: Error analysis
     topics:
-    - errors-tolerance-122
+    - me1-basics
+    - me1-errors
 - code: '8'
   subject: analog-digital
   text: Analog and Digital Electronics
@@ -478,19 +504,18 @@ sections:
     - multivibrators-263
   - text: Combinatorial sequential logical circuits
     topics:
-    - boolean-algebra-k-map-12
+    - ad1-boolean-algebra
+    - ad1-k-maps
     - combinational-logic-adders-13
     - combinational-logic-comparator-127
     - combinational-logic-decoder-211
-    - combinational-logic-gates-241
-    - combinational-logic-xor-parity-179
+    - ad1-logic-gates
+    - ad1-chapter-summary
     - flip-flops-sequential-circuits-15
-    - number-systems-159
+    - ad1-number-systems
     - logic-families-ttl-open-collector-94
-    - logic-gates-equivalent-circuit-321
     - logic-gates-mosfet-switch-logic-369
     - logic-gates-propagation-delay-226
-    - logic-gates-universal-gates-220
   - text: Multiplexers, demultiplexers
     topics:
     - multiplexer-14
@@ -512,13 +537,12 @@ sections:
   items:
   - text: Static V-I characteristics and firing/gating circuits for Thyristor, MOSFET, IGBT
     topics:
-    - scr-characteristics-triggering-commutation-17
-    - power-devices-selection-mosfet-igbt-scr-126
-    - power-devices-switch-quadrants-characteristics-161
-    - power-devices-conduction-loss-290
-    - power-devices-switching-loss-295
-    - power-devices-switching-transients-368
-    - power-devices-diode-reverse-recovery-326
+    - pe1-scr
+    - pe1-commutation
+    - pe1-transistors
+    - pe1-intro-devices
+    - pe1-power-diode
+    - pe1-chapter-summary
     - diode-switch-circuit-states-352
   - text: 'DC to DC conversion: Buck, Boost and Buck-Boost Converters'
     topics:

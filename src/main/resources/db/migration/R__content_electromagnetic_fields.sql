@@ -47,7 +47,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Electric potential', 'ef1-potential', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Chapter 1 at a glance', 'ef1-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328', 'inductance-solenoid-136', 'force-on-current-carrying-conductor-168', 'magnetic-circuits-force-on-air-gap-200', 'magnetic-circuits-reluctance-171');
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 
 -- notes
@@ -2435,7 +2435,7 @@ $E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
 
 APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
 
-**Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q64, the same question.
+**Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
 
 **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-25', 'PYQ') RETURNING id INTO qid;
@@ -2457,7 +2457,7 @@ $E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
 
 APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
 
-**Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q64, the same question.
+**Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
 
 **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -3670,7 +3670,7 @@ $\nabla \cdot V = 2z\cos z^2$
 :::answer $\ans{2z\cos z^2}$
 ```
 
-**Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
+**Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
 
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-008', 'PRACTICE') RETURNING id INTO qid;
@@ -3696,7 +3696,7 @@ $\nabla \cdot V = 2z\cos z^2$
 :::answer $\ans{2z\cos z^2}$
 ```
 
-**Asked before (APSC):** APSC GS&EI (Electrical) 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
+**Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
 
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
@@ -5135,4 +5135,7 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'electroma
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
+DELETE FROM topic t WHERE t.slug IN ('inductance-solenoid-136', 'force-on-current-carrying-conductor-168', 'magnetic-circuits-force-on-air-gap-200', 'magnetic-circuits-reluctance-171') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND t.slug IN ('vector-algebra-169', 'conservative-fields-curl-divergence-45', 'coulomb-s-law-charges-magnetic-poles-166', 'electric-field-and-potential-167', 'gauss-s-law-and-applications-46', 'units-of-field-quantities-48');
 DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND t.slug IN ('vector-algebra-169', 'conservative-fields-curl-divergence-45', 'coulomb-s-law-charges-magnetic-poles-166', 'electric-field-and-potential-167', 'gauss-s-law-and-applications-46', 'units-of-field-quantities-48') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);

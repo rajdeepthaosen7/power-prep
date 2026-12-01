@@ -273,10 +273,19 @@ def main(subject):
                    "AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) "
                    "AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);")
     if retire:
-        out.append(f"DELETE FROM topic t WHERE t.subject_id = {S} AND t.slug IN ({', '.join(q(s) for s in retire)}) "
+        lst = ", ".join(q(s) for s in retire)
+        # R__syllabus runs after this file, so drop the old syllabus links here; the syllabus file names the new topics
+        out.append(f"DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = {S} "
+                   f"AND t.slug IN ({lst});")
+        out.append(f"DELETE FROM topic t WHERE t.subject_id = {S} AND t.slug IN ({lst}) "
                    "AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) "
                    "AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) "
                    "AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);")
+    # a topic with no questions and no notes is not shown in a chapter: a retired topic that cannot be deleted yet
+    # (an attempt or a test still points at its questions, or it is named elsewhere) must not sit in the chapter's list
+    out.append(f"UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = {S} AND t.chapter_id IS NOT NULL "
+               "AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) "
+               "AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);")
 
     dst = os.path.join(ROOT, "src", "main", "resources", "db", "migration", f"R__content_{subject.replace('-', '_')}.sql")
     with open(dst, "w", encoding="utf-8") as f:

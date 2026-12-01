@@ -39,7 +39,7 @@ chapters:
       - {slug: ps2-string-efficiency, name: "Voltage across a string and string efficiency", note: 04-string-efficiency.md}
       - {slug: ps2-corona, name: "Corona", note: 05-corona.md}
       - {slug: ps2-chapter-summary, name: "Chapter 2 at a glance", note: 06-chapter-summary.md}
-    retire_legacy_topics: [overhead-insulators-117]
+    retire_legacy_topics: [overhead-insulators-117, transmission-line-bundled-conductor-field-172]
 
   - slug: cables-grounding
     name: Underground cables
@@ -57,7 +57,7 @@ chapters:
     name: Line parameters (R, L and C)
     sort: 5
     description: Resistance, inductance and capacitance of lines; GMD and GMR; transposition and bundled conductors.
-    legacy_topics: [transmission-line-inductance-134, transmission-line-capacitance-256, transmission-line-bundled-conductor-field-172]
+    legacy_topics: [transmission-line-inductance-134, transmission-line-capacitance-256]
 
   - slug: line-performance
     name: Performance of transmission lines
