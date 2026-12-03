@@ -6,6 +6,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2018', 'ESE', 'ESE', 2018, 'UPSC ESE Prelims 2018, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2019', 'ESE', 'ESE', 2019, 'UPSC ESE Prelims 2019, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2020', 'ESE', 'ESE', 2020, 'UPSC ESE Prelims 2020, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2021', 'ESE', 'ESE', 2021, 'UPSC ESE Prelims 2021, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -20,14 +21,16 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Generation and economics', 'generation-economics', 1, 'The power system and the grid; load curves and load factors; thermal, hydro, nuclear, gas and diesel plants; solar and wind; base and peak load plants; cost of generation and tariffs.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Overhead lines, insulators and corona', 'overhead-lines-insulators', 2, 'Line conductors (ACSR) and supports; sag and tension, supports at unequal levels, wind and ice; insulator materials and types; voltage across a suspension string, string efficiency, guard ring and grading; corona, critical voltages, Peek''s loss formula and bundled conductors.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Underground cables', 'cables-grounding', 3, 'Cable construction, insulation resistance, capacitance and charging current, grading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Underground cables', 'cables-grounding', 3, 'Cable construction, layers, insulating materials and types; insulation resistance and its measurement; capacitance, dielectric stress and the most economical size; capacitance and intersheath grading; capacitances of three-core cables; dielectric and sheath losses, cross-bonding and current rating.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Distribution systems', 'distribution', 4, 'Radial and ring mains, distributors fed at one or both ends, losses in distribution.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Line parameters (R, L and C)', 'line-parameters', 5, 'Resistance, inductance and capacitance of lines; GMD and GMR; transposition and bundled conductors.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Performance of transmission lines', 'line-performance', 6, 'Short, medium and long lines, ABCD constants, regulation and efficiency, Ferranti effect, SIL, travelling waves.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -59,7 +62,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'overhead-lines-insulators'), 'Voltage across a string and string efficiency', 'ps2-string-efficiency', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'overhead-lines-insulators'), 'Corona', 'ps2-corona', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'overhead-lines-insulators'), 'Chapter 2 at a glance', 'ps2-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('underground-cables-68');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Cable construction and types', 'ps3-construction', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Insulation resistance', 'ps3-insulation-resistance', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Capacitance and dielectric stress', 'ps3-capacitance-stress', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Grading of cables', 'ps3-grading', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Three-core cables', 'ps3-three-core', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Cable losses and current rating', 'ps3-losses-rating', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Chapter 3 at a glance', 'ps3-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('distribution-radial-system-losses-214', 'distribution-fed-from-both-ends-253', 'distribution-loss-minimization-reconfiguration-356');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-inductance-134', 'transmission-line-capacitance-256');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-voltage-regulation-149', 'transmission-line-losses-efficiency-154', 'transmission-line-ferranti-effect-150', 'transmission-line-sil-surge-impedance-148', 'transmission-line-propagation-wavelength-108', 'transmission-line-distortionless-line-260', 'travelling-waves-cable-parameters-112', 'transmission-line-transmission-configuration-228');
@@ -1683,6 +1692,557 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Hilly areas and rain mean **more** corona.
 - Bundling **lowers** the voltage gradient.
 - Sheds **increase** creepage distance.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-construction'), 1, 'Cable construction and types', '## Why underground cables
+
+In towns, near airports, under rivers and inside power stations, overhead lines are not possible or not safe. There power is sent through **underground cables**.
+
+```formula
+| | Overhead line | Underground cable |
+|---|---|---|
+| Cost | low | 5 to 10 times higher (insulation, laying) |
+| Faults | more (lightning, trees, birds, wind) | fewer, but hard to find and slow to repair |
+| Capacitance | small | **large** (conductors close together, high $\varepsilon_r$) |
+| Charging current | small | large, so long a.c. cables are not possible |
+| Inductance | larger | smaller |
+| Surge impedance | high (about 400 Ω) | low (about 40 Ω) |
+| Safety, look | live wires in the open | out of sight, safe |
+| Voltage | any | up to about 66 kV common; above that, special pressure cables |
+```
+
+## Parts of a cable
+
+![Cross-section of a single-core cable showing core, insulation, metallic sheath, bedding, armouring and serving](fig:c-ps3-layers)
+
+```definition
+From the centre outwards:
+1. **Core (conductor):** stranded copper or aluminium; carries the current.
+2. **Insulation:** around the core; its thickness depends on the voltage. Impregnated paper, PVC, XLPE or rubber.
+3. **Metallic sheath:** lead or aluminium; keeps out **moisture**, gases and chemicals, and is earthed.
+4. **Bedding:** jute or paper tape with compound; protects the metallic sheath against **corrosion** and against injury from the armouring.
+5. **Armouring:** galvanised steel wires or tape; gives **mechanical protection** while laying and in use.
+6. **Serving:** jute layer over the armouring; protects the armouring from the weather and corrosion.
+```
+
+```remember
+- Insulation must have **high resistivity** (low leakage), **high dielectric strength**, low dielectric loss (low $\tan\delta$), must not absorb moisture, and must withstand high temperature. A **low** specific resistance is wrong for insulation.
+- Insulating materials: **impregnated paper** (old, needs a lead sheath as it absorbs moisture), **PVC** (cheap, for low voltage, up to about 1 kV / 3.3 kV), **XLPE** (cross-linked polythene: low loss, high working temperature 90 °C, now used up to the highest voltages), **VIR** (vulcanised India rubber, for wiring).
+- Copper: specific gravity about 8.89, tensile strength about 40 kg/mm². Aluminium: specific gravity about 2.71, tensile strength about 15 kg/mm². Aluminium is light and cheap but needs a larger cross-section.
+```
+
+## Types of cables
+
+```formula
+| Type | Voltage | Key point |
+|---|---|---|
+| **Belted cable** | up to 11 kV | three cores insulated, then a common "belt" of paper. Field is not purely radial, so stress along the paper layers (tangential stress) causes leakage and breakdown. |
+| **Screened (H-type) cable** | 22–66 kV | each core has a metallised paper screen; all screens and the sheath are earthed, so the field is purely **radial**. Also cools better. |
+| **S.L. (separate lead) cable** | 22–66 kV | each core has its own lead sheath; no overall sheath; bending is easier. |
+| **Oil-filled cable** | above 66 kV | low-viscosity oil under pressure fills the insulation through a duct |
+| **Gas-pressure cable** | above 66 kV | nitrogen under pressure presses on the cable |
+```
+
+```remember
+- In paper cables, small **voids** (air pockets) form when the cable heats and cools. Air in a void breaks down (ionises) at a low voltage and damages the paper. In **oil-filled and gas-pressure cables**, the pressure stops voids from forming. This is why EHT cables are filled with oil under pressure or with gas.
+- Laying methods: **direct laying** in a trench (cheap, but hard to repair), **draw-in** through ducts or pipes (easy to add or repair, costly), **solid system** (in troughs filled with bitumen).
+```
+
+```watchout
+- The bedding is **over the metallic sheath** (under the armouring); the serving is over the armouring.
+- Oil or gas pressure is used to **prevent voids**, not to give mechanical strength.
+- Belted cables are not used above about 11 kV because of **tangential stress**.
+```
+
+## Summary of this topic
+
+- Cables: costly, few faults, large capacitance, low surge impedance.
+- Layers: core → insulation → metallic sheath → bedding → armouring → serving.
+- Belted (≤ 11 kV), screened H-type and S.L. (22–66 kV), oil-filled and gas-pressure (> 66 kV).
+- Pressure cables exist to stop voids.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-construction') AND cs.slug = 'main'), 'c-ps3-layers', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 290">
+<circle cx="140" cy="140" r="118" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="104" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="90" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="76" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="66" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="26" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="26" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="237.0" cy="140.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="224.00446416709056" cy="188.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="188.5" cy="224.00446416709053" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140.0" cy="237.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="91.50000000000003" cy="224.00446416709056" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="55.99553583290944" cy="188.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="43.0" cy="140.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="55.99553583290944" cy="91.50000000000003" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="91.49999999999996" cy="55.99553583290948" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="139.99999999999997" cy="43.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="188.5" cy="55.995535832909454" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="224.00446416709053" cy="91.49999999999996" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="204.6" cy="49.7" r="2" fill="currentColor"/>
+<line x1="204.56682293049107" y1="49.71087896837952" x2="292" y2="20" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="20" x2="300" y2="20" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="24.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">serving (jute)</text>
+<circle cx="209.0" cy="71.8" r="2" fill="currentColor"/>
+<line x1="208.9586131871909" y1="71.78189633756021" x2="292" y2="66" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="66" x2="300" y2="66" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">armouring (steel wires)</text>
+<circle cx="210.8" cy="96.6" r="2" fill="currentColor"/>
+<line x1="210.75953533093897" y1="96.61695999875528" x2="292" y2="112" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="112" x2="300" y2="112" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">bedding (jute + compound)</text>
+<circle cx="207.2" cy="117.0" r="2" fill="currentColor"/>
+<line x1="207.16900639051548" y1="116.99294498396435" x2="292" y2="158" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="158" x2="300" y2="158" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">metallic sheath (lead / aluminium)</text>
+<circle cx="185.9" cy="137.7" r="2" fill="currentColor"/>
+<line x1="185.94251197816845" y1="137.7009582135488" x2="292" y2="204" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="204" x2="300" y2="204" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="208.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">insulation (paper / PVC / XLPE)</text>
+<circle cx="151.5" cy="143.5" r="2" fill="currentColor"/>
+<line x1="151.46403786950728" y1="143.54624247993607" x2="292" y2="250" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="250" x2="300" y2="250" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="254.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">core (Cu / Al)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-insulation-resistance'), 1, 'Insulation resistance', '## Insulation resistance of a single-core cable
+
+The leakage current flows **radially**, from the core through the insulation to the sheath. A thin ring of insulation at radius $x$, thickness $dx$, length $l$ has resistance $\dfrac{\rho\,dx}{2\pi x l}$. Adding all the rings from the core radius $r$ to the sheath radius $R$:
+
+```formula
+- $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$
+  - $\rho$ = resistivity of the insulation (Ω·m), $l$ = length, $r$ = core radius, $R$ = inner radius of the sheath ($R = r + t$, $t$ = insulation thickness).
+- $R_{\text{ins}} \propto \dfrac{1}{l}$: **doubling the length halves the insulation resistance**, because a longer cable has more parallel leakage paths.
+- Conductor resistance is the opposite: $R_{\text{cond}} = \dfrac{\rho_c l}{A}$ rises with length.
+```
+
+```example Worked example 1: insulation resistance
+A single-core cable has a conductor diameter of 1 cm and insulation 0.4 cm thick. Resistivity of the insulation $5 \times 10^{12}$ Ω·m. Find the insulation resistance of 2 km. Take $\ln 1.8 = 0.588$.
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}\ \Omega\text{m}},\ \given{l = 2000\ \text{m}}$
+:::find $R_{\text{ins}}$
+:::step Ratio of radii.
+$\dfrac{R}{r} = \dfrac{0.9}{0.5} = 1.8,\ \ln 1.8 = 0.588$
+:::step $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{2\pi \times 2000}$.
+$= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
+:::step Multiply.
+$3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
+:::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+```
+
+## Cables joined together
+
+```remember
+- Two cables joined **in series** (end to end): their **conductor** resistances add, but their **insulation** resistances are in **parallel** (each cable leaks to its own sheath, side by side).
+- So for cables of the same type: insulation resistance of a 10 km cable = $\tfrac{1}{10}$ of that of a 1 km cable.
+```
+
+```example Worked example 2: two cables in series
+Cable 1: conductor 0.7 Ω, insulation 600 MΩ. Cable 2: conductor 0.5 Ω, insulation 900 MΩ. They are joined in series. Find the ratio (insulation resistance)/(conductor resistance).
+:::given $\given{R_{c1} = 0.7},\ \given{R_{c2} = 0.5},\ \given{R_{i1} = 600\ \text{M}\Omega},\ \given{R_{i2} = 900\ \text{M}\Omega}$
+:::find ratio
+:::step Conductors in series.
+$R_c = 0.7 + 0.5 = 1.2\ \Omega$
+:::step Insulation in parallel.
+$R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
+:::step Ratio.
+$\dfrac{360 \times 10^6}{1.2}$
+:::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+```
+
+## Measuring insulation resistance
+
+```remember
+- Insulation resistance is measured with a **megger** (insulation tester), usually at 500 V, 1 kV or more.
+- **Voltmeter method** on a d.c. two-wire system: a voltmeter is put between one core and earth. It is in parallel with that core''s insulation resistance, so it changes the circuit; work it out as a simple potential divider.
+- **Live network method**: each main is earthed in turn through a high resistance $r$ and a milliammeter. Two readings give two equations for the two insulation resistances.
+```
+
+```example Worked example 3: voltmeter on a d.c. system
+A 1000 V d.c. supply has two single-core leads with insulation resistances to earth of 4 MΩ (positive) and 6 MΩ (negative). A voltmeter of 50 kΩ is connected between the positive core and earth. Find its reading.
+:::given $\given{V = 1000\ \text{V}},\ \given{R_+ = 4\ \text{M}\Omega},\ \given{R_- = 6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
+:::find voltmeter reading
+:::step Voltmeter in parallel with 4 MΩ.
+$4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 49.4\ \text{k}\Omega$
+:::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
+$V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
+:::answer $\ans{V_V \approx 8.2\ \text{V}}$
+```
+
+```watchout
+- Insulation resistance falls as length rises ($\propto 1/l$); conductor resistance rises ($\propto l$).
+- Use the **natural log** of $R/r$, and take $R$ = core radius + insulation thickness.
+```
+
+## Summary of this topic
+
+- $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
+- Cables in series: conductor resistances add, insulation resistances are in parallel.
+- Measured with a megger; voltmeter readings are worked out as a potential divider.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress'), 1, 'Capacitance and dielectric stress', '## Capacitance of a single-core cable
+
+The core and the earthed sheath are two coaxial cylinders with insulation between them: a **cylindrical capacitor**.
+
+```formula
+- $C = \dfrac{2\pi\varepsilon_0\varepsilon_r\,l}{\ln(R/r)}$ farad; per km: $C = \dfrac{0.0241\,\varepsilon_r}{\log_{10}(R/r)}\ \mu\text{F/km}$
+- Charging current: $I_c = \omega C V$, with $V$ the voltage between core and sheath (the phase voltage on a three-phase system).
+- A cable''s capacitance is far higher than an overhead line''s (conductor and sheath very close, $\varepsilon_r$ of 3 to 4).
+```
+
+```example Worked example 1: capacitance and charging current
+A single-core cable, 4 km long, has core radius 0.75 cm, sheath inner radius 1.5 cm and $\varepsilon_r = 3.5$. It works at 6.6 kV (core to sheath), 50 Hz. Find $C$ and the charging current. Take $\ln 2 = 0.693$.
+:::given $\given{l = 4000\ \text{m}},\ \given{r = 0.75\ \text{cm}},\ \given{R = 1.5\ \text{cm}},\ \given{\varepsilon_r = 3.5},\ \given{V = 6.6\ \text{kV}}$
+:::find $C$, $I_c$
+:::step $2\pi\varepsilon_0\varepsilon_r l = 2\pi \times 8.854 \times 10^{-12} \times 3.5 \times 4000$.
+$= 7.79 \times 10^{-7}$
+:::step Divide by $\ln(R/r) = \ln 2 = 0.693$.
+$C = 1.12 \times 10^{-6}\ \text{F} = 1.12\ \mu\text{F}$
+:::step Charging current.
+$I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
+:::answer $\ans{C \approx 1.12\ \mu\text{F},\ I_c \approx 2.3\ \text{A}}$
+```
+
+## Dielectric stress
+
+**Dielectric stress** (electric field) at a point in the insulation = potential gradient there, in kV/cm. Using Gauss''s law with charge $q$ per metre on the core, $g = \dfrac{q}{2\pi\varepsilon x}$, and with $V = \dfrac{q}{2\pi\varepsilon}\ln\dfrac{R}{r}$:
+
+![Dielectric stress against distance x from the centre: largest at the core surface (x = r), smallest at the sheath (x = R)](fig:c-ps3-stress)
+
+```formula
+- Stress at radius $x$: $g = \dfrac{V}{x\ln(R/r)}$, so $g \propto \dfrac{1}{x}$.
+- **Maximum** at the **core surface** ($x = r$): $g_{\max} = \dfrac{V}{r\ln(R/r)}$
+- **Minimum** at the **sheath** ($x = R$): $g_{\min} = \dfrac{V}{R\ln(R/r)}$
+- $\dfrac{g_{\max}}{g_{\min}} = \dfrac{R}{r}$
+```
+
+```example Worked example 2: maximum and minimum stress
+A cable has core diameter 2 cm and sheath inner diameter 5 cm. It works at 66 kV between core and sheath. Take $\ln 2.5 = 0.916$.
+:::given $\given{r = 1\ \text{cm}},\ \given{R = 2.5\ \text{cm}},\ \given{V = 66\ \text{kV}}$
+:::find $g_{\max}$, $g_{\min}$
+:::step At the core.
+$g_{\max} = \dfrac{66}{1 \times 0.916} = 72.1\ \text{kV/cm}$
+:::step At the sheath ($R/r = 2.5$ times smaller).
+$g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
+:::answer $\ans{g_{\max} \approx 72\ \text{kV/cm},\ g_{\min} \approx 29\ \text{kV/cm}}$
+```
+
+## Most economical conductor size
+
+For a given voltage $V$ and a safe maximum stress $g_{\max}$, we want the **smallest overall size** (sheath radius $R$), because that needs the least insulation and the smallest sheath.
+
+```formula
+- From $g_{\max} = \dfrac{V}{r\ln(R/r)}$: $R = r\,e^{V/(r\,g_{\max})}$. This is smallest when $\ln\dfrac{R}{r} = 1$, i.e. $\dfrac{R}{r} = e = 2.718$.
+- Then $r = \dfrac{V}{g_{\max}}$: conductor diameter $d = \dfrac{2V}{g_{\max}}$, sheath (overall) diameter $D = e\,d = 2.718\,d$.
+- Insulation thickness $= R - r = 1.718\,r$.
+- If $d$ worked out this way is too small to carry the current, a bigger conductor is used (current rating comes first).
+```
+
+```example Worked example 3: economical size
+Find the most economical conductor diameter and sheath diameter for a single-core cable working at 50 kV, if the dielectric strength of the insulation is 40 kV/cm (both taken as the same kind of value, here rms).
+:::given $\given{V = 50\ \text{kV}},\ \given{g_{\max} = 40\ \text{kV/cm}}$
+:::find $d$, $D$
+:::step Economical condition $R/r = e$ gives $d = 2V/g_{\max}$.
+$d = \dfrac{2 \times 50}{40} = 2.5\ \text{cm}$
+:::step Sheath diameter.
+$D = e \times 2.5 = 6.8\ \text{cm}$
+:::answer $\ans{d = 2.5\ \text{cm},\ D = 2.5e \approx 6.8\ \text{cm}}$
+```
+
+```watchout
+- Use $V$ and $g_{\max}$ of the **same kind**: both rms or both peak. If the question gives a working voltage and a dielectric strength without saying, use them as given.
+- Stress is largest at the **core**, not at the sheath. That is why the insulation next to the core is most likely to fail.
+- $\ln(R/r)$ uses radii (or the ratio of diameters, which is the same); $R$ is the sheath''s **inner** radius.
+```
+
+## Summary of this topic
+
+- $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)}$; $I_c = \omega CV$.
+- $g = \dfrac{V}{x\ln(R/r)}$; largest at the core, $g_{\max}/g_{\min} = R/r$.
+- Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress') AND cs.slug = 'main'), 'c-ps3-stress', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
+<line x1="40.0" y1="124.0" x2="280.5" y2="124.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,124.0 276.5,121.0 276.5,127.0" fill="currentColor"/>
+<line x1="40.0" y1="128.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="288.5" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">g</text>
+<text x="33.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="115.5" y1="121.0" x2="115.5" y2="127.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.5" y="137.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r</text>
+<line x1="245.2" y1="121.0" x2="245.2" y2="127.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="245.2" y="137.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="37.0" y1="35.7" x2="43.0" y2="35.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="35.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">gmax</text>
+<line x1="37.0" y1="91.5" x2="43.0" y2="91.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="91.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">gmin</text>
+<polyline points="115.5,35.7 117.7,38.1 119.8,40.5 122.0,42.7 124.1,44.7 126.3,46.7 128.5,48.6 130.6,50.4 132.8,52.1 135.0,53.8 137.1,55.3 139.3,56.8 141.4,58.3 143.6,59.6 145.8,60.9 147.9,62.2 150.1,63.4 152.3,64.6 154.4,65.7 156.6,66.8 158.7,67.8 160.9,68.8 163.1,69.8 165.2,70.7 167.4,71.6 169.5,72.5 171.7,73.4 173.9,74.2 176.0,75.0 178.2,75.7 180.4,76.5 182.5,77.2 184.7,77.9 186.8,78.6 189.0,79.2 191.2,79.9 193.3,80.5 195.5,81.1 197.6,81.7 199.8,82.3 202.0,82.8 204.1,83.4 206.3,83.9 208.5,84.4 210.6,84.9 212.8,85.4 214.9,85.9 217.1,86.3 219.3,86.8 221.4,87.2 223.6,87.7 225.8,88.1 227.9,88.5 230.1,88.9 232.2,89.3 234.4,89.7 236.6,90.1 238.7,90.4 240.9,90.8 243.0,91.2 245.2,91.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-grading'), 1, 'Grading of cables', '## Why grading is needed
+
+In a plain cable the stress is high near the core and low near the sheath. The insulation near the sheath is hardly used, while the insulation near the core decides the thickness. **Grading** makes the stress more even, so a thinner cable (or a higher voltage) is possible.
+
+There are two methods: **capacitance grading** and **intersheath grading**.
+
+## Capacitance grading
+
+```definition
+The insulation is made of layers of different permittivity, with the **highest permittivity next to the core** and lower permittivity outwards ($\varepsilon_1 > \varepsilon_2 > \varepsilon_3$).
+```
+
+```formula
+- In a layer of permittivity $\varepsilon$, $g = \dfrac{q}{2\pi\varepsilon x}$. So a larger $\varepsilon$ near the core brings the stress down there.
+- Ideal: $\varepsilon \propto 1/x$ gives a perfectly uniform stress (not possible in practice).
+- For the same maximum stress in every layer: $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$, where $r_1, r_2$ are the inner radii of layers 2 and 3.
+- The potential difference across each layer: $V_k = g_{\max}\,r_{k-1}\ln\dfrac{r_k}{r_{k-1}}$; the total working voltage is the sum.
+```
+
+## Intersheath grading
+
+```definition
+One kind of insulation is used, but thin **metallic intersheaths** are placed inside it. Each intersheath is held at a fixed potential (from taps on a transformer) between the core voltage and zero, so each layer carries only part of the voltage.
+```
+
+```remember
+- With intersheaths, the stress pattern restarts in each layer: the maximum stress in each layer is at its inner surface.
+- Drawbacks: the intersheaths carry charging currents and can be damaged while laying; keeping each at the right potential is costly. So intersheath grading is rarely used in practice.
+- Drawbacks of capacitance grading: few materials with suitable and stable $\varepsilon_r$.
+- Modern high-voltage cables rely on pressure (oil or gas) and better insulation (XLPE) instead of grading.
+```
+
+```example Worked example 1: two-layer capacitance grading
+A cable has a core of radius 1 cm and two insulation layers: inner $\varepsilon_r = 5$, outer $\varepsilon_r = 4$. The maximum stress must be the same in both layers. Find the radius where the outer layer starts.
+:::given $\given{r = 1\ \text{cm}},\ \given{\varepsilon_1 = 5},\ \given{\varepsilon_2 = 4}$
+:::find $r_1$
+:::step Equal maximum stress: $\varepsilon_1 r = \varepsilon_2 r_1$.
+$5 \times 1 = 4 \times r_1$
+:::answer $\ans{r_1 = 1.25\ \text{cm}}$
+```
+
+```watchout
+- In capacitance grading the **highest** permittivity goes **next to the core**.
+- Grading evens out the stress; it does not reduce the capacitance or the charging current.
+```
+
+## Summary of this topic
+
+- Grading evens the stress so the insulation is used better.
+- Capacitance grading: layers with $\varepsilon$ falling outwards; equal $g_{\max}$ needs $\varepsilon_1 r = \varepsilon_2 r_1 = \ldots$
+- Intersheath grading: metal intersheaths at set potentials; costly, rarely used.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core'), 1, 'Three-core cables', '## Capacitances in a three-core cable
+
+In a three-core cable there are two kinds of capacitance:
+- $C_s$: between **each core and the earthed sheath** (three of them);
+- $C_c$: between **each pair of cores** (three of them, in delta).
+
+![Three-core cable: core-to-core capacitance Cc between each pair of cores and core-to-sheath capacitance Cs from each core to the sheath](fig:c-ps3-three-core)
+
+```formula
+- The delta of $C_c$ changes to an equivalent star of $3C_c$ (for capacitors, star value = 3 × delta value).
+- So each core sees, to the neutral: $C_N = C_s + 3C_c$
+- Charging current per phase: $I_c = \omega C_N V_{\text{ph}}$, with $V_{\text{ph}} = V_L/\sqrt3$.
+```
+
+```example Worked example 1: charging current of a three-core cable
+An 11 kV, 50 Hz three-core cable has $C_c = 0.25\ \mu$F between cores and $C_s = 0.5\ \mu$F from each core to the sheath. Find the charging current per phase.
+:::given $\given{V_L = 11\ \text{kV}},\ \given{C_c = 0.25\ \mu\text{F}},\ \given{C_s = 0.5\ \mu\text{F}}$
+:::find $I_c$
+:::step Capacitance to neutral.
+$C_N = 0.5 + 3 \times 0.25 = 1.25\ \mu\text{F}$
+:::step Phase voltage.
+$V_{\text{ph}} = 11\,000/\sqrt3 = 6351\ \text{V}$
+:::step $I_c = \omega C_N V_{\text{ph}}$.
+$314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
+:::answer $\ans{I_c \approx 2.5\ \text{A per phase}}$
+```
+
+## Measuring Cc and Cs
+
+```formula
+Two tests with a capacitance bridge:
+1. All three cores bunched together, measured against the sheath: the $C_c$ are shorted out, so $C_1 = 3C_s$.
+2. Two cores joined to the sheath, measured between the third core and the sheath: $C_2 = C_s + 2C_c$.
+
+From these: $C_s = \dfrac{C_1}{3}$, $C_c = \dfrac{C_2 - C_s}{2}$, and $C_N = C_s + 3C_c = \dfrac{3}{2}C_2 - \dfrac{C_1}{6}$.
+```
+
+```example Worked example 2: from test readings to C_N
+Test 1 (three cores bunched to sheath) gives 1.8 μF; test 2 (two cores joined to the sheath, third core to sheath) gives 1.0 μF. Find $C_s$, $C_c$ and $C_N$.
+:::given $\given{C_1 = 1.8\ \mu\text{F}},\ \given{C_2 = 1.0\ \mu\text{F}}$
+:::find $C_s$, $C_c$, $C_N$
+:::step First test.
+$C_s = 1.8/3 = 0.6\ \mu\text{F}$
+:::step Second test: $C_2 = C_s + 2C_c$.
+$C_c = (1.0 - 0.6)/2 = 0.2\ \mu\text{F}$
+:::step Capacitance to neutral.
+$C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 1.2$ ✓)
+:::answer $\ans{C_s = 0.6,\ C_c = 0.2,\ C_N = 1.2\ \mu\text{F}}$
+```
+
+```watchout
+- Use $C_s + 3C_c$, not $C_s + C_c$ or $C_s + 2C_c$, for the capacitance to neutral.
+- Use the **phase** voltage for the per-phase charging current.
+```
+
+## Summary of this topic
+
+- $C_N = C_s + 3C_c$; $I_c = \omega C_N V_L/\sqrt3$.
+- Tests: bunched cores give $3C_s$; two cores to sheath give $C_s + 2C_c$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core') AND cs.slug = 'main'), 'c-ps3-three-core', '<svg xmlns="http://www.w3.org/2000/svg" width="330" viewBox="0 0 330 260">
+<circle cx="150" cy="130" r="110" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="232.0" y="238.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath (earthed)</text>
+<circle cx="150" cy="82" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="196" cy="160" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="196.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<circle cx="104" cy="160" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="104.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="157.11179027922012" y1="94.05912264737324" x2="171.73003745013926" y2="118.8465852415405" stroke="currentColor" stroke-width="1.4"/>
+<line x1="174.26996254986074" y1="123.1534147584595" x2="188.88820972077988" y2="147.94087735262676" stroke="currentColor" stroke-width="1.4"/>
+<line x1="177.8" y1="115.3" x2="165.7" y2="122.4" stroke="currentColor" stroke-width="2.2"/>
+<line x1="180.3" y1="119.6" x2="168.2" y2="126.7" stroke="currentColor" stroke-width="2.2"/>
+<text x="190.4" y="115.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cc</text>
+<line x1="182.0" y1="160.0" x2="152.5" y2="160.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="147.5" y1="160.0" x2="118.0" y2="160.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="152.5" y1="167.0" x2="152.5" y2="153.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="147.5" y1="167.0" x2="147.5" y2="153.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="150.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cc</text>
+<line x1="111.11179027922012" y1="147.94087735262676" x2="125.73003745013926" y2="123.1534147584595" stroke="currentColor" stroke-width="1.4"/>
+<line x1="128.26996254986074" y1="118.8465852415405" x2="142.88820972077988" y2="94.05912264737324" stroke="currentColor" stroke-width="1.4"/>
+<line x1="119.7" y1="119.6" x2="131.8" y2="126.7" stroke="currentColor" stroke-width="2.2"/>
+<line x1="122.2" y1="115.3" x2="134.3" y2="122.4" stroke="currentColor" stroke-width="2.2"/>
+<text x="109.6" y="115.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cc</text>
+<line x1="150.0" y1="68.0" x2="150.0" y2="46.5" stroke="currentColor" stroke-width="1.4"/>
+<line x1="150.0" y1="41.5" x2="150.0" y2="20.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="143.0" y1="46.5" x2="157.0" y2="46.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="143.0" y1="41.5" x2="157.0" y2="41.5" stroke="currentColor" stroke-width="2.2"/>
+<text x="134.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cs</text>
+<line x1="207.7265483557406" y1="167.64774892765692" x2="222.83783051189755" y2="177.5029329425419" stroke="currentColor" stroke-width="1.4"/>
+<line x1="227.02588349609061" y1="180.23427184527648" x2="242.13716565224757" y2="190.08945586016145" stroke="currentColor" stroke-width="1.4"/>
+<line x1="226.7" y1="171.6" x2="219.0" y2="183.4" stroke="currentColor" stroke-width="2.2"/>
+<line x1="230.8" y1="174.4" x2="223.2" y2="186.1" stroke="currentColor" stroke-width="2.2"/>
+<text x="236.6" y="167.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cs</text>
+<line x1="92.2734516442594" y1="167.64774892765692" x2="77.16216948810245" y2="177.5029329425419" stroke="currentColor" stroke-width="1.4"/>
+<line x1="72.97411650390939" y1="180.23427184527648" x2="57.86283434775244" y2="190.08945586016145" stroke="currentColor" stroke-width="1.4"/>
+<line x1="81.0" y1="183.4" x2="73.3" y2="171.6" stroke="currentColor" stroke-width="2.2"/>
+<line x1="76.8" y1="186.1" x2="69.2" y2="174.4" stroke="currentColor" stroke-width="2.2"/>
+<text x="80.9" y="194.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-losses-rating'), 1, 'Cable losses and current rating', '## Losses in a cable
+
+Heat in a cable comes from three places:
+1. **$I^2R$ loss in the conductor** (the main one);
+2. **dielectric loss** in the insulation;
+3. **sheath and armour losses** (eddy currents and circulating currents).
+
+All three are real, and together they decide how much current the cable can carry.
+
+## Dielectric loss and the loss angle
+
+A perfect insulator would draw a charging current exactly 90° ahead of the voltage. A real one also lets a small in-phase (leakage) current through, so the current leads by a little less than 90°. The small angle by which it falls short is the **loss angle** $\delta$; $\tan\delta$ is the **dissipation factor**.
+
+```formula
+- Dielectric loss: $P = \omega C V^2 \tan\delta$ (watt), with $V$ the voltage across the insulation (core to sheath; phase voltage on three-phase).
+- For a three-phase system of three single-core cables, total loss $= 3 \times \omega C V_{\text{ph}}^2\tan\delta = \omega C V_L^2\tan\delta$.
+- A good insulation has a very small $\tan\delta$ (XLPE about $2 \times 10^{-4}$, oil-paper about $3 \times 10^{-3}$).
+- Dielectric loss rises with the **square of the voltage**, so it matters most for high-voltage cables.
+```
+
+```example Worked example 1: dielectric loss per km
+A 66 kV three-phase system uses single-core cables with $C = 0.2\ \mu$F/km and $\tan\delta = 0.003$. Find the dielectric loss per km in one cable. Take $66/\sqrt3 = 38.1$.
+:::given $\given{V_{\text{ph}} = 38.1\ \text{kV}},\ \given{C = 0.2\ \mu\text{F/km}},\ \given{\tan\delta = 0.003},\ \given{f = 50\ \text{Hz}}$
+:::find $P$ per km
+:::step $\omega C = 314.16 \times 0.2 \times 10^{-6}$.
+$= 6.28 \times 10^{-5}$
+:::step $V^2 = (38\,100)^2$.
+$= 1.452 \times 10^{9}$
+:::step Multiply with $\tan\delta$.
+$6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
+:::answer $\ans{P \approx 274\ \text{W/km per cable}}$
+```
+
+## Sheath losses and cross-bonding
+
+```remember
+- Single-core cables carrying a.c. induce voltages in their own metallic sheaths. If the sheaths are bonded (joined) and earthed at both ends, **circulating currents** flow in them: **sheath loss**. There are also **eddy currents** inside each sheath.
+- **Cross-bonding**: the route is split into three equal sections; at each joint the sheaths are cross-connected so that each sheath path passes alongside all three phases in turn. The three induced voltages then add to (nearly) zero and the circulating current goes away.
+- Cross-bonding works properly **together with transposition** of the cables, so that the induced voltages are truly equal and cancel. This is the usual way to eliminate sheath losses.
+- Other ways: bonding the sheath at one point only (single-point bonding), or using three-core cables (the three fields cancel inside the common sheath).
+```
+
+## Current rating and voltage drop
+
+```remember
+- The **current rating** is the current at which the conductor reaches its highest safe temperature (about 70 °C for PVC, 90 °C for XLPE, 65 °C for paper). Heat must flow out through the insulation, the sheath, the serving and the soil. Each has a **thermal resistance**.
+- Rating falls when cables are grouped together, laid deep, or in hot or dry soil (high soil thermal resistivity).
+- In wiring cables, the **voltage drop** is proportional to current × length: $V_{\text{drop}} = I \times R_{\text{per m}} \times l$. A table "1 V drop every $x$ metres at $I$ amperes" can be scaled for any other current and length.
+```
+
+```example Worked example 2: scaling a voltage drop
+A wiring cable gives a 1 V drop every 12 m when carrying 20 A. Find the drop in a 100 m run carrying 10 A.
+:::given $\given{1\ \text{V per } 12\ \text{m at } 20\ \text{A}}$
+:::find drop for 100 m at 10 A
+:::step Drop is proportional to length.
+$100/12 = 8.33\ \text{V at } 20\ \text{A}$
+:::step Drop is proportional to current.
+$8.33 \times 10/20$
+:::answer $\ans{\approx 4.2\ \text{V}}$
+```
+
+```watchout
+- Dielectric loss is $\omega CV^2\tan\delta$: **voltage squared** and **tan** δ (not $\cos\delta$ or $\sin\delta$).
+- To kill sheath losses, cross-bond **and** transpose.
+```
+
+## Summary of this topic
+
+- Heat sources: $I^2R$, dielectric loss, sheath and armour loss.
+- $P_{\text{diel}} = \omega CV^2\tan\delta$.
+- Cross-bonding with transposition removes circulating sheath currents.
+- Current rating is a heat limit; voltage drop scales with current × length.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- Insulation resistance: $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ ($\propto 1/l$).
+- Capacitance: $C = \dfrac{2\pi\varepsilon_0\varepsilon_r l}{\ln(R/r)}$; charging current $I_c = \omega CV_{\text{ph}}$.
+- Stress: $g = \dfrac{V}{x\ln(R/r)}$; $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core; $g_{\max}/g_{\min} = R/r$.
+- Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.
+- Capacitance grading for equal $g_{\max}$: $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$.
+- Three-core: $C_N = C_s + 3C_c$; tests: $C_1 = 3C_s$, $C_2 = C_s + 2C_c$, $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$.
+- Dielectric loss: $P = \omega CV^2\tan\delta$.
+```
+
+### One-line facts that are asked again and again
+
+```remember
+- Layers: core, insulation, metallic sheath (moisture), bedding (protects the sheath from corrosion and the armour), armouring (mechanical), serving.
+- Insulation needs **high** resistivity, high dielectric strength, high temperature withstand.
+- Belted ≤ 11 kV; screened (H-type, S.L.) 22–66 kV; oil-filled and gas-pressure above 66 kV (pressure stops voids).
+- Insulation resistance of 100 km = $\tfrac{1}{10}$ of that of 10 km.
+- Cables in series: conductor R adds, insulation R in parallel.
+- Highest stress at the core surface.
+- Capacitance grading: highest $\varepsilon$ next to the core.
+- Heat: $I^2R$ + dielectric + sheath/armour losses.
+- Sheath loss removed by cross-bonding with transposition.
+- Cable vs line: much higher capacitance, lower inductance, lower surge impedance.
+```
+
+### Traps
+
+```watchout
+- Use the phase voltage for charging current and dielectric loss per core.
+- $\tan\delta$, not $\cos\delta$, in the loss formula.
+- $C_N = C_s + 3C_c$ (not $+C_c$).
+- Longer cable → **less** insulation resistance.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 
@@ -9458,6 +10018,2555 @@ BEGIN
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-corona');
 END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2018-128';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2018', '128')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Statement (I): A ''bedding'' is provided over to the metallic sheath in an underground cable. Statement (II): The bedding protects the metallic sheath against...', '**Statement (I):** A ''bedding'' is provided over to the metallic sheath in an underground cable.
+
+**Statement (II):** The bedding protects the metallic sheath against corrosion.
+', '**Idea used:** order of layers and the job of each (see *Cable construction and types → Parts of a cable*).
+
+- Statement (I): the bedding (jute or paper tape with compound) goes over the metallic sheath, under the armouring. True.
+- Statement (II): its purpose is to protect the sheath against corrosion and against injury from the armouring. True, and it is the reason the bedding is there.
+
+(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-128', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): A ''bedding'' is provided over to the metallic sheath in an underground cable. Statement (II): The bedding protects the metallic sheath against...'), stem_md = '**Statement (I):** A ''bedding'' is provided over to the metallic sheath in an underground cable.
+
+**Statement (II):** The bedding protects the metallic sheath against corrosion.
+', solution_md = '**Idea used:** order of layers and the job of each (see *Cable construction and types → Parts of a cable*).
+
+- Statement (I): the bedding (jute or paper tape with compound) goes over the metallic sheath, under the armouring. True.
+- Statement (II): its purpose is to protect the sheath against corrosion and against injury from the armouring. True, and it is the reason the bedding is there.
+
+(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-128', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '128', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('128');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Both Statement (I) and Statement (II) are individually true, but Statement (II) is NOT the correct explanation of Statement (I)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Statement (I) is true, but Statement (II) is false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Statement (I) is false, but Statement (II) is true', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2019-125';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2019', '125')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following properties regarding insulation for cables: 1. A low specific resistance 2. High temperature withstand 3. High dielectric strength...', 'Consider the following properties regarding insulation for cables:
+
+1. A low specific resistance
+2. High temperature withstand
+3. High dielectric strength
+
+Which of the above properties of insulation are correct while using cables?
+', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+Insulation must have a **high** specific resistance (so the leakage current is small). Statements 2 and 3 are correct.
+
+**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-125', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following properties regarding insulation for cables: 1. A low specific resistance 2. High temperature withstand 3. High dielectric strength...'), stem_md = 'Consider the following properties regarding insulation for cables:
+
+1. A low specific resistance
+2. High temperature withstand
+3. High dielectric strength
+
+Which of the above properties of insulation are correct while using cables?
+', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+Insulation must have a **high** specific resistance (so the leakage current is small). Statements 2 and 3 are correct.
+
+**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-125', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '125', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('125');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 and 2 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 and 3 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 and 3 only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 2 and 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2026-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2026', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the following Lists regarding cable conductors: | List-I (Property) | List-II (Value) | |---|---| | P. Specific gravity of copper | 1. 15 kg/mm² | |...', 'Match the following Lists regarding cable conductors:
+
+| List-I (Property) | List-II (Value) |
+|---|---|
+| P. Specific gravity of copper | 1. 15 kg/mm² |
+| Q. Ultimate tensile strength of copper | 2. 8·890 |
+| R. Specific gravity of aluminium | 3. 40 kg/mm² |
+| S. Ultimate tensile strength of aluminium | 4. 2·71 |
+
+Select the correct answer using the code given below.
+', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+1. Specific gravities have no unit: copper 8.89, aluminium 2.71. So P-2, R-4.
+2. Tensile strengths are in kg/mm²: hard-drawn copper about 40, aluminium about 15. So Q-3, S-1.
+
+**Without a calculator:** copper is heavier and stronger than aluminium; only (B) gives copper the larger number in both rows.
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following Lists regarding cable conductors: | List-I (Property) | List-II (Value) | |---|---| | P. Specific gravity of copper | 1. 15 kg/mm² | |...'), stem_md = 'Match the following Lists regarding cable conductors:
+
+| List-I (Property) | List-II (Value) |
+|---|---|
+| P. Specific gravity of copper | 1. 15 kg/mm² |
+| Q. Ultimate tensile strength of copper | 2. 8·890 |
+| R. Specific gravity of aluminium | 3. 40 kg/mm² |
+| S. Ultimate tensile strength of aluminium | 4. 2·71 |
+
+Select the correct answer using the code given below.
+', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+1. Specific gravities have no unit: copper 8.89, aluminium 2.71. So P-2, R-4.
+2. Tensile strengths are in kg/mm²: hard-drawn copper about 40, aluminium about 15. So Q-3, S-1.
+
+**Without a calculator:** copper is heavier and stronger than aluminium; only (B) gives copper the larger number in both rows.
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'P-3, Q-4, R-1, S-2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P-2, Q-3, R-4, S-1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'P-1, Q-3, R-4, S-2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-4, Q-1, R-2, S-3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The insulation resistance of a cable of length 10 km is 1 MΩ. For a length of 100 km of the same cable, the insulation resistance will be', 'The insulation resistance of a cable of length 10 km is 1 MΩ. For a length of 100 km of the same cable, the insulation resistance will be
+', '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r} \propto \dfrac{1}{l}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+Length × 10, so insulation resistance ÷ 10: $1 \div 10 = 0.1$ MΩ. (B) treats it like conductor resistance.
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q75, word for word.
+
+**Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The insulation resistance of a cable of length 10 km is 1 MΩ. For a length of 100 km of the same cable, the insulation resistance will be'), stem_md = 'The insulation resistance of a cable of length 10 km is 1 MΩ. For a length of 100 km of the same cable, the insulation resistance will be
+', solution_md = '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r} \propto \dfrac{1}{l}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+Length × 10, so insulation resistance ÷ 10: $1 \div 10 = 0.1$ MΩ. (B) treats it like conductor resistance.
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q75, word for word.
+
+**Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.1 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.01 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ $\times 10^6$.
+', '**Idea used:** in series, conductor resistances add but insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+
+```example Working
+:::given $\given{0.7\ \Omega,\ 0.5\ \Omega};\ \given{600\ \text{M}\Omega,\ 900\ \text{M}\Omega}$
+:::find ratio in units of $10^6$
+:::step Conductor resistance.
+$0.7 + 0.5 = 1.2\ \Omega$
+:::step Insulation resistance (parallel).
+$\dfrac{600 \times 900}{1500} = 360\ \text{M}\Omega$
+:::step Ratio.
+$\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
+:::answer $\ans{300}$
+```
+
+(A) adds the insulation resistances in series: $1500/1.2 = 1250$.
+
+**Answer: 300 (B).** *(Our solution; GATE 2021 key not in the dump.)*
+', 'READY', 'NAT', 299, 301, 2, 'UNVERIFIED', 'gate-2021-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...'), stem_md = 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ $\times 10^6$.
+', solution_md = '**Idea used:** in series, conductor resistances add but insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+
+```example Working
+:::given $\given{0.7\ \Omega,\ 0.5\ \Omega};\ \given{600\ \text{M}\Omega,\ 900\ \text{M}\Omega}$
+:::find ratio in units of $10^6$
+:::step Conductor resistance.
+$0.7 + 0.5 = 1.2\ \Omega$
+:::step Insulation resistance (parallel).
+$\dfrac{600 \times 900}{1500} = 360\ \text{M}\Omega$
+:::step Ratio.
+$\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
+:::answer $\ans{300}$
+```
+
+(A) adds the insulation resistances in series: $1500/1.2 = 1250$.
+
+**Answer: 300 (B).** *(Our solution; GATE 2021 key not in the dump.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 299, nat_max = 301, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1250', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '300', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1200', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-67';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '67')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown...', 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
+
+*(Figure, in words: the 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.)*
+', '**Idea used:** the voltmeter goes in parallel with the 4 MΩ; then it is a potential divider (see *Insulation resistance → Measuring insulation resistance*).
+
+```example Working
+:::given $\given{1000\ \text{V}},\ \given{4\ \text{M}\Omega},\ \given{6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
+:::find voltmeter reading
+:::step Voltmeter ∥ 4 MΩ.
+$\dfrac{4000 \times 50}{4050} = 49.4\ \text{k}\Omega$
+:::step Divider with the 6 MΩ.
+$1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
+:::answer $\ans{\approx 8\ \text{V}}$
+```
+
+**Without a calculator:** 50 kΩ is tiny next to 6 MΩ, so the reading is about $1000 \times 50/6050 \approx 8$ V.
+
+**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-67', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown...'), stem_md = 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
+
+*(Figure, in words: the 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.)*
+', solution_md = '**Idea used:** the voltmeter goes in parallel with the 4 MΩ; then it is a potential divider (see *Insulation resistance → Measuring insulation resistance*).
+
+```example Working
+:::given $\given{1000\ \text{V}},\ \given{4\ \text{M}\Omega},\ \given{6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
+:::find voltmeter reading
+:::step Voltmeter ∥ 4 MΩ.
+$\dfrac{4000 \times 50}{4050} = 49.4\ \text{k}\Omega$
+:::step Divider with the 6 MΩ.
+$1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
+:::answer $\ans{\approx 8\ \text{V}}$
+```
+
+**Without a calculator:** 50 kΩ is tiny next to 6 MΩ, so the reading is about $1000 \times 50/6050 \approx 8$ V.
+
+**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '67', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('67');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '16 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '24 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2025-124';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2025', '124')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The insulation resistances $R1$ and $R2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high...', 'The insulation resistances $R_1$ and $R_2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high resistance $r$. When the supply voltage is 500 V, the values of $r = 20000\ \Omega$, $i_1 = 1$ mA and $i_2 = 0.5$ mA, the insulation resistances $R_1$ and $R_2$ respectively are
+', '**Idea used:** with one main earthed through $r$, the network is a simple divider; two readings give two equations (see *Insulation resistance → Measuring insulation resistance*).
+
+```example Working
+:::given $\given{V = 500\ \text{V}},\ \given{r = 20\ \text{k}\Omega},\ \given{i_1 = 1\ \text{mA}},\ \given{i_2 = 0.5\ \text{mA}}$
+:::find $R_1$, $R_2$ (main 1 and main 2 to earth)
+:::step Main 1 earthed through $r$: drop across $r$ is $i_1 r = 20$ V, so earth is 480 V above main 2. The current through $R_2$ equals the current through $R_1$ and $r$ together:
+$\dfrac{20}{R_1} + 1\ \text{mA} = \dfrac{480}{R_2}$
+:::step Main 2 earthed through $r$: drop is $i_2 r = 10$ V, so main 1 is 490 V above earth:
+$\dfrac{490}{R_1} = \dfrac{10}{R_2} + 0.5\ \text{mA}$
+:::step Let $a = 1/R_1$, $b = 1/R_2$ (in 1/Ω). Second equation: $b = 49a - 5 \times 10^{-5}$. Put into the first:
+$20a + 10^{-3} = 480(49a - 5 \times 10^{-5}) \Rightarrow 23\,500\,a = 0.025$
+:::step Solve.
+$a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \times 10^{-6} \Rightarrow R_2 = 0.47\ \text{M}\Omega$
+:::answer $\ans{R_1 \approx 0.94\ \text{M}\Omega,\ R_2 \approx 0.47\ \text{M}\Omega}$
+```
+
+**Check:** $R_1 = 2R_2$ fits the readings: the main with the larger insulation resistance gives the larger current when the other side leaks more.
+
+**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'ese-2025-124', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The insulation resistances $R1$ and $R2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high...'), stem_md = 'The insulation resistances $R_1$ and $R_2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high resistance $r$. When the supply voltage is 500 V, the values of $r = 20000\ \Omega$, $i_1 = 1$ mA and $i_2 = 0.5$ mA, the insulation resistances $R_1$ and $R_2$ respectively are
+', solution_md = '**Idea used:** with one main earthed through $r$, the network is a simple divider; two readings give two equations (see *Insulation resistance → Measuring insulation resistance*).
+
+```example Working
+:::given $\given{V = 500\ \text{V}},\ \given{r = 20\ \text{k}\Omega},\ \given{i_1 = 1\ \text{mA}},\ \given{i_2 = 0.5\ \text{mA}}$
+:::find $R_1$, $R_2$ (main 1 and main 2 to earth)
+:::step Main 1 earthed through $r$: drop across $r$ is $i_1 r = 20$ V, so earth is 480 V above main 2. The current through $R_2$ equals the current through $R_1$ and $r$ together:
+$\dfrac{20}{R_1} + 1\ \text{mA} = \dfrac{480}{R_2}$
+:::step Main 2 earthed through $r$: drop is $i_2 r = 10$ V, so main 1 is 490 V above earth:
+$\dfrac{490}{R_1} = \dfrac{10}{R_2} + 0.5\ \text{mA}$
+:::step Let $a = 1/R_1$, $b = 1/R_2$ (in 1/Ω). Second equation: $b = 49a - 5 \times 10^{-5}$. Put into the first:
+$20a + 10^{-3} = 480(49a - 5 \times 10^{-5}) \Rightarrow 23\,500\,a = 0.025$
+:::step Solve.
+$a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \times 10^{-6} \Rightarrow R_2 = 0.47\ \text{M}\Omega$
+:::answer $\ans{R_1 \approx 0.94\ \text{M}\Omega,\ R_2 \approx 0.47\ \text{M}\Omega}$
+```
+
+**Check:** $R_1 = 2R_2$ fits the readings: the main with the larger insulation resistance gives the larger current when the other side leaks more.
+
+**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'ese-2025-124', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '124', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('124');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.47 MΩ and 0.28 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.94 MΩ and 0.28 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.47 MΩ and 0.47 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.94 MΩ and 0.47 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2019-123';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2019', '123')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the...', 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the maximum field strength will be nearly
+', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core surface (see *Capacitance and dielectric stress → Dielectric stress*).
+
+```example Working
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.5 + 1.5 = 2\ \text{cm}},\ \given{V = 33\ \text{kV}}$
+:::find $g_{\max}$
+:::step $\ln(R/r) = \ln 4$.
+$= 1.386$
+:::step $r\ln(R/r)$.
+$0.5 \times 1.386 = 0.693\ \text{cm}$
+:::step Divide.
+$33 / 0.693 = 47.6\ \text{kV/cm}$
+:::answer $\ans{g_{\max} \approx 47\,600\ \text{V/cm}}$
+```
+
+The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = core radius + insulation thickness.
+
+**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-123', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the...'), stem_md = 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the maximum field strength will be nearly
+', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core surface (see *Capacitance and dielectric stress → Dielectric stress*).
+
+```example Working
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.5 + 1.5 = 2\ \text{cm}},\ \given{V = 33\ \text{kV}}$
+:::find $g_{\max}$
+:::step $\ln(R/r) = \ln 4$.
+$= 1.386$
+:::step $r\ln(R/r)$.
+$0.5 \times 1.386 = 0.693\ \text{cm}$
+:::step Divide.
+$33 / 0.693 = 47.6\ \text{kV/cm}$
+:::answer $\ans{g_{\max} \approx 47\,600\ \text{V/cm}}$
+```
+
+The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = core radius + insulation thickness.
+
+**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-123', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '123', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('123');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '41,000 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '43,200 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45,400 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '47,600 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2023-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2023', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal...', 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal sheathed for a working voltage of 85 kV if the dielectric strength of the insulating material is 65 kV/cm?
+', '**Idea used:** with $R/r = e$, $d = 2V/g_{\max}$ and $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+```example Working
+:::given $\given{V = 85\ \text{kV}},\ \given{g_{\max} = 65\ \text{kV/cm}}$
+:::find overall diameter $D$
+:::step Conductor diameter.
+$d = \dfrac{2 \times 85}{65} = 2.6\ \text{cm}$
+:::step Overall (sheath) diameter.
+$D = e \times 2.6$
+:::answer $\ans{D = 2.6e\ \text{cm}}$
+```
+
+The voltage and strength are used as given (both the same kind of value).
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2023-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal...'), stem_md = 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal sheathed for a working voltage of 85 kV if the dielectric strength of the insulating material is 65 kV/cm?
+', solution_md = '**Idea used:** with $R/r = e$, $d = 2V/g_{\max}$ and $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+```example Working
+:::given $\given{V = 85\ \text{kV}},\ \given{g_{\max} = 65\ \text{kV/cm}}$
+:::find overall diameter $D$
+:::step Conductor diameter.
+$d = \dfrac{2 \times 85}{65} = 2.6\ \text{cm}$
+:::step Overall (sheath) diameter.
+$D = e \times 2.6$
+:::answer $\ans{D = 2.6e\ \text{cm}}$
+```
+
+The voltage and strength are used as given (both the same kind of value).
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1·6e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2·6e cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3·6e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4·6e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2024-116';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2024', '116')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the...', 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the insulating material being 60 kV/cm?
+', '**Idea used:** most economical size: $d = 2V/g_{\max}$, sheath diameter $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+```example Working
+:::given $\given{V = 80\ \text{kV}},\ \given{g_{\max} = 60\ \text{kV/cm}}$
+:::find conductor diameter, sheath diameter
+:::step Conductor.
+$d = \dfrac{2 \times 80}{60} = 2.66\ \text{cm}$
+:::step Sheath.
+$D = 2.66e\ \text{cm}$
+:::answer $\ans{2.66\ \text{cm and } 2.66e\ \text{cm}}$
+```
+
+Here "overall diameter" means the overall diameter of the **conductor**; the second value is the sheath. Only (A) keeps the ratio $e$ between the same two numbers.
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-116', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the...'), stem_md = 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the insulating material being 60 kV/cm?
+', solution_md = '**Idea used:** most economical size: $d = 2V/g_{\max}$, sheath diameter $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+```example Working
+:::given $\given{V = 80\ \text{kV}},\ \given{g_{\max} = 60\ \text{kV/cm}}$
+:::find conductor diameter, sheath diameter
+:::step Conductor.
+$d = \dfrac{2 \times 80}{60} = 2.66\ \text{cm}$
+:::step Sheath.
+$D = 2.66e\ \text{cm}$
+:::answer $\ans{2.66\ \text{cm and } 2.66e\ \text{cm}}$
+```
+
+Here "overall diameter" means the overall diameter of the **conductor**; the second value is the sheath. Only (A) keeps the ratio $e$ between the same two numbers.
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-116', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '116', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('116');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2·66 cm and 2·66e cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3·66 cm and 3·66e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4·66 cm and 4·66e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3·66 cm and 2·66e cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-three-core';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between...', 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between each pair of conductors is 0.2 μF and the capacitance between each line conductor and the sheath is 0.4 μF. The per-phase charging current is
+
+![Three cores R, Y and B inside an earthed outer sheath, with C1 between each pair of cores and C2 from each core to the sheath](fig:q-gate2010-q43)
+', '**Idea used:** capacitance to neutral $C_N = C_s + 3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+```example Working
+:::given $\given{C_c = 0.2\ \mu\text{F}},\ \given{C_s = 0.4\ \mu\text{F}},\ \given{V_L = 11\ \text{kV}}$
+:::find $I_c$ per phase
+:::step Capacitance to neutral.
+$C_N = 0.4 + 3 \times 0.2 = 1.0\ \mu\text{F}$
+:::step Phase voltage.
+$11\,000/\sqrt3 = 6351\ \text{V}$
+:::step $I_c = \omega C_N V_{\text{ph}}$.
+$314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
+:::answer $\ans{I_c \approx 2.0\ \text{A}}$
+```
+
+(D) uses the line voltage: $314.16 \times 10^{-6} \times 11\,000 = 3.5$ A.
+
+**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between...'), stem_md = 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between each pair of conductors is 0.2 μF and the capacitance between each line conductor and the sheath is 0.4 μF. The per-phase charging current is
+
+![Three cores R, Y and B inside an earthed outer sheath, with C1 between each pair of cores and C2 from each core to the sheath](fig:q-gate2010-q43)
+', solution_md = '**Idea used:** capacitance to neutral $C_N = C_s + 3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+```example Working
+:::given $\given{C_c = 0.2\ \mu\text{F}},\ \given{C_s = 0.4\ \mu\text{F}},\ \given{V_L = 11\ \text{kV}}$
+:::find $I_c$ per phase
+:::step Capacitance to neutral.
+$C_N = 0.4 + 3 \times 0.2 = 1.0\ \mu\text{F}$
+:::step Phase voltage.
+$11\,000/\sqrt3 = 6351\ \text{V}$
+:::step $I_c = \omega C_N V_{\text{ph}}$.
+$314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
+:::answer $\ans{I_c \approx 2.0\ \text{A}}$
+```
+
+(D) uses the line voltage: $314.16 \times 10^{-6} \times 11\,000 = 3.5$ A.
+
+**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2.0 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.4 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.7 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-q43', '<svg xmlns="http://www.w3.org/2000/svg" width="330" viewBox="0 0 330 260">
+<circle cx="150" cy="130" r="110" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="232.0" y="238.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath (earthed)</text>
+<circle cx="150" cy="82" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="196" cy="160" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="196.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<circle cx="104" cy="160" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="104.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="157.11179027922012" y1="94.05912264737324" x2="171.73003745013926" y2="118.8465852415405" stroke="currentColor" stroke-width="1.4"/>
+<line x1="174.26996254986074" y1="123.1534147584595" x2="188.88820972077988" y2="147.94087735262676" stroke="currentColor" stroke-width="1.4"/>
+<line x1="177.8" y1="115.3" x2="165.7" y2="122.4" stroke="currentColor" stroke-width="2.2"/>
+<line x1="180.3" y1="119.6" x2="168.2" y2="126.7" stroke="currentColor" stroke-width="2.2"/>
+<text x="190.4" y="115.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C1</text>
+<line x1="182.0" y1="160.0" x2="152.5" y2="160.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="147.5" y1="160.0" x2="118.0" y2="160.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="152.5" y1="167.0" x2="152.5" y2="153.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="147.5" y1="167.0" x2="147.5" y2="153.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="150.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C1</text>
+<line x1="111.11179027922012" y1="147.94087735262676" x2="125.73003745013926" y2="123.1534147584595" stroke="currentColor" stroke-width="1.4"/>
+<line x1="128.26996254986074" y1="118.8465852415405" x2="142.88820972077988" y2="94.05912264737324" stroke="currentColor" stroke-width="1.4"/>
+<line x1="119.7" y1="119.6" x2="131.8" y2="126.7" stroke="currentColor" stroke-width="2.2"/>
+<line x1="122.2" y1="115.3" x2="134.3" y2="122.4" stroke="currentColor" stroke-width="2.2"/>
+<text x="109.6" y="115.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C1</text>
+<line x1="150.0" y1="68.0" x2="150.0" y2="46.5" stroke="currentColor" stroke-width="1.4"/>
+<line x1="150.0" y1="41.5" x2="150.0" y2="20.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="143.0" y1="46.5" x2="157.0" y2="46.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="143.0" y1="41.5" x2="157.0" y2="41.5" stroke="currentColor" stroke-width="2.2"/>
+<text x="134.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C2</text>
+<line x1="207.7265483557406" y1="167.64774892765692" x2="222.83783051189755" y2="177.5029329425419" stroke="currentColor" stroke-width="1.4"/>
+<line x1="227.02588349609061" y1="180.23427184527648" x2="242.13716565224757" y2="190.08945586016145" stroke="currentColor" stroke-width="1.4"/>
+<line x1="226.7" y1="171.6" x2="219.0" y2="183.4" stroke="currentColor" stroke-width="2.2"/>
+<line x1="230.8" y1="174.4" x2="223.2" y2="186.1" stroke="currentColor" stroke-width="2.2"/>
+<text x="236.6" y="167.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C2</text>
+<line x1="92.2734516442594" y1="167.64774892765692" x2="77.16216948810245" y2="177.5029329425419" stroke="currentColor" stroke-width="1.4"/>
+<line x1="72.97411650390939" y1="180.23427184527648" x2="57.86283434775244" y2="190.08945586016145" stroke="currentColor" stroke-width="1.4"/>
+<line x1="81.0" y1="183.4" x2="73.3" y2="171.6" stroke="currentColor" stroke-width="2.2"/>
+<line x1="76.8" y1="186.1" x2="69.2" y2="174.4" stroke="currentColor" stroke-width="2.2"/>
+<text x="80.9" y="194.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-three-core');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2018-112';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2018', '112')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)', 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)
+', '**Idea used:** the capacitive part of the current is $I_c = \omega CV$; the current leads the voltage by $(90° - \delta)$, so its in-phase (loss) part is $I_c\tan\delta$, and $P = V \times I_c\tan\delta = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+(B) and (D) are not even in watts (only one $V$).
+
+**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-112', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)'), stem_md = 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)
+', solution_md = '**Idea used:** the capacitive part of the current is $I_c = \omega CV$; the current leads the voltage by $(90° - \delta)$, so its in-phase (loss) part is $I_c\tan\delta$, and $P = V \times I_c\tan\delta = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+(B) and (D) are not even in watts (only one $V$).
+
+**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-112', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '112', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('112');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\omega CV^2\cos\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\omega CV\tan\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\omega CV^2\tan\delta$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\omega CV\sin\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-52';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '52')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE...', 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE is $2 \times 10^{-4}$, the dielectric power loss in this cable in W/km is
+', '**Idea used:** $P = \omega CV^2\tan\delta$ with $V$ = voltage across the insulation = phase voltage of the 110 kV system (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+```example Working
+:::given $\given{V_L = 110\ \text{kV}},\ \given{C = 125\ \text{nF/km}},\ \given{\tan\delta = 2 \times 10^{-4}}$
+:::find $P$ per km
+:::step Phase voltage.
+$110/\sqrt3 = 63.5\ \text{kV}$
+:::step $\omega C$.
+$314.16 \times 125 \times 10^{-9} = 3.93 \times 10^{-5}$
+:::step $V^2$.
+$(63\,500)^2 = 4.03 \times 10^{9}$
+:::step Multiply with $\tan\delta$.
+$3.93 \times 10^{-5} \times 4.03 \times 10^{9} \times 2 \times 10^{-4} = 31.7$
+:::answer $\ans{P \approx 31.7\ \text{W/km}}$
+```
+
+With the line voltage the result would be 95 W/km, which is not an option.
+
+**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-52', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE...'), stem_md = 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE is $2 \times 10^{-4}$, the dielectric power loss in this cable in W/km is
+', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta$ with $V$ = voltage across the insulation = phase voltage of the 110 kV system (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+```example Working
+:::given $\given{V_L = 110\ \text{kV}},\ \given{C = 125\ \text{nF/km}},\ \given{\tan\delta = 2 \times 10^{-4}}$
+:::find $P$ per km
+:::step Phase voltage.
+$110/\sqrt3 = 63.5\ \text{kV}$
+:::step $\omega C$.
+$314.16 \times 125 \times 10^{-9} = 3.93 \times 10^{-5}$
+:::step $V^2$.
+$(63\,500)^2 = 4.03 \times 10^{9}$
+:::step Multiply with $\tan\delta$.
+$3.93 \times 10^{-5} \times 4.03 \times 10^{9} \times 2 \times 10^{-4} = 31.7$
+:::answer $\ans{P \approx 31.7\ \text{W/km}}$
+```
+
+With the line voltage the result would be 95 W/km, which is not an option.
+
+**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '31.7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '37.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '189.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2021-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2021', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following are the sources of heat generation within the cables? 1. $I^2R$ losses in the conductor. 2. Dielectric losses in the cable...', 'Which of the following are the sources of heat generation within the cables?
+
+1. $I^2R$ losses in the conductor.
+2. Dielectric losses in the cable insulation.
+3. Losses in the metallic sheath and armourings.
+
+Select the correct answer using the code given below:
+', '**Idea used:** see *Cable losses and current rating → Losses in a cable*.
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following are the sources of heat generation within the cables? 1. $I^2R$ losses in the conductor. 2. Dielectric losses in the cable...'), stem_md = 'Which of the following are the sources of heat generation within the cables?
+
+1. $I^2R$ losses in the conductor.
+2. Dielectric losses in the cable insulation.
+3. Losses in the metallic sheath and armourings.
+
+Select the correct answer using the code given below:
+', solution_md = '**Idea used:** see *Cable losses and current rating → Losses in a cable*.
+
+**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 and 2 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1, 2 and 3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 and 3 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 and 3 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ese-2017-51';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('ESE-2017', '51')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly', 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly
+', '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+
+$\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
+
+("7/0·029" means 7 strands, each 0.029 inch in diameter; it is not needed here.)
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-51', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly'), stem_md = 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly
+', solution_md = '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+
+$\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
+
+("7/0·029" means 7 strands, each 0.029 inch in diameter; it is not needed here.)
+
+**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4·2 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3·2 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1·2 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0·42 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-77';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '77')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In order to eliminate sheath losses in underground cables, a successful method is', 'In order to eliminate sheath losses in underground cables, a successful method is
+', '**Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
+
+Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
+
+**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-77', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In order to eliminate sheath losses in underground cables, a successful method is'), stem_md = 'In order to eliminate sheath losses in underground cables, a successful method is
+', solution_md = '**Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
+
+Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
+
+**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('77');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'to transpose the cable along with cross-bonding', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'to transpose the cables only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cross-bonding of the cables is enough', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
+', '**Idea used:** voids (air pockets) in paper insulation ionise and damage it; pressure stops them forming (see *Cable construction and types → Types of cables*).
+
+**Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because'), stem_md = 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
+', solution_md = '**Idea used:** voids (air pockets) in paper insulation ionise and damage it; pressure stops them forming (see *Cable construction and types → Types of cables*).
+
+**Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the pressure of oil or gas will avoid the formation of voids', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the pressure will provide the strength of the cable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the pressure will enable the cable to withstand high voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the gas and oil at high pressure work as an insulator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The main purpose of the lead (metallic) sheath of a cable is to', 'The main purpose of the lead (metallic) sheath of a cable is to
+', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+Mechanical strength comes from the armouring.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main purpose of the lead (metallic) sheath of a cable is to'), stem_md = 'The main purpose of the lead (metallic) sheath of a cable is to
+', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+Mechanical strength comes from the armouring.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'give mechanical strength', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'keep moisture and gases out of the insulation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'carry the return current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reduce the capacitance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Armouring in an underground cable is provided to', 'Armouring in an underground cable is provided to
+', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Armouring in an underground cable is provided to'), stem_md = 'Armouring in an underground cable is provided to
+', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'protect the cable from mechanical injury', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'insulate the conductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the dielectric loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'keep out moisture', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Belted cables are generally used for voltages up to', 'Belted cables are generally used for voltages up to
+', '**Idea used:** above about 11 kV the tangential stress in a belted cable causes breakdown (see *Cable construction and types → Types of cables*).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Belted cables are generally used for voltages up to'), stem_md = 'Belted cables are generally used for voltages up to
+', solution_md = '**Idea used:** above about 11 kV the tangential stress in a belted cable causes breakdown (see *Cable construction and types → Types of cables*).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.1 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11 kV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '66 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '132 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a screened (H-type) cable, the electric field inside the insulation is', 'In a screened (H-type) cable, the electric field inside the insulation is
+', '**Idea used:** each core has an earthed metallised screen, so the field runs straight from the core to its own screen (see *Cable construction and types → Types of cables*).
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a screened (H-type) cable, the electric field inside the insulation is'), stem_md = 'In a screened (H-type) cable, the electric field inside the insulation is
+', solution_md = '**Idea used:** each core has an earthed metallised screen, so the field runs straight from the core to its own screen (see *Cable construction and types → Types of cables*).
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'purely radial', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'purely tangential', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'partly radial and partly tangential, as in a belted cable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Compared with an overhead line of the same voltage and length, an underground cable has', 'Compared with an overhead line of the same voltage and length, an underground cable has
+', '**Idea used:** conductors very close together with a high-permittivity insulation between them (see *Cable construction and types → Why underground cables*).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Compared with an overhead line of the same voltage and length, an underground cable has'), stem_md = 'Compared with an overhead line of the same voltage and length, an underground cable has
+', solution_md = '**Idea used:** conductors very close together with a high-permittivity insulation between them (see *Cable construction and types → Why underground cables*).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'lower capacitance and higher inductance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'higher capacitance and lower inductance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'higher capacitance and higher inductance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the same capacitance and inductance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
+', '**Idea used:** insulation resistance ∝ 1/length (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
+
+**Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of'), stem_md = 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
+', solution_md = '**Idea used:** insulation resistance ∝ 1/length (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
+
+**Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2·5 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5·5 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m,...', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
+', '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+```example Working
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}},\ \given{l = 2000\ \text{m}}$
+:::find $R_{\text{ins}}$
+:::step $\dfrac{\rho}{2\pi l}$.
+$\dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}$
+:::step Multiply by $\ln 1.8 = 0.588$.
+$2.34 \times 10^{8}\ \Omega$
+:::answer $\ans{\approx 234\ \text{M}\Omega}$
+```
+
+(B) uses $4\pi$ in place of $2\pi$; (C) uses $\pi$.
+
+**Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m,...'), stem_md = 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
+', solution_md = '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+```example Working
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}},\ \given{l = 2000\ \text{m}}$
+:::find $R_{\text{ins}}$
+:::step $\dfrac{\rho}{2\pi l}$.
+$\dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}$
+:::step Multiply by $\ln 1.8 = 0.588$.
+$2.34 \times 10^{8}\ \Omega$
+:::answer $\ans{\approx 234\ \text{M}\Omega}$
+```
+
+(B) uses $4\pi$ in place of $2\pi$; (C) uses $\pi$.
+
+**Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '234 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '117 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '468 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '250 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance', 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance
+', '**Idea used:** $R_{\text{ins}} \propto \ln(R/r)$, and $R$ grows with the thickness (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance'), stem_md = 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance
+', solution_md = '**Idea used:** $R_{\text{ins}} \propto \ln(R/r)$, and $R$ grows with the thickness (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'decreases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'stays the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'becomes zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The instrument normally used to measure the insulation resistance of a cable is a', 'The instrument normally used to measure the insulation resistance of a cable is a
+', '**Idea used:** see *Insulation resistance → Measuring insulation resistance*.
+
+The Kelvin bridge is for very low resistances.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The instrument normally used to measure the insulation resistance of a cable is a'), stem_md = 'The instrument normally used to measure the insulation resistance of a cable is a
+', solution_md = '**Idea used:** see *Insulation resistance → Measuring insulation resistance*.
+
+The Kelvin bridge is for very low resistances.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Wheatstone bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'megger', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Kelvin double bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'potentiometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-011';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the length of a single-core cable is doubled, its capacitance', 'If the length of a single-core cable is doubled, its capacitance
+', '**Idea used:** $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)} \propto l$ (see *Capacitance and dielectric stress → Capacitance of a single-core cable*).
+
+Capacitance goes with length, insulation resistance goes against it.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-011', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the length of a single-core cable is doubled, its capacitance'), stem_md = 'If the length of a single-core cable is doubled, its capacitance
+', solution_md = '**Idea used:** $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)} \propto l$ (see *Capacitance and dielectric stress → Capacitance of a single-core cable*).
+
+Capacitance goes with length, insulation resistance goes against it.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'is halved', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'is doubled', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'stays the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'becomes four times', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-012';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a single-core cable, the dielectric stress is maximum', 'In a single-core cable, the dielectric stress is maximum
+', '**Idea used:** $g \propto 1/x$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-012', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable, the dielectric stress is maximum'), stem_md = 'In a single-core cable, the dielectric stress is maximum
+', solution_md = '**Idea used:** $g \propto 1/x$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'at the surface of the conductor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'at the inner surface of the sheath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'midway between conductor and sheath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'uniform everywhere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-013';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is', 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is
+', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2.718$.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-013', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is'), stem_md = 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is
+', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2.718$.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '12.1 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '33 kV/cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '89.7 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16.5 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-014';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is', 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is
+', '**Idea used:** see *Capacitance and dielectric stress → Most economical conductor size*.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-014', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is'), stem_md = 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is
+', solution_md = '**Idea used:** see *Capacitance and dielectric stress → Most economical conductor size*.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e$ (= 2.718)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-015';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is', 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is
+', '**Idea used:** $g_{\max}/g_{\min} = R/r$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$10 \times 3 = 30$ kV/cm.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-015', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is'), stem_md = 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is
+', solution_md = '**Idea used:** $g_{\max}/g_{\min} = R/r$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$10 \times 3 = 30$ kV/cm.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.3 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '30 kV/cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '90 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-grading';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-016';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The main purpose of grading a cable is to', 'The main purpose of grading a cable is to
+', '**Idea used:** see *Grading of cables → Why grading is needed*.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-016', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main purpose of grading a cable is to'), stem_md = 'The main purpose of grading a cable is to
+', solution_md = '**Idea used:** see *Grading of cables → Why grading is needed*.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduce the charging current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'make the dielectric stress more uniform', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the conductor resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the capacitance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-grading');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-grading';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-017';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed', 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed
+', '**Idea used:** $g = \dfrac{q}{2\pi\varepsilon x}$; the largest $\varepsilon$ where $x$ is smallest cuts the peak stress (see *Grading of cables → Capacitance grading*).
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-017', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed'), stem_md = 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed
+', solution_md = '**Idea used:** $g = \dfrac{q}{2\pi\varepsilon x}$; the largest $\varepsilon$ where $x$ is smallest cuts the peak stress (see *Grading of cables → Capacitance grading*).
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'next to the conductor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'next to the sheath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'in the middle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'anywhere; position does not matter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-grading');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-grading';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-018';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In intersheath grading,', 'In intersheath grading,
+', '**Idea used:** see *Grading of cables → Intersheath grading*.
+
+(A) is capacitance grading.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-018', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In intersheath grading,'), stem_md = 'In intersheath grading,
+', solution_md = '**Idea used:** see *Grading of cables → Intersheath grading*.
+
+(A) is capacitance grading.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'layers of different permittivity are used', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'metallic intersheaths held at suitable intermediate potentials are placed in the insulation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the sheath is removed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the core is made hollow', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-grading');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-grading';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-019';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilonr = 6$, outer $\varepsilonr = 4$. For the same maximum stress in both, the...', 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilon_r = 6$, outer $\varepsilon_r = 4$. For the same maximum stress in both, the outer dielectric must start at a radius of
+', '**Idea used:** equal maximum stress needs $\varepsilon_1 r = \varepsilon_2 r_1$ (see *Grading of cables → Capacitance grading*).
+
+$6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-019', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilonr = 6$, outer $\varepsilonr = 4$. For the same maximum stress in both, the...'), stem_md = 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilon_r = 6$, outer $\varepsilon_r = 4$. For the same maximum stress in both, the outer dielectric must start at a radius of
+', solution_md = '**Idea used:** equal maximum stress needs $\varepsilon_1 r = \varepsilon_2 r_1$ (see *Grading of cables → Capacitance grading*).
+
+$6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.67 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.5 cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.4 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-grading');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-three-core';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-020';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a three-core cable, $Cc$ is the capacitance between two cores and $Cs$ that between a core and the sheath. The effective capacitance per phase (core to...', 'In a three-core cable, $C_c$ is the capacitance between two cores and $C_s$ that between a core and the sheath. The effective capacitance per phase (core to neutral) is
+', '**Idea used:** the delta of $C_c$ becomes a star of $3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-020', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a three-core cable, $Cc$ is the capacitance between two cores and $Cs$ that between a core and the sheath. The effective capacitance per phase (core to...'), stem_md = 'In a three-core cable, $C_c$ is the capacitance between two cores and $C_s$ that between a core and the sheath. The effective capacitance per phase (core to neutral) is
+', solution_md = '**Idea used:** the delta of $C_c$ becomes a star of $3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$C_s + C_c$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$C_s + 2C_c$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$C_s + 3C_c$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3C_s + C_c$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-three-core');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-three-core';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-021';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between...', 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between one core and the sheath is
+', '**Idea used:** bunched cores give $3C_s$ (see *Three-core cables → Measuring Cc and Cs*).
+
+$C_s = 1.5/3 = 0.5\ \mu$F.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-021', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between...'), stem_md = 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between one core and the sheath is
+', solution_md = '**Idea used:** bunched cores give $3C_s$ (see *Three-core cables → Measuring Cc and Cs*).
+
+$C_s = 1.5/3 = 0.5\ \mu$F.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5 μF', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.5 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.5 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.75 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-three-core');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-three-core';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-022';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 33 kV, 50 Hz three-core cable has $Cs = 0.3\ \mu$F and $Cc = 0.1\ \mu$F. The charging current per phase is about', 'A 33 kV, 50 Hz three-core cable has $C_s = 0.3\ \mu$F and $C_c = 0.1\ \mu$F. The charging current per phase is about
+', '**Idea used:** $I_c = \omega(C_s + 3C_c)V_{\text{ph}}$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+```example Working
+:::given $\given{C_s = 0.3\ \mu\text{F}},\ \given{C_c = 0.1\ \mu\text{F}},\ \given{V_L = 33\ \text{kV}}$
+:::find $I_c$
+:::step $C_N$.
+$0.3 + 0.3 = 0.6\ \mu\text{F}$
+:::step $V_{\text{ph}}$.
+$33\,000/\sqrt3 = 19\,053\ \text{V}$
+:::step $\omega C_N V_{\text{ph}}$.
+$314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
+:::answer $\ans{\approx 3.6\ \text{A}}$
+```
+
+(D) uses the line voltage; (A) forgets the 3 in $3C_c$.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-022', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 33 kV, 50 Hz three-core cable has $Cs = 0.3\ \mu$F and $Cc = 0.1\ \mu$F. The charging current per phase is about'), stem_md = 'A 33 kV, 50 Hz three-core cable has $C_s = 0.3\ \mu$F and $C_c = 0.1\ \mu$F. The charging current per phase is about
+', solution_md = '**Idea used:** $I_c = \omega(C_s + 3C_c)V_{\text{ph}}$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+```example Working
+:::given $\given{C_s = 0.3\ \mu\text{F}},\ \given{C_c = 0.1\ \mu\text{F}},\ \given{V_L = 33\ \text{kV}}$
+:::find $I_c$
+:::step $C_N$.
+$0.3 + 0.3 = 0.6\ \mu\text{F}$
+:::step $V_{\text{ph}}$.
+$33\,000/\sqrt3 = 19\,053\ \text{V}$
+:::step $\omega C_N V_{\text{ph}}$.
+$314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
+:::answer $\ans{\approx 3.6\ \text{A}}$
+```
+
+(D) uses the line voltage; (A) forgets the 3 in $3C_c$.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.8 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.4 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.6 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-three-core');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-023';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The loss angle δ of a cable insulation is the', 'The loss angle δ of a cable insulation is the
+', '**Idea used:** see *Cable losses and current rating → Dielectric loss and the loss angle*.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-023', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The loss angle δ of a cable insulation is the'), stem_md = 'The loss angle δ of a cable insulation is the
+', solution_md = '**Idea used:** see *Cable losses and current rating → Dielectric loss and the loss angle*.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'angle between the voltage and the current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'angle by which the current falls short of leading the voltage by 90°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'angle between the conductor and the sheath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'power factor angle of the load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-024';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the working voltage of a cable is doubled, its dielectric loss becomes', 'If the working voltage of a cable is doubled, its dielectric loss becomes
+', '**Idea used:** $P = \omega CV^2\tan\delta \propto V^2$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-024', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the working voltage of a cable is doubled, its dielectric loss becomes'), stem_md = 'If the working voltage of a cable is doubled, its dielectric loss becomes
+', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta \propto V^2$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'half', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'double', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'four times', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-025';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about', 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about
+', '**Idea used:** $P = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+$314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-025', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about'), stem_md = 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about
+', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+$314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.1 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '31.4 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '157 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '314 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-026';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Circulating currents in the sheaths of single-core cables are reduced by', 'Circulating currents in the sheaths of single-core cables are reduced by
+', '**Idea used:** see *Cable losses and current rating → Sheath losses and cross-bonding*.
+
+Earthing both ends with no cross-bonding is exactly what lets the circulating current flow.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-026', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Circulating currents in the sheaths of single-core cables are reduced by'), stem_md = 'Circulating currents in the sheaths of single-core cables are reduced by
+', solution_md = '**Idea used:** see *Cable losses and current rating → Sheath losses and cross-bonding*.
+
+Earthing both ends with no cross-bonding is exactly what lets the circulating current flow.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'earthing the sheaths at both ends without any bonding', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'cross-bonding of the sheaths', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increasing the insulation thickness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'using a larger conductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-027';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The current rating of an underground cable is reduced when', 'The current rating of an underground cable is reduced when
+', '**Idea used:** current rating is a heat limit; grouped cables heat one another (see *Cable losses and current rating → Current rating and voltage drop*).
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-027', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The current rating of an underground cable is reduced when'), stem_md = 'The current rating of an underground cable is reduced when
+', solution_md = '**Idea used:** current rating is a heat limit; grouped cables heat one another (see *Cable losses and current rating → Current rating and voltage drop*).
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'several cables are laid close together in the same trench', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the soil is cool and moist', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the cable is laid at a shallow depth in cool soil', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the conductor size is increased', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-028';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In an underground cable, the bedding lies between', 'In an underground cable, the bedding lies between
+', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-028', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an underground cable, the bedding lies between'), stem_md = 'In an underground cable, the bedding lies between
+', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the conductor and the insulation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the insulation and the metallic sheath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the metallic sheath and the armouring', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the armouring and the serving', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-construction';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-029';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Oil-filled and gas-pressure cables are mainly used for voltages', 'Oil-filled and gas-pressure cables are mainly used for voltages
+', '**Idea used:** see *Cable construction and types → Types of cables*.
+
+**Answer: (D).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-029', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Oil-filled and gas-pressure cables are mainly used for voltages'), stem_md = 'Oil-filled and gas-pressure cables are mainly used for voltages
+', solution_md = '**Idea used:** see *Cable construction and types → Types of cables*.
+
+**Answer: (D).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'up to 1.1 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'up to 11 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'from 11 kV to 33 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'above 66 kV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-030';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times...', 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times 10^{12}$ Ω·m. Its insulation resistance is about (take $\ln 2 = 0.693$)
+', '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+```example Working
+:::given $\given{\rho = 1.3 \times 10^{12}},\ \given{l = 4000\ \text{m}},\ \given{R/r = 3/1.5 = 2}$
+:::find $R_{\text{ins}}$
+:::step $\dfrac{\rho}{2\pi l}$.
+$\dfrac{1.3 \times 10^{12}}{25\,133} = 5.17 \times 10^{7}$
+:::step Times $\ln 2$.
+$5.17 \times 10^{7} \times 0.693 = 3.58 \times 10^{7}\ \Omega$
+:::answer $\ans{\approx 35.8\ \text{M}\Omega}$
+```
+
+The data are from GATE EE 1999 Q12 (a descriptive question there).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-030', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times...'), stem_md = 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times 10^{12}$ Ω·m. Its insulation resistance is about (take $\ln 2 = 0.693$)
+', solution_md = '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+```example Working
+:::given $\given{\rho = 1.3 \times 10^{12}},\ \given{l = 4000\ \text{m}},\ \given{R/r = 3/1.5 = 2}$
+:::find $R_{\text{ins}}$
+:::step $\dfrac{\rho}{2\pi l}$.
+$\dfrac{1.3 \times 10^{12}}{25\,133} = 5.17 \times 10^{7}$
+:::step Times $\ln 2$.
+$5.17 \times 10^{7} \times 0.693 = 3.58 \times 10^{7}\ \Omega$
+:::answer $\ans{\approx 35.8\ \text{M}\Omega}$
+```
+
+The data are from GATE EE 1999 Q12 (a descriptive question there).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '17.9 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '35.8 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '71.7 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '143 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-insulation-resistance';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-031';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is', 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is
+', '**Idea used:** joined end to end, the insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-031', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is'), stem_md = 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is
+', solution_md = '**Idea used:** joined end to end, the insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '800 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '400 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200 MΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-032';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)', 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)
+', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$\dfrac{6.6}{0.75 \times 0.693} = \dfrac{6.6}{0.52} = 12.7$ kV/cm. (A) is the stress at the sheath, $g_{\min} = 12.7/2$.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-032', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)'), stem_md = 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)
+', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+$\dfrac{6.6}{0.75 \times 0.693} = \dfrac{6.6}{0.52} = 12.7$ kV/cm. (A) is the stress at the sheath, $g_{\min} = 12.7/2$.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6.3 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9.5 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12.7 kV/cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '25.4 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-033';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is', 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is
+', '**Idea used:** $d = 2V/g_{\max}$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+$2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, option (D).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-033', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is'), stem_md = 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is
+', solution_md = '**Idea used:** $d = 2V/g_{\max}$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+$2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, option (D).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.5 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3 cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.1 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8.2 cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-capacitance-stress';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-034';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is', 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is
+', '**Idea used:** $g_{\min} = g_{\max}\,r/R$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-034', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is'), stem_md = 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is
+', solution_md = '**Idea used:** $g_{\min} = g_{\max}\,r/R$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '80 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '40 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 kV/cm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 kV/cm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-capacitance-stress');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-grading';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-035';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Intersheath grading is rarely used in practice because', 'Intersheath grading is rarely used in practice because
+', '**Idea used:** see *Grading of cables → Intersheath grading*.
+
+(C) is the drawback of capacitance grading.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-035', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Intersheath grading is rarely used in practice because'), stem_md = 'Intersheath grading is rarely used in practice because
+', solution_md = '**Idea used:** see *Grading of cables → Intersheath grading*.
+
+(C) is the drawback of capacitance grading.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'it increases the stress at the core', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the intersheaths carry charging currents, can be damaged while laying, and need fixed potentials', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'it needs several dielectric materials', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'it reduces the insulation resistance to zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-grading');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-three-core';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-036';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per...', 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per phase to neutral is
+', '**Idea used:** $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$ (see *Three-core cables → Measuring Cc and Cs*).
+
+```example Working
+:::given $\given{C_1 = 1.2\ \mu\text{F}},\ \given{C_2 = 0.7\ \mu\text{F}}$
+:::find $C_N$
+:::step $C_s = C_1/3$.
+$0.4\ \mu\text{F}$
+:::step $C_c = (C_2 - C_s)/2$.
+$0.15\ \mu\text{F}$
+:::step $C_N = C_s + 3C_c$.
+$0.4 + 0.45 = 0.85\ \mu\text{F}$
+:::answer $\ans{C_N = 0.85\ \mu\text{F}}$
+```
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-036', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per...'), stem_md = 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per phase to neutral is
+', solution_md = '**Idea used:** $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$ (see *Three-core cables → Measuring Cc and Cs*).
+
+```example Working
+:::given $\given{C_1 = 1.2\ \mu\text{F}},\ \given{C_2 = 0.7\ \mu\text{F}}$
+:::find $C_N$
+:::step $C_s = C_1/3$.
+$0.4\ \mu\text{F}$
+:::step $C_c = (C_2 - C_s)/2$.
+$0.15\ \mu\text{F}$
+:::step $C_N = C_s + 3C_c$.
+$0.4 + 0.45 = 0.85\ \mu\text{F}$
+:::answer $\ans{C_N = 0.85\ \mu\text{F}}$
+```
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.55 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.7 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.85 μF', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.05 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-three-core');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-037';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A good cable insulation should have', 'A good cable insulation should have
+', '**Idea used:** dielectric loss $\propto \tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-037', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A good cable insulation should have'), stem_md = 'A good cable insulation should have
+', solution_md = '**Idea used:** dielectric loss $\propto \tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a large $\tan\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a very small $\tan\delta$ (dissipation factor)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a large loss angle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a low dielectric strength', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps3-losses-rating';
+  SELECT id INTO qid FROM question WHERE content_key = 'ps3-p-038';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is', 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is
+', '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+
+$\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-038', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is'), stem_md = 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is
+', solution_md = '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+
+$\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.25 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
+END $ppimport$;
 
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 40, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -9478,6 +12587,15 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch2-mock-mix', 'Chapter 2 mock: mixed', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'overhead-lines-insulators'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 6) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch2-mock-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ps-ch2-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'ps2-p-029'), (2, 'ps2-p-030'), (3, 'ps2-p-031'), (4, 'ps2-p-032'), (5, 'ps2-p-033'), (6, 'apgcl-2023-50'), (7, 'ps2-p-034'), (8, 'ps2-p-035'), (9, 'aegcl-2023-33'), (10, 'ps2-p-036'), (11, 'ps2-p-037'), (12, 'ps2-p-038'), (13, 'ese-2017-118'), (14, 'gate-1999-1-16'), (15, 'gate-2003-11'), (16, 'ese-2020-123'), (17, 'ese-2022-87'), (18, 'ese-2024-117'), (19, 'ps2-p-039'), (20, 'ps2-p-040'), (21, 'ps2-p-041'), (22, 'ps2-p-042')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch3-mock-pyq', 'Chapter 3 mock: PYQs only', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'PYQ', 'All Chapter 3 exam questions (GATE EE 1995-2021, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 7) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch3-mock-pyq');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ps-ch3-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'ese-2018-128'), (2, 'ese-2019-125'), (3, 'ese-2026-54'), (4, 'gate-1995-1-16'), (5, 'gate-2021-15'), (6, 'gate-2005-67'), (7, 'ese-2025-124'), (8, 'ese-2019-123'), (9, 'ese-2023-98'), (10, 'ese-2024-116'), (11, 'gate-2010-43'), (12, 'ese-2018-112'), (13, 'gate-2004-52'), (14, 'ese-2021-98'), (15, 'ese-2017-51'), (16, 'apdcl-2023-77')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch3-mock-fresh', 'Chapter 3 mock: fresh questions', 'CHAPTER', 33, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'FRESH', 'New APSC-style questions (one-line facts and hand-worked numericals, some from other APSC papers), at least one for every concept of the chapter.', 8) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch3-mock-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ps-ch3-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'ps3-p-001'), (2, 'ps3-p-002'), (3, 'ps3-p-003'), (4, 'ps3-p-004'), (5, 'ps3-p-005'), (6, 'ps3-p-006'), (7, 'ps3-p-007'), (8, 'ps3-p-008'), (9, 'ps3-p-009'), (10, 'ps3-p-010'), (11, 'ps3-p-011'), (12, 'ps3-p-012'), (13, 'ps3-p-013'), (14, 'ps3-p-014'), (15, 'ps3-p-015'), (16, 'ps3-p-016'), (17, 'ps3-p-017'), (18, 'ps3-p-018'), (19, 'ps3-p-019'), (20, 'ps3-p-020'), (21, 'ps3-p-021'), (22, 'ps3-p-022'), (23, 'ps3-p-023'), (24, 'ps3-p-024'), (25, 'ps3-p-025'), (26, 'ps3-p-026'), (27, 'ps3-p-027')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch3-mock-mix', 'Chapter 3 mock: mixed', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 9) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch3-mock-mix');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ps-ch3-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'ese-2018-128'), (2, 'ese-2026-54'), (3, 'ps3-p-028'), (4, 'ps3-p-029'), (5, 'gate-1995-1-16'), (6, 'gate-2005-67'), (7, 'ps3-p-030'), (8, 'ps3-p-031'), (9, 'ese-2019-123'), (10, 'ese-2024-116'), (11, 'ps3-p-032'), (12, 'ps3-p-033'), (13, 'ps3-p-034'), (14, 'ps3-p-035'), (15, 'gate-2010-43'), (16, 'ps3-p-036'), (17, 'ese-2018-112'), (18, 'ese-2021-98'), (19, 'apdcl-2023-77'), (20, 'ps3-p-037'), (21, 'ps3-p-038')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-systems'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2007' AND qs.q_no = '6') AND content_key IS NULL;
@@ -9485,6 +12603,6 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-sys
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND t.slug IN ('generation-hydro-plants-72', 'generation-load-demand-factors-147', 'generation-thermal-plants-152', 'generation-base-peak-load-plants-218', 'generation-plant-types-base-peak-load-268', 'overhead-insulators-117', 'transmission-line-bundled-conductor-field-172');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND t.slug IN ('generation-hydro-plants-72', 'generation-load-demand-factors-147', 'generation-thermal-plants-152', 'generation-base-peak-load-plants-218', 'generation-plant-types-base-peak-load-268', 'overhead-insulators-117', 'transmission-line-bundled-conductor-field-172') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND t.slug IN ('generation-hydro-plants-72', 'generation-load-demand-factors-147', 'generation-thermal-plants-152', 'generation-base-peak-load-plants-218', 'generation-plant-types-base-peak-load-268', 'overhead-insulators-117', 'transmission-line-bundled-conductor-field-172', 'underground-cables-68');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND t.slug IN ('generation-hydro-plants-72', 'generation-load-demand-factors-147', 'generation-thermal-plants-152', 'generation-base-peak-load-plants-218', 'generation-plant-types-base-peak-load-268', 'overhead-insulators-117', 'transmission-line-bundled-conductor-field-172', 'underground-cables-68') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);

@@ -44,8 +44,17 @@ chapters:
   - slug: cables-grounding
     name: Underground cables
     sort: 3
-    description: Cable construction, insulation resistance, capacitance and charging current, grading.
-    legacy_topics: [underground-cables-68]
+    description: Cable construction, layers, insulating materials and types; insulation resistance and its measurement; capacitance, dielectric stress and the most economical size; capacitance and intersheath grading; capacitances of three-core cables; dielectric and sheath losses, cross-bonding and current rating.
+    dir: 03-cables
+    topics:
+      - {slug: ps3-construction, name: "Cable construction and types", note: 01-construction.md}
+      - {slug: ps3-insulation-resistance, name: "Insulation resistance", note: 02-insulation-resistance.md}
+      - {slug: ps3-capacitance-stress, name: "Capacitance and dielectric stress", note: 03-capacitance-stress.md}
+      - {slug: ps3-grading, name: "Grading of cables", note: 04-grading.md}
+      - {slug: ps3-three-core, name: "Three-core cables", note: 05-three-core.md}
+      - {slug: ps3-losses-rating, name: "Cable losses and current rating", note: 06-losses-rating.md}
+      - {slug: ps3-chapter-summary, name: "Chapter 3 at a glance", note: 07-chapter-summary.md}
+    retire_legacy_topics: [underground-cables-68]
 
   - slug: distribution
     name: Distribution systems

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
+<line x1="40.0" y1="124.0" x2="280.5" y2="124.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,124.0 276.5,121.0 276.5,127.0" fill="currentColor"/>
+<line x1="40.0" y1="128.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="288.5" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">g</text>
+<text x="33.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="115.5" y1="121.0" x2="115.5" y2="127.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.5" y="137.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r</text>
+<line x1="245.2" y1="121.0" x2="245.2" y2="127.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="245.2" y="137.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="37.0" y1="35.7" x2="43.0" y2="35.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="35.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">gmax</text>
+<line x1="37.0" y1="91.5" x2="43.0" y2="91.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="91.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">gmin</text>
+<polyline points="115.5,35.7 117.7,38.1 119.8,40.5 122.0,42.7 124.1,44.7 126.3,46.7 128.5,48.6 130.6,50.4 132.8,52.1 135.0,53.8 137.1,55.3 139.3,56.8 141.4,58.3 143.6,59.6 145.8,60.9 147.9,62.2 150.1,63.4 152.3,64.6 154.4,65.7 156.6,66.8 158.7,67.8 160.9,68.8 163.1,69.8 165.2,70.7 167.4,71.6 169.5,72.5 171.7,73.4 173.9,74.2 176.0,75.0 178.2,75.7 180.4,76.5 182.5,77.2 184.7,77.9 186.8,78.6 189.0,79.2 191.2,79.9 193.3,80.5 195.5,81.1 197.6,81.7 199.8,82.3 202.0,82.8 204.1,83.4 206.3,83.9 208.5,84.4 210.6,84.9 212.8,85.4 214.9,85.9 217.1,86.3 219.3,86.8 221.4,87.2 223.6,87.7 225.8,88.1 227.9,88.5 230.1,88.9 232.2,89.3 234.4,89.7 236.6,90.1 238.7,90.4 240.9,90.8 243.0,91.2 245.2,91.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>

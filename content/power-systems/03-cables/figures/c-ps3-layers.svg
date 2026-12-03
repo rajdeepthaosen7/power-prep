@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 290">
+<circle cx="140" cy="140" r="118" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="104" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="90" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="76" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="66" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="26" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140" cy="140" r="26" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="237.0" cy="140.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="224.00446416709056" cy="188.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="188.5" cy="224.00446416709053" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="140.0" cy="237.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="91.50000000000003" cy="224.00446416709056" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="55.99553583290944" cy="188.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="43.0" cy="140.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="55.99553583290944" cy="91.50000000000003" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="91.49999999999996" cy="55.99553583290948" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="139.99999999999997" cy="43.0" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="188.5" cy="55.995535832909454" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="224.00446416709053" cy="91.49999999999996" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="204.6" cy="49.7" r="2" fill="currentColor"/>
+<line x1="204.56682293049107" y1="49.71087896837952" x2="292" y2="20" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="20" x2="300" y2="20" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="24.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">serving (jute)</text>
+<circle cx="209.0" cy="71.8" r="2" fill="currentColor"/>
+<line x1="208.9586131871909" y1="71.78189633756021" x2="292" y2="66" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="66" x2="300" y2="66" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">armouring (steel wires)</text>
+<circle cx="210.8" cy="96.6" r="2" fill="currentColor"/>
+<line x1="210.75953533093897" y1="96.61695999875528" x2="292" y2="112" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="112" x2="300" y2="112" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">bedding (jute + compound)</text>
+<circle cx="207.2" cy="117.0" r="2" fill="currentColor"/>
+<line x1="207.16900639051548" y1="116.99294498396435" x2="292" y2="158" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="158" x2="300" y2="158" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">metallic sheath (lead / aluminium)</text>
+<circle cx="185.9" cy="137.7" r="2" fill="currentColor"/>
+<line x1="185.94251197816845" y1="137.7009582135488" x2="292" y2="204" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="204" x2="300" y2="204" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="208.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">insulation (paper / PVC / XLPE)</text>
+<circle cx="151.5" cy="143.5" r="2" fill="currentColor"/>
+<line x1="151.46403786950728" y1="143.54624247993607" x2="292" y2="250" stroke="currentColor" stroke-width="1.4"/>
+<line x1="292" y1="250" x2="300" y2="250" stroke="currentColor" stroke-width="1.4"/>
+<text x="304.0" y="254.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">core (Cu / Al)</text>
+</svg>

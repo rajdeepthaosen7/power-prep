@@ -1,0 +1,468 @@
+# Power Systems Chapter 3 PYQs: underground cables.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: ese-2018-128
+  topic: ps3-construction
+  sources: [{code: ESE-2018, q: "128", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    **Statement (I):** A 'bedding' is provided over to the metallic sheath in an underground cable.
+
+    **Statement (II):** The bedding protects the metallic sheath against corrosion.
+  options:
+    - {label: A, md: "Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)", correct: true}
+    - {label: B, md: "Both Statement (I) and Statement (II) are individually true, but Statement (II) is NOT the correct explanation of Statement (I)"}
+    - {label: C, md: "Statement (I) is true, but Statement (II) is false"}
+    - {label: D, md: "Statement (I) is false, but Statement (II) is true"}
+  solution: |
+    **Idea used:** order of layers and the job of each (see *Cable construction and types → Parts of a cable*).
+
+    - Statement (I): the bedding (jute or paper tape with compound) goes over the metallic sheath, under the armouring. True.
+    - Statement (II): its purpose is to protect the sheath against corrosion and against injury from the armouring. True, and it is the reason the bedding is there.
+
+    (The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-125
+  topic: ps3-construction
+  sources: [{code: ESE-2019, q: "125", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following properties regarding insulation for cables:
+
+    1. A low specific resistance
+    2. High temperature withstand
+    3. High dielectric strength
+
+    Which of the above properties of insulation are correct while using cables?
+  options:
+    - {label: A, md: "1 and 2 only"}
+    - {label: B, md: "1 and 3 only"}
+    - {label: C, md: "2 and 3 only", correct: true}
+    - {label: D, md: "1, 2 and 3"}
+  solution: |
+    **Idea used:** see *Cable construction and types → Parts of a cable*.
+
+    Insulation must have a **high** specific resistance (so the leakage current is small). Statements 2 and 3 are correct.
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2026-54
+  topic: ps3-construction
+  sources: [{code: ESE-2026, q: "54", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Match the following Lists regarding cable conductors:
+
+    | List-I (Property) | List-II (Value) |
+    |---|---|
+    | P. Specific gravity of copper | 1. 15 kg/mm² |
+    | Q. Ultimate tensile strength of copper | 2. 8·890 |
+    | R. Specific gravity of aluminium | 3. 40 kg/mm² |
+    | S. Ultimate tensile strength of aluminium | 4. 2·71 |
+
+    Select the correct answer using the code given below.
+  options:
+    - {label: A, md: "P-3, Q-4, R-1, S-2"}
+    - {label: B, md: "P-2, Q-3, R-4, S-1", correct: true}
+    - {label: C, md: "P-1, Q-3, R-4, S-2"}
+    - {label: D, md: "P-4, Q-1, R-2, S-3"}
+  solution: |
+    **Idea used:** see *Cable construction and types → Parts of a cable*.
+
+    1. Specific gravities have no unit: copper 8.89, aluminium 2.71. So P-2, R-4.
+    2. Tensile strengths are in kg/mm²: hard-drawn copper about 40, aluminium about 15. So Q-3, S-1.
+
+    **Without a calculator:** copper is heavier and stronger than aluminium; only (B) gives copper the larger number in both rows.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-1995-1-16
+  topic: ps3-insulation-resistance
+  sources: [{code: GATE-1995, q: "1.16", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The insulation resistance of a cable of length 10 km is 1 MΩ. For a length of 100 km of the same cable, the insulation resistance will be
+  options:
+    - {label: A, md: "1 MΩ"}
+    - {label: B, md: "10 MΩ"}
+    - {label: C, md: "0.1 MΩ", correct: true}
+    - {label: D, md: "0.01 MΩ"}
+  solution: |
+    **Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r} \propto \dfrac{1}{l}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+    Length × 10, so insulation resistance ÷ 10: $1 \div 10 = 0.1$ MΩ. (B) treats it like conductor resistance.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q75, word for word.
+
+    **Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
+
+- key: gate-2021-15
+  topic: ps3-insulation-resistance
+  sources: [{code: GATE-2021, q: "15", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 299, max: 301}
+  stem: |
+    Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ $\times 10^6$.
+  options:
+    - {label: A, md: "1250"}
+    - {label: B, md: "300", correct: true}
+    - {label: C, md: "1200"}
+    - {label: D, md: "500"}
+  solution: |
+    **Idea used:** in series, conductor resistances add but insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+
+    ```example Working
+    :::given $\given{0.7\ \Omega,\ 0.5\ \Omega};\ \given{600\ \text{M}\Omega,\ 900\ \text{M}\Omega}$
+    :::find ratio in units of $10^6$
+    :::step Conductor resistance.
+    $0.7 + 0.5 = 1.2\ \Omega$
+    :::step Insulation resistance (parallel).
+    $\dfrac{600 \times 900}{1500} = 360\ \text{M}\Omega$
+    :::step Ratio.
+    $\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
+    :::answer $\ans{300}$
+    ```
+
+    (A) adds the insulation resistances in series: $1500/1.2 = 1250$.
+
+    **Answer: 300 (B).** *(Our solution; GATE 2021 key not in the dump.)*
+
+- key: gate-2005-67
+  topic: ps3-insulation-resistance
+  sources: [{code: GATE-2005, q: "67", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
+
+    *(Figure, in words: the 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.)*
+  options:
+    - {label: A, md: "8 V", correct: true}
+    - {label: B, md: "16 V"}
+    - {label: C, md: "24 V"}
+    - {label: D, md: "40 V"}
+  solution: |
+    **Idea used:** the voltmeter goes in parallel with the 4 MΩ; then it is a potential divider (see *Insulation resistance → Measuring insulation resistance*).
+
+    ```example Working
+    :::given $\given{1000\ \text{V}},\ \given{4\ \text{M}\Omega},\ \given{6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
+    :::find voltmeter reading
+    :::step Voltmeter ∥ 4 MΩ.
+    $\dfrac{4000 \times 50}{4050} = 49.4\ \text{k}\Omega$
+    :::step Divider with the 6 MΩ.
+    $1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
+    :::answer $\ans{\approx 8\ \text{V}}$
+    ```
+
+    **Without a calculator:** 50 kΩ is tiny next to 6 MΩ, so the reading is about $1000 \times 50/6050 \approx 8$ V.
+
+    **Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+
+- key: ese-2025-124
+  topic: ps3-insulation-resistance
+  sources: [{code: ESE-2025, q: "124", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The insulation resistances $R_1$ and $R_2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high resistance $r$. When the supply voltage is 500 V, the values of $r = 20000\ \Omega$, $i_1 = 1$ mA and $i_2 = 0.5$ mA, the insulation resistances $R_1$ and $R_2$ respectively are
+  options:
+    - {label: A, md: "0.47 MΩ and 0.28 MΩ"}
+    - {label: B, md: "0.94 MΩ and 0.28 MΩ"}
+    - {label: C, md: "0.47 MΩ and 0.47 MΩ"}
+    - {label: D, md: "0.94 MΩ and 0.47 MΩ", correct: true}
+  solution: |
+    **Idea used:** with one main earthed through $r$, the network is a simple divider; two readings give two equations (see *Insulation resistance → Measuring insulation resistance*).
+
+    ```example Working
+    :::given $\given{V = 500\ \text{V}},\ \given{r = 20\ \text{k}\Omega},\ \given{i_1 = 1\ \text{mA}},\ \given{i_2 = 0.5\ \text{mA}}$
+    :::find $R_1$, $R_2$ (main 1 and main 2 to earth)
+    :::step Main 1 earthed through $r$: drop across $r$ is $i_1 r = 20$ V, so earth is 480 V above main 2. The current through $R_2$ equals the current through $R_1$ and $r$ together:
+    $\dfrac{20}{R_1} + 1\ \text{mA} = \dfrac{480}{R_2}$
+    :::step Main 2 earthed through $r$: drop is $i_2 r = 10$ V, so main 1 is 490 V above earth:
+    $\dfrac{490}{R_1} = \dfrac{10}{R_2} + 0.5\ \text{mA}$
+    :::step Let $a = 1/R_1$, $b = 1/R_2$ (in 1/Ω). Second equation: $b = 49a - 5 \times 10^{-5}$. Put into the first:
+    $20a + 10^{-3} = 480(49a - 5 \times 10^{-5}) \Rightarrow 23\,500\,a = 0.025$
+    :::step Solve.
+    $a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \times 10^{-6} \Rightarrow R_2 = 0.47\ \text{M}\Omega$
+    :::answer $\ans{R_1 \approx 0.94\ \text{M}\Omega,\ R_2 \approx 0.47\ \text{M}\Omega}$
+    ```
+
+    **Check:** $R_1 = 2R_2$ fits the readings: the main with the larger insulation resistance gives the larger current when the other side leaks more.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2019-123
+  topic: ps3-capacitance-stress
+  sources: [{code: ESE-2019, q: "123", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the maximum field strength will be nearly
+  options:
+    - {label: A, md: "41,000 V"}
+    - {label: B, md: "43,200 V"}
+    - {label: C, md: "45,400 V"}
+    - {label: D, md: "47,600 V", correct: true}
+  solution: |
+    **Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core surface (see *Capacitance and dielectric stress → Dielectric stress*).
+
+    ```example Working
+    :::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.5 + 1.5 = 2\ \text{cm}},\ \given{V = 33\ \text{kV}}$
+    :::find $g_{\max}$
+    :::step $\ln(R/r) = \ln 4$.
+    $= 1.386$
+    :::step $r\ln(R/r)$.
+    $0.5 \times 1.386 = 0.693\ \text{cm}$
+    :::step Divide.
+    $33 / 0.693 = 47.6\ \text{kV/cm}$
+    :::answer $\ans{g_{\max} \approx 47\,600\ \text{V/cm}}$
+    ```
+
+    The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = core radius + insulation thickness.
+
+    **Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2023-98
+  topic: ps3-capacitance-stress
+  sources: [{code: ESE-2023, q: "98", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For economic size the ratio of outer diameter to the conductor diameter should be 'e'. What is the economic overall diameter of a 1-core cable metal sheathed for a working voltage of 85 kV if the dielectric strength of the insulating material is 65 kV/cm?
+  options:
+    - {label: A, md: "1·6e cm"}
+    - {label: B, md: "2·6e cm", correct: true}
+    - {label: C, md: "3·6e cm"}
+    - {label: D, md: "4·6e cm"}
+  solution: |
+    **Idea used:** with $R/r = e$, $d = 2V/g_{\max}$ and $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+    ```example Working
+    :::given $\given{V = 85\ \text{kV}},\ \given{g_{\max} = 65\ \text{kV/cm}}$
+    :::find overall diameter $D$
+    :::step Conductor diameter.
+    $d = \dfrac{2 \times 85}{65} = 2.6\ \text{cm}$
+    :::step Overall (sheath) diameter.
+    $D = e \times 2.6$
+    :::answer $\ans{D = 2.6e\ \text{cm}}$
+    ```
+
+    The voltage and strength are used as given (both the same kind of value).
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2024-116
+  topic: ps3-capacitance-stress
+  sources: [{code: ESE-2024, q: "116", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the insulating material being 60 kV/cm?
+  options:
+    - {label: A, md: "2·66 cm and 2·66e cm", correct: true}
+    - {label: B, md: "3·66 cm and 3·66e cm"}
+    - {label: C, md: "4·66 cm and 4·66e cm"}
+    - {label: D, md: "3·66 cm and 2·66e cm"}
+  solution: |
+    **Idea used:** most economical size: $d = 2V/g_{\max}$, sheath diameter $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+
+    ```example Working
+    :::given $\given{V = 80\ \text{kV}},\ \given{g_{\max} = 60\ \text{kV/cm}}$
+    :::find conductor diameter, sheath diameter
+    :::step Conductor.
+    $d = \dfrac{2 \times 80}{60} = 2.66\ \text{cm}$
+    :::step Sheath.
+    $D = 2.66e\ \text{cm}$
+    :::answer $\ans{2.66\ \text{cm and } 2.66e\ \text{cm}}$
+    ```
+
+    Here "overall diameter" means the overall diameter of the **conductor**; the second value is the sheath. Only (A) keeps the ratio $e$ between the same two numbers.
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2010-43
+  topic: ps3-three-core
+  sources: [{code: GATE-2010, q: "43", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between each pair of conductors is 0.2 μF and the capacitance between each line conductor and the sheath is 0.4 μF. The per-phase charging current is
+
+    ![Three cores R, Y and B inside an earthed outer sheath, with C1 between each pair of cores and C2 from each core to the sheath](fig:q-gate2010-q43)
+  options:
+    - {label: A, md: "2.0 A", correct: true}
+    - {label: B, md: "2.4 A"}
+    - {label: C, md: "2.7 A"}
+    - {label: D, md: "3.5 A"}
+  solution: |
+    **Idea used:** capacitance to neutral $C_N = C_s + 3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+    ```example Working
+    :::given $\given{C_c = 0.2\ \mu\text{F}},\ \given{C_s = 0.4\ \mu\text{F}},\ \given{V_L = 11\ \text{kV}}$
+    :::find $I_c$ per phase
+    :::step Capacitance to neutral.
+    $C_N = 0.4 + 3 \times 0.2 = 1.0\ \mu\text{F}$
+    :::step Phase voltage.
+    $11\,000/\sqrt3 = 6351\ \text{V}$
+    :::step $I_c = \omega C_N V_{\text{ph}}$.
+    $314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
+    :::answer $\ans{I_c \approx 2.0\ \text{A}}$
+    ```
+
+    (D) uses the line voltage: $314.16 \times 10^{-6} \times 11\,000 = 3.5$ A.
+
+    **Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+
+- key: ese-2018-112
+  topic: ps3-losses-rating
+  sources: [{code: ESE-2018, q: "112", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)
+  options:
+    - {label: A, md: '$\omega CV^2\cos\delta$'}
+    - {label: B, md: '$\omega CV\tan\delta$'}
+    - {label: C, md: '$\omega CV^2\tan\delta$', correct: true}
+    - {label: D, md: '$\omega CV\sin\delta$'}
+  solution: |
+    **Idea used:** the capacitive part of the current is $I_c = \omega CV$; the current leads the voltage by $(90° - \delta)$, so its in-phase (loss) part is $I_c\tan\delta$, and $P = V \times I_c\tan\delta = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+    (B) and (D) are not even in watts (only one $V$).
+
+    **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+- key: gate-2004-52
+  topic: ps3-losses-rating
+  sources: [{code: GATE-2004, q: "52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE is $2 \times 10^{-4}$, the dielectric power loss in this cable in W/km is
+  options:
+    - {label: A, md: "5.0"}
+    - {label: B, md: "31.7", correct: true}
+    - {label: C, md: "37.8"}
+    - {label: D, md: "189.0"}
+  solution: |
+    **Idea used:** $P = \omega CV^2\tan\delta$ with $V$ = voltage across the insulation = phase voltage of the 110 kV system (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+    ```example Working
+    :::given $\given{V_L = 110\ \text{kV}},\ \given{C = 125\ \text{nF/km}},\ \given{\tan\delta = 2 \times 10^{-4}}$
+    :::find $P$ per km
+    :::step Phase voltage.
+    $110/\sqrt3 = 63.5\ \text{kV}$
+    :::step $\omega C$.
+    $314.16 \times 125 \times 10^{-9} = 3.93 \times 10^{-5}$
+    :::step $V^2$.
+    $(63\,500)^2 = 4.03 \times 10^{9}$
+    :::step Multiply with $\tan\delta$.
+    $3.93 \times 10^{-5} \times 4.03 \times 10^{9} \times 2 \times 10^{-4} = 31.7$
+    :::answer $\ans{P \approx 31.7\ \text{W/km}}$
+    ```
+
+    With the line voltage the result would be 95 W/km, which is not an option.
+
+    **Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+
+- key: ese-2021-98
+  topic: ps3-losses-rating
+  sources: [{code: ESE-2021, q: "98", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following are the sources of heat generation within the cables?
+
+    1. $I^2R$ losses in the conductor.
+    2. Dielectric losses in the cable insulation.
+    3. Losses in the metallic sheath and armourings.
+
+    Select the correct answer using the code given below:
+  options:
+    - {label: A, md: "1 and 2 only"}
+    - {label: B, md: "1, 2 and 3", correct: true}
+    - {label: C, md: "2 and 3 only"}
+    - {label: D, md: "1 and 3 only"}
+  solution: |
+    **Idea used:** see *Cable losses and current rating → Losses in a cable*.
+
+    **Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+
+- key: ese-2017-51
+  topic: ps3-losses-rating
+  sources: [{code: ESE-2017, q: "51", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly
+  options:
+    - {label: A, md: "4·2 V", correct: true}
+    - {label: B, md: "3·2 V"}
+    - {label: C, md: "1·2 V"}
+    - {label: D, md: "0·42 V"}
+  solution: |
+    **Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+
+    $\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
+
+    ("7/0·029" means 7 strands, each 0.029 inch in diameter; it is not needed here.)
+
+    **Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+
+- key: apdcl-2023-77
+  topic: ps3-losses-rating
+  sources: [{code: APDCL-2023, q: "77"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In order to eliminate sheath losses in underground cables, a successful method is
+  options:
+    - {label: A, md: "to transpose the cable along with cross-bonding", correct: true}
+    - {label: B, md: "to transpose the cables only"}
+    - {label: C, md: "cross-bonding of the cables is enough"}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
+
+    Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
+
+    **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*

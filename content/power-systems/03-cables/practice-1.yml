@@ -1,0 +1,542 @@
+# Our own APSC-style questions for the Chapter 3 FRESH mock: at least one per concept of the chapter.
+# 4-option MCQs, hand-workable numbers. Where a question repeats one from another APSC paper, it keeps that wording and says so.
+
+- key: ps3-p-001
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
+  options:
+    - {label: A, md: "the pressure of oil or gas will avoid the formation of voids", correct: true}
+    - {label: B, md: "the pressure will provide the strength of the cable"}
+    - {label: C, md: "the pressure will enable the cable to withstand high voltage"}
+    - {label: D, md: "the gas and oil at high pressure work as an insulator"}
+  solution: |
+    **Idea used:** voids (air pockets) in paper insulation ionise and damage it; pressure stops them forming (see *Cable construction and types → Types of cables*).
+
+    **Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
+
+    **Answer: (A).**
+
+- key: ps3-p-002
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The main purpose of the lead (metallic) sheath of a cable is to
+  options:
+    - {label: A, md: "give mechanical strength"}
+    - {label: B, md: "keep moisture and gases out of the insulation", correct: true}
+    - {label: C, md: "carry the return current"}
+    - {label: D, md: "reduce the capacitance"}
+  solution: |
+    **Idea used:** see *Cable construction and types → Parts of a cable*.
+
+    Mechanical strength comes from the armouring.
+
+    **Answer: (B).**
+
+- key: ps3-p-003
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Armouring in an underground cable is provided to
+  options:
+    - {label: A, md: "protect the cable from mechanical injury", correct: true}
+    - {label: B, md: "insulate the conductor"}
+    - {label: C, md: "reduce the dielectric loss"}
+    - {label: D, md: "keep out moisture"}
+  solution: |
+    **Idea used:** see *Cable construction and types → Parts of a cable*.
+
+    **Answer: (A).**
+
+- key: ps3-p-004
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Belted cables are generally used for voltages up to
+  options:
+    - {label: A, md: "1.1 kV"}
+    - {label: B, md: "11 kV", correct: true}
+    - {label: C, md: "66 kV"}
+    - {label: D, md: "132 kV"}
+  solution: |
+    **Idea used:** above about 11 kV the tangential stress in a belted cable causes breakdown (see *Cable construction and types → Types of cables*).
+
+    **Answer: (B).**
+
+- key: ps3-p-005
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a screened (H-type) cable, the electric field inside the insulation is
+  options:
+    - {label: A, md: "purely radial", correct: true}
+    - {label: B, md: "purely tangential"}
+    - {label: C, md: "zero"}
+    - {label: D, md: "partly radial and partly tangential, as in a belted cable"}
+  solution: |
+    **Idea used:** each core has an earthed metallised screen, so the field runs straight from the core to its own screen (see *Cable construction and types → Types of cables*).
+
+    **Answer: (A).**
+
+- key: ps3-p-006
+  topic: ps3-construction
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Compared with an overhead line of the same voltage and length, an underground cable has
+  options:
+    - {label: A, md: "lower capacitance and higher inductance"}
+    - {label: B, md: "higher capacitance and lower inductance", correct: true}
+    - {label: C, md: "higher capacitance and higher inductance"}
+    - {label: D, md: "the same capacitance and inductance"}
+  solution: |
+    **Idea used:** conductors very close together with a high-permittivity insulation between them (see *Cable construction and types → Why underground cables*).
+
+    **Answer: (B).**
+
+- key: ps3-p-007
+  topic: ps3-insulation-resistance
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
+  options:
+    - {label: A, md: "40 MΩ"}
+    - {label: B, md: "2·5 MΩ", correct: true}
+    - {label: C, md: "2 MΩ"}
+    - {label: D, md: "5·5 MΩ"}
+  solution: |
+    **Idea used:** insulation resistance ∝ 1/length (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+    Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
+
+    **Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
+
+    **Answer: (B).**
+
+- key: ps3-p-008
+  topic: ps3-insulation-resistance
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
+  options:
+    - {label: A, md: "234 MΩ", correct: true}
+    - {label: B, md: "117 MΩ"}
+    - {label: C, md: "468 MΩ"}
+    - {label: D, md: "250 MΩ"}
+  solution: |
+    **Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+    ```example Working
+    :::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}},\ \given{l = 2000\ \text{m}}$
+    :::find $R_{\text{ins}}$
+    :::step $\dfrac{\rho}{2\pi l}$.
+    $\dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}$
+    :::step Multiply by $\ln 1.8 = 0.588$.
+    $2.34 \times 10^{8}\ \Omega$
+    :::answer $\ans{\approx 234\ \text{M}\Omega}$
+    ```
+
+    (B) uses $4\pi$ in place of $2\pi$; (C) uses $\pi$.
+
+    **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
+
+    **Answer: (A).**
+
+- key: ps3-p-009
+  topic: ps3-insulation-resistance
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance
+  options:
+    - {label: A, md: "increases", correct: true}
+    - {label: B, md: "decreases"}
+    - {label: C, md: "stays the same"}
+    - {label: D, md: "becomes zero"}
+  solution: |
+    **Idea used:** $R_{\text{ins}} \propto \ln(R/r)$, and $R$ grows with the thickness (see *Insulation resistance → Insulation resistance of a single-core cable*).
+
+    **Answer: (A).**
+
+- key: ps3-p-010
+  topic: ps3-insulation-resistance
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The instrument normally used to measure the insulation resistance of a cable is a
+  options:
+    - {label: A, md: "Wheatstone bridge"}
+    - {label: B, md: "megger", correct: true}
+    - {label: C, md: "Kelvin double bridge"}
+    - {label: D, md: "potentiometer"}
+  solution: |
+    **Idea used:** see *Insulation resistance → Measuring insulation resistance*.
+
+    The Kelvin bridge is for very low resistances.
+
+    **Answer: (B).**
+
+- key: ps3-p-011
+  topic: ps3-capacitance-stress
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the length of a single-core cable is doubled, its capacitance
+  options:
+    - {label: A, md: "is halved"}
+    - {label: B, md: "is doubled", correct: true}
+    - {label: C, md: "stays the same"}
+    - {label: D, md: "becomes four times"}
+  solution: |
+    **Idea used:** $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)} \propto l$ (see *Capacitance and dielectric stress → Capacitance of a single-core cable*).
+
+    Capacitance goes with length, insulation resistance goes against it.
+
+    **Answer: (B).**
+
+- key: ps3-p-012
+  topic: ps3-capacitance-stress
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a single-core cable, the dielectric stress is maximum
+  options:
+    - {label: A, md: "at the surface of the conductor", correct: true}
+    - {label: B, md: "at the inner surface of the sheath"}
+    - {label: C, md: "midway between conductor and sheath"}
+    - {label: D, md: "uniform everywhere"}
+  solution: |
+    **Idea used:** $g \propto 1/x$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+    **Answer: (A).**
+
+- key: ps3-p-013
+  topic: ps3-capacitance-stress
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is
+  options:
+    - {label: A, md: "12.1 kV/cm"}
+    - {label: B, md: "33 kV/cm", correct: true}
+    - {label: C, md: "89.7 kV/cm"}
+    - {label: D, md: "16.5 kV/cm"}
+  solution: |
+    **Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+    $\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2.718$.
+
+    **Answer: (B).**
+
+- key: ps3-p-014
+  topic: ps3-capacitance-stress
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    For the most economical size of a single-core cable, the ratio of the sheath's inner radius to the conductor radius is
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2"}
+    - {label: C, md: '$e$ (= 2.718)', correct: true}
+    - {label: D, md: '$\sqrt3$'}
+  solution: |
+    **Idea used:** see *Capacitance and dielectric stress → Most economical conductor size*.
+
+    **Answer: (C).**
+
+- key: ps3-p-015
+  topic: ps3-capacitance-stress
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a single-core cable, the sheath's inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is
+  options:
+    - {label: A, md: "3.3 kV/cm"}
+    - {label: B, md: "10 kV/cm"}
+    - {label: C, md: "30 kV/cm", correct: true}
+    - {label: D, md: "90 kV/cm"}
+  solution: |
+    **Idea used:** $g_{\max}/g_{\min} = R/r$ (see *Capacitance and dielectric stress → Dielectric stress*).
+
+    $10 \times 3 = 30$ kV/cm.
+
+    **Answer: (C).**
+
+- key: ps3-p-016
+  topic: ps3-grading
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The main purpose of grading a cable is to
+  options:
+    - {label: A, md: "reduce the charging current"}
+    - {label: B, md: "make the dielectric stress more uniform", correct: true}
+    - {label: C, md: "reduce the conductor resistance"}
+    - {label: D, md: "increase the capacitance"}
+  solution: |
+    **Idea used:** see *Grading of cables → Why grading is needed*.
+
+    **Answer: (B).**
+
+- key: ps3-p-017
+  topic: ps3-grading
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In capacitance grading of a cable, the dielectric with the highest permittivity is placed
+  options:
+    - {label: A, md: "next to the conductor", correct: true}
+    - {label: B, md: "next to the sheath"}
+    - {label: C, md: "in the middle"}
+    - {label: D, md: "anywhere; position does not matter"}
+  solution: |
+    **Idea used:** $g = \dfrac{q}{2\pi\varepsilon x}$; the largest $\varepsilon$ where $x$ is smallest cuts the peak stress (see *Grading of cables → Capacitance grading*).
+
+    **Answer: (A).**
+
+- key: ps3-p-018
+  topic: ps3-grading
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In intersheath grading,
+  options:
+    - {label: A, md: "layers of different permittivity are used"}
+    - {label: B, md: "metallic intersheaths held at suitable intermediate potentials are placed in the insulation", correct: true}
+    - {label: C, md: "the sheath is removed"}
+    - {label: D, md: "the core is made hollow"}
+  solution: |
+    **Idea used:** see *Grading of cables → Intersheath grading*.
+
+    (A) is capacitance grading.
+
+    **Answer: (B).**
+
+- key: ps3-p-019
+  topic: ps3-grading
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilon_r = 6$, outer $\varepsilon_r = 4$. For the same maximum stress in both, the outer dielectric must start at a radius of
+  options:
+    - {label: A, md: "0.67 cm"}
+    - {label: B, md: "1.5 cm", correct: true}
+    - {label: C, md: "2.4 cm"}
+    - {label: D, md: "4 cm"}
+  solution: |
+    **Idea used:** equal maximum stress needs $\varepsilon_1 r = \varepsilon_2 r_1$ (see *Grading of cables → Capacitance grading*).
+
+    $6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
+
+    **Answer: (B).**
+
+- key: ps3-p-020
+  topic: ps3-three-core
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a three-core cable, $C_c$ is the capacitance between two cores and $C_s$ that between a core and the sheath. The effective capacitance per phase (core to neutral) is
+  options:
+    - {label: A, md: '$C_s + C_c$'}
+    - {label: B, md: '$C_s + 2C_c$'}
+    - {label: C, md: '$C_s + 3C_c$', correct: true}
+    - {label: D, md: '$3C_s + C_c$'}
+  solution: |
+    **Idea used:** the delta of $C_c$ becomes a star of $3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+    **Answer: (C).**
+
+- key: ps3-p-021
+  topic: ps3-three-core
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between one core and the sheath is
+  options:
+    - {label: A, md: "0.5 μF", correct: true}
+    - {label: B, md: "1.5 μF"}
+    - {label: C, md: "4.5 μF"}
+    - {label: D, md: "0.75 μF"}
+  solution: |
+    **Idea used:** bunched cores give $3C_s$ (see *Three-core cables → Measuring Cc and Cs*).
+
+    $C_s = 1.5/3 = 0.5\ \mu$F.
+
+    **Answer: (A).**
+
+- key: ps3-p-022
+  topic: ps3-three-core
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A 33 kV, 50 Hz three-core cable has $C_s = 0.3\ \mu$F and $C_c = 0.1\ \mu$F. The charging current per phase is about
+  options:
+    - {label: A, md: "1.8 A"}
+    - {label: B, md: "2.4 A"}
+    - {label: C, md: "3.6 A", correct: true}
+    - {label: D, md: "6.2 A"}
+  solution: |
+    **Idea used:** $I_c = \omega(C_s + 3C_c)V_{\text{ph}}$ (see *Three-core cables → Capacitances in a three-core cable*).
+
+    ```example Working
+    :::given $\given{C_s = 0.3\ \mu\text{F}},\ \given{C_c = 0.1\ \mu\text{F}},\ \given{V_L = 33\ \text{kV}}$
+    :::find $I_c$
+    :::step $C_N$.
+    $0.3 + 0.3 = 0.6\ \mu\text{F}$
+    :::step $V_{\text{ph}}$.
+    $33\,000/\sqrt3 = 19\,053\ \text{V}$
+    :::step $\omega C_N V_{\text{ph}}$.
+    $314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
+    :::answer $\ans{\approx 3.6\ \text{A}}$
+    ```
+
+    (D) uses the line voltage; (A) forgets the 3 in $3C_c$.
+
+    **Answer: (C).**
+
+- key: ps3-p-023
+  topic: ps3-losses-rating
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The loss angle δ of a cable insulation is the
+  options:
+    - {label: A, md: "angle between the voltage and the current"}
+    - {label: B, md: "angle by which the current falls short of leading the voltage by 90°", correct: true}
+    - {label: C, md: "angle between the conductor and the sheath"}
+    - {label: D, md: "power factor angle of the load"}
+  solution: |
+    **Idea used:** see *Cable losses and current rating → Dielectric loss and the loss angle*.
+
+    **Answer: (B).**
+
+- key: ps3-p-024
+  topic: ps3-losses-rating
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If the working voltage of a cable is doubled, its dielectric loss becomes
+  options:
+    - {label: A, md: "half"}
+    - {label: B, md: "double"}
+    - {label: C, md: "four times", correct: true}
+    - {label: D, md: "the same"}
+  solution: |
+    **Idea used:** $P = \omega CV^2\tan\delta \propto V^2$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+    **Answer: (C).**
+
+- key: ps3-p-025
+  topic: ps3-losses-rating
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about
+  options:
+    - {label: A, md: "3.1 W"}
+    - {label: B, md: "31.4 W", correct: true}
+    - {label: C, md: "157 W"}
+    - {label: D, md: "314 W"}
+  solution: |
+    **Idea used:** $P = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+
+    $314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
+
+    **Answer: (B).**
+
+- key: ps3-p-026
+  topic: ps3-losses-rating
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Circulating currents in the sheaths of single-core cables are reduced by
+  options:
+    - {label: A, md: "earthing the sheaths at both ends without any bonding"}
+    - {label: B, md: "cross-bonding of the sheaths", correct: true}
+    - {label: C, md: "increasing the insulation thickness"}
+    - {label: D, md: "using a larger conductor"}
+  solution: |
+    **Idea used:** see *Cable losses and current rating → Sheath losses and cross-bonding*.
+
+    Earthing both ends with no cross-bonding is exactly what lets the circulating current flow.
+
+    **Answer: (B).**
+
+- key: ps3-p-027
+  topic: ps3-losses-rating
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The current rating of an underground cable is reduced when
+  options:
+    - {label: A, md: "several cables are laid close together in the same trench", correct: true}
+    - {label: B, md: "the soil is cool and moist"}
+    - {label: C, md: "the cable is laid at a shallow depth in cool soil"}
+    - {label: D, md: "the conductor size is increased"}
+  solution: |
+    **Idea used:** current rating is a heat limit; grouped cables heat one another (see *Cable losses and current rating → Current rating and voltage drop*).
+
+    **Answer: (A).**

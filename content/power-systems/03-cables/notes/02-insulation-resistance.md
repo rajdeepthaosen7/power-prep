@@ -1,0 +1,73 @@
+## Insulation resistance of a single-core cable
+
+The leakage current flows **radially**, from the core through the insulation to the sheath. A thin ring of insulation at radius $x$, thickness $dx$, length $l$ has resistance $\dfrac{\rho\,dx}{2\pi x l}$. Adding all the rings from the core radius $r$ to the sheath radius $R$:
+
+```formula
+- $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$
+  - $\rho$ = resistivity of the insulation (Ω·m), $l$ = length, $r$ = core radius, $R$ = inner radius of the sheath ($R = r + t$, $t$ = insulation thickness).
+- $R_{\text{ins}} \propto \dfrac{1}{l}$: **doubling the length halves the insulation resistance**, because a longer cable has more parallel leakage paths.
+- Conductor resistance is the opposite: $R_{\text{cond}} = \dfrac{\rho_c l}{A}$ rises with length.
+```
+
+```example Worked example 1: insulation resistance
+A single-core cable has a conductor diameter of 1 cm and insulation 0.4 cm thick. Resistivity of the insulation $5 \times 10^{12}$ Ω·m. Find the insulation resistance of 2 km. Take $\ln 1.8 = 0.588$.
+:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}\ \Omega\text{m}},\ \given{l = 2000\ \text{m}}$
+:::find $R_{\text{ins}}$
+:::step Ratio of radii.
+$\dfrac{R}{r} = \dfrac{0.9}{0.5} = 1.8,\ \ln 1.8 = 0.588$
+:::step $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{2\pi \times 2000}$.
+$= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
+:::step Multiply.
+$3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
+:::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+```
+
+## Cables joined together
+
+```remember
+- Two cables joined **in series** (end to end): their **conductor** resistances add, but their **insulation** resistances are in **parallel** (each cable leaks to its own sheath, side by side).
+- So for cables of the same type: insulation resistance of a 10 km cable = $\tfrac{1}{10}$ of that of a 1 km cable.
+```
+
+```example Worked example 2: two cables in series
+Cable 1: conductor 0.7 Ω, insulation 600 MΩ. Cable 2: conductor 0.5 Ω, insulation 900 MΩ. They are joined in series. Find the ratio (insulation resistance)/(conductor resistance).
+:::given $\given{R_{c1} = 0.7},\ \given{R_{c2} = 0.5},\ \given{R_{i1} = 600\ \text{M}\Omega},\ \given{R_{i2} = 900\ \text{M}\Omega}$
+:::find ratio
+:::step Conductors in series.
+$R_c = 0.7 + 0.5 = 1.2\ \Omega$
+:::step Insulation in parallel.
+$R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
+:::step Ratio.
+$\dfrac{360 \times 10^6}{1.2}$
+:::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+```
+
+## Measuring insulation resistance
+
+```remember
+- Insulation resistance is measured with a **megger** (insulation tester), usually at 500 V, 1 kV or more.
+- **Voltmeter method** on a d.c. two-wire system: a voltmeter is put between one core and earth. It is in parallel with that core's insulation resistance, so it changes the circuit; work it out as a simple potential divider.
+- **Live network method**: each main is earthed in turn through a high resistance $r$ and a milliammeter. Two readings give two equations for the two insulation resistances.
+```
+
+```example Worked example 3: voltmeter on a d.c. system
+A 1000 V d.c. supply has two single-core leads with insulation resistances to earth of 4 MΩ (positive) and 6 MΩ (negative). A voltmeter of 50 kΩ is connected between the positive core and earth. Find its reading.
+:::given $\given{V = 1000\ \text{V}},\ \given{R_+ = 4\ \text{M}\Omega},\ \given{R_- = 6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
+:::find voltmeter reading
+:::step Voltmeter in parallel with 4 MΩ.
+$4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 49.4\ \text{k}\Omega$
+:::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
+$V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
+:::answer $\ans{V_V \approx 8.2\ \text{V}}$
+```
+
+```watchout
+- Insulation resistance falls as length rises ($\propto 1/l$); conductor resistance rises ($\propto l$).
+- Use the **natural log** of $R/r$, and take $R$ = core radius + insulation thickness.
+```
+
+## Summary of this topic
+
+- $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
+- Cables in series: conductor resistances add, insulation resistances are in parallel.
+- Measured with a megger; voltmeter readings are worked out as a potential divider.

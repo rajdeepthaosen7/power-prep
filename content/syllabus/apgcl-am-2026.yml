@@ -285,7 +285,13 @@ sections:
     - transmission-line-propagation-wavelength-108
     - transmission-line-distortionless-line-260
     - travelling-waves-cable-parameters-112
-    - underground-cables-68
+    - ps3-construction
+    - ps3-insulation-resistance
+    - ps3-capacitance-stress
+    - ps3-grading
+    - ps3-three-core
+    - ps3-losses-rating
+    - ps3-chapter-summary
     - power-flow-between-two-buses-116
     - power-transfer-capability-113
   - text: Series and shunt compensation
