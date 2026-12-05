@@ -40,6 +40,14 @@ public class StudyService {
             .toList();
     }
 
+    /** Study overview: chapters of every subject with the user's progress, keyed by subject slug. */
+    public java.util.Map<String, List<ChapterProgressView>> overview(CurrentUser user) {
+        java.util.Map<String, List<ChapterProgressView>> out = new java.util.LinkedHashMap<>();
+        study.chapterProgress(user.idOr(NO_USER))
+            .forEach(c -> out.computeIfAbsent(c.subjectSlug(), k -> new java.util.ArrayList<>()).add(c));
+        return out;
+    }
+
     public ChapterDetail chapter(String subjectSlug, String chapterSlug, CurrentUser user) {
         ChapterRow c = study.chapter(subjectSlug, chapterSlug).orElseThrow(() -> new NotFoundException("chapter not found"));
         List<NoteSection> sections = study.publishedSections(c.id());

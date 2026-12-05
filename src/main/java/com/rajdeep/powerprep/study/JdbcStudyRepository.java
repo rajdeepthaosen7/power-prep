@@ -39,6 +39,30 @@ class JdbcStudyRepository implements StudyRepository {
     }
 
     @Override
+    public List<ChapterProgressView> chapterProgress(long userId) {
+        return jdbc.sql("""
+                SELECT s.slug AS subject_slug, c.id, c.slug, c.name, c.sort_order,
+                       (SELECT count(*) FROM concept_section cs JOIN topic t ON t.id = cs.topic_id
+                         WHERE t.chapter_id = c.id AND cs.status = 'PUBLISHED') AS notes,
+                       (SELECT count(*) FROM question q JOIN topic t ON t.id = q.topic_id
+                         WHERE t.chapter_id = c.id AND q.status = 'READY' AND q.origin = 'PYQ') AS ready,
+                       (SELECT count(DISTINCT a.question_id) FROM attempt a JOIN question q ON q.id = a.question_id
+                         JOIN topic t ON t.id = q.topic_id
+                         WHERE t.chapter_id = c.id AND q.origin = 'PYQ' AND a.user_id = :uid) AS attempted,
+                       cp.studied_at IS NOT NULL AS studied,
+                       (CASE WHEN cp.rev3_at IS NOT NULL THEN 3 WHEN cp.rev2_at IS NOT NULL THEN 2
+                             WHEN cp.rev1_at IS NOT NULL THEN 1 ELSE 0 END) AS revisions,
+                       (SELECT round(max(ta.score / NULLIF(ta.max_score, 0)) * 100, 1) FROM test_attempt ta
+                         JOIN test tt ON tt.id = ta.test_id
+                         WHERE tt.chapter_id = c.id AND tt.variant = 'MIX' AND ta.user_id = :uid
+                           AND ta.status = 'SUBMITTED' AND ta.mode <> 'PREPARE') AS mixed_best_pct
+                FROM chapter c JOIN subject s ON s.id = c.subject_id
+                LEFT JOIN chapter_progress cp ON cp.chapter_id = c.id AND cp.user_id = :uid
+                ORDER BY s.slug, c.sort_order""")
+            .param("uid", userId).query(Rows.of(ChapterProgressView.class)).list();
+    }
+
+    @Override
     public Optional<ChapterRow> chapter(String subjectSlug, String chapterSlug) {
         return jdbc.sql("""
                 SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name

@@ -23,6 +23,11 @@ public class StudyController {
         this.attempts = attempts;
     }
 
+    @GetMapping("/study/overview")
+    public java.util.Map<String, List<ChapterProgressView>> overview(CurrentUser user) {
+        return study.overview(user);
+    }
+
     @GetMapping("/subjects/{slug}/chapters")
     public List<ChapterSummary> chapters(@PathVariable String slug, CurrentUser user) {
         return study.chapters(slug, user);
