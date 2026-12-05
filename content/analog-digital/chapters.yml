@@ -58,6 +58,10 @@ chapters:
   - slug: op-amps
 
     dir: 07-op-amps
+    topics:
+      - {slug: ad7-basics, name: "Ideal op-amp and feedback", note: 01-ideal-feedback.md}
+      - {slug: ad7-circuits, name: "Op-amp circuits", note: 02-circuits.md}
+      - {slug: ad7-filters-oscillators, name: "Active filters and oscillators", note: 03-filters-oscillators.md}
     name: Operational amplifiers and oscillators
     sort: 7
     description: Ideal op-amp, inverting and non-inverting circuits, difference and instrumentation amplifiers, active filters, comparators and Schmitt triggers, precision rectifiers, waveform generators and oscillators.

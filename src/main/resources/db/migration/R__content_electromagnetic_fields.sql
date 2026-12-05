@@ -51,7 +51,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Electric potential', 'ef1-potential', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Chapter 1 at a glance', 'ef1-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Biot-Savart and Ampere''s law', 'ef3-biot-ampere', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Div B, boundaries and Lorentz force', 'ef3-b-field-boundaries', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors'), 1, 'Vector algebra and coordinate systems', '## Scalars, vectors and unit vectors
@@ -591,6 +593,161 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Dense field lines = strong field.
 - $V_{PQ} = V_P - V_Q$: watch the sign.
 - Field inside a charged **insulating** sphere is not zero; inside a **conductor** it is.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Biot-Savart and Ampere''s law', '## Magnetic field of a current
+
+```definition
+- $\mathbf H$ = **magnetic field intensity**, unit A/m. It depends only on the currents.
+- $\mathbf B$ = **magnetic flux density**, unit tesla (T = Wb/m²). In a material $\mathbf B = \mu\mathbf H = \mu_0\mu_r\mathbf H$, with $\mu_0 = 4\pi\times10^{-7}$ H/m.
+- $\mathbf J$ = **current density**, current per unit area (A/m²); $I = \int \mathbf J\cdot d\mathbf S$.
+```
+
+## Biot–Savart law
+
+```formula
+$$d\mathbf H = \frac{I\,d\mathbf l\times\hat{\mathbf R}}{4\pi R^2}$$
+A small piece of wire $d\mathbf l$ carrying $I$ makes a field at distance $R$; direction by the **right-hand rule** (thumb along current, fingers curl along $\mathbf H$).
+```
+
+```formula
+| Current shape | $H$ |
+|---|---|
+| Infinite straight wire, distance $r$ | $\dfrac{I}{2\pi r}$ (circles around the wire) |
+| Finite wire, angles $\alpha_1, \alpha_2$ at the ends | $\dfrac{I}{4\pi r}(\sin\alpha_2 - \sin\alpha_1)$ |
+| Centre of a circular loop, radius $a$ | $\dfrac{I}{2a}$ |
+| Axis of a loop, height $h$ | $\dfrac{Ia^2}{2(a^2+h^2)^{3/2}}$ |
+| Long solenoid, $n$ turns per metre | $nI$ inside, ≈ 0 outside |
+| Infinite sheet, $\mathbf K$ A/m | $\dfrac{K}{2}$ on each side |
+```
+
+## Ampère''s circuital law
+
+```formula
+$$\oint \mathbf H\cdot d\mathbf l = I_{enc} \qquad\text{(point form: } \nabla\times\mathbf H = \mathbf J\text{)}$$
+The line integral of $\mathbf H$ around any closed path = the current passing through that path.
+```
+
+Use it when the current has symmetry (long wire, cylinder, coaxial cable, solenoid, toroid): choose a path on which $H$ is constant.
+
+```example Field inside a cylinder with non-uniform current
+:::given
+Long cylinder of radius $b$ along $z$; $\mathbf J = J_a r^3\hat z$ for $r < b$.
+:::find
+$H$ at radius $r < b$.
+:::step Current inside radius $r$: ring area $2\pi r''\,dr''$
+$I_{enc} = \int_0^r J_a r''^3\cdot2\pi r''\,dr''$
+:::step Integrate $r''^4$
+$2\pi J_a\dfrac{r^5}{5}$
+:::step Ampère: $H\cdot2\pi r = I_{enc}$
+$H = \dfrac{2\pi J_ar^5/5}{2\pi r}$
+:::step Simplify
+$H = \dfrac{J_ar^4}{5}$
+:::answer
+$\mathbf H = \dfrac{J_ar^4}{5}\hat\phi$. Check: at $r = 0$ it is 0 ✓ (no enclosed current).
+```
+
+## Two parallel currents
+
+```remember
+- **Same** direction: the fields of the two wires **cancel** on the line midway between them ($H = 0$ there) and the wires **attract**.
+- **Opposite** directions: fields **add** midway; the wires **repel**.
+- Force per metre between two wires: $F/l = \dfrac{\mu_0I_1I_2}{2\pi d}$.
+- Two wide strips carrying $+I$ and $-I$ (like a parallel-plate line): the field is $K = I/w$ between them and nearly **zero outside**; inductance per metre $= \mu_0 d/w$.
+```
+
+```watchout
+- $H = I/2\pi r$ is for an **infinite** wire; for a finite one use the angle formula.
+- With non-uniform $\mathbf J$, integrate to get $I_{enc}$; do not multiply $J$ by area.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Div B, boundaries and Lorentz force', '## B has no sources: $\nabla\cdot\mathbf B = 0$
+
+```definition
+Magnetic flux lines always close on themselves; there are no magnetic "charges" (monopoles). So the net flux out of any closed surface is zero:
+$$\oint \mathbf B\cdot d\mathbf S = 0 \quad\Leftrightarrow\quad \nabla\cdot\mathbf B = 0$$
+A field with zero divergence is called **solenoidal**.
+```
+
+```formula
+$$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
+```
+
+```example Find k
+:::given
+$\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$.
+:::find
+$k$.
+:::step $\partial(4x)/\partial x$
+$4$
+:::step $\partial(2ky)/\partial y$
+$2k$
+:::step $\partial(8)/\partial z$
+$0$
+:::step Sum must be zero
+$4 + 2k = 0$
+:::answer
+$k = -2$.
+```
+
+```remember
+To test "which of these can be a magnetic field": compute the divergence of each option; only the one with **zero** divergence everywhere is a valid $\mathbf B$.
+```
+
+## Boundary conditions
+
+At the surface between two materials ($\mu_1$, $\mu_2$):
+
+```formula
+| Component | Rule |
+|---|---|
+| Normal $B$ | **continuous**: $B_{1n} = B_{2n}$ |
+| Tangential $H$ | continuous: $H_{1t} = H_{2t}$ (no surface current) |
+| So tangential $B$ | $B_{1t}/\mu_1 = B_{2t}/\mu_2$ |
+```
+
+```example Iron cylinder in a uniform field
+:::given
+Iron cylinder ($\mu_r$ large) with its axis **parallel** to a uniform field $H_0$ in air.
+:::find
+$H$ and $B$ inside.
+:::step Along the side surface the field is tangential
+$H_{inside} = H_0$ (tangential $H$ continuous)
+:::step $B$ inside
+$B = \mu_0\mu_rH_0$
+:::answer
+Same $H$ as outside, $B$ is $\mu_r$ times larger. (If the axis were across the field, normal $B$ would be continuous and $H$ inside would be smaller.)
+```
+
+## Force on a moving charge (Lorentz force)
+
+```formula
+$$\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$$
+- The electric part $q\mathbf E$ acts even on a charge at rest.
+- The magnetic part $q\mathbf v\times\mathbf B$ is **perpendicular** to the velocity, so it changes the **direction** of motion but does **no work** (speed unchanged).
+```
+
+```example Cross product
+:::given
+$q > 0$, $\mathbf v = 5\hat x$, $\mathbf E = 4\hat y$, $\mathbf B = -6\hat z$.
+:::find
+Net force direction.
+:::step $\hat x\times\hat z = -\hat y$, so $\mathbf v\times\mathbf B = 5\times(-6)(-\hat y)$
+$+30\hat y$
+:::step Add $\mathbf E$
+$4\hat y + 30\hat y = 34\hat y$
+:::answer
+$\mathbf F = 34q\,\hat y$: the charge is pushed along $+y$.
+```
+
+```remember
+- For an **electron**, $q = -e$: $\mathbf F = -e(\mathbf E + \mathbf u\times\mathbf B)$.
+- Cyclic order for cross products: $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$; reverse the order → minus sign.
+```
+
+```watchout
+- Normal $B$ is continuous, normal $H$ is not.
+- Keep the sign of $q$ (electron!) and the order $\mathbf v\times\mathbf B$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -4748,7 +4905,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-potential');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'divergence-of-b-solenoidal-field-133';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4788,9 +4945,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '+2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('divergence-of-b-solenoidal-field-133');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'magnetic-boundary-conditions-288';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-s1-4';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4830,9 +4987,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cease to exist inside the cylinder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('magnetic-boundary-conditions-288');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'divergence-of-b-solenoidal-field-133';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4872,9 +5029,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$10x\hat x - 30z\hat y + 20y\hat z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('divergence-of-b-solenoidal-field-133');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'curl-ampere-s-law-current-density-170';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-23';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4914,9 +5071,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$J_a r^3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('curl-ampere-s-law-current-density-170');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lorentz-force-charge-in-e-and-b-fields-351';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4956,9 +5113,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The magnetic field does not exert any force on the charge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lorentz-force-charge-in-e-and-b-fields-351');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'biot-savart-ampere-s-law-49';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4998,9 +5155,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'depends upon the permeability of the medium between the wires', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('biot-savart-ampere-s-law-49');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'biot-savart-ampere-s-law-49';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5040,9 +5197,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4L H/m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('biot-savart-ampere-s-law-49');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lorentz-force-charge-in-e-and-b-fields-351';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5082,7 +5239,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-e(\vec E + \vec u\times\vec B)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lorentz-force-charge-in-e-and-b-fields-351');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ef-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 72, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1995-2026, ESE 2017-2025, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ef-ch1-mock-pyq');

@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2010-11
-  topic: first-order-system-time-constant-80
+  topic: ct2-first-order
   sources:
   - code: GATE-2010
     q: '11'
@@ -32,7 +32,7 @@
 
     **Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
 - key: gate-2011-9
-  topic: steady-state-error-196
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-2011
     q: '9'
@@ -63,7 +63,7 @@
 
     **Also remember:** steady-state error depends on what the input does at $t\to\infty$.
 - key: gate-2014-s2-17
-  topic: steady-state-error-196
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-2014
     q: S2-Q17
@@ -97,7 +97,7 @@
 
     **Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
 - key: gate-2017-s2-6
-  topic: steady-state-error-196
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-2017_2
     q: '6'
@@ -128,7 +128,7 @@
 
     **Also remember:** ramp error $= 1/K_v$.
 - key: gate-2018-25
-  topic: steady-state-error-error-constants-312
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-2018
     q: '25'
@@ -162,7 +162,7 @@
 
     **Also remember:** type 0 gives finite step error, infinite ramp error.
 - key: gate-2018-9
-  topic: second-order-system-damping-overshoot-79
+  topic: ct2-second-order
   sources:
   - code: GATE-2018
     q: '9'
@@ -197,7 +197,7 @@
 
     **Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
 - key: gate-2024-21
-  topic: second-order-system-damping-overshoot-79
+  topic: ct2-second-order
   sources:
   - code: GATE-2024
     q: '21'
@@ -228,7 +228,7 @@
 
     **Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
 - key: gate-2024-22
-  topic: dominant-pole-approximation-357
+  topic: ct2-first-order
   sources:
   - code: GATE-2024
     q: '22'
@@ -259,7 +259,7 @@
 
     **Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
 - key: gate-2025-22
-  topic: first-order-system-time-constant-80
+  topic: ct2-first-order
   sources:
   - code: GATE-2025
     q: '22'
@@ -290,7 +290,7 @@
 
     **Also remember:** 63.2 % at one time constant.
 - key: gate-2026-13
-  topic: first-order-system-time-constant-80
+  topic: ct2-first-order
   sources:
   - code: GATE-2026
     q: '13'
@@ -321,7 +321,7 @@
 
     **Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
 - key: gate-1995-1-2
-  topic: transfer-function-basics-type-order-81
+  topic: ct2-first-order
   sources:
   - code: GATE-1995
     q: '1.2'
@@ -352,7 +352,7 @@
 
     **Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
 - key: gate-2000-1-24
-  topic: steady-state-error-error-constants-312
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-2000
     q: '1.24'
@@ -383,7 +383,7 @@
 
     **Also remember:** type 2: zero error for step and ramp, finite for parabola.
 - key: gate-2003-21
-  topic: transfer-function-basics-type-order-81
+  topic: ct2-first-order
   sources:
   - code: GATE-2003
     q: '21'
@@ -414,7 +414,7 @@
 
     **Also remember:** the system is stable (roots −1, −5), so a steady state exists.
 - key: gate-1997-1-15
-  topic: steady-state-error-196
+  topic: ct2-steady-state-error
   sources:
   - code: GATE-1997
     q: '1.15'
@@ -445,7 +445,7 @@
 
     **Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
 - key: gate-1998-1-12
-  topic: transfer-function-basics-type-order-81
+  topic: ct2-first-order
   sources:
   - code: GATE-1998
     q: '1.12'
@@ -476,7 +476,7 @@
 
     **Also remember:** time invariance = shifting the input shifts the output by the same amount.
 - key: aegcl-2023-48
-  topic: second-order-system-damping-overshoot-79
+  topic: ct2-second-order
   sources:
   - code: AEGCL-2023
     q: '48'
@@ -507,7 +507,7 @@
 
     **Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
 - key: forest-2025-64
-  topic: steady-state-error-error-constants-312
+  topic: ct2-steady-state-error
   sources:
   - code: FOREST-2025
     q: '64'
@@ -538,7 +538,7 @@
 
     **Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
 - key: forest-2025-65
-  topic: second-order-system-damping-overshoot-79
+  topic: ct2-second-order
   sources:
   - code: FOREST-2025
     q: '65'
@@ -569,7 +569,7 @@
 
     **Also remember:** 2 % band uses 4; 5 % band uses 3.
 - key: eiped-2024-100
-  topic: steady-state-error-error-constants-312
+  topic: ct2-steady-state-error
   sources:
   - code: EIPED-2024
     q: '100'

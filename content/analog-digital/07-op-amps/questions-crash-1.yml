@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2009-12
-  topic: op-amp-feedback-topologies-219
+  topic: ad7-basics
   sources:
   - code: GATE-2009
     q: '12'
@@ -39,7 +39,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q48, the same circuit.
 - key: gate-2010-21
-  topic: op-amp-circuits-221
+  topic: ad7-circuits
   sources:
   - code: GATE-2010
     q: '21'
@@ -77,7 +77,7 @@
 
     **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q92, same circuit and options.
 - key: gate-2011-11
-  topic: op-amp-active-filters-9
+  topic: ad7-filters-oscillators
   sources:
   - code: GATE-2011
     q: '11'
@@ -111,7 +111,7 @@
 
     **Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
 - key: gate-2013-1
-  topic: op-amp-circuits-221
+  topic: ad7-circuits
   sources:
   - code: GATE-2013
     q: '1'
@@ -144,7 +144,7 @@
 
     **Also remember:** this is the basic log amplifier: $V_{out}$ changes with $\ln(I)$.
 - key: gate-2014-s1-22
-  topic: oscillators-wien-bridge-250
+  topic: ad7-filters-oscillators
   sources:
   - code: GATE-2014
     q: S1-Q22
@@ -177,7 +177,7 @@
 
     **Also remember:** for equal $R$ and $C$: $\omega = 1/RC$ and gain needed $= 3$.
 - key: gate-2014-s3-22
-  topic: op-amp-circuits-221
+  topic: ad7-circuits
   sources:
   - code: GATE-2014
     q: S3-Q22
@@ -210,7 +210,7 @@
 
     **Also remember:** count sign inversions around the loop to tell positive from negative feedback.
 - key: gate-2015-s1-17
-  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  topic: ad7-basics
   sources:
   - code: GATE-2015
     q: S1-Q17
@@ -252,7 +252,7 @@
 
     **Also remember:** made with three op-amps; gain set by one resistor.
 - key: gate-2015-s2-21
-  topic: op-amp-active-filters-9
+  topic: ad7-filters-oscillators
   sources:
   - code: GATE-2015
     q: S2-Q21
@@ -288,7 +288,7 @@
 
     **Also remember:** cut-off $f_c = 1/(2\pi RC) = 1.59$ kHz; 2 kHz is just above it, so the gain (0.62) is a little below 0.707.
 - key: gate-2018-15
-  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  topic: ad7-basics
   sources:
   - code: GATE-2018
     q: '15'
@@ -321,7 +321,7 @@
 
     **Also remember:** with $Z$ a capacitor this circuit makes a negative capacitance.
 - key: gate-2022-16
-  topic: op-amp-circuits-saturation-limiting-335
+  topic: ad7-basics
   sources:
   - code: GATE-2022
     q: '16'
@@ -354,7 +354,7 @@
 
     **Also remember:** practical integrators put a large resistor across $C$ to limit DC gain.
 - key: gate-2025-17
-  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  topic: ad7-basics
   sources:
   - code: GATE-2025
     q: '17'
@@ -387,7 +387,7 @@
 
     **Also remember:** a buffer has gain 1, very high input and very low output impedance.
 - key: gate-1997-1-9
-  topic: op-amp-active-filters-9
+  topic: ad7-filters-oscillators
   sources:
   - code: GATE-1997
     q: '1.9'
@@ -418,7 +418,7 @@
 
     **Also remember:** active filters can also give gain and buffering.
 - key: gate-1997-1-14
-  topic: op-amp-circuits-221
+  topic: ad7-circuits
   sources:
   - code: GATE-1997
     q: '1.14'
@@ -449,7 +449,7 @@
 
     **Also remember:** that is why differentiators amplify noise; an integrator does the opposite.
 - key: gate-2003-18
-  topic: op-amp-circuits-221
+  topic: ad7-circuits
   sources:
   - code: GATE-2003
     q: '18'
@@ -480,7 +480,7 @@
 
     **Also remember:** swapping $R$ and $C$ gives a phase-lead version (0 to +180°).
 - key: aegcl-2023-62
-  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  topic: ad7-basics
   sources:
   - code: AEGCL-2023
     q: '62'

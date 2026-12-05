@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2007-7
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2007
     q: '7'
@@ -34,7 +34,7 @@
 
     **Also remember:** this is a voltage-to-current converter (transconductance amplifier).
 - key: gate-2008-2
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2008
     q: '2'
@@ -70,7 +70,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q4, the same question.
 - key: gate-2011-16
-  topic: maximum-power-transfer-40
+  topic: ec4-max-power
   sources:
   - code: GATE-2011
     q: '16'
@@ -101,7 +101,7 @@
 
     **Also remember:** $R_L = R_{Th}$ is for choosing the **load**.
 - key: gate-2013-7
-  topic: maximum-power-transfer-40
+  topic: ec4-max-power
   sources:
   - code: GATE-2013
     q: '7'
@@ -132,7 +132,7 @@
 
     **Also remember:** if the load can be complex, use the conjugate $4 - j3$.
 - key: gate-2014-s3-24
-  topic: maximum-power-transfer-40
+  topic: ec4-max-power
   sources:
   - code: GATE-2014
     q: S3-Q24
@@ -166,7 +166,7 @@
 
     **Also remember:** efficiency at maximum power (DC) is 50 %.
 - key: gate-2020-19
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2020
     q: '19'
@@ -202,7 +202,7 @@
 
     **Also remember:** an element in parallel with an ideal voltage source is redundant.
 - key: gate-2021-4
-  topic: dependent-sources-impedance-237
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2021
     q: '4'
@@ -235,7 +235,7 @@
 
     **Also remember:** never switch off a dependent source.
 - key: gate-2026-24
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2026
     q: '24'
@@ -268,7 +268,7 @@
 
     **Also remember:** an ideal voltage source has zero internal resistance.
 - key: gate-1998-1-1
-  topic: maximum-power-transfer-40
+  topic: ec4-max-power
   sources:
   - code: GATE-1998
     q: '1.1'
@@ -299,7 +299,7 @@
 
     **Also remember:** this circle diagram is the basis of induction-motor circle diagrams.
 - key: gate-2003-3
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: GATE-2003
     q: '3'
@@ -330,7 +330,7 @@
 
     **Also remember:** $Z_1, Z_2$ are a conjugate pair: their parallel combination is purely resistive.
 - key: aegcl-2023-79
-  topic: superposition-164
+  topic: ec4-superposition
   sources:
   - code: AEGCL-2023
     q: '79'
@@ -363,7 +363,7 @@
 
     *Note:* in the paper a figure fixes the directions; the expected answer (18 W) is for currents in the same direction, as stated here.
 - key: apdcl-2023-44
-  topic: maximum-power-transfer-40
+  topic: ec4-max-power
   sources:
   - code: APDCL-2023
     q: '44'
@@ -394,7 +394,7 @@
 
     **Also remember:** that is why power systems never run at maximum power transfer.
 - key: jmaegcl-2023-3
-  topic: thevenin-norton-36
+  topic: ec4-thevenin-norton
   sources:
   - code: JMAEGCL-2023
     q: '3'
@@ -430,7 +430,7 @@
 
     **Asked before (APSC):** APSC JM (APGCL) 2023 Q66, the same question.
 - key: aephe-2024-37
-  topic: superposition-164
+  topic: ec4-superposition
   sources:
   - code: AEPHE-2024
     q: '37'
@@ -461,7 +461,7 @@
 
     **Also remember:** a diode circuit is non-linear: superposition fails.
 - key: jephe-2025-17
-  topic: superposition-164
+  topic: ec4-superposition
   sources:
   - code: JEPHE-2025
     q: '17'

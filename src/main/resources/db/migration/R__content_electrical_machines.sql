@@ -69,7 +69,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'Core losses: hysteresis and eddy current', 'em1-core-losses', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'The ideal transformer', 'em1-ideal-transformer', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'Chapter 1 at a glance', 'em1-chapter-summary', 10) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('dc-machines-armature-reaction-61', 'dc-machines-armature-winding-96', 'dc-machines-braking-66', 'dc-machines-emf-equation-99', 'dc-machines-generator-basics-62', 'dc-machines-losses-efficiency-361', 'dc-machines-motor-applications-63', 'dc-machines-motor-back-emf-current-139', 'dc-machines-motor-starting-97', 'dc-machines-motor-torque-speed-98', 'dc-machines-speed-direction-control-102');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Construction, windings, emf and armature reaction', 'em2-construction-emf', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'DC motor: back emf, torque, speed and types', 'em2-motor', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Starting, speed control and braking', 'em2-starting-control-braking', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('dc-machines-armature-reaction-61', 'dc-machines-armature-winding-96', 'dc-machines-braking-66', 'dc-machines-emf-equation-99', 'dc-machines-generator-basics-62', 'dc-machines-losses-efficiency-361', 'dc-machines-motor-applications-63', 'dc-machines-motor-back-emf-current-139', 'dc-machines-motor-starting-97', 'dc-machines-motor-torque-speed-98', 'dc-machines-speed-direction-control-102');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-no-load-phasor-diagram-64', 'transformers-equivalent-circuit-262', 'transformers-equivalent-circuit-inductance-270', 'transformers-oc-sc-tests-65', 'transformers-voltage-regulation-177', 'transformers-losses-efficiency-100', 'transformers-kva-loading-322');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-3-phase-connections-vector-groups-146', 'transformers-third-harmonics-connections-223', 'transformers-three-winding-284', 'transformers-parallel-operation-140', 'transformers-autotransformer-141');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'energy-conversion-windings'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('electromechanical-energy-conversion-138', 'windings-pitch-distribution-factor-105', 'machine-construction-damper-bars-skewing-compensating-winding-329');
@@ -1642,6 +1645,242 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Lower frequency at the same voltage **raises** the flux density (and the magnetising current).
 - Capacitance referred across a transformer is **divided** by $a^2$, not multiplied.
 - Check V/f is constant before separating hysteresis and eddy losses.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-construction-emf'), 1, 'Construction, windings, emf and armature reaction', '## Parts of a DC machine
+
+```definition
+- **Field (stator) poles**, wound with field coils, make the main flux $\phi$ (weber per pole).
+- **Armature (rotor)**: conductors in slots. They cut the flux and an emf is induced in them ($e = Blv$).
+- **Commutator + brushes**: the emf in each conductor is **alternating**; the commutator, a mechanical switch, turns it into DC at the brushes.
+- **Interpoles** (small poles between main poles) and **compensating winding** (in slots in the main pole faces): fight armature reaction.
+```
+
+```remember
+- Only the **coil sides inside the slots** (under the poles) produce emf. The end connections (overhangs) only join them.
+- A conductor''s current **reverses** each time it passes from one pole to the next. So inside the armature the current is AC; at the terminals it is DC.
+```
+
+## Windings: lap and wave
+
+```formula
+| | Lap winding | Wave winding |
+|---|---|---|
+| Parallel paths $A$ | $A = P$ (number of poles) | $A = 2$ always |
+| Suits | high current, low voltage | high voltage, low current |
+| Current per conductor | $I_a/P$ | $I_a/2$ |
+| Extra | needs equaliser rings | no equalisers |
+```
+
+```example Current in one conductor
+:::given
+4-pole lap winding, $I_a = 40$ A, speed 600 rpm.
+:::find
+Current in one conductor and how often it reverses.
+:::step Parallel paths (lap)
+$A = P = 4$
+:::step Conductor current
+$40/4 = 10$ A
+:::step Revolutions per second
+$600/60 = 10$ rps
+:::step Pairs of poles passed per second
+$10 \times 2 = 20$ Hz
+:::step Period
+$1/20 = 50$ ms, so each half (+10 A or −10 A) lasts 25 ms
+:::answer
+A trapezoidal ±10 A wave with 25 ms halves (the quick change happens during commutation).
+```
+
+## EMF equation
+
+```formula
+$$E = \frac{P\,\phi\,Z\,N}{60\,A}\ \text{volts}$$
+$P$ = poles, $\phi$ = flux per pole (Wb), $Z$ = total armature conductors, $N$ = speed (rpm), $A$ = parallel paths.
+
+Short form: $E = K\phi\omega$, with $\omega$ in rad/s and $K = PZ/(2\pi A)$.
+```
+
+```example Flux per pole
+:::given
+4-pole wave-wound dynamo; 51 slots × 20 conductors; $E = 357$ V at 8500 rpm.
+:::find
+$\phi$.
+:::step Total conductors
+$Z = 51\times20 = 1020$
+:::step Parallel paths (wave)
+$A = 2$
+:::step Rearrange
+$\phi = \dfrac{60\,A\,E}{P\,Z\,N}$
+:::step Top
+$60\times2\times357 = 42840$
+:::step Bottom
+$4\times1020\times8500 = 34{,}680{,}000$
+:::step Divide
+$42840/34{,}680{,}000 = 0.00124$ Wb
+:::answer
+$\phi \approx 1.2$ mWb.
+```
+
+## Armature reaction
+
+When the armature carries current, it makes its own flux. This **armature reaction** (1) **distorts** the main field (shifts the magnetic neutral axis: forward for a generator, backward for a motor) and (2) **weakens** it a little.
+
+```formula
+With brushes shifted by $\theta_m$ mechanical degrees ($I_c$ = conductor current):
+$$\text{Demagnetising AT/pole} = Z\,I_c\,\frac{\theta_m}{360}, \qquad \text{Cross-magnetising AT/pole} = Z\,I_c\left(\frac{1}{2P} - \frac{\theta_m}{360}\right)$$
+```
+
+```remember
+- **Interpoles** (in series with the armature): cancel armature reaction **in the commutating zone** and give sparkless commutation. Polarity: generator → same as the **next** main pole ahead; motor → same as the main pole **behind**.
+- **Compensating winding** (in pole-face slots, in series with the armature): cancels armature reaction **under the poles**, prevents **flashover** at the commutator. Used in large machines.
+- Because interpoles and compensating winding carry armature current, they reverse by themselves if the machine changes from motor to generator.
+```
+
+## Generator basics
+
+```remember
+- **Self-excited** generators build up from **residual magnetism**. No residual flux → no build-up (cure: flash the field from a battery).
+- Build-up also fails if the field resistance is **above the critical resistance**, or if the field connection opposes the residual flux, or if run backwards.
+- **Polarity** depends on flux direction × rotation direction: reverse **one** of them to reverse polarity (both → no change).
+- As a generator on fixed mains: $E = V + I_aR_a$ (it feeds current when $E > V$).
+```
+
+```watchout
+- Wave winding: $A = 2$ no matter how many poles. Lap: $A = P$.
+- In the emf equation, $N$ is in rpm with the 60; with $\omega$ use $E = K\phi\omega$.
+- Interpoles → commutation; compensating winding → flashover and armature reaction under poles.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-motor'), 1, 'DC motor: back emf, torque, speed and types', '## Back emf and current
+
+A motor''s armature also cuts flux while it turns, so it generates an emf that **opposes** the supply: the **back emf** $E_b$.
+
+```formula
+$$V = E_b + I_aR_a \quad\Rightarrow\quad I_a = \frac{V - E_b}{R_a}, \qquad E_b = K\phi\omega$$
+```
+
+```example Armature current
+:::given
+220 V motor, $R_a = 0.5\ \Omega$, $E_b = 200$ V.
+:::find
+$I_a$.
+:::step Voltage left for the resistance
+$220 - 200 = 20$ V
+:::step Divide by $R_a$
+$20/0.5 = 40$ A
+:::answer
+$I_a = 40$ A. At standstill ($E_b = 0$) it would be $220/0.5 = 440$ A, which is why a starter is needed.
+```
+
+## Torque and speed
+
+```formula
+$$T = K\phi I_a, \qquad \omega = \frac{V - I_aR_a}{K\phi}, \qquad N \propto \frac{E_b}{\phi}$$
+In SI units the **same** $K\phi$ (V·s/rad) links both: $E_b = K\phi\omega$ and $T = K\phi I_a$, so $E_bI_a = T\omega$ (power).
+```
+
+```example Torque from no-load speed
+:::given
+230 V separately excited motor, no-load speed 1400 rpm ($I_aR_a$ neglected), field constant.
+:::find
+Torque at $I_a = 8$ A.
+:::step Speed in rad/s
+$\omega = 1400\times2\pi/60 = 146.6$ rad/s
+:::step Motor constant
+$K\phi = 230/146.6 = 1.569$ V·s/rad
+:::step Torque
+$T = 1.569\times8 = 12.55$ N·m
+:::answer
+12.55 N·m. Check by power: $230\times8/146.6 = 12.55$ ✓.
+```
+
+```example Speed after a supply dip (constant torque)
+:::given
+400 V, 15 A, 1500 rpm, $R_a = 1.2\ \Omega$; supply falls 10 %, field and load torque unchanged.
+:::find
+New speed.
+:::step Same torque, same field → same current
+$I_a = 15$ A
+:::step Back emf before
+$400 - 15\times1.2 = 400 - 18 = 382$ V
+:::step Back emf after
+$360 - 18 = 342$ V
+:::step Speed ∝ back emf
+$1500\times342/382 = 1343$ rpm
+:::answer
+About 1343 rpm (not 1350: the $I_aR_a$ drop does not scale with voltage).
+```
+
+## Characteristics and uses
+
+```formula
+| Motor | $T$ vs $I_a$ | Speed vs load | Uses |
+|---|---|---|---|
+| **Shunt** (or separately excited) | $T \propto I_a$ | nearly constant, drooping straight line (5–10 % drop) | lathes, fans, pumps, constant speed |
+| **Series** | $T \propto I_a^2$ (before saturation), $\propto I_a$ after | speed falls steeply with load; **dangerous at no load** | traction, cranes, hoists, car starters (high starting torque) |
+| **Cumulative compound** | between the two | falls more than shunt | presses, shears, rolling mills (flywheel loads) |
+| **Differential compound** | | can be made flat (zero regulation) but unstable | rarely used |
+```
+
+```remember
+- A DC motor is chosen over an AC motor mainly for **wide, smooth speed control** (variable-speed drives).
+- A series motor on AC still runs (field and armature reverse together): torque is **pulsating but unidirectional**; this is the **universal motor**.
+- A series motor must **never be started or run without load** (speed runs away). A shunt motor''s field must **never open** while running (flux → residual only, speed shoots up).
+```
+
+```watchout
+- Use rad/s, not rpm, when you equate $E = K\omega$ and $T = KI$.
+- "Speed ∝ voltage" is only roughly true; subtract $I_aR_a$ first.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-starting-control-braking'), 1, 'Starting, speed control and braking', '## Why a starter
+
+At the moment of starting, the armature is still, so $E_b = 0$ and $I_a = V/R_a$, which is huge ($R_a$ is a fraction of an ohm). A **starter** puts resistance in series with the armature and cuts it out step by step as the speed (and $E_b$) builds up. Its job: **limit the starting current**.
+
+```formula
+| Starter | Used for | Key feature |
+|---|---|---|
+| 2-point | series motors | no-load release (trips if load is lost) |
+| 3-point | shunt motors | hold-on (no-volt) coil **in series with the field** |
+| 4-point | shunt motors with **field-weakening** speed control | hold-on coil connected **directly across the supply**, so changing field current does not release it |
+```
+
+```remember
+- During starting, the shunt field is kept at **full** strength (field rheostat cut out): full flux gives the most torque per ampere, so the motor accelerates fast with the least current.
+- Overload release trips on too much current; no-volt release trips if supply fails.
+```
+
+## Speed control
+
+From $N \propto \dfrac{V - I_aR_a}{\phi}$ there are three handles:
+
+```formula
+| Method | What changes | Speed range | Notes |
+|---|---|---|---|
+| **Field (flux) control** | $\phi$ (rheostat in field) | **above** base speed | constant power region; more field resistance → less flux → **higher** speed |
+| **Armature voltage control** | $V$ (Ward-Leonard, converter) | **below** base speed | constant torque region; smooth, efficient |
+| **Armature resistance control** | $R$ in series with armature | below base speed | wasteful (heat), poor regulation |
+```
+
+```remember
+- Base speed = speed at rated voltage and rated field.
+- **Direction of rotation:** reverse the current in **either** the field **or** the armature. Reversing **both** (e.g. swapping the supply leads of a series or shunt motor) leaves the direction unchanged.
+```
+
+## Electric braking
+
+```formula
+| Method | How | Energy goes to | Remark |
+|---|---|---|---|
+| **Regenerative** | motor runs faster than no-load speed (e.g. going downhill), $E_b > V$ | back to the supply | most efficient; cannot stop the motor |
+| **Dynamic (rheostatic)** | disconnect from supply, connect armature across a resistor, keep field excited | heat in the resistor | braking weakens as speed falls |
+| **Plugging (counter-current)** | reverse the **armature** supply connections | supply + resistor | fastest stop; very high current; switch off at zero speed or it reverses |
+```
+
+```watchout
+- "Disconnect and short through a resistance" = **dynamic** braking, not regenerative.
+- Plugging reverses the **armature** (the field has high inductance and reverses slowly).
+- Field control can only raise speed above base; to go below base use armature voltage.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -9275,7 +9514,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-ideal-transformer');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9315,9 +9554,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'differential compound', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-starting-97';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9363,9 +9602,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'dc compound motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-starting-97');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-13';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9405,9 +9644,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '25.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-24';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9447,9 +9686,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9489,9 +9728,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1413', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9531,9 +9770,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'be a differentially compounded generator, but the interpole coil connections are to be reversed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-8';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9573,9 +9812,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'is located on pole shoes to avoid the sparking at the brushes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-29';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9623,9 +9862,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-1, Q-4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-emf-equation-99';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9669,9 +9908,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21 mWb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-emf-equation-99');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-69';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9711,9 +9950,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6160', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-back-emf-current-139';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9757,9 +9996,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '440 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-back-emf-current-139');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-starting-97';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9805,9 +10044,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reduce the starting current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-starting-97');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9853,9 +10092,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the motor will continue to run at constant speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9899,9 +10138,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'no braking is possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-75';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9946,9 +10185,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'inductive braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-23';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9988,9 +10227,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'connecting a resistance across the armature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-70';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10030,9 +10269,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'any of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-31';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10072,9 +10311,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'there is no residual magnetism', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-winding-96';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10114,9 +10353,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the commutator segments', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-winding-96');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-71';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10156,9 +10395,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Constant-speed operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-74';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10205,9 +10444,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high starting torque', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-29';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10252,9 +10491,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-36';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10294,9 +10533,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pulsating and unidirectional', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-winding-96';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-86';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10336,9 +10575,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'low current and low voltage rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-winding-96');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-63';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10378,9 +10617,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '260 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-53';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10420,9 +10659,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-65';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10462,9 +10701,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the speed of the machine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10504,7 +10743,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reducing the supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('em-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 119, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE 1996-2026, ESE 2017-2026, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'em-ch1-mock-pyq');

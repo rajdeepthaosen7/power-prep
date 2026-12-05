@@ -60,7 +60,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-series-symmetry-periodicity-55');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-transform-properties-51', 'distortionless-transmission-linear-phase-201', 'filters-type-from-transfer-function-333', 'transfer-function-filter-type-313');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('laplace-transform-incl-final-value-theorem-58', 'lti-system-response-laplace-52');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Laplace transform, properties and value theorems', 'sg5-laplace', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'LTI system response with Laplace', 'sg5-lti-response', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('laplace-transform-incl-final-value-theorem-58', 'lti-system-response-laplace-52');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('sampling-theorem-nyquist-rate-56', 'frequency-response-dtft-93');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('z-transform-53', 'region-of-convergence-roc-95');
 -- notes
@@ -1456,6 +1458,197 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $\cos n$ (discrete) is **not** periodic.
 - A signal cannot be both an energy and a power signal.
 - One counter-example is enough to show "non-linear", "time-varying", "non-causal" or "unstable".
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace'), 1, 'Laplace transform, properties and value theorems', '## What the Laplace transform does
+
+The Laplace transform turns a function of time $f(t)$ into a function of a complex variable $s$:
+
+```formula
+$$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt \qquad (s = \sigma + j\omega)$$
+```
+
+Why we use it: **differentiation becomes multiplication by $s$** and **convolution becomes multiplication**, so differential equations become algebra.
+
+## Pairs to know by heart
+
+```formula
+| $f(t)$ (for $t \ge 0$) | $F(s)$ |
+|---|---|
+| $\delta(t)$ | 1 |
+| $u(t)$ | $1/s$ |
+| $t\,u(t)$ | $1/s^2$ |
+| $t^n$ | $n!/s^{n+1}$ |
+| $e^{-at}$ | $1/(s+a)$ |
+| $t\,e^{-at}$ | $1/(s+a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2+\omega^2)$ |
+| $\cos\omega t$ | $s/(s^2+\omega^2)$ |
+| $e^{-at}\sin\omega t$ | $\omega/((s+a)^2+\omega^2)$ |
+| $e^{-at}\cos\omega t$ | $(s+a)/((s+a)^2+\omega^2)$ |
+```
+
+## Properties
+
+```formula
+| Property | Time | $s$-domain |
+|---|---|---|
+| Time shift | $f(t-a)\,u(t-a)$ | $e^{-as}F(s)$ |
+| Shift in $s$ | $e^{-at}f(t)$ | $F(s+a)$ (so $e^{+2t}$ gives $F(s-2)$) |
+| Differentiation | $f''(t)$ | $sF(s) - f(0^-)$ |
+| Integration | $\int_0^t f\,d\tau$ | $F(s)/s$ |
+| Multiply by $t$ | $t\,f(t)$ | $-\dfrac{dF}{ds}$ |
+| Convolution | $f*g$ | $F(s)G(s)$ |
+```
+
+```example Multiply by t
+:::given
+$\mathcal{L}\{f\} = \dfrac{1}{s^2+s+1}$.
+:::find
+$\mathcal{L}\{t\,f(t)\}$.
+:::step Rule
+$\mathcal{L}\{tf\} = -\dfrac{dF}{ds}$
+:::step Derivative of $(s^2+s+1)^{-1}$
+$-\dfrac{2s+1}{(s^2+s+1)^2}$
+:::step Put the minus sign in front
+$-\left(-\dfrac{2s+1}{(s^2+s+1)^2}\right) = \dfrac{2s+1}{(s^2+s+1)^2}$
+:::answer
+$\dfrac{2s+1}{(s^2+s+1)^2}$
+```
+
+```example Differentiation rule
+:::given
+$\mathcal{L}\{2\sqrt{t/\pi}\} = s^{-3/2}$.
+:::find
+$\mathcal{L}\{1/\sqrt{\pi t}\}$.
+:::step Notice the second is the derivative of the first
+$\dfrac{d}{dt}\left(2\sqrt{t/\pi}\right) = \dfrac{1}{\sqrt{\pi t}}$
+:::step Use $sF(s) - f(0)$ with $f(0) = 0$
+$s\cdot s^{-3/2}$
+:::answer
+$s^{-1/2}$
+```
+
+## Inverse transform by partial fractions
+
+Split $F(s)$ into simple pieces, then read each piece from the table.
+
+```example Repeated pole
+:::given
+$H(s) = \dfrac{s+3}{s^2+2s+1}$
+:::find
+$h(t)$.
+:::step Factor the denominator
+$s^2+2s+1 = (s+1)^2$
+:::step Write $s+3$ as $(s+1) + 2$
+$\dfrac{(s+1)+2}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
+:::step Read from the table
+$e^{-t} + 2te^{-t}$
+:::answer
+$h(t) = (2t+1)e^{-t}$. Check: $h(0) = 1$ = ratio of leading terms of $sH(s)$ as $s\to\infty$ ✓.
+```
+
+## Initial and final value theorems
+
+```formula
+$$f(0^+) = \lim_{s\to\infty} sF(s) \qquad\qquad f(\infty) = \lim_{s\to0} sF(s)$$
+```
+
+```remember
+- **Initial value**: always usable (for a proper $F(s)$). If the denominator is two or more degrees higher than the numerator, $f(0^+) = 0$; if one degree higher, $f(0^+)$ = ratio of leading coefficients.
+- **Final value**: usable **only if all poles of $sF(s)$ are in the left half plane**. A pole on the $j\omega$ axis (like $\sin\omega t$) → the signal keeps oscillating, no final value. A pole in the right half (like $1/(s-1)$) → the signal grows, unbounded.
+- Quick final value of a step response: $T(0)$ (the DC gain).
+```
+
+```watchout
+- $\dfrac{\omega}{s^2+\omega^2}$: blindly using $sF(s)\to0$ gives "0", but $\sin\omega t$ has **no** final value.
+- $\dfrac{1}{s(s-1)}$: the formula gives −1, but $f(t) = e^t - 1$ is **unbounded**.
+- $e^{2t}\sin5t$ is a **growing** signal: shift to $s - 2$, not $s + 2$.
+- $e^{-s}$ alone is a delayed **impulse**; a delayed **step** is $e^{-s}/s$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response'), 1, 'LTI system response with Laplace', '## Transfer function
+
+For an LTI system that starts at rest, the **transfer function** is
+
+```formula
+$$H(s) = \frac{Y(s)}{X(s)} = \mathcal{L}\{h(t)\}$$
+$h(t)$ = impulse response (output when the input is $\delta(t)$).
+```
+
+So: output $Y = H\cdot X$; input $X = Y/H$; impulse response $h = \mathcal{L}^{-1}\{H\}$.
+
+## From a differential equation
+
+Replace $\dfrac{d}{dt}$ by $s$ (zero initial conditions).
+
+```example First-order system
+:::given
+$\dfrac{dy}{dt} + 3y = 2x$
+:::find
+Impulse response.
+:::step Transform both sides
+$sY + 3Y = 2X$
+:::step Factor
+$Y(s+3) = 2X$
+:::step Transfer function
+$H = \dfrac{2}{s+3}$
+:::step Inverse
+$h(t) = 2e^{-3t}u(t)$
+:::answer
+$2e^{-3t}u(t)$. Time constant $1/3$ s.
+```
+
+```example Response to an exponential input
+:::given
+$\dfrac{dy}{dt} + \dfrac{y}{6} = 3x$, input $x = 3e^{-t/3}u(t)$.
+:::find
+$y(t)$.
+:::step Transfer function
+$H = \dfrac{3}{s + 1/6}$
+:::step Input transform
+$X = \dfrac{3}{s + 1/3}$
+:::step Output
+$Y = \dfrac{9}{(s+1/6)(s+1/3)}$
+:::step Partial fractions: the gap between poles
+$\dfrac13 - \dfrac16 = \dfrac16$
+:::step Coefficient
+$9 \div \dfrac16 = 54$
+:::step Split
+$Y = 54\left(\dfrac{1}{s+1/6} - \dfrac{1}{s+1/3}\right)$
+:::answer
+$y = 54e^{-t/6} - 54e^{-t/3}$. Check: $y(0) = 0$ ✓ (system at rest, no impulse in the input).
+```
+
+## Finding the input from the output
+
+```example Divide in s
+:::given
+$h = e^{-5t}u(t)$, output $y = e^{-3t} - e^{-5t}$ (for $t \ge 0$).
+:::find
+Input $x(t)$.
+:::step Output transform
+$Y = \dfrac{1}{s+3} - \dfrac{1}{s+5} = \dfrac{2}{(s+3)(s+5)}$
+:::step System
+$H = \dfrac{1}{s+5}$
+:::step Divide
+$X = Y/H = \dfrac{2}{s+3}$
+:::answer
+$x(t) = 2e^{-3t}u(t)$
+```
+
+## Step and impulse responses
+
+```remember
+- Step response = integral of impulse response; impulse response = **derivative** of step response.
+- In $s$: $Y_{step} = H(s)/s$, so $H(s) = s\,Y_{step}(s)$.
+- If the step response is $te^{-t}$ (it rises and falls back to 0), then $H(s) = s\cdot\dfrac{1}{(s+1)^2} = \dfrac{s}{(s+1)^2}$: a zero at the origin, DC gain 0.
+- **Time invariance**: delaying the input delays the output by the same amount. Input through $e^{-s}$ (1 s delay) gives $c(t-1)u(t-1)$.
+- A **moving average** over a window $T$ delays a sine by $T/2$ (linear phase): phase lag $= \omega T/2$.
+```
+
+```watchout
+- $H(s)$ and the step response transform differ by a factor $s$: do not pick $Y(s)$ when the question asks for $H(s)$.
+- Always check $y(0)$ and $y(\infty)$ against the options; it often removes three of the four.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -6867,7 +7060,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -6907,9 +7100,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2s+1}{(s^2+s+1)^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-4';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -6949,9 +7142,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -6991,9 +7184,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2e^{-5t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-19';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7033,9 +7226,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '180', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7075,9 +7268,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s^{3/2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7117,9 +7310,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4te^{-t} + e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-13';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7159,9 +7352,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$100\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-17';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7201,9 +7394,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2e^{-3t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7243,9 +7436,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7285,9 +7478,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7332,9 +7525,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-98';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7374,9 +7567,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unbounded', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-100';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7416,9 +7609,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7458,9 +7651,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4e^{-4t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-18';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7500,7 +7693,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('sg-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 88, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1995-2025, ESE 2019-2025, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'sg-ch1-mock-pyq');

@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2009-1
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2009
     q: '1'
@@ -35,7 +35,7 @@
 
     **Also remember:** the leftover inductance causes error at low power factor.
 - key: gate-2010-8
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2010
     q: '8'
@@ -68,7 +68,7 @@
 
     **Also remember:** always find which voltage the pressure coil sees.
 - key: gate-2011-10
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2011
     q: '10'
@@ -103,7 +103,7 @@
 
     **Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
 - key: gate-2012-25
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2012
     q: '25'
@@ -134,7 +134,7 @@
 
     **Also remember:** harmonic current alone (no harmonic voltage) adds to rms current but not to power: low power factor.
 - key: gate-2014-s1-19
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: GATE-2014
     q: S1-Q19
@@ -168,7 +168,7 @@
 
     **Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
 - key: gate-2014-s2-20
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: GATE-2014
     q: S2-Q20
@@ -202,7 +202,7 @@
 
     **Also remember:** total power $= W_1 + W_2 = 350$ W.
 - key: gate-2014-s3-19
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2014
     q: S3-Q19
@@ -236,7 +236,7 @@
 
     **Also remember:** LPF meters are used for no-load (OC) tests of transformers.
 - key: gate-2015-s2-16
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: GATE-2015
     q: S2-Q16
@@ -267,7 +267,7 @@
 
     **Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
 - key: gate-2018-5
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: GATE-2018
     q: '5'
@@ -306,7 +306,7 @@
 
     **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
 - key: gate-1997-1-5
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-1997
     q: '1.5'
@@ -342,7 +342,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
 - key: gate-1999-1-11
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-1999
     q: '1.11'
@@ -375,7 +375,7 @@
 
     **Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
 - key: gate-2001-1-16
-  topic: energy-meter-constant-rev-kwh-3
+  topic: me3-energy-meter
   sources:
   - code: GATE-2001
     q: '1.16'
@@ -406,7 +406,7 @@
 
     **Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
 - key: gate-2001-1-17
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: GATE-2001
     q: '1.17'
@@ -440,7 +440,7 @@
 
     **Also remember:** 3-phase 4-wire needs 3.
 - key: gate-2004-25
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: GATE-2004
     q: '25'
@@ -471,7 +471,7 @@
 
     **Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
 - key: apdcl-2023-98
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: APDCL-2023
     q: '98'
@@ -502,7 +502,7 @@
 
     **Also remember:** a compensated wattmeter removes the pressure-coil error.
 - key: apdcl-2023-2
-  topic: wattmeter-calibration-phantom-loading-2
+  topic: me3-wattmeter
   sources:
   - code: APDCL-2023
     q: '2'
@@ -533,7 +533,7 @@
 
     **Also remember:** also used for testing energy meters.
 - key: jephe-2025-30
-  topic: energy-meter-constant-rev-kwh-3
+  topic: me3-energy-meter
   sources:
   - code: JEPHE-2025
     q: '30'
@@ -564,7 +564,7 @@
 
     **Also remember:** cure: two holes drilled on opposite sides of the disc.
 - key: jephe-2025-35
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: JEPHE-2025
     q: '35'
@@ -595,7 +595,7 @@
 
     **Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
 - key: eiped-2024-39
-  topic: power-measurement-blondel-two-wattmeter-120
+  topic: me3-three-phase
   sources:
   - code: EIPED-2024
     q: '39'
@@ -626,7 +626,7 @@
 
     **Also remember:** the four cases: equal → 1; 2:1 → 0.866; one zero → 0.5; equal and opposite → 0.
 - key: forest-2025-23
-  topic: energy-meter-constant-rev-kwh-3
+  topic: me3-energy-meter
   sources:
   - code: FOREST-2025
     q: '23'
@@ -657,7 +657,7 @@
 
     **Also remember:** same formula as the meter-constant question, solved the other way.
 - key: jephe-2025-28
-  topic: energy-meter-constant-rev-kwh-3
+  topic: me3-energy-meter
   sources:
   - code: JEPHE-2025
     q: '28'
@@ -688,7 +688,7 @@
 
     **Also remember:** the meter constant is printed on the energy meter nameplate.
 - key: forest-2025-25
-  topic: wattmeter-connections-errors-86
+  topic: me3-wattmeter
   sources:
   - code: FOREST-2025
     q: '25'

@@ -53,7 +53,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Effects of feedback', 'ct1-feedback-effects', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Mechanical systems and electrical analogies', 'ct1-analogous-systems', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Chapter 1 at a glance', 'ct1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('first-order-system-time-constant-80', 'second-order-system-damping-overshoot-79', 'steady-state-error-196', 'steady-state-error-error-constants-312', 'transfer-function-basics-type-order-81', 'dominant-pole-approximation-357', 'feedback-tacho-derivative-feedback-233');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Order, type and first-order response', 'ct2-first-order', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Second-order response', 'ct2-second-order', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Steady-state error', 'ct2-steady-state-error', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('first-order-system-time-constant-80', 'second-order-system-damping-overshoot-79', 'steady-state-error-196', 'steady-state-error-error-constants-312', 'transfer-function-basics-type-order-81', 'dominant-pole-approximation-357', 'feedback-tacho-derivative-feedback-233');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('routh-hurwitz-stability-119', 'stability-pole-zero-cancellation-173', 'all-pass-system-poles-and-zeros-275');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('root-locus-77');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('frequency-response-sinusoidal-steady-state-121', 'bode-plot-slopes-margins-78', 'polar-nyquist-plot-184', 'nyquist-plot-280', 'nyquist-plot-stability-316', 'nyquist-criterion-340');
@@ -834,6 +837,213 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Non-touching means **no common node**.
 - The transfer function is not the transform of the step response: divide by $1/s$.
 - Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-first-order'), 1, 'Order, type and first-order response', '## Order and type
+
+```definition
+For $G(s) = \dfrac{K(s+z_1)\cdots}{s^N(s+p_1)\cdots}$:
+- **Order** = highest power of $s$ in the denominator (number of poles).
+- **Type** = $N$, the number of poles **at the origin** (integrators) in the **open-loop** transfer function.
+```
+
+## First-order system
+
+```formula
+$$\frac{C(s)}{R(s)} = \frac{K}{\tau s + 1} \qquad\Rightarrow\qquad c(t) = K\left(1 - e^{-t/\tau}\right)\ \text{for a unit step}$$
+$\tau$ = **time constant** = 1 / (pole magnitude). For $\dfrac{a}{s+a}$, $\tau = 1/a$.
+```
+
+```formula
+| Time | Fraction of final value |
+|---|---|
+| $\tau$ | 63.2 % |
+| $2\tau$ | 86.5 % |
+| $3\tau$ | 95 % (5 % settling time) |
+| $4\tau$ | 98 % (2 % settling time) |
+| Rise time 10 % → 90 % | $2.2\tau$ |
+```
+
+```remember
+- The gain $K$ changes **how high** the output goes, not **how fast**. $\dfrac{2}{s+1}$ still has $\tau = 1$ s, 98 % at 4 s.
+- $Y(s) = \dfrac{100}{s(s+100)}$ → $\tau = 0.01$ s, $T_r = 0.022$ s, $T_s = 0.04$ s.
+```
+
+```example Time constant from data
+:::given
+Step response: final value 3; at 1.6 s the output is 1.65.
+:::find
+$\tau$ (try 2 s).
+:::step Fraction reached at 1.6 s
+$1.65/3 = 0.55$
+:::step With $\tau = 2$: $e^{-1.6/2}$
+$e^{-0.8} = 0.449$
+:::step Fraction predicted
+$1 - 0.449 = 0.551$ ✓
+:::answer
+$\tau = 2$ s. (Rule of thumb: find where the output is $0.632\times3 = 1.9$.)
+```
+
+## Dominant poles
+
+```remember
+- A pole far to the left (fast) dies out quickly. If the other poles are about 5× or more farther from the $j\omega$ axis, the slowest pole (**dominant pole**) decides the response.
+- When you drop the fast part, **keep the DC gain** the same. $\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}$ has DC gain $40/20 = 2$ → approximation $\dfrac{2}{s+1}$.
+```
+
+## Non-minimum phase and quick checks
+
+```remember
+- A zero in the **right half plane** (e.g. $s - 1$) makes the step response start in the **wrong direction**. Such systems are non-minimum phase.
+- Steady state of a differential equation: put all derivatives = 0. $\ddot x + 6\dot x + 5x = 12(1 - e^{-2t})$ → $5x = 12$ → $x = 2.4$.
+- Final value of a step response = $T(0)$; check it against the options first.
+```
+
+```watchout
+- 98 % needs $4\tau$, not $2\tau$.
+- Rise time is $2.2\tau$, not $\tau$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-second-order'), 1, 'Second-order response', '## The standard second-order system
+
+```formula
+$$\frac{C(s)}{R(s)} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
+$\omega_n$ = natural frequency (rad/s), $\zeta$ = damping ratio (no unit).
+```
+
+To read $\omega_n$ and $\zeta$ from $s^2 + bs + c$: $\omega_n = \sqrt{c}$ and $\zeta = \dfrac{b}{2\sqrt{c}}$.
+
+```formula
+| $\zeta$ | Poles | Step response | Name |
+|---|---|---|---|
+| 0 | on the $j\omega$ axis | keeps oscillating | undamped |
+| between 0 and 1 | complex, left half | oscillates, settles; **overshoot** | underdamped |
+| 1 | two equal real | fastest with no overshoot | critically damped |
+| above 1 | two different real | slow, no overshoot | overdamped |
+```
+
+```remember
+Fast test without square roots: compare $b^2$ with $4c$.
+- $b^2 < 4c$ → underdamped; $b^2 = 4c$ → critical; $b^2 > 4c$ → overdamped.
+- $s^2 + 5s + 15$: $25 < 60$ → under. $s^2 + 10s + 25$: $100 = 100$ → critical. $s^2 + 18s + 35$: $324 > 140$ → over.
+```
+
+## Time-domain specifications (underdamped)
+
+```formula
+| Quantity | Formula |
+|---|---|
+| Damped frequency | $\omega_d = \omega_n\sqrt{1-\zeta^2}$ |
+| Peak time | $t_p = \pi/\omega_d$ |
+| Peak overshoot | $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ |
+| Settling time (2 %) | $t_s = 4/(\zeta\omega_n)$ |
+| Settling time (5 %) | $t_s = 3/(\zeta\omega_n)$ |
+```
+
+```remember
+- On the $s$-plane, a pole at angle $\theta$ from the negative real axis has $\zeta = \cos\theta$ and real part $\zeta\omega_n = \omega_n\cos\theta$.
+- **Angle** sets the **overshoot**; the **real part** sets the **settling time**. A pole farther left settles faster.
+- Overshoot values to remember: $\zeta = 0.5$ → 16.3 %; $\zeta = 0.6$ → 9.5 %; $\zeta = 0.707$ → 4.3 %.
+```
+
+```example Settling time
+:::given
+$\dfrac{121}{s^2 + 13.2s + 121}$
+:::find
+Nature and 2 % settling time.
+:::step Natural frequency
+$\omega_n = \sqrt{121} = 11$ rad/s
+:::step $2\zeta\omega_n = 13.2$, so
+$\zeta\omega_n = 6.6$
+:::step Damping ratio
+$\zeta = 6.6/11 = 0.6$ → underdamped
+:::step Settling time
+$t_s = 4/6.6 = 0.61$ s
+:::answer
+Underdamped, about 0.6 s.
+```
+
+```watchout
+- Check $\zeta$ **before** using the overshoot formula. $s^2 + 16s + 49$: $\zeta = 16/14 = 1.14$ → overdamped → overshoot **zero**.
+- $\zeta\omega_n$ is **half** the coefficient of $s$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-steady-state-error'), 1, 'Steady-state error', '## What steady-state error is
+
+For a **unity feedback** system with open-loop $G(s)$, the error $e = r - c$. Its value after the transient dies out is the **steady-state error**:
+
+```formula
+$$E(s) = \frac{R(s)}{1 + G(s)}, \qquad e_{ss} = \lim_{s\to0} s\,E(s)$$
+(valid only if the closed loop is stable)
+```
+
+## Error constants
+
+```formula
+| Constant | Definition | Input | $e_{ss}$ |
+|---|---|---|---|
+| Position $K_p$ | $\lim_{s\to0} G(s)$ | unit step $1/s$ | $\dfrac{1}{1+K_p}$ |
+| Velocity $K_v$ | $\lim_{s\to0} sG(s)$ | unit ramp $1/s^2$ | $\dfrac{1}{K_v}$ |
+| Acceleration $K_a$ | $\lim_{s\to0} s^2G(s)$ | unit parabola $1/s^3$ | $\dfrac{1}{K_a}$ |
+```
+
+```formula
+| Type | Step | Ramp | Parabola |
+|---|---|---|---|
+| 0 | $\dfrac{1}{1+K_p}$ (finite) | $\infty$ | $\infty$ |
+| 1 | **0** | $1/K_v$ (finite) | $\infty$ |
+| 2 | 0 | **0** | $1/K_a$ (finite) |
+```
+
+```remember
+- Each integrator (pole at origin) in $G(s)$ removes the error for one more input order.
+- A **finite, non-zero** $K_v$ means exactly **Type 1**.
+- Adding **integral action** raises the type: zero step error, but **less** stability margin.
+```
+
+```example Type 0
+:::given
+$G = \dfrac{1}{(s+1)(s+2)}$, unit step.
+:::find
+$e_{ss}$.
+:::step Position constant
+$K_p = G(0) = \dfrac{1}{1\times2} = 0.5$
+:::step Error
+$e_{ss} = \dfrac{1}{1 + 0.5} = \dfrac{1}{1.5}$
+:::answer
+$e_{ss} = 0.67$
+```
+
+## When only the closed-loop $T(s)$ is given
+
+```formula
+$$E(s) = R(s)\,[1 - T(s)]$$
+For a unit step: $e_{ss} = 1 - T(0)$.
+```
+
+```example Ramp with a zero
+:::given
+$T = \dfrac{Ks + b}{s^2 + as + b}$, unit ramp.
+:::find
+$e_{ss}$.
+:::step $1 - T$
+$\dfrac{s^2 + as + b - Ks - b}{s^2+as+b} = \dfrac{s(s + a - K)}{s^2+as+b}$
+:::step Multiply by $s\cdot\dfrac{1}{s^2}$
+$\dfrac{s + a - K}{s^2+as+b}$
+:::step Let $s\to0$
+$\dfrac{a - K}{b}$
+:::answer
+$e_{ss} = \dfrac{a-K}{b}$
+```
+
+```remember
+- Steady state is about $t\to\infty$: a **pulse** input ends, so its steady-state error is **0** for a stable system.
+- $T(0) = 1$ → zero step error.
+```
+
+```watchout
+- Use the formulas with the **open-loop** $G(s)$; with a closed-loop $T(s)$ use $1 - T$.
+- Check stability first; an unstable system has no steady state.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -4723,7 +4933,7 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-analogous-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4763,9 +4973,9 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4805,9 +5015,9 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-17';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4847,9 +5057,9 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-s2-6';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4889,9 +5099,9 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{a-K}{b}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4931,9 +5141,9 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -4981,9 +5191,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-III, Q-I, R-II', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5023,9 +5233,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Settling time cannot be computed from the given information.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dominant-pole-approximation-357';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5065,9 +5275,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2}{s+20}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dominant-pole-approximation-357');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5107,9 +5317,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-13';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5149,9 +5359,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$T_r = 22$, $T_s = 40.4$, $T_c = 10.1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5191,9 +5401,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-24';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5233,9 +5443,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ramp input and type-0 $G(s)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5275,9 +5485,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = -2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5317,9 +5527,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'system with better speed of response', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5359,9 +5569,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$c(t)\,u(t-1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-48';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5401,9 +5611,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-64';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5443,9 +5653,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'positive infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-65';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5485,9 +5695,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Undamped, settling time infinite', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-100';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5527,7 +5737,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Type 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ct-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 52, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1992-2024, ESE 2021-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ct-ch1-mock-pyq');

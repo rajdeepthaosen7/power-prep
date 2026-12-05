@@ -14,6 +14,11 @@ Read this file first in a new session; it is the progress file (saves quota).
 ## Where it lives
 - Questions: `content/<subject>/<NN-chapter>/questions-crash-<round>.yml` (chapter gets `dir:` in chapters.yml; questions
   use the chapter's legacy topic slugs). When the chapter is written properly later, keep the same keys.
+- **Concept notes (owner chose this, 5 Dec 2026):** every round also writes chapter notes in `<chapter>/notes/` covering
+  every concept its questions use (Lakhmir Singh style, note blocks, worked examples one step per line). Each chapter gets
+  new `topics:` in chapters.yml (slug prefix like `ps6-`, `em2-`), and the crash questions are tagged to them, so the
+  solution shows "Read it in Study". Old legacy topics stay (they hold the 2-mark questions) and list after the new ones.
+  Round 1 mapping script: `/home/claude/work/crash/r1_topics.py`. Notes and topics are part of "done" for a round.
 - A question already written elsewhere (chapter files or `gate-papers/`) is **reused by key**, never duplicated.
 - Mocks: `content/crash/rounds.yml` → `python3 content/tools/build_crash.py` → `R__content_zzz_crash.sql`
   (kind MOCK, code `crash-r<round>-m<n>`, +1.5 / −0.375, APSC pace). API `/api/crash`, page `/crash`.
@@ -22,7 +27,7 @@ Read this file first in a new session; it is the progress file (saves quota).
 ## Rounds
 | Round | Chapters | Questions | Status |
 |---|---|---|---|
-| 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026 |
+| 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026; notes (24 topics) done 5 Dec |
 | 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | | Next |
 | 3 | PS protection & breakers, induction motor, LTI/convolution, frequency response, instrument transformers & CRO, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | | |
 | 4 | PS stability & power flow, synchronous machines, sampling & Z-transform, compensators & state space, transducers, diodes & transistors, AC controllers & drives, AC power & 3-phase, (EMF done) | | |

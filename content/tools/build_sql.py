@@ -174,7 +174,9 @@ def main(subject):
                 f"sort_order = EXCLUDED.sort_order, updated_at = now();")
         if ch.get("legacy_topics"):
             lst = ", ".join(q(s) for s in ch["legacy_topics"])
-            out.append(f"UPDATE topic SET chapter_id = {C}, updated_at = now() WHERE subject_id = {S} AND slug IN ({lst});")
+            # once a chapter has its own (noted) topics, its old topics list after them
+            extra = ", sort_order = 100 + sort_order % 100" if ch.get("topics") else ""
+            out.append(f"UPDATE topic SET chapter_id = {C}{extra}, updated_at = now() WHERE subject_id = {S} AND slug IN ({lst});")
 
     # ---- notes (one concept section per topic) and their figures ----
     out.append("\n-- notes")

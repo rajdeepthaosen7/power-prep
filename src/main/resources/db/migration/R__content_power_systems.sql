@@ -82,7 +82,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Chapter 3 at a glance', 'ps3-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('distribution-radial-system-losses-214', 'distribution-fed-from-both-ends-253', 'distribution-loss-minimization-reconfiguration-356');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-inductance-134', 'transmission-line-capacitance-256');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-voltage-regulation-149', 'transmission-line-losses-efficiency-154', 'transmission-line-ferranti-effect-150', 'transmission-line-sil-surge-impedance-148', 'transmission-line-propagation-wavelength-108', 'transmission-line-distortionless-line-260', 'travelling-waves-cable-parameters-112', 'transmission-line-transmission-configuration-228');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Line models, regulation and efficiency', 'ps6-line-models', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Surge impedance, SIL and Ferranti effect', 'ps6-sil-ferranti', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Travelling waves', 'ps6-travelling-waves', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-voltage-regulation-149', 'transmission-line-losses-efficiency-154', 'transmission-line-ferranti-effect-150', 'transmission-line-sil-surge-impedance-148', 'transmission-line-propagation-wavelength-108', 'transmission-line-distortionless-line-260', 'travelling-waves-cable-parameters-112', 'transmission-line-transmission-configuration-228');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'power-flow-compensation'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('power-flow-between-two-buses-116', 'power-transfer-capability-113', 'reactive-power-compensation-109', 'voltage-control-shunt-reactor-110');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'per-unit'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('per-unit-system-153');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-flow'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('bus-admittance-matrix-ybus-151', 'bus-impedance-matrix-zbus-244', 'load-flow-newton-raphson-74', 'load-flow-bus-classification-76', 'load-flow-dc-load-flow-248', 'load-flow-bus-angles-183', 'load-flow-fast-decoupled-273');
@@ -2253,6 +2256,212 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $\tan\delta$, not $\cos\delta$, in the loss formula.
 - $C_N = C_s + 3C_c$ (not $+C_c$).
 - Longer cable → **less** insulation resistance.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line models, regulation and efficiency', '## Short, medium and long lines
+
+A transmission line has series resistance $R$ and inductance $L$, and shunt capacitance $C$ (and a tiny conductance $G$), spread along its whole length. How we model it depends on its length:
+
+```formula
+| Line | Length (50 Hz) | Model |
+|---|---|---|
+| Short | up to about 80 km | series $R + jX$ only; capacitance ignored |
+| Medium | 80 to 250 km | nominal-$\pi$ (half the capacitance at each end) or nominal-T |
+| Long | above about 250 km | distributed parameters (exact equations, $Z_c$ and $\gamma$) |
+```
+
+```remember
+- Nominal-$\pi$: series $Z$ in the middle, **$Y/2$ at each end**. So each shunt branch is **half** of the total line admittance $Y$.
+- Every line is described by $V_s = AV_r + BI_r$, $I_s = CV_r + DI_r$ with $AD - BC = 1$; for a symmetrical line $A = D$.
+- Short line: $A = D = 1$, $B = Z$, $C = 0$.
+```
+
+## Voltage regulation
+
+```formula
+$$\text{Regulation} = \frac{|V_{r,\,no\,load}| - |V_{r,\,full\,load}|}{|V_{r,\,full\,load}|}\times100\%$$
+
+For a short line: $\quad \text{Regulation} \approx \dfrac{I\,(R\cos\phi \pm X\sin\phi)}{V_r}$ ( **+** lagging load, **−** leading load )
+```
+
+```remember
+- The drop is **largest** when $\tan\phi = X/R$ (lagging). For a feeder with $R/X = 5$: $\tan\phi = 0.2$, pf $= 0.981$.
+- Regulation is **zero** at a **leading** pf with $\tan\phi = R/X$; more leading than that, regulation becomes **negative** (receiving voltage rises above sending).
+- For a medium or long line at no load: $V_{r,\,no\,load} = V_s/|A|$ (since $I_r = 0$).
+```
+
+## Losses and efficiency
+
+```formula
+$$P_{loss} = 3I^2R, \qquad I = \frac{S}{\sqrt3\,V_L} \quad\Rightarrow\quad P_{loss} = \frac{S^2R}{V_L^2}$$
+
+$$\eta = \frac{P_r}{P_r + P_{loss}}$$
+```
+
+```example
+:::given
+150 MVA load at 110 kV, line loss 15 MW.
+:::find
+Resistance per phase.
+:::step
+$I = 150\times10^6/(\sqrt3\times110\times10^3) = 787.3$ A
+:::step
+$R = P_{loss}/(3I^2) = 15\times10^6/(3\times787.3^2)$
+:::answer
+$R = 8.06\ \Omega$ per phase
+```
+
+```remember
+- For the same power sent, loss $\propto 1/V^2$: doubling the voltage cuts the loss to one quarter. This is why power is transmitted at high voltage.
+- Loss also $\propto 1/\cos^2\phi$: poor power factor means more current and more loss.
+```
+
+```watchout
+- $1/V$ is how the **current** varies; the **loss** varies as $1/V^2$.
+- In 3-phase loss problems, do not forget the factor 3 (or use $S^2R/V_L^2$ directly).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti'), 1, 'Surge impedance, SIL and Ferranti effect', '## Surge impedance $Z_c$
+
+A long line is not one lumped $R$, $L$, $C$; every metre has a little series inductance $L$ (henry per metre) and a little shunt capacitance $C$ (farad per metre). A wave that runs along such a line "sees" a fixed ratio of voltage to current. This ratio is the **surge (characteristic) impedance**:
+
+```formula
+$$Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{R + j\omega L}{G + j\omega C}} \quad\xrightarrow{\text{lossless}}\quad Z_c = \sqrt{\frac{L}{C}}\ \ \Omega$$
+```
+
+```remember
+- $L$ and $C$ are **per unit length**, so $Z_c$ does **not** depend on the length of the line. A 400 km line and 200 km of the same line both have the same $Z_c$.
+- Typical values: overhead line $\approx 400\ \Omega$ (300–500); underground cable $\approx 40\ \Omega$ (30–60).
+- From a nominal-$\pi$ model: use the **total** shunt admittance $Y$ (each end branch is only $Y/2$): $Z_c = \sqrt{Z/Y}$.
+```
+
+```example From nominal-π values
+:::given
+Series $Z = 100\angle80^\circ\ \Omega$; each shunt branch has reactance $X = 3300\ \Omega$.
+:::find
+$|Z_c|$.
+:::step Admittance of one branch
+$Y/2 = 1/3300$ S
+:::step Total shunt admittance
+$Y = 2/3300$ S
+:::step Ratio
+$|Z|/|Y| = 100 \times 3300/2 = 165000$
+:::step Square root
+$\sqrt{165000} = 406.2$
+:::answer
+$|Z_c| = 406.2\ \Omega$. Sense check: close to the usual 400 Ω.
+```
+
+## Propagation constant and wavelength
+
+```formula
+$$\gamma = \alpha + j\beta = \sqrt{zy}, \qquad \text{lossless: } \beta = \omega\sqrt{LC}\ \text{rad/m}$$
+
+$$\lambda = \frac{2\pi}{\beta}, \qquad v = \frac{1}{\sqrt{LC}} \approx 3\times10^8\ \text{m/s (overhead line)}$$
+```
+
+```remember
+- At 50 Hz, $\lambda = v/f \approx 3\times10^8/50 = 6000$ km. A 300 km line is only about 5 % of a wavelength.
+- **Distortionless line** (Heaviside condition): $\dfrac{R}{L} = \dfrac{G}{C}$, i.e. $RC = LG$. Then all frequencies travel at the same speed and get the same attenuation $\alpha = \sqrt{RG}$, so a signal keeps its shape.
+```
+
+## Surge impedance loading (SIL)
+
+```definition
+**SIL** is the power a line delivers when it is terminated in a resistance equal to $Z_c$ (a "natural load"):
+$$\text{SIL} = \frac{V_L^2}{Z_c}\quad (V_L = \text{line voltage})$$
+```
+
+At SIL, the VARs **made** by the line''s capacitance ($\propto V^2$) exactly equal the VARs **used** by its inductance ($\propto I^2$). So:
+
+```remember
+- Voltage is the **same** all along the line (flat profile) and the power factor is **unity** at every point.
+- SIL does not depend on length. Quick values ($Z_c = 400\ \Omega$): 132 kV → 44 MW; 220 kV → 121 MW; 400 kV → 400 MW; 765 kV → about 1460 MW.
+- Load **below SIL** → line makes extra VARs → receiving voltage **rises** → use **shunt reactors** (inductive compensation).
+- Load **above SIL** → line uses extra VARs → voltage **falls** → use **shunt capacitors** or series capacitors.
+- Long lines are limited by **stability**, not by conductor heating: $P_{max} = V_sV_r/X$, and $X$ grows with length. Short lines are limited by **thermal** rating.
+- $P_{max} \propto V^2$: running an 800 kV line at 400 kV gives a quarter of the power. Bundled conductors and series capacitors **reduce $X$** and raise $P_{max}$.
+```
+
+## Ferranti effect
+
+```definition
+**Ferranti effect:** on a long line at **light load or no load**, the receiving-end voltage is **higher** than the sending-end voltage.
+```
+
+Why: with almost no load current, the line''s capacitive charging current flows through the series inductance. The drop across an inductor carrying a leading current **adds** to the voltage, so the voltage rises along the line. It grows with the square of the length ($\Delta V \propto \omega^2LC\,l^2$).
+
+```watchout
+- Ferranti effect is a **light-load** effect, never a heavy-load one.
+- Cure: **shunt reactors** at the receiving end, not capacitors.
+- $1/\sqrt{LC}$ is the wave **velocity**, $\sqrt{L/C}$ is the **impedance**: do not mix them up.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves', '## What a travelling wave is
+
+When lightning strikes a line, or a breaker closes, the voltage does not appear everywhere at once. A **surge** (a step or impulse of voltage) runs along the line at nearly the speed of light, with current $i = v/Z_c$ travelling with it. The line behaves like a resistance $Z_c$ to this wave.
+
+```example Lightning stroke on a line
+:::given
+A stroke injects 10 kA (peak) into a line with $Z_c = 250\ \Omega$.
+:::find
+Voltage of each travelling wave.
+:::step The current splits: half goes each way
+$I/2 = 10/2 = 5$ kA
+:::step Each wave sees $Z_c$
+$V = 5\ \text{kA} \times 250\ \Omega$
+:::step Multiply
+$V = 1250$ kV
+:::answer
+1250 kV in each direction. Sense check: the line looks like two $Z_c$ in parallel ($125\ \Omega$), and $10\ \text{kA}\times125 = 1250$ kV.
+```
+
+## Reflection and transmission at a junction
+
+When the wave reaches a point where the impedance changes (line end, cable joint, transformer), part of it is **reflected** and part **transmitted**.
+
+```formula
+$$\Gamma_v = \frac{Z_2 - Z_1}{Z_2 + Z_1}\ (\text{reflected} = \Gamma_v V), \qquad \tau_v = \frac{2Z_2}{Z_1 + Z_2}\ (\text{transmitted} = \tau_v V)$$
+
+$Z_1$ = the line the wave comes from, $Z_2$ = what it meets. Always $\tau_v = 1 + \Gamma_v$.
+```
+
+```formula
+| End of line | $Z_2$ | $\Gamma_v$ | Voltage at the end |
+|---|---|---|---|
+| Open circuit | $\infty$ | $+1$ | **doubles** ($2V$) |
+| Short circuit | 0 | $-1$ | zero |
+| Matched ($Z_2 = Z_1$) | $Z_c$ | 0 | $V$ (no reflection) |
+| Inductor (first instant) | acts open | $+1$ | $2V$ |
+| Capacitor (first instant) | acts short | $-1$ | 0 |
+```
+
+```example Line meets a cable
+:::given
+Overhead line $Z_1 = 400\ \Omega$ joined to a cable $Z_2 = 100\ \Omega$; incoming surge 50 kV.
+:::find
+Transmitted and reflected waves.
+:::step Transmission factor
+$\tau = 2\times100/(400+100) = 200/500 = 0.4$
+:::step Transmitted wave
+$0.4\times50 = 20$ kV
+:::step Reflection factor
+$\Gamma = (100-400)/(100+400) = -300/500 = -0.6$
+:::step Reflected wave
+$-0.6\times50 = -30$ kV
+:::answer
+Transmitted 20 kV, reflected −30 kV. Check: $50 + (-30) = 20$ ✓ (voltage is the same on both sides of the junction).
+```
+
+```remember
+- An inductor (reactor, transformer winding) does not let its current change suddenly, so at the first instant it behaves like an **open circuit**: the voltage there **doubles**. Later it settles towards a short (DC).
+- A capacitor at the end behaves like a **short** at the first instant: voltage 0, then it charges up.
+- A cable has a low $Z_c$, so a short cable section in front of a substation **reduces** the surge voltage reaching the equipment.
+```
+
+```watchout
+- The reflected wave of a line → cable junction is **negative**; the transmitted wave is the one asked as "voltage at the junction".
+- Use $Z_1$ = side the wave comes **from**.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -11637,7 +11846,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-propagation-wavelength-108';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11678,9 +11887,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.06 %', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-propagation-wavelength-108');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-losses-efficiency-154';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11720,9 +11929,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/V$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-losses-efficiency-154');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'travelling-waves-cable-parameters-112';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11763,9 +11972,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('travelling-waves-cable-parameters-112');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-transmission-configuration-228';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-7';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11805,9 +12014,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '400 kV, 300 km double circuit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-transmission-configuration-228');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-distortionless-line-260';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11847,9 +12056,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$g = \sqrt{c/l}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-distortionless-line-260');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-sil-surge-impedance-148';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-s2-24';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11889,9 +12098,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '812.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-sil-surge-impedance-148');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-voltage-regulation-149';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-32';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11931,9 +12140,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.981', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-voltage-regulation-149');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-sil-surge-impedance-148';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11973,9 +12182,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-sil-surge-impedance-148');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'travelling-waves-cable-parameters-112';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12015,9 +12224,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−30 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('travelling-waves-cable-parameters-112');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-transmission-configuration-228';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12057,9 +12266,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decreased by the use of bundled conductors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-transmission-configuration-228');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-sil-surge-impedance-148';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-13';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12099,9 +12308,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'has sending end voltage higher than receiving end voltage and unity power factor at sending end', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-sil-surge-impedance-148');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'travelling-waves-cable-parameters-112';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-4';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12141,9 +12350,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('travelling-waves-cable-parameters-112');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-transmission-configuration-228';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-18';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12188,9 +12397,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P/4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-transmission-configuration-228');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-sil-surge-impedance-148';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-28';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12235,9 +12444,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-sil-surge-impedance-148');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-voltage-regulation-149';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12277,9 +12486,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\tan^{-1}(R/X)$ leading', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-voltage-regulation-149');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-ferranti-effect-150';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-31';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12319,9 +12528,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'power factor is unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-ferranti-effect-150');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-losses-efficiency-154';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-44';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12361,9 +12570,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '80.6 Ω/phase', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-losses-efficiency-154');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'travelling-waves-cable-parameters-112';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
   SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-83';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12403,9 +12612,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '400 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('travelling-waves-cable-parameters-112');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transmission-line-sil-surge-impedance-148';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12445,7 +12654,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/\sqrt{LC}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transmission-line-sil-surge-impedance-148');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

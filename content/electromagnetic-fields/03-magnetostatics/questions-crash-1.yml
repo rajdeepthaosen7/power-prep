@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2013-10
-  topic: divergence-of-b-solenoidal-field-133
+  topic: ef3-b-field-boundaries
   sources:
   - code: GATE-2013
     q: '10'
@@ -32,7 +32,7 @@
 
     **Also remember:** $\nabla\cdot\mathbf{B} = 0$ means no magnetic monopoles.
 - key: gate-2017-s1-4
-  topic: magnetic-boundary-conditions-288
+  topic: ef3-b-field-boundaries
   sources:
   - code: GATE-2017_1
     q: '4'
@@ -63,7 +63,7 @@
 
     **Also remember:** a long iron rod along a field is how a compass needle concentrates flux.
 - key: gate-2021-5
-  topic: divergence-of-b-solenoidal-field-133
+  topic: ef3-b-field-boundaries
   sources:
   - code: GATE-2021
     q: '5'
@@ -94,7 +94,7 @@
 
     **Also remember:** a valid static $\mathbf{E}$ must have zero curl.
 - key: gate-2022-23
-  topic: curl-ampere-s-law-current-density-170
+  topic: ef3-biot-ampere
   sources:
   - code: GATE-2022
     q: '23'
@@ -125,7 +125,7 @@
 
     **Also remember:** uniform $J$ gives $H = Jr/2$ inside.
 - key: gate-2026-16
-  topic: lorentz-force-charge-in-e-and-b-fields-351
+  topic: ef3-b-field-boundaries
   sources:
   - code: GATE-2026
     q: '16'
@@ -156,7 +156,7 @@
 
     **Also remember:** the magnetic force never does work (it is perpendicular to $\vec v$).
 - key: gate-1999-1-2
-  topic: biot-savart-ampere-s-law-49
+  topic: ef3-biot-ampere
   sources:
   - code: GATE-1999
     q: '1.2'
@@ -187,7 +187,7 @@
 
     **Also remember:** wires with currents in the same direction attract.
 - key: gate-2003-5
-  topic: biot-savart-ampere-s-law-49
+  topic: ef3-biot-ampere
   sources:
   - code: GATE-2003
     q: '5'
@@ -218,7 +218,7 @@
 
     **Also remember:** $L\cdot C = \mu\varepsilon$ for any lossless line.
 - key: gate-2000-1-1
-  topic: lorentz-force-charge-in-e-and-b-fields-351
+  topic: ef3-b-field-boundaries
   sources:
   - code: GATE-2000
     q: '1.1'

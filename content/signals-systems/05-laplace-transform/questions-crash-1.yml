@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2012-15
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2012
     q: '15'
@@ -32,7 +32,7 @@
 
     **Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
 - key: gate-2014-s1-4
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2014
     q: S1-Q4
@@ -63,7 +63,7 @@
 
     **Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
 - key: gate-2014-s2-10
-  topic: lti-system-response-laplace-52
+  topic: sg5-lti-response
   sources:
   - code: GATE-2014
     q: S2-Q10
@@ -94,7 +94,7 @@
 
     **Also remember:** convolution in time = product in $s$.
 - key: gate-2015-s1-19
-  topic: lti-system-response-laplace-52
+  topic: sg5-lti-response
   sources:
   - code: GATE-2015
     q: S1-Q19
@@ -128,7 +128,7 @@
 
     **Also remember:** a moving average is a linear-phase low-pass filter.
 - key: gate-2015-s2-14
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2015
     q: S2-Q14
@@ -159,7 +159,7 @@
 
     **Also remember:** integration in time divides by $s$.
 - key: gate-2019-1
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2019
     q: '1'
@@ -190,7 +190,7 @@
 
     **Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
 - key: gate-2019-13
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2019
     q: '13'
@@ -221,7 +221,7 @@
 
     **Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
 - key: gate-2023-17
-  topic: lti-system-response-laplace-52
+  topic: sg5-lti-response
   sources:
   - code: GATE-2023
     q: '17'
@@ -252,7 +252,7 @@
 
     **Also remember:** first-order: time constant $= 1/3$ s.
 - key: gate-1995-1-1
-  topic: lti-system-response-laplace-52
+  topic: sg5-lti-response
   sources:
   - code: GATE-1995
     q: '1.1'
@@ -283,7 +283,7 @@
 
     **Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
 - key: gate-1995-1-3
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-1995
     q: '1.3'
@@ -314,7 +314,7 @@
 
     **Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
 - key: gate-2004-22
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: GATE-2004
     q: '22'
@@ -350,7 +350,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
 - key: aegcl-2023-98
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: AEGCL-2023
     q: '98'
@@ -381,7 +381,7 @@
 
     **Also remember:** GATE EC 2007 asked this exact question.
 - key: aegcl-2023-100
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: AEGCL-2023
     q: '100'
@@ -412,7 +412,7 @@
 
     **Also remember:** a delay changes phase only, never the magnitude.
 - key: apgcl-2023-20
-  topic: lti-system-response-laplace-52
+  topic: sg5-lti-response
   sources:
   - code: APGCL-2023
     q: '20'
@@ -443,7 +443,7 @@
 
     **Also remember:** step response = integral of impulse response.
 - key: uto-2025-18
-  topic: laplace-transform-incl-final-value-theorem-58
+  topic: sg5-laplace
   sources:
   - code: UTO-2025
     q: '18'

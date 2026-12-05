@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2008-15
-  topic: transmission-line-propagation-wavelength-108
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2008
     q: '15'
@@ -35,7 +35,7 @@
 
     **Also remember:** at 50 Hz, $\lambda \approx 6000$ km for an overhead line (speed of light / 50); a line is "long" above about 250 km.
 - key: gate-2009-9
-  topic: transmission-line-losses-efficiency-154
+  topic: ps6-line-models
   sources:
   - code: GATE-2009
     q: '9'
@@ -66,7 +66,7 @@
 
     **Also remember:** doubling transmission voltage cuts the loss to one quarter; this is why power is sent at high voltage.
 - key: gate-2010-16
-  topic: travelling-waves-cable-parameters-112
+  topic: ps6-travelling-waves
   sources:
   - code: GATE-2010
     q: '16'
@@ -100,7 +100,7 @@
 
     **Also remember:** open end doubles voltage, short end makes it zero; matched load ($Z_L = Z_c$) gives no reflection.
 - key: gate-2011-7
-  topic: transmission-line-transmission-configuration-228
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2011
     q: '7'
@@ -131,7 +131,7 @@
 
     **Also remember:** SIL $= V_L^2/Z_c$ with $Z_c \approx 400\ \Omega$ for overhead lines.
 - key: gate-2014-s3-14
-  topic: transmission-line-distortionless-line-260
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2014
     q: S3-Q14
@@ -162,7 +162,7 @@
 
     **Also remember:** then attenuation $\alpha = \sqrt{rg}$ and speed are the same for all frequencies, so the wave shape is kept.
 - key: gate-2017-s2-24
-  topic: transmission-line-sil-surge-impedance-148
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2017_2
     q: '24'
@@ -196,7 +196,7 @@
 
     **Also remember:** typical overhead lines: $Z_c \approx 400\ \Omega$; cables: 40 to 60 Ω.
 - key: gate-2025-32
-  topic: transmission-line-voltage-regulation-149
+  topic: ps6-line-models
   sources:
   - code: GATE-2025
     q: '32'
@@ -230,7 +230,7 @@
 
     **Also remember:** zero voltage regulation happens at a **leading** angle with $\tan\phi = R/X$.
 - key: gate-1995-1-12
-  topic: transmission-line-sil-surge-impedance-148
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-1995
     q: '1.12'
@@ -261,7 +261,7 @@
 
     **Also remember:** SIL also does not depend on length.
 - key: gate-1999-1-14
-  topic: travelling-waves-cable-parameters-112
+  topic: ps6-travelling-waves
   sources:
   - code: GATE-1999
     q: '1.14'
@@ -292,7 +292,7 @@
 
     **Also remember:** a cable (low $Z$) lowers the surge voltage; this is why short cable sections protect substations.
 - key: gate-1999-1-15
-  topic: transmission-line-transmission-configuration-228
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-1999
     q: '1.15'
@@ -323,7 +323,7 @@
 
     **Also remember:** bundled conductors **increase** capability (lower $X$); series capacitors do the same.
 - key: gate-2001-1-13
-  topic: transmission-line-sil-surge-impedance-148
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2001
     q: '1.13'
@@ -354,7 +354,7 @@
 
     **Also remember:** SIL $= V^2/Z_c$; below SIL voltage rises at the receiving end (Ferranti).
 - key: gate-1998-1-4
-  topic: travelling-waves-cable-parameters-112
+  topic: ps6-travelling-waves
   sources:
   - code: GATE-1998
     q: '1.4'
@@ -385,7 +385,7 @@
 
     **Also remember:** transmitted coefficient $= 1 + \Gamma$.
 - key: gate-2005-18
-  topic: transmission-line-transmission-configuration-228
+  topic: ps6-sil-ferranti
   sources:
   - code: GATE-2005
     q: '18'
@@ -421,7 +421,7 @@
 
     **Asked before (APSC):** APSC UTO (Electrical) 2025 Q34, word for word.
 - key: aegcl-2023-28
-  topic: transmission-line-sil-surge-impedance-148
+  topic: ps6-sil-ferranti
   sources:
   - code: AEGCL-2023
     q: '28'
@@ -457,7 +457,7 @@
 
     **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q46, word for word.
 - key: aegcl-2023-30
-  topic: transmission-line-voltage-regulation-149
+  topic: ps6-line-models
   sources:
   - code: AEGCL-2023
     q: '30'
@@ -488,7 +488,7 @@
 
     **Also remember:** regulation becomes negative at a more leading pf.
 - key: aegcl-2023-31
-  topic: transmission-line-ferranti-effect-150
+  topic: ps6-sil-ferranti
   sources:
   - code: AEGCL-2023
     q: '31'
@@ -519,7 +519,7 @@
 
     **Also remember:** cure: shunt reactors at the receiving end.
 - key: aegcl-2023-44
-  topic: transmission-line-losses-efficiency-154
+  topic: ps6-line-models
   sources:
   - code: AEGCL-2023
     q: '44'
@@ -550,7 +550,7 @@
 
     **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
 - key: aephe-2024-83
-  topic: travelling-waves-cable-parameters-112
+  topic: ps6-travelling-waves
   sources:
   - code: AEPHE-2024
     q: '83'
@@ -581,7 +581,7 @@
 
     **Also remember:** surge arresters clip such waves near equipment.
 - key: forest-2025-45
-  topic: transmission-line-sil-surge-impedance-148
+  topic: ps6-sil-ferranti
   sources:
   - code: FOREST-2025
     q: '45'

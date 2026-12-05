@@ -33,6 +33,9 @@ chapters:
   - slug: magnetostatics
 
     dir: 03-magnetostatics
+    topics:
+      - {slug: ef3-biot-ampere, name: "Biot-Savart and Ampere's law", note: 01-biot-ampere.md}
+      - {slug: ef3-b-field-boundaries, name: "Div B, boundaries and Lorentz force", note: 02-b-field-boundaries-force.md}
     name: Magnetostatics
     sort: 3
     description: Biot-Savart and Ampere's laws, curl of H and current density, divergence of B, magnetic vector potential, Lorentz force, magnetic boundary conditions, self and mutual inductance.

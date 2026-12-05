@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2007-16
-  topic: dc-machines-motor-torque-speed-98
+  topic: em2-motor
   sources:
   - code: GATE-2007
     q: '16'
@@ -32,7 +32,7 @@
 
     **Also remember:** differential compound motors are rarely used: at heavy load the flux can collapse and the motor runs away.
 - key: gate-2011-5
-  topic: dc-machines-motor-starting-97
+  topic: em2-starting-control-braking
   sources:
   - code: GATE-2011
     q: '5'
@@ -71,7 +71,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
 - key: gate-2014-s3-13
-  topic: dc-machines-motor-torque-speed-98
+  topic: em2-motor
   sources:
   - code: GATE-2014
     q: S3-Q13
@@ -105,7 +105,7 @@
 
     **Also remember:** shortcut $T = P/\omega = (230\times8)/146.6$.
 - key: gate-2018-24
-  topic: dc-machines-motor-torque-speed-98
+  topic: em2-motor
   sources:
   - code: GATE-2018
     q: '24'
@@ -139,7 +139,7 @@
 
     **Also remember:** no-load speed of a separately excited motor $\approx V/K$.
 - key: gate-2023-30
-  topic: dc-machines-motor-torque-speed-98
+  topic: em2-motor
   sources:
   - code: GATE-2023
     q: '30'
@@ -173,7 +173,7 @@
 
     **Also remember:** $N \propto E/\phi$.
 - key: gate-1995-1-11
-  topic: dc-machines-generator-basics-62
+  topic: em2-construction-emf
   sources:
   - code: GATE-1995
     q: '1.11'
@@ -204,7 +204,7 @@
 
     **Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
 - key: gate-2000-1-8
-  topic: dc-machines-armature-reaction-61
+  topic: em2-construction-emf
   sources:
   - code: GATE-2000
     q: '1.8'
@@ -235,7 +235,7 @@
 
     **Also remember:** used in large machines with heavy or fast-changing load.
 - key: gate-2003-29
-  topic: dc-machines-speed-direction-control-102
+  topic: em2-starting-control-braking
   sources:
   - code: GATE-2003
     q: '29'
@@ -270,7 +270,7 @@
 
     **Also remember:** below base: constant torque region; above base: constant power region.
 - key: apgcl-2023-25
-  topic: dc-machines-emf-equation-99
+  topic: em2-construction-emf
   sources:
   - code: APGCL-2023
     q: '25'
@@ -303,7 +303,7 @@
 
     **Asked before:** GATE EE 1996 (1 mark), same question.
 - key: apdcl-2023-69
-  topic: dc-machines-armature-reaction-61
+  topic: em2-construction-emf
   sources:
   - code: APDCL-2023
     q: '69'
@@ -334,7 +334,7 @@
 
     **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
 - key: aegcl-2023-9
-  topic: dc-machines-motor-back-emf-current-139
+  topic: em2-motor
   sources:
   - code: AEGCL-2023
     q: '9'
@@ -367,7 +367,7 @@
 
     **Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
 - key: aegcl-2023-12
-  topic: dc-machines-motor-starting-97
+  topic: em2-starting-control-braking
   sources:
   - code: AEGCL-2023
     q: '12'
@@ -406,7 +406,7 @@
 
     **Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
 - key: aegcl-2023-10
-  topic: dc-machines-speed-direction-control-102
+  topic: em2-starting-control-braking
   sources:
   - code: AEGCL-2023
     q: '10'
@@ -445,7 +445,7 @@
 
     **Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
 - key: aegcl-2023-11
-  topic: dc-machines-braking-66
+  topic: em2-starting-control-braking
   sources:
   - code: AEGCL-2023
     q: '11'
@@ -478,7 +478,7 @@
 
     *Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
 - key: apdcl-2023-75
-  topic: dc-machines-braking-66
+  topic: em2-starting-control-braking
   sources:
   - code: APDCL-2023
     q: '75'
@@ -514,7 +514,7 @@
 
     **Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
 - key: apgcl-2023-23
-  topic: dc-machines-braking-66
+  topic: em2-starting-control-braking
   sources:
   - code: APGCL-2023
     q: '23'
@@ -545,7 +545,7 @@
 
     **Also remember:** connecting a resistor across the armature is dynamic braking.
 - key: apdcl-2023-70
-  topic: dc-machines-generator-basics-62
+  topic: em2-construction-emf
   sources:
   - code: APDCL-2023
     q: '70'
@@ -576,7 +576,7 @@
 
     **Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
 - key: apgcl-2023-31
-  topic: dc-machines-generator-basics-62
+  topic: em2-construction-emf
   sources:
   - code: APGCL-2023
     q: '31'
@@ -607,7 +607,7 @@
 
     **Also remember:** field resistance must be below the critical resistance.
 - key: apgcl-2023-21
-  topic: dc-machines-armature-winding-96
+  topic: em2-construction-emf
   sources:
   - code: APGCL-2023
     q: '21'
@@ -638,7 +638,7 @@
 
     **Also remember:** $e = Blv$ per conductor.
 - key: apdcl-2023-71
-  topic: dc-machines-motor-applications-63
+  topic: em2-motor
   sources:
   - code: APDCL-2023
     q: '71'
@@ -669,7 +669,7 @@
 
     **Also remember:** today VFD-fed induction motors have replaced many DC drives.
 - key: apdcl-2023-74
-  topic: dc-machines-motor-applications-63
+  topic: em2-motor
   sources:
   - code: APDCL-2023
     q: '74'
@@ -711,7 +711,7 @@
 
     **Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
 - key: apgcl-2023-29
-  topic: dc-machines-speed-direction-control-102
+  topic: em2-starting-control-braking
   sources:
   - code: APGCL-2023
     q: '29'
@@ -747,7 +747,7 @@
 
     **Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
 - key: forest-2025-36
-  topic: dc-machines-motor-applications-63
+  topic: em2-motor
   sources:
   - code: FOREST-2025
     q: '36'
@@ -778,7 +778,7 @@
 
     **Also remember:** this is the universal motor (mixers, drills).
 - key: eiped-2024-86
-  topic: dc-machines-armature-winding-96
+  topic: em2-construction-emf
   sources:
   - code: EIPED-2024
     q: '86'
@@ -809,7 +809,7 @@
 
     **Also remember:** lap windings need equaliser rings.
 - key: aephe-2024-63
-  topic: dc-machines-generator-basics-62
+  topic: em2-construction-emf
   sources:
   - code: AEPHE-2024
     q: '63'
@@ -840,7 +840,7 @@
 
     **Also remember:** a machine on fixed mains becomes a generator when $E > V$.
 - key: jephe-2025-53
-  topic: dc-machines-motor-torque-speed-98
+  topic: em2-motor
   sources:
   - code: JEPHE-2025
     q: '53'
@@ -871,7 +871,7 @@
 
     **Also remember:** shunt motor speed regulation is about 5 to 10 %.
 - key: uto-2025-65
-  topic: dc-machines-armature-reaction-61
+  topic: em2-construction-emf
   sources:
   - code: UTO-2025
     q: '65'
@@ -902,7 +902,7 @@
 
     **Also remember:** interpole winding is in series with the armature.
 - key: jmaegcl-2023-30
-  topic: dc-machines-speed-direction-control-102
+  topic: em2-starting-control-braking
   sources:
   - code: JMAEGCL-2023
     q: '30'

@@ -60,7 +60,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Shunts, multipliers, ohms per volt and loading', 'me1-range-extension', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Chapter 1 at a glance', 'me1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('dc-bridges-wheatstone-sensitivity-272', 'wheatstone-bridge-balance-sensitivity-365', 'ac-bridge-balance-condition-5', 'ac-bridges-which-bridge-measures-what-4', 'capacitor-loss-tan-delta-230', 'dc-potentiometer-1');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('power-measurement-blondel-two-wattmeter-120', 'wattmeter-connections-errors-86', 'wattmeter-calibration-phantom-loading-2', 'three-voltmeter-method-238', 'energy-meter-constant-rev-kwh-3');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'The wattmeter', 'me3-wattmeter', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: two-wattmeter method', 'me3-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Energy meter', 'me3-energy-meter', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('power-measurement-blondel-two-wattmeter-120', 'wattmeter-connections-errors-86', 'wattmeter-calibration-phantom-loading-2', 'three-voltmeter-method-238', 'energy-meter-constant-rev-kwh-3');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('instrument-transformers-ct-pt-271', 'instrument-transformers-ct-burden-319');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('cro-6', 'digital-meters-timer-counter-306');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'transducers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('transducers-strain-gauge-lvdt-123');
@@ -944,6 +947,239 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Two ammeters in parallel: same voltage; the one that hits full-scale voltage first sets the limit.
 - Voltmeters in series: share by resistance (Ω/V × range), not by range.
 - An "average-reading" meter scaled for sine waves gives a form-factor error on other waveforms.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'The wattmeter', '## The dynamometer (electrodynamic) wattmeter
+
+```definition
+It has two coils:
+- **Current coil (CC)**: fixed, few turns of thick wire, **in series** with the load; carries load current $I$.
+- **Pressure (voltage) coil (PC)**: moving, many turns of fine wire with a **large series resistance**, connected **across** the load; carries a current proportional to $V$.
+```
+
+The deflecting torque at each instant $\propto v\,i$. The moving system is too heavy to follow the 100 Hz pulsations, so it settles at the **average**:
+
+```formula
+$$\text{Reading} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi = \text{average active power}$$
+```
+
+```remember
+- Works on both **AC and DC**; spring control, **air-friction damping**; scale roughly uniform.
+- The pressure coil is made **highly resistive** (big series resistance) so its current is nearly in phase with $V$. It cannot be purely resistive: the coil''s small inductance remains.
+- Only **same-frequency** voltage and current give average power. With $v = E_1\sin\omega t + E_3\sin3\omega t$ and current having 1st, 3rd and 5th: power $= \frac12E_1I_1\cos\phi_1 + \frac12E_3I_3\cos\phi_3$; the 5th harmonic current adds nothing.
+- **Down-scale reading** in one wattmeter (e.g. two-wattmeter at low pf): reverse the **current coil** connections and take the reading as negative.
+```
+
+## What the meter reads: follow the coils
+
+```remember
+- The meter multiplies **the voltage across its PC** by **the current in its CC** (and the cos of the angle between them).
+- If the CC carries the current of $Z_1$ and $Z_2$ in series but the PC is across $Z_2$ only, it reads the **power in $Z_2$**.
+```
+
+## Errors and the two connections
+
+```formula
+| Connection | Meter also reads | Use when |
+|---|---|---|
+| PC on **supply side** of CC | loss in CC: $I^2R_{CC}$ | load current **small** (high-impedance load) |
+| PC on **load side** of CC | loss in PC: $V^2/R_{PC}$ | load current **large** (low-impedance load) |
+```
+
+```example Connection error
+:::given
+200 V, 20 A, unity-pf load; CC 0.02 Ω; PC 1000 Ω connected on the supply side.
+:::find
+Error of the reading.
+:::step True load power
+$200\times20 = 4000$ W
+:::step Extra power the meter sees (CC loss)
+$20^2\times0.02 = 400\times0.02 = 8$ W
+:::step Fraction
+$8/4000 = 0.002$
+:::answer
+Reads 0.2 % **more**. (On the load side it would read the PC loss $200^2/1000 = 40$ W, 1 % more.)
+```
+
+```remember
+- **Compensated wattmeter:** a compensating coil carrying the PC current, wound with the CC but opposing it, cancels the PC-current error (the "voltage-coil circuit" effect).
+- **PC inductance error:** PC current lags $V$ by a small angle $\beta$; reading $\propto \cos(\phi-\beta)$. Error $\approx \tan\phi\tan\beta$, **large at low power factor**. Cure: a capacitor across part of the series resistance.
+- **LPF (low power factor) wattmeter:** for no-load tests; low-resistance PC, compensated, full scale at a low pf such as 0.2.
+```
+
+```example Multiplying factor of an LPF wattmeter
+:::given
+Rated pf 0.2; set on 150 V and 10 A; scale has 150 divisions.
+:::find
+Multiplying factor.
+:::step Full-scale power
+$150\times10\times0.2 = 300$ W
+:::step Watts per division
+$300/150 = 2$
+:::answer
+Multiply the reading by 2.
+```
+
+## Calibration and accuracy
+
+```remember
+- Wattmeters are calibrated against a **DC potentiometer** using **phantom (fictitious) loading**: a low-voltage high-current source feeds the CC and a separate normal-voltage source feeds the PC, so very little real power is used.
+- "±1 % of true value" on 1250 W → 1237.5 W to 1262.5 W. "±1 % of full scale" is a fixed number of watts.
+```
+
+```watchout
+- The PC is highly resistive, **not** highly inductive.
+- PC-inductance error grows at **low** pf (not at unity pf).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase'), 1, 'Three-phase power: two-wattmeter method', '## Blondel''s theorem
+
+```definition
+In an $n$-wire system, total power can be measured with **$n - 1$ wattmeters**, each current coil in one line and each pressure coil between that line and the common (last) line.
+```
+
+So a 3-phase **3-wire** system (balanced or unbalanced) needs **2** wattmeters; a 3-phase **4-wire** system needs **3**. One wattmeter is enough only for a balanced load.
+
+## Two-wattmeter method (balanced load)
+
+With line voltage $V_L$, line current $I_L$ and load angle $\phi$:
+
+```formula
+$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
+
+$$P = W_1 + W_2, \qquad \tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+```
+
+```formula
+| Power factor | Readings |
+|---|---|
+| 1 ($\phi = 0$) | $W_1 = W_2$ |
+| 0.866 ($\phi = 30^\circ$) | one reads **twice** the other |
+| 0.5 ($\phi = 60^\circ$) | one reads **zero** |
+| below 0.5 | one reads **negative** (reverse its CC and subtract) |
+| 0 ($\phi = 90^\circ$) | equal and opposite; total 0 |
+```
+
+```example Readings 100 W and 250 W
+:::given
+$W_1 = 250$ W, $W_2 = 100$ W.
+:::find
+Power factor.
+:::step Difference over sum
+$\dfrac{250-100}{250+100} = \dfrac{150}{350} = 0.4286$
+:::step Times $\sqrt3$
+$1.732\times0.4286 = 0.742 = \tan\phi$
+:::step Angle
+$\phi = 36.6^\circ$
+:::answer
+pf $= \cos36.6^\circ = 0.803$. Total power $= 350$ W.
+```
+
+```example Readings from power and pf
+:::given
+5 kW balanced load, pf 0.707 ($\phi = 45^\circ$).
+:::find
+Each reading.
+:::step Sum
+$W_1 + W_2 = 5$ kW
+:::step Difference ($\tan45^\circ = 1$)
+$W_1 - W_2 = 5\times1/\sqrt3 = 2.887$ kW
+:::step Add the two lines and halve
+$W_1 = (5 + 2.887)/2 = 3.94$ kW
+:::step Subtract
+$W_2 = 5 - 3.94 = 1.06$ kW
+:::answer
+3.94 kW and 1.06 kW.
+```
+
+```example Readings from $V$, $I$ and $\phi$
+:::given
+415 V, 20 A, $\phi = 30^\circ$ lagging.
+:::find
+$W_1$, $W_2$.
+:::step $V_LI_L$
+$415\times20 = 8300$
+:::step $W_1 = 8300\cos0^\circ$
+$8300$ W
+:::step $W_2 = 8300\cos60^\circ$
+$4150$ W
+:::answer
+8.3 kW and 4.15 kW (ratio 2:1 ✓ for pf 0.866).
+```
+
+```watchout
+- Forgetting $\sqrt3$ in $\tan\phi$ is the most common slip.
+- A negative reading is real power flowing "backwards" in that meter; keep its sign when you add.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter'), 1, 'Energy meter', '## Induction-type energy meter
+
+```definition
+A single-phase energy meter has an aluminium **disc** turned by eddy currents from two magnets: the **shunt magnet** (pressure coil, across the supply) and the **series magnet** (current coil, in the line). A **brake magnet** (permanent magnet) gives a braking torque proportional to speed. The disc speed is proportional to **power**, so the number of revolutions is proportional to **energy**, counted by the **register**.
+```
+
+```formula
+$$\text{Meter constant } K = \frac{\text{revolutions}}{\text{energy in kWh}}, \qquad \text{revolutions} = K \times P(\text{kW}) \times t(\text{h})$$
+```
+
+```example Meter constant
+:::given
+10 revolutions in 100 s with a 450 W load.
+:::find
+$K$ in rev/kWh.
+:::step Power in kW
+$450\ \text{W} = 0.45$ kW
+:::step Time in hours
+$100/3600 = 0.02778$ h
+:::step Energy
+$0.45\times0.02778 = 0.0125$ kWh
+:::step Revs per kWh
+$10/0.0125 = 800$
+:::answer
+$K = 800$ rev/kWh
+```
+
+```example Load power from disc speed
+:::given
+$K = 1200$ rev/kWh; 5 revolutions in 75 s.
+:::find
+Load power.
+:::step Energy for 5 revs
+$5/1200 = 0.004167$ kWh
+:::step Time in hours
+$75/3600 = 0.02083$ h
+:::step Power
+$0.004167/0.02083 = 0.2$ kW
+:::answer
+200 W.
+```
+
+```example Energy over an hour
+:::given
+$K = 600$ rev/kWh; 500 revolutions in 30 s.
+:::find
+Energy used in one hour at that rate.
+:::step Revs in one hour
+$500\times(3600/30) = 500\times120 = 60000$
+:::step Divide by $K$
+$60000/600 = 100$
+:::answer
+100 kWh (units).
+```
+
+## Errors and adjustments
+
+```remember
+- **Creeping**: the disc turns slowly with **no load** (pressure coil energised only), from over-compensation of friction or overvoltage. Cure: two small **holes** drilled on opposite sides of the disc (or a small iron piece on the spindle).
+- **Lag adjustment** (shading band / copper loop on the shunt magnet): makes the shunt flux lag $V$ by exactly 90° so the meter reads correctly at all pf.
+- **Friction (light-load) adjustment**: a small extra torque to overcome friction at light load.
+- **Speed (full-load) adjustment**: move the **brake magnet**.
+- Energy meters are tested with **phantom loading** too.
+```
+
+```watchout
+- Change seconds to hours before working with kWh.
+- Creeping happens only in **energy meters** (indicating instruments have control springs).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -7772,7 +8008,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7813,9 +8049,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'purely inductive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-8';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7860,9 +8096,9 @@ $125 - 100 = 25$ V
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-08', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 664 353" width="664" height="353" class="scan"><image width="664" height="353" href="data:image/png;base64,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" xlink:href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7910,9 +8146,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7952,9 +8188,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\frac12[E_1I_1\cos\phi_1 + E_3I_1\cos\phi_1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-19';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7995,9 +8231,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi/3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8037,9 +8273,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.866', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-19';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8079,9 +8315,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8121,9 +8357,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.96 kW and 2.04 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8169,9 +8405,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.866', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8216,9 +8452,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'peak value of reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8262,9 +8498,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pressure coil are not in quadrature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8304,9 +8540,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-17';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8347,9 +8583,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8389,9 +8625,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 % more', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-98';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8431,9 +8667,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-calibration-phantom-loading-2';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8473,9 +8709,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'on-site calibration is possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-calibration-phantom-loading-2');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8515,9 +8751,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'wattmeter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-35';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8557,9 +8793,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-39';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8599,9 +8835,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-23';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8641,9 +8877,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-28';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8683,9 +8919,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8725,7 +8961,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1240 W to 1260 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 124, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1994-2025, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq');
