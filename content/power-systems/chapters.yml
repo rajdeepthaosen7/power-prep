@@ -69,6 +69,8 @@ chapters:
     legacy_topics: [transmission-line-inductance-134, transmission-line-capacitance-256]
 
   - slug: line-performance
+
+    dir: 06-line-performance
     name: Performance of transmission lines
     sort: 6
     description: Short, medium and long lines, ABCD constants, regulation and efficiency, Ferranti effect, SIL, travelling waves.

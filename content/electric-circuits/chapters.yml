@@ -49,6 +49,8 @@ chapters:
     legacy_topics: [nodal-mesh-kcl-kvl-38, network-graph-theory-91]
 
   - slug: theorems
+
+    dir: 04-theorems
     name: Network theorems
     sort: 4
     description: Superposition, Thevenin, Norton, maximum power transfer; circuits with dependent sources.

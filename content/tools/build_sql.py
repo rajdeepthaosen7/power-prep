@@ -49,7 +49,12 @@ def source_meta(code):
     m = re.match(r"([A-Z]+)-(\d{4})", code)
     exam, year = m.group(1), int(m.group(2))
     kind = {"GATE": "GATE", "ESE": "ESE"}.get(exam, "STATE")
-    title = {"ESE": f"UPSC ESE Prelims {year}, Paper II (Electrical)", "GATE": f"GATE EE {year}"}.get(exam)
+    title = {"ESE": f"UPSC ESE Prelims {year}, Paper II (Electrical)", "GATE": f"GATE EE {year}",
+             "APGCL": f"APSC APGCL Assistant Manager (Electrical) {year}", "APDCL": f"APSC APDCL Assistant Manager (Electrical) {year}",
+             "AEGCL": f"APSC AEGCL Assistant Manager (Electrical) {year}", "UTO": f"APSC Urban Tech Officer (Electrical) {year}",
+             "FOREST": f"APSC Forest Ranger (Electrical) {year}", "JEPHE": f"APSC Junior Engineer PHE (Electrical) {year}",
+             "AEPHE": f"APSC Assistant Engineer PHE (Electrical) {year}", "EIPED": f"APSC Electrical Inspector, PED {year}",
+             "JMAPGCL": f"APSC APGCL Junior Manager (Electrical) {year}", "JMAEGCL": f"APSC AEGCL Junior Manager (Electrical) {year}"}.get(exam)
     return kind, exam, year, title
 
 
@@ -100,8 +105,11 @@ def main(subject):
         for t in ch.get("topics", []):
             chapter_of_topic[t["slug"]] = ch["slug"]
         if ch.get("dir"):
+            # a chapter not written yet (crash course) keeps its old topics; its questions are tagged to them
+            for t in ch.get("legacy_topics", []):
+                chapter_of_topic.setdefault(t, ch["slug"])
             d = os.path.join(base, ch["dir"])
-            for t in ch["topics"]:
+            for t in ch.get("topics", []):
                 notes_by_topic[t["slug"]] = open(os.path.join(d, "notes", t["note"]), encoding="utf-8").read().strip() + "\n"
             files = sorted(glob.glob(os.path.join(d, "questions-*.yml"))) + sorted(glob.glob(os.path.join(d, "practice-*.yml")))
             for f in files:

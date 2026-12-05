@@ -31,6 +31,8 @@ chapters:
                     ac-bridges-which-bridge-measures-what-4, capacitor-loss-tan-delta-230, dc-potentiometer-1]
 
   - slug: power-energy
+
+    dir: 03-power-energy
     name: Measurement of power and energy
     sort: 3
     description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.

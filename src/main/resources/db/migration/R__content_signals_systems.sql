@@ -2,9 +2,10 @@
 -- Repeatable migration: upserts chapters, topics, notes, figures and questions by natural keys.
 
 -- sources
-INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2019', 'ESE', 'ESE', 2019, 'UPSC ESE Prelims 2019, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2020', 'ESE', 'ESE', 2020, 'UPSC ESE Prelims 2020, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2021', 'ESE', 'ESE', 2021, 'UPSC ESE Prelims 2021, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -22,16 +23,20 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), 'Signals and system properties', 'signals-basics', 1, 'Continuous and discrete signals; kinds of signals (even/odd, periodic, causal); step, impulse, ramp, exponential and sinusoid; time shift, reversal and scaling; energy and power; average and RMS values; properties of systems (memory, causality, linearity, time invariance, stability, invertibility).') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -7337,6 +7342,701 @@ BEGIN
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is', 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is
+', '**Idea:** $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$.
+
+**Steps:** $\dfrac{d}{ds}(s^2+s+1)^{-1} = -\dfrac{2s+1}{(s^2+s+1)^2}$. With the minus sign: **$\dfrac{2s+1}{(s^2+s+1)^2}$**.
+
+**Trap:** Forgetting the minus sign picks option B.
+
+**Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is'), stem_md = 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is
+', solution_md = '**Idea:** $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$.
+
+**Steps:** $\dfrac{d}{ds}(s^2+s+1)^{-1} = -\dfrac{2s+1}{(s^2+s+1)^2}$. With the minus sign: **$\dfrac{2s+1}{(s^2+s+1)^2}$**.
+
+**Trap:** Forgetting the minus sign picks option B.
+
+**Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\dfrac{s}{(s^2+s+1)^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-\dfrac{2s+1}{(s^2+s+1)^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{s}{(s^2+s+1)^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2s+1}{(s^2+s+1)^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is', 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is
+', '**Idea:** Initial value theorem: $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+**Steps:** $\lim \dfrac{3s^2+5s}{s^2+10s+21} = $ **3** (ratio of leading terms).
+
+**Trap:** 5/21 would be $X(0)$, not $x(0^+)$.
+
+**Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is'), stem_md = 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is
+', solution_md = '**Idea:** Initial value theorem: $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+**Steps:** $\lim \dfrac{3s^2+5s}{s^2+10s+21} = $ **3** (ratio of leading terms).
+
+**Trap:** 5/21 would be $X(0)$, not $x(0^+)$.
+
+**Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider an LTI system with impulse response $h(t) = e^{-5t}u(t)$. If the output of the system is $y(t) = e^{-3t}u(t) - e^{-5t}u(t)$, then the input $x(t)$...', 'Consider an LTI system with impulse response $h(t) = e^{-5t}u(t)$. If the output of the system is $y(t) = e^{-3t}u(t) - e^{-5t}u(t)$, then the input $x(t)$ is given by
+', '**Idea:** $X(s) = Y(s)/H(s)$.
+
+**Steps:** $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5} = \dfrac{2}{(s+3)(s+5)}$, $H = \dfrac{1}{s+5}$. So $X = \dfrac{2}{s+3}$, i.e. **$2e^{-3t}u(t)$**.
+
+**Trap:** Missing the factor 2 from the subtraction.
+
+**Also remember:** convolution in time = product in $s$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s2-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider an LTI system with impulse response $h(t) = e^{-5t}u(t)$. If the output of the system is $y(t) = e^{-3t}u(t) - e^{-5t}u(t)$, then the input $x(t)$...'), stem_md = 'Consider an LTI system with impulse response $h(t) = e^{-5t}u(t)$. If the output of the system is $y(t) = e^{-3t}u(t) - e^{-5t}u(t)$, then the input $x(t)$ is given by
+', solution_md = '**Idea:** $X(s) = Y(s)/H(s)$.
+
+**Steps:** $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5} = \dfrac{2}{(s+3)(s+5)}$, $H = \dfrac{1}{s+5}$. So $X = \dfrac{2}{s+3}$, i.e. **$2e^{-3t}u(t)$**.
+
+**Trap:** Missing the factor 2 from the subtraction.
+
+**Also remember:** convolution in time = product in $s$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{-3t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2e^{-3t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{-5t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2e^{-5t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency...', 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int_{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency $\dfrac{1}{2T}$ Hz, then in steady state, the output $y$ will lag $u$ (in degrees) by
+', '**Idea:** A moving average over $T$ has $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T}$, whose phase is $-\omega T/2$ (a pure delay of $T/2$).
+
+**Steps:** $\omega = 2\pi\cdot\dfrac{1}{2T} = \pi/T$. Lag $= \omega T/2 = \pi/2 = $ **90°**.
+
+**Trap:** The averaging window is $T$ but the delay is only $T/2$.
+
+**Also remember:** a moving average is a linear-phase low-pass filter.
+', 'READY', 'NAT', 90, 90, 2, 'OFFICIAL_KEY', 'gate-2015-s1-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency...'), stem_md = 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int_{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency $\dfrac{1}{2T}$ Hz, then in steady state, the output $y$ will lag $u$ (in degrees) by
+', solution_md = '**Idea:** A moving average over $T$ has $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T}$, whose phase is $-\omega T/2$ (a pure delay of $T/2$).
+
+**Steps:** $\omega = 2\pi\cdot\dfrac{1}{2T} = \pi/T$. Lag $= \omega T/2 = \pi/2 = $ **90°**.
+
+**Trap:** The averaging window is $T$ but the delay is only $T/2$.
+
+**Also remember:** a moving average is a linear-phase low-pass filter.
+', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '45', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '90', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '135', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '180', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is', 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is
+', '**Idea:** $g(t) = f''(t)$, and $\mathcal{L}\{f''\} = sF(s) - f(0)$.
+
+**Steps:** $\dfrac{d}{dt}\,2\sqrt{t/\pi} = \dfrac{1}{\sqrt{\pi t}} = g(t)$, $f(0) = 0$. So $G = s\cdot s^{-3/2} = $ **$s^{-1/2}$**.
+
+**Trap:** Differentiating in $s$ instead of in $t$.
+
+**Also remember:** integration in time divides by $s$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is'), stem_md = 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is
+', solution_md = '**Idea:** $g(t) = f''(t)$, and $\mathcal{L}\{f''\} = sF(s) - f(0)$.
+
+**Steps:** $\dfrac{d}{dt}\,2\sqrt{t/\pi} = \dfrac{1}{\sqrt{\pi t}} = g(t)$, $f(0) = 0$. So $G = s\cdot s^{-3/2} = $ **$s^{-1/2}$**.
+
+**Trap:** Differentiating in $s$ instead of in $t$.
+
+**Also remember:** integration in time divides by $s$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3s^{-5/2}/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$s^{-1/2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$s^{1/2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s^{3/2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is', 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is
+', '**Idea:** Write $\dfrac{s+3}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$.
+
+**Steps:** $\mathcal{L}^{-1} = e^{-t} + 2te^{-t}$: **option C**.
+
+**Trap:** Taking the "3" straight from the numerator gives option A.
+
+**Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is'), stem_md = 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is
+', solution_md = '**Idea:** Write $\dfrac{s+3}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$.
+
+**Steps:** $\mathcal{L}^{-1} = e^{-t} + 2te^{-t}$: **option C**.
+
+**Trap:** Taking the "3" straight from the numerator gives option A.
+
+**Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3te^{-t} + e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$3e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2te^{-t} + e^{-t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4te^{-t} + e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value...', 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value of $y(t)$ is
+', '**Idea:** Final value $= \lim_{s\to0} sY(s)$ (valid: the poles of $sY$ are in the left half).
+
+**Steps:** $\dfrac{10}{100\sqrt2} = $ **$\dfrac{1}{10\sqrt2}$**.
+
+**Trap:** Always check the poles first; a pole in the right half or on the $j\omega$ axis (other than one at 0) means no final value.
+
+**Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value...'), stem_md = 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value of $y(t)$ is
+', solution_md = '**Idea:** Final value $= \lim_{s\to0} sY(s)$ (valid: the poles of $sY$ are in the left half).
+
+**Steps:** $\dfrac{10}{100\sqrt2} = $ **$\dfrac{1}{10\sqrt2}$**.
+
+**Trap:** Always check the poles first; a pole in the right half or on the $j\omega$ axis (other than one at 0) means no final value.
+
+**Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{10\sqrt2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$10\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{100\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$100\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of...', 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of the system is
+', '**Idea:** $H(s) = \dfrac{2}{s+3}$.
+
+**Steps:** $h(t) = $ **$2e^{-3t}u(t)$**.
+
+**Trap:** Option D drops $u(t)$, so it is not causal.
+
+**Also remember:** first-order: time constant $= 1/3$ s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of...'), stem_md = 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of the system is
+', solution_md = '**Idea:** $H(s) = \dfrac{2}{s+3}$.
+
+**Steps:** $h(t) = $ **$2e^{-3t}u(t)$**.
+
+**Trap:** Option D drops $u(t)$, so it is not causal.
+
+**Also remember:** first-order: time constant $= 1/3$ s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3e^{-2t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{1}{3}e^{-2t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2e^{-3t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2e^{-3t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to', 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to
+', '**Idea:** $X = Y/H$.
+
+**Steps:** $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$, so $X = \dfrac{1}{s+2}$: **$e^{-2t}u(t)$**.
+
+**Trap:** None; just remember $te^{-at} \leftrightarrow 1/(s+a)^2$.
+
+**Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to'), stem_md = 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to
+', solution_md = '**Idea:** $X = Y/H$.
+
+**Steps:** $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$, so $X = \dfrac{1}{s+2}$: **$e^{-2t}u(t)$**.
+
+**Trap:** None; just remember $te^{-at} \leftrightarrow 1/(s+a)^2$.
+
+**Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\tfrac12 e^{-2t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{-2t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is', 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is
+', '**Idea:** The final value theorem works only if all poles of $sF(s)$ are in the left half plane.
+
+**Steps:** $f(t) = \sin\omega t$ (poles at $\pm j\omega$) keeps oscillating, so it has no final value: **none of the above**.
+
+**Trap:** Blindly applying $\lim_{s\to0} sF(s) = 0$ gives "zero", which is wrong.
+
+**Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is'), stem_md = 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is
+', solution_md = '**Idea:** The final value theorem works only if all poles of $sF(s)$ are in the left half plane.
+
+**Steps:** $f(t) = \sin\omega t$ (poles at $\pm j\omega$) keeps oscillating, so it has no final value: **none of the above**.
+
+**Trap:** Blindly applying $\lim_{s\to0} sF(s) = 0$ gives "zero", which is wrong.
+
+**Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'one', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '22'), ('AEPHE-2024', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to', 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to
+', '**Idea:** $f(0^+) = \lim_{s\to\infty} sF(s)$.
+
+**Steps:** $\lim \dfrac{5}{s^2+3s+2} = $ **0**.
+
+**Trap:** 5/2 is the **final** value ($s \to 0$).
+
+**Also remember:** a denominator two degrees higher than the numerator always gives $f(0^+) = 0$.
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to'), stem_md = 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to
+', solution_md = '**Idea:** $f(0^+) = \lim_{s\to\infty} sF(s)$.
+
+**Steps:** $\lim \dfrac{5}{s^2+3s+2} = $ **0**.
+
+**Trap:** 5/2 is the **final** value ($s \to 0$).
+
+**Also remember:** a denominator two degrees higher than the numerator always gives $f(0^+) = 0$.
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '34', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22', '34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5/2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5/3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is', 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
+', '**Idea:** Check poles before using the final value theorem.
+
+**Steps:** Pole at $s = +1$ (right half): $y(t) = e^t - 1$ grows without limit: **unbounded**.
+
+**Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
+
+**Also remember:** GATE EC 2007 asked this exact question.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is'), stem_md = 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
+', solution_md = '**Idea:** Check poles before using the final value theorem.
+
+**Steps:** Pole at $s = +1$ (right half): $y(t) = e^t - 1$ grows without limit: **unbounded**.
+
+**Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
+
+**Also remember:** GATE EC 2007 asked this exact question.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unbounded', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-100';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '100')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+', '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
+
+**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+
+**Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+
+**Also remember:** a delay changes phase only, never the magnitude.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-100', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is'), stem_md = '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+', solution_md = '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
+
+**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+
+**Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+
+**Also remember:** a delay changes phase only, never the magnitude.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '100', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{e^{s}}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{e^{-s}}{s}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'lti-system-response-laplace-52';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is', 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
+', '**Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
+
+**Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
+
+**Trap:** Option A is the step response itself.
+
+**Also remember:** step response = integral of impulse response.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is'), stem_md = 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
+', solution_md = '**Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
+
+**Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
+
+**Trap:** Option A is the step response itself.
+
+**Also remember:** step response = integral of impulse response.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\tfrac14(1 - e^{-4t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{-4t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-e^{-4t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4e^{-4t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('lti-system-response-laplace-52');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'laplace-transform-incl-final-value-theorem-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is', 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
+', '**Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+**Steps:** $\lim \dfrac{s^2+2s}{s^2+2s-2} = $ **1**.
+
+**Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
+
+**Also remember:** $-1 = X(0)$ is not an initial value.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is'), stem_md = 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
+', solution_md = '**Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+**Steps:** $\lim \dfrac{s^2+2s}{s^2+2s-2} = $ **1**.
+
+**Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
+
+**Also remember:** $-1 = X(0)$ is not an initial value.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('laplace-transform-incl-final-value-theorem-58');
 END $ppimport$;
 
 -- mock tests

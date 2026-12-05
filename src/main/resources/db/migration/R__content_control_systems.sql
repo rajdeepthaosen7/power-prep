@@ -2,15 +2,19 @@
 -- Repeatable migration: upserts chapters, topics, notes, figures and questions by natural keys.
 
 -- sources
-INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2021', 'ESE', 'ESE', 2021, 'UPSC ESE Prelims 2021, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2022', 'ESE', 'ESE', 2022, 'UPSC ESE Prelims 2022, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2023', 'ESE', 'ESE', 2023, 'UPSC ESE Prelims 2023, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ESE', 2026, 'UPSC ESE Prelims 2026, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1992', 'GATE', 'GATE', 1992, 'GATE EE 1992') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
@@ -21,10 +25,14 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
 
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), 'Control basics, block diagrams and signal flow graphs', 'control-basics', 1, 'Open and closed loop; the Laplace toolkit; transfer function, poles, zeros, order and type; block diagram reduction; signal flow graphs and Mason''s gain formula; effects of feedback and sensitivity; mechanical, liquid-level and electrical analogies.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -5042,6 +5050,888 @@ BEGIN
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-analogous-systems');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is', 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is
+', '**Idea:** First-order step response: $1 - e^{-t/\tau}$; 98 % needs $t \approx 4\tau$.
+
+**Steps:** $\tau = 1$ s, so **4 s**. The gain 2 changes the final value, not the time.
+
+**Trap:** Picking 2 s because of the gain.
+
+**Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is'), stem_md = 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is
+', solution_md = '**Idea:** First-order step response: $1 - e^{-t/\tau}$; 98 % needs $t \approx 4\tau$.
+
+**Steps:** $\tau = 1$ s, so **4 s**. The gain 2 changes the final value, not the time.
+
+**Trap:** Picking 2 s because of the gain.
+
+**Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$...', 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$ having a magnitude of 10 and a duration of one second, is
+', '**Idea:** Steady state means $t \to \infty$.
+
+**Steps:** The pulse is $10u(t) - 10u(t-1)$; after 1 s the input is zero and the stable system settles to zero output. Error $\to$ **0**.
+
+**Trap:** Multiplying 0.1 by 10 gives 1, the error a step of 10 would leave.
+
+**Also remember:** steady-state error depends on what the input does at $t\to\infty$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$...'), stem_md = 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$ having a magnitude of 10 and a duration of one second, is
+', solution_md = '**Idea:** Steady state means $t \to \infty$.
+
+**Steps:** The pulse is $10u(t) - 10u(t-1)$; after 1 s the input is zero and the stable system settles to zero output. Error $\to$ **0**.
+
+**Trap:** Multiplying 0.1 by 10 gives 1, the error a step of 10 would leave.
+
+**Also remember:** steady-state error depends on what the input does at $t\to\infty$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is', 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is
+', '**Idea:** For unity feedback, $e_{ss} = 1 - T(0)$ for a unit step.
+
+**Steps:** $T(0) = 4/4 = 1$, so $e_{ss} = $ **0**.
+
+**Trap:** The low damping (0.1) affects overshoot, not steady state.
+
+**Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
+', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2014-s2-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is'), stem_md = 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is
+', solution_md = '**Idea:** For unity feedback, $e_{ss} = 1 - T(0)$ for a unit step.
+
+**Steps:** $T(0) = 4/4 = 1$, so $e_{ss} = $ **0**.
+
+**Trap:** The low damping (0.1) affects overshoot, not steady state.
+
+**Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-s2-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a0, b0,...', 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a>0, b>0, K>0)$, the steady state error will be
+', '**Idea:** $E(s) = R(s)[1 - T(s)]$, then final value.
+
+**Steps:** $1 - T = \dfrac{s^2 + (a-K)s}{s^2+as+b}$. With $R = 1/s^2$: $e_{ss} = \lim_{s\to0} s\cdot\dfrac{1}{s^2}\cdot\dfrac{s(s+a-K)}{s^2+as+b} = $ **$\dfrac{a-K}{b}$**.
+
+**Trap:** The zero ($Ks$) reduces the ramp error.
+
+**Also remember:** ramp error $= 1/K_v$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-s2-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a0, b0,...'), stem_md = 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a>0, b>0, K>0)$, the steady state error will be
+', solution_md = '**Idea:** $E(s) = R(s)[1 - T(s)]$, then final value.
+
+**Steps:** $1 - T = \dfrac{s^2 + (a-K)s}{s^2+as+b}$. With $R = 1/s^2$: $e_{ss} = \lim_{s\to0} s\cdot\dfrac{1}{s^2}\cdot\dfrac{s(s+a-K)}{s^2+as+b} = $ **$\dfrac{a-K}{b}$**.
+
+**Trap:** The zero ($Ks$) reduces the ramp error.
+
+**Also remember:** ramp error $= 1/K_v$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{a}{b}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{a+K}{b}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{a-K}{b}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a...', 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a unit-step input is (up to 2 decimal places)
+', '**Idea:** Type 0: $e_{ss} = \dfrac{1}{1+K_p}$, $K_p = G(0)$.
+
+**Steps:** $K_p = 1/2$, $e_{ss} = 1/1.5 = $ **0.67**.
+
+**Trap:** 0.5 is $K_p$ itself.
+
+**Also remember:** type 0 gives finite step error, infinite ramp error.
+', 'READY', 'NAT', 0.65, 0.68, 1, 'UNVERIFIED', 'gate-2018-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a...'), stem_md = 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a unit-step input is (up to 2 decimal places)
+', solution_md = '**Idea:** Type 0: $e_{ss} = \dfrac{1}{1+K_p}$, $K_p = G(0)$.
+
+**Steps:** $K_p = 1/2$, $e_{ss} = 1/1.5 = $ **0.67**.
+
+**Trap:** 0.5 is $K_p$ itself.
+
+**Also remember:** type 0 gives finite step error, infinite ramp error.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.65, nat_max = 0.68, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.67', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Match the transfer functions of the second-order systems with the nature of the systems. P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R:...', 'Match the transfer functions of the second-order systems with the nature of the systems.
+
+P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R: $\dfrac{35}{s^2+18s+35}$
+
+I: Overdamped; II: Critically damped; III: Underdamped
+', '**Idea:** Compare $2\zeta\omega_n$ with $2\omega_n$, i.e. check if $(\text{s-coefficient})^2$ is less, equal or more than $4\times$constant.
+
+**Steps:** P: $25 < 60$, underdamped. Q: $100 = 100$, critical. R: $324 > 140$, overdamped. So **P-III, Q-II, R-I**.
+
+**Trap:** None; the discriminant test is fastest.
+
+**Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Match the transfer functions of the second-order systems with the nature of the systems. P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R:...'), stem_md = 'Match the transfer functions of the second-order systems with the nature of the systems.
+
+P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R: $\dfrac{35}{s^2+18s+35}$
+
+I: Overdamped; II: Critically damped; III: Underdamped
+', solution_md = '**Idea:** Compare $2\zeta\omega_n$ with $2\omega_n$, i.e. check if $(\text{s-coefficient})^2$ is less, equal or more than $4\times$constant.
+
+**Steps:** P: $25 < 60$, underdamped. Q: $100 = 100$, critical. R: $324 > 140$, overdamped. So **P-III, Q-II, R-I**.
+
+**Trap:** None; the discriminant test is fastest.
+
+**Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'P-I, Q-II, R-III', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P-II, Q-I, R-III', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'P-III, Q-II, R-I', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-III, Q-I, R-II', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the standard second-order system $\dfrac{\omegan^2}{s^2+2\zeta\omegan s+\omegan^2}$ whose poles have negative real parts. $\theta$ is the angle...', 'Consider the standard second-order system $\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ whose poles have negative real parts. $\theta$ is the angle that a pole makes with the negative real axis. System 1: $\omega_n = 3$ rad/s and $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s and $\theta = 70^\circ$. Which one of the following statements is correct?
+', '**Idea:** $T_s = 4/(\zeta\omega_n)$ and $\zeta\omega_n = \omega_n\cos\theta$ (real part of the pole).
+
+**Steps:** System 1: $3\cos60^\circ = 1.5$; System 2: $\cos70^\circ = 0.34$. Smaller real part, slower decay: **System 2 settles later**.
+
+**Trap:** Comparing angles alone.
+
+**Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the standard second-order system $\dfrac{\omegan^2}{s^2+2\zeta\omegan s+\omegan^2}$ whose poles have negative real parts. $\theta$ is the angle...'), stem_md = 'Consider the standard second-order system $\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ whose poles have negative real parts. $\theta$ is the angle that a pole makes with the negative real axis. System 1: $\omega_n = 3$ rad/s and $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s and $\theta = 70^\circ$. Which one of the following statements is correct?
+', solution_md = '**Idea:** $T_s = 4/(\zeta\omega_n)$ and $\zeta\omega_n = \omega_n\cos\theta$ (real part of the pole).
+
+**Steps:** System 1: $3\cos60^\circ = 1.5$; System 2: $\cos70^\circ = 0.34$. Smaller real part, slower decay: **System 2 settles later**.
+
+**Trap:** Comparing angles alone.
+
+**Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Settling time of System 1 is more than that of System 2.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Settling time of System 2 is more than that of System 1.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Settling times of both the systems are the same.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Settling time cannot be computed from the given information.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dominant-pole-approximation-357';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is...', 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is a first-order pole-only approximation such that the steady-state values of the unit step responses of the original and the approximated systems are the same?
+', '**Idea:** Keep the slow (dominant) pole at −1 and keep the same DC gain.
+
+**Steps:** DC gain $= 1\times40/20 = 2$. So **$\dfrac{2}{s+1}$**.
+
+**Trap:** $\dfrac{1}{s+1}$ drops the gain of the fast part.
+
+**Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is...'), stem_md = 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is a first-order pole-only approximation such that the steady-state values of the unit step responses of the original and the approximated systems are the same?
+', solution_md = '**Idea:** Keep the slow (dominant) pole at −1 and keep the same DC gain.
+
+**Steps:** DC gain $= 1\times40/20 = 2$. So **$\dfrac{2}{s+1}$**.
+
+**Trap:** $\dfrac{1}{s+1}$ drops the gain of the fast part.
+
+**Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{s+1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{2}{s+1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{s+20}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2}{s+20}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dominant-pole-approximation-357');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The...', 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The closest value of the time-constant, in sec, of the system is
+', '**Idea:** $y = 3(1 - e^{-t/\tau})$; find $t$ where $y = 0.632\times3 = 1.9$.
+
+**Steps:** Check $\tau = 2$: at 1.6 s, $3(1-e^{-0.8}) = 1.65$ ✓; at 0.6 s, $3(1-e^{-0.3}) = 0.78$ ✓. **2 s**.
+
+**Trap:** The data start at 0.6 s, not 0.
+
+**Also remember:** 63.2 % at one time constant.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The...'), stem_md = 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The closest value of the time-constant, in sec, of the system is
+', solution_md = '**Idea:** $y = 3(1 - e^{-t/\tau})$; find $t$ where $y = 0.632\times3 = 1.9$.
+
+**Steps:** Check $\tau = 2$: at 1.6 s, $3(1-e^{-0.8}) = 1.65$ ✓; at 0.6 s, $3(1-e^{-0.3}) = 0.78$ ✓. **2 s**.
+
+**Trap:** The data start at 0.6 s, not 0.
+
+**Also remember:** 63.2 % at one time constant.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'first-order-system-time-constant-80';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling...', 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling time is the time to reach 0.98 of the final value. The rise time $T_r$, settling time $T_s$ and time constant $T_c$, in seconds, are
+', '**Idea:** First order with $\tau = 1/100$ s.
+
+**Steps:** $T_r = 2.2\tau = 0.022$, $T_s = 4\tau = 0.04$, $T_c = 0.01$: **option A**.
+
+**Trap:** Mixing up $\tau$ with the pole value 100.
+
+**Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling...'), stem_md = 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling time is the time to reach 0.98 of the final value. The rise time $T_r$, settling time $T_s$ and time constant $T_c$, in seconds, are
+', solution_md = '**Idea:** First order with $\tau = 1/100$ s.
+
+**Steps:** $T_r = 2.2\tau = 0.022$, $T_s = 4\tau = 0.04$, $T_c = 0.01$: **option A**.
+
+**Trap:** Mixing up $\tau$ with the pole value 100.
+
+**Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$T_r = 0.022$, $T_s = 0.04$, $T_c = 0.01$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$T_r = 0.22$, $T_s = 0.404$, $T_c = 0.01$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$T_r = 2.2$, $T_s = 4.04$, $T_c = 1.01$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$T_r = 22$, $T_s = 40.4$, $T_c = 10.1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('first-order-system-time-constant-80');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is', 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is
+', '**Idea:** Partial fractions of $\dfrac{2(s-1)}{s(s+1)(s+2)}$.
+
+**Steps:** At $s=0$: $-1$. At $s=-1$: $\frac{2(-2)}{(-1)(1)} = 4$. At $s=-2$: $\frac{2(-3)}{(-2)(-1)} = -3$. So **$-3e^{-2t} + 4e^{-t} - 1$**.
+
+**Trap:** Quick check: the final value $T(0) = -1$ (a negative step); only option A ends at −1.
+
+**Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is'), stem_md = 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is
+', solution_md = '**Idea:** Partial fractions of $\dfrac{2(s-1)}{s(s+1)(s+2)}$.
+
+**Steps:** At $s=0$: $-1$. At $s=-1$: $\frac{2(-2)}{(-1)(1)} = 4$. At $s=-2$: $\frac{2(-3)}{(-2)(-1)} = -3$. So **$-3e^{-2t} + 4e^{-t} - 1$**.
+
+**Trap:** Quick check: the final value $T(0) = -1$ (a negative step); only option A ends at −1.
+
+**Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-3e^{-2t} + 4e^{-t} - 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-3e^{-2t} - 4e^{-t} + 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for', 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for
+', '**Idea:** Each integrator in $G(s)$ removes the error for one more input order.
+
+**Steps:** Type 1: zero error for step, finite for ramp. Answer: **step input, type 1**.
+
+**Trap:** Type 1 with ramp gives a finite (non-zero) error.
+
+**Also remember:** type 2: zero error for step and ramp, finite for parabola.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for'), stem_md = 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for
+', solution_md = '**Idea:** Each integrator in $G(s)$ removes the error for one more input order.
+
+**Steps:** Type 1: zero error for step, finite for ramp. Answer: **step input, type 1**.
+
+**Trap:** Type 1 with ramp gives a finite (non-zero) error.
+
+**Also remember:** type 2: zero error for step and ramp, finite for parabola.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'step input and type-1 $G(s)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ramp input and type-1 $G(s)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'step input and type-0 $G(s)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ramp input and type-0 $G(s)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is', 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
+', '**Idea:** In steady state all derivatives are zero.
+
+**Steps:** $5x = 12 \Rightarrow x = $ **2.4**.
+
+**Trap:** No need to solve the full equation.
+
+**Also remember:** the system is stable (roots −1, −5), so a steady state exists.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is'), stem_md = 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
+', solution_md = '**Idea:** In steady state all derivatives are zero.
+
+**Steps:** $5x = 12 \Rightarrow x = $ **2.4**.
+
+**Trap:** No need to solve the full equation.
+
+**Also remember:** the system is stable (roots −1, −5), so a steady state exists.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = 6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x = 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x = 2.4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = -2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-196';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Introduction of integral action in the forward path of a unity feedback system results in a', 'Introduction of integral action in the forward path of a unity feedback system results in a
+', '**Idea:** An integrator raises the system type by one.
+
+**Steps:** Type rises, so the step error becomes zero: **no steady state error** (for the step input).
+
+**Trap:** Integral action **reduces** stability margin and slows the response.
+
+**Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Introduction of integral action in the forward path of a unity feedback system results in a'), stem_md = 'Introduction of integral action in the forward path of a unity feedback system results in a
+', solution_md = '**Idea:** An integrator raises the system type by one.
+
+**Steps:** Type rises, so the step error becomes zero: **no steady state error** (for the step input).
+
+**Trap:** Integral action **reduces** stability margin and slows the response.
+
+**Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'marginally stable system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'system with no steady state error', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'system with increased stability margin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'system with better speed of response', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-196');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'transfer-function-basics-type-order-81';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose...', 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose transfer function is $e^{-s}$ and then applied to the system, the modified output of the system would be
+', '**Idea:** $e^{-s}$ is a 1-second delay, and an LTI system turns a delayed input into an equally delayed output.
+
+**Steps:** Output: **$c(t-1)u(t-1)$**.
+
+**Trap:** Option D just cuts $c(t)$ before 1 s; it does not shift it.
+
+**Also remember:** time invariance = shifting the input shifts the output by the same amount.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose...'), stem_md = 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose transfer function is $e^{-s}$ and then applied to the system, the modified output of the system would be
+', solution_md = '**Idea:** $e^{-s}$ is a 1-second delay, and an LTI system turns a delayed input into an equally delayed output.
+
+**Steps:** Output: **$c(t-1)u(t-1)$**.
+
+**Trap:** Option D just cuts $c(t)$ before 1 s; it does not shift it.
+
+**Also remember:** time invariance = shifting the input shifts the output by the same amount.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{c(t)}{1+e^{t}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{c(t)}{1+e^{-t}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$c(t-1)\,u(t-1)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$c(t)\,u(t-1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('transfer-function-basics-type-order-81');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The...', 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
+', '**Idea:** Overshoot only when $\zeta < 1$.
+
+**Steps:** $\omega_n = 7$, $2\zeta\omega_n = 16 \Rightarrow \zeta = 1.14 > 1$: overdamped, overshoot **zero**.
+
+**Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
+
+**Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The...'), stem_md = 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
+', solution_md = '**Idea:** Overshoot only when $\zeta < 1$.
+
+**Steps:** $\omega_n = 7$, $2\zeta\omega_n = 16 \Rightarrow \zeta = 1.14 > 1$: overdamped, overshoot **zero**.
+
+**Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
+
+**Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '48', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '16 %', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9 %', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-64';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '64')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If a ramp input is applied to a Type-2 system, the steady-state error is', 'If a ramp input is applied to a Type-2 system, the steady-state error is
+', '**Idea:** Type 2 has $K_v = \infty$.
+
+**Steps:** $e_{ss} = 1/K_v = $ **0**.
+
+**Trap:** Type 1 would give a constant.
+
+**Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-64', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a ramp input is applied to a Type-2 system, the steady-state error is'), stem_md = 'If a ramp input is applied to a Type-2 system, the steady-state error is
+', solution_md = '**Idea:** Type 2 has $K_v = \infty$.
+
+**Steps:** $e_{ss} = 1/K_v = $ **0**.
+
+**Trap:** Type 1 would give a constant.
+
+**Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a positive constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a negative constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'positive infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'second-order-system-damping-overshoot-79';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-65';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '65')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?', 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
+', '**Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
+
+**Steps:** $\omega_n = 11$, $\zeta = 13.2/22 = 0.6$ (underdamped). $T_s = 4/6.6 = $ **0.6 s**.
+
+**Trap:** $\zeta\omega_n = 6.6$ is half the $s$-coefficient.
+
+**Also remember:** 2 % band uses 4; 5 % band uses 3.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-65', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?'), stem_md = 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
+', solution_md = '**Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
+
+**Steps:** $\omega_n = 11$, $\zeta = 13.2/22 = 0.6$ (underdamped). $T_s = 4/6.6 = $ **0.6 s**.
+
+**Trap:** $\zeta\omega_n = 6.6$ is half the $s$-coefficient.
+
+**Also remember:** 2 % band uses 4; 5 % band uses 3.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Overdamped, settling time 11 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Underdamped, settling time 0.6 s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Critically damped, settling time 1.1 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Undamped, settling time infinite', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('second-order-system-damping-overshoot-79');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'steady-state-error-error-constants-312';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-100';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '100')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is', 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is
+', '**Idea:** $K_v = \lim_{s\to0} sG(s)$.
+
+**Steps:** Finite non-zero $K_v$ needs exactly one pole at the origin: **Type 1**.
+
+**Trap:** Type 0 gives $K_v = 0$, Type 2 gives $K_v = \infty$.
+
+**Also remember:** same rule: finite $K_p$ means type 0, finite $K_a$ means type 2.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-100', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is'), stem_md = 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is
+', solution_md = '**Idea:** $K_v = \lim_{s\to0} sG(s)$.
+
+**Steps:** Finite non-zero $K_v$ needs exactly one pole at the origin: **Type 1**.
+
+**Trap:** Type 0 gives $K_v = 0$, Type 2 gives $K_v = \infty$.
+
+**Also remember:** same rule: finite $K_p$ means type 0, finite $K_a$ means type 2.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Type 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Type 1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Type 2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Type 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('steady-state-error-error-constants-312');
 END $ppimport$;
 
 -- mock tests

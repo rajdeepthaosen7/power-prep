@@ -1,0 +1,601 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2010-11
+  topic: first-order-system-time-constant-80
+  sources:
+  - code: GATE-2010
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is
+  options:
+  - label: A
+    md: 1 s
+  - label: B
+    md: 2 s
+  - label: C
+    md: 4 s
+    correct: true
+  - label: D
+    md: 8 s
+  solution: |
+    **Idea:** First-order step response: $1 - e^{-t/\tau}$; 98 % needs $t \approx 4\tau$.
+
+    **Steps:** $\tau = 1$ s, so **4 s**. The gain 2 changes the final value, not the time.
+
+    **Trap:** Picking 2 s because of the gain.
+
+    **Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
+- key: gate-2011-9
+  topic: steady-state-error-196
+  sources:
+  - code: GATE-2011
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$ having a magnitude of 10 and a duration of one second, is
+  options:
+  - label: A
+    md: '0'
+    correct: true
+  - label: B
+    md: '0.1'
+  - label: C
+    md: '1'
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** Steady state means $t \to \infty$.
+
+    **Steps:** The pulse is $10u(t) - 10u(t-1)$; after 1 s the input is zero and the stable system settles to zero output. Error $\to$ **0**.
+
+    **Trap:** Multiplying 0.1 by 10 gives 1, the error a step of 10 would leave.
+
+    **Also remember:** steady-state error depends on what the input does at $t\to\infty$.
+- key: gate-2014-s2-17
+  topic: steady-state-error-196
+  sources:
+  - code: GATE-2014
+    q: S2-Q17
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is
+  nat:
+    min: 0
+    max: 0
+  options:
+  - label: A
+    md: '0'
+    correct: true
+  - label: B
+    md: '0.1'
+  - label: C
+    md: '0.5'
+  - label: D
+    md: '1'
+  solution: |
+    **Idea:** For unity feedback, $e_{ss} = 1 - T(0)$ for a unit step.
+
+    **Steps:** $T(0) = 4/4 = 1$, so $e_{ss} = $ **0**.
+
+    **Trap:** The low damping (0.1) affects overshoot, not steady state.
+
+    **Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
+- key: gate-2017-s2-6
+  topic: steady-state-error-196
+  sources:
+  - code: GATE-2017_2
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a>0, b>0, K>0)$, the steady state error will be
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: $\dfrac{a}{b}$
+  - label: C
+    md: $\dfrac{a+K}{b}$
+  - label: D
+    md: $\dfrac{a-K}{b}$
+    correct: true
+  solution: |
+    **Idea:** $E(s) = R(s)[1 - T(s)]$, then final value.
+
+    **Steps:** $1 - T = \dfrac{s^2 + (a-K)s}{s^2+as+b}$. With $R = 1/s^2$: $e_{ss} = \lim_{s\to0} s\cdot\dfrac{1}{s^2}\cdot\dfrac{s(s+a-K)}{s^2+as+b} = $ **$\dfrac{a-K}{b}$**.
+
+    **Trap:** The zero ($Ks$) reduces the ramp error.
+
+    **Also remember:** ramp error $= 1/K_v$.
+- key: gate-2018-25
+  topic: steady-state-error-error-constants-312
+  sources:
+  - code: GATE-2018
+    q: '25'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a unit-step input is (up to 2 decimal places)
+  nat:
+    min: 0.65
+    max: 0.68
+  options:
+  - label: A
+    md: '0.33'
+  - label: B
+    md: '0.50'
+  - label: C
+    md: '0.67'
+    correct: true
+  - label: D
+    md: '1.00'
+  solution: |
+    **Idea:** Type 0: $e_{ss} = \dfrac{1}{1+K_p}$, $K_p = G(0)$.
+
+    **Steps:** $K_p = 1/2$, $e_{ss} = 1/1.5 = $ **0.67**.
+
+    **Trap:** 0.5 is $K_p$ itself.
+
+    **Also remember:** type 0 gives finite step error, infinite ramp error.
+- key: gate-2018-9
+  topic: second-order-system-damping-overshoot-79
+  sources:
+  - code: GATE-2018
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the transfer functions of the second-order systems with the nature of the systems.
+
+    P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R: $\dfrac{35}{s^2+18s+35}$
+
+    I: Overdamped; II: Critically damped; III: Underdamped
+  options:
+  - label: A
+    md: P-I, Q-II, R-III
+  - label: B
+    md: P-II, Q-I, R-III
+  - label: C
+    md: P-III, Q-II, R-I
+    correct: true
+  - label: D
+    md: P-III, Q-I, R-II
+  solution: |
+    **Idea:** Compare $2\zeta\omega_n$ with $2\omega_n$, i.e. check if $(\text{s-coefficient})^2$ is less, equal or more than $4\times$constant.
+
+    **Steps:** P: $25 < 60$, underdamped. Q: $100 = 100$, critical. R: $324 > 140$, overdamped. So **P-III, Q-II, R-I**.
+
+    **Trap:** None; the discriminant test is fastest.
+
+    **Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
+- key: gate-2024-21
+  topic: second-order-system-damping-overshoot-79
+  sources:
+  - code: GATE-2024
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the standard second-order system $\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ whose poles have negative real parts. $\theta$ is the angle that a pole makes with the negative real axis. System 1: $\omega_n = 3$ rad/s and $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s and $\theta = 70^\circ$. Which one of the following statements is correct?
+  options:
+  - label: A
+    md: Settling time of System 1 is more than that of System 2.
+  - label: B
+    md: Settling time of System 2 is more than that of System 1.
+    correct: true
+  - label: C
+    md: Settling times of both the systems are the same.
+  - label: D
+    md: Settling time cannot be computed from the given information.
+  solution: |
+    **Idea:** $T_s = 4/(\zeta\omega_n)$ and $\zeta\omega_n = \omega_n\cos\theta$ (real part of the pole).
+
+    **Steps:** System 1: $3\cos60^\circ = 1.5$; System 2: $\cos70^\circ = 0.34$. Smaller real part, slower decay: **System 2 settles later**.
+
+    **Trap:** Comparing angles alone.
+
+    **Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
+- key: gate-2024-22
+  topic: dominant-pole-approximation-357
+  sources:
+  - code: GATE-2024
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is a first-order pole-only approximation such that the steady-state values of the unit step responses of the original and the approximated systems are the same?
+  options:
+  - label: A
+    md: $\dfrac{1}{s+1}$
+  - label: B
+    md: $\dfrac{2}{s+1}$
+    correct: true
+  - label: C
+    md: $\dfrac{1}{s+20}$
+  - label: D
+    md: $\dfrac{2}{s+20}$
+  solution: |
+    **Idea:** Keep the slow (dominant) pole at −1 and keep the same DC gain.
+
+    **Steps:** DC gain $= 1\times40/20 = 2$. So **$\dfrac{2}{s+1}$**.
+
+    **Trap:** $\dfrac{1}{s+1}$ drops the gain of the fast part.
+
+    **Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
+- key: gate-2025-22
+  topic: first-order-system-time-constant-80
+  sources:
+  - code: GATE-2025
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The closest value of the time-constant, in sec, of the system is
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '2'
+    correct: true
+  - label: C
+    md: '3'
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** $y = 3(1 - e^{-t/\tau})$; find $t$ where $y = 0.632\times3 = 1.9$.
+
+    **Steps:** Check $\tau = 2$: at 1.6 s, $3(1-e^{-0.8}) = 1.65$ ✓; at 0.6 s, $3(1-e^{-0.3}) = 0.78$ ✓. **2 s**.
+
+    **Trap:** The data start at 0.6 s, not 0.
+
+    **Also remember:** 63.2 % at one time constant.
+- key: gate-2026-13
+  topic: first-order-system-time-constant-80
+  sources:
+  - code: GATE-2026
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling time is the time to reach 0.98 of the final value. The rise time $T_r$, settling time $T_s$ and time constant $T_c$, in seconds, are
+  options:
+  - label: A
+    md: $T_r = 0.022$, $T_s = 0.04$, $T_c = 0.01$
+    correct: true
+  - label: B
+    md: $T_r = 0.22$, $T_s = 0.404$, $T_c = 0.01$
+  - label: C
+    md: $T_r = 2.2$, $T_s = 4.04$, $T_c = 1.01$
+  - label: D
+    md: $T_r = 22$, $T_s = 40.4$, $T_c = 10.1$
+  solution: |
+    **Idea:** First order with $\tau = 1/100$ s.
+
+    **Steps:** $T_r = 2.2\tau = 0.022$, $T_s = 4\tau = 0.04$, $T_c = 0.01$: **option A**.
+
+    **Trap:** Mixing up $\tau$ with the pole value 100.
+
+    **Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
+- key: gate-1995-1-2
+  topic: transfer-function-basics-type-order-81
+  sources:
+  - code: GATE-1995
+    q: '1.2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is
+  options:
+  - label: A
+    md: $-3e^{-2t} + 4e^{-t} - 1$
+    correct: true
+  - label: B
+    md: $-3e^{-2t} - 4e^{-t} + 1$
+  - label: C
+    md: zero
+  - label: D
+    md: infinity
+  solution: |
+    **Idea:** Partial fractions of $\dfrac{2(s-1)}{s(s+1)(s+2)}$.
+
+    **Steps:** At $s=0$: $-1$. At $s=-1$: $\frac{2(-2)}{(-1)(1)} = 4$. At $s=-2$: $\frac{2(-3)}{(-2)(-1)} = -3$. So **$-3e^{-2t} + 4e^{-t} - 1$**.
+
+    **Trap:** Quick check: the final value $T(0) = -1$ (a negative step); only option A ends at −1.
+
+    **Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
+- key: gate-2000-1-24
+  topic: steady-state-error-error-constants-312
+  sources:
+  - code: GATE-2000
+    q: '1.24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for
+  options:
+  - label: A
+    md: step input and type-1 $G(s)$
+    correct: true
+  - label: B
+    md: ramp input and type-1 $G(s)$
+  - label: C
+    md: step input and type-0 $G(s)$
+  - label: D
+    md: ramp input and type-0 $G(s)$
+  solution: |
+    **Idea:** Each integrator in $G(s)$ removes the error for one more input order.
+
+    **Steps:** Type 1: zero error for step, finite for ramp. Answer: **step input, type 1**.
+
+    **Trap:** Type 1 with ramp gives a finite (non-zero) error.
+
+    **Also remember:** type 2: zero error for step and ramp, finite for parabola.
+- key: gate-2003-21
+  topic: transfer-function-basics-type-order-81
+  sources:
+  - code: GATE-2003
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
+  options:
+  - label: A
+    md: $x = 6$
+  - label: B
+    md: $x = 2$
+  - label: C
+    md: $x = 2.4$
+    correct: true
+  - label: D
+    md: $x = -2$
+  solution: |
+    **Idea:** In steady state all derivatives are zero.
+
+    **Steps:** $5x = 12 \Rightarrow x = $ **2.4**.
+
+    **Trap:** No need to solve the full equation.
+
+    **Also remember:** the system is stable (roots −1, −5), so a steady state exists.
+- key: gate-1997-1-15
+  topic: steady-state-error-196
+  sources:
+  - code: GATE-1997
+    q: '1.15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Introduction of integral action in the forward path of a unity feedback system results in a
+  options:
+  - label: A
+    md: marginally stable system
+  - label: B
+    md: system with no steady state error
+    correct: true
+  - label: C
+    md: system with increased stability margin
+  - label: D
+    md: system with better speed of response
+  solution: |
+    **Idea:** An integrator raises the system type by one.
+
+    **Steps:** Type rises, so the step error becomes zero: **no steady state error** (for the step input).
+
+    **Trap:** Integral action **reduces** stability margin and slows the response.
+
+    **Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
+- key: gate-1998-1-12
+  topic: transfer-function-basics-type-order-81
+  sources:
+  - code: GATE-1998
+    q: '1.12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose transfer function is $e^{-s}$ and then applied to the system, the modified output of the system would be
+  options:
+  - label: A
+    md: $\dfrac{c(t)}{1+e^{t}}$
+  - label: B
+    md: $\dfrac{c(t)}{1+e^{-t}}$
+  - label: C
+    md: $c(t-1)\,u(t-1)$
+    correct: true
+  - label: D
+    md: $c(t)\,u(t-1)$
+  solution: |
+    **Idea:** $e^{-s}$ is a 1-second delay, and an LTI system turns a delayed input into an equally delayed output.
+
+    **Steps:** Output: **$c(t-1)u(t-1)$**.
+
+    **Trap:** Option D just cuts $c(t)$ before 1 s; it does not shift it.
+
+    **Also remember:** time invariance = shifting the input shifts the output by the same amount.
+- key: aegcl-2023-48
+  topic: second-order-system-damping-overshoot-79
+  sources:
+  - code: AEGCL-2023
+    q: '48'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
+  options:
+  - label: A
+    md: 16 %
+  - label: B
+    md: 9 %
+  - label: C
+    md: zero
+    correct: true
+  - label: D
+    md: infinity
+  solution: |
+    **Idea:** Overshoot only when $\zeta < 1$.
+
+    **Steps:** $\omega_n = 7$, $2\zeta\omega_n = 16 \Rightarrow \zeta = 1.14 > 1$: overdamped, overshoot **zero**.
+
+    **Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
+
+    **Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
+- key: forest-2025-64
+  topic: steady-state-error-error-constants-312
+  sources:
+  - code: FOREST-2025
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If a ramp input is applied to a Type-2 system, the steady-state error is
+  options:
+  - label: A
+    md: a positive constant
+  - label: B
+    md: a negative constant
+  - label: C
+    md: zero
+    correct: true
+  - label: D
+    md: positive infinity
+  solution: |
+    **Idea:** Type 2 has $K_v = \infty$.
+
+    **Steps:** $e_{ss} = 1/K_v = $ **0**.
+
+    **Trap:** Type 1 would give a constant.
+
+    **Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
+- key: forest-2025-65
+  topic: second-order-system-damping-overshoot-79
+  sources:
+  - code: FOREST-2025
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
+  options:
+  - label: A
+    md: Overdamped, settling time 11 s
+  - label: B
+    md: Underdamped, settling time 0.6 s
+    correct: true
+  - label: C
+    md: Critically damped, settling time 1.1 s
+  - label: D
+    md: Undamped, settling time infinite
+  solution: |
+    **Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
+
+    **Steps:** $\omega_n = 11$, $\zeta = 13.2/22 = 0.6$ (underdamped). $T_s = 4/6.6 = $ **0.6 s**.
+
+    **Trap:** $\zeta\omega_n = 6.6$ is half the $s$-coefficient.
+
+    **Also remember:** 2 % band uses 4; 5 % band uses 3.
+- key: eiped-2024-100
+  topic: steady-state-error-error-constants-312
+  sources:
+  - code: EIPED-2024
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is
+  options:
+  - label: A
+    md: Type 0
+  - label: B
+    md: Type 1
+    correct: true
+  - label: C
+    md: Type 2
+  - label: D
+    md: Type 3
+  solution: |
+    **Idea:** $K_v = \lim_{s\to0} sG(s)$.
+
+    **Steps:** Finite non-zero $K_v$ needs exactly one pole at the origin: **Type 1**.
+
+    **Trap:** Type 0 gives $K_v = 0$, Type 2 gives $K_v = \infty$.
+
+    **Also remember:** same rule: finite $K_p$ means type 0, finite $K_a$ means type 2.

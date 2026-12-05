@@ -9,6 +9,9 @@ public interface MockTestRepository {
     List<TestList.Chapter> chaptersOf(String subjectSlug);
     List<TestList.Test> publishedTests(String subjectSlug);
     List<TestList.Attempt> attempts(long userId, String subjectSlug);
+    /** Crash-course mocks (code crash-*), in order, and the user's attempts at them. */
+    List<TestList.Test> crashTests();
+    List<TestList.Attempt> crashAttempts(long userId);
 
     /** A published test the user may take: a shared mock, or the user's own PYQ selection. */
     Optional<TestMeta> publishedTest(int testId, long userId);

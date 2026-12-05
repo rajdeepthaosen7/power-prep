@@ -2,8 +2,11 @@
 -- Repeatable migration: upserts chapters, topics, notes, figures and questions by natural keys.
 
 -- sources
-INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2018', 'ESE', 'ESE', 2018, 'UPSC ESE Prelims 2018, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2019', 'ESE', 'ESE', 2019, 'UPSC ESE Prelims 2019, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -14,11 +17,15 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2023', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2024', 'ESE', 'ESE', 2024, 'UPSC ESE Prelims 2024, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ESE', 2026, 'UPSC ESE Prelims 2026, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
@@ -35,6 +42,9 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), 'Magnetic circuits and transformer basics', 'magnetic-basics', 1, 'Flux, flux density and permeability; the magnetic circuit and reluctance; B-H curve and hysteresis; induced EMF and inductance; force and energy; the transformer and its EMF equation; core losses; the ideal transformer.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -9888,6 +9898,1349 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-ideal-transformer');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The dc motor which can provide zero speed regulation at full load without any controller is', 'The dc motor which can provide zero speed regulation at full load without any controller is
+', '**Idea:** Speed $N \propto (V - I_aR_a)/\phi$. Load raises $I_aR_a$ (speed falls) but in a differential compound motor the series field **weakens** the flux (speed rises).
+
+**Steps:** The two effects can cancel, so speed at full load equals no-load speed: **differential compound**.
+
+**Trap:** A shunt motor still droops a little; cumulative compound droops more.
+
+**Also remember:** differential compound motors are rarely used: at heavy load the flux can collapse and the motor runs away.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The dc motor which can provide zero speed regulation at full load without any controller is'), stem_md = 'The dc motor which can provide zero speed regulation at full load without any controller is
+', solution_md = '**Idea:** Speed $N \propto (V - I_aR_a)/\phi$. Load raises $I_aR_a$ (speed falls) but in a differential compound motor the series field **weakens** the flux (speed rises).
+
+**Steps:** The two effects can cancel, so speed at full load equals no-load speed: **differential compound**.
+
+**Trap:** A shunt motor still droops a little; cumulative compound droops more.
+
+**Also remember:** differential compound motors are rarely used: at heavy load the flux can collapse and the motor runs away.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'series', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'shunt', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cumulative compound', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'differential compound', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-starting-97';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '5'), ('AEPHE-2024', '75'), ('JEPHE-2025', '72')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A 4-point starter is used to start and control the speed of a', 'A 4-point starter is used to start and control the speed of a
+', '**Idea:** In a 3-point starter the hold-on coil is in series with the field, so a weak field current lets the arm fall back.
+
+**Steps:** The 4-point starter connects the hold-on coil directly across the supply, so field control (field weakening) does not release it: **shunt motor with field weakening**.
+
+**Trap:** Series motors use a 2-point starter.
+
+**Also remember:** starters limit the starting current ($E_b = 0$ at start).
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 4-point starter is used to start and control the speed of a'), stem_md = 'A 4-point starter is used to start and control the speed of a
+', solution_md = '**Idea:** In a 3-point starter the hold-on coil is in series with the field, so a weak field current lets the arm fall back.
+
+**Steps:** The 4-point starter connects the hold-on coil directly across the supply, so field control (field weakening) does not release it: **shunt motor with field weakening**.
+
+**Trap:** Series motors use a 2-point starter.
+
+**Also remember:** starters limit the starting current ($E_b = 0$ at start).
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '75', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '72', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5', '75', '72');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'dc shunt motor with armature resistance control', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'dc shunt motor with field weakening control', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dc series motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'dc compound motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-starting-97');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is...', 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is kept constant at rated value. The torque of the motor in N·m for an armature current of 8 A is
+', '**Idea:** $E = K\omega$ and $T = KI_a$ with the same $K$ (SI units).
+
+**Steps:** $\omega = 1400\times2\pi/60 = 146.6$ rad/s, $K = 230/146.6 = 1.569$ V·s/rad. $T = 1.569\times8 = $ **12.55 N·m**.
+
+**Trap:** Using rpm instead of rad/s.
+
+**Also remember:** shortcut $T = P/\omega = (230\times8)/146.6$.
+', 'READY', 'NAT', 12.4, 12.7, 2, 'UNVERIFIED', 'gate-2014-s3-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is...'), stem_md = 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is kept constant at rated value. The torque of the motor in N·m for an armature current of 8 A is
+', solution_md = '**Idea:** $E = K\omega$ and $T = KI_a$ with the same $K$ (SI units).
+
+**Steps:** $\omega = 1400\times2\pi/60 = 146.6$ rad/s, $K = 230/146.6 = 1.569$ V·s/rad. $T = 1.569\times8 = $ **12.55 N·m**.
+
+**Trap:** Using rpm instead of rad/s.
+
+**Also remember:** shortcut $T = P/\omega = (230\times8)/146.6$.
+', status = 'READY', answer_type = 'NAT', nat_min = 12.4, nat_max = 12.7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12.55', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15.7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '25.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A separately excited dc motor has an armature resistance $Ra = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the...', 'A separately excited dc motor has an armature resistance $R_a = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the motor produces a torque of 500 N·m at zero speed. Neglecting all mechanical losses, the no-load speed of the motor (in rad/s) for an armature voltage of 150 V is
+', '**Idea:** At zero speed $E = 0$, so $I_a = V/R_a$; then $K = T/I_a$.
+
+**Steps:** $I_a = 100/0.05 = 2000$ A, $K = 500/2000 = 0.25$. No load: $E = V$, so $\omega = 150/0.25 = $ **600 rad/s**.
+
+**Trap:** 400 rad/s uses 100 V.
+
+**Also remember:** no-load speed of a separately excited motor $\approx V/K$.
+', 'READY', 'NAT', 599, 601, 2, 'UNVERIFIED', 'gate-2018-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A separately excited dc motor has an armature resistance $Ra = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the...'), stem_md = 'A separately excited dc motor has an armature resistance $R_a = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the motor produces a torque of 500 N·m at zero speed. Neglecting all mechanical losses, the no-load speed of the motor (in rad/s) for an armature voltage of 150 V is
+', solution_md = '**Idea:** At zero speed $E = 0$, so $I_a = V/R_a$; then $K = T/I_a$.
+
+**Steps:** $I_a = 100/0.05 = 2000$ A, $K = 500/2000 = 0.25$. No load: $E = V$, so $\omega = 150/0.25 = $ **600 rad/s**.
+
+**Trap:** 400 rad/s uses 100 V.
+
+**Also remember:** no-load speed of a separately excited motor $\approx V/K$.
+', status = 'READY', answer_type = 'NAT', nat_min = 599, nat_max = 601, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '600', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '750', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current....', 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current. The armature resistance is 1.2 Ω. If the supply voltage drops by 10 % with field current unaltered, then the resultant speed of the motor in RPM is (round off to the nearest integer)
+', '**Idea:** Constant torque and constant field means the same armature current; speed $\propto E$.
+
+**Steps:** $E_1 = 400 - 15\times1.2 = 382$ V. $E_2 = 360 - 18 = 342$ V. $N_2 = 1500\times342/382 = $ **1343 rpm**.
+
+**Trap:** 1350 rpm just scales speed with supply voltage (ignores $I_aR_a$).
+
+**Also remember:** $N \propto E/\phi$.
+', 'READY', 'NAT', 1342, 1344, 2, 'UNVERIFIED', 'gate-2023-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current....'), stem_md = 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current. The armature resistance is 1.2 Ω. If the supply voltage drops by 10 % with field current unaltered, then the resultant speed of the motor in RPM is (round off to the nearest integer)
+', solution_md = '**Idea:** Constant torque and constant field means the same armature current; speed $\propto E$.
+
+**Steps:** $E_1 = 400 - 15\times1.2 = 382$ V. $E_2 = 360 - 18 = 342$ V. $N_2 = 1500\times342/382 = $ **1343 rpm**.
+
+**Trap:** 1350 rpm just scales speed with supply voltage (ignores $I_aR_a$).
+
+**Also remember:** $N \propto E/\phi$.
+', status = 'READY', answer_type = 'NAT', nat_min = 1342, nat_max = 1344, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1200', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1343', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1350', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1413', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the...', 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the same polarity of the terminal voltage. It will then
+', '**Idea:** Same terminal polarity means the shunt field current is unchanged, but the **armature current reverses** (generator gives current out).
+
+**Steps:** The series field carries armature current, so its mmf reverses: differential becomes **cumulative**. The interpoles also carry armature current, so their polarity reverses by itself, which is exactly what generator action needs. No reconnection.
+
+**Trap:** Thinking interpoles must be rewired.
+
+**Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the...'), stem_md = 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the same polarity of the terminal voltage. It will then
+', solution_md = '**Idea:** Same terminal polarity means the shunt field current is unchanged, but the **armature current reverses** (generator gives current out).
+
+**Steps:** The series field carries armature current, so its mmf reverses: differential becomes **cumulative**. The interpoles also carry armature current, so their polarity reverses by itself, which is exactly what generator action needs. No reconnection.
+
+**Trap:** Thinking interpoles must be rewired.
+
+**Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'be a cumulatively compounded generator, but the interpole coil connections are to be reversed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'be a cumulatively compounded generator without reversing the interpole coil connections', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'be a differentially compounded generator without reversing the interpole coil connections', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'be a differentially compounded generator, but the interpole coil connections are to be reversed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The compensating winding in a dc machine', 'The compensating winding in a dc machine
+', '**Idea:** Compensating winding sits in slots in the **main pole faces** and carries armature current to cancel armature reaction under the poles.
+
+**Steps:** Uncancelled armature reaction distorts the flux, raising the voltage between some commutator segments and causing **flashover**. Answer: pole shoes, to avoid flashover.
+
+**Trap:** Sparking at brushes is cured by **interpoles**.
+
+**Also remember:** used in large machines with heavy or fast-changing load.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The compensating winding in a dc machine'), stem_md = 'The compensating winding in a dc machine
+', solution_md = '**Idea:** Compensating winding sits in slots in the **main pole faces** and carries armature current to cancel armature reaction under the poles.
+
+**Steps:** Uncancelled armature reaction distorts the flux, raising the voltage between some commutator segments and causing **flashover**. Answer: pole shoes, to avoid flashover.
+
+**Trap:** Sparking at brushes is cured by **interpoles**.
+
+**Also remember:** used in large machines with heavy or fast-changing load.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'is located in armature slots for compensation of the armature reaction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'is located on commutating poles for improving the commutation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'is located on pole shoes for avoiding the flashover at the commutator surface', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'is located on pole shoes to avoid the sparking at the brushes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II). Group I: P. Field control; Q. Armature control Group II: 1....', 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II).
+
+Group I: P. Field control; Q. Armature control
+
+Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Below base torque
+', '**Idea:** $N \propto V/\phi$.
+
+**Steps:** Armature voltage control (rated flux) gives speeds **below** base speed at constant torque. Field weakening gives speeds **above** base speed at constant power. So **P-2, Q-1**.
+
+**Trap:** Weakening the field cannot reduce speed below base.
+
+**Also remember:** below base: constant torque region; above base: constant power region.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II). Group I: P. Field control; Q. Armature control Group II: 1....'), stem_md = 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II).
+
+Group I: P. Field control; Q. Armature control
+
+Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Below base torque
+', solution_md = '**Idea:** $N \propto V/\phi$.
+
+**Steps:** Armature voltage control (rated flux) gives speeds **below** base speed at constant torque. Field weakening gives speeds **above** base speed at constant power. So **P-2, Q-1**.
+
+**Trap:** Weakening the field cannot reduce speed below base.
+
+**Also remember:** below base: constant torque region; above base: constant power region.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'P-1, Q-3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P-2, Q-1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'P-2, Q-3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-1, Q-4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-emf-equation-99';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m....', 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
+', '**Idea:** $E = \dfrac{P\phi Z N}{60A}$; wave winding $A = 2$.
+
+**Steps:** $Z = 51\times20 = 1020$. $\phi = \dfrac{357\times60\times2}{4\times1020\times8500} = 1.23\times10^{-3}$ Wb $\approx$ **1.2 mWb**.
+
+**Trap:** Taking $A = P = 4$ (lap) doubles the answer.
+
+**Also remember:** lap: $A = P$; wave: $A = 2$.
+
+**Asked before:** GATE EE 1996 (1 mark), same question.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m....'), stem_md = 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
+', solution_md = '**Idea:** $E = \dfrac{P\phi Z N}{60A}$; wave winding $A = 2$.
+
+**Steps:** $Z = 51\times20 = 1020$. $\phi = \dfrac{357\times60\times2}{4\times1020\times8500} = 1.23\times10^{-3}$ Wb $\approx$ **1.2 mWb**.
+
+**Trap:** Taking $A = P = 4$ (lap) doubles the answer.
+
+**Also remember:** lap: $A = P$; wave: $A = 2$.
+
+**Asked before:** GATE EE 1996 (1 mark), same question.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.5 mWb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.2 mWb', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '14 mWb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21 mWb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-emf-equation-99');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-69';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '69')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...', 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
+', '**Idea:** Demagnetising AT per pole $= Z I_c \dfrac{\theta_m}{360}$, with $\theta_m$ in mechanical degrees and $I_c$ the conductor current.
+
+**Steps:** Wave: $I_c = 120/2 = 60$ A. $880\times60\times3/360 = $ **440 AT**.
+
+**Trap:** Using $I_a$ instead of $I_c$ doubles it.
+
+**Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-69', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...'), stem_md = 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
+', solution_md = '**Idea:** Demagnetising AT per pole $= Z I_c \dfrac{\theta_m}{360}$, with $\theta_m$ in mechanical degrees and $I_c$ the conductor current.
+
+**Steps:** Wave: $I_c = 120/2 = 60$ A. $880\times60\times3/360 = $ **440 AT**.
+
+**Trap:** Using $I_a$ instead of $I_c$ doubles it.
+
+**Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '69', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('69');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '440', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '880', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1460', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6160', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-back-emf-current-139';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
+', '**Idea:** $I_a = (V - E_b)/R_a$.
+
+**Steps:** $(220 - 200)/0.5 = $ **40 A**.
+
+**Trap:** 440 A is $V/R_a$, the current at standstill.
+
+**Also remember:** for a generator, $E = V + I_aR_a$.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is'), stem_md = 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
+', solution_md = '**Idea:** $I_a = (V - E_b)/R_a$.
+
+**Steps:** $(220 - 200)/0.5 = $ **40 A**.
+
+**Trap:** 440 A is $V/R_a$, the current at standstill.
+
+**Also remember:** for a generator, $E = V + I_aR_a$.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '44 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '400 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '440 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-back-emf-current-139');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-starting-97';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '12'), ('JMAEGCL-2023', '31'), ('FOREST-2025', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to', 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
+', '**Idea:** At start the back emf is zero, so $I_a = V/R_a$ is huge.
+
+**Steps:** Extra resistance limits this: **reduce the starting current**.
+
+**Trap:** It does not raise torque; it actually lowers the starting current and so the torque.
+
+**Also remember:** the resistance is cut out step by step as the back emf builds up.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to'), stem_md = 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
+', solution_md = '**Idea:** At start the back emf is zero, so $I_a = V/R_a$ is huge.
+
+**Steps:** Extra resistance limits this: **reduce the starting current**.
+
+**Trap:** It does not raise torque; it actually lowers the starting current and so the torque.
+
+**Also remember:** the resistance is cut out step by step as the back emf builds up.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '12', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '31', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '41', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12', '31', '41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increase the starting torque', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increase the armature flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the armature flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reduce the starting current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-starting-97');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '10'), ('JMAEGCL-2023', '32'), ('JEPHE-2025', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the field winding of a d.c. motor is opened while running, then', 'If the field winding of a d.c. motor is opened while running, then
+', '**Idea:** $N \propto 1/\phi$.
+
+**Steps:** With the field open only residual flux is left, so the speed rises very high: **dangerous overspeed**.
+
+**Trap:** The armature current actually rises sharply too.
+
+**Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the field winding of a d.c. motor is opened while running, then'), stem_md = 'If the field winding of a d.c. motor is opened while running, then
+', solution_md = '**Idea:** $N \propto 1/\phi$.
+
+**Steps:** With the field open only residual flux is left, so the speed rises very high: **dangerous overspeed**.
+
+**Trap:** The armature current actually rises sharply too.
+
+**Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
+
+**Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '10', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '32', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '60', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '32', '60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the armature current will reduce', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the speed of the motor will reduce', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the motor will attain dangerously high speed', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the motor will continue to run at constant speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called', 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
+', '**Idea:** The running motor becomes a generator and its energy is burnt in the resistor.
+
+**Steps:** That is **dynamic (rheostatic) braking**.
+
+**Trap:** Regenerative braking returns energy to the supply; plugging reverses the supply.
+
+**Also remember:** dynamic braking weakens as speed falls.
+
+*Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called'), stem_md = 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
+', solution_md = '**Idea:** The running motor becomes a generator and its energy is burnt in the resistor.
+
+**Steps:** That is **dynamic (rheostatic) braking**.
+
+**Trap:** Regenerative braking returns energy to the supply; plugging reverses the supply.
+
+**Also remember:** dynamic braking weakens as speed falls.
+
+*Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '11', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'regenerative braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'plugging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dynamic (rheostatic) braking', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'no braking is possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-75';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '75'), ('UTO-2025', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Reversing the supply connections of a running motor as a method of electric braking is called', 'Reversing the supply connections of a running motor as a method of electric braking is called
+', '**Idea:** Reversed supply makes the motor develop torque against the rotation.
+
+**Steps:** That is **plugging** (counter-current braking). It stops fastest.
+
+**Trap:** The motor must be switched off at zero speed, or it starts running backwards.
+
+**Also remember:** plugging draws a very high current; extra resistance is added.
+
+**Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-75', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Reversing the supply connections of a running motor as a method of electric braking is called'), stem_md = 'Reversing the supply connections of a running motor as a method of electric braking is called
+', solution_md = '**Idea:** Reversed supply makes the motor develop torque against the rotation.
+
+**Steps:** That is **plugging** (counter-current braking). It stops fastest.
+
+**Trap:** The motor must be switched off at zero speed, or it starts running backwards.
+
+**Also remember:** plugging draws a very high current; extra resistance is added.
+
+**Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '75', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '61', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75', '61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'regenerative braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'dynamic or rheostatic braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'plugging or counter-current braking', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'inductive braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-braking-66';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Plugging of DC motors is normally achieved by', 'Plugging of DC motors is normally achieved by
+', '**Idea:** Torque direction depends on field × armature current; reverse only one of them.
+
+**Steps:** In practice the **armature** supply is reversed (the field has high inductance and reverses slowly).
+
+**Trap:** Reversing both keeps the torque direction the same.
+
+**Also remember:** connecting a resistor across the armature is dynamic braking.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Plugging of DC motors is normally achieved by'), stem_md = 'Plugging of DC motors is normally achieved by
+', solution_md = '**Idea:** Torque direction depends on field × armature current; reverse only one of them.
+
+**Steps:** In practice the **armature** supply is reversed (the field has high inductance and reverses slowly).
+
+**Trap:** Reversing both keeps the torque direction the same.
+
+**Also remember:** connecting a resistor across the armature is dynamic braking.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reversing the field polarity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'reversing the armature polarity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reversing both the field and armature polarities', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'connecting a resistance across the armature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-braking-66');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-70';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '70')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The polarity of a d.c. generator can be reversed by', 'The polarity of a d.c. generator can be reversed by
+', '**Idea:** Generated emf direction depends on flux direction and rotation direction.
+
+**Steps:** Reverse **one** of them: reversing the **field current** reverses the polarity.
+
+**Trap:** Reversing both brings the polarity back.
+
+**Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-70', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The polarity of a d.c. generator can be reversed by'), stem_md = 'The polarity of a d.c. generator can be reversed by
+', solution_md = '**Idea:** Generated emf direction depends on flux direction and rotation direction.
+
+**Steps:** Reverse **one** of them: reversing the **field current** reverses the polarity.
+
+**Trap:** Reversing both brings the polarity back.
+
+**Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reversing the field current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increasing the field current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reversing field current as well as direction of rotation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'any of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because', 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
+', '**Idea:** Self-excitation starts from the small emf made by residual flux.
+
+**Steps:** No residual magnetism, no starting emf, so **no build-up**. Cure: flash the field from a battery.
+
+**Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
+
+**Also remember:** field resistance must be below the critical resistance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because'), stem_md = 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
+', solution_md = '**Idea:** Self-excitation starts from the small emf made by residual flux.
+
+**Steps:** No residual magnetism, no starting emf, so **no build-up**. Cure: flash the field from a battery.
+
+**Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
+
+**Also remember:** field resistance must be below the critical resistance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '31', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the field current is not sufficiently high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the armature resistance is very high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'DC supply has odd harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'there is no residual magnetism', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-winding-96';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The parts of the armature electric circuit which take active part in electromotive force generation are', 'The parts of the armature electric circuit which take active part in electromotive force generation are
+', '**Idea:** Emf is induced where conductors cut the flux.
+
+**Steps:** Only the **coil sides in the slots** lie under the poles. The overhangs only join them.
+
+**Trap:** Overhangs add resistance and leakage, not emf.
+
+**Also remember:** $e = Blv$ per conductor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parts of the armature electric circuit which take active part in electromotive force generation are'), stem_md = 'The parts of the armature electric circuit which take active part in electromotive force generation are
+', solution_md = '**Idea:** Emf is induced where conductors cut the flux.
+
+**Steps:** Only the **coil sides in the slots** lie under the poles. The overhangs only join them.
+
+**Trap:** Overhangs add resistance and leakage, not emf.
+
+**Also remember:** $e = Blv$ per conductor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the coil sides inside the slots', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the overhangs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both the coil sides inside the slots and the overhangs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the commutator segments', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-winding-96');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-71';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '71')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For which of the following applications is a d.c. motor preferred over an a.c. motor?', 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
+', '**Idea:** A DC motor''s speed is easy to vary over a wide range (armature voltage and field).
+
+**Steps:** Answer: **variable-speed** drives.
+
+**Trap:** For constant speed an induction or synchronous motor is cheaper.
+
+**Also remember:** today VFD-fed induction motors have replaced many DC drives.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-71', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which of the following applications is a d.c. motor preferred over an a.c. motor?'), stem_md = 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
+', solution_md = '**Idea:** A DC motor''s speed is easy to vary over a wide range (armature voltage and field).
+
+**Steps:** Answer: **variable-speed** drives.
+
+**Trap:** For constant speed an induction or synchronous motor is cheaper.
+
+**Also remember:** today VFD-fed induction motors have replaced many DC drives.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Low-speed operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'High-speed operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Variable-speed operation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Constant-speed operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-74';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '74'), ('JEPHE-2025', '59'), ('FOREST-2025', '29'), ('JMAEGCL-2023', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'DC series motors are used in those applications where it is desired to have', 'DC series motors are used in those applications where it is desired to have
+', '**Idea:** Series motor: $T \propto I_a^2$ (before saturation).
+
+**Steps:** Very **high starting torque**, so used for traction, cranes, hoists, car starters.
+
+**Trap:** Its speed is far from constant and it must never run at no load.
+
+**Also remember:** shunt motor = nearly constant speed (lathes, fans).
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-74', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'DC series motors are used in those applications where it is desired to have'), stem_md = 'DC series motors are used in those applications where it is desired to have
+', solution_md = '**Idea:** Series motor: $T \propto I_a^2$ (before saturation).
+
+**Steps:** Very **high starting torque**, so used for traction, cranes, hoists, car starters.
+
+**Trap:** Its speed is far from constant and it must never run at no load.
+
+**Also remember:** shunt motor = nearly constant speed (lathes, fans).
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '74', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '29', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '33', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74', '59', '29', '33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low starting torque', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'practically constant speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high no-load speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high starting torque', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '29'), ('JEPHE-2025', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The direction of rotation of a DC series motor can be reversed', 'The direction of rotation of a DC series motor can be reversed
+', '**Idea:** Reverse the current in field **or** armature, not both.
+
+**Steps:** Interchanging the supply terminals reverses both, so rotation stays the same. **Interchanging the field terminals** works.
+
+**Trap:** Option A looks natural but does nothing.
+
+**Also remember:** a series motor even runs on AC for the same reason (universal motor).
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a DC series motor can be reversed'), stem_md = 'The direction of rotation of a DC series motor can be reversed
+', solution_md = '**Idea:** Reverse the current in field **or** armature, not both.
+
+**Steps:** Interchanging the supply terminals reverses both, so rotation stays the same. **Interchanging the field terminals** works.
+
+**Trap:** Option A looks natural but does nothing.
+
+**Also remember:** a series motor even runs on AC for the same reason (universal motor).
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '61', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29', '61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'by interchanging the supply terminals', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'by interchanging the field terminals', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'either (A) or (B)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-applications-63';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be', 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be
+', '**Idea:** Field and armature currents reverse together every half cycle.
+
+**Steps:** $T \propto \phi I_a$ keeps the same sign but varies at twice supply frequency: **pulsating and unidirectional**.
+
+**Trap:** It does not average to zero.
+
+**Also remember:** this is the universal motor (mixers, drills).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be'), stem_md = 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be
+', solution_md = '**Idea:** Field and armature currents reverse together every half cycle.
+
+**Steps:** $T \propto \phi I_a$ keeps the same sign but varies at twice supply frequency: **pulsating and unidirectional**.
+
+**Trap:** It does not average to zero.
+
+**Also remember:** this is the universal motor (mixers, drills).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'of zero average', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'oscillating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'steady and unidirectional', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pulsating and unidirectional', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-applications-63');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-winding-96';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-86';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '86')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Wave winding is employed in a DC machine of', 'Wave winding is employed in a DC machine of
+', '**Idea:** Wave winding has only 2 parallel paths, so more conductors are in series per path.
+
+**Steps:** More voltage, less current per path: **low current, high voltage**.
+
+**Trap:** Lap winding ($A = P$) suits high current, low voltage.
+
+**Also remember:** lap windings need equaliser rings.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-86', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Wave winding is employed in a DC machine of'), stem_md = 'Wave winding is employed in a DC machine of
+', solution_md = '**Idea:** Wave winding has only 2 parallel paths, so more conductors are in series per path.
+
+**Steps:** More voltage, less current per path: **low current, high voltage**.
+
+**Trap:** Lap winding ($A = P$) suits high current, low voltage.
+
+**Also remember:** lap windings need equaliser rings.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high current and low voltage rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'low current and high voltage rating', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high current and high voltage rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'low current and low voltage rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-winding-96');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-generator-basics-62';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '63')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is', 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is
+', '**Idea:** As a generator feeding the mains, $E = V + I_aR_a$.
+
+**Steps:** $220 + 100\times0.2 = $ **240 V**.
+
+**Trap:** 200 V would be the motor case.
+
+**Also remember:** a machine on fixed mains becomes a generator when $E > V$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is'), stem_md = 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is
+', solution_md = '**Idea:** As a generator feeding the mains, $E = V + I_aR_a$.
+
+**Steps:** $220 + 100\times0.2 = $ **240 V**.
+
+**Trap:** 200 V would be the motor case.
+
+**Also remember:** a machine on fixed mains becomes a generator when $E > V$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '220 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '240 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '260 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-generator-basics-62');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-motor-torque-speed-98';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The torque-speed characteristic of a DC shunt motor is', 'The torque-speed characteristic of a DC shunt motor is
+', '**Idea:** Constant flux: $\omega = V/K - (R_a/K^2) T$.
+
+**Steps:** A straight line falling slightly with torque: **drooping straight line**.
+
+**Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
+
+**Also remember:** shunt motor speed regulation is about 5 to 10 %.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque-speed characteristic of a DC shunt motor is'), stem_md = 'The torque-speed characteristic of a DC shunt motor is
+', solution_md = '**Idea:** Constant flux: $\omega = V/K - (R_a/K^2) T$.
+
+**Steps:** A straight line falling slightly with torque: **drooping straight line**.
+
+**Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
+
+**Also remember:** shunt motor speed regulation is about 5 to 10 %.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a rectangular hyperbola', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a drooping straight line', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a parabola', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-motor-torque-speed-98');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-armature-reaction-61';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-65';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '65')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Interpoles are used in DC machines to', 'Interpoles are used in DC machines to
+', '**Idea:** Interpoles sit between main poles and carry armature current.
+
+**Steps:** They cancel armature reaction **in the commutating zone** and supply a small reversing emf, giving sparkless commutation.
+
+**Trap:** Armature reaction under the main poles is handled by the compensating winding.
+
+**Also remember:** interpole winding is in series with the armature.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-65', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Interpoles are used in DC machines to'), stem_md = 'Interpoles are used in DC machines to
+', solution_md = '**Idea:** Interpoles sit between main poles and carry armature current.
+
+**Steps:** They cancel armature reaction **in the commutating zone** and supply a small reversing emf, giving sparkless commutation.
+
+**Trap:** Armature reaction under the main poles is handled by the compensating winding.
+
+**Also remember:** interpole winding is in series with the armature.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'neutralize the effect of armature reaction in the interpolar region', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'generate more induced e.m.f. in the armature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'avoid interference of armature flux with main flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the speed of the machine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-armature-reaction-61');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'dc-machines-speed-direction-control-102';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The speed of a DC shunt motor can be increased by', 'The speed of a DC shunt motor can be increased by
+', '**Idea:** More field resistance gives less field current and less flux; $N \propto 1/\phi$.
+
+**Steps:** **Increase the field resistance**.
+
+**Trap:** Adding armature resistance lowers speed.
+
+**Also remember:** field control works only above base speed.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The speed of a DC shunt motor can be increased by'), stem_md = 'The speed of a DC shunt motor can be increased by
+', solution_md = '**Idea:** More field resistance gives less field current and less flux; $N \propto 1/\phi$.
+
+**Steps:** **Increase the field resistance**.
+
+**Trap:** Adding armature resistance lowers speed.
+
+**Also remember:** field control works only above base speed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increasing the resistance in armature circuit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increasing the resistance in field circuit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reducing the resistance in field circuit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reducing the supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('dc-machines-speed-direction-control-102');
 END $ppimport$;
 
 -- mock tests

@@ -77,6 +77,15 @@ public class MockTestService {
         return new TestList(chapters, withAttempts.stream().filter(t -> t.chapterId() == null).toList());
     }
 
+    /** Crash course: its mocks in order, each with the user's attempts. */
+    public List<TestList.Test> crash(CurrentUser user) {
+        List<TestList.Test> all = tests.crashTests();
+        if (!user.isSignedIn() || all.isEmpty()) return all;
+        Map<Integer, List<TestList.Attempt>> by = tests.crashAttempts(user.id()).stream()
+            .collect(Collectors.groupingBy(TestList.Attempt::testId, LinkedHashMap::new, Collectors.toList()));
+        return all.stream().map(t -> t.withAttempts(by.getOrDefault(t.id(), List.of()))).toList();
+    }
+
     /** Starts a test, or resumes the attempt of the same mode and style that is still running. */
     @Transactional
     public StartedTest start(long userId, int testId, TestMode mode, TestStyle style) {

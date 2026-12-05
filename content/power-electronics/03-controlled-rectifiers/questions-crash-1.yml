@@ -1,0 +1,738 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2007-13
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2007
+    q: '13'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '86'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
+  options:
+  - label: A
+    md: '0.78'
+  - label: B
+    md: '0.827'
+  - label: C
+    md: '0.866'
+    correct: true
+  - label: D
+    md: '0.9'
+  solution: |
+    **Idea:** With overlap $\mu$, displacement factor $\approx \cos(\alpha + \mu/2)$.
+
+    **Steps:** $\cos(25^\circ + 5^\circ) = \cos30^\circ = $ **0.866**.
+
+    **Trap:** $\cos25^\circ = 0.906$ ignores overlap.
+
+    **Also remember:** overlap lowers the output voltage: $V_{dc} = \frac{V_m}{\pi}[\cos\alpha + \cos(\alpha+\mu)]$.
+- key: gate-2007-14
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2007
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A three-phase, fully-controlled thyristor bridge converter is used as a line commutated inverter to feed 50 kW power at 420 V dc to a three-phase, 415 V (line), 50 Hz ac mains. Consider dc link current to be constant. The rms current of the thyristor is
+  options:
+  - label: A
+    md: 119.05 A
+  - label: B
+    md: 79.37 A
+  - label: C
+    md: 68.73 A
+    correct: true
+  - label: D
+    md: 39.68 A
+  solution: |
+    **Idea:** Each thyristor conducts $I_d$ for 120° out of 360°.
+
+    **Steps:** $I_d = 50000/420 = 119.05$ A. $I_{T,rms} = I_d/\sqrt3 = $ **68.73 A**.
+
+    **Trap:** 39.68 A is the **average** thyristor current ($I_d/3$).
+
+    **Also remember:** ac line current rms $= \sqrt{2/3}\,I_d$.
+- key: gate-2007-18
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2007
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single phase full-wave half-controlled bridge converter feeds an inductive load. The two SCRs in the converter are connected to a common DC bus. The converter has to have a freewheeling diode
+  options:
+  - label: A
+    md: because the converter inherently does not provide for free-wheeling
+  - label: B
+    md: because the converter does not provide for free-wheeling for high values of triggering angles
+  - label: C
+    md: or else the free-wheeling action of the converter will cause shorting of the AC supply
+  - label: D
+    md: or else if a gate pulse to one of the SCRs is missed, it will subsequently cause a high load current in the other SCR
+    correct: true
+  solution: |
+    **Idea:** With SCRs on a common bus, freewheeling happens through one SCR and one diode of the same leg.
+
+    **Steps:** If a gate pulse is missed, the conducting SCR never turns off: it keeps conducting through every half cycle (the converter runs as an uncontrolled half-wave rectifier) and that SCR carries a large current. The extra diode prevents this: **option D**.
+
+    **Trap:** The bridge does freewheel by itself, so A is wrong.
+
+    **Also remember:** freewheeling diodes also improve input power factor.
+- key: gate-2010-25
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2010
+    q: '25'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '88'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What will be the output voltage for a firing angle of 60°, assuming continuous conduction?
+  options:
+  - label: A
+    md: 150 V
+    correct: true
+  - label: B
+    md: 210 V
+  - label: C
+    md: 300 V
+  - label: D
+    md: 100π V
+  solution: |
+    **Idea:** Full converter, continuous current: $V_{dc} = V_{d0}\cos\alpha$.
+
+    **Steps:** $300\cos60^\circ = $ **150 V**.
+
+    **Trap:** $(1+\cos\alpha)/2$ applies to half-controlled bridges (gives 225 V).
+
+    **Also remember:** for $\alpha > 90^\circ$ the output goes negative (inverter mode).
+- key: gate-2012-23
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2012
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A half-controlled single-phase bridge rectifier is supplying an R-L load. It is operated at a firing angle $\alpha$ and the load current is continuous. The fraction of cycle that the freewheeling diode conducts is
+  options:
+  - label: A
+    md: 1/2
+  - label: B
+    md: $(1 - \alpha/\pi)$
+  - label: C
+    md: $\alpha/2\pi$
+  - label: D
+    md: $\alpha/\pi$
+    correct: true
+  solution: |
+    **Idea:** The load current freewheels from $0$ to $\alpha$ in every half cycle (output would go negative otherwise).
+
+    **Steps:** Two intervals of $\alpha$ per $2\pi$: fraction $= 2\alpha/2\pi = $ **$\alpha/\pi$**.
+
+    **Trap:** $\alpha/2\pi$ counts only one half cycle.
+
+    **Also remember:** each SCR conducts $(\pi - \alpha)$ per cycle.
+- key: gate-2017-s2-11
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2017_2
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A phase-controlled, single-phase, full-bridge converter is supplying a highly inductive DC load. The converter is fed from a 230 V, 50 Hz AC source. The fundamental frequency in Hz of the voltage ripple on the DC side is
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '50'
+  - label: C
+    md: '100'
+    correct: true
+  - label: D
+    md: '300'
+  solution: |
+    **Idea:** Ripple frequency $= p\times f$ for a $p$-pulse converter.
+
+    **Steps:** Single-phase full bridge is 2-pulse: $2\times50 = $ **100 Hz**.
+
+    **Trap:** 300 Hz is a 3-phase bridge.
+
+    **Also remember:** 3-phase half-wave: 150 Hz; 3-phase bridge: 300 Hz.
+
+    **Asked before (APSC):** APSC JM (APGCL) 2023 Q85 and Assistant Engineer (PHE) 2024 Q33 ask the 3-phase full converter: 300 Hz.
+- key: gate-2017-s2-16
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2017_2
+    q: '16'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R. Assume that all devices are ideal. The firing angles of the thyristors T1 and T2 are 90° and 270° respectively. The RMS value of the current through diode D3 in amperes is
+
+    ![Circuit](fig:q-gate2017s2-16)
+  nat:
+    min: 0
+    max: 0
+  options:
+  - label: A
+    md: '0'
+    correct: true
+  - label: B
+    md: '1.15'
+  - label: C
+    md: '2.30'
+  - label: D
+    md: '3.25'
+  solution: |
+    **Idea:** D3 is a freewheeling diode across a **purely resistive** load.
+
+    **Steps:** With no inductance the load current falls to zero with the voltage; nothing pushes current through D3. Its current is **0**.
+
+    **Trap:** Calculating a freewheeling current as if the load were inductive.
+
+    **Also remember:** freewheeling diodes matter only for inductive loads.
+- key: gate-2018-23
+  topic: harmonics-input-power-factor-234
+  sources:
+  - code: GATE-2018
+    q: '23'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The waveform of the current drawn by a semi-converter from a sinusoidal AC voltage source is a quasi-square wave of height $I_0$ conducting from 30° to 180° (and −$I_0$ from 210° to 360°). If $I_0 = 20$ A, the rms value of the fundamental component of the current is (A)
+
+    ![Waveform](fig:q-gate2018-23)
+  nat:
+    min: 17.2
+    max: 17.6
+  options:
+  - label: A
+    md: '15.59'
+  - label: B
+    md: '17.39'
+    correct: true
+  - label: C
+    md: '18.01'
+  - label: D
+    md: '19.32'
+  solution: |
+    **Idea:** Quasi-square wave of pulse width $\pi - \alpha$: $I_{1,rms} = \dfrac{2\sqrt2}{\pi}I_0\cos(\alpha/2)$.
+
+    **Steps:** $0.9003\times20\times\cos15^\circ = 0.9003\times20\times0.9659 = $ **17.39 A**.
+
+    **Trap:** Using $\cos\alpha$ instead of $\cos(\alpha/2)$.
+
+    **Also remember:** a semi-converter's displacement factor is $\cos(\alpha/2)$, better than a full converter's $\cos\alpha$.
+- key: gate-2018-3
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2018
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
+
+    ![Circuit](fig:q-gate2018-03)
+  options:
+  - label: A
+    md: $v_o \ge 0$ & $i_o < 0$
+  - label: B
+    md: $v_o < 0$ & $i_o < 0$
+  - label: C
+    md: $v_o \ge 0$ & $i_o \ge 0$
+    correct: true
+  - label: D
+    md: $v_o < 0$ & $i_o \ge 0$
+  solution: |
+    **Idea:** The diode across the load turns on the moment $v_o$ tries to go negative (it clamps $v_o$ at 0).
+
+    **Steps:** So $v_o \ge 0$; thyristors pass current only one way, so $i_o \ge 0$: **option C**.
+
+    **Trap:** Without the diode, a full converter can give $v_o < 0$ with $i_o > 0$.
+
+    **Also remember:** the diode makes the full converter behave like a semi-converter (first quadrant only).
+- key: gate-2019-9
+  topic: harmonics-input-power-factor-234
+  sources:
+  - code: GATE-2019
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A six-pulse thyristor bridge rectifier is connected to a balanced three-phase, 50 Hz AC source. Assuming that the DC output current of the rectifier is constant, the lowest harmonic component in the AC input current is
+  options:
+  - label: A
+    md: 100 Hz
+  - label: B
+    md: 150 Hz
+  - label: C
+    md: 250 Hz
+    correct: true
+  - label: D
+    md: 300 Hz
+  solution: |
+    **Idea:** A $p$-pulse converter has input current harmonics of order $kp \pm 1$.
+
+    **Steps:** $p = 6$: 5th, 7th, 11th... Lowest $= 5\times50 = $ **250 Hz**.
+
+    **Trap:** 300 Hz is the lowest **output voltage** ripple, not the input current harmonic.
+
+    **Also remember:** 12-pulse converters push the lowest to the 11th.
+- key: gate-2022-33
+  topic: input-power-factor-with-harmonics-distortion-factor-339
+  sources:
+  - code: GATE-2022
+    q: '33'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The voltage at the input of an AC-DC rectifier is $v(t) = 230\sqrt2\sin\omega t$, where $\omega = 2\pi\times50$ rad/s. The input current is $i(t) = 10\sin(\omega t - \pi/3) + 4\sin(3\omega t - \pi/6) + 3\sin(5\omega t - \pi/3)$. The input power factor (rounded off to two decimal places) is
+  nat:
+    min: 0.44
+    max: 0.46
+  options:
+  - label: A
+    md: 0.45 lag
+    correct: true
+  - label: B
+    md: 0.50 lag
+  - label: C
+    md: 0.89 lag
+  - label: D
+    md: 0.97 lag
+  solution: |
+    **Idea:** pf = distortion factor × displacement factor $= \dfrac{I_1}{I}\cos\phi_1$.
+
+    **Steps:** $I_1/I = 10/\sqrt{100+16+9} = 10/11.18 = 0.894$; $\cos60^\circ = 0.5$. pf $= $ **0.45 lag**.
+
+    **Trap:** 0.5 is only the displacement factor.
+
+    **Also remember:** harmonic currents carry no power when the voltage is a pure sine.
+- key: gate-2025-27
+  topic: input-power-factor-with-harmonics-distortion-factor-339
+  sources:
+  - code: GATE-2025
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The input voltage and current of a converter are $v(t) = 300\sin(\omega t)$ V and $i(t) = 10\sin(\omega t - \pi/6) + 2\sin(3\omega t + \pi/6) + \sin(5\omega t + \pi/2)$ A, where $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is closest to
+  options:
+  - label: A
+    md: '0.845'
+    correct: true
+  - label: B
+    md: '0.867'
+  - label: C
+    md: '0.887'
+  - label: D
+    md: '1.0'
+  solution: |
+    **Idea:** pf $= \dfrac{I_1}{I}\cos\phi_1$.
+
+    **Steps:** $I_1/I = 10/\sqrt{100+4+1} = 0.976$; $\cos30^\circ = 0.866$. pf $= 0.976\times0.866 = $ **0.845**.
+
+    **Trap:** 0.866 ignores the harmonics.
+
+    **Also remember:** peak or rms values both work for the ratio, as long as you use the same for all.
+- key: gate-2026-26
+  topic: input-power-factor-with-harmonics-distortion-factor-339
+  sources:
+  - code: GATE-2026
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase voltage source $v_s = 325\sin(2\pi50t)$ V delivers a current $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A to a load. The load power factor, correct up to two decimal places, is
+  options:
+  - label: A
+    md: '1.00'
+  - label: B
+    md: '0.80'
+    correct: true
+  - label: C
+    md: '0.65'
+  - label: D
+    md: '0.57'
+  solution: |
+    **Idea:** The fundamental is in phase (displacement factor 1); only distortion lowers pf.
+
+    **Steps:** pf $= 12/\sqrt{12^2+9^2} = 12/15 = $ **0.80**.
+
+    **Trap:** "In phase" does not mean unity pf when harmonics flow.
+
+    **Also remember:** THD here $= 9/12 = 75\%$.
+- key: gate-1997-1-11
+  topic: dual-converter-four-quadrant-20
+  sources:
+  - code: GATE-1997
+    q: '1.11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a dual converter, the circulating current
+  options:
+  - label: A
+    md: allows smooth reversal of load current, but increases the response time
+  - label: B
+    md: does not allow smooth reversal of load current, but reduces the response time
+  - label: C
+    md: allows smooth reversal of load current with improved speed of response
+    correct: true
+  - label: D
+    md: flows only if there is no interconnecting inductor
+  solution: |
+    **Idea:** In circulating-current mode both converters are always on (one rectifying, one inverting), linked by a reactor.
+
+    **Steps:** Load current can reverse at once, smoothly: **smooth reversal with fast response**.
+
+    **Trap:** The reactor limits the circulating current; it does not stop it.
+
+    **Also remember:** non-circulating mode needs a dead time, so it is slower.
+- key: gate-2000-1-17
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2000
+    q: '1.17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor armature current is found to drop to zero at certain instances of time. At such instances, the voltage across the motor armature assumes a value that is
+  options:
+  - label: A
+    md: equal to the instantaneous value of the ac phase voltage
+  - label: B
+    md: equal to the instantaneous value of the motor back emf
+    correct: true
+  - label: C
+    md: arbitrary
+  - label: D
+    md: zero
+  solution: |
+    **Idea:** With zero current there is no $IR$ or $L\,di/dt$ drop.
+
+    **Steps:** The armature terminals show only the induced voltage: **back emf**.
+
+    **Trap:** "Zero" would be the freewheeling period, when current flows through the diode.
+
+    **Also remember:** this is discontinuous conduction; it raises the average output voltage.
+- key: gate-2000-1-18
+  topic: harmonics-input-power-factor-234
+  sources:
+  - code: GATE-2000
+    q: '1.18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has
+  options:
+  - label: A
+    md: an rms value equal to the dc load current
+  - label: B
+    md: an average value equal to the dc load current
+  - label: C
+    md: a peak value equal to the dc load current
+    correct: true
+  - label: D
+    md: a fundamental frequency component whose rms value is equal to the dc load current
+  solution: |
+    **Idea:** Each line carries $+I_d$ for 120°, zero for 60°, $-I_d$ for 120°, zero for 60°.
+
+    **Steps:** So its **peak equals $I_d$**. The rms is $\sqrt{2/3}I_d$ and the average is 0.
+
+    **Trap:** The fundamental rms is $0.78I_d$, not $I_d$.
+
+    **Also remember:** $I_{1,rms} = \frac{\sqrt6}{\pi}I_d$.
+- key: gate-2003-30
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2003
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple expressed as a ratio of the peak output dc voltage at the output of the converter bridge is
+  options:
+  - label: A
+    md: '0.5'
+    correct: true
+  - label: B
+    md: $\dfrac{\sqrt3}{2}$
+  - label: C
+    md: $1 - \dfrac{\sqrt3}{2}$
+  - label: D
+    md: $\sqrt3 - 1$
+  solution: |
+    **Idea:** The output follows line voltage $V_{mL}\sin\theta$ from $\theta = 60^\circ + \alpha$ to $120^\circ + \alpha$.
+
+    **Steps:** $\alpha = 30^\circ$: 90° to 150°. Max $= V_{mL}$ (at 90°), min $= V_{mL}\sin150^\circ = 0.5V_{mL}$. Ripple/peak $= $ **0.5**.
+
+    **Trap:** At $\alpha = 0$ the ratio is $1 - \sqrt3/2$ (option C).
+
+    **Also remember:** ripple grows with $\alpha$.
+- key: gate-2004-30
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: GATE-2004
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple frequency at the output is
+  options:
+  - label: A
+    md: 400 Hz
+  - label: B
+    md: 800 Hz
+  - label: C
+    md: 1200 Hz
+    correct: true
+  - label: D
+    md: 2400 Hz
+  solution: |
+    **Idea:** 3-phase half-wave is a 3-pulse converter.
+
+    **Steps:** $3\times400 = $ **1200 Hz**.
+
+    **Trap:** The 100 V is extra data.
+
+    **Also remember:** 400 Hz supplies are used in aircraft.
+- key: aegcl-2023-73
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: AEGCL-2023
+    q: '73'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
+  options:
+  - label: A
+    md: 230 V
+  - label: B
+    md: 162.6 V
+  - label: C
+    md: 78 V
+    correct: true
+  - label: D
+    md: 115 V
+  solution: |
+    **Idea:** Half-wave controlled, resistive load: $V_{dc} = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$.
+
+    **Steps:** $V_m = 325.3$ V: $\dfrac{325.3}{6.283}\times1.5 = $ **77.6 ≈ 78 V**.
+
+    **Trap:** The full-wave formula doubles it (155 V).
+
+    **Also remember:** at $\alpha = 0$: $V_m/\pi = 0.45V_{rms}$.
+- key: aegcl-2023-76
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: AEGCL-2023
+    q: '76'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
+  options:
+  - label: A
+    md: 207 V
+    correct: true
+  - label: B
+    md: 230 V
+  - label: C
+    md: 115 V
+  - label: D
+    md: 146 V
+  solution: |
+    **Idea:** Maximum at $\alpha = 0$: $V_{dc} = 2V_m/\pi = 0.9V_{rms}$.
+
+    **Steps:** $0.9\times230 = $ **207 V**.
+
+    **Trap:** 230 V is the rms ac, not the dc output.
+
+    **Also remember:** 3-phase bridge: $1.35V_L$.
+- key: apdcl-2023-19
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: APDCL-2023
+    q: '19'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 3-phase full converter, the output voltage during overlap is equal to
+  options:
+  - label: A
+    md: zero
+  - label: B
+    md: source voltage
+  - label: C
+    md: source voltage minus the inductance drop
+  - label: D
+    md: average value of the conducting-phase voltages
+    correct: true
+  solution: |
+    **Idea:** During overlap two phases are shorted through the source inductances.
+
+    **Steps:** The common point sits at the **average of the two conducting phase voltages**.
+
+    **Trap:** It is not zero (that is single-phase overlap).
+
+    **Also remember:** in a single-phase bridge the output is zero during overlap.
+- key: aephe-2024-50
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: AEPHE-2024
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a thyristor converter, a free-wheeling diode is used to
+  options:
+  - label: A
+    md: add to the conduction current of the thyristor
+  - label: B
+    md: oppose the thyristor conduction
+  - label: C
+    md: conduct the load current during the OFF period of the thyristors
+    correct: true
+  - label: D
+    md: turn on the thyristors
+  solution: |
+    **Idea:** Inductive load current cannot stop suddenly.
+
+    **Steps:** When the thyristors are off (or the output would go negative), the diode carries the **load current during the OFF period**.
+
+    **Trap:** It does not help turn-on.
+
+    **Also remember:** it also lets the thyristors turn off and improves input pf.
+- key: eiped-2024-70
+  topic: controlled-rectifiers-output-v-pf-overlap-18
+  sources:
+  - code: EIPED-2024
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A converter which can operate both in 3-pulse and 6-pulse mode is a
+  options:
+  - label: A
+    md: 1-phase full-converter
+  - label: B
+    md: 3-phase half-wave converter
+  - label: C
+    md: 3-phase semi-converter
+    correct: true
+  - label: D
+    md: 3-phase full-converter
+  solution: |
+    **Idea:** A 3-phase semi-converter has 3 thyristors and 3 diodes.
+
+    **Steps:** For $\alpha < 60^\circ$ it works as 6-pulse; for $\alpha > 60^\circ$ freewheeling appears and it works as 3-pulse. Answer: **3-phase semi-converter**.
+
+    **Trap:** A full converter is always 6-pulse.
+
+    **Also remember:** ripple frequency changes from 300 Hz to 150 Hz.

@@ -22,6 +22,12 @@ public class MockTestController {
         return tests.list(subject, user);
     }
 
+    /** Crash course mocks (all subjects mixed, round by round). */
+    @GetMapping("/crash")
+    public List<TestList.Test> crash(CurrentUser user) {
+        return tests.crash(user);
+    }
+
     /** mode: TEST (default) or PREPARE; style: APSC (default) or GATE. */
     @PostMapping("/tests/{id}/start")
     public StartedTest start(@PathVariable int id, @RequestParam(required = false) String mode,

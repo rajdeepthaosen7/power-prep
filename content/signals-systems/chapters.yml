@@ -45,6 +45,8 @@ chapters:
                     transfer-function-filter-type-313]
 
   - slug: laplace-transform
+
+    dir: 05-laplace-transform
     name: Laplace transform of signals and systems
     sort: 5
     description: Laplace transform, region of convergence, inverse transform, initial and final value theorems, transfer function and system response.

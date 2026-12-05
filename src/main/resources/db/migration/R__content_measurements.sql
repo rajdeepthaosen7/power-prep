@@ -2,9 +2,11 @@
 -- Repeatable migration: upserts chapters, topics, notes, figures and questions by natural keys.
 
 -- sources
-INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, NULL) ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2019', 'ESE', 'ESE', 2019, 'UPSC ESE Prelims 2019, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2020', 'ESE', 'ESE', 2020, 'UPSC ESE Prelims 2020, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -13,8 +15,10 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2022', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2024', 'ESE', 'ESE', 2024, 'UPSC ESE Prelims 2024, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ESE', 2026, 'UPSC ESE Prelims 2026, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
@@ -35,6 +39,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement basics, errors and indicating instruments', 'measurement-basics', 1, 'Accuracy, precision, resolution, sensitivity and standards; types of error, limiting error and how errors combine; the three torques of an indicating instrument; PMMC, rectifier-type, moving-iron, dynamometer, thermocouple and electrostatic instruments; ammeter shunts, voltmeter multipliers, ohms per volt and loading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -8318,6 +8323,1049 @@ $125 - 100 = 25$ V
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '1'), ('APGCL-2023', '71')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The pressure coil of a dynamometer type wattmeter is', 'The pressure coil of a dynamometer type wattmeter is
+', '**Idea:** The pressure-coil current must be in phase with the voltage.
+
+**Steps:** A large series resistance makes the coil **highly resistive** (its small inductance remains, so not purely resistive).
+
+**Trap:** "Purely resistive" is the ideal, not the real coil.
+
+**Also remember:** the leftover inductance causes error at low power factor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a dynamometer type wattmeter is'), stem_md = 'The pressure coil of a dynamometer type wattmeter is
+', solution_md = '**Idea:** The pressure-coil current must be in phase with the voltage.
+
+**Steps:** A large series resistance makes the coil **highly resistive** (its small inductance remains, so not purely resistive).
+
+**Trap:** "Purely resistive" is the ideal, not the real coil.
+
+**Also remember:** the leftover inductance causes error at low power factor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '71', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1', '71');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'highly inductive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'highly resistive', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'purely resistive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'purely inductive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A wattmeter is connected as shown in the figure. The wattmeter reads', 'A wattmeter is connected as shown in the figure. The wattmeter reads
+
+![Wattmeter with loads Z1 and Z2](fig:q-gate2010-08)
+', '**Idea:** A wattmeter reads (pressure-coil voltage) × (current-coil current) × cos(angle between them).
+
+**Steps:** The current coil carries the series current of $Z_1$ and $Z_2$; the pressure coil is across $Z_2$ only. So it reads the **power in $Z_2$**.
+
+**Trap:** The current coil sees both loads, but the voltage is only that of $Z_2$.
+
+**Also remember:** always find which voltage the pressure coil sees.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A wattmeter is connected as shown in the figure. The wattmeter reads'), stem_md = 'A wattmeter is connected as shown in the figure. The wattmeter reads
+
+![Wattmeter with loads Z1 and Z2](fig:q-gate2010-08)
+', solution_md = '**Idea:** A wattmeter reads (pressure-coil voltage) × (current-coil current) × cos(angle between them).
+
+**Steps:** The current coil carries the series current of $Z_1$ and $Z_2$; the pressure coil is across $Z_2$ only. So it reads the **power in $Z_2$**.
+
+**Trap:** The current coil sees both loads, but the voltage is only that of $Z_2$.
+
+**Also remember:** always find which voltage the pressure coil sees.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero always', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'total power consumed by $Z_1$ and $Z_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'power consumed by $Z_1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'power consumed by $Z_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-08', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 664 353" width="664" height="353" class="scan"><image width="664" height="353" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApgAAAFhCAAAAADxL4VZAAAoWklEQVR42u2dZ0BUV96HH3of2qDSQRRRiaBYItZVFHuLRo0ltt1sLDGbTXsTN9ZkEzUxsaapKZZoYnejgiXGXlAxscUCDFgQ6b3e98OAgiKCAo7wf77cO6fde8/5zelFT0EQdA99iQJBhCkIIkxBhCkIIkxBhCkIIkxBEGEKOo6hRMFTYOeBkY0fNL32Y5xqlNY8adVF8BxZF2DtIVCNbAIQshUY2gHg5Ko86NYfIGJVLDQfZQyk/HgB3Ec6QtiqXMByVFMR5jPA9Rvaq7MTKJF3ANSed82tPE3gTgSAiYeKiDtax55qblzX3jo5cydSO1Zm76mXGpEN4OEA2ZEpABh7Fvmz99Sj0J+lpynERyiAsYc1pEZu2eCYhocD5ESkADi6AJH7lkfbO5l46MPNM6uOQds+dSE+8udNYO9o4qmfFrF1CeDbAXIjdi3LgVR3T2uiflseBUGNvOtA5vad0Lq3I8Sf+CsOHDqKMJ8FNn2pvU6cCMo3WwEGzLlr3mqOMxycBuA0pzXLN2sdzx7I5qXa239O5tA0rTD7fqh36f3rALMGQcLcYwDU/fB5VmwC6DPHELYtAmj+oRscnpYP1JkTCJenhSXOt2TGYEicfwRgwuvAdz/EkjxfM8cYtn0WU/TKx96PApI/1cwxuTLtZJFp8qe/5gK/Rs7pwPff3QSO/+ODYcU/tc3Xs9ZJUf6scPuc9hoHcP0cqHo+BxB3DujR2gxIOge07WQHz13emQJNerpAg8Cd0eDSoyE499j5J1j1aAZ2nRIAXADTVrYA2NjDc5kAfnqAVw8AT3PAqUc+YK0GbDs2uefPGsAboOkgAD99wKsPgLst4BicR6G5TUcfAD/AuKUVAFYORf7ADTB/oSm42QPW1i+6gKUnhMb2UD+DaaXUJv4DJmq1Wj1XUZT8iWq1uvlBRVEU5WO1Wq1eoyiKoqxRq9XqTxRFUZSDzdVq9cQCRVEUTX+1Wt03QlEURZmiVqv9fn9WPjkrbkyrP5/BpKp1jZ8OUwtzKL2/9wQzHwAGNC3MiaD9yqIcDJ95mdp8DezfiQc7BwDGdwezxs/K9x7/PKyOFOXPAK59Cm/0/P3vGjZqdM/e9e6tfde7t+Zt74Xg5/csfa+BqYH0Ywq6R+uvukjjR9A9zq46aibC1HWcAvCoZcKMP27S2PQZfG+9WrW0IjYOG5faJczkGMXM2VSEKQjS+BFEmIIgjZ8q49wFPFrWtiQ+ldjSWoSp22z6hJG1Tpg/nvpShKnj5KSR/QgnR1c9A9+hnYdZvvxy1W6zAinKn3WyI3csqcTg6jkX/SMijTz0KinQqDtY9q9AP2ash9Qxn3niPg6tzOD6Tim8iZ2mnl1ZUT37Zyo0JDkrQoT5zJMbcZ1g30oLrutzhTeuY6yaVdZkCrsKuba2thdh6jxm9lg80tGwMZX/YJt/Pr2PtrA2EGHqOIN8ca11pcDofs4iTB2n2LzL2sNzyMiPIIgwBWRIsoZw4yb2HrUtiTXpHmaSY+o2G8eMWV7r8p4fZl2XHFPHuf0nrWqdMG9czUZyTEEQYQoiTEEQYQpCxRo/m/dor/2DynJ1flVq3ZEecH7V37pBzuqsEapbqyMLLdsNexajKWHVZUbYr46H1iOq7L98bVWc9YjGrD1M976VGOyLnerVcGEmR24onEWrb1uWu0NfJnq4xsOhr9LsIHttmpd9xHd/FrURGz7Fr70Jd8LKcnA9tRTD1Micmz9EeHQzOnXyJr19PKtq77TU0xp1b9j3DVaVKczONT7HDJ92ofBu/b4yIziFm7PNITXl59+gICZ/qlHW3f0ef7v8FL82Fg6OLctBTkwphpem3ciJ6TLb1XjuwmUcGjdrYBW9XYOPs41q2ar3yhGmunPGHfy6Vvk7Re5KB/SDGwOc3Y1bD0s4u1f7m/xdF58k8MTECntJvxRp1Wvgc/r49M/dFZ2U+BhPTd2pofujZlNYlHuKyfFPnwFpdQ6oLmE2mZUZRruqj5N9F2IBo3GDAb4/RcvpTvDDH2OHAJCbefuxQ87MxKTMCZkFaXkPmKWl5Jt5TukAENzkdjomuWkm5kBavqVBfnpuybakpRFp2feu2ji2zI5c/Dvf3BNmZobW3ACy0wD0LYwhNz1f38K4XDG07xkQ5oKAmjby0/TzLEBfu0tg55U42AKdvi3cNdDgld6PHfKadbR/rcyy/otzD5gtX3+n3/jC/TDt3xmP/6UvOo8Alt98vV7C53+UcGv/uh8rdoP9VH9WFq3SaDz1wLfnSzjbtgrAZ6ozHPkiH7Cb2hyufH7T9vXmUorrrDDrdC/2w9295BX9Fi0eO+ST4NavLAcRqx80O3OYRt0K780DIezXrUl2AZlhW265dbY8UjLvsnO/QnRyWLqdW25A+LaiJv3f9Y2Kr0S7E7Y5NCA7TImfQGbY5m3NPLl40C23pX7ivsuOI8r1Hd4VWf1xOilAVf2JeOOkjJVXM8u/z9x6btn1VzML3n539P012LmGzOs6MSJx3o1lxYz7+b66/96vy+9csH8r7tU8IHFeSP7LY5k/Z37Ml8blf4VeMyvwvm+cnvMU9j/e/qoIs5oZZLg6IT2/+ZzVcSODAIY/D4mrLzP8eUhadZn1tvEomVkA3XtzcpUCJlbF4nnthshOw5pnLihwdEDJbDqiq4q+RqsP/eul8q/vNalIFmhsYPkUckxzPRFmNRNktD0BGjc+feXl+hogaBxofr9M1/EQvf8yV9QNQLsPZ6vXWLUm/z7/ezfQahw0Am7+kdJokjG0cjoQ+pefr8StCLMKGTcQwKY8SxO3LYjxkggTYRL4L1o/jr8j3wS7lduxS7NyO427WA0f3cXbXoSp4/To8RieLKzSQy81uF+Y2WnZuUkZD/GSmVFGf6mFVXpmvLYf09QmLTvBxpTMxFxjC5Mq+ujBkmPWTMY7fVFKl/6hL06nvz22Q+letq6m89SHhTem3sLtVwB8pva1W3h0wpRgtn/zZ5vXW9yQuBZhVoDmxprf4w4k0sIiLMMsQHuaU8aB+K2wJ7ADEOYVYAkQ1iDA0qx9cliYLZtDAx6sYp7ar3Xnn7b88mWA+Ane9prtv7qkszkUlz7GIkwRZoVoNO+/H39iwFKPtyNdl2qFGT/33tZ+K64utQRYeXWZpd3bzq+uXEWO/VvdH5gdt/LKMsv7zWzfdH71+zXkSCTXbmH+bxdtRlQ8jqz6G6++Qq7HGylW9QGvD9bvyGg1Qg9a2052WjNwkB22k5xWD3jBDn2Ljp+vPkb3oc3NGNaMVtBygeKoxnpSP3AsbITUn5YMgKMD+hbtF2gl7m2A57Qki0Yw1JdK3Vx2vWaEowhTtzm2iLQRj+GvjdsNK+xcxhQ2u8fk3CJ4ij7AIOOLQ/uD1SCTC0MHAPj4JOTQfxwQFKT9DWBVfKqc08vFfmjttULVjiN1rdT5W4lRP0f1FGHWVOzfSafYVMn+z2NTOLLRboXWPHCFy71+TB06VvT4B1e8pCivsRiXTNy6de/VEm1LXksck6oD1O2cJXVMQffw9089iaySFATJMStO44G0qHVJ7GdpJcLUcQb2wrjWCXN0vpkIU8cxLc8xtKtP6fZHHKqg+6cly43ZI1xEmJXV+m4Yodm9WzffzdUsKhvAtTlOz0JcHkgJFmFWFg7vun2gs0Vyo/9EAYweokv9pFKUVwaHj9EkuOz+yuAEXX35Xk6v3Abo5Vcxf3tiu6tFmLrNztmMDS7bSevWuvv6//dYvjac9FNLP6YgiDAFEaYgiDAFoXY1fur541brktglxVSEqeMMalfBQ5VrAqMz5JBTnc8xH7Xpc3JIzDPyKd7B5U06FynKn30SluyvvMAMLPQBMvItKrsmn5XF0C6GUscUHi9Te80RYHHM1Mpec7PhR2n81CjOX8L9ERMy3Spvwmbj/o4AMTH9K1uYeXEVmAF1JqmFSoSp22yax4hHCK/d0sqLW+2Es7EFlT7xrPdzFdh98ofTS0WYOk52MpmPcGJsU9kPNa/87zBVGVWgQppegHSwC4IIUxBhCoLUMasMU5uqqPHpOGZW+iJMHWdgk1o4Vj66nwxJ6jqNG1P78EPqmIIgwhSk8VNTuHkL+2eikpmrScFVDbkaA7cnzTuiM9zMJMfUbTaNHbv8mXjRxPljx/4GJM7/Mu9Jw/ph1g3JMXWcW+GPsalWSNHJuc7drSv+yAshilP3EsOcu/+kVbtH+Mq7Fk48HN+xr7nypB99/XKWCLMmsvY7TMzIySCwYaOKl4lnZxW0aVlCmOu+5b1HCVPPwgZj2DOD5lLHFB5K/+HsW8ilt8YNr7DXwBWKXcV3dLF5c/Qz2s1T64QZeQaHFtoM6/ap0ssmh+ZPOqxz4fc7HqWZ+wxApTml2R1YwvTOKdey+kVPpzW3fNyNr820T2oY/NB5lzHbyruhYkTinsuPHyWOLYxEmGWxfyqdl2iHMM69UXptvtOSJxXmlo8yHnaSSfsWEzX3GV16a2hZwlxxZYnlE75Pn6aTHmZ1/B/lDSQzf9oTNHH7LhFhlsHttduSOTVdm9AaTXrpWdT0R22dewSOvV6G/dHUh1oZGxed9bj2GNgO92btxsgtOS95w9U18dDyJX3YtUPrpHsvTqzdlzhrSG9OrinwfMkBTq4pgG69Hwj35Np8wHq4D0SsiQN4MRCS11zixUAOrL9a9yHvk5tc9qf6Dy8tR01bY/ySMezd+1KT8kT7vq1kSFFe5r/+1CVIPFL4523wEFdhlGN47reyWu0Pt0rQJAA5mjQOHyAWRxO3i2eyjt/s6I3mt6/y7DWXG3vYc/wLbF1jEkh3d7u4MN/iWEu4uDC/XW+HHM2uhY6mmjQPt5L/nZzokIX17InVb+dD9O9fZzmSGG2ldjNN3xxC40BOfkvgQ9/IpcxDdbtNKa2hlnDLdIoZ2KSM6lCeaLe7ppE6ZpnUfd99Nk1n1q3ix3z51UOtDk7XAHc+OcG48Xy1fK5m1ni3D24ALF8TN3rQ9CPjpw8EaDtzzha2aWYCDWe2KvKdOG9n/ljP6ds1M9uWCDVp3o68MS/w7SZg5apbI6fw6/TvNDM9yvOyo4eU2Xwq9TBfq3/pGwM9A8o3zNDj6e0W+owI09TbFayaVvUS6f7ZoaUX8Z9z4gzO3Z7PvRqOpT8DskN32XdvqE376CtEHU1KTFyX2x2w8x9qFBp7Pg2wbHJ3EZqJnxk9802iz6fdVyBfM5vc05/+dm4QkzpsoD/58SG/f93b85Gv2rB7L/+Kf6CR1/3nFJVJHQNrEWZ1kJWFcVkNpJ4+EaW3vI6BNc2me0Rpfwf7RO47ubwBJlaGORk5BubHj2PNziRtBjnc5fQD9T+biTkZHM1/4H2ScwM+NYZu3cjJyPZ83xsCAv7xzX+Z/MhPaTGvvH2qGfnmBtJdpNts/JkuUx4nJx0GoHa437zf+MaHFoV5T9Fu8GFfVn/l4UUF8Q8ce75t+bmi7dSPLjxZRTur/3hlipsIU7e5uBnbx/HnM7B0cz2I3lLQobvXoxtvWzY3K6Xz6N54Y8zW3CoSZnioW5emyCSO2sTWf18on8OEeV8XjH3vgRy174LqUEzE++skx6xdZKXkAVfnDOnFibWK50sPdaikZWBu9UBVz9TaKOxNA4/h4QeHt5i/NvKjwX0IW3vE/aXelfqW+alZIsyaya3zrlaFrdor0ZozcDPV1tUOyLmS2yzqxndGTuz63DmoeIFv2ywq7YJF8b1hog2yybnq7QbEnivszzSqf2kRfh5nDwcH+iT9uNbAhZAv8tq+3Oje0FbiWc9St/ZPPOul01v+q3zTvE1FmFXMFs0sbYtb/bbr9BVbIEfTaabHOUiY2/3bWVvZeoIEZdzIOiUmb8wMfWdS8RHFlSaxJM2PngFsj575fOFkDdcZeVf+b9ACNxjj9sH2UyTe13Q/9vdpgyl1SHLaEF2OshZL883cRJjl5PnXaPM4/tzb2BSdnNYjIfR2dxW0aq7vNGbHn36BzYd6cPzPbh3p2ZDWr9FSD6eX79i42tm96IYH+EwpqG+N5cCiyqSPfldzsClsgxk3CI7Ph+d9AbdO/4gDwNMGiwE++ELL14DSd+RKSoov58v/zYj2lR+VV0JznjQIdbeyujGUivAmTFSeDl9DUHSVP+Vap5cfMHvV2vrD4r8n9owouv24yW+KoijKJ4XXauNmMCyrhufc6TMouXSbDU++UVezsDKeLEX5IxnfDZ8Sv9Pv9mf299POhejXrLHEkzR+qpmAgPtqT/dufXxKXqsRpxYeTzlefOs/UXvydK4IsybSZrH9U36DEa88ie9fJyWLMO+yI4TWw2vGpxjbmpTT5S+H+Fu/KngDc9sn8W2pL0X5PY58ztiaIMzYcynl31927zKM+iFDkkLV87/X/5TGTy3j/BfPwEvu/pO/lnRvJsKsKZhYPmoLdk6cqLa3MTDTVzJL3WjDxAQgP7NAz6z0BFJxdbadCLPGMNBusQ69TYMpTvGLw0uz6T0S4OKimzaTH77hgT8izJpCE7vosg/tM29XjWsJfAY4x0e7l2YzYCDABc0N2wFPfuxQs340EWHqOA7/V3ZrT/1ubjXGvQW2b5b6PO20nIYf5+tbPPljRr2IqQhTxzGwejL7yka/rOcZVk7ubWGBbNwqCCJMQRo/NYQjx2nSrbYl8b6zBLQXYeo0O2YzttYJ8+dlvNVeinJBkBxT0EH+uHbv3qi5owhT0A3WFNuZTLWktwizHPTI/0mEU7Wc/WmX2XAngM0HoCBXivLyEOh2w6XWScW5GfWq72lx+/PbTfAB0BxA7a0SYVK+IUmTWifMUT2pW31PCyi+nrzbO+4izHJh4n1uIdCmDUBMaCo07gaQvPs6OHdTAcruC2DVzQVidqcABDWBlNDrAK2fB3afB/DppgfHjgE4BdnAhd0KYNnNFa7vTgbo4gupu6MBWrW9669RkAGcOALgGGQLF3cXABZB7nAzNKnIX9puDUBAO2DvnwDeQYZw8jBA3W528FdoPmAe5AE3dycCdG4GGaFRd/3t+wOgQTe3at3rzaZwav3V0DPqbi88wckbtWtdeX7aYoB3U3KVgoxtLsBLSdmKolzrBLQ/m6koSsHLgPteRVH2eQCwQlGUyM4AfKAoijJWmw/lK4oyE4AOVxRF+UEfwGW3oii/azd/+0ZRFE1XwMBylqIoynhAz3xCjqIocwBMgy4rirLKCDD23q0oyqGGgKHVCkVRbgwwAwOL6YqiKK+pVCqVamymoiifqlQqlarLJUVRfnZQqVQqrxBFUY4HqFQqleobRVFiB6lUKpXqP4qiKP9SqVQq1ei0qlpX/kUZ/grSV6tMAsPLcLHZVtaVF+P24h0Am5MmN1W++TkeODh2yt8KLS++NWZYVTy04eTORbe2k/vc3VlrzNC7JWyf8b5Ft89Pbg3Y/NtjcZ7X5L8BjOkE4GIE9PYAsHUE2nxdAJg8B3j9NxW08zNVb4wA8AYY1R7A+anUXdIXb8kYNUK2iCk/+c7OAHkKFNgGAeQVAOaBKoACAP8EqGMP2He9DeAKmAVaATQC8O8LaE8s8+4L0NQccOlbAKjVgF3XJgBugGlbc2g80AnAry/YD/QHaNgXGNAZwLlPHvTvBWDbxQc6DjICzNrnR+X5DHQBaH5vrnCjRndvi50fZHdvMMu02JFrzZ/eoWpXj206TrOuiDDL3/jRLmXQt0BvwmitmQWgfjfv7jzICaNB3wLwmV9QZG//zj37cSMBjPWA/t0L51VCoB+AniXg/UkBgDlg91ZeoT2MHVFoD32DCu2hbbO78y8bfFwAxoUp8vxzRf6eQULeS0dGfiqCwb3uCz3LR5kb2ZRmTzF/Zmb3LdOpLH8lzJ81Yn7ankTT4R1FmIJOEbcqXN+16xSVCFPQNcynDDCvlqI8PvQ2wCk4uxDALqiexH4tZ79DkENp5r9vj/ML7uZFVQtTycyDy3NPg4FZDhwLJy9LaeRsDoamMmmuFvO/276lCDM366evzEZ+UrguHsDUuGqEmbX0CCRHAH6TN2+ly985tTjlxiw7aDHZWpKn9jLipdJOvD61+Ijb5CAANIuiAMb2qQJhppxJytp0xd/EvAMQMAiFXi/gFpUCf/1JlJu1lb+tpFAtxa+UfsqcM1s2ZngaRkUBRGzS8+XW6Q5UgTCvzzyjpHdapN2K0cjyxX6Ygt+iAlj+Dmdf02+0KEBSSLhLxsItmWg+0KoqL338R/w6mUoX5rl16XfONR5IfRfzEkuUjY2B7gbA9rOfOhoN85cEEbSYDikx3NTCHiv9yhZmfsy+RUkmLr3+Xbq1vz+gd31zpqna2rUWdDolRgN162qvdeoB0Ynaq1BMmP2p8jU/2Us2puI8vVNZvl90nXE+e2nUTLuaH+UHZyrw939qrxNeBVZs1V4FqnMxWnhoSP4YM8eOZc4QcWk/dvv+iD2OwTW/pplwSoGb964QdUp7FapRmPlZoW+Z9vn4kYfCOb5pfYrIaXmNzAxqekRZZeRpr5lF61gM7uuhy8syMgEyC8weWa8qyNIz1RP1UeF15ddnrDKZ9Hp5dpjqsnLlv6x+fv9qTY+o9ival7gC3nNLnhb919sbAVb8N/bRNdZ5X+WJ+CqeY57btym/78B25QnAywv3qKMbXWv2xsvg7r698Pq/IiN1j/oQfQbA1N+BMzs3xqv9s8I3X3ft5EN0uPYscmf/s9Fae+CvS0Azd/46tMnaLcAdMs/cAVt/y8wzdwAw8a8jmixDmOsWpo2ZW+7ZgM0WTl82O3Ze7YzAQ1MKAOdFnVjxfdq284tvTUnJf/et9zg8RXta6ZDFK1eB45JOANs+AhaMZvvsdL0/F4yGxPm/QetFDRLn/wZA3SUizLKEmWE6pm/5W9rGdkPMfgp9txb0Z4YYDU1adxxCjYcm/3TcDiAnYbD6pwSLPEhPod0QD01CPkmZkJOgFeb+t/YmQM6imGEG19ZlvUfYulXJwzKTICEbdu9qEcjPZz8a7JeaoM0xc2talPnObltpwkyJiVOPbFmRUDqq9x//q3kNF6azZ8zRG4HRnylw9EZgzGdOLY0ACG527VTONW8X4Pl/YOOryXbRLuYxdzHOjbl40dmXuNgNpi/ePLCsx2By1odm9ACsXWzTY7asmx3IkWMr6wV4uEZj7mLsYFnTYq1BJY78hM/400HKkgeY4DbzRvHf40YUFruN5i5dPk8zQ/sjcPkszXTt4ebe011vzTzB2AF8+yWwctXtbWEUZqS0ne51eebxpPkqNIDtm+4z8rxmuBt5SDw/TJg5u7ccbd6rglUd2yFmh3eaBZnX5KjyaGRC6qZEpYv1npTUTUmKRyOARpNufIcm93JkoSt7e3WCrzMAlr4NolXgHsAOuLTk179weR6gvjVg18L4r3M3LJq4EQhtjb099bD09RZBPlyY2Ss2MODNCgbj+Kb5/u9i25jX7AVDFsaJi2GE15mUxMWGltqoa9HkjZ8ox5nyJ08CwXPuM7We1F00iOyP+WQ0mjvg3o/AFdrFVofGNfzuu4ESOVUuzIgdN+t0f4yTqN17Ot4OuVKj48qhZxNw6e1q18Ub3F/wADKPbNmgfuGFpiXcJey9eJ/PhkFq515F02rDD6Vxn/sLIsRHCnP3qyf9FvWseEBdv2p9dur/an6EBa7o4DPvbg4Z/8m3ygNO/npn430mfT9t3HZ50XLWlR/eNzJ0+d0NIsRH1jGzEjC2Myte51ynPVXOeFipOyQd2j7UH8DU3iQ3MavmR5ipWh/bu3XpgpQ01p3jaOHP0AwChpKXtDV/6D0f67OGnf4l6s4n3pN+2p0J7FUVdM1ad+odfeNx+w98vQtuXM5I/mlrvoixQmt+4q+sCqWe5fVMixalCDMrZsfCwv5LPVf3mJoeW3V8cQFwKLxi5Hk5JuSgSxKAs2fMsTAX4xeBa/uD7nk6X6/ftf3xyaEz+0ScPIa1i1594+c9bu383KnLK3YRu9JwsnOpmxWmaUJ9Y9Fj+YW5++NIeDFwZunVoOuzfiu6NZ7oOrOmx1b/VtjrFbti97bbTMV7+s6vgHFuM67bvd3DAOj3mse96vaYkXX6uc6wn+5l+vHSL2k73dCyLnZvuc8YO7JeX9eZxxgzEEfbN1PAUqYdlyVMo659ih89GHcG96C+TcZuP7rDNMjsgRzzovXgBoWdKfUbGh1e3bVGR66TU8krJo16xCte7UyMaKXn0XlCvE0XT7qYE9yMRhOV+tZY9m9MLx8cTUepWhnwXH9DWrYyAIy9g+N6+uBoNrIVvVpSuD+b8FBh5mdnmYwfXOI3pi0/VvOWddiP132d7ytsstPzO3xW7PfWyw1q27++TRugZ0+ABjMAGDECoHVrANspWleF1x497vpr1QrAZvKz++VZqU/iO1OpkDBjloSULKqXhJhMHGQFdP1yydnXJty3pGP9jxFt5M9dS1lz/El830ivkDBT9oYXn0Zwft/G3D7aeZledbcc3X7/Bl5/HPHzlRSqpYSHP5n/Jh1Vj934+WlR2ui5ZU14cfogUFJIeCyGTbZ6bGFmJGFmX9TqHqW675Cc8+v2GdpYSgzXSnznZD/CxZaDtC9rNW9n28ftLkq5fsfE+e6Ra8b9DLbeuuxcbJ5GxLK4JpJCtRTvR/YjxBwk4E2qYhJH+JSdztNHFTdZ936EJInAU55dlBwea9a42Lpy9/EO5zLu/srduS2z7XBZoiJQvSM/SlamYlxihbTvx/nbM7KKet9zVmw0GfIviUGhmnPMrCWfpw790JP7hiB/pNjqyF4SgUJ155j5Rw/T7P751al7fQrvIk/ecOwrBbmgazPY9/zzhMSeUF3CrDe1WM+TzwNbvfX+t8vh98KBW1+sTXlxnPRhCtVUlDuMSgrRRDkbQvzVZK9J96/i7eyw/+RFexvnO0e/OWfe94UHQqvbwEyiVCjE1LleZRbl2UsWpAF7/nmydB85Sz9LWTet9P7MIR/Vl/QQCnGd+VJlNn4Krl3JA27/0bW36QOWdkPMf7+2u96ec/h2a1DSKnfPtgwXmdIh3CXjjyc4Kv3hrXKTCYMfNHR82zos6/x76JkGfXafVe7K9ZIWQjFuLizoQLW1yrt+2Qpw/s8oiXihOotyj+Dw2JA2XrgHl15zbeASbQ+ugxo9aOXg5yWpIdzL9EyMKlGYQb6vhUyZNYmgtg+ZLWcyaQIYlGbZ7AsPSQ3hLprpsR9WnjDN1CY5CZkljtQuiV7p844Prw+vb28uqSHcJT8pvTK7i/Rd3QxuXcmsWDBZV39dmO5mIIkhVNmQpOmk1y0rPO/yxuwfjV99Q848FapOmAYNGhrGFJt3Wb4c84JG38vbSOJTqMJJHAbmRgWZ2RUJJTsj39BcCnKhaoXptyj4+sxVFQll/fvXunwtK8wFqnQ+plP/O8knTJ39HMsZxu3wzYeb9R8kkVkTubmrlYfuzMccOsdjzyvlnm959rUdjjISVEMJezVUhyYKWzb+d/DN5SvSyhNCzo/LojINba0kDWskOfFZurS0wmG04aV9SQ0bqx99Ku21VSHU8ZJ5mDUUK2c73Vpa0fXLluGv7Xx0AHteOQEvyjzMmkrAsiDdWoxW12a42d4NBl3qluX78Gl+P9ulAf2ekxSsoSSG2dXVrVWSJn93+WP7JWdLTB7mJi/n588xtPnHC5J81OA93eY95pyxXMhNNzGsgq2u/RZ9+/ssW9OJDzulMnzpQejySitJvRrN6mOP5+8MhKRNal0FwnTqH1fA+asuCWDVzKaEVerZJDjxi2Mvekn/ZQ3GqGUBZDye3zzIy8yvmsMBhvVj+XtLl0Ojhc1LWFyfeQZyUqdORprjNRnL17Mf2++0b+j2oapqhGlpSbAh59dnFHxWcj57/B9xRi/60VG24qjZ6D/BhDFzMHeouuNUWrTgt8uJnKLg+r3N4Ouo7exMR/aQhBOe2jk/gP/CPCBz1t67JkNHgr50XQpPV5g2LQCyhvsA/HEAty59W0vMCU9dmFpMJwCw5AC+n0jVUpDzygURpiCIMAVBhCnUdGHa+siUYEGXWuWFdHWeJbEm6J4w61raZUi0CVLHFESYgiDCFAQRpiDCFAQRpiDCFAQRpiDCFAQRpiCIMAURpiCIMAURpiCIMAVBhClQsyYKC0Lp5ORhaJSTD2iveZBX5pxyfWN9EaZQ5azZQa8Xlp0E6Dl42UlOQ0hcWR7cXq0vwhQqmVt/5N1nsmkrOeYbjwJkW2ivly+XFYSHW9cmIkyhcgmbmnqfSSqEHEoBIORwSjmCiJlx60MRplC5ZMelOA1xfJIQth9MSJWiXKh86o71exLvsQelu0hA+jEFQYQpiDAFQYQpiDAFQYQpCCJMQYQpCCJMQYQpCCJMQRBhCiJMQUDW/AhPm+u/3Cy8a9dXhCnoCrHHll3Sd7TkdiKjGjlaSVEu6AZrZkRjPuW777pB6MRT1ZljRn3fzV/iX3iYPG70sjcP9scRHJ6zrk5hnnt7rghTeKikvKb5QX5uHnRZIHVMQVd4KcgNOLXskLTKBV2ihbZpvjHZ6jkfEaage7jObC3CFHSKjF+2ZPUe9JxKhCnoEglXvj/uNuRlqWMKukXIp1eb/8dXGj+CTnFn38aznQe0MxdhCrpE7pXZf9i8OgCZxCHoFGvWRiOziwSd4/Qu3FrWASDyqm9dLkTh3hiZxCE8fbov1fayh0w8BWvGjl0jOabwlDn3yyHHwf3qAtsOY/yK17lfDIb8stNwcFMRpvA0+WtBsk8Xl4vAz+vr/eMNdm+fPFRzeEEzEabwtNF8YAEQ6fqfjtBiiatq1orvpCgXni4eYzIL75q5/M0V7Fpz5y/7MR4iTOGp0rz5A0bX53b8XHJMQedwm+WAdBcJusbFC4H2e2JFmIKOseaDqJCJYVKUCzrFuQ07NAs0sdkiTEGnuLktxeYQDSxFmIJO0WJJPmDgJcIUdAq71rITh4Ds9iYIIkxBhCkIIkxBEGEKIkxBEGEKIkxBEGEKyKkVglBxUg7HPon3KBGmUCVETX8i9aSIMIUqIS/uyfzXe6GPCFOoZCy90h7lJPtWjn49i4fb+7zaVIQpVDIBy/If5eTynCtmUzo+3N7cXYpyobKxt3+kE3MLDH0Cke4iAenHFAQRpiDCFAQRpiCIMAURpiCIMAURpiCIMAURpiCIMAVBhCmIMAVBhCmIMAVBhCkIIkxBhCkIIkxBhCkIIkxBhCkIIkxBEGEKIkxBEGEKIkxBEGEKIkxBEGEKgghTEGEKgghTEGEKgghTEGFKFAjUmCP77lyp9he9DRmRWWW5qKOqjOek3C47nJTbgK19xQJNSK5rzu0UbK1jM4ub3/9bV7BRA2TdNreN1asbn4xN4VWLSZ2MeEBtetvc9na6Nn+rYwnZsTklQtFkV7sw1x+q9riKhXNvGJfhwOD/elTGcw5+9F6vsuwPfaTAmAkVC3Tb5vdasWI7owfMO1ncfPTA+Sd0UZjDJgNEftR61OdG763awLBRXxi+t/qXQlvv904uBqY2+2/Ay18cBMDqvQ4Q9VHJ/Co9ulqFadgl5ffIyKcRXcllJqJeg5jKeMihQz/fKMv+8EHAtoKBbt9fP5z/HcImOeRCcXPrlJDzuihMc1OAqD238nYZ1tt2CPO8nYb1thXlRhq384cA1z/2XC/YGQ6Amdcl0OyJqbxX0FMq7ufX8XEIQjmwXtG/GoUZcyRbolwoD0aBrtUoTEFAuosEEaYgiDAFQYQpiDAFQYQpiDAFQYQpiDAFQYQpCCJMQYQpCCJMQYQpCCJMQRBhCiJMQagw/w9oJ/bIpeajDAAAAABJRU5ErkJggg==" xlink:href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements: (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil....', 'Consider the following statements:
+
+(i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil.
+
+(ii) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the voltage coil circuit.
+', '**Idea:** When the pressure coil is connected on the load side, the current coil also carries the pressure-coil current, so the meter reads extra power.
+
+**Steps:** The compensating coil carries that same pressure-coil current in the opposite sense and cancels it. It corrects the **voltage-coil circuit** effect: (ii) true, (i) false.
+
+**Trap:** The current-coil loss is not compensated this way.
+
+**Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil....'), stem_md = 'Consider the following statements:
+
+(i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil.
+
+(ii) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the voltage coil circuit.
+', solution_md = '**Idea:** When the pressure coil is connected on the load side, the current coil also carries the pressure-coil current, so the meter reads extra power.
+
+**Steps:** The compensating coil carries that same pressure-coil current in the opposite sense and cancels it. It corrects the **voltage-coil circuit** effect: (ii) true, (i) false.
+
+**Trap:** The current-coil loss is not compensated this way.
+
+**Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) is true but (ii) is false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) is false but (ii) is true', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both (i) and (ii) are true', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For a load, the voltage and current are $v(t) = E1\sin(\omega t) + E3\sin(3\omega t)$ and $i(t) = I1\sin(\omega t - \phi1) + I3\sin(3\omega t - \phi3) +...', 'For a load, the voltage and current are $v(t) = E_1\sin(\omega t) + E_3\sin(3\omega t)$ and $i(t) = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin(5\omega t)$. The average power measured by the wattmeter is
+', '**Idea:** Only voltage and current of the **same frequency** give average power.
+
+**Steps:** 1st: $\frac12E_1I_1\cos\phi_1$; 3rd: $\frac12E_3I_3\cos\phi_3$; 5th: no voltage, so no power. Sum: **option C**.
+
+**Trap:** Cross terms (like $E_1I_3$) average to zero.
+
+**Also remember:** harmonic current alone (no harmonic voltage) adds to rms current but not to power: low power factor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a load, the voltage and current are $v(t) = E1\sin(\omega t) + E3\sin(3\omega t)$ and $i(t) = I1\sin(\omega t - \phi1) + I3\sin(3\omega t - \phi3) +...'), stem_md = 'For a load, the voltage and current are $v(t) = E_1\sin(\omega t) + E_3\sin(3\omega t)$ and $i(t) = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin(5\omega t)$. The average power measured by the wattmeter is
+', solution_md = '**Idea:** Only voltage and current of the **same frequency** give average power.
+
+**Steps:** 1st: $\frac12E_1I_1\cos\phi_1$; 3rd: $\frac12E_3I_3\cos\phi_3$; 5th: no voltage, so no power. Sum: **option C**.
+
+**Trap:** Cross terms (like $E_1I_3$) average to zero.
+
+**Also remember:** harmonic current alone (no harmonic voltage) adds to rms current but not to power: low power factor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\frac12 E_1I_1\cos\phi_1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\frac12[E_1I_1\cos\phi_1 + E_1I_3\cos\phi_3 + E_1I_5]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\frac12[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3]$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\frac12[E_1I_1\cos\phi_1 + E_3I_1\cos\phi_1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q19'), ('APGCL-2023', '69')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load...', 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load impedance angle in radians is
+', '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1 - W_2}{W_1 + W_2}$.
+
+**Steps:** $W_1 = 2W_2$: $\tan\phi = \sqrt3\cdot\dfrac13 = \dfrac{1}{\sqrt3}$, $\phi = 30^\circ = $ **$\pi/6$**.
+
+**Trap:** Forgetting the $\sqrt3$ gives $\tan\phi = 1/3$.
+
+**Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load...'), stem_md = 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load impedance angle in radians is
+', solution_md = '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1 - W_2}{W_1 + W_2}$.
+
+**Steps:** $W_1 = 2W_2$: $\tan\phi = \sqrt3\cdot\dfrac13 = \dfrac{1}{\sqrt3}$, $\phi = 30^\circ = $ **$\pi/6$**.
+
+**Trap:** Forgetting the $\sqrt3$ gives $\tan\phi = 1/3$.
+
+**Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '69', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q19', '69');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\pi/12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\pi/8$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\pi/6$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi/3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is', 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is
+', '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$.
+
+**Steps:** $\tan\phi = 1.732\times150/350 = 0.742$, $\phi = 36.6^\circ$, pf $= $ **0.803**.
+
+**Trap:** Using $W_2/W_1$ directly.
+
+**Also remember:** total power $= W_1 + W_2 = 350$ W.
+', 'READY', 'NAT', 0.79, 0.81, 1, 'UNVERIFIED', 'gate-2014-s2-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is'), stem_md = 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is
+', solution_md = '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$.
+
+**Steps:** $\tan\phi = 1.732\times150/350 = 0.742$, $\phi = 36.6^\circ$, pf $= $ **0.803**.
+
+**Trap:** Using $W_2/W_1$ directly.
+
+**Also remember:** total power $= W_1 + W_2 = 350$ W.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.79, nat_max = 0.81, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.707', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.803', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.866', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150....', 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150. If the wattmeter is used with 150 V voltage setting and 10 A current setting, the multiplying factor of the wattmeter is
+', '**Idea:** Full-scale power of an LPF meter $= V\cdot I\cdot \text{pf}$.
+
+**Steps:** $150\times10\times0.2 = 300$ W on a 150-division scale: factor **2**.
+
+**Trap:** Forgetting the rated pf (0.2) gives 10.
+
+**Also remember:** LPF meters are used for no-load (OC) tests of transformers.
+', 'READY', 'NAT', 2, 2, 1, 'UNVERIFIED', 'gate-2014-s3-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150....'), stem_md = 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150. If the wattmeter is used with 150 V voltage setting and 10 A current setting, the multiplying factor of the wattmeter is
+', solution_md = '**Idea:** Full-scale power of an LPF meter $= V\cdot I\cdot \text{pf}$.
+
+**Steps:** $150\times10\times0.2 = 300$ W on a 150-division scale: factor **2**.
+
+**Trap:** Forgetting the rated pf (0.2) gives 10.
+
+**Also remember:** LPF meters are used for no-load (OC) tests of transformers.
+', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured...', 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured by the two-wattmeter method. The readings of the two wattmeters are
+', '**Idea:** $W_1 + W_2 = P$ and $W_1 - W_2 = \dfrac{P\tan\phi}{\sqrt3}$.
+
+**Steps:** $\phi = 45^\circ$: $W_1 - W_2 = 5/1.732 = 2.887$. So $W_1 = 3.94$, $W_2 = 1.06$ kW: **option A**.
+
+**Trap:** Option C is pf 0.5.
+
+**Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured...'), stem_md = 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured by the two-wattmeter method. The readings of the two wattmeters are
+', solution_md = '**Idea:** $W_1 + W_2 = P$ and $W_1 - W_2 = \dfrac{P\tan\phi}{\sqrt3}$.
+
+**Steps:** $\phi = 45^\circ$: $W_1 - W_2 = 5/1.732 = 2.887$. So $W_1 = 3.94$, $W_2 = 1.06$ kW: **option A**.
+
+**Trap:** Option C is pf 0.5.
+
+**Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.94 kW and 1.06 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.50 kW and 2.50 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5.00 kW and 0.00 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.96 kW and 2.04 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '5'), ('AEGCL-2023', '58'), ('FOREST-2025', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters...', 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
+', '**Idea:** Same as "one reads twice the other".
+
+**Steps:** $\tan\phi = \sqrt3\cdot\frac13$, $\phi = 30^\circ$, pf $= $ **0.866**.
+
+**Trap:** None; learn this pair by heart: ratio 2:1 means pf 0.866.
+
+**Also remember:** ratio 1:0 (one zero) means pf 0.5.
+
+**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters...'), stem_md = 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
+', solution_md = '**Idea:** Same as "one reads twice the other".
+
+**Steps:** $\tan\phi = \sqrt3\cdot\frac13$, $\phi = 30^\circ$, pf $= $ **0.866**.
+
+**Trap:** None; learn this pair by heart: ratio 2:1 means pf 0.866.
+
+**Also remember:** ratio 1:0 (one zero) means pf 0.5.
+
+**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '58', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '18', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5', '58', '18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.532', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.632', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.707', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.866', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.5'), ('AEPHE-2024', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A dynamometer type wattmeter responds to the', 'A dynamometer type wattmeter responds to the
+', '**Idea:** The moving system cannot follow the double-frequency torque, so it settles at the average.
+
+**Steps:** Average of $vi$ = **average active power**.
+
+**Trap:** Reactive power averages to zero in $vi$.
+
+**Also remember:** it reads correctly on both AC and DC.
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A dynamometer type wattmeter responds to the'), stem_md = 'A dynamometer type wattmeter responds to the
+', solution_md = '**Idea:** The moving system cannot follow the double-frequency torque, so it settles at the average.
+
+**Steps:** Average of $vi$ = **average active power**.
+
+**Trap:** Reactive power averages to zero in $vi$.
+
+**Also remember:** it reads correctly on both AC and DC.
+
+**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '20', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.5', '20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'average value of active power', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'average value of reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'peak value of active power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'peak value of reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the...', 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
+', '**Idea:** Pressure-coil inductance makes its current lag the voltage by a small angle $\beta$.
+
+**Steps:** Reading $\propto \cos(\phi - \beta)$ instead of $\cos\phi$; at low pf ($\phi$ near 90°) this error is large. Cause: **pressure coil V and I not in phase**.
+
+**Trap:** The current coil does not set the phase error.
+
+**Also remember:** error $\approx \tan\phi\tan\beta$, which grows fast as pf falls.
+
+**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the...'), stem_md = 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
+', solution_md = '**Idea:** Pressure-coil inductance makes its current lag the voltage by a small angle $\beta$.
+
+**Steps:** Reading $\propto \cos(\phi - \beta)$ instead of $\cos\phi$; at low pf ($\phi$ near 90°) this error is large. Cause: **pressure coil V and I not in phase**.
+
+**Trap:** The current coil does not set the phase error.
+
+**Also remember:** error $\approx \tan\phi\tan\beta$, which grows fast as pf falls.
+
+**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'current coil are not in phase', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'current coil are not in quadrature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'pressure coil are not in phase', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pressure coil are not in quadrature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is', 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is
+', '**Idea:** Meter constant = revolutions per kWh.
+
+**Steps:** Energy $= 0.45\times100/3600 = 0.0125$ kWh. $10/0.0125 = $ **800 rev/kWh**.
+
+**Trap:** Forgetting to change seconds to hours.
+
+**Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is'), stem_md = 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is
+', solution_md = '**Idea:** Meter constant = revolutions per kWh.
+
+**Steps:** Energy $= 0.45\times100/3600 = 0.0125$ kWh. $10/0.0125 = $ **800 rev/kWh**.
+
+**Trap:** Forgetting to change seconds to hours.
+
+**Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1600', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.17'), ('APGCL-2023', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is', 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is
+', '**Idea:** Blondel''s theorem: $n$ wires need $n - 1$ wattmeters.
+
+**Steps:** 3 wires: **2**.
+
+**Trap:** One wattmeter works only for a balanced load.
+
+**Also remember:** 3-phase 4-wire needs 3.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is'), stem_md = 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is
+', solution_md = '**Idea:** Blondel''s theorem: $n$ wires need $n - 1$ wattmeters.
+
+**Steps:** 3 wires: **2**.
+
+**Trap:** One wattmeter works only for a balanced load.
+
+**Also remember:** 3-phase 4-wire needs 3.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '55', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.17', '55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil...', 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil (1000 Ω) is connected across the supply, i.e. on the supply side of the current coil. The measured power compared to the load power will be
+', '**Idea:** With the voltage coil on the supply side, the meter also reads the loss in its own current coil.
+
+**Steps:** Extra $= I^2R_c = 20^2\times0.02 = 8$ W. Load $= 4000$ W. Error $= 8/4000 = $ **0.2 % more**.
+
+**Trap:** Counting the voltage-coil loss (40 W, 1 %) applies to the other connection.
+
+**Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil...'), stem_md = 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil (1000 Ω) is connected across the supply, i.e. on the supply side of the current coil. The measured power compared to the load power will be
+', solution_md = '**Idea:** With the voltage coil on the supply side, the meter also reads the loss in its own current coil.
+
+**Steps:** Extra $= I^2R_c = 20^2\times0.02 = 8$ W. Load $= 4000$ W. Error $= 8/4000 = $ **0.2 % more**.
+
+**Trap:** Counting the voltage-coil loss (40 W, 1 %) applies to the other connection.
+
+**Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.4 % less', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.2 % less', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.2 % more', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 % more', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when', 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when
+', '**Idea:** On the supply side, the meter adds the current-coil loss $I^2R_c$.
+
+**Steps:** This loss is small when the load current is small, i.e. **load impedance high**.
+
+**Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
+
+**Also remember:** a compensated wattmeter removes the pressure-coil error.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when'), stem_md = 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when
+', solution_md = '**Idea:** On the supply side, the meter adds the current-coil loss $I^2R_c$.
+
+**Steps:** This loss is small when the load current is small, i.e. **load impedance high**.
+
+**Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
+
+**Also remember:** a compensated wattmeter removes the pressure-coil error.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'load impedance is high', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'load impedance is low', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'supply voltage is low', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-calibration-phantom-loading-2';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because', 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because
+', '**Idea:** Phantom (fictitious) loading feeds the current coil from a low-voltage, high-current source and the pressure coil from a separate normal-voltage, low-current source.
+
+**Steps:** No real load takes full power, so the **power consumed is very small**.
+
+**Trap:** Accuracy comes from the potentiometer, not from phantom loading.
+
+**Also remember:** also used for testing energy meters.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because'), stem_md = 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because
+', solution_md = '**Idea:** Phantom (fictitious) loading feeds the current coil from a low-voltage, high-current source and the pressure coil from a separate normal-voltage, low-current source.
+
+**Steps:** No real load takes full power, so the **power consumed is very small**.
+
+**Trap:** Accuracy comes from the potentiometer, not from phantom loading.
+
+**Also remember:** also used for testing energy meters.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '2', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the arrangement gives accurate results', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the power consumed during calibration is minimum', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the method gives quick results', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'on-site calibration is possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-calibration-phantom-loading-2');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Creeping is the phenomenon that occurs in', 'Creeping is the phenomenon that occurs in
+', '**Idea:** Creeping is slow continuous rotation of the disc with no load current.
+
+**Steps:** Happens in the induction **energy meter** (over-compensation for friction or overvoltage).
+
+**Trap:** Indicating instruments have springs and cannot creep.
+
+**Also remember:** cure: two holes drilled on opposite sides of the disc.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Creeping is the phenomenon that occurs in'), stem_md = 'Creeping is the phenomenon that occurs in
+', solution_md = '**Idea:** Creeping is slow continuous rotation of the disc with no load current.
+
+**Steps:** Happens in the induction **energy meter** (over-compensation for friction or overvoltage).
+
+**Trap:** Indicating instruments have springs and cannot creep.
+
+**Also remember:** cure: two holes drilled on opposite sides of the disc.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ammeter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'voltmeter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'energy meter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'wattmeter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the...', 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
+', '**Idea:** Total power $= W_1 + W_2$.
+
+**Steps:** $500 - 500 = 0$, so the load takes no real power: pf **zero**.
+
+**Trap:** A negative reading is real; do not drop the sign.
+
+**Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the...'), stem_md = 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
+', solution_md = '**Idea:** Total power $= W_1 + W_2$.
+
+**Steps:** $500 - 500 = 0$, so the load takes no real power: pf **zero**.
+
+**Trap:** A negative reading is real; do not drop the sign.
+
+**Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.9 lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5 lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'power-measurement-blondel-two-wattmeter-120';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the readings of two wattmeters are equal and positive in the two-wattmeter method, the load power factor in a balanced 3-phase, 3-wire circuit will be', 'If the readings of two wattmeters are equal and positive in the two-wattmeter method, the load power factor in a balanced 3-phase, 3-wire circuit will be
+', '**Idea:** $\tan\phi = \sqrt3(W_1 - W_2)/(W_1+W_2)$.
+
+**Steps:** Equal readings: $\tan\phi = 0$, pf **unity**.
+
+**Trap:** None.
+
+**Also remember:** the four cases: equal → 1; 2:1 → 0.866; one zero → 0.5; equal and opposite → 0.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the readings of two wattmeters are equal and positive in the two-wattmeter method, the load power factor in a balanced 3-phase, 3-wire circuit will be'), stem_md = 'If the readings of two wattmeters are equal and positive in the two-wattmeter method, the load power factor in a balanced 3-phase, 3-wire circuit will be
+', solution_md = '**Idea:** $\tan\phi = \sqrt3(W_1 - W_2)/(W_1+W_2)$.
+
+**Steps:** Equal readings: $\tan\phi = 0$, pf **unity**.
+
+**Trap:** None.
+
+**Also remember:** the four cases: equal → 1; 2:1 → 0.866; one zero → 0.5; equal and opposite → 0.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.866', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('power-measurement-blondel-two-wattmeter-120');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is', 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
+', '**Idea:** $P = \dfrac{\text{revs}}{K\cdot t}$.
+
+**Steps:** Energy $= 5/1200$ kWh in $75/3600$ h: $P = \dfrac{5\times3600}{1200\times75} = 0.2$ kW $=$ **200 W**.
+
+**Trap:** Forgetting seconds-to-hours.
+
+**Also remember:** same formula as the meter-constant question, solved the other way.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is'), stem_md = 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
+', solution_md = '**Idea:** $P = \dfrac{\text{revs}}{K\cdot t}$.
+
+**Steps:** Energy $= 5/1200$ kWh in $75/3600$ h: $P = \dfrac{5\times3600}{1200\times75} = 0.2$ kW $=$ **200 W**.
+
+**Trap:** Forgetting seconds-to-hours.
+
+**Also remember:** same formula as the meter-constant question, solved the other way.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1000 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '500 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'energy-meter-constant-rev-kwh-3';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the...', 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
+', '**Idea:** $K = \text{revs}/\text{kWh}$.
+
+**Steps:** Energy $= 230\times20\times2 = 9.2$ kWh. $K = 2300/9.2 = $ **250 rev/kWh**.
+
+**Trap:** None; watch kWh.
+
+**Also remember:** the meter constant is printed on the energy meter nameplate.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the...'), stem_md = 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
+', solution_md = '**Idea:** $K = \text{revs}/\text{kWh}$.
+
+**Steps:** Energy $= 230\times20\times2 = 9.2$ kWh. $K = 2300/9.2 = $ **250 rev/kWh**.
+
+**Trap:** None; watch kWh.
+
+**Also remember:** the meter constant is printed on the energy meter nameplate.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '230 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '250 rev/kWh', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('energy-meter-constant-rev-kwh-3');
+END $ppimport$;
+DO $ppimport$
+DECLARE qid int; subj int; tid int;
+BEGIN
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'wattmeter-connections-errors-86';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A wattmeter has a full-scale range of 250 W. It has an error of ±1 % of true value. What would be the range of the reading if the true power is 1250 W?', 'A wattmeter has a full-scale range of 250 W. It has an error of ±1 % of true value. What would be the range of the reading if the true power is 1250 W?
+', '**Idea:** Here the error is a percentage of the **true value**.
+
+**Steps:** 1 % of 1250 $= 12.5$ W: **1237.5 W to 1262.5 W**.
+
+**Trap:** Errors given as "% of full scale" are a fixed amount (here 2.5 W).
+
+**Also remember:** full-scale error grows (as a %) at low readings; use the meter near full scale.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A wattmeter has a full-scale range of 250 W. It has an error of ±1 % of true value. What would be the range of the reading if the true power is 1250 W?'), stem_md = 'A wattmeter has a full-scale range of 250 W. It has an error of ±1 % of true value. What would be the range of the reading if the true power is 1250 W?
+', solution_md = '**Idea:** Here the error is a percentage of the **true value**.
+
+**Steps:** 1 % of 1250 $= 12.5$ W: **1237.5 W to 1262.5 W**.
+
+**Trap:** Errors given as "% of full scale" are a fixed amount (here 2.5 W).
+
+**Also remember:** full-scale error grows (as a %) at low readings; use the meter near full scale.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1225.5 W to 1275.5 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1237.5 W to 1262.5 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1247.5 W to 1252.5 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1240 W to 1260 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('wattmeter-connections-errors-86');
 END $ppimport$;
 
 -- mock tests

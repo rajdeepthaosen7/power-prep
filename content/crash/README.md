@@ -1,0 +1,33 @@
+# Crash course (Dec 2026 → exam 3 Jan 2027)
+
+Owner's plan (5 Dec 2026): mocks only, every mock mixes all 9 subjects, round by round.
+Read this file first in a new session; it is the progress file (saves quota).
+
+## What goes in
+- Every GATE EE **1-mark** question of the round's chapters (1992–2026; 1-mark = 2007–09 Q1–20, 2010–21 Q1–25,
+  2022+ Q11–35, 1995–2002 Q1.x, 2003–05 Q1–30, 2006 Q1–20).
+- APSC one-liners of those chapters: APSC 2023 AM papers (all), plus JM, AE/JE PHE, UTO, Forest, EI/PED papers.
+- No GATE 2-mark questions (kept for a later separate list). No calculator-heavy items.
+- Solution format: **Idea / Steps / Trap / Also remember**, short. "Asked before (APSC)" lines for repeats.
+- Scanned figures: crop from the PDF page (`/home/claude/work/crash/figs/crop.py`), wrapped as SVG (`class="scan"`).
+
+## Where it lives
+- Questions: `content/<subject>/<NN-chapter>/questions-crash-<round>.yml` (chapter gets `dir:` in chapters.yml; questions
+  use the chapter's legacy topic slugs). When the chapter is written properly later, keep the same keys.
+- A question already written elsewhere (chapter files or `gate-papers/`) is **reused by key**, never duplicated.
+- Mocks: `content/crash/rounds.yml` → `python3 content/tools/build_crash.py` → `R__content_zzz_crash.sql`
+  (kind MOCK, code `crash-r<round>-m<n>`, +1.5 / −0.375, APSC pace). API `/api/crash`, page `/crash`.
+- Generator scripts (data in Python): `/home/claude/work/crash/r1_*.py` with `r1_lib.py`.
+
+## Rounds
+| Round | Chapters | Questions | Status |
+|---|---|---|---|
+| 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026 |
+| 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | | Next |
+| 3 | PS protection & breakers, induction motor, LTI/convolution, frequency response, instrument transformers & CRO, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | | |
+| 4 | PS stability & power flow, synchronous machines, sampling & Z-transform, compensators & state space, transducers, diodes & transistors, AC controllers & drives, AC power & 3-phase, (EMF done) | | |
+| 5+ | Remaining chapters, then full mixed papers | | |
+
+Skipped in Round 1 (figure unclear or answer not sure; add later): GATE 2011 Q12, GATE 2012 Q5, GATE 2015 S1-Q22,
+GATE 2015 S2-Q24, GATE 2020 Q3, GATE 2000 Q1.3, GATE 2002 Q1.7, GATE 2003 Q4, GATE 2005 Q1, GATE 2006 (OCR unreadable),
+GATE 1992–94 and 1996 (scans not split yet).

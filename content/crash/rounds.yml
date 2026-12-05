@@ -1,0 +1,200 @@
+# Crash course mocks (Dec 2026, exam 3 Jan 2027). Each round covers the next most-asked chapter of every subject.
+# Every mock mixes all 9 subjects. Marking: Paper I, +1.5 / -0.375. Time: APSC pace per question (build_crash.py).
+# Round 1 chapters: PS line performance, DC machines, Laplace, time response, power & energy measurement,
+# op-amps, controlled rectifiers, network theorems, magnetostatics.
+- round: 1
+  name: Round 1
+  mocks:
+  - code: crash-r1-m1
+    title: 'Round 1: Mock 1'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+      rectifiers, network theorems, magnetostatics).'
+    questions:
+    - gate2016-s2-q15
+    - aephe-2024-63
+    - apgcl-2023-20
+    - gate-2011-9
+    - forest-2025-23
+    - gate-2015-s1-17
+    - gate-2007-18
+    - aegcl-2023-79
+    - gate-2000-1-1
+    - gate-2005-18
+    - gate-2014-s3-13
+    - uto-2025-18
+    - gate-2018-9
+    - gate-2010-8
+    - gate-2025-17
+    - aephe-2024-50
+    - gate-2014-s3-24
+    - gate-2022-23
+    - aephe-2024-83
+    - gate-2023-30
+    - gate-2004-22
+    - gate-2026-13
+    - jephe-2025-35
+    - aegcl-2023-62
+    - gate-2026-26
+    - jmaegcl-2023-3
+    - gate-2017-s1-4
+    - gate-1999-1-14
+    - apgcl-2023-29
+    - gate-2012-15
+    - forest-2025-65
+    - gate-1999-1-11
+    - gate-2015-s2-21
+    - gate-2018-23
+    - gate-2026-24
+    - aegcl-2023-44
+    - aegcl-2023-9
+    - forest-2025-64
+    - apdcl-2023-98
+    - gate-2017-s2-11
+    - apdcl-2023-69
+    - eiped-2024-70
+    - aegcl-2023-11
+    - gate2016-s1-q24
+  - code: crash-r1-m2
+    title: 'Round 1: Mock 2'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+      rectifiers, network theorems, magnetostatics).'
+    questions:
+    - gate-2010-16
+    - forest-2025-36
+    - aegcl-2023-100
+    - gate-1995-1-2
+    - gate-2009-1
+    - gate-2011-11
+    - gate-2017-s2-16
+    - aephe-2024-37
+    - apgcl-2023-100
+    - gate-2014-s3-14
+    - aegcl-2023-10
+    - gate-2015-s1-19
+    - gate-2000-1-24
+    - gate-2001-1-16
+    - gate-2022-16
+    - gate-2004-30
+    - jephe-2025-17
+    - gate-2003-5
+    - gate-2017-s2-24
+    - gate-2011-5
+    - gate-2014-s1-4
+    - gate-2010-11
+    - eiped-2024-39
+    - gate-2014-s1-22
+    - gate-2012-23
+    - gate-2008-2
+    - aegcl-2023-30
+    - apgcl-2023-21
+    - gate2016-s1-q3
+    - aegcl-2023-48
+    - gate-2001-1-17
+    - gate2016-s2-q2
+    - gate-2025-27
+    - gate-2007-7
+    - aegcl-2023-31
+    - gate-2003-29
+    - gate-2023-17
+    - gate-2003-21
+    - gate-2012-25
+    - apdcl-2023-19
+    - apdcl-2023-75
+    - gate-2010-25
+    - jmaegcl-2023-30
+  - code: crash-r1-m3
+    title: 'Round 1: Mock 3'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+      rectifiers, network theorems, magnetostatics).'
+    questions:
+    - gate-2008-15
+    - gate-2000-1-8
+    - gate-2014-s2-10
+    - eiped-2024-100
+    - gate-1997-1-5
+    - gate-2010-21
+    - gate-2019-9
+    - gate-2014-s2-q11
+    - gate-2021-5
+    - gate-2001-1-13
+    - gate-2018-24
+    - gate-1995-1-1
+    - gate-2024-22
+    - gate-2014-s2-20
+    - gate-2018-15
+    - gate-2007-13
+    - apdcl-2023-44
+    - gate-2026-16
+    - gate-1995-1-12
+    - apdcl-2023-71
+    - gate2016-s2-q4
+    - gate-2014-s2-17
+    - gate-2014-s3-19
+    - gate-2013-1
+    - gate-2022-33
+    - gate-1998-1-1
+    - aegcl-2023-28
+    - apgcl-2023-31
+    - gate-1995-1-3
+    - gate-2000-1-25
+    - jephe-2025-30
+    - gate-1997-1-9
+    - gate-2000-1-18
+    - gate-2011-16
+    - gate-1999-1-15
+    - aegcl-2023-12
+    - gate-1997-1-15
+    - gate-2018-5
+    - gate-2018-3
+    - apdcl-2023-74
+    - gate-2015-s2-16
+    - gate-2000-1-17
+    - jephe-2025-53
+  - code: crash-r1-m4
+    title: 'Round 1: Mock 4'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+      rectifiers, network theorems, magnetostatics).'
+    questions:
+    - gate-2009-9
+    - eiped-2024-86
+    - gate-2019-13
+    - gate-2024-21
+    - gate-2004-25
+    - gate-2009-12
+    - aegcl-2023-73
+    - gate-2020-19
+    - gate2016-s1-q14
+    - gate-2025-32
+    - uto-2025-65
+    - gate-2015-s2-14
+    - gate-2018-25
+    - gate-2011-10
+    - gate-1997-1-14
+    - aegcl-2023-76
+    - gate-2021-4
+    - gate-1999-1-2
+    - gate-1998-1-4
+    - apdcl-2023-70
+    - gate-2019-1
+    - gate-2017-s2-6
+    - jephe-2025-28
+    - gate-2014-s3-22
+    - gate-2007-14
+    - gate-2013-7
+    - gate-2013-10
+    - forest-2025-45
+    - apgcl-2023-23
+    - aegcl-2023-98
+    - gate-1998-1-12
+    - gate-2014-s1-19
+    - gate-2003-18
+    - gate-1997-1-11
+    - gate-2003-3
+    - gate-2011-7
+    - gate-1995-1-11
+    - gate-2025-22
+    - forest-2025-25
+    - gate-2003-30
+    - gate-2007-16
+    - apdcl-2023-2
+    - apgcl-2023-25

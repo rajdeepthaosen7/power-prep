@@ -1,0 +1,613 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2008-15
+  topic: transmission-line-propagation-wavelength-108
+  sources:
+  - code: GATE-2008
+    q: '15'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '37'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An extra high voltage transmission line of length 300 km can be approximated by a lossless line having propagation constant $\beta = 0.00127$ radians per km. Then the percentage ratio of line length to wavelength will be given by
+  options:
+  - label: A
+    md: 24.24 %
+  - label: B
+    md: 12.12 %
+  - label: C
+    md: 19.05 %
+  - label: D
+    md: 6.06 %
+    correct: true
+  solution: |
+    **Idea:** Wavelength $\lambda = 2\pi/\beta$.
+
+    **Steps:** $\lambda = 2\pi / 0.00127 \approx 4947$ km. Ratio $= 300/4947 = 0.0606$, i.e. **6.06 %**. (Shortcut: $\beta l/2\pi = 0.381/6.283$.)
+
+    **Trap:** 12.12 % comes from using $\pi$ instead of $2\pi$.
+
+    **Also remember:** at 50 Hz, $\lambda \approx 6000$ km for an overhead line (speed of light / 50); a line is "long" above about 250 km.
+- key: gate-2009-9
+  topic: transmission-line-losses-efficiency-154
+  sources:
+  - code: GATE-2009
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a fixed value of complex power flow in a transmission line having a sending end voltage $V$, the real power loss will be proportional to
+  options:
+  - label: A
+    md: $V$
+  - label: B
+    md: $V^2$
+  - label: C
+    md: $1/V^2$
+    correct: true
+  - label: D
+    md: $1/V$
+  solution: |
+    **Idea:** For fixed $S$, current $I = S/V$; loss $= I^2R$.
+
+    **Steps:** $P_{loss} = (S/V)^2 R \propto 1/V^2$.
+
+    **Trap:** $1/V$ is the current, not the loss.
+
+    **Also remember:** doubling transmission voltage cuts the loss to one quarter; this is why power is sent at high voltage.
+- key: gate-2010-16
+  topic: travelling-waves-cable-parameters-112
+  sources:
+  - code: GATE-2010
+    q: '16'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '96'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a step voltage wave of magnitude 1 pu travelling along a lossless transmission line that terminates in a reactor. The voltage magnitude across the reactor at the instant the travelling wave reaches the reactor is
+  options:
+  - label: A
+    md: −1 pu
+  - label: B
+    md: 1 pu
+  - label: C
+    md: 2 pu
+    correct: true
+  - label: D
+    md: 3 pu
+  solution: |
+    **Idea:** At the first instant an inductor does not let current change, so it acts as an **open circuit**.
+
+    **Steps:** Open end: reflection coefficient $\Gamma = +1$, so voltage $= V + \Gamma V = 2V = $ **2 pu**.
+
+    **Trap:** A capacitor at the end acts as a short at the first instant (voltage 0).
+
+    **Also remember:** open end doubles voltage, short end makes it zero; matched load ($Z_L = Z_c$) gives no reflection.
+- key: gate-2011-7
+  topic: transmission-line-transmission-configuration-228
+  sources:
+  - code: GATE-2011
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A nuclear power station of 500 MW capacity is located 300 km away from a load center. Select the most suitable power evacuation transmission configuration among the following options.
+  options:
+  - label: A
+    md: 132 kV, 300 km double circuit
+  - label: B
+    md: 132 kV, 300 km single circuit with 40 % series capacitor compensation
+  - label: C
+    md: 400 kV, 300 km single circuit
+  - label: D
+    md: 400 kV, 300 km double circuit
+    correct: true
+  solution: |
+    **Idea:** Check the surge impedance loading (SIL) and reliability.
+
+    **Steps:** SIL of a 132 kV line is only about 50 MW, far below 500 MW. A 400 kV line has SIL about 500 MW, so one circuit would run at its limit with no spare. A nuclear station must never lose its evacuation path, so **400 kV double circuit**.
+
+    **Trap:** Series compensation of a 132 kV line cannot lift it tenfold.
+
+    **Also remember:** SIL $= V_L^2/Z_c$ with $Z_c \approx 400\ \Omega$ for overhead lines.
+- key: gate-2014-s3-14
+  topic: transmission-line-distortionless-line-260
+  sources:
+  - code: GATE-2014
+    q: S3-Q14
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a long transmission line, $r$, $l$, $g$ and $c$ are the resistance, inductance, shunt conductance and capacitance per unit length, respectively. The condition for distortionless transmission is
+  options:
+  - label: A
+    md: $rl = gc$
+  - label: B
+    md: $r = \sqrt{l/c}$
+  - label: C
+    md: $rc = lg$
+    correct: true
+  - label: D
+    md: $g = \sqrt{c/l}$
+  solution: |
+    **Idea:** A line is distortionless (Heaviside condition) when $r/l = g/c$.
+
+    **Steps:** $r/l = g/c \Rightarrow rc = lg$.
+
+    **Trap:** $\sqrt{l/c}$ is the surge impedance, not the condition.
+
+    **Also remember:** then attenuation $\alpha = \sqrt{rg}$ and speed are the same for all frequencies, so the wave shape is kept.
+- key: gate-2017-s2-24
+  topic: transmission-line-sil-surge-impedance-148
+  sources:
+  - code: GATE-2017_2
+    q: '24'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The nominal-$\pi$ circuit of a transmission line has series impedance $Z = 100\angle 80^\circ\ \Omega$, and each of its two shunt branches has reactance $X = 3300\ \Omega$. The magnitude of the characteristic impedance of the transmission line, in $\Omega$, is
+  nat:
+    min: 400
+    max: 412
+  options:
+  - label: A
+    md: '287.2'
+  - label: B
+    md: '406.2'
+    correct: true
+  - label: C
+    md: '574.5'
+  - label: D
+    md: '812.4'
+  solution: |
+    **Idea:** $Z_c = \sqrt{Z/Y}$, where $Y$ is the **total** shunt admittance. In nominal-$\pi$ each branch is $Y/2$.
+
+    **Steps:** Each branch: $Y/2 = 1/3300$ S, so $Y = 2/3300$ S. $|Z_c| = \sqrt{100 \times 3300/2} = \sqrt{165000} = $ **406.2 Ω**.
+
+    **Trap:** Taking $Y = 1/3300$ gives 574.5 Ω.
+
+    **Also remember:** typical overhead lines: $Z_c \approx 400\ \Omega$; cables: 40 to 60 Ω.
+- key: gate-2025-32
+  topic: transmission-line-voltage-regulation-149
+  sources:
+  - code: GATE-2025
+    q: '32'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a distribution feeder with $R/X$ ratio of 5. At the receiving end, a 350 kVA load is connected. The maximum voltage drop will occur from the sending end to the receiving end when the power factor of the load is (rounded off to three decimal places)
+  nat:
+    min: 0.98
+    max: 0.982
+  options:
+  - label: A
+    md: '0.196'
+  - label: B
+    md: '0.707'
+  - label: C
+    md: '0.894'
+  - label: D
+    md: '0.981'
+    correct: true
+  solution: |
+    **Idea:** Drop $\approx I(R\cos\phi + X\sin\phi)$ is largest when $\tan\phi = X/R$.
+
+    **Steps:** $\tan\phi = 1/5 = 0.2 \Rightarrow \cos\phi = 5/\sqrt{26} = $ **0.981** (lagging).
+
+    **Trap:** 0.196 is $\cos\phi$ for $\tan\phi = R/X$.
+
+    **Also remember:** zero voltage regulation happens at a **leading** angle with $\tan\phi = R/X$.
+- key: gate-1995-1-12
+  topic: transmission-line-sil-surge-impedance-148
+  sources:
+  - code: GATE-1995
+    q: '1.12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The surge impedance of a 400 km long overhead transmission line is 400 ohms. For a 200 km length of the same line, the surge impedance will be
+  options:
+  - label: A
+    md: 200 Ω
+  - label: B
+    md: 800 Ω
+  - label: C
+    md: 400 Ω
+    correct: true
+  - label: D
+    md: 100 Ω
+  solution: |
+    **Idea:** $Z_c = \sqrt{L/C}$ uses values **per unit length**, so length cancels.
+
+    **Steps:** Same line, same $L$ and $C$ per km: **400 Ω**.
+
+    **Trap:** Surge impedance is not like a resistance that scales with length.
+
+    **Also remember:** SIL also does not depend on length.
+- key: gate-1999-1-14
+  topic: travelling-waves-cable-parameters-112
+  sources:
+  - code: GATE-1999
+    q: '1.14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An overhead line having a surge impedance of 400 Ω is connected in series with an underground cable having a surge impedance of 100 Ω. If a surge of 50 kV travels from the line end towards the line-cable junction, the value of the transmitted voltage wave at the junction is
+  options:
+  - label: A
+    md: 30 kV
+  - label: B
+    md: 20 kV
+    correct: true
+  - label: C
+    md: 80 kV
+  - label: D
+    md: −30 kV
+  solution: |
+    **Idea:** Transmitted wave $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+
+    **Steps:** $\dfrac{2\times100}{400+100}\times 50 = 0.4 \times 50 = $ **20 kV**.
+
+    **Trap:** −30 kV is the **reflected** wave: $\frac{Z_2 - Z_1}{Z_2 + Z_1}V = -0.6\times50$.
+
+    **Also remember:** a cable (low $Z$) lowers the surge voltage; this is why short cable sections protect substations.
+- key: gate-1999-1-15
+  topic: transmission-line-transmission-configuration-228
+  sources:
+  - code: GATE-1999
+    q: '1.15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The load carrying capability of a long AC transmission line is
+  options:
+  - label: A
+    md: always limited by the conductor size
+  - label: B
+    md: limited by stability considerations
+    correct: true
+  - label: C
+    md: reduced at low ambient temperatures
+  - label: D
+    md: decreased by the use of bundled conductors
+  solution: |
+    **Idea:** Long line: $P_{max} = V_sV_r/X$ and $X$ grows with length.
+
+    **Steps:** A long line hits the stability (angle) limit well before the thermal limit. Answer: **stability**.
+
+    **Trap:** Conductor size (thermal limit) rules **short** lines.
+
+    **Also remember:** bundled conductors **increase** capability (lower $X$); series capacitors do the same.
+- key: gate-2001-1-13
+  topic: transmission-line-sil-surge-impedance-148
+  sources:
+  - code: GATE-2001
+    q: '1.13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A lossless radial transmission line with surge impedance loading
+  options:
+  - label: A
+    md: takes negative VAR at sending end and zero VAR at receiving end
+  - label: B
+    md: takes positive VAR at sending end and zero VAR at receiving end
+  - label: C
+    md: has flat voltage profile and unity power factor at all points along it
+    correct: true
+  - label: D
+    md: has sending end voltage higher than receiving end voltage and unity power factor at sending end
+  solution: |
+    **Idea:** At SIL, VARs made by line capacitance equal VARs used by line inductance.
+
+    **Steps:** No net VAR flows anywhere, so voltage magnitude is the same everywhere and pf is unity at every point: **flat profile**.
+
+    **Trap:** Options A and B describe light or heavy load.
+
+    **Also remember:** SIL $= V^2/Z_c$; below SIL voltage rises at the receiving end (Ferranti).
+- key: gate-1998-1-4
+  topic: travelling-waves-cable-parameters-112
+  sources:
+  - code: GATE-1998
+    q: '1.4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transmission line of surge impedance $Z_0 = 300\ \Omega$ is terminated at point P by a load of 300 Ω. The reflection coefficient at P is
+  options:
+  - label: A
+    md: '+1'
+  - label: B
+    md: −1
+  - label: C
+    md: '0'
+    correct: true
+  - label: D
+    md: '0.5'
+  solution: |
+    **Idea:** $\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}$.
+
+    **Steps:** $(300-300)/(600) = $ **0**. A matched line has no reflection.
+
+    **Trap:** +1 is an open end, −1 a short.
+
+    **Also remember:** transmitted coefficient $= 1 + \Gamma$.
+- key: gate-2005-18
+  topic: transmission-line-transmission-configuration-228
+  sources:
+  - code: GATE-2005
+    q: '18'
+    marks: 1
+    primary: true
+  - code: UTO-2025
+    q: '34'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An 800 kV transmission line has a maximum power transfer capacity of $P$. If it is operated at 400 kV with the series reactance unchanged, the new maximum power transfer capacity is approximately
+  options:
+  - label: A
+    md: $P$
+  - label: B
+    md: $2P$
+  - label: C
+    md: $P/2$
+  - label: D
+    md: $P/4$
+    correct: true
+  solution: |
+    **Idea:** $P_{max} = V_sV_r/X \propto V^2$.
+
+    **Steps:** Half the voltage: $(1/2)^2 = 1/4$, so **$P/4$**.
+
+    **Trap:** $P/2$ assumes power proportional to $V$.
+
+    **Also remember:** the same $V^2$ rule gives SIL $= V^2/Z_c$.
+
+    **Asked before (APSC):** APSC UTO (Electrical) 2025 Q34, word for word.
+- key: aegcl-2023-28
+  topic: transmission-line-sil-surge-impedance-148
+  sources:
+  - code: AEGCL-2023
+    q: '28'
+    marks: 1.5
+    primary: true
+  - code: FOREST-2025
+    q: '46'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The surge impedance of a 3-phase, 400 kV transmission line is 400 Ω. The surge impedance loading (SIL) is
+  options:
+  - label: A
+    md: 400 MW
+    correct: true
+  - label: B
+    md: 100 MW
+  - label: C
+    md: 1600 MW
+  - label: D
+    md: 200 MW
+  solution: |
+    **Idea:** SIL $= V_L^2 / Z_c$ (line voltage).
+
+    **Steps:** $(400\ \text{kV})^2/400 = 160000/400 = $ **400 MW**.
+
+    **Trap:** Using phase voltage gives one third.
+
+    **Also remember:** $Z_c \approx 400\ \Omega$, so SIL in MW $\approx V_{kV}^2/400$.
+
+    **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q46, word for word.
+- key: aegcl-2023-30
+  topic: transmission-line-voltage-regulation-149
+  sources:
+  - code: AEGCL-2023
+    q: '30'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to
+  options:
+  - label: A
+    md: $\tan^{-1}(X/R)$ lagging
+  - label: B
+    md: $\tan^{-1}(R/X)$ lagging
+  - label: C
+    md: $\tan^{-1}(X/R)$ leading
+  - label: D
+    md: $\tan^{-1}(R/X)$ leading
+    correct: true
+  solution: |
+    **Idea:** Regulation $\approx \dfrac{I(R\cos\phi \pm X\sin\phi)}{V_r}$; with a leading load the $X$ term subtracts.
+
+    **Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, **leading**.
+
+    **Trap:** $\tan^{-1}(X/R)$ lagging is where the drop is **maximum**.
+
+    **Also remember:** regulation becomes negative at a more leading pf.
+- key: aegcl-2023-31
+  topic: transmission-line-ferranti-effect-150
+  sources:
+  - code: AEGCL-2023
+    q: '31'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Ferranti effect on a long overhead line is experienced when
+  options:
+  - label: A
+    md: the line is lightly loaded
+    correct: true
+  - label: B
+    md: the line is heavily loaded
+  - label: C
+    md: the line is on full load
+  - label: D
+    md: power factor is unity
+  solution: |
+    **Idea:** Line capacitance charging current flows through line inductance and raises the receiving-end voltage.
+
+    **Steps:** This shows when load current is small: **light load or no load**.
+
+    **Trap:** At heavy load, the inductive drop wins and voltage falls.
+
+    **Also remember:** cure: shunt reactors at the receiving end.
+- key: aegcl-2023-44
+  topic: transmission-line-losses-efficiency-154
+  sources:
+  - code: AEGCL-2023
+    q: '44'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is
+  options:
+  - label: A
+    md: 8.06 Ω/phase
+    correct: true
+  - label: B
+    md: 0.806 Ω/phase
+  - label: C
+    md: 0.0806 Ω/phase
+  - label: D
+    md: 80.6 Ω/phase
+  solution: |
+    **Idea:** 3-phase loss $= 3I^2R$, $I = S/(\sqrt3 V_L)$.
+
+    **Steps:** $I = 150\times10^6/(\sqrt3\times110\times10^3) = 787.3$ A. $R = 15\times10^6/(3\times787.3^2) = $ **8.06 Ω/phase**.
+
+    **Trap:** Forgetting the 3 gives 24.2 Ω.
+
+    **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
+- key: aephe-2024-83
+  topic: travelling-waves-cable-parameters-112
+  sources:
+  - code: AEPHE-2024
+    q: '83'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A lightning stroke discharges an impulse current of 10 kA (peak) on a 400 kV transmission line having surge impedance of 250 Ω. The magnitude of the transient over-voltage travelling waves in either direction is
+  options:
+  - label: A
+    md: 2500 kV
+  - label: B
+    md: 1250 kV
+    correct: true
+  - label: C
+    md: 625 kV
+  - label: D
+    md: 400 kV
+  solution: |
+    **Idea:** The stroke current splits into two equal halves, one travelling each way.
+
+    **Steps:** $V = (I/2) Z_c = 5\ \text{kA} \times 250 = $ **1250 kV**.
+
+    **Trap:** $I Z_c = 2500$ kV forgets the split.
+
+    **Also remember:** surge arresters clip such waves near equipment.
+- key: forest-2025-45
+  topic: transmission-line-sil-surge-impedance-148
+  sources:
+  - code: FOREST-2025
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a loss-free transmission line with inductance $L$ and capacitance $C$ per unit length, the surge impedance is
+  options:
+  - label: A
+    md: $\sqrt{L/C}$
+    correct: true
+  - label: B
+    md: $\sqrt{C/L}$
+  - label: C
+    md: $\sqrt{LC}$
+  - label: D
+    md: $1/\sqrt{LC}$
+  solution: |
+    **Idea:** $Z_c = \sqrt{z/y}$; lossless: $\sqrt{j\omega L / j\omega C} = \sqrt{L/C}$.
+
+    **Steps:** Answer **$\sqrt{L/C}$**, a pure resistance.
+
+    **Trap:** $1/\sqrt{LC}$ is the wave velocity.
+
+    **Also remember:** velocity on overhead lines is close to $3\times10^8$ m/s.

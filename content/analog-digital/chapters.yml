@@ -56,6 +56,8 @@ chapters:
                     feedback-amplifiers-impedance-240, power-amplifiers-push-pull-efficiency-178]
 
   - slug: op-amps
+
+    dir: 07-op-amps
     name: Operational amplifiers and oscillators
     sort: 7
     description: Ideal op-amp, inverting and non-inverting circuits, difference and instrumentation amplifiers, active filters, comparators and Schmitt triggers, precision rectifiers, waveform generators and oscillators.

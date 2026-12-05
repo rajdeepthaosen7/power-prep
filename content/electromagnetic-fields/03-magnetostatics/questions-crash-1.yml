@@ -1,0 +1,250 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2013-10
+  topic: divergence-of-b-solenoidal-field-133
+  sources:
+  - code: GATE-2013
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The flux density at a point in space is given by $\mathbf{B} = 4x\,\mathbf{a}_x + 2ky\,\mathbf{a}_y + 8\,\mathbf{a}_z$ Wb/m². The value of constant $k$ must be equal to
+  options:
+  - label: A
+    md: −2
+    correct: true
+  - label: B
+    md: −0.5
+  - label: C
+    md: '+0.5'
+  - label: D
+    md: '+2'
+  solution: |
+    **Idea:** Every magnetic field has $\nabla\cdot\mathbf{B} = 0$.
+
+    **Steps:** $4 + 2k + 0 = 0 \Rightarrow k = $ **−2**.
+
+    **Trap:** None.
+
+    **Also remember:** $\nabla\cdot\mathbf{B} = 0$ means no magnetic monopoles.
+- key: gate-2017-s1-4
+  topic: magnetic-boundary-conditions-288
+  sources:
+  - code: GATE-2017_1
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
+  options:
+  - label: A
+    md: bend closer to the cylinder axis
+  - label: B
+    md: bend farther away from the axis
+  - label: C
+    md: remain uniform as before
+    correct: true
+  - label: D
+    md: cease to exist inside the cylinder
+  solution: |
+    **Idea:** The field runs along the surface (tangential), so $H$ is the same inside and outside.
+
+    **Steps:** The lines stay straight and parallel: **uniform as before** (only $B$ is $\mu_r$ times larger inside).
+
+    **Trap:** Bending happens only where lines cross the surface at an angle.
+
+    **Also remember:** a long iron rod along a field is how a compass needle concentrates flux.
+- key: gate-2021-5
+  topic: divergence-of-b-solenoidal-field-133
+  sources:
+  - code: GATE-2021
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following vector functions represents a magnetic field $\mathbf{B}$? ($\hat x$, $\hat y$, $\hat z$ are unit vectors along the x, y and z axes.)
+  options:
+  - label: A
+    md: $10x\hat x + 20y\hat y - 30z\hat z$
+    correct: true
+  - label: B
+    md: $10y\hat x + 20x\hat y - 10z\hat z$
+  - label: C
+    md: $10z\hat x + 20y\hat y - 30x\hat z$
+  - label: D
+    md: $10x\hat x - 30z\hat y + 20y\hat z$
+  solution: |
+    **Idea:** A valid $\mathbf{B}$ must have zero divergence.
+
+    **Steps:** A: $10 + 20 - 30 = 0$ ✓. B: $0 + 0 - 10$. C: $0 + 20 + 0$. D: $10 + 0 + 0$. Only **A**.
+
+    **Trap:** Checking the curl instead.
+
+    **Also remember:** a valid static $\mathbf{E}$ must have zero curl.
+- key: gate-2022-23
+  topic: curl-ampere-s-law-current-density-170
+  sources:
+  - code: GATE-2022
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A long conducting cylinder having a radius $b$ is placed along the z axis. The current density is $\mathbf{J} = J_a r^3\hat z$ for the region $r < b$, where $r$ is the distance in the radial direction. The magnetic field intensity $\mathbf{H}$ for the region inside the conductor (i.e. for $r < b$) is
+  options:
+  - label: A
+    md: $\dfrac{J_a}{4}r^4$
+  - label: B
+    md: $\dfrac{J_a}{3}r^3$
+  - label: C
+    md: $\dfrac{J_a}{5}r^4$
+    correct: true
+  - label: D
+    md: $J_a r^3$
+  solution: |
+    **Idea:** Ampere's law: $H\cdot2\pi r = I_{enc}$.
+
+    **Steps:** $I_{enc} = \int_0^r J_a r'^3\cdot2\pi r'\,dr' = \dfrac{2\pi J_a r^5}{5}$. $H = \dfrac{I_{enc}}{2\pi r} = $ **$\dfrac{J_a}{5}r^4$** (along $\hat\phi$).
+
+    **Trap:** Forgetting the $r'$ from the area element ($2\pi r'dr'$) gives $J_ar^4/4$.
+
+    **Also remember:** uniform $J$ gives $H = Jr/2$ inside.
+- key: gate-2026-16
+  topic: lorentz-force-charge-in-e-and-b-fields-351
+  sources:
+  - code: GATE-2026
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A positive point charge with velocity $\vec v = 5\hat x$ enters a region having electric field $\vec E = 4\hat y$ and magnetic field $\vec B = -6\hat z$. Which one of the following statements is correct for the force on the charge as it enters the region?
+  options:
+  - label: A
+    md: The force will be along the magnetic field but perpendicular to the electric field
+  - label: B
+    md: The force will be along the electric field but perpendicular to the magnetic field
+    correct: true
+  - label: C
+    md: The force will be perpendicular to both electric and magnetic field
+  - label: D
+    md: The magnetic field does not exert any force on the charge
+  solution: |
+    **Idea:** $\vec F = q(\vec E + \vec v\times\vec B)$.
+
+    **Steps:** $\vec v\times\vec B = 5\hat x\times(-6\hat z) = -30(\hat x\times\hat z) = +30\hat y$. Total $\propto (4 + 30)\hat y$: **along E, perpendicular to B**.
+
+    **Trap:** $\hat x\times\hat z = -\hat y$, not $+\hat y$.
+
+    **Also remember:** the magnetic force never does work (it is perpendicular to $\vec v$).
+- key: gate-1999-1-2
+  topic: biot-savart-ampere-s-law-49
+  sources:
+  - code: GATE-1999
+    q: '1.2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two parallel wires separated by a distance d are carrying a current I in the same direction. The magnetic field along a line running parallel to these wires and midway between them
+  options:
+  - label: A
+    md: depends upon I
+  - label: B
+    md: is zero
+    correct: true
+  - label: C
+    md: depends upon d
+  - label: D
+    md: depends upon the permeability of the medium between the wires
+  solution: |
+    **Idea:** Each wire gives $\mu I/(2\pi\cdot d/2)$ at the midpoint, circling its own wire.
+
+    **Steps:** Same current direction: at the midpoint the two fields point in **opposite** directions and cancel: **zero**.
+
+    **Trap:** For opposite currents they add.
+
+    **Also remember:** wires with currents in the same direction attract.
+- key: gate-2003-5
+  topic: biot-savart-ampere-s-law-49
+  sources:
+  - code: GATE-2003
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two infinite strips of width $w$ m in the x direction are carrying forward and return currents of +I and −I in the z direction. The strips are separated by a distance of $x$ m. The inductance per unit length of the configuration is measured to be $L$ H/m. If the distance of separation between the strips is now reduced to $x/2$ m, the inductance per unit length of the configuration is
+  options:
+  - label: A
+    md: 2L H/m
+  - label: B
+    md: L/4 H/m
+  - label: C
+    md: L/2 H/m
+    correct: true
+  - label: D
+    md: 4L H/m
+  solution: |
+    **Idea:** Parallel-strip (plate) line: $L = \mu\,\dfrac{\text{separation}}{\text{width}}$ per metre.
+
+    **Steps:** Halving the separation halves the flux area: **$L/2$**.
+
+    **Trap:** Capacitance goes the other way ($C \propto w/x$ doubles).
+
+    **Also remember:** $L\cdot C = \mu\varepsilon$ for any lossless line.
+- key: gate-2000-1-1
+  topic: lorentz-force-charge-in-e-and-b-fields-351
+  sources:
+  - code: GATE-2000
+    q: '1.1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An electron with velocity $\vec u$ is placed in an electric field $\vec E$ and magnetic field $\vec B$. The force experienced by the electron is given by
+  options:
+  - label: A
+    md: $-e\vec E$
+  - label: B
+    md: $-e\,\vec u\times\vec B$
+  - label: C
+    md: $-e(\vec u\times\vec E + \vec B)$
+  - label: D
+    md: $-e(\vec E + \vec u\times\vec B)$
+    correct: true
+  solution: |
+    **Idea:** Lorentz force $\vec F = q(\vec E + \vec u\times\vec B)$ with $q = -e$.
+
+    **Steps:** **$-e(\vec E + \vec u\times\vec B)$**.
+
+    **Trap:** Options A and B are only the electric or only the magnetic part.
+
+    **Also remember:** a charge at rest feels no magnetic force.

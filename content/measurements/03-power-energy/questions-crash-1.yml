@@ -1,0 +1,720 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2009-1
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2009
+    q: '1'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '71'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The pressure coil of a dynamometer type wattmeter is
+  options:
+  - label: A
+    md: highly inductive
+  - label: B
+    md: highly resistive
+    correct: true
+  - label: C
+    md: purely resistive
+  - label: D
+    md: purely inductive
+  solution: |
+    **Idea:** The pressure-coil current must be in phase with the voltage.
+
+    **Steps:** A large series resistance makes the coil **highly resistive** (its small inductance remains, so not purely resistive).
+
+    **Trap:** "Purely resistive" is the ideal, not the real coil.
+
+    **Also remember:** the leftover inductance causes error at low power factor.
+- key: gate-2010-8
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2010
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A wattmeter is connected as shown in the figure. The wattmeter reads
+
+    ![Wattmeter with loads Z1 and Z2](fig:q-gate2010-08)
+  options:
+  - label: A
+    md: zero always
+  - label: B
+    md: total power consumed by $Z_1$ and $Z_2$
+  - label: C
+    md: power consumed by $Z_1$
+  - label: D
+    md: power consumed by $Z_2$
+    correct: true
+  solution: |
+    **Idea:** A wattmeter reads (pressure-coil voltage) × (current-coil current) × cos(angle between them).
+
+    **Steps:** The current coil carries the series current of $Z_1$ and $Z_2$; the pressure coil is across $Z_2$ only. So it reads the **power in $Z_2$**.
+
+    **Trap:** The current coil sees both loads, but the voltage is only that of $Z_2$.
+
+    **Also remember:** always find which voltage the pressure coil sees.
+- key: gate-2011-10
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2011
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements:
+
+    (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil.
+
+    (ii) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the voltage coil circuit.
+  options:
+  - label: A
+    md: (i) is true but (ii) is false
+  - label: B
+    md: (i) is false but (ii) is true
+    correct: true
+  - label: C
+    md: both (i) and (ii) are true
+  - label: D
+    md: both (i) and (ii) are false
+  solution: |
+    **Idea:** When the pressure coil is connected on the load side, the current coil also carries the pressure-coil current, so the meter reads extra power.
+
+    **Steps:** The compensating coil carries that same pressure-coil current in the opposite sense and cancels it. It corrects the **voltage-coil circuit** effect: (ii) true, (i) false.
+
+    **Trap:** The current-coil loss is not compensated this way.
+
+    **Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
+- key: gate-2012-25
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2012
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a load, the voltage and current are $v(t) = E_1\sin(\omega t) + E_3\sin(3\omega t)$ and $i(t) = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin(5\omega t)$. The average power measured by the wattmeter is
+  options:
+  - label: A
+    md: $\frac12 E_1I_1\cos\phi_1$
+  - label: B
+    md: $\frac12[E_1I_1\cos\phi_1 + E_1I_3\cos\phi_3 + E_1I_5]$
+  - label: C
+    md: $\frac12[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3]$
+    correct: true
+  - label: D
+    md: $\frac12[E_1I_1\cos\phi_1 + E_3I_1\cos\phi_1]$
+  solution: |
+    **Idea:** Only voltage and current of the **same frequency** give average power.
+
+    **Steps:** 1st: $\frac12E_1I_1\cos\phi_1$; 3rd: $\frac12E_3I_3\cos\phi_3$; 5th: no voltage, so no power. Sum: **option C**.
+
+    **Trap:** Cross terms (like $E_1I_3$) average to zero.
+
+    **Also remember:** harmonic current alone (no harmonic voltage) adds to rms current but not to power: low power factor.
+- key: gate-2014-s1-19
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: GATE-2014
+    q: S1-Q19
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '69'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load impedance angle in radians is
+  options:
+  - label: A
+    md: $\pi/12$
+  - label: B
+    md: $\pi/8$
+  - label: C
+    md: $\pi/6$
+    correct: true
+  - label: D
+    md: $\pi/3$
+  solution: |
+    **Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1 - W_2}{W_1 + W_2}$.
+
+    **Steps:** $W_1 = 2W_2$: $\tan\phi = \sqrt3\cdot\dfrac13 = \dfrac{1}{\sqrt3}$, $\phi = 30^\circ = $ **$\pi/6$**.
+
+    **Trap:** Forgetting the $\sqrt3$ gives $\tan\phi = 1/3$.
+
+    **Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
+- key: gate-2014-s2-20
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: GATE-2014
+    q: S2-Q20
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is
+  nat:
+    min: 0.79
+    max: 0.81
+  options:
+  - label: A
+    md: '0.60'
+  - label: B
+    md: '0.707'
+  - label: C
+    md: '0.803'
+    correct: true
+  - label: D
+    md: '0.866'
+  solution: |
+    **Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$.
+
+    **Steps:** $\tan\phi = 1.732\times150/350 = 0.742$, $\phi = 36.6^\circ$, pf $= $ **0.803**.
+
+    **Trap:** Using $W_2/W_1$ directly.
+
+    **Also remember:** total power $= W_1 + W_2 = 350$ W.
+- key: gate-2014-s3-19
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2014
+    q: S3-Q19
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150. If the wattmeter is used with 150 V voltage setting and 10 A current setting, the multiplying factor of the wattmeter is
+  nat:
+    min: 2
+    max: 2
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '2'
+    correct: true
+  - label: C
+    md: '4'
+  - label: D
+    md: '5'
+  solution: |
+    **Idea:** Full-scale power of an LPF meter $= V\cdot I\cdot \text{pf}$.
+
+    **Steps:** $150\times10\times0.2 = 300$ W on a 150-division scale: factor **2**.
+
+    **Trap:** Forgetting the rated pf (0.2) gives 10.
+
+    **Also remember:** LPF meters are used for no-load (OC) tests of transformers.
+- key: gate-2015-s2-16
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: GATE-2015
+    q: S2-Q16
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured by the two-wattmeter method. The readings of the two wattmeters are
+  options:
+  - label: A
+    md: 3.94 kW and 1.06 kW
+    correct: true
+  - label: B
+    md: 2.50 kW and 2.50 kW
+  - label: C
+    md: 5.00 kW and 0.00 kW
+  - label: D
+    md: 2.96 kW and 2.04 kW
+  solution: |
+    **Idea:** $W_1 + W_2 = P$ and $W_1 - W_2 = \dfrac{P\tan\phi}{\sqrt3}$.
+
+    **Steps:** $\phi = 45^\circ$: $W_1 - W_2 = 5/1.732 = 2.887$. So $W_1 = 3.94$, $W_2 = 1.06$ kW: **option A**.
+
+    **Trap:** Option C is pf 0.5.
+
+    **Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
+- key: gate-2018-5
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: GATE-2018
+    q: '5'
+    marks: 1
+    primary: true
+  - code: AEGCL-2023
+    q: '58'
+    marks: 1.5
+  - code: FOREST-2025
+    q: '18'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
+  options:
+  - label: A
+    md: '0.532'
+  - label: B
+    md: '0.632'
+  - label: C
+    md: '0.707'
+  - label: D
+    md: '0.866'
+    correct: true
+  solution: |
+    **Idea:** Same as "one reads twice the other".
+
+    **Steps:** $\tan\phi = \sqrt3\cdot\frac13$, $\phi = 30^\circ$, pf $= $ **0.866**.
+
+    **Trap:** None; learn this pair by heart: ratio 2:1 means pf 0.866.
+
+    **Also remember:** ratio 1:0 (one zero) means pf 0.5.
+
+    **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
+- key: gate-1997-1-5
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-1997
+    q: '1.5'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '20'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A dynamometer type wattmeter responds to the
+  options:
+  - label: A
+    md: average value of active power
+    correct: true
+  - label: B
+    md: average value of reactive power
+  - label: C
+    md: peak value of active power
+  - label: D
+    md: peak value of reactive power
+  solution: |
+    **Idea:** The moving system cannot follow the double-frequency torque, so it settles at the average.
+
+    **Steps:** Average of $vi$ = **average active power**.
+
+    **Trap:** Reactive power averages to zero in $vi$.
+
+    **Also remember:** it reads correctly on both AC and DC.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
+- key: gate-1999-1-11
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-1999
+    q: '1.11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
+  options:
+  - label: A
+    md: current coil are not in phase
+  - label: B
+    md: current coil are not in quadrature
+  - label: C
+    md: pressure coil are not in phase
+    correct: true
+  - label: D
+    md: pressure coil are not in quadrature
+  solution: |
+    **Idea:** Pressure-coil inductance makes its current lag the voltage by a small angle $\beta$.
+
+    **Steps:** Reading $\propto \cos(\phi - \beta)$ instead of $\cos\phi$; at low pf ($\phi$ near 90°) this error is large. Cause: **pressure coil V and I not in phase**.
+
+    **Trap:** The current coil does not set the phase error.
+
+    **Also remember:** error $\approx \tan\phi\tan\beta$, which grows fast as pf falls.
+
+    **Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
+- key: gate-2001-1-16
+  topic: energy-meter-constant-rev-kwh-3
+  sources:
+  - code: GATE-2001
+    q: '1.16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is
+  options:
+  - label: A
+    md: '1000'
+  - label: B
+    md: '500'
+  - label: C
+    md: '1600'
+  - label: D
+    md: '800'
+    correct: true
+  solution: |
+    **Idea:** Meter constant = revolutions per kWh.
+
+    **Steps:** Energy $= 0.45\times100/3600 = 0.0125$ kWh. $10/0.0125 = $ **800 rev/kWh**.
+
+    **Trap:** Forgetting to change seconds to hours.
+
+    **Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
+- key: gate-2001-1-17
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: GATE-2001
+    q: '1.17'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '55'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '2'
+    correct: true
+  - label: C
+    md: '3'
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** Blondel's theorem: $n$ wires need $n - 1$ wattmeters.
+
+    **Steps:** 3 wires: **2**.
+
+    **Trap:** One wattmeter works only for a balanced load.
+
+    **Also remember:** 3-phase 4-wire needs 3.
+- key: gate-2004-25
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: GATE-2004
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil (1000 Ω) is connected across the supply, i.e. on the supply side of the current coil. The measured power compared to the load power will be
+  options:
+  - label: A
+    md: 0.4 % less
+  - label: B
+    md: 0.2 % less
+  - label: C
+    md: 0.2 % more
+    correct: true
+  - label: D
+    md: 0.4 % more
+  solution: |
+    **Idea:** With the voltage coil on the supply side, the meter also reads the loss in its own current coil.
+
+    **Steps:** Extra $= I^2R_c = 20^2\times0.02 = 8$ W. Load $= 4000$ W. Error $= 8/4000 = $ **0.2 % more**.
+
+    **Trap:** Counting the voltage-coil loss (40 W, 1 %) applies to the other connection.
+
+    **Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
+- key: apdcl-2023-98
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: APDCL-2023
+    q: '98'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The pressure coil of a wattmeter should be connected on the supply side of the current coil when
+  options:
+  - label: A
+    md: load impedance is high
+    correct: true
+  - label: B
+    md: load impedance is low
+  - label: C
+    md: supply voltage is low
+  - label: D
+    md: none of the above
+  solution: |
+    **Idea:** On the supply side, the meter adds the current-coil loss $I^2R_c$.
+
+    **Steps:** This loss is small when the load current is small, i.e. **load impedance high**.
+
+    **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
+
+    **Also remember:** a compensated wattmeter removes the pressure-coil error.
+- key: apdcl-2023-2
+  topic: wattmeter-calibration-phantom-loading-2
+  sources:
+  - code: APDCL-2023
+    q: '2'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because
+  options:
+  - label: A
+    md: the arrangement gives accurate results
+  - label: B
+    md: the power consumed during calibration is minimum
+    correct: true
+  - label: C
+    md: the method gives quick results
+  - label: D
+    md: on-site calibration is possible
+  solution: |
+    **Idea:** Phantom (fictitious) loading feeds the current coil from a low-voltage, high-current source and the pressure coil from a separate normal-voltage, low-current source.
+
+    **Steps:** No real load takes full power, so the **power consumed is very small**.
+
+    **Trap:** Accuracy comes from the potentiometer, not from phantom loading.
+
+    **Also remember:** also used for testing energy meters.
+- key: jephe-2025-30
+  topic: energy-meter-constant-rev-kwh-3
+  sources:
+  - code: JEPHE-2025
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Creeping is the phenomenon that occurs in
+  options:
+  - label: A
+    md: ammeter
+  - label: B
+    md: voltmeter
+  - label: C
+    md: energy meter
+    correct: true
+  - label: D
+    md: wattmeter
+  solution: |
+    **Idea:** Creeping is slow continuous rotation of the disc with no load current.
+
+    **Steps:** Happens in the induction **energy meter** (over-compensation for friction or overvoltage).
+
+    **Trap:** Indicating instruments have springs and cannot creep.
+
+    **Also remember:** cure: two holes drilled on opposite sides of the disc.
+- key: jephe-2025-35
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: JEPHE-2025
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
+  options:
+  - label: A
+    md: zero
+    correct: true
+  - label: B
+    md: 0.9 lagging
+  - label: C
+    md: 0.5 lagging
+  - label: D
+    md: unity
+  solution: |
+    **Idea:** Total power $= W_1 + W_2$.
+
+    **Steps:** $500 - 500 = 0$, so the load takes no real power: pf **zero**.
+
+    **Trap:** A negative reading is real; do not drop the sign.
+
+    **Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
+- key: eiped-2024-39
+  topic: power-measurement-blondel-two-wattmeter-120
+  sources:
+  - code: EIPED-2024
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the readings of two wattmeters are equal and positive in the two-wattmeter method, the load power factor in a balanced 3-phase, 3-wire circuit will be
+  options:
+  - label: A
+    md: zero
+  - label: B
+    md: '0.5'
+  - label: C
+    md: '0.866'
+  - label: D
+    md: unity
+    correct: true
+  solution: |
+    **Idea:** $\tan\phi = \sqrt3(W_1 - W_2)/(W_1+W_2)$.
+
+    **Steps:** Equal readings: $\tan\phi = 0$, pf **unity**.
+
+    **Trap:** None.
+
+    **Also remember:** the four cases: equal → 1; 2:1 → 0.866; one zero → 0.5; equal and opposite → 0.
+- key: forest-2025-23
+  topic: energy-meter-constant-rev-kwh-3
+  sources:
+  - code: FOREST-2025
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
+  options:
+  - label: A
+    md: 1000 W
+  - label: B
+    md: 500 W
+  - label: C
+    md: 200 W
+    correct: true
+  - label: D
+    md: 100 W
+  solution: |
+    **Idea:** $P = \dfrac{\text{revs}}{K\cdot t}$.
+
+    **Steps:** Energy $= 5/1200$ kWh in $75/3600$ h: $P = \dfrac{5\times3600}{1200\times75} = 0.2$ kW $=$ **200 W**.
+
+    **Trap:** Forgetting seconds-to-hours.
+
+    **Also remember:** same formula as the meter-constant question, solved the other way.
+- key: jephe-2025-28
+  topic: energy-meter-constant-rev-kwh-3
+  sources:
+  - code: JEPHE-2025
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
+  options:
+  - label: A
+    md: 200 rev/kWh
+  - label: B
+    md: 230 rev/kWh
+  - label: C
+    md: 250 rev/kWh
+    correct: true
+  - label: D
+    md: 500 rev/kWh
+  solution: |
+    **Idea:** $K = \text{revs}/\text{kWh}$.
+
+    **Steps:** Energy $= 230\times20\times2 = 9.2$ kWh. $K = 2300/9.2 = $ **250 rev/kWh**.
+
+    **Trap:** None; watch kWh.
+
+    **Also remember:** the meter constant is printed on the energy meter nameplate.
+- key: forest-2025-25
+  topic: wattmeter-connections-errors-86
+  sources:
+  - code: FOREST-2025
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A wattmeter has a full-scale range of 250 W. It has an error of ±1 % of true value. What would be the range of the reading if the true power is 1250 W?
+  options:
+  - label: A
+    md: 1225.5 W to 1275.5 W
+  - label: B
+    md: 1237.5 W to 1262.5 W
+    correct: true
+  - label: C
+    md: 1247.5 W to 1252.5 W
+  - label: D
+    md: 1240 W to 1260 W
+  solution: |
+    **Idea:** Here the error is a percentage of the **true value**.
+
+    **Steps:** 1 % of 1250 $= 12.5$ W: **1237.5 W to 1262.5 W**.
+
+    **Trap:** Errors given as "% of full scale" are a fixed amount (here 2.5 W).
+
+    **Also remember:** full-scale error grows (as a %) at low readings; use the meter near full scale.

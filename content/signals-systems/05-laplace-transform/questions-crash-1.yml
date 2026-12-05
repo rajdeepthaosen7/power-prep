@@ -1,0 +1,475 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2012-15
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2012
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is
+  options:
+  - label: A
+    md: $-\dfrac{s}{(s^2+s+1)^2}$
+  - label: B
+    md: $-\dfrac{2s+1}{(s^2+s+1)^2}$
+  - label: C
+    md: $\dfrac{s}{(s^2+s+1)^2}$
+  - label: D
+    md: $\dfrac{2s+1}{(s^2+s+1)^2}$
+    correct: true
+  solution: |
+    **Idea:** $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$.
+
+    **Steps:** $\dfrac{d}{ds}(s^2+s+1)^{-1} = -\dfrac{2s+1}{(s^2+s+1)^2}$. With the minus sign: **$\dfrac{2s+1}{(s^2+s+1)^2}$**.
+
+    **Trap:** Forgetting the minus sign picks option B.
+
+    **Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
+- key: gate-2014-s1-4
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2014
+    q: S1-Q4
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: '3'
+    correct: true
+  - label: C
+    md: '5'
+  - label: D
+    md: '21'
+  solution: |
+    **Idea:** Initial value theorem: $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+    **Steps:** $\lim \dfrac{3s^2+5s}{s^2+10s+21} = $ **3** (ratio of leading terms).
+
+    **Trap:** 5/21 would be $X(0)$, not $x(0^+)$.
+
+    **Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
+- key: gate-2014-s2-10
+  topic: lti-system-response-laplace-52
+  sources:
+  - code: GATE-2014
+    q: S2-Q10
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider an LTI system with impulse response $h(t) = e^{-5t}u(t)$. If the output of the system is $y(t) = e^{-3t}u(t) - e^{-5t}u(t)$, then the input $x(t)$ is given by
+  options:
+  - label: A
+    md: $e^{-3t}u(t)$
+  - label: B
+    md: $2e^{-3t}u(t)$
+    correct: true
+  - label: C
+    md: $e^{-5t}u(t)$
+  - label: D
+    md: $2e^{-5t}u(t)$
+  solution: |
+    **Idea:** $X(s) = Y(s)/H(s)$.
+
+    **Steps:** $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5} = \dfrac{2}{(s+3)(s+5)}$, $H = \dfrac{1}{s+5}$. So $X = \dfrac{2}{s+3}$, i.e. **$2e^{-3t}u(t)$**.
+
+    **Trap:** Missing the factor 2 from the subtraction.
+
+    **Also remember:** convolution in time = product in $s$.
+- key: gate-2015-s1-19
+  topic: lti-system-response-laplace-52
+  sources:
+  - code: GATE-2015
+    q: S1-Q19
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int_{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency $\dfrac{1}{2T}$ Hz, then in steady state, the output $y$ will lag $u$ (in degrees) by
+  nat:
+    min: 90
+    max: 90
+  options:
+  - label: A
+    md: '45'
+  - label: B
+    md: '90'
+    correct: true
+  - label: C
+    md: '135'
+  - label: D
+    md: '180'
+  solution: |
+    **Idea:** A moving average over $T$ has $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T}$, whose phase is $-\omega T/2$ (a pure delay of $T/2$).
+
+    **Steps:** $\omega = 2\pi\cdot\dfrac{1}{2T} = \pi/T$. Lag $= \omega T/2 = \pi/2 = $ **90°**.
+
+    **Trap:** The averaging window is $T$ but the delay is only $T/2$.
+
+    **Also remember:** a moving average is a linear-phase low-pass filter.
+- key: gate-2015-s2-14
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2015
+    q: S2-Q14
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is
+  options:
+  - label: A
+    md: $3s^{-5/2}/2$
+  - label: B
+    md: $s^{-1/2}$
+    correct: true
+  - label: C
+    md: $s^{1/2}$
+  - label: D
+    md: $s^{3/2}$
+  solution: |
+    **Idea:** $g(t) = f'(t)$, and $\mathcal{L}\{f'\} = sF(s) - f(0)$.
+
+    **Steps:** $\dfrac{d}{dt}\,2\sqrt{t/\pi} = \dfrac{1}{\sqrt{\pi t}} = g(t)$, $f(0) = 0$. So $G = s\cdot s^{-3/2} = $ **$s^{-1/2}$**.
+
+    **Trap:** Differentiating in $s$ instead of in $t$.
+
+    **Also remember:** integration in time divides by $s$.
+- key: gate-2019-1
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2019
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is
+  options:
+  - label: A
+    md: $3te^{-t} + e^{-t}$
+  - label: B
+    md: $3e^{-t}$
+  - label: C
+    md: $2te^{-t} + e^{-t}$
+    correct: true
+  - label: D
+    md: $4te^{-t} + e^{-t}$
+  solution: |
+    **Idea:** Write $\dfrac{s+3}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$.
+
+    **Steps:** $\mathcal{L}^{-1} = e^{-t} + 2te^{-t}$: **option C**.
+
+    **Trap:** Taking the "3" straight from the numerator gives option A.
+
+    **Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
+- key: gate-2019-13
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2019
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value of $y(t)$ is
+  options:
+  - label: A
+    md: $\dfrac{1}{10\sqrt2}$
+    correct: true
+  - label: B
+    md: $10\sqrt2$
+  - label: C
+    md: $\dfrac{1}{100\sqrt2}$
+  - label: D
+    md: $100\sqrt2$
+  solution: |
+    **Idea:** Final value $= \lim_{s\to0} sY(s)$ (valid: the poles of $sY$ are in the left half).
+
+    **Steps:** $\dfrac{10}{100\sqrt2} = $ **$\dfrac{1}{10\sqrt2}$**.
+
+    **Trap:** Always check the poles first; a pole in the right half or on the $j\omega$ axis (other than one at 0) means no final value.
+
+    **Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
+- key: gate-2023-17
+  topic: lti-system-response-laplace-52
+  sources:
+  - code: GATE-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of the system is
+  options:
+  - label: A
+    md: $3e^{-2t}$
+  - label: B
+    md: $\dfrac{1}{3}e^{-2t}u(t)$
+  - label: C
+    md: $2e^{-3t}u(t)$
+    correct: true
+  - label: D
+    md: $2e^{-3t}$
+  solution: |
+    **Idea:** $H(s) = \dfrac{2}{s+3}$.
+
+    **Steps:** $h(t) = $ **$2e^{-3t}u(t)$**.
+
+    **Trap:** Option D drops $u(t)$, so it is not causal.
+
+    **Also remember:** first-order: time constant $= 1/3$ s.
+- key: gate-1995-1-1
+  topic: lti-system-response-laplace-52
+  sources:
+  - code: GATE-1995
+    q: '1.1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to
+  options:
+  - label: A
+    md: $2e^{-t}u(t)$
+  - label: B
+    md: $\tfrac12 e^{-2t}u(t)$
+  - label: C
+    md: $e^{-2t}u(t)$
+    correct: true
+  - label: D
+    md: $e^{-t}u(t)$
+  solution: |
+    **Idea:** $X = Y/H$.
+
+    **Steps:** $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$, so $X = \dfrac{1}{s+2}$: **$e^{-2t}u(t)$**.
+
+    **Trap:** None; just remember $te^{-at} \leftrightarrow 1/(s+a)^2$.
+
+    **Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
+- key: gate-1995-1-3
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-1995
+    q: '1.3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is
+  options:
+  - label: A
+    md: infinity
+  - label: B
+    md: zero
+  - label: C
+    md: one
+  - label: D
+    md: none of the above
+    correct: true
+  solution: |
+    **Idea:** The final value theorem works only if all poles of $sF(s)$ are in the left half plane.
+
+    **Steps:** $f(t) = \sin\omega t$ (poles at $\pm j\omega$) keeps oscillating, so it has no final value: **none of the above**.
+
+    **Trap:** Blindly applying $\lim_{s\to0} sF(s) = 0$ gives "zero", which is wrong.
+
+    **Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
+- key: gate-2004-22
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: GATE-2004
+    q: '22'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '34'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to
+  options:
+  - label: A
+    md: '5'
+  - label: B
+    md: 5/2
+  - label: C
+    md: 5/3
+  - label: D
+    md: '0'
+    correct: true
+  solution: |
+    **Idea:** $f(0^+) = \lim_{s\to\infty} sF(s)$.
+
+    **Steps:** $\lim \dfrac{5}{s^2+3s+2} = $ **0**.
+
+    **Trap:** 5/2 is the **final** value ($s \to 0$).
+
+    **Also remember:** a denominator two degrees higher than the numerator always gives $f(0^+) = 0$.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
+- key: aegcl-2023-98
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: AEGCL-2023
+    q: '98'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
+  options:
+  - label: A
+    md: −1
+  - label: B
+    md: '0'
+  - label: C
+    md: '1'
+  - label: D
+    md: unbounded
+    correct: true
+  solution: |
+    **Idea:** Check poles before using the final value theorem.
+
+    **Steps:** Pole at $s = +1$ (right half): $y(t) = e^t - 1$ grows without limit: **unbounded**.
+
+    **Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
+
+    **Also remember:** GATE EC 2007 asked this exact question.
+- key: aegcl-2023-100
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: AEGCL-2023
+    q: '100'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+  options:
+  - label: A
+    md: $\dfrac{1}{s}$
+  - label: B
+    md: $\dfrac{e^{s}}{s}$
+  - label: C
+    md: $\dfrac{e^{-s}}{s}$
+    correct: true
+  - label: D
+    md: $e^{-s}$
+  solution: |
+    **Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
+
+    **Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+
+    **Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+
+    **Also remember:** a delay changes phase only, never the magnitude.
+- key: apgcl-2023-20
+  topic: lti-system-response-laplace-52
+  sources:
+  - code: APGCL-2023
+    q: '20'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
+  options:
+  - label: A
+    md: $\tfrac14(1 - e^{-4t})u(t)$
+  - label: B
+    md: $e^{-4t}u(t)$
+    correct: true
+  - label: C
+    md: $-e^{-4t}u(t)$
+  - label: D
+    md: $4e^{-4t}u(t)$
+  solution: |
+    **Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
+
+    **Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
+
+    **Trap:** Option A is the step response itself.
+
+    **Also remember:** step response = integral of impulse response.
+- key: uto-2025-18
+  topic: laplace-transform-incl-final-value-theorem-58
+  sources:
+  - code: UTO-2025
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
+  options:
+  - label: A
+    md: '1'
+    correct: true
+  - label: B
+    md: −3
+  - label: C
+    md: −1
+  - label: D
+    md: '0'
+  solution: |
+    **Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
+
+    **Steps:** $\lim \dfrac{s^2+2s}{s^2+2s-2} = $ **1**.
+
+    **Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
+
+    **Also remember:** $-1 = X(0)$ is not an initial value.

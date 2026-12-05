@@ -56,6 +56,25 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
+    public List<TestList.Test> crashTests() {
+        return jdbc.sql("""
+                SELECT t.id, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,
+                       (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id) AS questions
+                FROM test t WHERE t.kind = 'MOCK' AND t.code LIKE 'crash-%' AND t.status = 'PUBLISHED' ORDER BY t.sort_order, t.id""")
+            .query(Rows.of(TestRow.class)).list().stream().map(TestRow::toTest).toList();
+    }
+
+    @Override
+    public List<TestList.Attempt> crashAttempts(long userId) {
+        return jdbc.sql("""
+                SELECT ta.id, ta.test_id, ta.status, ta.started_at, ta.submitted_at, ta.score, ta.max_score,
+                       ta.n_correct, ta.n_wrong, ta.n_unattempted AS n_skipped, ta.mode, ta.style
+                FROM test_attempt ta JOIN test t ON t.id = ta.test_id
+                WHERE ta.user_id = :uid AND t.kind = 'MOCK' AND t.code LIKE 'crash-%' ORDER BY ta.started_at DESC""")
+            .param("uid", userId).query(Rows.of(TestList.Attempt.class)).list();
+    }
+
+    @Override
     public Optional<TestMeta> publishedTest(int testId, long userId) {
         return jdbc.sql("""
                 SELECT t.id, t.code, t.title, t.kind, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong,

@@ -26,6 +26,8 @@ chapters:
                            closed-loop-poles-157]
 
   - slug: time-response
+
+    dir: 02-time-response
     name: Time response and steady-state error
     sort: 2
     description: First- and second-order systems, time constant, damping, overshoot and settling time, dominant poles, steady-state error and error constants, derivative and tacho feedback.

@@ -1,0 +1,517 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2009-12
+  topic: op-amp-feedback-topologies-219
+  sources:
+  - code: GATE-2009
+    q: '12'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '48'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The nature of feedback in the op-amp circuit shown is
+
+    ![Op-amp circuit](fig:q-gate2009-12)
+  options:
+  - label: A
+    md: Current-Current feedback
+  - label: B
+    md: Voltage-Voltage feedback
+    correct: true
+  - label: C
+    md: Current-Voltage feedback
+  - label: D
+    md: Voltage-Current feedback
+  solution: |
+    **Idea:** Name = (what is sampled at the output) – (what is mixed at the input).
+
+    **Steps:** The divider (2 kΩ, 1 kΩ) is across the output: it samples **voltage**. The fed-back voltage is in series with $v_{in}$ (input at + terminal): it mixes **voltage**. So **voltage-voltage** (series-shunt) feedback, the non-inverting amplifier.
+
+    **Trap:** Thinking of the 1 kΩ to ground as a current path.
+
+    **Also remember:** voltage-voltage feedback raises input impedance and lowers output impedance.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q48, the same circuit.
+- key: gate-2010-21
+  topic: op-amp-circuits-221
+  sources:
+  - code: GATE-2010
+    q: '21'
+    marks: 1
+    primary: true
+  - code: FOREST-2025
+    q: '92'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given that the op-amp is ideal, the output voltage $V_o$ is
+
+    ![Op-amp circuit](fig:q-gate2010-21)
+  options:
+  - label: A
+    md: 4 V
+  - label: B
+    md: 6 V
+    correct: true
+  - label: C
+    md: 7.5 V
+  - label: D
+    md: 12.12 V
+  solution: |
+    **Idea:** Non-inverting amplifier: +2 V at the + input, $R$ to ground and $2R$ feedback.
+
+    **Steps:** Gain $= 1 + 2R/R = 3$. $V_o = 3\times2 = $ **6 V** (inside the ±10 V supply, so no saturation).
+
+    **Trap:** Using the inverting gain ($-2$) gives −4 V.
+
+    **Also remember:** always check the output against the supply rails.
+
+    **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q92, same circuit and options.
+- key: gate-2011-11
+  topic: op-amp-active-filters-9
+  sources:
+  - code: GATE-2011
+    q: '11'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '74'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters will function as
+  options:
+  - label: A
+    md: an all-pass filter
+  - label: B
+    md: an all-stop filter
+  - label: C
+    md: a band stop (band-reject) filter
+  - label: D
+    md: a band-pass filter
+    correct: true
+  solution: |
+    **Idea:** In cascade, a frequency must pass **both** filters.
+
+    **Steps:** HPF passes above 20 Hz, LPF passes below 30 Hz: together 20 to 30 Hz, a **band-pass** filter.
+
+    **Trap:** If the HPF cut-off were above the LPF cut-off, nothing would pass (all-stop).
+
+    **Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
+- key: gate-2013-1
+  topic: op-amp-circuits-221
+  sources:
+  - code: GATE-2013
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown below, what is the output voltage $V_{out}$ in volts if a silicon transistor Q and an ideal op-amp are used?
+
+    ![Circuit](fig:q-gate2013-01)
+  options:
+  - label: A
+    md: −15
+  - label: B
+    md: −0.7
+    correct: true
+  - label: C
+    md: '+0.7'
+  - label: D
+    md: '+15'
+  solution: |
+    **Idea:** The transistor is in the feedback path; the − input stays at virtual ground (0 V).
+
+    **Steps:** Collector and base are both at 0 V. The 5 mA from the source flows into the collector and out of the emitter, so the base-emitter junction is forward biased: emitter $= 0 - 0.7$. $V_{out} = $ **−0.7 V**.
+
+    **Trap:** Thinking the op-amp saturates.
+
+    **Also remember:** this is the basic log amplifier: $V_{out}$ changes with $\ln(I)$.
+- key: gate-2014-s1-22
+  topic: oscillators-wien-bridge-250
+  sources:
+  - code: GATE-2014
+    q: S1-Q22
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the Wien bridge oscillator circuit shown in the figure, the bridge is balanced when
+
+    ![Wien bridge oscillator](fig:q-gate2014s1-22)
+  options:
+  - label: A
+    md: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2}$, $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$
+  - label: B
+    md: $\dfrac{R_2}{R_1} = \dfrac{C_2}{C_1}$, $\omega = \dfrac{1}{R_1C_1R_2C_2}$
+  - label: C
+    md: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$, $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$
+    correct: true
+  - label: D
+    md: $\dfrac{R_3}{R_4} + \dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$, $\omega = \dfrac{1}{R_1C_1R_2C_2}$
+  solution: |
+    **Idea:** Wien network: series $R_1C_1$ and parallel $R_2C_2$.
+
+    **Steps:** At $\omega = 1/\sqrt{R_1C_1R_2C_2}$ the network has zero phase and gain $\dfrac{1}{1 + R_1/R_2 + C_2/C_1}$. Balance needs amplifier gain $1 + R_3/R_4$ equal to its inverse: $R_3/R_4 = R_1/R_2 + C_2/C_1$: **option C**.
+
+    **Trap:** The frequency has a square root.
+
+    **Also remember:** for equal $R$ and $C$: $\omega = 1/RC$ and gain needed $= 3$.
+- key: gate-2014-s3-22
+  topic: op-amp-circuits-221
+  sources:
+  - code: GATE-2014
+    q: S3-Q22
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An operational-amplifier circuit is shown in the figure. The output of the circuit for a given input $v_i$ is
+
+    ![Two op-amp circuit](fig:q-gate2014s3-22)
+  options:
+  - label: A
+    md: $-\left(\dfrac{R_2}{R_1}\right)v_i$
+  - label: B
+    md: $-\left(1+\dfrac{R_2}{R_1}\right)v_i$
+  - label: C
+    md: $\left(1+\dfrac{R_2}{R_1}\right)v_i$
+    correct: true
+  - label: D
+    md: $+V_{sat}$ or $-V_{sat}$
+  solution: |
+    **Idea:** The second op-amp is an inverter (gain −1). Its output is fed back to the **+** input of the first, so overall the loop is **negative** feedback.
+
+    **Steps:** First stage: $v_1 = A(v_+ - v_i)$, with $v_+ = \frac{R_1}{R_1+R_2}v_o$ and $v_o = -v_1$. With $A\to\infty$: $v_+ = v_i$, so $v_o = $ **$(1 + R_2/R_1)v_i$**.
+
+    **Trap:** Seeing feedback to the + input and answering "saturation"; the inverter flips it to negative feedback.
+
+    **Also remember:** count sign inversions around the loop to tell positive from negative feedback.
+- key: gate-2015-s1-17
+  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  sources:
+  - code: GATE-2015
+    q: S1-Q17
+    marks: 1
+    primary: true
+  - code: APDCL-2023
+    q: '10'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Of the four characteristics given below, which are the major requirements for an instrumentation amplifier?
+
+    P. High common mode rejection ratio
+
+    Q. High input impedance
+
+    R. High linearity
+
+    S. High output impedance
+  options:
+  - label: A
+    md: P, Q and R only
+    correct: true
+  - label: B
+    md: P and R only
+  - label: C
+    md: P, Q and S only
+  - label: D
+    md: Q, R and S only
+  solution: |
+    **Idea:** An instrumentation amplifier amplifies a tiny differential signal from a sensor.
+
+    **Steps:** Needs high CMRR (reject noise), high input impedance (no loading of the sensor), high linearity. Output impedance should be **low**. So **P, Q and R**.
+
+    **Trap:** S is the opposite of what is wanted.
+
+    **Also remember:** made with three op-amps; gain set by one resistor.
+- key: gate-2015-s2-21
+  topic: op-amp-active-filters-9
+  sources:
+  - code: GATE-2015
+    q: S2-Q21
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The operational amplifier shown in the figure is ideal. The input voltage (in volt) is $V_i = 2\sin(2\pi\times2000t)$. The amplitude of the output voltage $V_o$ (in volt) is
+
+    ![Circuit](fig:q-gate2015s2-21)
+  nat:
+    min: 1.1
+    max: 1.4
+  options:
+  - label: A
+    md: '0.62'
+  - label: B
+    md: '1.25'
+    correct: true
+  - label: C
+    md: '1.59'
+  - label: D
+    md: '2.00'
+  solution: |
+    **Idea:** Inverting amplifier with $Z_f = 1\,\text{k}\Omega \parallel 0.1\,\mu\text{F}$ (first-order low-pass).
+
+    **Steps:** $X_C = \dfrac{1}{2\pi\cdot2000\cdot10^{-7}} = 796\ \Omega$. $|Z_f| = \dfrac{1000\times796}{\sqrt{1000^2+796^2}} = 623\ \Omega$. Gain $= 0.623$, amplitude $= 2\times0.623 \approx$ **1.25 V**.
+
+    **Trap:** Adding $R$ and $X_C$ directly instead of as a parallel combination.
+
+    **Also remember:** cut-off $f_c = 1/(2\pi RC) = 1.59$ kHz; 2 kHz is just above it, so the gain (0.62) is a little below 0.707.
+- key: gate-2018-15
+  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  sources:
+  - code: GATE-2018
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The op-amp shown in the figure is ideal. The input impedance $v_{in}/i_{in}$ is given by
+
+    ![Circuit](fig:q-gate2018-15)
+  options:
+  - label: A
+    md: $Z\dfrac{R_1}{R_2}$
+  - label: B
+    md: $-Z\dfrac{R_2}{R_1}$
+    correct: true
+  - label: C
+    md: $Z$
+  - label: D
+    md: $-Z\dfrac{R_1}{R_1+R_2}$
+  solution: |
+    **Idea:** Virtual short: $v_- = v_+ = v_{in}$; the op-amp sets $v_o = v_{in}(1 + R_1/R_2)$.
+
+    **Steps:** $i_{in} = \dfrac{v_{in} - v_o}{Z} = -\dfrac{R_1}{R_2}\dfrac{v_{in}}{Z}$, so $Z_{in} = $ **$-Z\dfrac{R_2}{R_1}$** (a negative impedance converter).
+
+    **Trap:** No current enters the + terminal, so all of $i_{in}$ goes through $Z$.
+
+    **Also remember:** with $Z$ a capacitor this circuit makes a negative capacitance.
+- key: gate-2022-16
+  topic: op-amp-circuits-saturation-limiting-335
+  sources:
+  - code: GATE-2022
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The steady state output $V_{out}$ of the circuit shown below will
+
+    ![Circuit](fig:q-gate2022-16)
+  options:
+  - label: A
+    md: saturate to $+V_{DD}$
+  - label: B
+    md: saturate to $-V_{EE}$
+    correct: true
+  - label: C
+    md: become equal to 0.1 V
+  - label: D
+    md: become equal to −0.1 V
+  solution: |
+    **Idea:** The circuit is an integrator (only $C_1$ in feedback) with a +0.1 V DC input.
+
+    **Steps:** A constant input into an inverting integrator gives a ramp going **negative** without limit, so it saturates at **$-V_{EE}$**.
+
+    **Trap:** There is no resistor across $C_1$, so there is no finite DC gain.
+
+    **Also remember:** practical integrators put a large resistor across $C$ to limit DC gain.
+- key: gate-2025-17
+  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  sources:
+  - code: GATE-2025
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Assuming ideal op-amps, the circuit represents a
+
+    ![Circuit](fig:q-gate2025-17)
+  options:
+  - label: A
+    md: summing amplifier
+  - label: B
+    md: difference amplifier
+  - label: C
+    md: logarithmic amplifier
+  - label: D
+    md: buffer
+    correct: true
+  solution: |
+    **Idea:** The second op-amp is a voltage follower of $V_{out}$, and its output goes to the − input of the first op-amp.
+
+    **Steps:** First op-amp: $v_+ = V_{in}$ and $v_- = V_{out}$ (through the follower). Virtual short: $V_{out} = V_{in}$: a **buffer**.
+
+    **Trap:** Two op-amps do not make it a difference amplifier.
+
+    **Also remember:** a buffer has gain 1, very high input and very low output impedance.
+- key: gate-1997-1-9
+  topic: op-amp-active-filters-9
+  sources:
+  - code: GATE-1997
+    q: '1.9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A major advantage of active filters is that they can be realized without using
+  options:
+  - label: A
+    md: op-amps
+  - label: B
+    md: inductors
+    correct: true
+  - label: C
+    md: resistors
+  - label: D
+    md: capacitors
+  solution: |
+    **Idea:** Op-amp + RC can give any filter response that an RLC network gives.
+
+    **Steps:** So bulky, costly **inductors** are avoided.
+
+    **Trap:** Active filters always use op-amps.
+
+    **Also remember:** active filters can also give gain and buffering.
+- key: gate-1997-1-14
+  topic: op-amp-circuits-221
+  sources:
+  - code: GATE-1997
+    q: '1.14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A differentiator has a transfer function whose
+  options:
+  - label: A
+    md: phase increases linearly with frequency
+  - label: B
+    md: amplitude remains constant
+  - label: C
+    md: amplitude increases linearly with frequency
+    correct: true
+  - label: D
+    md: amplitude decreases linearly with frequency
+  solution: |
+    **Idea:** $H(s) = -sRC$, so $|H(j\omega)| = \omega RC$.
+
+    **Steps:** **Amplitude rises linearly with frequency** (+20 dB/decade).
+
+    **Trap:** The phase is constant (90°), not linear.
+
+    **Also remember:** that is why differentiators amplify noise; an integrator does the opposite.
+- key: gate-2003-18
+  topic: op-amp-circuits-221
+  sources:
+  - code: GATE-2003
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An ideal op-amp has $V_{in}$ applied to its − input through $R_1$ with $R_1$ as feedback, and $V_{in}$ also applied to its + input through $R$ with $C$ from the + input to ground. The maximum phase shift of the output $V_{out}$ with reference to the input $V_{in}$ is
+  options:
+  - label: A
+    md: 0°
+  - label: B
+    md: −90°
+  - label: C
+    md: +90°
+  - label: D
+    md: ±180°
+    correct: true
+  solution: |
+    **Idea:** This is a first-order all-pass (phase shifter): $H = \dfrac{1 - sRC}{1 + sRC}$, magnitude 1 at all frequencies.
+
+    **Steps:** Phase $= -2\tan^{-1}(\omega RC)$: 0° at low frequency, going to **180°** at high frequency.
+
+    **Trap:** The magnitude never changes, so it is not a filter in the usual sense.
+
+    **Also remember:** swapping $R$ and $C$ gives a phase-lead version (0 to +180°).
+- key: aegcl-2023-62
+  topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
+  sources:
+  - code: AEGCL-2023
+    q: '62'
+    marks: 1.5
+    primary: true
+  - code: JMAEGCL-2023
+    q: '88'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An operational amplifier possesses
+  options:
+  - label: A
+    md: very large input and output resistance
+  - label: B
+    md: very large input resistance and very small output resistance
+    correct: true
+  - label: C
+    md: very small input and output resistance
+  - label: D
+    md: very small input resistance and very large output resistance
+  solution: |
+    **Idea:** An op-amp should draw no input current and drive any load.
+
+    **Steps:** **Very large input resistance, very small output resistance**.
+
+    **Trap:** None.
+
+    **Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
+
+    **Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).

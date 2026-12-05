@@ -32,6 +32,8 @@ chapters:
                     diode-rectifiers-input-power-factor-307, diode-switch-circuit-states-352]
 
   - slug: controlled-rectifiers
+
+    dir: 03-controlled-rectifiers
     name: Controlled rectifiers
     sort: 3
     description: Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.

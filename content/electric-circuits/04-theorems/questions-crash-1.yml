@@ -1,0 +1,493 @@
+# Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2007-7
+  topic: thevenin-norton-36
+  sources:
+  - code: GATE-2007
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The circuit shown in the figure is
+
+    ![Circuit](fig:q-gate2007-07)
+  options:
+  - label: A
+    md: a voltage source with voltage $\dfrac{rV}{R_1\parallel R_2}$
+  - label: B
+    md: a voltage source with voltage $\dfrac{r\parallel R_2}{R_1}V$
+  - label: C
+    md: a current source with current $\dfrac{r\parallel R_2}{R_1+R_2}\cdot\dfrac{V}{r}$
+  - label: D
+    md: a current source with current $\dfrac{R_2}{R_1+R_2}\cdot\dfrac{V}{r}$
+    correct: true
+  solution: |
+    **Idea:** The op-amp forces the voltage across $r$ to equal its + input voltage, whatever the load.
+
+    **Steps:** + input $= \dfrac{R_2}{R_1+R_2}V$. Load current $= $ that / $r$, independent of the load: a **current source** of $\dfrac{R_2}{R_1+R_2}\cdot\dfrac{V}{r}$.
+
+    **Trap:** The load is inside the feedback loop, so its value does not matter.
+
+    **Also remember:** this is a voltage-to-current converter (transconductance amplifier).
+- key: gate-2008-2
+  topic: thevenin-norton-36
+  sources:
+  - code: GATE-2008
+    q: '2'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '4'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Thevenin's equivalent of a circuit operating at $\omega = 5$ rad/s has $V_{oc} = 3.71\angle-15.9^\circ$ V and $Z_0 = 2.38 - j0.667\ \Omega$. At this frequency, the minimal realization of the Thevenin's impedance will have a
+  options:
+  - label: A
+    md: resistor, a capacitor and an inductor
+  - label: B
+    md: resistor and a capacitor
+    correct: true
+  - label: C
+    md: resistor and an inductor
+  - label: D
+    md: capacitor and an inductor
+  solution: |
+    **Idea:** At one frequency, $R - jX$ needs just a resistor and a capacitor in series.
+
+    **Steps:** $2.38\ \Omega$ + capacitor with $1/(5C) = 0.667$: **R and C**.
+
+    **Trap:** "Minimal" rules out extra elements.
+
+    **Also remember:** a positive imaginary part would need an inductor.
+
+    **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q4, the same question.
+- key: gate-2011-16
+  topic: maximum-power-transfer-40
+  sources:
+  - code: GATE-2011
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 10 V source feeds a 3 Ω load through a 6 Ω resistor, and a variable resistor R is connected in parallel with the 6 Ω resistor. The value of R required for the transfer of maximum power to the load is
+  options:
+  - label: A
+    md: zero
+    correct: true
+  - label: B
+    md: 3 Ω
+  - label: C
+    md: 6 Ω
+  - label: D
+    md: infinity
+  solution: |
+    **Idea:** Here the **load is fixed** and the source side is varied, so the matching rule does not apply.
+
+    **Steps:** Load power $= I^2\times3$ is largest when the series resistance is smallest: $R = $ **0** (shorts the 6 Ω), giving $10^2/3 = 33.3$ W.
+
+    **Trap:** Choosing $R$ so that the source resistance equals 3 Ω.
+
+    **Also remember:** $R_L = R_{Th}$ is for choosing the **load**.
+- key: gate-2013-7
+  topic: maximum-power-transfer-40
+  sources:
+  - code: GATE-2013
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A source $v_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the maximum power out of the source, its value in Ω should be
+  options:
+  - label: A
+    md: '3'
+  - label: B
+    md: '4'
+  - label: C
+    md: '5'
+    correct: true
+  - label: D
+    md: '7'
+  solution: |
+    **Idea:** For a purely resistive load, $R_L = |Z_s|$.
+
+    **Steps:** $|4 + j3| = $ **5 Ω**.
+
+    **Trap:** 4 Ω takes only the real part.
+
+    **Also remember:** if the load can be complex, use the conjugate $4 - j3$.
+- key: gate-2014-s3-24
+  topic: maximum-power-transfer-40
+  sources:
+  - code: GATE-2014
+    q: S3-Q24
+    marks: 1
+    primary: true
+  - code: AEGCL-2023
+    q: '87'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A non-ideal voltage source $V_s$ has an internal impedance of $Z_s$. If a purely resistive load is to be chosen that maximizes the power transferred to the load, its value must be
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: real part of $Z_s$
+  - label: C
+    md: magnitude of $Z_s$
+    correct: true
+  - label: D
+    md: complex conjugate of $Z_s$
+  solution: |
+    **Idea:** With only $R_L$ free, set $dP/dR_L = 0$.
+
+    **Steps:** Result: $R_L = |Z_s|$: **magnitude of $Z_s$**.
+
+    **Trap:** The conjugate needs a reactive load, which is not allowed here.
+
+    **Also remember:** efficiency at maximum power (DC) is 50 %.
+- key: gate-2020-19
+  topic: thevenin-norton-36
+  sources:
+  - code: GATE-2020
+    q: '19'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Thevenin equivalent voltage $V_{TH}$, in V (rounded off to 2 decimal places), of the network shown below is
+
+    ![Circuit](fig:q-gate2020-19)
+  nat:
+    min: 14
+    max: 14
+  options:
+  - label: A
+    md: '4.00'
+  - label: B
+    md: '9.00'
+  - label: C
+    md: '14.00'
+    correct: true
+  - label: D
+    md: '19.00'
+  solution: |
+    **Idea:** With the output open, no current flows in the 3 Ω series resistor, so $V_{TH}$ = voltage of the middle node.
+
+    **Steps:** All 5 A of the current source must return through the 2 Ω resistor to the 4 V source: $V_N = 4 + 5\times2 = $ **14 V**. The 3 Ω across the 4 V source does not matter.
+
+    **Trap:** Including the 3 Ω across the ideal source.
+
+    **Also remember:** an element in parallel with an ideal voltage source is redundant.
+- key: gate-2021-4
+  topic: dependent-sources-impedance-237
+  sources:
+  - code: GATE-2021
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the network shown, the equivalent Thevenin voltage and Thevenin impedance as seen across terminals 'ab' is
+
+    ![Circuit](fig:q-gate2021-04)
+  options:
+  - label: A
+    md: 10 V in series with 12 Ω
+  - label: B
+    md: 65 V in series with 15 Ω
+    correct: true
+  - label: C
+    md: 50 V in series with 2 Ω
+  - label: D
+    md: 35 V in series with 2 Ω
+  solution: |
+    **Idea:** With a dependent source, find $V_{oc}$, then use a test source for $R_{Th}$.
+
+    **Steps:** Open circuit: $i_1 = 5$ A, so $V_{10\Omega} = 50$ V and the source adds $3i_1 = 15$ V: $V_{Th} = 65$ V. Test: kill 5 A, push $I$ in at a: $i_1 = I$, $V = 2I + 3I + 10I = 15I$: $R_{Th} = 15\ \Omega$. **65 V with 15 Ω**.
+
+    **Trap:** Killing the dependent source gives 12 Ω.
+
+    **Also remember:** never switch off a dependent source.
+- key: gate-2026-24
+  topic: thevenin-norton-36
+  sources:
+  - code: GATE-2026
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the circuit shown, which one of the following options correctly identifies the Thevenin's equivalent parameters between nodes Y and Z?
+
+    ![Circuit](fig:q-gate2026-24)
+  options:
+  - label: A
+    md: $V_{TH} = 100$ V, $R_{TH} = 10$ kΩ
+  - label: B
+    md: $V_{TH} = 140$ V, $R_{TH} = 0$ Ω
+  - label: C
+    md: $V_{TH} = 100$ V, $R_{TH} = 0$ Ω
+    correct: true
+  - label: D
+    md: $V_{TH} = 140$ V, $R_{TH} = 10$ kΩ
+  solution: |
+    **Idea:** Ideal voltage sources fix node voltages directly.
+
+    **Steps:** Taking W as reference: X = 100 V, Y = X + 20 = 120 V, Z = 20 V. So $V_{YZ} = 100$ V. Killing the sources shorts Y to X to W and Z to W, so $R_{TH} = 0$. **100 V, 0 Ω**.
+
+    **Trap:** The resistors are all in parallel with ideal sources, so they do not appear in $R_{TH}$.
+
+    **Also remember:** an ideal voltage source has zero internal resistance.
+- key: gate-1998-1-1
+  topic: maximum-power-transfer-40
+  sources:
+  - code: GATE-1998
+    q: '1.1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A sinusoidal source of voltage $V$ and frequency $f$ is connected to a series circuit of variable resistance $R$ and a fixed reactance $X$. The locus of the tip of the current phasor $I$, as $R$ is varied from 0 to ∞, is
+  options:
+  - label: A
+    md: a semicircle with a diameter of $V/X$
+    correct: true
+  - label: B
+    md: a straight line with a slope of $R/X$
+  - label: C
+    md: an ellipse with $V/R$ as major axis
+  - label: D
+    md: a circle of radius $R/X$ and origin at $(0, V/2)$
+  solution: |
+    **Idea:** $I = V/(R + jX)$; as $R$ varies, the tip of $I$ moves on a circle through the origin.
+
+    **Steps:** At $R = 0$: $|I| = V/X$ (90° lag); at $R = \infty$: $I = 0$. Only $R \ge 0$ is used, so a **semicircle of diameter $V/X$**.
+
+    **Trap:** Thinking the locus is a straight line.
+
+    **Also remember:** this circle diagram is the basis of induction-motor circle diagrams.
+- key: gate-2003-3
+  topic: thevenin-norton-36
+  sources:
+  - code: GATE-2003
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A source $100\angle0^\circ$ V is in series with $Z_1 = 10\angle-60^\circ\ \Omega$. $Z_2 = 10\angle60^\circ\ \Omega$ is connected from the far end of $Z_1$ to the return line, and $Z_3 = 50\angle53.13^\circ\ \Omega$ runs from that same node to terminal X (terminal Y is the return line). The Thevenin impedance seen from X-Y is
+  options:
+  - label: A
+    md: 56.6∠45°
+    correct: true
+  - label: B
+    md: 60∠30°
+  - label: C
+    md: 70∠30°
+  - label: D
+    md: 34.4∠65°
+  solution: |
+    **Idea:** $Z_{Th} = Z_3 + (Z_1\parallel Z_2)$ with the source shorted.
+
+    **Steps:** $Z_1 + Z_2 = 10\angle-60^\circ + 10\angle60^\circ = 10$. $Z_1\parallel Z_2 = 100/10 = 10\ \Omega$. $Z_3 = 30 + j40$. Total $= 40 + j40 = $ **56.6∠45°**.
+
+    **Trap:** Adding magnitudes (10 + 50) instead of phasors.
+
+    **Also remember:** $Z_1, Z_2$ are a conjugate pair: their parallel combination is purely resistive.
+- key: aegcl-2023-79
+  topic: superposition-164
+  sources:
+  - code: AEGCL-2023
+    q: '79'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A d.c. circuit has a voltage source V, a current source I and several resistors. A particular resistor R dissipates a power of 2 W when V alone is active. The same resistor dissipates a power of 8 W when I alone is active. Both sources drive current through R in the same direction. The power dissipated by R when both the sources are active will be
+  options:
+  - label: A
+    md: 10 W
+  - label: B
+    md: 18 W
+    correct: true
+  - label: C
+    md: 6 W
+  - label: D
+    md: zero
+  solution: |
+    **Idea:** Superposition applies to **currents**, not powers.
+
+    **Steps:** $I_1 = \sqrt{2/R}$, $I_2 = \sqrt{8/R} = 2I_1$. Total $= 3I_1$, power $= 9\times2 = $ **18 W**.
+
+    **Trap:** 2 + 8 = 10 W adds powers.
+
+    **Also remember:** if the currents opposed, the power would be $(2-1)^2\times2 = 2$ W.
+
+    *Note:* in the paper a figure fixes the directions; the expected answer (18 W) is for currents in the same direction, as stated here.
+- key: apdcl-2023-44
+  topic: maximum-power-transfer-40
+  sources:
+  - code: APDCL-2023
+    q: '44'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Under the condition of maximum power transfer, a voltage source is delivering a power of 30 W to the load. The power generated by the source is
+  options:
+  - label: A
+    md: 30 W
+  - label: B
+    md: 45 W
+  - label: C
+    md: 60 W
+    correct: true
+  - label: D
+    md: 90 W
+  solution: |
+    **Idea:** At maximum power transfer $R_L = R_{Th}$, so the same power is lost inside.
+
+    **Steps:** Generated $= 30 + 30 = $ **60 W** (efficiency 50 %).
+
+    **Trap:** The source also feeds its own internal resistance.
+
+    **Also remember:** that is why power systems never run at maximum power transfer.
+- key: jmaegcl-2023-3
+  topic: thevenin-norton-36
+  sources:
+  - code: JMAEGCL-2023
+    q: '3'
+    marks: 1
+    primary: true
+  - code: JMAPGCL-2023
+    q: '66'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Norton's equivalent circuit consists of a
+  options:
+  - label: A
+    md: voltage source in parallel with impedance
+  - label: B
+    md: voltage source in series with impedance
+  - label: C
+    md: current source in series with impedance
+  - label: D
+    md: current source in parallel with impedance
+    correct: true
+  solution: |
+    **Idea:** Norton = current source $I_N$ (short-circuit current) with $Z_N = Z_{Th}$ in parallel.
+
+    **Steps:** Answer: **current source in parallel with impedance**.
+
+    **Trap:** Thevenin is a voltage source in series.
+
+    **Also remember:** $V_{Th} = I_N Z_{Th}$.
+
+    **Asked before (APSC):** APSC JM (APGCL) 2023 Q66, the same question.
+- key: aephe-2024-37
+  topic: superposition-164
+  sources:
+  - code: AEPHE-2024
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The principles of homogeneity and superposition are applied to
+  options:
+  - label: A
+    md: linear time-invariant systems
+    correct: true
+  - label: B
+    md: non-linear time-invariant systems
+  - label: C
+    md: linear time-variant systems
+  - label: D
+    md: non-linear time-variant systems
+  solution: |
+    **Idea:** Homogeneity + additivity together define **linearity**.
+
+    **Steps:** Among the options the intended answer is **linear time-invariant** systems.
+
+    **Trap:** Strictly, superposition holds for linear time-variant systems too; but non-linear systems never obey it.
+
+    **Also remember:** a diode circuit is non-linear: superposition fails.
+- key: jephe-2025-17
+  topic: superposition-164
+  sources:
+  - code: JEPHE-2025
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The superposition theorem is used when the circuit contains
+  options:
+  - label: A
+    md: a single voltage source
+  - label: B
+    md: multiple voltage and current sources
+    correct: true
+  - label: C
+    md: only passive elements
+  - label: D
+    md: none of the above
+  solution: |
+    **Idea:** Superposition takes one source at a time.
+
+    **Steps:** It is useful when there are **multiple sources**.
+
+    **Trap:** With one source there is nothing to superpose.
+
+    **Also remember:** turn off voltage sources by shorting, current sources by opening; keep dependent sources.

@@ -27,6 +27,8 @@ chapters:
     retire_legacy_topics: [transformers-emf-equation-213, transformers-impedance-referral-291, transformers-magnetizing-self-inductance-353]
 
   - slug: dc-machines
+
+    dir: 02-dc-machines
     name: DC machines
     sort: 2
     description: Construction, EMF and torque equations, armature reaction and commutation, generator and motor characteristics, starting, speed control, braking, losses and efficiency.
