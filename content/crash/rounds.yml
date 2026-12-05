@@ -4,6 +4,13 @@
 # op-amps, controlled rectifiers, network theorems, magnetostatics.
 - round: 1
   name: Round 1
+  retag:
+    gate2016-s1-q3: sg5-laplace
+    gate2016-s2-q4: sg5-lti-response
+    gate2016-s2-q2: ad7-filters-oscillators
+    gate2016-s1-q24: em2-construction-emf
+    gate2016-s1-q14: ef3-biot-ampere
+    gate2016-s2-q15: ps6-sil-ferranti
   mocks:
   - code: crash-r1-m1
     title: 'Round 1: Mock 1'

@@ -49,6 +49,13 @@ def main():
             out.append(f"INSERT INTO test_question(test_id, position, question_id, section) SELECT {T}, v.pos, qq.id, NULL "
                        f"FROM (VALUES {rows}) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;")
             print(m["code"], len(keys), "questions,", minutes, "min")
+        # questions reused from other files (gate-papers etc.) get the round's noted topic, so the answer links to the note
+        for k, slug in (r.get("retag") or {}).items():
+            assert k in items, f"retag: unknown question {k}"
+            out.append(f"UPDATE question SET topic_id = (SELECT t.id FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id), "
+                       f"updated_at = now() WHERE content_key = {q(k)} AND EXISTS (SELECT 1 FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id);")
+    # runs on every deploy (after the subject and gate-paper files), so the retags are never undone
+    out.insert(1, "-- run marker: ${flyway:timestamp}")
     path = os.path.join(ROOT, "src", "main", "resources", "db", "migration", "R__content_zzz_crash.sql")
     open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
 
