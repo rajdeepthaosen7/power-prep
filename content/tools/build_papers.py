@@ -37,7 +37,7 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_sql import ROOT, TAG, figure_keys, q, source_meta, summary_of  # noqa: E402
+from build_sql import ROOT, TAG, figure_keys, one_block, q, source_meta, summary_of  # noqa: E402
 
 PAPERS = os.path.join(ROOT, "content", "gate-papers")
 OUT = os.path.join(ROOT, "src", "main", "resources", "db", "migration", "R__content_zz_gate_papers.sql")
@@ -154,7 +154,7 @@ def main():
     out.append("\n-- questions")
     out += blocks
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    open(OUT, "w", encoding="utf-8").write("\n".join(one_block(out)) + "\n")
     print(f"wrote {os.path.relpath(OUT, ROOT)}: {n_q} questions from {len(files)} paper file(s)")
 
 

@@ -58,6 +58,29 @@ def source_meta(code):
     return kind, exam, year, title
 
 
+def one_block(out):
+    """The whole file as ONE plpgsql block, so Flyway sends it to the database in one round trip.
+
+    Statement by statement, a content file took over 100 s from AWS Lambda (one network round trip each) and broke the
+    130 s start-up limit. Every DO block's body and every plain statement go, in order, into a single DO block.
+    """
+    head, body = [], []
+    for s in out:
+        t = s.strip()
+        if not t:
+            continue
+        if t.startswith("--") and not body:
+            head.append(t)
+            continue
+        if t.startswith(f"DO {TAG}"):
+            lines = t.split("\n")
+            assert lines[1].startswith("DECLARE") and lines[2] == "BEGIN" and lines[-1] == f"END {TAG};", lines[:3]
+            body.append("\n".join(lines[3:-1]))
+        else:
+            body.append(t)
+    return head + ["", f"DO {TAG}", "DECLARE qid int; subj int; tid int;", "BEGIN"] + body + [f"END {TAG};"]
+
+
 # ---- time of a chapter mock ----
 # Each question gets its own time, by kind (see content/analysis/README.md, "Test timing"):
 #   L  one-liner: a theory question (GATE 1-mark theory included), not a GATE 2-mark one
@@ -331,7 +354,7 @@ def main(subject):
 
     dst = os.path.join(ROOT, "src", "main", "resources", "db", "migration", f"R__content_{subject.replace('-', '_')}.sql")
     with open(dst, "w", encoding="utf-8") as f:
-        f.write("\n".join(out) + "\n")
+        f.write("\n".join(one_block(out)) + "\n")
     print(f"wrote {os.path.relpath(dst, ROOT)}: {len(questions)} questions, {len(notes_by_topic)} notes, {len(codes)} sources, {len(mocks)} mocks")
 
 
