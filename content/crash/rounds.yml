@@ -8,7 +8,6 @@
   - code: crash-r1-m1
     title: 'Round 1: Mock 1'
     description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
-      rectifiers, network theorems, magnetostatics).'
     questions:
     - gate2016-s2-q15
     - aephe-2024-63
@@ -57,7 +56,6 @@
   - code: crash-r1-m2
     title: 'Round 1: Mock 2'
     description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
-      rectifiers, network theorems, magnetostatics).'
     questions:
     - gate-2010-16
     - forest-2025-36
@@ -105,7 +103,6 @@
   - code: crash-r1-m3
     title: 'Round 1: Mock 3'
     description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
-      rectifiers, network theorems, magnetostatics).'
     questions:
     - gate-2008-15
     - gate-2000-1-8
@@ -153,7 +150,6 @@
   - code: crash-r1-m4
     title: 'Round 1: Mock 4'
     description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
-      rectifiers, network theorems, magnetostatics).'
     questions:
     - gate-2009-9
     - eiped-2024-86
