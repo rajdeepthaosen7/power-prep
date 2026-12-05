@@ -27,6 +27,9 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   NAT PYQs get 4 `options` so tests can ask them as MCQ (Study still asks them as NAT).
 - Subject-wise mock: only after **all** chapters of that subject are ready.
 
+## Crash course (from 5 Dec 2026; exam 3 Jan 2027): the current priority
+Mocks only, all 9 subjects mixed, round by round. Progress file and rules: `content/crash/README.md` (read it first).
+
 ## Prep strategy (owner's rule: every build decision must serve this)
 Full doc: https://claude.ai/artifact/BjEpYbj8eGATVTrSGrfNmJ
 - Target 80+/100 in APSC AM (100 MCQs, 2 h, no calculator, -0.25). Skip no subject.
