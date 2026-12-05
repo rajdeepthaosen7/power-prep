@@ -13,7 +13,14 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
 ## Mock tests (Tests tab, owner's rules)
 - **Always study the APSC papers first** (`sources/03_apsc_papers`, OCR in the workspace) before setting a mock: copy their
   style (4 options, short stems, easy hand numbers, some "None of the above", textbook theory one-liners, GATE questions turned into MCQ).
-- APSC format: 100 Q in 2 h (72 s per question), +1 / −0.25 (Paper I: 1.5 marks, same 25 % negative). Mocks use +1 / −0.25 and 1.2 min per question.
+- APSC format: 100 Q in 2 h (72 s per question), +1 / −0.25 (Paper I: 1.5 marks, same 25 % negative). Mocks use +1 / −0.25.
+- Mock time is per question (build_sql.py `mock_minutes`, see content/analysis/README.md "Test timing"): one-liner 0.5 min;
+  1-mark numerical 1.05 (APSC) / 1.8 (GATE); 2-mark 2.09 / 3.6. PYQ mock = GATE pace, Mixed = APSC pace, Fresh = the middle.
+  Every test can also be taken as REVISION (no timer).
+- **What the portal must cover (owner, 5 Dec 2026):** APSC has no calculator, so (1) every GATE EE 1-mark question of the
+  syllabus; (2) GATE 2-mark questions only when they are doable by hand in about 2 minutes (clean numbers, no long
+  arithmetic); (3) the one-liners likely to come, taken from APSC PYQs of all exams (AM, normal engineering service, JE, etc.)
+  and from web search. A 2-mark GATE question that needs a calculator stays out of the mocks (it may stay in Study, marked so).
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.

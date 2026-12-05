@@ -8,6 +8,7 @@ writes  src/main/resources/db/migration/R__content_<subject_with_underscores>.sq
 The migration is idempotent (upserts by natural keys), so Flyway re-runs it whenever the content changes.
 Never hand-edit the generated SQL: edit the content files and run this script again.
 """
+import math
 import glob
 import os
 import re
@@ -50,6 +51,38 @@ def source_meta(code):
     kind = {"GATE": "GATE", "ESE": "ESE"}.get(exam, "STATE")
     title = {"ESE": f"UPSC ESE Prelims {year}, Paper II (Electrical)", "GATE": f"GATE EE {year}"}.get(exam)
     return kind, exam, year, title
+
+
+# ---- time of a chapter mock ----
+# Each question gets its own time, by kind (see content/analysis/README.md, "Test timing"):
+#   L  one-liner: a theory question (GATE 1-mark theory included), not a GATE 2-mark one
+#   G1 GATE 1-mark numerical, or any other numerical of difficulty 1-2
+#   G2 GATE 2-mark, or any other numerical of difficulty 3
+# GATE pace: 180 min for 100 marks = 1.8 min a mark, so G1 = 1.8, G2 = 3.6.
+# APSC pace: fitted to the real APGCL 2023 paper (37 L, 29 G1, 34 G2 in 120 min) with L = 0.5 min:
+#   37 x 0.5 + 29 x t1 + 34 x 2 t1 = 120  ->  t1 = 101.5 / 97 = 1.046, t2 = 2.093.
+# PYQ mocks use the GATE pace (learn to solve them properly), MIX mocks the APSC pace (speed practice),
+# FRESH mocks the middle of the two.
+PACE = {
+    "GATE": {"L": 0.5, "G1": 1.8, "G2": 3.6},
+    "APSC": {"L": 0.5, "G1": 101.5 / 97, "G2": 203 / 97},
+}
+PACE["MID"] = {k: (PACE["GATE"][k] + PACE["APSC"][k]) / 2 for k in PACE["GATE"]}
+PACE_OF_VARIANT = {"PYQ": "GATE", "FRESH": "MID", "MIX": "APSC"}
+
+
+def question_kind(it):
+    gate = [int(s["marks"]) for s in it.get("sources", []) if str(s.get("code", "")).startswith("GATE") and s.get("marks")]
+    if gate:
+        return "G2" if max(gate) >= 2 else ("L" if it["nature"] == "THEORY" else "G1")
+    if it["nature"] == "THEORY":
+        return "L"
+    return "G2" if it.get("difficulty") == 3 else "G1"
+
+
+def mock_minutes(variant, items):
+    pace = PACE[PACE_OF_VARIANT[variant]]
+    return max(1, math.ceil(sum(pace[question_kind(it)] for it in items) - 1e-9))
 
 
 def main(subject):
@@ -231,7 +264,7 @@ def main(subject):
                 assert it["_origin"] == "PYQ", f"PYQ mock {m['code']} has our question {k}"
             if m["variant"] == "FRESH":
                 assert it["_origin"] == "PRACTICE", f"FRESH mock {m['code']} has exam question {k}"
-        minutes = -(-len(keys) * 6 // 5)          # APSC pace: 100 questions in 120 minutes
+        minutes = mock_minutes(m["variant"], [by_key[k] for k in keys])
         C = f"(SELECT id FROM chapter WHERE subject_id = {S} AND slug = {q(m['_chapter'])})"
         out.append(
             f"INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) "

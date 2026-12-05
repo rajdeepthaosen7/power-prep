@@ -36,6 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * <p>TEST mode: questions are sent without answers; the browser keeps the answers while the test runs and sends them once
  * (fewer database writes); answers, analysis and sources come back only after submitting.
+ * REVISION mode: like TEST, with no timer.
  * PREPARE mode: each answer is sent on its own and its solution comes back at once; "submit" then only adds up the score.
  *
  * <p>APSC style asks every question as a single-answer MCQ, +1 / -0.25. GATE style keeps MCQ / MSQ / NAT and GATE marks.
@@ -92,7 +93,7 @@ public class MockTestService {
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),
-            style.name(), timeLimitMin(test, style, rows), questions, tests.figuresOf(testId), answered);
+            style.name(), mode == TestMode.TEST ? timeLimitMin(test, style, rows) : null, questions, tests.figuresOf(testId), answered);
     }
 
     /**

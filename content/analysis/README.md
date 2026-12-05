@@ -99,6 +99,22 @@ Marks 2, but its link says marks-1.
 The coupled-coil questions (APDCL Q43, AEGCL Q84) sit in Circuits Ch1 ("Mutual inductance: a first look"); when Ch9
 (Magnetically coupled circuits) is written, link to them rather than adding them again.
 
+## Test timing
+
+Each mock question gets its own time, by kind:
+
+| Kind | What it is | APSC pace | GATE pace |
+|---|---|---|---|
+| L | one-liner: any theory question that was not a GATE 2-mark one | 0.5 min | 0.5 min |
+| G1 | GATE 1-mark numerical, or another numerical of difficulty 1-2 | 1.05 min | 1.8 min |
+| G2 | GATE 2-mark question, or another numerical of difficulty 3 | 2.09 min | 3.6 min |
+
+GATE pace: 180 min for 100 marks = 1.8 min a mark. APSC pace: fitted to APGCL 2023, the paper with the most GATE
+questions (37 L, 29 G1, 34 G2 in 120 min): 37 × 0.5 + 29 t + 34 × 2t = 120, so t = 1.046 min. With this pace APDCL and
+AEGCL 2023 fit in well under 120 min; APGCL is the tight one.
+
+Test time = sum over its questions. PYQ mocks use the GATE pace, Mixed mocks the APSC pace, Fresh mocks the middle.
+
 ## How this was checked
 
 - **GATE EE 2007–2026 and ESE EE 2017–2026:** full text of every question, compared word by word (from our own dump).
