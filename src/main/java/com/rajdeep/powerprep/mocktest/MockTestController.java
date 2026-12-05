@@ -22,6 +22,12 @@ public class MockTestController {
         return tests.list(subject, user);
     }
 
+    /** Reset: deletes a running attempt (not a submitted one). */
+    @org.springframework.web.bind.annotation.DeleteMapping("/test-attempts/{id}")
+    public void discard(@PathVariable long id, CurrentUser user) {
+        tests.discard(user.requireId(), id);
+    }
+
     /** Crash course mocks (all subjects mixed, round by round). */
     @GetMapping("/crash")
     public List<TestList.Test> crash(CurrentUser user) {

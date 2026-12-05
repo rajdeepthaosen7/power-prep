@@ -77,6 +77,14 @@ public class MockTestService {
         return new TestList(chapters, withAttempts.stream().filter(t -> t.chapterId() == null).toList());
     }
 
+    /** Throws away a running attempt so the test can start fresh. */
+    @Transactional
+    public void discard(long userId, long attemptId) {
+        TestAttemptRow attempt = ownAttempt(attemptId, userId);
+        if (!attempt.isInProgress()) throw new ConflictException("a submitted test cannot be reset");
+        tests.deleteRunningAttempt(attemptId, userId);
+    }
+
     /** Crash course: its mocks in order, each with the user's attempts. */
     public List<TestList.Test> crash(CurrentUser user) {
         List<TestList.Test> all = tests.crashTests();

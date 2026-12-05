@@ -56,6 +56,12 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
+    public void deleteRunningAttempt(long attemptId, long userId) {
+        jdbc.sql("DELETE FROM test_attempt WHERE id = :id AND user_id = :uid AND status = 'IN_PROGRESS'")
+            .param("id", attemptId).param("uid", userId).update();
+    }
+
+    @Override
     public List<TestList.Test> crashTests() {
         return jdbc.sql("""
                 SELECT t.id, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,

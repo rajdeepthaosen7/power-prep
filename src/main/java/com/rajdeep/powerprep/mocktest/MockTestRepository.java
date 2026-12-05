@@ -18,6 +18,8 @@ public interface MockTestRepository {
     Optional<Long> openAttempt(long userId, int testId, TestMode mode, TestStyle style);
     long createAttempt(long userId, int testId, TestMode mode, TestStyle style);
     Optional<TestAttemptRow> attempt(long attemptId, long userId);
+    /** Deletes a running attempt of the user (answers saved in it go too). */
+    void deleteRunningAttempt(long attemptId, long userId);
 
     List<StartedTest.QuestionRow> questionsOf(int testId);
     List<Integer> questionIds(int testId);
