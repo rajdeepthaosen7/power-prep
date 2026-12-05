@@ -283,12 +283,13 @@ def main(subject):
     out.append("\n-- fixes")
     for fx in plan.get("fixes", []):
         subj = f"(SELECT id FROM subject WHERE slug = {q(fx.get('subject', subject))})"
-        sets = [f"subject_id = {subj}",
-                f"topic_id = (SELECT id FROM topic WHERE subject_id = {subj} AND slug = {q(fx['topic'])})", "updated_at = now()"]
+        target = f"(SELECT id FROM topic WHERE subject_id = {subj} AND slug = {q(fx['topic'])})"
+        sets = [f"subject_id = {subj}", f"topic_id = {target}", "updated_at = now()"]
         if fx.get("summary"):
             sets.append(f"summary = {q(fx['summary'])}")
         out.append(f"UPDATE question SET {', '.join(sets)} WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s "
-                   f"ON s.id = qs.source_id WHERE s.code = {q(fx['source'])} AND qs.q_no = {q(str(fx['q']))}) AND content_key IS NULL;")
+                   f"ON s.id = qs.source_id WHERE s.code = {q(fx['source'])} AND qs.q_no = {q(str(fx['q']))}) AND content_key IS NULL "
+                   f"AND EXISTS {target};")  # one-off: does nothing once a later chapter has retired that topic
 
     # ---- clean-up: merged duplicates and retired topics ----
     out.append("\n-- clean-up")
