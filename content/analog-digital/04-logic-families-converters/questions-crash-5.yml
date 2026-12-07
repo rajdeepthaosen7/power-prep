@@ -1,0 +1,157 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-16
+  topic: ad4-logic-families
+  sources:
+  - code: APGCL-2023
+    q: '16'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In standard TTL gates, the totem pole output stage is primarily used to
+  options:
+  - label: A
+    md: decrease the output switching delay
+    correct: true
+  - label: B
+    md: increase the noise margin
+  - label: C
+    md: facilitate a wired-OR logic connection
+  - label: D
+    md: increase the output impedance
+  solution: |
+    **Idea:** A totem pole has an active pull-up and an active pull-down transistor.
+
+    **Steps:** Low output impedance in **both** states → load capacitance charges and discharges fast → **less switching delay** (and lower power than a resistor pull-up).
+
+    **Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
+
+    **Also remember:** wired open-collector outputs give wired-**AND**.
+- key: apgcl-2023-82
+  topic: ad4-logic-families
+  sources:
+  - code: APGCL-2023
+    q: '82'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
+  options:
+  - label: A
+    md: $\overline{PQ}\cdot RS$
+  - label: B
+    md: $PQ + RS$
+  - label: C
+    md: $\overline{PQ + RS}$
+    correct: true
+  - label: D
+    md: $\overline{PQ}\cdot\overline{RS}\cdot PQ$
+  solution: |
+    **Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
+
+    **Steps:** $Y = \overline{PQ}\cdot\overline{RS} = $ **$\overline{PQ + RS}$** (De Morgan): an AND-OR-INVERT.
+
+    **Trap:** Thinking wired outputs give OR.
+
+    **Also remember:** the pull-up resistor is essential for open-collector outputs.
+- key: apgcl-2023-81
+  topic: ad4-converters
+  sources:
+  - code: APGCL-2023
+    q: '81'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
+  options:
+  - label: A
+    md: 1010 0000
+    correct: true
+  - label: B
+    md: 1100 0000
+  - label: C
+    md: 1011 0000
+  - label: D
+    md: 0110 0000
+  solution: |
+    **Idea:** SAR tries one bit per clock from the MSB (binary search).
+
+    **Steps:** Clock 1: try 2.5 V ≤ 3.5 → keep 1. Clock 2: try 2.5 + 1.25 = 3.75 > 3.5 → 0. Clock 3: try 2.5 + 0.625 = 3.125 ≤ 3.5 → 1. → **1010 0000**.
+
+    **Trap:** Keeping the 2nd bit (3.75 V is too high).
+
+    **Also remember:** an n-bit SAR always takes n clocks, whatever the input.
+- key: gate-2008-9
+  topic: ad4-converters
+  sources:
+  - code: GATE-2008
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two 8-bit ADCs, one of single slope integrating type and the other of successive approximation type, take $T_A$ and $T_B$ times to convert a 5 V analog input signal to equivalent digital output. If the input analog signal is reduced to 2.5 V, the approximate time taken by the two ADCs will respectively be
+  options:
+  - label: A
+    md: $T_A$, $T_B$
+  - label: B
+    md: $T_A/2$, $T_B$
+    correct: true
+  - label: C
+    md: $T_A$, $T_B/2$
+  - label: D
+    md: $T_A/2$, $T_B/2$
+  solution: |
+    **Idea:** A single-slope ADC counts until the ramp reaches the input → time ∝ input. SAR always takes n clocks.
+
+    **Steps:** Half the input → **$T_A/2$**; SAR → **$T_B$**.
+
+    **Trap:** Assuming every ADC's time depends on the input.
+
+    **Also remember:** dual-slope: fixed integrate time + de-integrate time ∝ input.
+- key: forest-2025-73
+  topic: ad4-converters
+  sources:
+  - code: FOREST-2025
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The number of comparators in a 4-bit flash-type A/D converter is
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '8'
+  - label: C
+    md: '15'
+    correct: true
+  - label: D
+    md: '16'
+  solution: |
+    **Idea:** A flash ADC compares the input with every quantisation level at once.
+
+    **Steps:** $2^n - 1 = 2^4 - 1 = $ **15** comparators.
+
+    **Trap:** $2^n = 16$.
+
+    **Also remember:** fastest ADC, but comparators double with every extra bit.

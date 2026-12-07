@@ -24,6 +24,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
@@ -39,6 +40,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
@@ -81,7 +83,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'Bridges and symmetry', 'ec2-bridges-symmetry', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'Ladder networks', 'ec2-ladders', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'Chapter 2 at a glance', 'ec2-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('nodal-mesh-kcl-kvl-38', 'network-graph-theory-91');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Network graph and number of equations', 'ec3-graph', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Nodal and mesh analysis', 'ec3-nodal', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('nodal-mesh-kcl-kvl-38', 'network-graph-theory-91');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Linearity and superposition', 'ec4-superposition', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Source transformation and ideal sources', 'ec4-source-transformation', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Thevenin and Norton', 'ec4-thevenin-norton', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -101,8 +105,11 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('resonance-q-factor-337', 'q-factor-of-coils-246', 'ac-circuits-resonance-203', 'series-rlc-resonance-261', 'resonance-parallel-lc-impedance-vs-frequency-269');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ac-power'), 'Complex power and power factor', 'ec8-power', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ac-power'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-power-p-q-pf-complex-power-34');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('inductors-in-series-parallel-coupled-coils-39', 'ideal-transformer-impedance-matching-279');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('two-port-parameters-37');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), 'Mutual inductance and dot convention', 'ec9-mutual', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), 'Ideal transformer and impedance reflection', 'ec9-transformer', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('inductors-in-series-parallel-coupled-coils-39', 'ideal-transformer-impedance-matching-279');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), 'Two-port parameters', 'ec10-parameters', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('two-port-parameters-37');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'three-phase'), 'Balanced three-phase and two-wattmeter method', 'ec11-balanced', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'three-phase'), 'Unbalanced and polyphase systems', 'ec11-unbalanced', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'three-phase'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('balanced-3-phase-circuits-41', 'three-phase-circuits-unbalanced-87', 'balanced-polyphase-currents-89');
@@ -1922,6 +1929,112 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Use conductances** for three or more parallel branches; pick a common denominator (for 4, 2 and 8 Ω use eighths: 2 + 4 + 1 = 7 eighths).
 - **Check balance and symmetry** before any algebra.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph'), 1, 'Network graph and number of equations', '## Network graph
+
+To write the right number of equations for any circuit, we look only at its shape: replace every element by a line (**branch**) and every junction by a dot (**node**). This is the **graph** of the network.
+
+```definition
+- **Node:** a point where two or more elements meet. A **junction (essential node)** is where three or more meet.
+- **Branch:** one element (or a series string) between two nodes.
+- **Tree:** a connected sub-graph that touches **all** nodes but forms **no closed loop**. Its branches are **twigs**.
+- **Link (chord):** a branch not in the tree. Adding a link to the tree closes exactly one loop.
+```
+
+```formula
+For a connected graph with N nodes and B branches:
+$$\text{Twigs} = N - 1, \qquad \text{Links} = L = B - N + 1$$
+- Independent **node** (KCL) equations $= N - 1$.
+- Independent **loop/mesh** (KVL) equations $= B - N + 1$.
+```
+
+```example Branches from nodes and loops
+:::given
+A graph has 8 nodes and 5 independent loops.
+:::find
+Number of branches.
+:::step $L = B - N + 1$ → $5 = B - 8 + 1$
+$B = 12$
+:::step Check: twigs $N - 1$
+$7$ twigs + 5 links = 12 ✓
+:::answer
+**12 branches.**
+```
+
+```remember
+- **Planar** graph (can be drawn without crossing): meshes = windows = $B - N + 1$.
+- Choose the method with **fewer** equations: nodal if $N - 1 < B - N + 1$, mesh otherwise.
+- A current source in a branch removes one mesh unknown; a voltage source between a node and reference removes one node unknown.
+```
+
+## Matrices of a graph (brief)
+
+- **Incidence matrix A** (reduced, $(N-1)\times B$): KCL is $A\mathbf I_b = 0$.
+- **Tie-set matrix B** (links × branches): KVL around each fundamental loop.
+- **Cut-set matrix Q** (twigs × branches): KCL across each fundamental cut-set.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal'), 1, 'Nodal and mesh analysis', '## Nodal analysis
+
+```definition
+**Nodal analysis:** choose a reference (ground) node; the unknowns are the other node voltages. Write **KCL** at each non-reference node (sum of currents leaving = 0), with branch currents written as voltage differences over resistances.
+```
+
+Steps:
+1. Mark the reference node and name the others $V_1, V_2, \ldots$
+2. At each node: $\sum\dfrac{V_n - V_k}{R} + (\text{source currents leaving}) = 0$.
+3. Solve the equations.
+
+```example Two-node circuit
+:::given
+10 V source in series with 2 Ω feeding node 1; 4 Ω from node 1 to ground; 4 Ω from node 1 to node 2; 2 A source into node 2; 4 Ω from node 2 to ground.
+:::find
+$V_1$ and $V_2$.
+:::step KCL at node 1
+$\dfrac{V_1 - 10}{2} + \dfrac{V_1}{4} + \dfrac{V_1 - V_2}{4} = 0$
+:::step Multiply by 4
+$2V_1 - 20 + V_1 + V_1 - V_2 = 0$ → $4V_1 - V_2 = 20$
+:::step KCL at node 2
+$\dfrac{V_2 - V_1}{4} + \dfrac{V_2}{4} = 2$ → $-V_1 + 2V_2 = 8$
+:::step From the second: $V_1 = 2V_2 - 8$; substitute
+$4(2V_2 - 8) - V_2 = 20$ → $7V_2 = 52$
+:::step Solve
+$V_2 = 7.43$ V, $V_1 = 6.86$ V
+:::answer
+**$V_1 = 6.86$ V, $V_2 = 7.43$ V.** Check node 2: current in = 2 A; out $= (7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ ✓.
+```
+
+**Supernode:** a voltage source between two non-reference nodes — enclose both nodes, write one KCL for the pair, plus the source equation $V_a - V_b = V_s$.
+
+## Mesh analysis
+
+```definition
+**Mesh analysis** (planar circuits): assign a clockwise current to each window (mesh); write **KVL** around each mesh. Shared elements carry the difference of the two mesh currents.
+```
+
+```example Two meshes
+:::given
+Mesh 1: 10 V source, 2 Ω, shared 3 Ω. Mesh 2: shared 3 Ω, 6 Ω.
+:::find
+Mesh currents.
+:::step KVL mesh 1
+$10 = 2I_1 + 3(I_1 - I_2)$ → $5I_1 - 3I_2 = 10$
+:::step KVL mesh 2
+$0 = 3(I_2 - I_1) + 6I_2$ → $-3I_1 + 9I_2 = 0$ → $I_1 = 3I_2$
+:::step Substitute
+$15I_2 - 3I_2 = 10$ → $I_2 = 0.833$ A
+:::step $I_1 = 3I_2$
+$2.5$ A
+:::answer
+**$I_1 = 2.5$ A, $I_2 = 0.833$ A.** Check: source sees $2 + 3\parallel6 = 4$ Ω → $10/4 = 2.5$ A ✓.
+```
+
+**Supermesh:** a current source shared by two meshes — write KVL around the outer loop of both meshes, plus $I_a - I_b = I_s$.
+
+```remember
+- Dependent sources: write the source in terms of the unknowns, then proceed normally (one extra relation).
+- Nodal suits circuits with many parallel branches and current sources; mesh suits series loops with voltage sources.
+- Calculator-free tip: multiply each equation by the LCM of the resistances first.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec4-superposition'), 1, 'Linearity and superposition', '## Why we need network theorems
 
 With KCL, KVL, nodal and mesh analysis we can solve any circuit. But often we only want **one** current, or we want to know what happens when **one** resistor (the load) is changed again and again. Solving the whole circuit every time is slow. **Network theorems** are short cuts that make such jobs easy. They all rest on one property: **linearity**.
@@ -3226,6 +3339,153 @@ $802$ µF
 - Load impedance free: $Z_L = Z_{th}^*$, $P_{max} = \dfrac{|V_{th}|^2}{4R_{th}}$ (rms).
 - Load purely resistive: $R_L = |Z_{th}|$.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual'), 1, 'Mutual inductance and dot convention', '## Mutual inductance
+
+When the changing current of coil 1 makes flux that links coil 2, a voltage is induced in coil 2:
+
+```formula
+$$v_2 = M\frac{di_1}{dt}, \qquad M = k\sqrt{L_1L_2}, \quad 0 \le k \le 1$$
+$k$ = **coefficient of coupling** (fraction of flux linking both coils). So $M \le \sqrt{L_1L_2}$.
+```
+
+## Dot convention
+
+```remember
+- Current **entering** the dotted terminal of one coil induces a voltage that is **positive at the dotted terminal** of the other.
+- Both currents enter (or both leave) dots → mutual term **adds** (+M); one enters, one leaves → **subtracts** (−M).
+```
+
+## Coils in series
+
+```formula
+Series **aiding** (currents enter both dots): $L = L_1 + L_2 + 2M$
+Series **opposing**: $L = L_1 + L_2 - 2M$
+So $M = \dfrac{L_{aid} - L_{opp}}{4}$.
+```
+
+```example Measuring M
+:::given
+Two coils in series measure 380 µH one way and 240 µH the other way.
+:::find
+M.
+:::step Difference $= 4M$
+$380 - 240 = 140$ µH
+:::step $M = 140/4$
+$35$ µH
+:::answer
+**M = 35 µH.** (Each coil, if identical: $L_1 + L_2 = 310$ → 155 µH; $k = 35/155 = 0.23$.)
+```
+
+## Coils in parallel
+
+```formula
+Parallel aiding: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 - 2M}$; opposing: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 + 2M}$.
+```
+
+## Energy stored
+
+```formula
+$$W = \frac12L_1i_1^2 + \frac12L_2i_2^2 \pm Mi_1i_2$$
+Since W can never be negative, $M \le \sqrt{L_1L_2}$.
+```
+
+## Equivalent T circuit
+
+Two coils with a common terminal (dots at the same end) = T network: series arms $L_1 - M$ and $L_2 - M$, shunt arm $M$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer'), 1, 'Ideal transformer and impedance reflection', '## Ideal transformer
+
+```definition
+**Ideal transformer:** perfect coupling ($k = 1$), no losses, infinite inductances. Turns ratio $n = N_1 : N_2$.
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2} = n, \qquad \frac{I_1}{I_2} = \frac{N_2}{N_1} = \frac1n$$
+```
+
+## Impedance reflection
+
+```formula
+A load $Z_L$ on the secondary looks, from the primary, like
+$$Z_{in} = n^2Z_L = \left(\frac{N_1}{N_2}\right)^2Z_L$$
+Every impedance moves across the transformer multiplied by (turns ratio)² towards the side with more turns.
+```
+
+```example Matching a speaker
+:::given
+An 8 Ω speaker must look like 800 Ω to an amplifier.
+:::find
+Turns ratio.
+:::step $n^2 = 800/8$
+$100$
+:::step $n = \sqrt{100}$
+$10$
+:::answer
+**$N_1 : N_2 = 10 : 1$** — this gives maximum power transfer (impedance matching).
+```
+
+```remember
+- An ideal transformer transfers power without loss: $V_1I_1 = V_2I_2$.
+- With the dots at the same ends, primary and secondary voltages are in phase.
+- To make an input look purely resistive at some frequency, reflect each L and C and pick the turns so the reactances cancel (resonance) and the resistance matches.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters'), 1, 'Two-port parameters', '## Two-port network
+
+A box with an input port ($V_1$, $I_1$) and an output port ($V_2$, $I_2$), both currents entering. Four variables, two equations — six ways to choose which two are "outputs".
+
+## The parameter sets
+
+```formula
+| Name | Equations | How to find |
+|---|---|---|
+| **Z (open-circuit impedance)** | $V_1 = Z_{11}I_1 + Z_{12}I_2$, $V_2 = Z_{21}I_1 + Z_{22}I_2$ | open the other port ($I = 0$) |
+| **Y (short-circuit admittance)** | $I_1 = Y_{11}V_1 + Y_{12}V_2$, $I_2 = Y_{21}V_1 + Y_{22}V_2$ | short the other port ($V = 0$) |
+| **h (hybrid)** | $V_1 = h_{11}I_1 + h_{12}V_2$, $I_2 = h_{21}I_1 + h_{22}V_2$ | $h_{11}, h_{21}$: output shorted; $h_{12}, h_{22}$: input open |
+| **ABCD (transmission)** | $V_1 = AV_2 - BI_2$, $I_1 = CV_2 - DI_2$ | used for cascades and power lines |
+$Y = Z^{-1}$.
+```
+
+```example Z-parameters of a T network
+:::given
+T network: series arms 10 Ω (input) and 5 Ω (output), shunt arm 50 Ω.
+:::find
+$Z_{11}$, $Z_{12}$, $Z_{22}$.
+:::step $Z_{11}$: output open, input sees series + shunt
+$10 + 50 = 60$ Ω
+:::step $Z_{21}$: output open, $V_2$ = voltage on the shunt $= 50I_1$
+$50$ Ω
+:::step $Z_{22}$: input open
+$5 + 50 = 55$ Ω
+:::answer
+**$Z_{11} = 60$, $Z_{12} = Z_{21} = 50$, $Z_{22} = 55$ Ω.**
+```
+
+## Reciprocity and symmetry
+
+```remember
+| Condition | Z | Y | h | ABCD |
+|---|---|---|---|---|
+| **Reciprocal** (R, L, C, transformers; no dependent sources) | $Z_{12} = Z_{21}$ | $Y_{12} = Y_{21}$ | $h_{12} = -h_{21}$ | $AD - BC = 1$ |
+| **Symmetrical** (ports can be swapped) | $Z_{11} = Z_{22}$ | $Y_{11} = Y_{22}$ | $h_{11}h_{22} - h_{12}h_{21} = 1$ | $A = D$ |
+```
+
+## Interconnections
+
+```remember
+- **Series–series:** add Z matrices.
+- **Parallel–parallel:** add Y matrices.
+- **Series–parallel:** add h matrices.
+- **Cascade:** multiply ABCD matrices (in order).
+```
+
+```formula
+Transmission line ABCD: short line $A = D = 1$, $B = Z$, $C = 0$; at no load ($I_2 = 0$) the receiving voltage is $V_S/A$.
+```
+
+## Uses
+
+- h-parameters model **transistors** ($h_{ie}$, $h_{fe}$…).
+- ABCD models **transmission lines** and cascaded filters.
+- Z and Y model passive networks and filters.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced'), 1, 'Balanced three-phase and two-wattmeter method', '## Balanced three-phase supply
 
@@ -14846,6 +15106,91 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-ladders');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-graph';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '9'), ('GATE-2002', '1.3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by', 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by
+', '**Idea:** A tree touches all N nodes with N − 1 branches (twigs); the rest are links.
+
+**Steps:** $L = B - (N - 1) = $ **B − N + 1**. Each link closes one independent loop (mesh equation).
+
+**Trap:** N − 1 is the number of twigs (and of independent node equations).
+
+**Also remember:** mesh equations = L; node equations = N − 1.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by'), stem_md = 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by
+', solution_md = '**Idea:** A tree touches all N nodes with N − 1 branches (twigs); the rest are links.
+
+**Steps:** $L = B - (N - 1) = $ **B − N + 1**. Each link closes one independent loop (mesh equation).
+
+**Trap:** N − 1 is the number of twigs (and of independent node equations).
+
+**Also remember:** mesh equations = L; node equations = N − 1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9', '1.3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'N − 2B − 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'N − B + 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'B + N', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'B − N + 1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-graph';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is', 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is
+', '**Idea:** Independent loops $L = B - N + 1$.
+
+**Steps:** $5 = B - 8 + 1$ → **B = 12**.
+
+**Trap:** $B = L + N = 13$ forgets the "−1".
+
+**Also remember:** twigs $= N - 1 = 7$; links $= 5$; total 12 ✓.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is'), stem_md = 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is
+', solution_md = '**Idea:** Independent loops $L = B - N + 1$.
+
+**Steps:** $5 = B - 8 + 1$ → **B = 12**.
+
+**Trap:** $B = L + N = 13$ forgets the "−1".
+
+**Also remember:** twigs $= N - 1 = 7$; links $= 5$; total 12 ✓.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '11', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
@@ -16654,6 +16999,132 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec9-mutual';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two identical coupled inductors are connected in series. The measured inductances for the two possible series connections are 380 µH and 240 µH. Their...', 'Two identical coupled inductors are connected in series. The measured inductances for the two possible series connections are 380 µH and 240 µH. Their mutual inductance in µH is
+', '**Idea:** Series aiding $L_1 + L_2 + 2M$; opposing $L_1 + L_2 - 2M$.
+
+**Steps:** Difference $= 4M = 380 - 240 = 140$ → **M = 35 µH**.
+
+**Trap:** Dividing by 2 (70).
+
+**Also remember:** this is the standard way to measure M.
+', 'READY', 'NAT', 35, 35, 1, 'UNVERIFIED', 'gate-2014-s2-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two identical coupled inductors are connected in series. The measured inductances for the two possible series connections are 380 µH and 240 µH. Their...'), stem_md = 'Two identical coupled inductors are connected in series. The measured inductances for the two possible series connections are 380 µH and 240 µH. Their mutual inductance in µH is
+', solution_md = '**Idea:** Series aiding $L_1 + L_2 + 2M$; opposing $L_1 + L_2 - 2M$.
+
+**Steps:** Difference $= 4M = 380 - 240 = 140$ → **M = 35 µH**.
+
+**Trap:** Dividing by 2 (70).
+
+**Also remember:** this is the standard way to measure M.
+', status = 'READY', answer_type = 'NAT', nat_min = 35, nat_max = 35, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '35', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '140', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '310', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec9-mutual';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Given two coupled inductors $L1$ and $L2$, their mutual inductance M satisfies', 'Given two coupled inductors $L_1$ and $L_2$, their mutual inductance M satisfies
+', '**Idea:** $M = k\sqrt{L_1L_2}$ with coupling coefficient $0 \le k \le 1$.
+
+**Steps:** So **$M \le \sqrt{L_1L_2}$** (equal only for perfect coupling).
+
+**Trap:** M can never exceed the geometric mean (energy would go negative).
+
+**Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given two coupled inductors $L1$ and $L2$, their mutual inductance M satisfies'), stem_md = 'Given two coupled inductors $L_1$ and $L_2$, their mutual inductance M satisfies
+', solution_md = '**Idea:** $M = k\sqrt{L_1L_2}$ with coupling coefficient $0 \le k \le 1$.
+
+**Steps:** So **$M \le \sqrt{L_1L_2}$** (equal only for perfect coupling).
+
+**Trap:** M can never exceed the geometric mean (energy would go negative).
+
+**Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$M = \sqrt{L_1^2 + L_2^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$M > \dfrac{L_1 + L_2}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$M > \sqrt{L_1L_2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$M \le \sqrt{L_1L_2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec10-parameters';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-41';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point...', 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
+', '**Idea:** Z-parameters are open-circuit parameters.
+
+**Steps:** Output open: input sees $10 + 50 = 60$ Ω = $Z_{11}$. Voltage across the output (open) = drop on the shunt 50 Ω → $Z_{21} = Z_{12} = $ **50 Ω**.
+
+**Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
+
+**Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-41', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point...'), stem_md = 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
+', solution_md = '**Idea:** Z-parameters are open-circuit parameters.
+
+**Steps:** Output open: input sees $10 + 50 = 60$ Ω = $Z_{11}$. Voltage across the output (open) = drop on the shunt 50 Ω → $Z_{21} = Z_{12} = $ **50 Ω**.
+
+**Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
+
+**Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '41', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 Ω, 5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '60 Ω, 15 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '60 Ω, 50 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 Ω, 55 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-6';

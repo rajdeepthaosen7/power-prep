@@ -43,6 +43,10 @@ chapters:
     retire_legacy_topics: [equivalent-resistance-network-reduction-33, series-circuits-voltage-division-163]
 
   - slug: node-mesh
+    dir: 03-node-mesh
+    topics:
+      - {slug: ec3-graph, name: "Network graph and number of equations", note: 01-graph-theory.md}
+      - {slug: ec3-nodal, name: "Nodal and mesh analysis", note: 02-nodal-mesh.md}
     name: Node and mesh analysis
     sort: 3
     description: Nodal and mesh methods, supernode and supermesh, network graph theory.
@@ -107,12 +111,19 @@ chapters:
     legacy_topics: [ac-power-p-q-pf-complex-power-34]
 
   - slug: coupled-circuits
+    dir: 09-coupled-circuits
+    topics:
+      - {slug: ec9-mutual, name: "Mutual inductance and dot convention", note: 01-mutual-inductance.md}
+      - {slug: ec9-transformer, name: "Ideal transformer and impedance reflection", note: 02-ideal-transformer.md}
     name: Magnetically coupled circuits
     sort: 9
     description: Mutual inductance, dot convention, coupled coils in series and parallel, ideal transformer.
     legacy_topics: [inductors-in-series-parallel-coupled-coils-39, ideal-transformer-impedance-matching-279]
 
   - slug: two-port
+    dir: 10-two-port
+    topics:
+      - {slug: ec10-parameters, name: "Two-port parameters", note: 01-two-port-parameters.md}
     name: Two-port networks
     sort: 10
     description: z, y, h and ABCD parameters, conversions and interconnections.

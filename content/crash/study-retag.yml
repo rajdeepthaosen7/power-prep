@@ -60,3 +60,12 @@ gate2016-s2-q38: ps7-power-flow
 gate2016-s1-q21: ps7-compensation
 gate2016-s1-q40: ps7-compensation
 gate2016-s2-q41: ps7-compensation
+gate2016-s1-q19: ps9-nr
+gate2016-s2-q14: ps9-nr
+gate2016-s1-q10: ad4-converters
+gate2016-s1-q37: ad4-converters
+gate2016-s2-q24: ec3-graph
+gate2016-s1-q18: ec3-nodal
+gate2016-s1-q55: ec3-nodal
+gate2016-s2-q34: ec3-nodal
+gate2016-s2-q35: ec10-parameters

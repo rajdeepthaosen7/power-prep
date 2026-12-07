@@ -17,6 +17,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
@@ -57,7 +58,9 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Latches and flip-flops', 'ad3-flip-flops', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Counters, registers and sequence detectors', 'ad3-counters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'Logic families', 'ad4-logic-families', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'DAC and ADC', 'ad4-converters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Diode models and circuits', 'ad5-diode-circuits', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Zener regulator and special diodes', 'ad5-zener', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
@@ -883,6 +886,119 @@ Output sequence.
 ```remember
 - **Moore machine:** output depends only on the present state.
 - **Mealy machine:** output depends on state **and** input (usually needs fewer states).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', '## Logic families
+
+A logic family is a type of circuit technology used to build gates. They differ in speed, power and noise immunity.
+
+```definition
+- **Fan-out:** the number of gate inputs one output can drive.
+- **Propagation delay $t_{pd}$:** time from an input change to the output change.
+- **Power dissipation** per gate; **speed–power product** = $t_{pd}\times P$ (energy per switching, lower is better).
+- **Noise margin:** how much noise an input can take without being misread: $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$.
+```
+
+| Family | Basic gate | Speed | Power | Notes |
+|---|---|---|---|---|
+| RTL, DTL | NOR, NAND | slow | — | historical |
+| **TTL** (74xx) | NAND | medium (≈10 ns) | ≈10 mW | 5 V; fan-out 10 |
+| **ECL** | OR/NOR | **fastest** (non-saturating) | **highest** | negative supply, small swing, small noise margin |
+| **CMOS** (4000, 74HC) | NAND/NOR/NOT | medium–fast | **lowest** (static power ≈ 0) | wide supply 3–15 V, best noise margin, huge fan-out |
+
+## TTL output stages
+
+```remember
+- **Totem-pole output:** active pull-up and pull-down → low output impedance in both states → **fast switching** (less delay). Two totem-pole outputs must **not** be tied together.
+- **Open-collector output:** needs an external **pull-up resistor**; outputs can be tied together to form **wired-AND** logic (and to drive loads at other voltages).
+- **Tri-state output:** high, low, or high-impedance (disconnected) → used on shared buses.
+- An open (floating) TTL input behaves as logic **1**.
+```
+
+```example Wired-AND of open-collector NAND gates
+:::given
+Two open-collector NAND gates (inputs P, Q and R, S) share one pull-up resistor.
+:::find
+Output.
+:::step Wired-AND of the two outputs
+$Y = \overline{PQ}\cdot\overline{RS}$
+:::step De Morgan
+$Y = \overline{PQ + RS}$
+:::answer
+**$Y = \overline{PQ + RS}$** (an AND-OR-INVERT function).
+```
+
+## CMOS
+
+A CMOS inverter is a PMOS (pull-up) and an NMOS (pull-down) in series; only one is on in steady state, so static current is nearly zero. Power is used mainly while switching: $P = CV_{DD}^2f$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters'), 1, 'DAC and ADC', '## Digital-to-analog converter (DAC)
+
+```formula
+n-bit DAC with reference $V_{ref}$:
+$$\text{Resolution (step)} = \frac{V_{ref}}{2^n}\ \ (\text{or } \frac{V_{FS}}{2^n - 1}), \qquad V_o = \text{step}\times(\text{decimal value of input})$$
+Percentage resolution $= \dfrac{1}{2^n - 1}\times100\%$.
+```
+
+```remember
+- **Weighted-resistor DAC:** resistors $R, 2R, 4R, \ldots$ — needs a wide range of precise values (impractical for many bits).
+- **R–2R ladder DAC:** only two values (R and 2R) → easy to make accurately; most common.
+```
+
+```example DAC output
+:::given
+4-bit DAC, step 0.5 V; input 1011.
+:::find
+Output.
+:::step Decimal value of 1011
+$11$
+:::step $V_o = 11\times0.5$
+$5.5$ V
+:::answer
+**5.5 V.**
+```
+
+## Analog-to-digital converters (ADC)
+
+| Type | How | Speed | Conversion time |
+|---|---|---|---|
+| **Flash (parallel)** | $2^n - 1$ comparators at once | **fastest** | 1 clock |
+| **Successive approximation (SAR)** | binary search, one bit per clock with a DAC | fast | **n clocks, fixed** |
+| **Counter (single-slope/ramp)** | count until the ramp passes the input | slow | **∝ input** (up to $2^n$ clocks) |
+| **Dual-slope (integrating)** | integrate input for fixed time, de-integrate with reference | slowest | ∝ input; rejects noise |
+
+```example SAR conversion step by step
+:::given
+8-bit SAR, $V_{ref} = 5$ V, input 3.5 V.
+:::find
+Register after 3 clock pulses.
+:::step Clock 1: try MSB (2.5 V); 2.5 ≤ 3.5
+keep: 1
+:::step Clock 2: try 2.5 + 1.25 = 3.75 V; 3.75 > 3.5
+clear: 0
+:::step Clock 3: try 2.5 + 0.625 = 3.125 V; ≤ 3.5
+keep: 1
+:::answer
+**1010 0000** after the 3rd clock (5 more clocks to finish).
+```
+
+```example Effect of input on conversion time
+:::given
+8-bit single-slope ADC takes $T_A$ and an 8-bit SAR takes $T_B$ for a 5 V input. Input reduced to 2.5 V.
+:::find
+New times.
+:::step Single-slope: time ∝ input
+$T_A/2$
+:::step SAR: always 8 clocks
+$T_B$
+:::answer
+**$T_A/2$ and $T_B$.**
+```
+
+```remember
+- Comparators in an n-bit flash ADC: $2^n - 1$ (4-bit → 15).
+- Quantisation error: ±½ LSB.
+- Sample-and-hold circuit keeps the input steady during conversion.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits'), 1, 'Diode models and circuits', '## The p-n junction diode
@@ -4974,6 +5090,216 @@ bit 1
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-logic-families';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In standard TTL gates, the totem pole output stage is primarily used to', 'In standard TTL gates, the totem pole output stage is primarily used to
+', '**Idea:** A totem pole has an active pull-up and an active pull-down transistor.
+
+**Steps:** Low output impedance in **both** states → load capacitance charges and discharges fast → **less switching delay** (and lower power than a resistor pull-up).
+
+**Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
+
+**Also remember:** wired open-collector outputs give wired-**AND**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In standard TTL gates, the totem pole output stage is primarily used to'), stem_md = 'In standard TTL gates, the totem pole output stage is primarily used to
+', solution_md = '**Idea:** A totem pole has an active pull-up and an active pull-down transistor.
+
+**Steps:** Low output impedance in **both** states → load capacitance charges and discharges fast → **less switching delay** (and lower power than a resistor pull-up).
+
+**Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
+
+**Also remember:** wired open-collector outputs give wired-**AND**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '16', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'decrease the output switching delay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increase the noise margin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'facilitate a wired-OR logic connection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the output impedance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-logic-families';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-82';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '82')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively,...', 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
+', '**Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
+
+**Steps:** $Y = \overline{PQ}\cdot\overline{RS} = $ **$\overline{PQ + RS}$** (De Morgan): an AND-OR-INVERT.
+
+**Trap:** Thinking wired outputs give OR.
+
+**Also remember:** the pull-up resistor is essential for open-collector outputs.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-82', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively,...'), stem_md = 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
+', solution_md = '**Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
+
+**Steps:** $Y = \overline{PQ}\cdot\overline{RS} = $ **$\overline{PQ + RS}$** (De Morgan): an AND-OR-INVERT.
+
+**Trap:** Thinking wired outputs give OR.
+
+**Also remember:** the pull-up resistor is essential for open-collector outputs.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\overline{PQ}\cdot RS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$PQ + RS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\overline{PQ + RS}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\overline{PQ}\cdot\overline{RS}\cdot PQ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-81';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '81')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The...', 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
+', '**Idea:** SAR tries one bit per clock from the MSB (binary search).
+
+**Steps:** Clock 1: try 2.5 V ≤ 3.5 → keep 1. Clock 2: try 2.5 + 1.25 = 3.75 > 3.5 → 0. Clock 3: try 2.5 + 0.625 = 3.125 ≤ 3.5 → 1. → **1010 0000**.
+
+**Trap:** Keeping the 2nd bit (3.75 V is too high).
+
+**Also remember:** an n-bit SAR always takes n clocks, whatever the input.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-81', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The...'), stem_md = 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
+', solution_md = '**Idea:** SAR tries one bit per clock from the MSB (binary search).
+
+**Steps:** Clock 1: try 2.5 V ≤ 3.5 → keep 1. Clock 2: try 2.5 + 1.25 = 3.75 > 3.5 → 0. Clock 3: try 2.5 + 0.625 = 3.125 ≤ 3.5 → 1. → **1010 0000**.
+
+**Trap:** Keeping the 2nd bit (3.75 V is too high).
+
+**Also remember:** an n-bit SAR always takes n clocks, whatever the input.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '81', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1010 0000', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1100 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1011 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0110 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two 8-bit ADCs, one of single slope integrating type and the other of successive approximation type, take $TA$ and $TB$ times to convert a 5 V analog input...', 'Two 8-bit ADCs, one of single slope integrating type and the other of successive approximation type, take $T_A$ and $T_B$ times to convert a 5 V analog input signal to equivalent digital output. If the input analog signal is reduced to 2.5 V, the approximate time taken by the two ADCs will respectively be
+', '**Idea:** A single-slope ADC counts until the ramp reaches the input → time ∝ input. SAR always takes n clocks.
+
+**Steps:** Half the input → **$T_A/2$**; SAR → **$T_B$**.
+
+**Trap:** Assuming every ADC''s time depends on the input.
+
+**Also remember:** dual-slope: fixed integrate time + de-integrate time ∝ input.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two 8-bit ADCs, one of single slope integrating type and the other of successive approximation type, take $TA$ and $TB$ times to convert a 5 V analog input...'), stem_md = 'Two 8-bit ADCs, one of single slope integrating type and the other of successive approximation type, take $T_A$ and $T_B$ times to convert a 5 V analog input signal to equivalent digital output. If the input analog signal is reduced to 2.5 V, the approximate time taken by the two ADCs will respectively be
+', solution_md = '**Idea:** A single-slope ADC counts until the ramp reaches the input → time ∝ input. SAR always takes n clocks.
+
+**Steps:** Half the input → **$T_A/2$**; SAR → **$T_B$**.
+
+**Trap:** Assuming every ADC''s time depends on the input.
+
+**Also remember:** dual-slope: fixed integrate time + de-integrate time ∝ input.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$T_A$, $T_B$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$T_A/2$, $T_B$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$T_A$, $T_B/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$T_A/2$, $T_B/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-73';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '73')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The number of comparators in a 4-bit flash-type A/D converter is', 'The number of comparators in a 4-bit flash-type A/D converter is
+', '**Idea:** A flash ADC compares the input with every quantisation level at once.
+
+**Steps:** $2^n - 1 = 2^4 - 1 = $ **15** comparators.
+
+**Trap:** $2^n = 16$.
+
+**Also remember:** fastest ADC, but comparators double with every extra bit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-73', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of comparators in a 4-bit flash-type A/D converter is'), stem_md = 'The number of comparators in a 4-bit flash-type A/D converter is
+', solution_md = '**Idea:** A flash ADC compares the input with every quantisation level at once.
+
+**Steps:** $2^n - 1 = 2^4 - 1 = $ **15** comparators.
+
+**Trap:** $2^n = 16$.
+
+**Also remember:** fastest ADC, but comparators double with every extra bit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-18';

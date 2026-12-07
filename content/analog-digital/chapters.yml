@@ -44,6 +44,10 @@ chapters:
     legacy_topics: [flip-flops-sequential-circuits-15, multivibrators-263, 555-timer-194]
 
   - slug: logic-families-converters
+    dir: 04-logic-families-converters
+    topics:
+      - {slug: ad4-logic-families, name: "Logic families", note: 01-logic-families.md}
+      - {slug: ad4-converters, name: "DAC and ADC", note: 02-adc-dac.md}
     name: Logic families and data converters
     sort: 4
     description: TTL, CMOS and open-collector gates, propagation delay, MOSFET switch logic; D/A and A/D converters.

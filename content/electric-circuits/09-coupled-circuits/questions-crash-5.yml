@@ -1,0 +1,67 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s2-6
+  topic: ec9-mutual
+  sources:
+  - code: GATE-2014
+    q: S2-Q6
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two identical coupled inductors are connected in series. The measured inductances for the two possible series connections are 380 µH and 240 µH. Their mutual inductance in µH is
+  nat:
+    min: 35
+    max: 35
+  options:
+  - label: A
+    md: '35'
+    correct: true
+  - label: B
+    md: '70'
+  - label: C
+    md: '140'
+  - label: D
+    md: '310'
+  solution: |
+    **Idea:** Series aiding $L_1 + L_2 + 2M$; opposing $L_1 + L_2 - 2M$.
+
+    **Steps:** Difference $= 4M = 380 - 240 = 140$ → **M = 35 µH**.
+
+    **Trap:** Dividing by 2 (70).
+
+    **Also remember:** this is the standard way to measure M.
+- key: gate-2001-1-4
+  topic: ec9-mutual
+  sources:
+  - code: GATE-2001
+    q: '1.4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given two coupled inductors $L_1$ and $L_2$, their mutual inductance M satisfies
+  options:
+  - label: A
+    md: $M = \sqrt{L_1^2 + L_2^2}$
+  - label: B
+    md: $M > \dfrac{L_1 + L_2}{2}$
+  - label: C
+    md: $M > \sqrt{L_1L_2}$
+  - label: D
+    md: $M \le \sqrt{L_1L_2}$
+    correct: true
+  solution: |
+    **Idea:** $M = k\sqrt{L_1L_2}$ with coupling coefficient $0 \le k \le 1$.
+
+    **Steps:** So **$M \le \sqrt{L_1L_2}$** (equal only for perfect coupling).
+
+    **Trap:** M can never exceed the geometric mean (energy would go negative).
+
+    **Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.

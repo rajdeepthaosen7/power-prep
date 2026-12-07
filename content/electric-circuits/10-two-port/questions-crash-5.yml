@@ -1,0 +1,33 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apdcl-2023-41
+  topic: ec10-parameters
+  sources:
+  - code: APDCL-2023
+    q: '41'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
+  options:
+  - label: A
+    md: 10 Ω, 5 Ω
+  - label: B
+    md: 60 Ω, 15 Ω
+  - label: C
+    md: 60 Ω, 50 Ω
+    correct: true
+  - label: D
+    md: 60 Ω, 55 Ω
+  solution: |
+    **Idea:** Z-parameters are open-circuit parameters.
+
+    **Steps:** Output open: input sees $10 + 50 = 60$ Ω = $Z_{11}$. Voltage across the output (open) = drop on the shunt 50 Ω → $Z_{21} = Z_{12} = $ **50 Ω**.
+
+    **Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
+
+    **Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.

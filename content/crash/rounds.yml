@@ -594,3 +594,44 @@
     - gate-2019-17
     - gate-2013-13
     - gate-2014-s3-11
+# Round 5 chapters: distribution, load flow, economic dispatch, LFC, HVDC, node-mesh, coupled circuits, two-port, logic families & converters.
+- round: 5
+  name: Round 5
+  mocks:
+  - code: crash-r5-m1
+    title: 'Round 5: Mock 1'
+    description: All Round 5 chapters mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - apgcl-2023-16
+    - apgcl-2023-9
+    - gate-2014-s2-6
+    - apdcl-2023-41
+    - jmaegcl-2023-65
+    - apgcl-2023-46
+    - aegcl-2023-41
+    - apdcl-2023-79
+    - aegcl-2023-45
+    - apgcl-2023-82
+    - gate-2018-7
+    - gate-2001-1-4
+    - jmapgcl-2023-7
+    - apdcl-2023-83
+    - gate-2021-10
+    - gate-2020-23
+    - gate-1998-1-11
+    - apgcl-2023-81
+    - gate-1995-1-15
+    - gate-2014-s3-16
+    - apdcl-2023-84
+    - jmapgcl-2023-44
+    - gate-2008-9
+    - jmapgcl-2023-48
+    - gate-2017-2-25
+    - forest-2025-73
+    - gate-2017-1-21
+    - apdcl-2023-86
+    - gate-2020-9
+    - gate-2025-24
+    - gate-2018-22
+    - gate-2019-21
+    - gate-2026-18

@@ -1,0 +1,67 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-9
+  topic: ec3-graph
+  sources:
+  - code: APGCL-2023
+    q: '9'
+    marks: 1.5
+    primary: true
+  - code: GATE-2002
+    q: '1.3'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by
+  options:
+  - label: A
+    md: N − 2B − 1
+  - label: B
+    md: N − B + 1
+  - label: C
+    md: B + N
+  - label: D
+    md: B − N + 1
+    correct: true
+  solution: |
+    **Idea:** A tree touches all N nodes with N − 1 branches (twigs); the rest are links.
+
+    **Steps:** $L = B - (N - 1) = $ **B − N + 1**. Each link closes one independent loop (mesh equation).
+
+    **Trap:** N − 1 is the number of twigs (and of independent node equations).
+
+    **Also remember:** mesh equations = L; node equations = N − 1.
+- key: gate-2018-7
+  topic: ec3-graph
+  sources:
+  - code: GATE-2018
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is
+  options:
+  - label: A
+    md: '11'
+  - label: B
+    md: '12'
+    correct: true
+  - label: C
+    md: '13'
+  - label: D
+    md: '14'
+  solution: |
+    **Idea:** Independent loops $L = B - N + 1$.
+
+    **Steps:** $5 = B - 8 + 1$ → **B = 12**.
+
+    **Trap:** $B = L + N = 13$ forgets the "−1".
+
+    **Also remember:** twigs $= N - 1 = 7$; links $= 5$; total 12 ✓.

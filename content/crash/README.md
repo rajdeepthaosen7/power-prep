@@ -57,3 +57,7 @@ Skipped in Round 3 (figure needed or answer unclear): GATE 2010 Q15, 2011 Q23, 2
 
 Round 4 (7 Dec 2026): generators `r4_ps.py`, `r4_em.py`, `r4_sc.py`, `r4_ad.py`, `r4_pe_ec.py` (lib `r4_lib.py`). Many Round 4 GATE questions need figures (rectifier/BJT circuits, torque-speed plots) and were skipped.
 Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.
+
+| 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |
+
+Round 5 (7 Dec 2026): generators `r5_ps.py`, `r5_rest.py` (lib `r5_lib.py`). All syllabus chapters now have full notes. Next: revision mocks mixing all rounds (31 Dec - 2 Jan).
