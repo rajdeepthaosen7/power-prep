@@ -25,6 +25,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
@@ -58,8 +59,14 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'Properties of systems', 'sg1-system-properties', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'Chapter 1 at a glance', 'sg1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-series-symmetry-periodicity-55');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-transform-properties-51', 'distortionless-transmission-linear-phase-201', 'filters-type-from-transfer-function-333', 'transfer-function-filter-type-313');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'Periodic signals and harmonics', 'sg3-periodicity', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'The Fourier series', 'sg3-series', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'Symmetry: which terms appear', 'sg3-symmetry', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-series-symmetry-periodicity-55');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), 'The Fourier transform and standard pairs', 'sg4-transform', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), 'Properties of the Fourier transform', 'sg4-properties', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), 'Frequency response, filters, distortionless transmission', 'sg4-filters', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-transform-properties-51', 'distortionless-transmission-linear-phase-201', 'filters-type-from-transfer-function-333', 'transfer-function-filter-type-313');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Laplace transform: definition and standard pairs', 'sg5-definition', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Properties of the Laplace transform', 'sg5-properties', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Inverse Laplace transform by partial fractions', 'sg5-inverse', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -1461,6 +1468,507 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $\cos n$ (discrete) is **not** periodic.
 - A signal cannot be both an energy and a power signal.
 - One counter-example is enough to show "non-linear", "time-varying", "non-causal" or "unstable".
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-periodicity'), 1, 'Periodic signals and harmonics', '## Periodic signals
+
+```definition
+A signal is **periodic** if it repeats itself exactly: $x(t + T) = x(t)$ for all $t$. The smallest such $T > 0$ is the **fundamental period** $T_0$.
+- **Fundamental frequency:** $f_0 = 1/T_0$ (Hz), $\omega_0 = 2\pi/T_0$ (rad/s).
+```
+
+For a single sinusoid $A\sin(\omega t + \theta)$: $T_0 = 2\pi/\omega$. The phase $\theta$ and amplitude $A$ do not change the period.
+
+```example Period of one sinusoid
+:::given
+$x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$.
+:::find
+Period.
+:::step $\omega = 0.8\pi$, so $T = 2\pi/\omega$
+$T = 2\pi/(0.8\pi)$
+:::step Divide
+$2.5$ s
+:::answer
+2.5 s.
+```
+
+## Sum of sinusoids
+
+A sum $x(t) = x_1(t) + x_2(t)$ is periodic **only if** the ratio of the two periods (or frequencies) is a **rational number** (a ratio of whole numbers). Then:
+
+```formula
+$$T_0 = \text{LCM}(T_1, T_2), \qquad \omega_0 = \text{HCF (GCD)}(\omega_1, \omega_2)$$
+```
+
+```example Fundamental of a sum
+:::given
+$v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$.
+:::find
+Fundamental frequency.
+:::step Frequencies
+100, 300, 500 rad/s
+:::step GCD
+$100$ rad/s
+:::answer
+$\omega_0 = 100$ rad/s; the terms are the 1st, 3rd and 5th harmonics.
+```
+
+```example Not periodic
+:::given
+$x(t) = \sin t + \cos\sqrt3t$.
+:::find
+Is it periodic?
+:::step Frequency ratio $\sqrt3/1$
+irrational
+:::answer
+Not periodic: no common period exists. ($\cos\sqrt3t + \cos3\sqrt3t$ **is** periodic: ratio 3.)
+```
+
+```remember
+- $\sin(\pi t)$ and $\sin t$ together: ratio $\pi$ → not periodic.
+- A periodic signal has **infinite energy** but **finite average power**: it is a power signal.
+```
+
+## Harmonics
+
+```definition
+A periodic signal with fundamental $\omega_0$ can contain only frequencies $n\omega_0$ ($n = 1, 2, 3, \dots$). The component at $n\omega_0$ is the **$n$th harmonic**. The constant part is the **DC component** (zeroth harmonic).
+```
+
+That is exactly what the Fourier series (next topic) shows: a periodic signal = DC + fundamental + harmonics.
+
+## Quick revision
+
+```remember
+- $T_0 = 2\pi/\omega_0$.
+- Sum is periodic only if the frequency ratio is rational; $\omega_0 = \text{GCD}$, $T_0 = \text{LCM}$.
+- Periodic signals contain only harmonics of $\omega_0$.
+```
+
+```watchout
+- Use the GCD of the frequencies, not the LCM.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-series'), 1, 'The Fourier series', '## The idea
+
+Fourier''s discovery: **any periodic signal** (of practical interest) can be built by adding sines and cosines of its fundamental frequency and its harmonics. The Fourier series tells us **how much** of each harmonic is present.
+
+## Trigonometric Fourier series
+
+```formula
+$$x(t) = a_0 + \sum_{n=1}^{\infty}\left(a_n\cos n\omega_0t + b_n\sin n\omega_0t\right)$$
+$$a_0 = \frac{1}{T_0}\int_{T_0}x(t)\,dt \quad(\text{average value / DC})$$
+$$a_n = \frac{2}{T_0}\int_{T_0}x(t)\cos n\omega_0t\,dt, \qquad b_n = \frac{2}{T_0}\int_{T_0}x(t)\sin n\omega_0t\,dt$$
+```
+
+Why these integrals work: sines and cosines of different harmonics are **orthogonal** — the integral of their product over one period is zero. Multiplying $x(t)$ by $\cos n\omega_0t$ and integrating kills every term except the $n$th cosine.
+
+The amplitude of the $n$th harmonic: $c_n = \sqrt{a_n^2 + b_n^2}$.
+
+## Exponential (complex) Fourier series
+
+```formula
+$$x(t) = \sum_{n=-\infty}^{\infty}C_ne^{jn\omega_0t}, \qquad C_n = \frac{1}{T_0}\int_{T_0}x(t)e^{-jn\omega_0t}dt$$
+$$C_0 = a_0, \qquad C_n = \frac{a_n - jb_n}{2}, \qquad |C_n| = \frac{c_n}{2}$$
+For a real signal $C_{-n} = C_n^*$.
+```
+
+```example Square wave
+:::given
+$x(t) = +A$ for $0 < t < T_0/2$, $-A$ for $T_0/2 < t < T_0$.
+:::find
+Its Fourier series.
+:::step Average over a period
+$a_0 = 0$
+:::step The wave is odd (about $t = 0$)
+$a_n = 0$
+:::step $b_n = \dfrac{2}{T_0}\left[\int_0^{T_0/2}A\sin n\omega_0t\,dt - \int_{T_0/2}^{T_0}A\sin n\omega_0t\,dt\right]$
+$b_n = \dfrac{2A}{n\pi}(1 - \cos n\pi)$
+:::step Odd $n$: $1 - (-1) = 2$; even $n$: 0
+$b_n = \dfrac{4A}{n\pi}$ for odd $n$
+:::answer
+$x(t) = \dfrac{4A}{\pi}\left(\sin\omega_0t + \dfrac13\sin3\omega_0t + \dfrac15\sin5\omega_0t + \cdots\right)$. Harmonic $n$ is $1/n$ of the fundamental.
+```
+
+## When does the series exist and converge?
+
+```definition
+**Dirichlet conditions** (sufficient): over one period $x(t)$ is absolutely integrable, has a finite number of maxima and minima, and a finite number of finite discontinuities.
+```
+
+```remember
+- Where $x(t)$ is continuous, the series converges to $x(t)$.
+- At a **jump**, it converges to the **average** of the values on the two sides.
+- Near a jump the partial sums overshoot by about 9 % of the jump, however many terms are taken: the **Gibbs phenomenon**.
+- So for a square wave: the coefficients exist, and the reconstruction converges at **most** points (all except the jumps).
+```
+
+## Power: Parseval''s theorem
+
+```formula
+$$P = \frac{1}{T_0}\int_{T_0}|x(t)|^2dt = a_0^2 + \frac12\sum_{n=1}^\infty(a_n^2 + b_n^2) = \sum_{n=-\infty}^{\infty}|C_n|^2$$
+In words: total power = DC power + the power of each harmonic ($\text{peak}^2/2$ each).
+```
+
+```example RMS from harmonics
+:::given
+$x(t) = 3 + 4\sin\omega_0t$.
+:::find
+RMS value.
+:::step Power $= 3^2 + 4^2/2$
+$9 + 8 = 17$
+:::step RMS $= \sqrt{17}$
+$4.12$
+:::answer
+4.12.
+```
+
+## Quick revision
+
+```remember
+- $a_0$ = average; $a_n$, $b_n$ by multiplying with cos/sin and integrating.
+- $C_n = (a_n - jb_n)/2$.
+- Square wave: odd harmonics, $4A/n\pi$.
+- Dirichlet conditions; at a jump → midpoint; Gibbs overshoot ≈ 9 %.
+- Parseval: power = $a_0^2 + \frac12\sum(a_n^2 + b_n^2)$.
+```
+
+```watchout
+- $a_0$ has $1/T_0$; $a_n$, $b_n$ have $2/T_0$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-symmetry'), 1, 'Symmetry: which terms appear', '## Symmetry saves work
+
+Before integrating, look at the shape of the wave. Symmetry tells you, without any calculation, which coefficients are zero.
+
+## Even and odd symmetry
+
+```definition
+- **Even:** $x(-t) = x(t)$ (mirror image about the vertical axis). Example: $\cos t$, $|t|$.
+- **Odd:** $x(-t) = -x(t)$ (rotation by 180° about the origin). Example: $\sin t$, $t$.
+```
+
+Since $\cos$ is even and $\sin$ is odd, and (even × odd) integrates to zero over a symmetric interval:
+
+```formula
+| Symmetry | $a_0$ | $a_n$ (cosine) | $b_n$ (sine) |
+|---|---|---|---|
+| Even | may be non-zero | present | **0** |
+| Odd | **0** | **0** | present |
+```
+
+```remember
+- **Even function → DC and cosine terms only (no sine terms).**
+- **Odd function → sine terms only.**
+- Shifting a wave up or down (adding DC) destroys odd symmetry but not the harmonic content: "odd after removing the DC" → $a_n = 0$.
+```
+
+## Half-wave symmetry
+
+```definition
+**Half-wave symmetry:** $x\left(t + \dfrac{T_0}{2}\right) = -x(t)$ — the second half-cycle is the first half-cycle turned upside down.
+```
+
+```remember
+- Half-wave symmetry → **only odd harmonics** (1, 3, 5, …) and **no DC**.
+- Most AC waveforms in power engineering (square waves, magnetising current, converter currents) have half-wave symmetry, so they have no even harmonics.
+```
+
+## Combinations
+
+```formula
+| Symmetry | Terms present |
+|---|---|
+| Even + half-wave | odd-harmonic cosines only |
+| Odd + half-wave | odd-harmonic sines only (e.g. square wave about $t = 0$) |
+| None | everything |
+```
+
+```example Reading a wave
+:::given
+A square wave that is $+1$ for $-T/4 < t < T/4$ and $-1$ for the rest of the period.
+:::find
+Which terms are present?
+:::step Mirror about $t = 0$
+even → no sines
+:::step Second half = first half inverted
+half-wave → odd harmonics only, no DC
+:::answer
+Only $a_n$ for odd $n$: $x = \dfrac4\pi\left(\cos\omega_0t - \dfrac13\cos3\omega_0t + \dfrac15\cos5\omega_0t - \cdots\right)$.
+```
+
+```example Square wave shifted to 0 and 2
+:::given
+$x(t) = 2$ for half a period and $0$ for the other half.
+:::find
+DC and harmonics.
+:::step Average
+$a_0 = 1$
+:::step Remove DC: left with a ±1 square wave
+odd harmonics only, amplitude $4/n\pi$
+:::answer
+$x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero.
+```
+
+## Quick revision
+
+```remember
+- Even → no sines. Odd → no DC, no cosines.
+- Half-wave symmetry → only odd harmonics, no DC.
+- Look at the wave after removing its DC.
+```
+
+```watchout
+- "Even function" (symmetry) is not the same as "even harmonics".
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform'), 1, 'The Fourier transform and standard pairs', '## From series to transform
+
+The Fourier series works for **periodic** signals, whose spectrum has lines only at $n\omega_0$. For a **non-periodic** signal (a single pulse), imagine the period growing to infinity: the lines get closer and closer and merge into a **continuous spectrum**. That continuous spectrum is the **Fourier transform**.
+
+```formula
+$$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt \qquad\text{(analysis)}$$
+$$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}d\omega \qquad\text{(synthesis, inverse)}$$
+```
+
+$|X(\omega)|$ is the **magnitude spectrum** (how much of each frequency), $\angle X(\omega)$ the **phase spectrum**.
+
+It exists (in the ordinary sense) when $x(t)$ is absolutely integrable. Signals like a step or a sinusoid need impulses in $X(\omega)$. The Fourier transform is the Laplace transform evaluated on the $j\omega$ axis ($s = j\omega$), when that axis lies in the ROC.
+
+## Standard pairs
+
+```formula
+| $x(t)$ | $X(\omega)$ |
+|---|---|
+| $\delta(t)$ | 1 (flat: all frequencies equally) |
+| 1 (constant) | $2\pi\delta(\omega)$ |
+| $e^{-at}u(t)$, $a > 0$ | $\dfrac{1}{a + j\omega}$ |
+| $e^{-a|t|}$ | $\dfrac{2a}{a^2 + \omega^2}$ |
+| rectangular pulse, height 1, $|t| < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
+| $\dfrac{\sin W t}{\pi t}$ | 1 for $|\omega| < W$, 0 otherwise (ideal low-pass) |
+| $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ |
+| $e^{j\omega_0t}$ | $2\pi\delta(\omega - \omega_0)$ |
+| $u(t)$ | $\pi\delta(\omega) + \dfrac{1}{j\omega}$ |
+| $\text{sgn}(t)$ | $\dfrac{2}{j\omega}$ |
+```
+
+```example Rectangular pulse
+:::given
+$x(t) = 1$ for $|t| < 1$, 0 otherwise.
+:::find
+$X(\omega)$.
+:::step $\int_{-1}^{1}e^{-j\omega t}dt$
+$\left[\dfrac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1}$
+:::step $\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega}$
+$\dfrac{2j\sin\omega}{j\omega}$
+:::answer
+$X(\omega) = \dfrac{2\sin\omega}{\omega}$. At $\omega = 0$ it equals 2 = area of the pulse.
+```
+
+## Time width × bandwidth
+
+```remember
+- A **narrow pulse** has a **wide spectrum**, and a **wide pulse** a narrow spectrum. The product (duration × bandwidth) is roughly constant.
+- In the limit: an impulse (zero width) has a flat spectrum of infinite width; a constant (infinite width) has a single line at $\omega = 0$.
+```
+
+```example Ideal low-pass spectrum
+:::given
+$X(\omega) = 1$ for $|\omega| < W_0$, 0 otherwise.
+:::find
+$x(t)$, and what happens as $W_0 \to \infty$.
+:::step Inverse: $\dfrac{1}{2\pi}\int_{-W_0}^{W_0}e^{j\omega t}d\omega$
+$\dfrac{\sin W_0t}{\pi t}$
+:::step $x(0)$
+$W_0/\pi$ (grows with $W_0$)
+:::step As $W_0 \to \infty$ the spectrum → 1 everywhere
+transform of $\delta(t)$
+:::answer
+$x(t) = \dfrac{\sin W_0t}{\pi t}$, which tends to an impulse as $W_0 \to \infty$.
+```
+
+## Duality
+
+```formula
+If $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi x(-\omega)$.
+```
+
+So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $2\pi x(-t)$: the original signal **time-reversed**. It equals $2\pi x(t)$ only for an **even** signal.
+
+## Quick revision
+
+```remember
+- $X(\omega) = \int x(t)e^{-j\omega t}dt$; inverse has $\frac{1}{2\pi}$ and $e^{+j\omega t}$.
+- $\delta \leftrightarrow 1$; $1 \leftrightarrow 2\pi\delta(\omega)$; rect ↔ sinc; $e^{-at}u(t) \leftrightarrow 1/(a + j\omega)$.
+- Narrow in time ↔ wide in frequency.
+- Duality: transform twice → $2\pi x(-t)$.
+```
+
+```watchout
+- The $2\pi$ sits in the inverse transform (in this ω convention).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties'), 1, 'Properties of the Fourier transform', '## Properties of the Fourier transform
+
+As with Laplace, we use properties instead of integrating every time.
+
+```formula
+| Property | $x(t)$ | $X(\omega)$ |
+|---|---|---|
+| Linearity | $ax_1 + bx_2$ | $aX_1 + bX_2$ |
+| Time shift | $x(t - t_0)$ | $e^{-j\omega t_0}X(\omega)$ (only the phase changes) |
+| Frequency shift | $e^{j\omega_0t}x(t)$ | $X(\omega - \omega_0)$ |
+| **Modulation** | $x(t)\cos\omega_0t$ | $\tfrac12[X(\omega - \omega_0) + X(\omega + \omega_0)]$ |
+| **Time scaling** | $x(at)$ | $\dfrac{1}{|a|}X\left(\dfrac\omega a\right)$ |
+| Time reversal | $x(-t)$ | $X(-\omega)$ |
+| Differentiation | $\dfrac{dx}{dt}$ | $j\omega X(\omega)$ |
+| Multiply by $t$ | $t\,x(t)$ | $j\dfrac{dX}{d\omega}$ |
+| **Convolution** | $x_1 * x_2$ | $X_1X_2$ |
+| Multiplication | $x_1x_2$ | $\dfrac{1}{2\pi}X_1 * X_2$ |
+| Parseval | $\int|x|^2dt$ | $\dfrac{1}{2\pi}\int|X|^2d\omega$ |
+```
+
+## Symmetry of the spectrum
+
+```formula
+| $x(t)$ | $X(\omega)$ |
+|---|---|
+| real | $X(-\omega) = X^*(\omega)$: $|X|$ even, phase odd |
+| real and **even** | **real and even** |
+| real and **odd** | **imaginary and odd** |
+```
+
+```example Odd real pulse pair
+:::given
+$f(t) = +\tfrac12$ for $0 < t < T/2$, $-\tfrac12$ for $-T/2 < t < 0$.
+:::find
+Nature of $F(\omega)$.
+:::step Real, and $f(-t) = -f(t)$
+real and odd
+:::answer
+$F(\omega)$ is **imaginary and odd**.
+```
+
+## Time scaling
+
+```example Scaled pulses convolved
+:::given
+$x(t)$ = rect of height 1 on $|t| < 1$, $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Find the transform of $y = x(2t) * x(t/2)$.
+:::find
+$Y(\omega)$.
+:::step $x(2t)$: $\frac12X(\omega/2) = \frac12\cdot\dfrac{2\sin(\omega/2)}{\omega/2}$
+$\dfrac{2\sin(\omega/2)}{\omega}$
+:::step $x(t/2)$: $2X(2\omega) = 2\cdot\dfrac{2\sin2\omega}{2\omega}$
+$\dfrac{2\sin2\omega}{\omega}$
+:::step Convolution → product
+$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$
+:::answer
+$Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.
+```
+
+## Modulation: shifting a spectrum
+
+Multiplying a signal by $\cos\omega_0t$ copies its spectrum to $+\omega_0$ and $-\omega_0$ (each at half height).
+
+```example Highest frequency after modulation
+:::given
+A signal band-limited to 5 kHz is multiplied by $\cos(2000\pi t)$ (1 kHz).
+:::find
+Maximum frequency in the product.
+:::step Spectrum moves by ±1 kHz
+band now from 0 to $5 + 1$ kHz
+:::answer
+6 kHz.
+```
+
+## Derivatives in frequency
+
+$t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,x(t)\,dt$: for an **even** $x(t)$, $\int t\,x(t)\,dt = 0$, hence the slope of $X(\omega)$ at $\omega = 0$ is **zero**.
+
+## Quick revision
+
+```remember
+- Delay → phase factor $e^{-j\omega t_0}$; magnitude unchanged.
+- $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$: compress in time → expand in frequency.
+- Modulation by $\cos\omega_0t$ → spectrum copies at $\pm\omega_0$.
+- Real even ↔ real even; real odd ↔ imaginary odd.
+- Convolution ↔ product.
+```
+
+```watchout
+- Don''t forget $\frac{1}{|a|}$ in scaling.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters'), 1, 'Frequency response, filters, distortionless transmission', '## Frequency response
+
+For a stable LTI system with impulse response $h(t)$:
+
+```definition
+**Frequency response** $H(\omega) = \mathcal F\{h(t)\} = H(s)\big|_{s = j\omega}$.
+For an input $A\cos(\omega t + \theta)$ the steady-state output is $A|H(\omega)|\cos(\omega t + \theta + \angle H(\omega))$.
+```
+
+So $|H(\omega)|$ scales each frequency and $\angle H(\omega)$ shifts it. And for any input: $Y(\omega) = H(\omega)X(\omega)$.
+
+## Telling a filter''s type from $H(s)$
+
+Look at $|H|$ at $\omega = 0$ (put $s = 0$) and at $\omega \to \infty$ (keep the highest powers):
+
+```formula
+| $H(s)$ for second order, denominator $s^2 + bs + c$ | DC | High frequency | Type |
+|---|---|---|---|
+| numerator constant | finite | 0 | **low-pass** |
+| numerator $s^2$ | 0 | finite | high-pass |
+| numerator $s$ | 0 | 0 | band-pass |
+| numerator $s^2 + \omega_0^2$ | finite | finite, zero at $\omega_0$ | **notch** (band-stop) |
+| numerator = denominator with $s \to -s$ | 1 | 1 | all-pass |
+```
+
+```example Which filter?
+:::given
+$H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$ with $a_1 = b_1 = 0$, others positive.
+:::find
+Type.
+:::step $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: check both ends
+at $s = 0$: $c_1/c_2$; at $s \to \infty$: 0
+:::answer
+Low-pass.
+```
+
+```remember
+A first-order $H(s) = \dfrac{K}{s + a}$ is low-pass; $\dfrac{Ks}{s + a}$ is high-pass. A pure $\dfrac1s$ is an integrator (also low-pass in shape).
+```
+
+## Distortionless transmission
+
+A system passes a signal **without distortion** if the output is only a scaled and delayed copy: $y(t) = Kx(t - t_d)$.
+
+```formula
+$$H(\omega) = Ke^{-j\omega t_d} \quad\Rightarrow\quad |H(\omega)| = K\ \text{(constant)}, \quad \angle H(\omega) = -\omega t_d\ \text{(linear phase)}$$
+**Group delay** $\tau_g = -\dfrac{d\angle H}{d\omega} = t_d$ (the same for all frequencies).
+```
+
+```remember
+- Non-constant magnitude → **amplitude distortion**; non-linear phase → **phase (delay) distortion**.
+- Linear phase means every frequency is delayed by the same time.
+- A moving average over $T$ has linear phase $-\omega T/2$ (delay $T/2$), so it smooths without phase distortion.
+```
+
+## Ideal filters are not realisable
+
+The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse response $\dfrac{\sin Wt}{\pi t}$, which starts before $t = 0$: it is **non-causal**. Real filters (Butterworth, Chebyshev) only approximate it.
+
+## Quick revision
+
+```remember
+- $H(\omega) = H(s)|_{s=j\omega}$; output amplitude × $|H|$, phase + $\angle H$.
+- Filter type from DC and high-frequency gain.
+- Distortionless: constant $|H|$, linear phase $-\omega t_d$.
+- Ideal filters are non-causal.
+```
+
+```watchout
+- A band-pass has gain zero at **both** ends; a notch has gain at both ends and zero in the middle.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition'), 1, 'Laplace transform: definition and standard pairs', '## Why another transform?
@@ -7433,6 +7941,430 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-symmetry';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...', 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
+', '**Idea:** cos is even, sin is odd; an even function is built only from even pieces.
+
+**Steps:** Even → $a_0$ and cosines (P). Odd → sines only (S). **P and S.**
+
+**Trap:** Mixing up which basic function is even.
+
+**Also remember:** half-wave symmetry → only odd harmonics.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...'), stem_md = 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
+', solution_md = '**Idea:** cos is even, sin is odd; an even function is built only from even pieces.
+
+**Steps:** Even → $a_0$ and cosines (P). Odd → sines only (S). **P and S.**
+
+**Trap:** Mixing up which basic function is even.
+
+**Also remember:** half-wave symmetry → only odd harmonics.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '3', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'P and S', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P and R', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Q and S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Q and R', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-symmetry');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-symmetry';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '63')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The trigonometric Fourier series of an even function of time does not have', 'The trigonometric Fourier series of an even function of time does not have
+', '**Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
+
+**Steps:** All $b_n = 0$: no **sine terms**.
+
+**Trap:** An even function can have a DC term and odd harmonics.
+
+**Also remember:** odd function → $a_0 = a_n = 0$.
+
+**Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The trigonometric Fourier series of an even function of time does not have'), stem_md = 'The trigonometric Fourier series of an even function of time does not have
+', solution_md = '**Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
+
+**Steps:** All $b_n = 0$: no **sine terms**.
+
+**Trap:** An even function can have a DC term and odd harmonics.
+
+**Also remember:** odd function → $a_0 = a_n = 0$.
+
+**Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'd.c. term', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'cosine term', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'sine term', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'odd harmonic term', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-symmetry');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-periodicity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is', 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is
+', '**Idea:** $T = 2\pi/\omega$.
+
+**Steps:** $\omega = 0.8\pi$; $T = 2\pi/(0.8\pi) = $ **2.5 s**.
+
+**Trap:** 1.25 s uses $\pi/\omega$.
+
+**Also remember:** a phase shift does not change the period.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is'), stem_md = 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is
+', solution_md = '**Idea:** $T = 2\pi/\omega$.
+
+**Steps:** $\omega = 0.8\pi$; $T = 2\pi/(0.8\pi) = $ **2.5 s**.
+
+**Trap:** 1.25 s uses $\pi/\omega$.
+
+**Also remember:** a phase shift does not change the period.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.4\pi$ s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.8\pi$ s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.25 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.5 s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-periodicity');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-periodicity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is', 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is
+', '**Idea:** The fundamental is the HCF (GCD) of the component frequencies.
+
+**Steps:** GCD(100, 300, 500) = **100 rad/s**; the others are its 3rd and 5th harmonics.
+
+**Trap:** 1500 is the LCM.
+
+**Also remember:** fundamental period $= 2\pi/100$ s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is'), stem_md = 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is
+', solution_md = '**Idea:** The fundamental is the HCF (GCD) of the component frequencies.
+
+**Steps:** GCD(100, 300, 500) = **100 rad/s**; the others are its 3rd and 5th harmonics.
+
+**Trap:** 1500 is the LCM.
+
+**Also remember:** fundamental period $= 2\pi/100$ s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '300', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-periodicity');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For a periodic square wave, which one of the following statements is TRUE?', 'For a periodic square wave, which one of the following statements is TRUE?
+', '**Idea:** Dirichlet conditions: a square wave is absolutely integrable with finite discontinuities, so its coefficients exist.
+
+**Steps:** The series converges to $x(t)$ wherever $x$ is continuous, and to the **average of the left and right values** at the jumps. So it converges at **most points**, not at the jumps.
+
+**Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
+
+**Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a periodic square wave, which one of the following statements is TRUE?'), stem_md = 'For a periodic square wave, which one of the following statements is TRUE?
+', solution_md = '**Idea:** Dirichlet conditions: a square wave is absolutely integrable with finite discontinuities, so its coefficients exist.
+
+**Steps:** The series converges to $x(t)$ wherever $x$ is continuous, and to the **average of the left and right values** at the jumps. So it converges at **most points**, not at the jumps.
+
+**Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
+
+**Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The Fourier series coefficients do not exist.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The Fourier series coefficients exist but the reconstruction converges at no point.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The Fourier series coefficients exist and the reconstruction converges at most points.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The Fourier series coefficients exist and the reconstruction converges at every point.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is', 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is
+', '**Idea:** Symmetry carries over: real + even ↔ real + even; real + odd ↔ **imaginary + odd**.
+
+**Steps:** $f(-t) = -f(t)$ and $f$ is real → $F(\omega)$ is **imaginary and odd**.
+
+**Trap:** Thinking odd in time gives "real and odd".
+
+**Also remember:** $F(\omega) = -2j\int_0^\infty f(t)\sin\omega t\,dt$ for an odd real $f$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is'), stem_md = 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is
+', solution_md = '**Idea:** Symmetry carries over: real + even ↔ real + even; real + odd ↔ **imaginary + odd**.
+
+**Steps:** $f(-t) = -f(t)$ and $f$ is real → $F(\omega)$ is **imaginary and odd**.
+
+**Trap:** Thinking odd in time gives "real and odd".
+
+**Also remember:** $F(\omega) = -2j\int_0^\infty f(t)\sin\omega t\,dt$ for an odd real $f$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'real and even function of ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'real and odd function of ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'imaginary and odd function of ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'imaginary and even function of ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-properties');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| 1$. The Fourier transform of the convolved signal $y(t) = x(2t) x(t/2)$ is', 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| > 1$. The Fourier transform of the convolved signal $y(t) = x(2t) * x(t/2)$ is
+', '**Idea:** $X(\omega) = \dfrac{2\sin\omega}{\omega}$; scaling $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$; convolution → product.
+
+**Steps:** $x(2t) \leftrightarrow \frac12X(\omega/2) = \dfrac{2\sin(\omega/2)}{\omega}$. $x(t/2) \leftrightarrow 2X(2\omega) = \dfrac{2\sin2\omega}{\omega}$. Product: **$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$**.
+
+**Trap:** Forgetting the $1/|a|$ factor.
+
+**Also remember:** compressing in time widens the spectrum.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| 1$. The Fourier transform of the convolved signal $y(t) = x(2t) x(t/2)$ is'), stem_md = 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| > 1$. The Fourier transform of the convolved signal $y(t) = x(2t) * x(t/2)$ is
+', solution_md = '**Idea:** $X(\omega) = \dfrac{2\sin\omega}{\omega}$; scaling $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$; convolution → product.
+
+**Steps:** $x(2t) \leftrightarrow \frac12X(\omega/2) = \dfrac{2\sin(\omega/2)}{\omega}$. $x(t/2) \leftrightarrow 2X(2\omega) = \dfrac{2\sin2\omega}{\omega}$. Product: **$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$**.
+
+**Trap:** Forgetting the $1/|a|$ factor.
+
+**Also remember:** compressing in time widens the spectrum.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{4}{\omega^2}\sin(2\omega)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{4}{\omega^2}\sin^2\omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-properties');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-transform';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W0$ and $0$ for $|\omega| W0$. Which one of the following...', 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W_0$ and $0$ for $|\omega| > W_0$. Which one of the following statements is true?
+', '**Idea:** $x(t) = \dfrac{\sin W_0t}{\pi t}$ (the sinc pulse).
+
+**Steps:** $x(0) = W_0/\pi$ grows with $W_0$ (B false). At $t = \pi/2W_0$: $x = \dfrac{1}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$ (C, D false). As $W_0 \to \infty$ the spectrum becomes flat (=1 everywhere), which is the transform of $\delta(t)$: **(A)**.
+
+**Trap:** Option D looks right only if you forget the $W_0$.
+
+**Also remember:** a wider spectrum ↔ a narrower pulse.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W0$ and $0$ for $|\omega| W0$. Which one of the following...'), stem_md = 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W_0$ and $0$ for $|\omega| > W_0$. Which one of the following statements is true?
+', solution_md = '**Idea:** $x(t) = \dfrac{\sin W_0t}{\pi t}$ (the sinc pulse).
+
+**Steps:** $x(0) = W_0/\pi$ grows with $W_0$ (B false). At $t = \pi/2W_0$: $x = \dfrac{1}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$ (C, D false). As $W_0 \to \infty$ the spectrum becomes flat (=1 everywhere), which is the transform of $\delta(t)$: **(A)**.
+
+**Trap:** Option D looks right only if you forget the $W_0$.
+
+**Also remember:** a wider spectrum ↔ a narrower pulse.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x(t)$ tends to be an impulse as $W_0 \to \infty$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x(0)$ decreases as $W_0$ increases.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'At $t = \dfrac{\pi}{2W_0}$, $x(t) = -\dfrac1\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'At $t = \dfrac{\pi}{2W_0}$, $x(t) = \dfrac1\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-transform');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-transform';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-58';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '58')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship...', 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
+', '**Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
+
+**Steps:** $g(t) = \int F(u)e^{ju(-t)}du = 2\pi f(-t)$. This equals $2\pi f(t)$ only when $f$ is **even**.
+
+**Trap:** Treating $g$ as the inverse transform (option A).
+
+**Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-58', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship...'), stem_md = 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
+', solution_md = '**Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
+
+**Steps:** $g(t) = \int F(u)e^{ju(-t)}du = 2\pi f(-t)$. This equals $2\pi f(t)$ only when $f$ is **even**.
+
+**Trap:** Treating $g$ as the inverse transform (option A).
+
+**Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$g(t)$ would always be proportional to $f(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$g(t)$ would be proportional to $f(t)$ if $f(t)$ is an even function', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$g(t)$ would be proportional to $f(t)$ if $f(t)$ is a sinusoidal function', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$g(t)$ would never be proportional to $f(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-transform');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-filters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A system transfer function is $H(s) = \dfrac{a1s^2 + b1s + c1}{a2s^2 + b2s + c2}$. If $a1 = b1 = 0$ and all other coefficients are positive, the transfer...', 'A system transfer function is $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$. If $a_1 = b_1 = 0$ and all other coefficients are positive, the transfer function represents a
+', '**Idea:** Check $|H|$ at $\omega = 0$ and $\omega \to \infty$.
+
+**Steps:** $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: at DC $= c_1/c_2$ (finite), at high frequency → 0. **Low pass.**
+
+**Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
+
+**Also remember:** numerator $s^2 + \omega_0^2$ → notch.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system transfer function is $H(s) = \dfrac{a1s^2 + b1s + c1}{a2s^2 + b2s + c2}$. If $a1 = b1 = 0$ and all other coefficients are positive, the transfer...'), stem_md = 'A system transfer function is $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$. If $a_1 = b_1 = 0$ and all other coefficients are positive, the transfer function represents a
+', solution_md = '**Idea:** Check $|H|$ at $\omega = 0$ and $\omega \to \infty$.
+
+**Steps:** $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: at DC $= c_1/c_2$ (finite), at high frequency → 0. **Low pass.**
+
+**Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
+
+**Also remember:** numerator $s^2 + \omega_0^2$ → notch.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low pass filter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'high pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'band pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'notch filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';

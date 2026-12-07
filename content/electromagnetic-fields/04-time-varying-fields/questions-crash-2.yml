@@ -1,0 +1,131 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apdcl-2023-50
+  topic: ef4-maxwell
+  sources:
+  - code: APDCL-2023
+    q: '50'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following expressions is not Maxwell's equation for time-varying fields?
+  options:
+  - label: A
+    md: $\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$
+  - label: B
+    md: $\nabla\cdot\mathbf D = \rho_v$
+  - label: C
+    md: $\nabla\cdot\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$
+    correct: true
+  - label: D
+    md: $\oint\mathbf B\cdot d\mathbf S = 0$
+  solution: |
+    **Idea:** Faraday's law is about the **curl** of E.
+
+    **Steps:** The correct form is $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$; a **divergence** of E equal to $-\partial\mathbf B/\partial t$ is not a Maxwell equation (and mixes a scalar with a vector). **(C)**.
+
+    **Trap:** (D) is the integral form of $\nabla\cdot\mathbf B = 0$, which is valid.
+
+    **Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
+
+    **Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell's equation: $\nabla\cdot\mathbf D = \rho_v$)
+- key: apdcl-2023-51
+  topic: ef4-maxwell
+  sources:
+  - code: APDCL-2023
+    q: '51'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
+  options:
+  - label: A
+    md: Ampere's circuital law
+    correct: true
+  - label: B
+    md: Gauss' law
+  - label: C
+    md: Faraday's law
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
+
+    **Steps:** Maxwell added the **displacement current** $\partial\mathbf D/\partial t$ to **Ampère's circuital law**.
+
+    **Trap:** Faraday's law was already complete.
+
+    **Also remember:** displacement current lets current "flow" through a capacitor's gap.
+- key: gate-2015-s1-21
+  topic: ef4-faraday
+  sources:
+  - code: GATE-2015
+    q: S1-Q21
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the loop is 0.4 Ω and its inductance is negligible. The flux density is $B(t) = 0.25\sin\omega t$ T, with $\omega = 2\pi\times50$ rad/s. The power absorbed (in W) by the loop from the magnetic field is
+  nat:
+    min: 0.17
+    max: 0.2
+  options:
+  - label: A
+    md: '0.04'
+  - label: B
+    md: '0.10'
+  - label: C
+    md: '0.19'
+    correct: true
+  - label: D
+    md: '0.39'
+  solution: |
+    **Idea:** $e = -\dfrac{d\phi}{dt}$, $\phi = BA$; power $= E_{rms}^2/R$.
+
+    **Steps:** $A = 0.1\times0.05 = 0.005$ m². Peak emf $= \omega B_mA = 314.16\times0.25\times0.005 = 0.3927$ V. $E_{rms} = 0.2777$ V. $P = 0.0771/0.4 = $ **0.19 W**.
+
+    **Trap:** Using the peak emf gives 0.39 W.
+
+    **Also remember:** this is the "transformer emf" (loop fixed, field changing).
+- key: gate-1998-1-5
+  topic: ef4-faraday
+  sources:
+  - code: GATE-1998
+    q: '1.5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The laws of electromagnetic induction (Faraday's and Lenz's law) are summarized in the following equation:
+  options:
+  - label: A
+    md: $e = iR$
+  - label: B
+    md: $e = L\dfrac{di}{dt}$
+  - label: C
+    md: $e = -\dfrac{d\psi}{dt}$
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** Faraday: emf = rate of change of flux linkage; Lenz: the minus sign (it opposes the change).
+
+    **Steps:** **$e = -d\psi/dt$** with $\psi = N\phi$.
+
+    **Trap:** $L\,di/dt$ is only the self-induced case.
+
+    **Also remember:** point form: $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.

@@ -40,9 +40,11 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement basics, errors and indicating instruments', 'measurement-basics', 1, 'Accuracy, precision, resolution, sensitivity and standards; types of error, limiting error and how errors combine; the three torques of an indicating instrument; PMMC, rectifier-type, moving-iron, dynamometer, thermocouple and electrostatic instruments; ammeter shunts, voltmeter multipliers, ohms per volt and loading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Bridges and potentiometers', 'bridges-potentiometers', 2, 'Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -59,7 +61,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Dynamometer, thermocouple and electrostatic instruments', 'me1-dynamometer-others', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Shunts, multipliers, ohms per volt and loading', 'me1-range-extension', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Chapter 1 at a glance', 'me1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('dc-bridges-wheatstone-sensitivity-272', 'wheatstone-bridge-balance-sensitivity-365', 'ac-bridge-balance-condition-5', 'ac-bridges-which-bridge-measures-what-4', 'capacitor-loss-tan-delta-230', 'dc-potentiometer-1');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), 'DC bridges: Wheatstone and Kelvin', 'me2-dc-bridges', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), 'AC bridges: which bridge measures what', 'me2-ac-bridges', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), 'Potentiometers', 'me2-potentiometer', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('dc-bridges-wheatstone-sensitivity-272', 'wheatstone-bridge-balance-sensitivity-365', 'ac-bridge-balance-condition-5', 'ac-bridges-which-bridge-measures-what-4', 'capacitor-loss-tan-delta-230', 'dc-potentiometer-1');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'AC power and the dynamometer wattmeter', 'me3-wattmeter', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Wattmeter connections, errors, LPF wattmeter, calibration', 'me3-wattmeter-errors', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: Blondel and the two-wattmeter method', 'me3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -948,6 +953,253 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Two ammeters in parallel: same voltage; the one that hits full-scale voltage first sets the limit.
 - Voltmeters in series: share by resistance (Ω/V × range), not by range.
 - An "average-reading" meter scaled for sine waves gives a form-factor error on other waveforms.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me2-dc-bridges'), 1, 'DC bridges: Wheatstone and Kelvin', '## Null methods
+
+A **bridge** compares an unknown with known standards. We adjust the standards until a sensitive detector (galvanometer) reads **zero**: the bridge is **balanced**. This is a **null method**.
+
+```remember
+Null methods are more accurate than deflection methods because the result depends only on the standards (which can be very accurate), not on the calibration of the detector — it only has to show zero.
+```
+
+## The Wheatstone bridge
+
+Four arms P, Q, R, S in a diamond; a battery across one diagonal, a galvanometer across the other. Arms P, Q meet at one galvanometer terminal; R, S at the other.
+
+At balance no current flows in the galvanometer, so the two junctions are at the same potential:
+
+```formula
+$$\frac PQ = \frac RS \qquad\Rightarrow\qquad R = S\frac PQ \ \ (\text{unknown } R)$$
+P and Q are the **ratio arms**, S the **standard (variable) arm**.
+```
+
+```example Unknown resistance
+:::given
+$P = 100\ \Omega$, $Q = 1000\ \Omega$; balance with $S = 4250\ \Omega$.
+:::find
+Unknown R.
+:::step $P/Q$
+$0.1$
+:::step $R = 4250\times0.1$
+$425\ \Omega$
+:::answer
+425 Ω.
+```
+
+## Bridge sensitivity
+
+When the unknown is a little off balance, a small voltage appears across the detector. For an **equal-arm** bridge (all arms $R$, supply $E$) with one arm changed by $\Delta R$:
+
+```formula
+$$\Delta V \approx \frac E4\cdot\frac{\Delta R}{R}, \qquad \text{bridge sensitivity} = \frac{\Delta V}{\Delta R} = \frac{E}{4R}$$
+```
+
+```example Sensitivity
+:::given
+All four arms 1 kΩ, supply 100 V; one arm becomes 1010 Ω.
+:::find
+Output and sensitivity.
+:::step $\Delta R/R = 10/1000$
+$0.01$
+:::step $\Delta V = \dfrac{100}{4}\times0.01$
+$0.25$ V
+:::step Per ohm: $0.25/10$
+$25$ mV/Ω
+:::answer
+About 0.25 V; sensitivity 25 mV/Ω.
+```
+
+```remember
+- Sensitivity is highest when all four arms are about equal.
+- Wheatstone bridge suits **medium resistances** (1 Ω to about 100 kΩ).
+```
+
+## Low and high resistances
+
+```formula
+| Range | Method | Why |
+|---|---|---|
+| Low (below 1 Ω) | **Kelvin double bridge**, potentiometer method, ammeter–voltmeter | lead and contact resistances would swamp the result; the Kelvin bridge''s second set of ratio arms cancels them (four-terminal resistors) |
+| Medium (1 Ω – 100 kΩ) | **Wheatstone bridge**, substitution, ohmmeter | |
+| High (above 100 kΩ) | **Megger**, loss-of-charge method, direct deflection, **guard ring** | surface leakage would add a parallel path; a guard wire diverts it |
+```
+
+```remember
+- **Kelvin double bridge**: low resistances (cables, ammeter shunts, contacts).
+- **Megger**: insulation resistance, a **deflection** instrument (not a null method), with its own hand- or motor-driven generator.
+- The **potentiometer** method is used for **precision** measurement of resistance (compare voltages across R and a standard in series).
+```
+
+## Quick revision
+
+```remember
+- Balance: $P/Q = R/S$.
+- Equal-arm sensitivity $E/4R$ per ohm.
+- Low R → Kelvin double bridge; medium → Wheatstone; high → Megger / loss of charge.
+```
+
+```watchout
+- Megger is not a null method.
+- Kelvin **double** bridge = low resistance; Kelvin is not an inductance bridge.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me2-ac-bridges'), 1, 'AC bridges: which bridge measures what', '## The general AC bridge
+
+The Wheatstone idea works with AC too: four impedances $Z_1$–$Z_4$, an AC source, and an AC detector (headphones, vibration galvanometer, electronic null detector). At balance:
+
+```formula
+$$Z_1Z_4 = Z_2Z_3 \quad\Rightarrow\quad |Z_1||Z_4| = |Z_2||Z_3| \ \text{ and } \ \theta_1 + \theta_4 = \theta_2 + \theta_3$$
+```
+
+Because both the **magnitude** and the **angle** must balance, an AC bridge needs **two** adjustments. Equating real parts and imaginary parts gives two equations: one gives the unknown L or C, the other its resistance (loss).
+
+```remember
+- The two balance conditions are best made **independent** of each other (adjusting one does not upset the other) and **independent of frequency** (then the source frequency does not matter).
+- Opposite arms should contain opposite kinds of reactance, or adjacent arms the same kind, so that the angles can balance.
+```
+
+## Which bridge measures what
+
+```formula
+| Bridge | Measures | Notes |
+|---|---|---|
+| **Maxwell''s inductance** (L compared with standard L) | inductance | |
+| **Maxwell''s inductance–capacitance** | inductance (medium Q, 1–10) | uses a standard capacitor; balance independent of frequency |
+| **Hay''s** | inductance of **high-Q** coils (Q > 10) | R in series with C; balance depends slightly on frequency |
+| **Anderson''s** | inductance (precise), wide range of Q | modified Maxwell |
+| **Owen''s** | inductance (incremental inductance of iron-cored coils) | |
+| **Heaviside–Campbell** (Campbell''s) | **mutual inductance** | |
+| **De Sauty''s** | capacitance (lossless capacitors only) | simple, no loss balance |
+| **Schering** | **capacitance and its loss angle (tan δ)**; testing insulators, cables, bushings at high voltage | |
+| **Wien''s** | **frequency** (also capacitance) | balance depends on frequency; also used in oscillators and harmonic distortion analysers |
+```
+
+## Maxwell''s inductance–capacitance bridge
+
+Unknown coil ($L_1$, $R_1$) in arm 1; arm 2: $R_2$; arm 3: $R_3$; arm 4: $R_4$ in **parallel** with $C_4$.
+
+```formula
+$$L_1 = R_2R_3C_4, \qquad R_1 = \frac{R_2R_3}{R_4}, \qquad Q = \omega C_4R_4$$
+```
+
+```example Maxwell bridge
+:::given
+$R_2 = 1000\ \Omega$, $R_3 = 500\ \Omega$, $C_4 = 0.5\ \mu$F, $R_4 = 1000\ \Omega$.
+:::find
+$L_1$ and $R_1$.
+:::step $L_1 = 1000\times500\times0.5\times10^{-6}$
+$0.25$ H
+:::step $R_1 = \dfrac{1000\times500}{1000}$
+$500\ \Omega$
+:::answer
+$L_1 = 0.25$ H, $R_1 = 500\ \Omega$.
+```
+
+## Schering bridge and tan δ
+
+A real capacitor has a small loss, shown as a resistance. The angle by which its current falls short of leading by 90° is the **loss angle** δ; **dissipation factor** $D = \tan\delta$. Good insulation has very small tan δ (0.001–0.01). The Schering bridge measures both C and tan δ, which is why it is used to **test capacitors and high-voltage insulation**.
+
+```formula
+$$C_1 = C_2\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
+```
+
+## Wien''s bridge
+
+Arm 1: $R_1$ in series with $C_1$; arm 2: $R_2$ in parallel with $C_2$; arms 3, 4 resistors. Balance gives
+
+```formula
+$$\omega = \frac{1}{\sqrt{R_1R_2C_1C_2}}, \qquad\text{equal parts: } f = \frac{1}{2\pi RC}$$
+```
+
+So it **measures frequency**; with a known frequency it can find a capacitance.
+
+## Quick revision
+
+```remember
+- AC balance: $Z_1Z_4 = Z_2Z_3$ — magnitudes and angles.
+- L: Maxwell (medium Q), Hay (high Q), Anderson. M: Heaviside–Campbell.
+- C: De Sauty (lossless), **Schering** (C + tan δ, insulation testing). Frequency: **Wien**.
+```
+
+```watchout
+- Wien''s bridge → frequency, not inductance.
+- Hay''s bridge → high-Q coils; Maxwell''s → medium-Q.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me2-potentiometer'), 1, 'Potentiometers', '## The DC potentiometer
+
+A **potentiometer** measures an unknown emf by **balancing** it against a known voltage drop along a uniform resistance wire (the slide wire). It is a **null** instrument.
+
+How it works:
+1. A steady **working battery** drives a constant current through the slide wire, so the drop per unit length is uniform (volts per mm).
+2. The unknown emf is connected, through a galvanometer, between one end of the wire and a sliding contact.
+3. The slider is moved until the galvanometer reads **zero**. At that point the unknown emf equals the drop across the length of wire up to the slider.
+
+```remember
+At balance **no current** is drawn from the unknown source, so its internal resistance causes no error: the potentiometer measures the true **emf**, not a terminal voltage. That is its great advantage over a voltmeter.
+```
+
+## Standardization
+
+Before use, the drop per unit length is set accurately using a **standard cell** (Weston cadmium cell, 1.0186 V) of known emf:
+
+```formula
+$$\frac{E_1}{E_2} = \frac{l_1}{l_2} \qquad\text{(emf ∝ balancing length)}$$
+```
+
+```example Test cell emf
+:::given
+Standard cell 1.18 V balances at 600 mm; test cell balances at 680 mm.
+:::find
+Emf of the test cell.
+:::step Volts per mm: $1.18/600$
+$1.967$ mV/mm
+:::step $E = 680\times1.967$ mV
+$1.337$ V
+:::answer
+About 1.34 V. (The slide-wire length and 2 V range do not enter.)
+```
+
+## Sources of error and their cures
+
+```remember
+- **Stray thermal emfs** (thermocouple effects where different metals meet): take a second reading with the polarities of the supply and the unknown **reversed**, and average. Thermal emfs do not reverse, so they cancel.
+- **Drift of the working current**: re-standardize often against the standard cell.
+- Non-uniform slide wire: calibrate.
+```
+
+## Uses of the DC potentiometer
+
+```remember
+- Measuring emf precisely; calibrating voltmeters (with a volt-ratio box for high voltages).
+- Calibrating ammeters (measure the drop across a standard resistance).
+- **Precision measurement of resistance**: compare the drops across the unknown and a standard resistance carrying the same current.
+- Calibrating wattmeters (Power and energy, topic 2).
+```
+
+## AC potentiometers
+
+```formula
+| Type | Reads |
+|---|---|
+| **Polar** (Drysdale) | magnitude and phase angle of the unknown voltage |
+| **Coordinate** (Gall) | in-phase and quadrature components |
+```
+
+They must be standardized with a **transfer instrument** (an electrodynamometer or thermal instrument, which reads the same on AC and DC), because there is no AC standard cell.
+
+## Quick revision
+
+```remember
+- Potentiometer = null method; draws no current from the unknown at balance → measures true emf.
+- $E_1/E_2 = l_1/l_2$; standardize with a standard cell.
+- Reverse and average → cancels thermal emfs.
+- Precision resistance measurement → potentiometer method.
+```
+
+```watchout
+- Megger, ammeter and voltmeter are deflection instruments; potentiometers and bridges are null methods.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'AC power and the dynamometer wattmeter', '## What power is in an AC circuit
@@ -8255,6 +8507,351 @@ $125 - 100 = 25$ V
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The bridge method commonly used for finding mutual inductance is', 'The bridge method commonly used for finding mutual inductance is
+', '**Idea:** Learn the "which bridge measures what" list.
+
+**Steps:** Mutual inductance → **Heaviside–Campbell** (also Campbell''s bridge). Schering, De Sauty → capacitance; Wien → frequency.
+
+**Trap:** Maxwell''s bridge measures self inductance.
+
+**Also remember:** Hay''s bridge → high-Q inductors; Anderson → precise inductance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge method commonly used for finding mutual inductance is'), stem_md = 'The bridge method commonly used for finding mutual inductance is
+', solution_md = '**Idea:** Learn the "which bridge measures what" list.
+
+**Steps:** Mutual inductance → **Heaviside–Campbell** (also Campbell''s bridge). Schering, De Sauty → capacitance; Wien → frequency.
+
+**Trap:** Maxwell''s bridge measures self inductance.
+
+**Also remember:** Hay''s bridge → high-Q inductors; Anderson → precise inductance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Heaviside Campbell bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Schering bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'De Sauty bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wien bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Inductance is measured by', 'Inductance is measured by
+', '**Idea:** Maxwell''s inductance (or inductance–capacitance) bridge.
+
+**Steps:** **Maxwell bridge**. Schering → capacitance; Kelvin → low resistance; Wien → frequency.
+
+**Trap:** Kelvin''s double bridge is for resistance.
+
+**Also remember:** Maxwell''s L-C bridge suits medium-Q coils (1 < Q < 10).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Inductance is measured by'), stem_md = 'Inductance is measured by
+', solution_md = '**Idea:** Maxwell''s inductance (or inductance–capacitance) bridge.
+
+**Steps:** **Maxwell bridge**. Schering → capacitance; Kelvin → low resistance; Wien → frequency.
+
+**Trap:** Kelvin''s double bridge is for resistance.
+
+**Also remember:** Maxwell''s L-C bridge suits medium-Q coils (1 < Q < 10).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Schering bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Maxwell bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Kelvin bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wien bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-56';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '56')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The bridge used for measurement of capacitance is', 'The bridge used for measurement of capacitance is
+', '**Idea:** Capacitance and its loss angle → Schering.
+
+**Steps:** **Schering bridge.**
+
+**Trap:** Wien''s bridge does involve capacitors but is mainly for frequency.
+
+**Also remember:** Schering bridge also gives tan δ (dissipation factor) of insulation.
+
+**Asked before (APSC):** APDCL 2023 Q100 (Schering bridge → testing capacitors)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-56', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge used for measurement of capacitance is'), stem_md = 'The bridge used for measurement of capacitance is
+', solution_md = '**Idea:** Capacitance and its loss angle → Schering.
+
+**Steps:** **Schering bridge.**
+
+**Trap:** Wien''s bridge does involve capacitors but is mainly for frequency.
+
+**Also remember:** Schering bridge also gives tan δ (dissipation factor) of insulation.
+
+**Asked before (APSC):** APDCL 2023 Q100 (Schering bridge → testing capacitors)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '56', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Wheatstone bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Wien''s bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Hay''s bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Schering bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following bridges is generally used for the measurement of frequency and also capacitance?', 'Which of the following bridges is generally used for the measurement of frequency and also capacitance?
+', '**Idea:** The Wien bridge''s balance depends on frequency.
+
+**Steps:** **Wien''s bridge** ($f = \frac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$); with known frequency it can find a capacitance.
+
+**Trap:** Schering does capacitance but not frequency.
+
+**Also remember:** the same network is the feedback path of the Wien-bridge oscillator.
+
+**Asked before (APSC):** JM APGCL 2023 Q72 (frequency → Wien''s bridge)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following bridges is generally used for the measurement of frequency and also capacitance?'), stem_md = 'Which of the following bridges is generally used for the measurement of frequency and also capacitance?
+', solution_md = '**Idea:** The Wien bridge''s balance depends on frequency.
+
+**Steps:** **Wien''s bridge** ($f = \frac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$); with known frequency it can find a capacitance.
+
+**Trap:** Schering does capacitance but not frequency.
+
+**Also remember:** the same network is the feedback path of the Wien-bridge oscillator.
+
+**Asked before (APSC):** JM APGCL 2023 Q72 (frequency → Wien''s bridge)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Hay''s bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Wien''s bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Owen''s bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Schering bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and...', 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
+', '**Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
+
+**Steps:** Reversing and averaging cancels the **stray thermal emfs**.
+
+**Trap:** Standardization errors are removed by re-standardizing against the standard cell.
+
+**Also remember:** potentiometer = null method, draws no current from the unknown at balance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and...'), stem_md = 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
+', solution_md = '**Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
+
+**Steps:** Reversing and averaging cancels the **stray thermal emfs**.
+
+**Trap:** Standardization errors are removed by re-standardizing against the standard cell.
+
+**Also remember:** potentiometer = null method, draws no current from the unknown at balance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ripples in the d.c. supply', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'stray magnetic fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'stray thermal e.m.f.s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'erroneous standardization', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '24'), ('APGCL-2023', '68')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell...', 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell is seen to obtain balance at 680 mm. The emf of the test cell is
+', '**Idea:** At balance, emf ∝ balancing length.
+
+**Steps:** $E = 1.18\times\dfrac{680}{600} = 1.18\times1.133 = $ **1.34 V**.
+
+**Trap:** The 2 V range and wire length do not enter.
+
+**Also remember:** volts per mm $= 1.18/600 = 1.97$ mV/mm.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell...'), stem_md = 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell is seen to obtain balance at 680 mm. The emf of the test cell is
+', solution_md = '**Idea:** At balance, emf ∝ balancing length.
+
+**Steps:** $E = 1.18\times\dfrac{680}{600} = 1.18\times1.133 = $ **1.34 V**.
+
+**Trap:** The 2 V range and wire length do not enter.
+
+**Also remember:** volts per mm $= 1.18/600 = 1.97$ mV/mm.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '68', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24', '68');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.00 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.34 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.70 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-dc-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A Wheatstone bridge is balanced with all the four resistances equal to 1 kΩ each. The bridge supply voltage is 100 V. The value of one of the resistances is...', 'A Wheatstone bridge is balanced with all the four resistances equal to 1 kΩ each. The bridge supply voltage is 100 V. The value of one of the resistances is changed to 1010 Ω. The output voltage is measured with a voltage-measuring device of infinite resistance. The bridge sensitivity is
+', '**Idea:** For an equal-arm bridge, $\Delta V \approx \dfrac{E}{4}\dfrac{\Delta R}{R}$.
+
+**Steps:** $\Delta V = \dfrac{100}{4}\times\dfrac{10}{1000} = 0.25$ V for 10 Ω → **25 mV/Ω**.
+
+**Trap:** Dividing by $2R$ instead of $4R$ gives 50 mV/Ω.
+
+**Also remember:** exact: $100\left(\frac{1010}{2010} - \frac12\right) = 0.249$ V.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Wheatstone bridge is balanced with all the four resistances equal to 1 kΩ each. The bridge supply voltage is 100 V. The value of one of the resistances is...'), stem_md = 'A Wheatstone bridge is balanced with all the four resistances equal to 1 kΩ each. The bridge supply voltage is 100 V. The value of one of the resistances is changed to 1010 Ω. The output voltage is measured with a voltage-measuring device of infinite resistance. The bridge sensitivity is
+', solution_md = '**Idea:** For an equal-arm bridge, $\Delta V \approx \dfrac{E}{4}\dfrac{\Delta R}{R}$.
+
+**Steps:** $\Delta V = \dfrac{100}{4}\times\dfrac{10}{1000} = 0.25$ V for 10 Ω → **25 mV/Ω**.
+
+**Trap:** Dividing by $2R$ instead of $4R$ gives 50 mV/Ω.
+
+**Also remember:** exact: $100\left(\frac{1010}{2010} - \frac12\right) = 0.249$ V.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V/Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5 mV/Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25 mV/Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-dc-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following does not employ a null method of measurement?', 'Which one of the following does not employ a null method of measurement?
+', '**Idea:** Null methods adjust until a detector reads zero.
+
+**Steps:** Potentiometers and bridges are null methods; the **Megger** is a direct-reading (deflection) ohmmeter.
+
+**Trap:** The Megger measures resistance too, but by deflection.
+
+**Also remember:** null methods are more accurate because the detector only has to show zero.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following does not employ a null method of measurement?'), stem_md = 'Which one of the following does not employ a null method of measurement?
+', solution_md = '**Idea:** Null methods adjust until a detector reads zero.
+
+**Steps:** Potentiometers and bridges are null methods; the **Megger** is a direct-reading (deflection) ohmmeter.
+
+**Trap:** The Megger measures resistance too, but by deflection.
+
+**Also remember:** null methods are more accurate because the detector only has to show zero.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'AC potentiometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Megger', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'DC potentiometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Kelvin double bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';

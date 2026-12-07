@@ -49,6 +49,11 @@ chapters:
                     lorentz-force-on-moving-charge-331, mutual-inductance-loop-and-wire-328]
 
   - slug: time-varying-fields
+    dir: 04-time-varying-fields
+    topics:
+      - {slug: ef4-faraday, name: "Faraday's law and induced emf", note: 01-faraday.md}
+      - {slug: ef4-maxwell, name: "Displacement current and Maxwell's equations", note: 02-maxwell.md}
+      - {slug: ef4-waves, name: "Electromagnetic waves and skin effect", note: 03-waves.md}
     name: Time-varying fields and Maxwell's equations
     sort: 4
     description: Faraday's law and induced emf, displacement current, Maxwell's equations in point and integral form, continuity equation.

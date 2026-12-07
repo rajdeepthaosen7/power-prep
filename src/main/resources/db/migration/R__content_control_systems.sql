@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
@@ -28,8 +29,10 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
@@ -59,8 +62,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Time-domain specifications', 'ct2-specs', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Steady-state error', 'ct2-steady-state-error', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('first-order-system-time-constant-80', 'second-order-system-damping-overshoot-79', 'steady-state-error-196', 'steady-state-error-error-constants-312', 'transfer-function-basics-type-order-81', 'dominant-pole-approximation-357', 'feedback-tacho-derivative-feedback-233');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('routh-hurwitz-stability-119', 'stability-pole-zero-cancellation-173', 'all-pass-system-poles-and-zeros-275');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('root-locus-77');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), 'Stability and pole locations', 'ct3-stability', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), 'The Routh array and its special cases', 'ct3-routh', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('routh-hurwitz-stability-119', 'stability-pole-zero-cancellation-173', 'all-pass-system-poles-and-zeros-275');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), 'The root locus: angle and magnitude conditions', 'ct4-concept', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), 'Rules for sketching the root locus', 'ct4-rules', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('root-locus-77');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('frequency-response-sinusoidal-steady-state-121', 'bode-plot-slopes-margins-78', 'polar-nyquist-plot-184', 'nyquist-plot-280', 'nyquist-plot-stability-316', 'nyquist-criterion-340');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('lead-lag-compensators-83', 'p-pi-pd-pid-controllers-84');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('state-space-82', 'discrete-time-system-stability-185', 'stability-of-discrete-time-system-286');
@@ -1499,6 +1506,380 @@ Steady state is about $t \to \infty$. A **pulse** (a step that switches off afte
 ```watchout
 - The error-constant formulas need the **open-loop** $G(s)$ of a **unity** feedback system.
 - Check stability first; an unstable system has no steady state.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct3-stability'), 1, 'Stability and pole locations', '## What stability means
+
+```definition
+- **BIBO stability:** every **bounded input** gives a **bounded output**.
+- For an LTI system this holds exactly when **all poles of the closed-loop transfer function lie in the left half of the $s$-plane** (negative real parts).
+```
+
+Why: each pole $p$ adds a term $e^{pt}$ to the response (Time response, topic 1). If its real part is negative the term dies; if positive it grows without limit.
+
+```formula
+| Pole location | Term | System |
+|---|---|---|
+| All in left half | all die out | **stable** |
+| Any in right half | grows | **unstable** |
+| Simple poles on $j\omega$ axis (none in RHP) | constant or steady oscillation | **marginally stable** (not BIBO stable) |
+| Repeated poles on $j\omega$ axis | $t\sin\omega t$, grows | unstable |
+```
+
+```remember
+- Stability depends only on the **closed-loop poles** (roots of the characteristic equation $1 + G(s)H(s) = 0$), not on zeros or inputs.
+- A marginally stable system oscillates for ever at the frequency of its $j\omega$-axis poles.
+```
+
+## Hidden instability: pole–zero cancellation
+
+If an unstable pole is "cancelled" by a zero in a cascade (say $\dfrac{1}{s - 1}$ followed by $(s - 1)$), the overall transfer function looks stable, but the internal signal still grows. Any small mismatch, noise or second input entering between the blocks shows the instability. **Never cancel a right-half-plane pole with a zero.**
+
+## A quick necessary test
+
+```remember
+For the characteristic polynomial $a_0s^n + a_1s^{n-1} + \cdots + a_n$ to have all roots in the left half, it is **necessary** that
+- **no coefficient is missing** (zero), and
+- **all coefficients have the same sign**.
+If either fails, the system is **not stable** at once. If both hold, we still need the Routh test (topic 2) for order 3 and above.
+```
+
+```example Missing term
+:::given
+$3s^4 + 10s^3 + 5s^2 + 2 = 0$.
+:::find
+Stable?
+:::step Coefficient of $s$
+missing
+:::answer
+Not stable (in fact unstable: Routh shows two sign changes).
+```
+
+```example Second order
+:::given
+$s^2 + 4s + K = 0$.
+:::find
+Range of K for stability.
+:::step For order 2, all coefficients positive is enough
+$K > 0$
+:::answer
+$K > 0$.
+```
+
+## Quick revision
+
+```remember
+- Stable ⇔ all closed-loop poles in the left half plane.
+- Marginal: simple poles on the $j\omega$ axis.
+- Necessary: no missing terms, no sign changes in the coefficients.
+- Do not cancel unstable poles.
+```
+
+```watchout
+- Positive coefficients guarantee stability only for first- and second-order polynomials.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct3-routh'), 1, 'The Routh array and its special cases', '## The Routh array
+
+The Routh–Hurwitz criterion tells **how many** roots are in the right half plane without solving the polynomial.
+
+For $a_0s^n + a_1s^{n-1} + a_2s^{n-2} + \cdots$:
+
+1. Row $s^n$: $a_0, a_2, a_4, \dots$ (every other coefficient starting with the first).
+2. Row $s^{n-1}$: $a_1, a_3, a_5, \dots$
+3. Each new element uses the two rows above it:
+$$b_1 = \frac{a_1a_2 - a_0a_3}{a_1}, \quad b_2 = \frac{a_1a_4 - a_0a_5}{a_1}, \dots$$
+4. Continue down to row $s^0$.
+
+```definition
+**Routh''s criterion:** the number of roots in the right half plane = the number of **sign changes** in the **first column**. The system is stable if and only if the first column has **no sign change** (all elements of the same sign).
+```
+
+## The cubic shortcut
+
+For $s^3 + a s^2 + b s + c$ (with all of $a, b, c > 0$):
+
+```formula
+$$\text{Stable} \iff ab > c, \qquad \text{marginal when } ab = c, \text{ oscillating at } \omega = \sqrt b$$
+```
+
+```example Range of K
+:::given
+$s^3 + 3s^2 + 2s + K = 0$.
+:::find
+Range of $K$ for stability.
+:::step Cubic rule $ab > c$
+$3\times2 > K$
+:::step And $K > 0$
+$0 < K < 6$
+:::answer
+$0 < K < 6$.
+```
+
+```example From an open-loop transfer function
+:::given
+$GH = \dfrac{K}{s(s + 2)(s + 4)}$.
+:::find
+$K$ at which it just becomes unstable, and the frequency.
+:::step Characteristic: $s(s+2)(s+4) + K$
+$s^3 + 6s^2 + 8s + K$
+:::step Marginal: $6\times8 = K$
+$K = 48$
+:::step $\omega = \sqrt8$
+$2.83$ rad/s
+:::answer
+$K = 48$, oscillation at 2.83 rad/s.
+```
+
+```example Coefficients depending on K
+:::given
+$s^3 + Ks^2 + (K + 2)s + 3 = 0$.
+:::find
+Condition for stability.
+:::step $K(K + 2) > 3$
+$K^2 + 2K - 3 > 0$
+:::step Factor
+$(K + 3)(K - 1) > 0$
+:::step With $K > 0$
+$K > 1$
+:::answer
+$K > 1$.
+```
+
+## A fourth-order example
+
+```example Full Routh array
+:::given
+$s^4 + 3s^3 + 3s^2 + s + k = 0$.
+:::find
+Range of $k$.
+:::step Row $s^4$
+1, 3, $k$
+:::step Row $s^3$
+3, 1
+:::step Row $s^2$: $\dfrac{3\cdot3 - 1\cdot1}{3}$, then $k$
+$\dfrac83$, $k$
+:::step Row $s^1$: $\dfrac{\frac83\cdot1 - 3k}{\frac83}$
+$1 - \dfrac{9k}{8}$
+:::step Row $s^0$
+$k$
+:::step First column positive
+$1 - \dfrac{9k}{8} > 0$ and $k > 0$
+:::answer
+$0 < k < \dfrac89$.
+```
+
+## Special case 1: a zero in the first column
+
+If a first-column element is zero but the rest of its row is not, replace the zero by a small positive $\varepsilon$, continue, and let $\varepsilon \to 0$ when counting sign changes.
+
+## Special case 2: a whole row of zeros
+
+A complete row of zeros means the polynomial has a factor whose roots are placed **symmetrically about the origin**: pairs $\pm j\omega$ (most common), real pairs $\pm\sigma$, or quadruplets.
+
+1. Form the **auxiliary polynomial** $A(s)$ from the row just above the zero row.
+2. Replace the zero row by the coefficients of $dA/ds$ and continue.
+3. The roots of $A(s) = 0$ are the symmetric roots (for marginal stability, the $j\omega$-axis roots and hence the oscillation frequency).
+
+```example Oscillation frequency and gain
+:::given
+Unity feedback, $G(s) = \dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$; the system oscillates at 2 rad/s.
+:::find
+$K$ and $a$.
+:::step Characteristic: $s^3 + as^2 + (2 + K)s + (1 + K)$
+cubic
+:::step Oscillation frequency $\omega^2 = 2 + K = 4$
+$K = 2$
+:::step Marginal: $a(2 + K) = 1 + K$ → $4a = 3$
+$a = 0.75$
+:::answer
+$K = 2$, $a = 0.75$.
+```
+
+## Quick revision
+
+```remember
+- First column sign changes = number of RHP roots.
+- Cubic $s^3 + as^2 + bs + c$: stable iff $ab > c$; marginal frequency $\sqrt b$.
+- Zero in first column → $\varepsilon$. Zero row → auxiliary polynomial (symmetric roots, usually $\pm j\omega$).
+```
+
+```watchout
+- Use the cubic shortcut only for cubics; quartics need the full array.
+- Divide by the first element of the row above, not by the element you are computing.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct4-concept'), 1, 'The root locus: angle and magnitude conditions', '## What the root locus shows
+
+The closed-loop poles decide everything (stability, damping, speed). They depend on the loop gain $K$. The **root locus** is the path traced by the closed-loop poles in the $s$-plane as $K$ goes from 0 to ∞.
+
+For the loop $G(s)H(s) = K\dfrac{N(s)}{D(s)}$, the closed-loop poles satisfy
+
+$$1 + KG_0(s) = 0 \quad\Leftrightarrow\quad D(s) + KN(s) = 0$$
+
+## Magnitude and angle conditions
+
+Rewrite as $KG_0(s) = -1$. A complex number equals −1 when its magnitude is 1 and its angle is 180°:
+
+```formula
+$$\textbf{Angle condition:}\quad \angle G_0(s) = \pm180^\circ(2q + 1), \quad q = 0, 1, 2, \dots$$
+$$\textbf{Magnitude condition:}\quad K = \frac{1}{|G_0(s)|} = \frac{\prod\text{(distances from poles)}}{\prod\text{(distances from zeros)}}$$
+```
+
+- The **angle condition** decides **whether a point is on the locus**.
+- The **magnitude condition** gives the **value of $K$** at that point.
+
+```example Is a point on the locus?
+:::given
+$G_0 = \dfrac{1}{s(s + 4)}$. Test $s = -2 + j2$.
+:::find
+On the locus? K there?
+:::step Angle from pole at 0: point is up-left
+$180^\circ - 45^\circ = 135^\circ$
+:::step Angle from pole at −4: point is up-right
+$45^\circ$
+:::step $\angle G_0 = -(135^\circ + 45^\circ)$
+$-180^\circ$ ✓ on the locus
+:::step Distances: $|s| = 2\sqrt2$, $|s + 4| = 2\sqrt2$
+product $= 8$
+:::answer
+Yes; $K = 8$ there (closed loop $s^2 + 4s + 8$ has roots $-2 \pm j2$ ✓).
+```
+
+## Where the locus starts and ends
+
+```remember
+- **Starts** ($K = 0$) at the **open-loop poles**.
+- **Ends** ($K \to \infty$) at the **open-loop zeros**; branches without a finite zero go to infinity along asymptotes.
+- Number of branches = number of open-loop poles (= order of the closed loop).
+- The locus is **symmetric about the real axis** (complex roots come in conjugate pairs).
+```
+
+## Quick revision
+
+```remember
+- Root locus = closed-loop poles as K: 0 → ∞.
+- Angle condition: odd multiple of 180° → point on locus. Magnitude condition → K.
+- From poles to zeros (or infinity); symmetric about real axis.
+```
+
+```watchout
+- Angles from zeros are **added**, from poles **subtracted**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct4-rules'), 1, 'Rules for sketching the root locus', '## Rules for sketching (K > 0)
+
+Let $P$ = number of open-loop poles, $Z$ = number of finite zeros.
+
+```formula
+| Rule | What it gives |
+|---|---|
+| 1. Real-axis segments | a point on the real axis is on the locus if the number of real poles + zeros **to its right** is **odd** |
+| 2. Asymptotes | $P - Z$ branches go to infinity, at angles $\dfrac{(2q + 1)180^\circ}{P - Z}$ |
+| 3. Centroid | asymptotes meet at $\sigma = \dfrac{\sum\text{poles} - \sum\text{zeros}}{P - Z}$ |
+| 4. Breakaway / break-in | where $\dfrac{dK}{ds} = 0$ (with $K = -1/G_0(s)$) and the point lies on a real-axis segment |
+| 5. $j\omega$ crossing | from the Routh array: the marginal $K$ and $\omega$ |
+| 6. Angle of departure (from a complex pole) | $180^\circ - \sum\angle(\text{other poles}) + \sum\angle(\text{zeros})$ |
+```
+
+## Real-axis segments
+
+```example Which points are on the locus?
+:::given
+$G = \dfrac{Ks(s + 2)}{(s + 5)(s + 7)}$; test $-1, -4, -6, -10$.
+:::find
+Points on the locus.
+:::step −1: to its right, zero at 0 → 1
+odd → on
+:::step −4: zeros 0, −2 → 2
+even → off
+:::step −6: zeros 0, −2 and pole −5 → 3
+odd → on
+:::step −10: all four → 4
+even → off
+:::answer
+−1 and −6.
+```
+
+## Asymptotes
+
+```example Third-order type-1 system
+:::given
+$G = \dfrac{K}{s(s + 3)(s + 4)}$.
+:::find
+Asymptotes and $j\omega$ crossing.
+:::step $P - Z = 3$; angles
+$60^\circ, 180^\circ, 300^\circ$
+:::step Centroid $(0 - 3 - 4)/3$
+$-7/3$
+:::step Characteristic $s^3 + 7s^2 + 12s + K$; marginal $K = 7\times12$
+$K = 84$
+:::step Frequency $\sqrt{12}$
+$\pm j3.46$
+:::answer
+Asymptotes at ±60° and 180° from −2.33; the locus crosses the $j\omega$ axis at $\pm j\sqrt{12}$ when $K = 84$.
+```
+
+## Breakaway and break-in points
+
+Where two branches meet on the real axis and leave it (breakaway), or arrive and join it (break-in), $K$ is at a local maximum or minimum along the axis, so $dK/ds = 0$.
+
+```example Two simple poles
+:::given
+$G = \dfrac{K}{s(s + 6)}$.
+:::find
+Breakaway point.
+:::step $K = -s(s + 6) = -s^2 - 6s$; differentiate
+$\dfrac{dK}{ds} = -2s - 6 = 0$
+:::step Solve
+$s = -3$
+:::answer
+−3, midway between the two poles.
+```
+
+```example Double pole
+:::given
+$G = \dfrac{K}{s(s + 6)^2}$.
+:::find
+Breakaway between 0 and −6.
+:::step $K = -s(s + 6)^2$; derivative $(s + 6)^2 + 2s(s + 6)$
+$(s + 6)(3s + 6) = 0$
+:::step Roots
+$s = -6$ or $s = -2$
+:::answer
+$s = -2$ (the −6 is the double pole itself).
+```
+
+```example Break-in with a zero
+:::given
+$s^2 + 2s + 5 + 6Ks = 0$, i.e. $G = \dfrac{6Ks}{s^2 + 2s + 5}$.
+:::find
+Where the locus enters the real axis.
+:::step $K = -\dfrac{s^2 + 2s + 5}{6s}$; $dK/ds = 0$
+$s^2 - 5 = 0$
+:::step On the locus (left of the zero at 0)
+$s = -\sqrt5$
+:::answer
+$s = -\sqrt5$. The complex branches move on a circle of radius $\sqrt5$ round the zero and meet the axis there.
+```
+
+```remember
+- Adding a **pole** pulls the locus to the **right** (less stable).
+- Adding a **zero** (on the left) pulls the locus to the **left** (more stable) — the idea behind PD and lead compensation.
+```
+
+## Quick revision
+
+```remember
+- Real axis: odd count to the right.
+- Asymptote angles $(2q+1)180^\circ/(P - Z)$; centroid $(\Sigma p - \Sigma z)/(P - Z)$.
+- Breakaway: $dK/ds = 0$.
+- $j\omega$ crossing from Routh.
+```
+
+```watchout
+- Count only **real** poles and zeros for the real-axis rule (complex pairs cancel out).
+- A $dK/ds = 0$ root is valid only if it lies on the locus.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -6193,6 +6574,472 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-56';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '56')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is', 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
+', '**Idea:** Cubic $s^3 + a s^2 + b s + c$: stable iff all positive and $ab > c$.
+
+**Steps:** $3\times2 = 6 > K$ and $K > 0$: **$0 < K < 6$**.
+
+**Trap:** Forgetting $K > 0$.
+
+**Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-56', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is'), stem_md = 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
+', solution_md = '**Idea:** Cubic $s^3 + a s^2 + b s + c$: stable iff all positive and $ab > c$.
+
+**Steps:** $3\times2 = 6 > K$ and $K > 0$: **$0 < K < 6$**.
+
+**Trap:** Forgetting $K > 0$.
+
+**Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '56', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0 < K < 6$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0 < K < 16$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$6 < K < 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$6 < K < 16$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-49';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '49')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for', 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
+', '**Idea:** Characteristic equation $s^3 + 6s^2 + 6s + K = 0$.
+
+**Steps:** Stable for $6\times6 > K$, i.e. $0 < K < 36$. Unstable for **$K > 36$** (at 36 it oscillates).
+
+**Trap:** $K = 36$ is marginal, not unstable in the usual sense.
+
+**Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-49', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for'), stem_md = 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
+', solution_md = '**Idea:** Characteristic equation $s^3 + 6s^2 + 6s + K = 0$.
+
+**Steps:** Stable for $6\times6 > K$, i.e. $0 < K < 36$. Unstable for **$K > 36$** (at 36 it oscillates).
+
+**Trap:** $K = 36$ is marginal, not unstable in the usual sense.
+
+**Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0 < K < 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K > 36$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K < 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is', 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
+', '**Idea:** $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+
+**Steps:** Marginal when $6\times8 = K$: **$K = 48$**; then $\omega = \sqrt8$ rad/s.
+
+**Trap:** 8 is just the coefficient of $s$.
+
+**Also remember:** gain margin at $K$ = 48/K.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is'), stem_md = 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
+', solution_md = '**Idea:** $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+
+**Steps:** Marginal when $6\times8 = K$: **$K = 48$**; then $\omega = \sqrt8$ rad/s.
+
+**Trap:** 8 is just the coefficient of $s$.
+
+**Also remember:** gain margin at $K$ = 48/K.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '48', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '96', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
+', '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+
+**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+
+**Trap:** Solving the equality and picking the wrong side.
+
+**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...'), stem_md = 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
+', solution_md = '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+
+**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+
+**Trap:** Solving the equality and picking the wrong side.
+
+**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0 < K < 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.5 < K < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 < K < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K > 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if', 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if
+', '**Idea:** Routh array.
+
+**Steps:** Rows: $s^4$: 1, 3, $k$; $s^3$: 3, 1; $s^2$: $\frac{9 - 1}{3} = \frac83$, $k$; $s^1$: $\dfrac{\frac83\cdot1 - 3k}{8/3} = 1 - \dfrac{9k}{8}$; $s^0$: $k$. Need $1 - 9k/8 > 0$ and $k > 0$: **$0 < k < 8/9$**.
+
+**Trap:** Using the cubic shortcut on a quartic.
+
+**Also remember:** at $k = 8/9$ the auxiliary equation $\frac83s^2 + \frac89 = 0$ gives $s = \pm j/\sqrt3$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if'), stem_md = 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if
+', solution_md = '**Idea:** Routh array.
+
+**Steps:** Rows: $s^4$: 1, 3, $k$; $s^3$: 3, 1; $s^2$: $\frac{9 - 1}{3} = \frac83$, $k$; $s^1$: $\dfrac{\frac83\cdot1 - 3k}{8/3} = 1 - \dfrac{9k}{8}$; $s^0$: $k$. Need $1 - 9k/8 > 0$ and $k > 0$: **$0 < k < 8/9$**.
+
+**Trap:** Using the cubic shortcut on a quartic.
+
+**Also remember:** at $k = 8/9$ the auxiliary equation $\frac83s^2 + \frac89 = 0$ gives $s = \pm j/\sqrt3$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0 < k < \dfrac89$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$k > 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 < k < 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$k > \dfrac89$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
+', '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+
+**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+
+**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+
+**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...'), stem_md = 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
+', solution_md = '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+
+**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+
+**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+
+**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'only one root at the origin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'imaginary roots', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only positive real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only negative real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is', 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is
+', '**Idea:** Necessary condition: every coefficient present and of the same sign.
+
+**Steps:** The $s^1$ term is **missing**, so not all roots can be in the left half: **unstable** (a Routh array would show 2 sign changes).
+
+**Trap:** All present coefficients are positive, but that is not enough.
+
+**Also remember:** a missing term or a sign change is enough to say "not stable" without the array.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is'), stem_md = 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is
+', solution_md = '**Idea:** Necessary condition: every coefficient present and of the same sign.
+
+**Steps:** The $s^1$ term is **missing**, so not all roots can be in the left half: **unstable** (a Routh array would show 2 sign changes).
+
+**Trap:** All present coefficients are positive, but that is not enough.
+
+**Also remember:** a missing term or a sign change is enough to say "not stable" without the array.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'unstable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'marginally stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'conditionally stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-57';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '57')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when', 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
+', '**Idea:** Closed loop: $s^3 + as^2 + (2 + K)s + (1 + K) = 0$. Sustained oscillation: the $s^1$ row is zero and $\omega^2 = (2 + K)$ from the $s^3$ and $s^1$ coefficients.
+
+**Steps:** $\omega = 2$ → $2 + K = 4$ → $K = 2$. Zero row: $a(2 + K) = 1 + K$ → $4a = 3$ → $a = 0.75$. **K = 2, a = 0.75.**
+
+**Trap:** Using the open-loop denominator alone.
+
+**Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
+
+**Asked before (APSC):** GATE 2008 (same question)
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-57', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when'), stem_md = 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
+', solution_md = '**Idea:** Closed loop: $s^3 + as^2 + (2 + K)s + (1 + K) = 0$. Sustained oscillation: the $s^1$ row is zero and $\omega^2 = (2 + K)$ from the $s^3$ and $s^1$ coefficients.
+
+**Steps:** $\omega = 2$ → $2 + K = 4$ → $K = 2$. Zero row: $a(2 + K) = 1 + K$ → $4a = 3$ → $a = 0.75$. **K = 2, a = 0.75.**
+
+**Trap:** Using the open-loop denominator alone.
+
+**Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
+
+**Asked before (APSC):** GATE 2008 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '57', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$K = 2$ and $a = 0.75$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K = 3$ and $a = 0.75$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K = 4$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 2$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at', 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
+', '**Idea:** Crossing = marginal stability from Routh.
+
+**Steps:** $s^3 + 7s^2 + 12s + K$: marginal at $K = 84$; $\omega^2 = 12$ → **$\pm j\sqrt{12}$**.
+
+**Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
+
+**Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at'), stem_md = 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
+', solution_md = '**Idea:** Crossing = marginal stability from Routh.
+
+**Steps:** $s^3 + 7s^2 + 12s + K$: marginal at $K = 84$; $\omega^2 = 12$ → **$\pm j\sqrt{12}$**.
+
+**Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
+
+**Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 and $j\sqrt{12}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0 and $-j\sqrt{12}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$j\sqrt{12}$ and $-j\sqrt{12}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$j12$ and $-j12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-87';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '87')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is', 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
+', '**Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
+
+**Steps:** $\dfrac{d}{ds}[s(s + 6)^2] = (s + 6)^2 + 2s(s + 6) = (s + 6)(3s + 6) = 0$ → $s = -2$ (or $-6$, the double pole). The breakaway between 0 and −6 is **$s = -2$**.
+
+**Trap:** $-3$ (the midpoint) is right only for two simple poles.
+
+**Also remember:** a breakaway point must lie on a real-axis part of the locus.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-87', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is'), stem_md = 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
+', solution_md = '**Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
+
+**Steps:** $\dfrac{d}{ds}[s(s + 6)^2] = (s + 6)^2 + 2s(s + 6) = (s + 6)(3s + 6) = 0$ → $s = -2$ (or $-6$, the double pole). The breakaway between 0 and −6 is **$s = -2$**.
+
+**Trap:** $-3$ (the midpoint) is right only for two simple poles.
+
+**Also remember:** a breakaway point must lie on a real-axis part of the locus.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '87', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-58';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '58')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
+', '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+
+**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+
+**Trap:** $+\sqrt5$ is not on the locus.
+
+**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-58', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at'), stem_md = 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
+', solution_md = '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+
+**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+
+**Trap:** $+\sqrt5$ is not on the locus.
+
+**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$s = -1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$s = -\sqrt5$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$s = -5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s = \sqrt5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ct-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 52, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1992-2024, ESE 2021-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ct-ch1-mock-pyq');

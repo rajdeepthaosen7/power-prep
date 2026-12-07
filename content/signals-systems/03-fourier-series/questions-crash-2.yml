@@ -1,0 +1,159 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-3
+  topic: sg3-symmetry
+  sources:
+  - code: AEGCL-2023
+    q: '3'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
+  options:
+  - label: A
+    md: P and S
+    correct: true
+  - label: B
+    md: P and R
+  - label: C
+    md: Q and S
+  - label: D
+    md: Q and R
+  solution: |
+    **Idea:** cos is even, sin is odd; an even function is built only from even pieces.
+
+    **Steps:** Even → $a_0$ and cosines (P). Odd → sines only (S). **P and S.**
+
+    **Trap:** Mixing up which basic function is even.
+
+    **Also remember:** half-wave symmetry → only odd harmonics.
+- key: apdcl-2023-63
+  topic: sg3-symmetry
+  sources:
+  - code: APDCL-2023
+    q: '63'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The trigonometric Fourier series of an even function of time does not have
+  options:
+  - label: A
+    md: d.c. term
+  - label: B
+    md: cosine term
+  - label: C
+    md: sine term
+    correct: true
+  - label: D
+    md: odd harmonic term
+  solution: |
+    **Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
+
+    **Steps:** All $b_n = 0$: no **sine terms**.
+
+    **Trap:** An even function can have a DC term and odd harmonics.
+
+    **Also remember:** odd function → $a_0 = a_n = 0$.
+
+    **Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
+- key: gate-2010-3
+  topic: sg3-periodicity
+  sources:
+  - code: GATE-2010
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is
+  options:
+  - label: A
+    md: $0.4\pi$ s
+  - label: B
+    md: $0.8\pi$ s
+  - label: C
+    md: 1.25 s
+  - label: D
+    md: 2.5 s
+    correct: true
+  solution: |
+    **Idea:** $T = 2\pi/\omega$.
+
+    **Steps:** $\omega = 0.8\pi$; $T = 2\pi/(0.8\pi) = $ **2.5 s**.
+
+    **Trap:** 1.25 s uses $\pi/\omega$.
+
+    **Also remember:** a phase shift does not change the period.
+- key: gate-2013-17
+  topic: sg3-periodicity
+  sources:
+  - code: GATE-2013
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is
+  options:
+  - label: A
+    md: '100'
+    correct: true
+  - label: B
+    md: '300'
+  - label: C
+    md: '500'
+  - label: D
+    md: '1500'
+  solution: |
+    **Idea:** The fundamental is the HCF (GCD) of the component frequencies.
+
+    **Steps:** GCD(100, 300, 500) = **100 rad/s**; the others are its 3rd and 5th harmonics.
+
+    **Trap:** 1500 is the LCM.
+
+    **Also remember:** fundamental period $= 2\pi/100$ s.
+- key: gate-2014-s1-10
+  topic: sg3-series
+  sources:
+  - code: GATE-2014
+    q: S1-Q10
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a periodic square wave, which one of the following statements is TRUE?
+  options:
+  - label: A
+    md: The Fourier series coefficients do not exist.
+  - label: B
+    md: The Fourier series coefficients exist but the reconstruction converges at no point.
+  - label: C
+    md: The Fourier series coefficients exist and the reconstruction converges at most points.
+    correct: true
+  - label: D
+    md: The Fourier series coefficients exist and the reconstruction converges at every point.
+  solution: |
+    **Idea:** Dirichlet conditions: a square wave is absolutely integrable with finite discontinuities, so its coefficients exist.
+
+    **Steps:** The series converges to $x(t)$ wherever $x$ is continuous, and to the **average of the left and right values** at the jumps. So it converges at **most points**, not at the jumps.
+
+    **Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
+
+    **Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.

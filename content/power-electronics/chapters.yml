@@ -47,12 +47,20 @@ chapters:
                     input-power-factor-with-harmonics-distortion-factor-339, dual-converter-four-quadrant-20]
 
   - slug: dc-dc-converters
+    dir: 04-dc-dc-converters
+    topics:
+      - {slug: pe4-buck-boost, name: "Buck, boost and buck-boost choppers", note: 01-buck-boost.md}
+      - {slug: pe4-commutation, name: "Chopper loads and thyristor commutation", note: 02-current-commutation.md}
     name: DC-DC converters (choppers)
     sort: 4
     description: Buck, boost and buck-boost converters, chopper classes, thyristor choppers and their commutation.
     legacy_topics: [dc-dc-choppers-buck-boost-19]
 
   - slug: inverters
+    dir: 05-inverters
+    topics:
+      - {slug: pe5-single-phase, name: "Single-phase inverters and pulse-width control", note: 01-single-phase.md}
+      - {slug: pe5-three-phase, name: "Three-phase inverters", note: 02-three-phase.md}
     name: Inverters
     sort: 5
     description: Single-phase and three-phase voltage source inverters, square wave and PWM, harmonics, current source inverters.

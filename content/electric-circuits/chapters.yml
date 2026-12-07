@@ -63,6 +63,12 @@ chapters:
     legacy_topics: [superposition-164, thevenin-norton-36, maximum-power-transfer-40, dependent-sources-impedance-237]
 
   - slug: transients
+    dir: 05-transients
+    topics:
+      - {slug: ec5-initial-final, name: "Switching: initial and final conditions", note: 01-initial-final.md}
+      - {slug: ec5-first-order, name: "First-order RC and RL circuits", note: 02-first-order.md}
+      - {slug: ec5-second-order, name: "Second-order RLC transients", note: 03-second-order.md}
+      - {slug: ec5-sinusoidal, name: "Switching an AC source: the DC offset", note: 04-sinusoidal-switching.md}
     name: Transient response
     sort: 5
     description: Switching in RC, RL and RLC circuits, DC and AC sources, initial conditions, state equations.

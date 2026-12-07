@@ -46,7 +46,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'Boolean algebra', 'ad1-boolean-algebra', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'Karnaugh maps', 'ad1-k-maps', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'Chapter 1 at a glance', 'ad1-chapter-summary', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('combinational-logic-adders-13', 'combinational-logic-comparator-127', 'combinational-logic-decoder-211', 'multiplexer-14');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Adders and subtractors', 'ad2-adders', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Multiplexers, demultiplexers and decoders', 'ad2-mux', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Comparators and parity', 'ad2-comparator', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('combinational-logic-adders-13', 'combinational-logic-comparator-127', 'combinational-logic-decoder-211', 'multiplexer-14');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
@@ -435,6 +438,228 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - In a POS from a K-map, a variable that is 1 over a group of zeros appears **barred**.
 - Don''t cares are optional: use them only to make groups bigger.
 - A number of the form $1xxx$ in 2''s complement is negative.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders'), 1, 'Adders and subtractors', '## Combinational vs sequential
+
+```definition
+- A **combinational circuit**: the outputs depend **only on the present inputs** (no memory). Built from gates. Examples: adders, multiplexers, decoders, comparators.
+- A **sequential circuit**: outputs depend on present inputs **and past history** (it has memory: flip-flops). Next chapter.
+```
+
+## Half adder
+
+Adds two bits A and B.
+
+```formula
+| A | B | Sum S | Carry C |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+$$S = A\oplus B, \qquad C = AB$$
+One XOR gate + one AND gate.
+```
+
+## Full adder
+
+Adds three bits: A, B and a carry-in $C_{in}$ from the previous stage.
+
+```formula
+$$S = A\oplus B\oplus C_{in}, \qquad C_{out} = AB + C_{in}(A\oplus B) = AB + BC_{in} + AC_{in}$$
+```
+
+```remember
+- A full adder = **two half adders + one OR gate**.
+- $S = 1$ when an **odd** number of inputs are 1; $C_{out} = 1$ when **two or more** inputs are 1 (majority function).
+- An $n$-bit **ripple-carry adder** chains $n$ full adders; the carry ripples through, so its delay grows with $n$. A **carry look-ahead** adder computes carries in parallel to be faster.
+```
+
+```example Full adder outputs
+:::given
+$A = 1$, $B = 1$, $C_{in} = 1$.
+:::find
+S and $C_{out}$.
+:::step Count of 1s
+3 (odd) → $S = 1$
+:::step Two or more 1s
+$C_{out} = 1$
+:::answer
+$S = 1$, $C_{out} = 1$ (1 + 1 + 1 = 11 in binary).
+```
+
+## Subtractors
+
+```formula
+Half subtractor ($A - B$): Difference $D = A\oplus B$, Borrow $B_o = \bar AB$.
+Full subtractor: $D = A\oplus B\oplus B_{in}$, $B_{out} = \bar AB + \bar AB_{in} + BB_{in}$.
+```
+
+In practice subtraction is done with an adder using **2''s complement**: $A - B = A + \bar B + 1$ (invert B, set the carry-in to 1).
+
+## Quick revision
+
+```remember
+- Half adder: $S = A\oplus B$, $C = AB$.
+- Full adder: $S = A\oplus B\oplus C_{in}$; $C_{out}$ = majority; = 2 half adders + OR.
+- Subtract with 2''s complement.
+```
+
+```watchout
+- Half subtractor borrow is $\bar AB$, not $A\bar B$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux'), 1, 'Multiplexers, demultiplexers and decoders', '## The multiplexer (data selector)
+
+```definition
+A **multiplexer (MUX)** has $2^n$ data inputs, $n$ **select lines** and one output. The binary number on the select lines chooses which input reaches the output. Think of it as a rotary switch controlled by bits.
+```
+
+```formula
+4:1 MUX with select lines $S_1$ (MSB), $S_0$:
+$$Y = \bar S_1\bar S_0I_0 + \bar S_1S_0I_1 + S_1\bar S_0I_2 + S_1S_0I_3$$
+Select lines needed: $n = \log_2(\text{number of inputs})$ — 4:1 → 2, 8:1 → 3, 16:1 → 4.
+```
+
+## Building bigger MUXes
+
+```remember
+- With 2:1 MUXes, an $N$:1 MUX needs $N - 1$ of them (a tree): 16:1 → 8 + 4 + 2 + 1 = **15**.
+- Two 16:1 MUXes + one 2:1 MUX (driven by a fifth select bit) = a **32:1** MUX.
+- With 4:1 MUXes, a 16:1 needs 4 + 1 = 5.
+```
+
+## Implementing a function with a MUX
+
+Any Boolean function of $n$ variables can be made with a $2^n$:1 MUX: put the variables on the select lines and the **truth table output** on the data inputs.
+
+```example XOR with a 4:1 MUX
+:::given
+$F = A\oplus B$; $S_1 = A$ (MSB), $S_0 = B$.
+:::find
+$I_3I_2I_1I_0$.
+:::step $AB = 00$ → $F = 0$
+$I_0 = 0$
+:::step $AB = 01$ → 1
+$I_1 = 1$
+:::step $AB = 10$ → 1
+$I_2 = 1$
+:::step $AB = 11$ → 0
+$I_3 = 0$
+:::answer
+$I_3I_2I_1I_0 = 0110$.
+```
+
+```example Another function
+:::given
+$F = X\bar Y + \bar X$; $S_1 = X$, $S_0 = Y$; inputs 0–3 are P, Q, R, S.
+:::find
+PQRS.
+:::step $XY = 00$: $F = 0 + 1$
+$P = 1$
+:::step $XY = 01$: $F = 0 + 1$
+$Q = 1$
+:::step $XY = 10$: $F = 1 + 0$
+$R = 1$
+:::step $XY = 11$: $F = 0 + 0$
+$S = 0$
+:::answer
+PQRS = 1110 (the function is NAND).
+```
+
+A function of $n + 1$ variables can also fit a $2^n$:1 MUX: use $n$ variables as selects, and feed each data input with 0, 1, the last variable, or its complement.
+
+## Demultiplexer
+
+```definition
+A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n$ outputs** chosen by $n$ select lines. A 1:16 DEMUX needs 4 select lines.
+```
+
+## Decoder and encoder
+
+```definition
+- **Decoder** ($n$-to-$2^n$): exactly one of $2^n$ outputs is active for each input code. A 3-to-8 decoder has 3 inputs, 8 outputs. Each output is one **minterm**, so a decoder + OR gate can make any function.
+- A decoder with an enable input works as a DEMUX.
+- **Encoder** ($2^n$-to-$n$): the reverse; gives the binary code of the one active input. A **priority encoder** gives the code of the highest-priority active input when several are active.
+```
+
+## Quick revision
+
+```remember
+- $2^n$:1 MUX ↔ $n$ select lines.
+- $N$:1 from 2:1 MUXes: $N - 1$ needed.
+- Function → MUX: truth table on the data inputs.
+- Decoder outputs are minterms.
+```
+
+```watchout
+- Read the MSB/LSB of the select lines carefully; $I_3$ corresponds to "11".
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator'), 1, 'Comparators and parity', '## Magnitude comparator
+
+```definition
+A **magnitude comparator** compares two binary numbers A and B and gives three outputs: $A > B$, $A = B$, $A < B$.
+```
+
+## One-bit comparator
+
+```formula
+$$(A > B) = A\bar B, \qquad (A < B) = \bar AB, \qquad (A = B) = \overline{A\oplus B} = AB + \bar A\bar B \ \text{(XNOR)}$$
+```
+
+## Two-bit comparator
+
+For $A = A_1A_0$ and $B = B_1B_0$: compare the MSBs first; only if they are equal, compare the LSBs.
+
+```formula
+$$(A > B) = A_1\bar B_1 + (A_1\odot B_1)A_0\bar B_0$$
+$$(A = B) = (A_1\odot B_1)(A_0\odot B_0)$$
+($\odot$ = XNOR)
+```
+
+```example Counting A > B
+:::given
+2-bit A and B (each 0–3).
+:::find
+Number of input combinations with $A > B$.
+:::step Total combinations
+$4\times4 = 16$
+:::step Equal pairs
+4
+:::step The rest split equally between A > B and A < B
+$(16 - 4)/2 = 6$
+:::answer
+6. (Direct count: A=1 → 1, A=2 → 2, A=3 → 3.)
+```
+
+## Comparators in analog-to-digital conversion
+
+An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a high output if $V_+ > V_-$ and a low output otherwise: it turns an analog voltage into **one bit**, so it is a **1-bit quantizer**.
+
+```remember
+- A **flash (parallel) ADC** of $n$ bits uses $2^n - 1$ comparators and a priority encoder: the fastest ADC.
+- 3-bit flash ADC → 7 comparators; 8-bit → 255.
+```
+
+## Parity generator and checker
+
+```remember
+- **Even parity generator**: parity bit $P = A\oplus B\oplus C\oplus\cdots$ (makes the total number of 1s even).
+- A parity checker XORs all received bits: 0 means no (single-bit) error for even parity.
+```
+
+## Quick revision
+
+```remember
+- 1-bit: $A\bar B$, $\bar AB$, XNOR.
+- 2-bit: 16 combinations — 4 equal, 6 greater, 6 less.
+- Analog comparator = 1-bit quantizer; flash ADC uses $2^n - 1$ comparators.
+```
+
+```watchout
+- "A greater than B" for 2 bits is 6, not 10 (10 would be $A \ge B$).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
@@ -3567,6 +3792,301 @@ bit 1
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-k-maps');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-comparator';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '19'), ('APGCL-2023', '80')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output...', 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
+', '**Idea:** Count pairs (A, B) from 0–3 with A > B.
+
+**Steps:** A=1: B=0 (1); A=2: B=0,1 (2); A=3: B=0,1,2 (3). Total **6**.
+
+**Trap:** 10 counts $A \ge B$.
+
+**Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output...'), stem_md = 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
+', solution_md = '**Idea:** Count pairs (A, B) from 0–3 with A > B.
+
+**Steps:** A=1: B=0 (1); A=2: B=0,1 (2); A=3: B=0,1,2 (3). Total **6**.
+
+**Trap:** 10 counts $A \ge B$.
+
+**Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '80', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19', '80');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-comparator');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-mux';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-66';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '66')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is', 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
+', '**Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
+
+**Steps:** $8 + 4 + 2 + 1 = $ **15** (in general $n - 1$ for $n$:1).
+
+**Trap:** 8 is only the first level.
+
+**Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-66', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is'), stem_md = 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
+', solution_md = '**Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
+
+**Steps:** $8 + 4 + 2 + 1 = $ **15** (in general $n - 1$ for $n$:1).
+
+**Trap:** 8 is only the first level.
+
+**Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-mux';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For a design of (16:1) multiplexer, how many select lines will be required?', 'For a design of (16:1) multiplexer, how many select lines will be required?
+', '**Idea:** $n$ select lines choose among $2^n$ inputs.
+
+**Steps:** $2^4 = 16$ → **4** select lines.
+
+**Trap:** 16/4 is not the rule.
+
+**Also remember:** a 1:16 demultiplexer also needs 4 select lines.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a design of (16:1) multiplexer, how many select lines will be required?'), stem_md = 'For a design of (16:1) multiplexer, how many select lines will be required?
+', solution_md = '**Idea:** $n$ select lines choose among $2^n$ inputs.
+
+**Steps:** $2^4 = 16$ → **4** select lines.
+
+**Trap:** 16/4 is not the rule.
+
+**Also remember:** a 1:16 demultiplexer also needs 4 select lines.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-mux';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an', 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an
+', '**Idea:** The 2:1 MUX picks one of the two 16:1 outputs with a fifth select line.
+
+**Steps:** $2\times16 = 32$ inputs, 5 select lines: **32:1**.
+
+**Trap:** 64:1 would need four 16:1 MUXes and a 4:1.
+
+**Also remember:** the extra select line is the MSB.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an'), stem_md = 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an
+', solution_md = '**Idea:** The 2:1 MUX picks one of the two 16:1 outputs with a fifth select line.
+
+**Steps:** $2\times16 = 32$ inputs, 5 select lines: **32:1**.
+
+**Trap:** 64:1 would need four 16:1 MUXes and a 4:1.
+
+**Also remember:** the extra select line is the MSB.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '16:1 multiplexer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '32:1 multiplexer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '64:1 multiplexer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8:1 multiplexer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-mux';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a 4×1 multiplexer with select lines $S1 = A$ (MSB) and $S0 = B$, the output is $F = A \oplus B$. The required inputs $I3I2I1I0$ are', 'In a 4×1 multiplexer with select lines $S_1 = A$ (MSB) and $S_0 = B$, the output is $F = A \oplus B$. The required inputs $I_3I_2I_1I_0$ are
+', '**Idea:** Input $I_k$ is the value of F when $AB = k$ in binary.
+
+**Steps:** $AB = 00 \to 0$ ($I_0$), $01 \to 1$ ($I_1$), $10 \to 1$ ($I_2$), $11 \to 0$ ($I_3$). $I_3I_2I_1I_0 = $ **0110**.
+
+**Trap:** Writing the bits in the order $I_0I_1I_2I_3$.
+
+**Also remember:** any function of $n$ variables fits a $2^n$:1 MUX by putting its truth table on the inputs.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 4×1 multiplexer with select lines $S1 = A$ (MSB) and $S0 = B$, the output is $F = A \oplus B$. The required inputs $I3I2I1I0$ are'), stem_md = 'In a 4×1 multiplexer with select lines $S_1 = A$ (MSB) and $S_0 = B$, the output is $F = A \oplus B$. The required inputs $I_3I_2I_1I_0$ are
+', solution_md = '**Idea:** Input $I_k$ is the value of F when $AB = k$ in binary.
+
+**Steps:** $AB = 00 \to 0$ ($I_0$), $01 \to 1$ ($I_1$), $10 \to 1$ ($I_2$), $11 \to 0$ ($I_3$). $I_3I_2I_1I_0 = $ **0110**.
+
+**Trap:** Writing the bits in the order $I_0I_1I_2I_3$.
+
+**Also remember:** any function of $n$ variables fits a $2^n$:1 MUX by putting its truth table on the inputs.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0110', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1110', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-mux';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S1 =...', 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S_1 = X$ (MSB) and $S_0 = Y$ (LSB), the inputs PQRS should be
+', '**Idea:** Truth table on the data inputs.
+
+**Steps:** $XY = 00$: $F = 1$ (P). $01$: $F = 1$ (Q). $10$: $F = 1\cdot1 = 1$ (R). $11$: $F = 0$ (S). **PQRS = 1110**.
+
+**Trap:** Reading S as input 0.
+
+**Also remember:** $X\bar Y + \bar X = \bar X + \bar Y$ = NAND.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S1 =...'), stem_md = 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S_1 = X$ (MSB) and $S_0 = Y$ (LSB), the inputs PQRS should be
+', solution_md = '**Idea:** Truth table on the data inputs.
+
+**Steps:** $XY = 00$: $F = 1$ (P). $01$: $F = 1$ (Q). $10$: $F = 1\cdot1 = 1$ (R). $11$: $F = 0$ (S). **PQRS = 1110**.
+
+**Trap:** Reading S as input 0.
+
+**Also remember:** $X\bar Y + \bar X = \bar X + \bar Y$ = NAND.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1110', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0111', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad2-comparator';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A voltage comparator (op-amp with $V1$ on the + input and $V2$ on the − input, no feedback) can be used in analog-to-digital conversion as', 'A voltage comparator (op-amp with $V_1$ on the + input and $V_2$ on the − input, no feedback) can be used in analog-to-digital conversion as
+', '**Idea:** A comparator output has only two levels.
+
+**Steps:** Two levels = one bit: **1-bit quantizer**.
+
+**Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
+
+**Also remember:** comparators are the building blocks of flash ADCs.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A voltage comparator (op-amp with $V1$ on the + input and $V2$ on the − input, no feedback) can be used in analog-to-digital conversion as'), stem_md = 'A voltage comparator (op-amp with $V_1$ on the + input and $V_2$ on the − input, no feedback) can be used in analog-to-digital conversion as
+', solution_md = '**Idea:** A comparator output has only two levels.
+
+**Steps:** Two levels = one bit: **1-bit quantizer**.
+
+**Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
+
+**Also remember:** comparators are the building blocks of flash ADCs.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a 1-bit quantizer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a 2-bit quantizer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a 4-bit quantizer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an 8-bit quantizer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-comparator');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-feedback';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-12';

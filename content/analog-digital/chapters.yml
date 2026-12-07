@@ -23,6 +23,11 @@ chapters:
                            combinational-logic-xor-parity-179, logic-gates-equivalent-circuit-321]
 
   - slug: combinational-circuits
+    dir: 02-combinational-circuits
+    topics:
+      - {slug: ad2-adders, name: "Adders and subtractors", note: 01-adders.md}
+      - {slug: ad2-mux, name: "Multiplexers, demultiplexers and decoders", note: 02-mux-decoder.md}
+      - {slug: ad2-comparator, name: "Comparators and parity", note: 03-comparator.md}
     name: Combinational circuits
     sort: 2
     description: Adders and subtractors, comparators, decoders and encoders, multiplexers and demultiplexers.

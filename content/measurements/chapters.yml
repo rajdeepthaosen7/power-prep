@@ -24,6 +24,11 @@ chapters:
     retire_legacy_topics: [errors-tolerance-122, instrument-types-mi-pmmc-dynamometer-thermocouple-85, range-extension-shunt-multiplier-124]
 
   - slug: bridges-potentiometers
+    dir: 02-bridges-potentiometers
+    topics:
+      - {slug: me2-dc-bridges, name: "DC bridges: Wheatstone and Kelvin", note: 01-dc-bridges.md}
+      - {slug: me2-ac-bridges, name: "AC bridges: which bridge measures what", note: 02-ac-bridges.md}
+      - {slug: me2-potentiometer, name: "Potentiometers", note: 03-potentiometer.md}
     name: Bridges and potentiometers
     sort: 2
     description: Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.

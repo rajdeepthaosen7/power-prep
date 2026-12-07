@@ -16,6 +16,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
@@ -56,7 +57,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic flux, div B and boundary conditions', 'ef3-b-field-boundaries', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic force and the Lorentz force', 'ef3-lorentz', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Faraday''s law and induced emf', 'ef4-faraday', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Displacement current and Maxwell''s equations', 'ef4-maxwell', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Electromagnetic waves and skin effect', 'ef4-waves', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors'), 1, 'Vector algebra and coordinate systems', '## Scalars, vectors and unit vectors
 
@@ -1004,6 +1008,223 @@ $0.2\times4\times0.5$
 ```watchout
 - Keep the order $\mathbf v\times\mathbf B$ (not $\mathbf B\times\mathbf v$).
 - Don''t drop the minus sign for an electron.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday'), 1, 'Faraday''s law and induced emf', '## From static to time-varying fields
+
+So far E came from charges and B from steady currents, and the two were separate. Faraday (1831) found that a **changing** magnetic field produces an electric field. Maxwell then showed that a changing electric field produces a magnetic field. Together these make **electromagnetic waves**.
+
+## Faraday''s law
+
+```definition
+**Faraday''s law:** the emf induced in a closed loop equals the rate of decrease of the magnetic flux linking it:
+$$e = -\frac{d\psi}{dt} = -N\frac{d\phi}{dt}, \qquad \phi = \int\mathbf B\cdot d\mathbf S$$
+**Lenz''s law** is the minus sign: the induced current flows in the direction that **opposes** the change of flux that caused it.
+```
+
+```formula
+Integral form: $\oint\mathbf E\cdot d\mathbf l = -\dfrac{d}{dt}\int\mathbf B\cdot d\mathbf S$
+
+Point form: $\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$
+```
+
+So a time-varying E field is **not** conservative ($\nabla\times\mathbf E \ne 0$): the work round a closed path is the emf.
+
+## Two ways to change the flux
+
+```formula
+| Kind | Situation | emf |
+|---|---|---|
+| **Transformer (statically induced) emf** | loop fixed, B changes with time | $-\int\dfrac{\partial\mathbf B}{\partial t}\cdot d\mathbf S$ |
+| **Motional (dynamically induced) emf** | conductor moves in a steady B | $\oint(\mathbf u\times\mathbf B)\cdot d\mathbf l$; straight rod: $e = Blu$ |
+```
+
+Transformers work on the first kind; generators and motors on the second.
+
+```example Power absorbed by a loop
+:::given
+One-turn loop 10 cm × 5 cm, resistance 0.4 Ω, perpendicular to $B = 0.25\sin(2\pi\cdot50\,t)$ T.
+:::find
+Average power absorbed.
+:::step Area
+$0.1\times0.05 = 0.005$ m²
+:::step Peak flux $= 0.25\times0.005$
+$1.25\times10^{-3}$ Wb
+:::step Peak emf $= \omega\phi_m = 314.16\times1.25\times10^{-3}$
+$0.393$ V
+:::step RMS emf $= 0.393/1.414$
+$0.278$ V
+:::step $P = E_{rms}^2/R = 0.0772/0.4$
+$0.19$ W
+:::answer
+About 0.19 W.
+```
+
+```example Motional emf
+:::given
+A 0.5 m rod moves at 10 m/s at right angles to a 0.2 T field.
+:::find
+emf.
+:::step $Blu = 0.2\times0.5\times10$
+$1$ V
+:::answer
+1 V.
+```
+
+## Quick revision
+
+```remember
+- $e = -d\psi/dt$; Lenz = the minus sign (opposes the change).
+- $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.
+- Transformer emf (B changes) and motional emf ($\mathbf u\times\mathbf B$).
+```
+
+```watchout
+- Use **rms** emf for average power: $P = E_{rms}^2/R$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-maxwell'), 1, 'Displacement current and Maxwell''s equations', '## The problem Maxwell found
+
+Ampère''s law in magnetostatics: $\nabla\times\mathbf H = \mathbf J$. Take the divergence of both sides. The divergence of a curl is always zero, so it forces $\nabla\cdot\mathbf J = 0$.
+
+But charge is conserved: the **continuity equation** says
+
+```formula
+$$\nabla\cdot\mathbf J = -\frac{\partial\rho_v}{\partial t}$$
+(current flowing out of a small volume = rate at which the charge inside decreases)
+```
+
+When charge piles up somewhere (for example on the plates of a charging capacitor), $\partial\rho_v/\partial t \ne 0$ and Ampère''s law gives a contradiction.
+
+## Displacement current
+
+Maxwell fixed **Ampère''s circuital law** by adding a new term. Using Gauss''s law $\rho_v = \nabla\cdot\mathbf D$:
+
+$$\nabla\cdot\mathbf J + \frac{\partial\rho_v}{\partial t} = \nabla\cdot\left(\mathbf J + \frac{\partial\mathbf D}{\partial t}\right) = 0$$
+
+```formula
+$$\nabla\times\mathbf H = \mathbf J + \frac{\partial\mathbf D}{\partial t}$$
+$\mathbf J_d = \dfrac{\partial\mathbf D}{\partial t}$ = **displacement current density** (A/m²).
+```
+
+```remember
+- In the gap of a charging capacitor there is no conduction current, but the changing D gives a displacement current equal to the conduction current in the wires. So "current" is continuous round the circuit.
+- In a good conductor, conduction current ≫ displacement current; in a good dielectric, the opposite. The ratio is $\sigma/\omega\varepsilon$ (**loss tangent**).
+```
+
+```example Displacement current density
+:::given
+$\mathbf E = 10\sin(10^6t)$ V/m in air.
+:::find
+Peak displacement current density.
+:::step $D = \varepsilon_0E$; $\dfrac{\partial D}{\partial t} = \varepsilon_0\times10\times10^6\cos(10^6t)$
+peak $= 8.854\times10^{-12}\times10^7$
+:::step Multiply
+$8.85\times10^{-5}$ A/m²
+:::answer
+About 88.5 µA/m².
+```
+
+## Maxwell''s equations
+
+```formula
+| Name | Point (differential) form | Integral form | Meaning |
+|---|---|---|---|
+| Gauss''s law | $\nabla\cdot\mathbf D = \rho_v$ | $\oint\mathbf D\cdot d\mathbf S = Q_{enc}$ | charges are sources of D |
+| Gauss''s law for magnetism | $\nabla\cdot\mathbf B = 0$ | $\oint\mathbf B\cdot d\mathbf S = 0$ | no magnetic monopoles |
+| Faraday''s law | $\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$ | $\oint\mathbf E\cdot d\mathbf l = -\dfrac{d}{dt}\int\mathbf B\cdot d\mathbf S$ | changing B makes E |
+| Ampère–Maxwell law | $\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$ | $\oint\mathbf H\cdot d\mathbf l = I_{enc} + \dfrac{d}{dt}\int\mathbf D\cdot d\mathbf S$ | currents and changing D make H |
+```
+
+With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J = \sigma\mathbf E$.
+
+```remember
+- **Two divergence** equations (sources) and **two curl** equations (circulation).
+- A "divergence of E equals $-\partial\mathbf B/\partial t$" is **not** a Maxwell equation: Faraday''s law is about the **curl** of E (and a divergence is a scalar, while $\partial\mathbf B/\partial t$ is a vector).
+- Static case ($\partial/\partial t = 0$): the equations split back into electrostatics and magnetostatics.
+- Sinusoidal steady state (phasors): replace $\partial/\partial t$ by $j\omega$.
+```
+
+## Quick revision
+
+```remember
+- Continuity: $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$.
+- Maxwell corrected **Ampère''s law** with displacement current $\partial\mathbf D/\partial t$.
+- Four equations: div D = ρ, div B = 0, curl E = −∂B/∂t, curl H = J + ∂D/∂t.
+```
+
+```watchout
+- Faraday''s law is unchanged by Maxwell; only Ampère''s law got the new term.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves'), 1, 'Electromagnetic waves and skin effect', '## Electromagnetic waves
+
+Maxwell''s two curl equations feed each other: a changing E makes H, a changing H makes E. In free space (no charges, no currents) they combine into a **wave equation**: E and H travel together as an **electromagnetic wave**.
+
+```formula
+$$\nabla^2\mathbf E = \mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}, \qquad v = \frac{1}{\sqrt{\mu\varepsilon}}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8\ \text{m/s}$$
+```
+
+This is how Maxwell predicted that light is an electromagnetic wave.
+
+## Uniform plane wave in free space
+
+For a wave travelling in the $+x$ direction:
+
+```remember
+- **E**, **H** and the direction of travel are **mutually perpendicular** (a transverse wave). If E is along $y$, H is along $z$ ($\hat y\times\hat z = \hat x$, the direction of travel).
+- E and H are **in phase** in a lossless medium.
+- Example: $\mathbf E = E_0\cos(\omega t - kx)\,\hat y$, $\mathbf H = \dfrac{E_0}{\eta_0}\cos(\omega t - kx)\,\hat z$.
+```
+
+```formula
+$$\eta = \frac{|E|}{|H|} = \sqrt{\frac\mu\varepsilon}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega \quad\text{(intrinsic impedance of free space)}$$
+$$\beta = k = \omega\sqrt{\mu\varepsilon} = \frac{2\pi}{\lambda}$$
+```
+
+```example Field ratio
+:::given
+Plane wave in air with peak E = 377 V/m.
+:::find
+Peak H.
+:::step $H = E/\eta_0 = 377/377$
+$1$ A/m
+:::answer
+1 A/m.
+```
+
+## Power flow: the Poynting vector
+
+```formula
+$$\mathbf P = \mathbf E\times\mathbf H\ \ (\text{W/m}^2), \qquad \text{average for a plane wave: } P_{avg} = \frac{E_0^2}{2\eta}$$
+```
+
+It points in the direction of energy flow.
+
+## Waves in conductors: skin effect
+
+In a good conductor the wave decays quickly. It falls to $1/e$ (37 %) of its surface value in the **skin depth**:
+
+```formula
+$$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
+```
+
+```remember
+- Skin depth falls with frequency, permeability and conductivity. Copper at 50 Hz: about 9.3 mm; at 1 MHz: about 66 µm.
+- That is why AC resistance is higher than DC resistance (current crowds near the surface), why large conductors use stranded or hollow/ACSR construction, and why metal sheets shield high-frequency fields.
+```
+
+## Quick revision
+
+```remember
+- $v = 1/\sqrt{\mu\varepsilon}$; $c = 3\times10^8$ m/s.
+- Plane wave: E ⟂ H ⟂ direction; $\eta_0 = 377\ \Omega$.
+- Poynting $\mathbf E\times\mathbf H$; $P_{avg} = E_0^2/2\eta$.
+- Skin depth $\delta = 1/\sqrt{\pi f\mu\sigma}$.
+```
+
+```watchout
+- $\eta_0 = 120\pi$ Ω (not $120\pi^2$).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -5496,6 +5717,178 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-lorentz');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-maxwell';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following expressions is not Maxwell''s equation for time-varying fields?', 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
+', '**Idea:** Faraday''s law is about the **curl** of E.
+
+**Steps:** The correct form is $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$; a **divergence** of E equal to $-\partial\mathbf B/\partial t$ is not a Maxwell equation (and mixes a scalar with a vector). **(C)**.
+
+**Trap:** (D) is the integral form of $\nabla\cdot\mathbf B = 0$, which is valid.
+
+**Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
+
+**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following expressions is not Maxwell''s equation for time-varying fields?'), stem_md = 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
+', solution_md = '**Idea:** Faraday''s law is about the **curl** of E.
+
+**Steps:** The correct form is $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$; a **divergence** of E equal to $-\partial\mathbf B/\partial t$ is not a Maxwell equation (and mixes a scalar with a vector). **(C)**.
+
+**Trap:** (D) is the integral form of $\nabla\cdot\mathbf B = 0$, which is valid.
+
+**Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
+
+**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\nabla\cdot\mathbf D = \rho_v$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\nabla\cdot\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\oint\mathbf B\cdot d\mathbf S = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-maxwell';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-51';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '51')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?', 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
+', '**Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
+
+**Steps:** Maxwell added the **displacement current** $\partial\mathbf D/\partial t$ to **Ampère''s circuital law**.
+
+**Trap:** Faraday''s law was already complete.
+
+**Also remember:** displacement current lets current "flow" through a capacitor''s gap.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-51', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?'), stem_md = 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
+', solution_md = '**Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
+
+**Steps:** Maxwell added the **displacement current** $\partial\mathbf D/\partial t$ to **Ampère''s circuital law**.
+
+**Trap:** Faraday''s law was already complete.
+
+**Also remember:** displacement current lets current "flow" through a capacitor''s gap.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '51', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ampere''s circuital law', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gauss'' law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Faraday''s law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-faraday';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the...', 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the loop is 0.4 Ω and its inductance is negligible. The flux density is $B(t) = 0.25\sin\omega t$ T, with $\omega = 2\pi\times50$ rad/s. The power absorbed (in W) by the loop from the magnetic field is
+', '**Idea:** $e = -\dfrac{d\phi}{dt}$, $\phi = BA$; power $= E_{rms}^2/R$.
+
+**Steps:** $A = 0.1\times0.05 = 0.005$ m². Peak emf $= \omega B_mA = 314.16\times0.25\times0.005 = 0.3927$ V. $E_{rms} = 0.2777$ V. $P = 0.0771/0.4 = $ **0.19 W**.
+
+**Trap:** Using the peak emf gives 0.39 W.
+
+**Also remember:** this is the "transformer emf" (loop fixed, field changing).
+', 'READY', 'NAT', 0.17, 0.2, 1, 'UNVERIFIED', 'gate-2015-s1-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the...'), stem_md = 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the loop is 0.4 Ω and its inductance is negligible. The flux density is $B(t) = 0.25\sin\omega t$ T, with $\omega = 2\pi\times50$ rad/s. The power absorbed (in W) by the loop from the magnetic field is
+', solution_md = '**Idea:** $e = -\dfrac{d\phi}{dt}$, $\phi = BA$; power $= E_{rms}^2/R$.
+
+**Steps:** $A = 0.1\times0.05 = 0.005$ m². Peak emf $= \omega B_mA = 314.16\times0.25\times0.005 = 0.3927$ V. $E_{rms} = 0.2777$ V. $P = 0.0771/0.4 = $ **0.19 W**.
+
+**Trap:** Using the peak emf gives 0.39 W.
+
+**Also remember:** this is the "transformer emf" (loop fixed, field changing).
+', status = 'READY', answer_type = 'NAT', nat_min = 0.17, nat_max = 0.2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.04', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.19', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.39', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-faraday');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-faraday';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:', 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:
+', '**Idea:** Faraday: emf = rate of change of flux linkage; Lenz: the minus sign (it opposes the change).
+
+**Steps:** **$e = -d\psi/dt$** with $\psi = N\phi$.
+
+**Trap:** $L\,di/dt$ is only the self-induced case.
+
+**Also remember:** point form: $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:'), stem_md = 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:
+', solution_md = '**Idea:** Faraday: emf = rate of change of flux linkage; Lenz: the minus sign (it opposes the change).
+
+**Steps:** **$e = -d\psi/dt$** with $\psi = N\phi$.
+
+**Trap:** $L\,di/dt$ is only the self-induced case.
+
+**Also remember:** point form: $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e = iR$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e = L\dfrac{di}{dt}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e = -\dfrac{d\psi}{dt}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-faraday');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ef-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 72, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1995-2026, ESE 2017-2025, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ef-ch1-mock-pyq');

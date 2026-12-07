@@ -32,12 +32,22 @@ chapters:
                     lti-system-eigen-signals-293, lti-systems-eigenfunction-309, lti-response-to-sinusoid-174, lti-filtering-of-sinusoids-341]
 
   - slug: fourier-series
+    dir: 03-fourier-series
+    topics:
+      - {slug: sg3-periodicity, name: "Periodic signals and harmonics", note: 01-periodic-signals.md}
+      - {slug: sg3-series, name: "The Fourier series", note: 02-fourier-series.md}
+      - {slug: sg3-symmetry, name: "Symmetry: which terms appear", note: 03-symmetry.md}
     name: Fourier series
     sort: 3
     description: Trigonometric and exponential Fourier series, symmetry (even, odd, half-wave), Parseval's theorem, power spectrum.
     legacy_topics: [fourier-series-symmetry-periodicity-55]
 
   - slug: fourier-transform
+    dir: 04-fourier-transform
+    topics:
+      - {slug: sg4-transform, name: "The Fourier transform and standard pairs", note: 01-transform.md}
+      - {slug: sg4-properties, name: "Properties of the Fourier transform", note: 02-properties.md}
+      - {slug: sg4-filters, name: "Frequency response, filters, distortionless transmission", note: 03-frequency-response.md}
     name: Fourier transform and frequency response
     sort: 4
     description: Fourier transform and its properties, common pairs, frequency response, filters, distortionless transmission.

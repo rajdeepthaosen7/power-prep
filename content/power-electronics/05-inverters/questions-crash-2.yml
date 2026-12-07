@@ -1,0 +1,287 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apdcl-2023-23
+  topic: pe5-single-phase
+  sources:
+  - code: APDCL-2023
+    q: '23'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
+  options:
+  - label: A
+    md: 90 V
+  - label: B
+    md: 207 V
+    correct: true
+  - label: C
+    md: 196 V
+  - label: D
+    md: 325 V
+  solution: |
+    **Idea:** Square wave $\pm V_{dc}$: fundamental peak $= \dfrac{4V_{dc}}{\pi}$, rms $= \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+
+    **Steps:** $0.9\times230 = $ **207 V**.
+
+    **Trap:** Half-bridge would give $0.45V_{dc}$.
+
+    **Also remember:** the square wave's own rms is $V_{dc}$.
+- key: apgcl-2023-91
+  topic: pe5-single-phase
+  sources:
+  - code: APGCL-2023
+    q: '91'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
+  options:
+  - label: A
+    md: '234'
+    correct: true
+  - label: B
+    md: '245'
+  - label: C
+    md: '300'
+  - label: D
+    md: '331'
+  solution: |
+    **Idea:** Single pulse of width $2d$ per half cycle: $V_{1,rms} = 0.9V_{dc}\sin d$.
+
+    **Steps:** $2d = 120^\circ$ → $\sin60^\circ = 0.866$. $0.9\times300\times0.866 = $ **234 V**.
+
+    **Trap:** 270 V would be the full square wave.
+
+    **Also remember:** a 120° pulse also removes the 3rd harmonic.
+- key: gate-2005-30
+  topic: pe5-three-phase
+  sources:
+  - code: GATE-2005
+    q: '30'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '92'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output voltage waveform of a three-phase square-wave inverter contains
+  options:
+  - label: A
+    md: only even harmonics
+  - label: B
+    md: both odd and even harmonics
+  - label: C
+    md: only odd harmonics
+    correct: true
+  - label: D
+    md: only triplen harmonics
+  solution: |
+    **Idea:** The output has half-wave symmetry → no even harmonics.
+
+    **Steps:** **Only odd harmonics** (and in the line voltage the triplens also cancel, leaving $6k \pm 1$).
+
+    **Trap:** "Only triplen" is the opposite of what happens.
+
+    **Also remember:** lowest harmonic in a 3-phase square-wave line voltage: 5th.
+- key: gate-2008-18
+  topic: pe5-three-phase
+  sources:
+  - code: GATE-2008
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?
+  options:
+  - label: A
+    md: Both pole-voltage and line-voltage will have 3rd harmonic components
+  - label: B
+    md: Pole-voltage will have 3rd harmonic component but line-voltage will be free from 3rd harmonic
+    correct: true
+  - label: C
+    md: Line-voltage will have 3rd harmonic component but pole-voltage will be free from 3rd harmonic
+  - label: D
+    md: Both pole-voltage and line-voltage will be free from 3rd harmonic components
+  solution: |
+    **Idea:** Pole voltages are square waves (all odd harmonics). Third harmonics of the three poles are **in phase** (120° × 3 = 360°).
+
+    **Steps:** Line voltage = difference of two pole voltages → in-phase triplens cancel. **Pole has 3rd; line does not.**
+
+    **Trap:** Thinking each line voltage also carries the 3rd.
+
+    **Also remember:** the load phase voltage (star, isolated neutral) is also free of triplens.
+- key: gate-2017-1-25
+  topic: pe5-three-phase
+  sources:
+  - code: GATE-2017_1
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase voltage source inverter is supplied from a 600 V DC source. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is
+  options:
+  - label: A
+    md: '9'
+    correct: true
+  - label: B
+    md: '12'
+  - label: C
+    md: '18'
+  - label: D
+    md: '27'
+  solution: |
+    **Idea:** In 120° mode only two switches conduct at a time: two phases in series across $V_{dc}$, third open.
+
+    **Steps:** Current $= 600/40 = 15$ A. Power $= 600\times15 = $ **9 kW** (constant, all the time).
+
+    **Trap:** 180° mode would give 12 kW ($V_{dc}^2/(1.5R)$).
+
+    **Also remember:** each phase conducts for 120°, idle for 60° in each half cycle.
+- key: gate-2017-2-13
+  topic: pe5-three-phase
+  sources:
+  - code: GATE-2017_2
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
+  options:
+  - label: A
+    md: $\dfrac{V_{dc}}{\pi}$
+  - label: B
+    md: $\dfrac{2V_{dc}}{\pi}$
+    correct: true
+  - label: C
+    md: $\dfrac{3V_{dc}}{\pi}$
+  - label: D
+    md: $\dfrac{4V_{dc}}{\pi}$
+  solution: |
+    **Idea:** The phase voltage is a six-step wave (levels $\pm V_{dc}/3$, $\pm2V_{dc}/3$). Its fundamental equals that of the pole voltage.
+
+    **Steps:** Pole voltage is a square wave $\pm V_{dc}/2$ → fundamental peak $\dfrac4\pi\cdot\dfrac{V_{dc}}{2} = $ **$\dfrac{2V_{dc}}{\pi}$**.
+
+    **Trap:** $4V_{dc}/\pi$ is for a square wave of $\pm V_{dc}$.
+
+    **Also remember:** fundamental line voltage peak $= \sqrt3\cdot2V_{dc}/\pi = 1.1V_{dc}$.
+- key: gate-2007-20
+  topic: pe5-single-phase
+  sources:
+  - code: GATE-2007
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is
+  options:
+  - label: A
+    md: True, because being majority carrier devices, MOSFETs are voltage driven
+  - label: B
+    md: True, because MOSFETs have inherently anti-parallel diodes
+    correct: true
+  - label: C
+    md: False, because it can be operated both as Current Source Inverter (CSI) or a VSI
+  - label: D
+    md: False, because MOSFETs can be operated as excellent constant current sources in the saturation region
+  solution: |
+    **Idea:** A CSI needs switches that block **reverse** voltage; a MOSFET has a built-in body diode across it.
+
+    **Steps:** The body diode conducts in reverse, so the bridge cannot block reverse voltage: it can only be a **VSI**. **(B)**.
+
+    **Trap:** Being voltage-driven at the gate has nothing to do with VSI/CSI.
+
+    **Also remember:** a VSI needs anti-parallel diodes (for reactive current); a CSI needs series diodes or reverse-blocking switches.
+- key: apdcl-2023-25
+  topic: pe5-single-phase
+  sources:
+  - code: APDCL-2023
+    q: '25'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Force-commutated current source inverters need
+  options:
+  - label: A
+    md: capacitors for their commutation
+    correct: true
+  - label: B
+    md: inductors for their commutation
+  - label: C
+    md: diodes for their commutation
+  - label: D
+    md: only resistors for their commutation
+  solution: |
+    **Idea:** In a CSI the current is fixed by a big DC-link inductor; to turn off a thyristor we need a reverse voltage.
+
+    **Steps:** **Capacitors** charged in each cycle provide that reverse voltage (auto-sequential commutated inverter).
+
+    **Trap:** The big inductor is the DC source, not the commutating element.
+
+    **Also remember:** a CSI is naturally short-circuit proof.
+- key: gate-2019-25
+  topic: pe5-single-phase
+  sources:
+  - code: GATE-2019
+    q: '25'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75 % of DC voltage, the required pulse width in degrees is
+  nat:
+    min: 112
+    max: 114
+  options:
+  - label: A
+    md: '90.0'
+  - label: B
+    md: '112.9'
+    correct: true
+  - label: C
+    md: '120.0'
+  - label: D
+    md: '135.4'
+  solution: |
+    **Idea:** $V_{1,rms} = \dfrac{4V_{dc}}{\pi\sqrt2}\sin\dfrac{w}{2} = 0.9V_{dc}\sin\dfrac w2$.
+
+    **Steps:** $\sin\dfrac w2 = 0.75/0.9 = 0.833$ → $\dfrac w2 = 56.4^\circ$ → $w = $ **112.9°**.
+
+    **Trap:** Forgetting to double the half-angle.
+
+    **Also remember:** full square wave ($w = 180^\circ$) gives the maximum, 0.9.

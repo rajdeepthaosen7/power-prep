@@ -1,0 +1,95 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-50
+  topic: ct4-rules
+  sources:
+  - code: AEGCL-2023
+    q: '50'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
+  options:
+  - label: A
+    md: 0 and $j\sqrt{12}$
+  - label: B
+    md: 0 and $-j\sqrt{12}$
+  - label: C
+    md: $j\sqrt{12}$ and $-j\sqrt{12}$
+    correct: true
+  - label: D
+    md: $j12$ and $-j12$
+  solution: |
+    **Idea:** Crossing = marginal stability from Routh.
+
+    **Steps:** $s^3 + 7s^2 + 12s + K$: marginal at $K = 84$; $\omega^2 = 12$ → **$\pm j\sqrt{12}$**.
+
+    **Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
+
+    **Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
+- key: apdcl-2023-87
+  topic: ct4-rules
+  sources:
+  - code: APDCL-2023
+    q: '87'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
+  options:
+  - label: A
+    md: $-2$
+    correct: true
+  - label: B
+    md: $-6$
+  - label: C
+    md: $-4$
+  - label: D
+    md: $-12$
+  solution: |
+    **Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
+
+    **Steps:** $\dfrac{d}{ds}[s(s + 6)^2] = (s + 6)^2 + 2s(s + 6) = (s + 6)(3s + 6) = 0$ → $s = -2$ (or $-6$, the double pole). The breakaway between 0 and −6 is **$s = -2$**.
+
+    **Trap:** $-3$ (the midpoint) is right only for two simple poles.
+
+    **Also remember:** a breakaway point must lie on a real-axis part of the locus.
+- key: apgcl-2023-58
+  topic: ct4-rules
+  sources:
+  - code: APGCL-2023
+    q: '58'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
+  options:
+  - label: A
+    md: $s = -1$
+  - label: B
+    md: $s = -\sqrt5$
+    correct: true
+  - label: C
+    md: $s = -5$
+  - label: D
+    md: $s = \sqrt5$
+  solution: |
+    **Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+
+    **Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+
+    **Trap:** $+\sqrt5$ is not on the locus.
+
+    **Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.

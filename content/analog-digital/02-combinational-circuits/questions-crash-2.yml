@@ -1,0 +1,222 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2012-19
+  topic: ad2-comparator
+  sources:
+  - code: GATE-2012
+    q: '19'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '80'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '6'
+    correct: true
+  - label: C
+    md: '8'
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** Count pairs (A, B) from 0–3 with A > B.
+
+    **Steps:** A=1: B=0 (1); A=2: B=0,1 (2); A=3: B=0,1,2 (3). Total **6**.
+
+    **Trap:** 10 counts $A \ge B$.
+
+    **Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
+- key: aegcl-2023-66
+  topic: ad2-mux
+  sources:
+  - code: AEGCL-2023
+    q: '66'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
+  options:
+  - label: A
+    md: '8'
+  - label: B
+    md: '4'
+  - label: C
+    md: '15'
+    correct: true
+  - label: D
+    md: '16'
+  solution: |
+    **Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
+
+    **Steps:** $8 + 4 + 2 + 1 = $ **15** (in general $n - 1$ for $n$:1).
+
+    **Trap:** 8 is only the first level.
+
+    **Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
+- key: apdcl-2023-14
+  topic: ad2-mux
+  sources:
+  - code: APDCL-2023
+    q: '14'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a design of (16:1) multiplexer, how many select lines will be required?
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '3'
+  - label: C
+    md: '4'
+    correct: true
+  - label: D
+    md: '2'
+  solution: |
+    **Idea:** $n$ select lines choose among $2^n$ inputs.
+
+    **Steps:** $2^4 = 16$ → **4** select lines.
+
+    **Trap:** 16/4 is not the rule.
+
+    **Also remember:** a 1:16 demultiplexer also needs 4 select lines.
+- key: aephe-2024-29
+  topic: ad2-mux
+  sources:
+  - code: AEPHE-2024
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an
+  options:
+  - label: A
+    md: 16:1 multiplexer
+  - label: B
+    md: 32:1 multiplexer
+    correct: true
+  - label: C
+    md: 64:1 multiplexer
+  - label: D
+    md: 8:1 multiplexer
+  solution: |
+    **Idea:** The 2:1 MUX picks one of the two 16:1 outputs with a fifth select line.
+
+    **Steps:** $2\times16 = 32$ inputs, 5 select lines: **32:1**.
+
+    **Trap:** 64:1 would need four 16:1 MUXes and a 4:1.
+
+    **Also remember:** the extra select line is the MSB.
+- key: gate-2015-s1-25
+  topic: ad2-mux
+  sources:
+  - code: GATE-2015
+    q: S1-Q25
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 4×1 multiplexer with select lines $S_1 = A$ (MSB) and $S_0 = B$, the output is $F = A \oplus B$. The required inputs $I_3I_2I_1I_0$ are
+  options:
+  - label: A
+    md: '1010'
+  - label: B
+    md: '0110'
+    correct: true
+  - label: C
+    md: '1000'
+  - label: D
+    md: '1110'
+  solution: |
+    **Idea:** Input $I_k$ is the value of F when $AB = k$ in binary.
+
+    **Steps:** $AB = 00 \to 0$ ($I_0$), $01 \to 1$ ($I_1$), $10 \to 1$ ($I_2$), $11 \to 0$ ($I_3$). $I_3I_2I_1I_0 = $ **0110**.
+
+    **Trap:** Writing the bits in the order $I_0I_1I_2I_3$.
+
+    **Also remember:** any function of $n$ variables fits a $2^n$:1 MUX by putting its truth table on the inputs.
+- key: gate-2024-26
+  topic: ad2-mux
+  sources:
+  - code: GATE-2024
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S_1 = X$ (MSB) and $S_0 = Y$ (LSB), the inputs PQRS should be
+  options:
+  - label: A
+    md: '1110'
+    correct: true
+  - label: B
+    md: '0111'
+  - label: C
+    md: '1010'
+  - label: D
+    md: '0101'
+  solution: |
+    **Idea:** Truth table on the data inputs.
+
+    **Steps:** $XY = 00$: $F = 1$ (P). $01$: $F = 1$ (Q). $10$: $F = 1\cdot1 = 1$ (R). $11$: $F = 0$ (S). **PQRS = 1110**.
+
+    **Trap:** Reading S as input 0.
+
+    **Also remember:** $X\bar Y + \bar X = \bar X + \bar Y$ = NAND.
+- key: gate-2004-20
+  topic: ad2-comparator
+  sources:
+  - code: GATE-2004
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A voltage comparator (op-amp with $V_1$ on the + input and $V_2$ on the − input, no feedback) can be used in analog-to-digital conversion as
+  options:
+  - label: A
+    md: a 1-bit quantizer
+    correct: true
+  - label: B
+    md: a 2-bit quantizer
+  - label: C
+    md: a 4-bit quantizer
+  - label: D
+    md: an 8-bit quantizer
+  solution: |
+    **Idea:** A comparator output has only two levels.
+
+    **Steps:** Two levels = one bit: **1-bit quantizer**.
+
+    **Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
+
+    **Also remember:** comparators are the building blocks of flash ADCs.

@@ -35,7 +35,7 @@ Read this file first in a new session; it is the progress file (saves quota).
 | Round | Chapters | Questions | Status |
 |---|---|---|---|
 | 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026; notes (24 topics) done 5 Dec |
-| 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | | Next |
+| 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | 98 in 3 mocks (91 new + 7 GATE 2016 reused); full notes, 33 topics | Done 7 Dec 2026 |
 | 3 | PS protection & breakers, induction motor, LTI/convolution, frequency response, instrument transformers & CRO, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | | |
 | 4 | PS stability & power flow, synchronous machines, sampling & Z-transform, compensators & state space, transducers, diodes & transistors, AC controllers & drives, AC power & 3-phase, (EMF done) | | |
 | 5+ | Remaining chapters, then full mixed papers | | |
@@ -43,3 +43,10 @@ Read this file first in a new session; it is the progress file (saves quota).
 Skipped in Round 1 (figure unclear or answer not sure; add later): GATE 2011 Q12, GATE 2012 Q5, GATE 2015 S1-Q22,
 GATE 2015 S2-Q24, GATE 2020 Q3, GATE 2000 Q1.3, GATE 2002 Q1.7, GATE 2003 Q4, GATE 2005 Q1, GATE 2006 (OCR unreadable),
 GATE 1992–94 and 1996 (scans not split yet).
+
+Round 2 (7 Dec 2026): generators `/home/claude/work/crash/r2_ps.py`, `r2_em.py`, `r2_rest.py` (lib `r2_lib.py`, chapter wiring
+`add_ch.py`), source finder `/home/claude/work/r2/kw.py` + `g.py`. Leftover old-topic questions are moved by
+`content/crash/study-retag.yml` (applied by build_crash.py on every deploy).
+Skipped in Round 2 (need a figure crop; add later): GATE 2010 Q5, 2010 Q6, 2010 Q20, 2011 Q4, 2011 Q22, 2014 S1-Q15, S1-Q16,
+S1-Q18, S2-Q7, 2015 S1-Q18, S2-Q28, 2017-1 Q16, Q24, 2020 Q22, 2022 Q11, Q19, Q31, 2023 Q23, Q29, 2024 Q14, 2025 Q29 (MSQ),
+Q34, 2026 Q19; GATE 2007 Q8, 2009 Q18 (text missing); APSC AEGCL Q67, APDCL Q5, Q13, Q20, APGCL Q19 (OCR unclear).

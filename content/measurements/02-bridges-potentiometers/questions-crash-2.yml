@@ -1,0 +1,257 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2012-13
+  topic: me2-ac-bridges
+  sources:
+  - code: GATE-2012
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The bridge method commonly used for finding mutual inductance is
+  options:
+  - label: A
+    md: Heaviside Campbell bridge
+    correct: true
+  - label: B
+    md: Schering bridge
+  - label: C
+    md: De Sauty bridge
+  - label: D
+    md: Wien bridge
+  solution: |
+    **Idea:** Learn the "which bridge measures what" list.
+
+    **Steps:** Mutual inductance → **Heaviside–Campbell** (also Campbell's bridge). Schering, De Sauty → capacitance; Wien → frequency.
+
+    **Trap:** Maxwell's bridge measures self inductance.
+
+    **Also remember:** Hay's bridge → high-Q inductors; Anderson → precise inductance.
+- key: gate-2021-12
+  topic: me2-ac-bridges
+  sources:
+  - code: GATE-2021
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Inductance is measured by
+  options:
+  - label: A
+    md: Schering bridge
+  - label: B
+    md: Maxwell bridge
+    correct: true
+  - label: C
+    md: Kelvin bridge
+  - label: D
+    md: Wien bridge
+  solution: |
+    **Idea:** Maxwell's inductance (or inductance–capacitance) bridge.
+
+    **Steps:** **Maxwell bridge**. Schering → capacitance; Kelvin → low resistance; Wien → frequency.
+
+    **Trap:** Kelvin's double bridge is for resistance.
+
+    **Also remember:** Maxwell's L-C bridge suits medium-Q coils (1 < Q < 10).
+- key: aegcl-2023-56
+  topic: me2-ac-bridges
+  sources:
+  - code: AEGCL-2023
+    q: '56'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The bridge used for measurement of capacitance is
+  options:
+  - label: A
+    md: Wheatstone bridge
+  - label: B
+    md: Wien's bridge
+  - label: C
+    md: Hay's bridge
+  - label: D
+    md: Schering bridge
+    correct: true
+  solution: |
+    **Idea:** Capacitance and its loss angle → Schering.
+
+    **Steps:** **Schering bridge.**
+
+    **Trap:** Wien's bridge does involve capacitors but is mainly for frequency.
+
+    **Also remember:** Schering bridge also gives tan δ (dissipation factor) of insulation.
+
+    **Asked before (APSC):** APDCL 2023 Q100 (Schering bridge → testing capacitors)
+- key: forest-2025-19
+  topic: me2-ac-bridges
+  sources:
+  - code: FOREST-2025
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following bridges is generally used for the measurement of frequency and also capacitance?
+  options:
+  - label: A
+    md: Hay's bridge
+  - label: B
+    md: Wien's bridge
+    correct: true
+  - label: C
+    md: Owen's bridge
+  - label: D
+    md: Schering bridge
+  solution: |
+    **Idea:** The Wien bridge's balance depends on frequency.
+
+    **Steps:** **Wien's bridge** ($f = \frac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$); with known frequency it can find a capacitance.
+
+    **Trap:** Schering does capacitance but not frequency.
+
+    **Also remember:** the same network is the feedback path of the Wien-bridge oscillator.
+
+    **Asked before (APSC):** JM APGCL 2023 Q72 (frequency → Wien's bridge)
+- key: apdcl-2023-1
+  topic: me2-potentiometer
+  sources:
+  - code: APDCL-2023
+    q: '1'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
+  options:
+  - label: A
+    md: ripples in the d.c. supply
+  - label: B
+    md: stray magnetic fields
+  - label: C
+    md: stray thermal e.m.f.s
+    correct: true
+  - label: D
+    md: erroneous standardization
+  solution: |
+    **Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
+
+    **Steps:** Reversing and averaging cancels the **stray thermal emfs**.
+
+    **Trap:** Standardization errors are removed by re-standardizing against the standard cell.
+
+    **Also remember:** potentiometer = null method, draws no current from the unknown at balance.
+- key: gate-2004-24
+  topic: me2-potentiometer
+  sources:
+  - code: GATE-2004
+    q: '24'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '68'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell is seen to obtain balance at 680 mm. The emf of the test cell is
+  options:
+  - label: A
+    md: 1.00 V
+  - label: B
+    md: 1.34 V
+    correct: true
+  - label: C
+    md: 1.50 V
+  - label: D
+    md: 1.70 V
+  solution: |
+    **Idea:** At balance, emf ∝ balancing length.
+
+    **Steps:** $E = 1.18\times\dfrac{680}{600} = 1.18\times1.133 = $ **1.34 V**.
+
+    **Trap:** The 2 V range and wire length do not enter.
+
+    **Also remember:** volts per mm $= 1.18/600 = 1.97$ mV/mm.
+- key: aephe-2024-23
+  topic: me2-dc-bridges
+  sources:
+  - code: AEPHE-2024
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A Wheatstone bridge is balanced with all the four resistances equal to 1 kΩ each. The bridge supply voltage is 100 V. The value of one of the resistances is changed to 1010 Ω. The output voltage is measured with a voltage-measuring device of infinite resistance. The bridge sensitivity is
+  options:
+  - label: A
+    md: 10 V/Ω
+  - label: B
+    md: 2.5 mV/Ω
+  - label: C
+    md: 25 mV/Ω
+    correct: true
+  - label: D
+    md: None of these
+  solution: |
+    **Idea:** For an equal-arm bridge, $\Delta V \approx \dfrac{E}{4}\dfrac{\Delta R}{R}$.
+
+    **Steps:** $\Delta V = \dfrac{100}{4}\times\dfrac{10}{1000} = 0.25$ V for 10 Ω → **25 mV/Ω**.
+
+    **Trap:** Dividing by $2R$ instead of $4R$ gives 50 mV/Ω.
+
+    **Also remember:** exact: $100\left(\frac{1010}{2010} - \frac12\right) = 0.249$ V.
+- key: jmaegcl-2023-29
+  topic: me2-potentiometer
+  sources:
+  - code: JMAEGCL-2023
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following does not employ a null method of measurement?
+  options:
+  - label: A
+    md: AC potentiometer
+  - label: B
+    md: Megger
+    correct: true
+  - label: C
+    md: DC potentiometer
+  - label: D
+    md: Kelvin double bridge
+  solution: |
+    **Idea:** Null methods adjust until a detector reads zero.
+
+    **Steps:** Potentiometers and bridges are null methods; the **Megger** is a direct-reading (deflection) ohmmeter.
+
+    **Trap:** The Megger measures resistance too, but by deflection.
+
+    **Also remember:** null methods are more accurate because the detector only has to show zero.

@@ -42,12 +42,20 @@ chapters:
                     feedback-tacho-derivative-feedback-233]
 
   - slug: stability-routh
+    dir: 03-stability-routh
+    topics:
+      - {slug: ct3-stability, name: "Stability and pole locations", note: 01-stability.md}
+      - {slug: ct3-routh, name: "The Routh array and its special cases", note: 02-routh.md}
     name: Stability and the Routh-Hurwitz criterion
     sort: 3
     description: BIBO and absolute stability, Routh array and its special cases, range of gain for stability, pole-zero cancellation, all-pass systems.
     legacy_topics: [routh-hurwitz-stability-119, stability-pole-zero-cancellation-173, all-pass-system-poles-and-zeros-275]
 
   - slug: root-locus
+    dir: 04-root-locus
+    topics:
+      - {slug: ct4-concept, name: "The root locus: angle and magnitude conditions", note: 01-concept.md}
+      - {slug: ct4-rules, name: "Rules for sketching the root locus", note: 02-rules.md}
     name: Root locus
     sort: 4
     description: Rules for sketching the root locus, breakaway points, asymptotes, crossing of the imaginary axis, effect of adding poles and zeros.

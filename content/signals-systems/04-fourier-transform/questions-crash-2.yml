@@ -1,0 +1,157 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s3-5
+  topic: sg4-properties
+  sources:
+  - code: GATE-2014
+    q: S3-Q5
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is
+  options:
+  - label: A
+    md: real and even function of ω
+  - label: B
+    md: real and odd function of ω
+  - label: C
+    md: imaginary and odd function of ω
+    correct: true
+  - label: D
+    md: imaginary and even function of ω
+  solution: |
+    **Idea:** Symmetry carries over: real + even ↔ real + even; real + odd ↔ **imaginary + odd**.
+
+    **Steps:** $f(-t) = -f(t)$ and $f$ is real → $F(\omega)$ is **imaginary and odd**.
+
+    **Trap:** Thinking odd in time gives "real and odd".
+
+    **Also remember:** $F(\omega) = -2j\int_0^\infty f(t)\sin\omega t\,dt$ for an odd real $f$.
+- key: gate-2014-s3-9
+  topic: sg4-properties
+  sources:
+  - code: GATE-2014
+    q: S3-Q9
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| > 1$. The Fourier transform of the convolved signal $y(t) = x(2t) * x(t/2)$ is
+  options:
+  - label: A
+    md: $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$
+    correct: true
+  - label: B
+    md: $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)$
+  - label: C
+    md: $\dfrac{4}{\omega^2}\sin(2\omega)$
+  - label: D
+    md: $\dfrac{4}{\omega^2}\sin^2\omega$
+  solution: |
+    **Idea:** $X(\omega) = \dfrac{2\sin\omega}{\omega}$; scaling $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$; convolution → product.
+
+    **Steps:** $x(2t) \leftrightarrow \frac12X(\omega/2) = \dfrac{2\sin(\omega/2)}{\omega}$. $x(t/2) \leftrightarrow 2X(2\omega) = \dfrac{2\sin2\omega}{\omega}$. Product: **$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$**.
+
+    **Trap:** Forgetting the $1/|a|$ factor.
+
+    **Also remember:** compressing in time widens the spectrum.
+- key: gate-2023-18
+  topic: sg4-transform
+  sources:
+  - code: GATE-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W_0$ and $0$ for $|\omega| > W_0$. Which one of the following statements is true?
+  options:
+  - label: A
+    md: $x(t)$ tends to be an impulse as $W_0 \to \infty$.
+    correct: true
+  - label: B
+    md: $x(0)$ decreases as $W_0$ increases.
+  - label: C
+    md: At $t = \dfrac{\pi}{2W_0}$, $x(t) = -\dfrac1\pi$
+  - label: D
+    md: At $t = \dfrac{\pi}{2W_0}$, $x(t) = \dfrac1\pi$
+  solution: |
+    **Idea:** $x(t) = \dfrac{\sin W_0t}{\pi t}$ (the sinc pulse).
+
+    **Steps:** $x(0) = W_0/\pi$ grows with $W_0$ (B false). At $t = \pi/2W_0$: $x = \dfrac{1}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$ (C, D false). As $W_0 \to \infty$ the spectrum becomes flat (=1 everywhere), which is the transform of $\delta(t)$: **(A)**.
+
+    **Trap:** Option D looks right only if you forget the $W_0$.
+
+    **Also remember:** a wider spectrum ↔ a narrower pulse.
+- key: apdcl-2023-58
+  topic: sg4-transform
+  sources:
+  - code: APDCL-2023
+    q: '58'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
+  options:
+  - label: A
+    md: $g(t)$ would always be proportional to $f(t)$
+  - label: B
+    md: $g(t)$ would be proportional to $f(t)$ if $f(t)$ is an even function
+    correct: true
+  - label: C
+    md: $g(t)$ would be proportional to $f(t)$ if $f(t)$ is a sinusoidal function
+  - label: D
+    md: $g(t)$ would never be proportional to $f(t)$
+  solution: |
+    **Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
+
+    **Steps:** $g(t) = \int F(u)e^{ju(-t)}du = 2\pi f(-t)$. This equals $2\pi f(t)$ only when $f$ is **even**.
+
+    **Trap:** Treating $g$ as the inverse transform (option A).
+
+    **Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
+- key: gate-2019-6
+  topic: sg4-filters
+  sources:
+  - code: GATE-2019
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A system transfer function is $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$. If $a_1 = b_1 = 0$ and all other coefficients are positive, the transfer function represents a
+  options:
+  - label: A
+    md: low pass filter
+    correct: true
+  - label: B
+    md: high pass filter
+  - label: C
+    md: band pass filter
+  - label: D
+    md: notch filter
+  solution: |
+    **Idea:** Check $|H|$ at $\omega = 0$ and $\omega \to \infty$.
+
+    **Steps:** $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: at DC $= c_1/c_2$ (finite), at high frequency → 0. **Low pass.**
+
+    **Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
+
+    **Also remember:** numerator $s^2 + \omega_0^2$ → notch.

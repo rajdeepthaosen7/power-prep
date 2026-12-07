@@ -86,7 +86,11 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Thevenin with dependent sources', 'ec4-dependent', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Maximum power transfer', 'ec4-max-power', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('superposition-164', 'thevenin-norton-36', 'maximum-power-transfer-40', 'dependent-sources-impedance-237');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('transients-rc-ideal-elements-88', 'transients-rl-switching-dc-offset-315', 'state-equations-of-networks-190');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'Switching: initial and final conditions', 'ec5-initial-final', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'First-order RC and RL circuits', 'ec5-first-order', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'Second-order RLC transients', 'ec5-second-order', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'Switching an AC source: the DC offset', 'ec5-sinusoidal', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('transients-rc-ideal-elements-88', 'transients-rl-switching-dc-offset-315', 'state-equations-of-networks-190');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'sinusoidal-steady-state'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-phasor-circuits-impedance-35', 'network-functions-driving-point-impedance-258', 'transfer-function-of-rlc-network-239', 'constant-resistance-network-297', 'series-rlc-response-to-square-wave-harmonics-283');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('resonance-q-factor-337', 'q-factor-of-coils-246', 'ac-circuits-resonance-203', 'series-rlc-resonance-261', 'resonance-parallel-lc-impedance-vs-frequency-269');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ac-power'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-power-p-q-pf-complex-power-34');
@@ -2444,6 +2448,356 @@ $R = 0$. (Using "$R_L = R_s$" here would be wrong.)
 ```watchout
 - Load power at maximum transfer is half of the power **generated**.
 - Resistive load on a complex source: use the magnitude $|Z_s|$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec5-initial-final'), 1, 'Switching: initial and final conditions', '## What a transient is
+
+When a switch opens or closes, a circuit moves from one steady state to another. In a purely resistive circuit this happens instantly. But inductors and capacitors **store energy**, and stored energy cannot change in zero time. So for a short while the currents and voltages follow a changing path: the **transient**. After it dies out, the circuit is in its new **steady state**.
+
+```definition
+- $t = 0^-$: the instant just **before** switching (old steady state).
+- $t = 0^+$: the instant just **after** switching.
+- $t = \infty$: the new steady state.
+```
+
+## The two continuity rules
+
+```formula
+| Element | Stored energy | Cannot jump | Can jump |
+|---|---|---|---|
+| Inductor | $\tfrac12Li^2$ | **current** $i_L$ | voltage $v_L$ |
+| Capacitor | $\tfrac12Cv^2$ | **voltage** $v_C$ | current $i_C$ |
+$$i_L(0^+) = i_L(0^-), \qquad v_C(0^+) = v_C(0^-)$$
+```
+
+Why: $v_L = L\,di/dt$. A sudden jump in current would need infinite voltage. Likewise $i_C = C\,dv/dt$: a jump in capacitor voltage would need infinite current.
+
+## How L and C behave at the special instants
+
+```formula
+| Element | At $t = 0^+$ (if it held no energy before) | At $t = 0^+$ (if it held energy) | In DC steady state |
+|---|---|---|---|
+| Inductor | **open circuit** ($i = 0$) | current source of $i_L(0^-)$ | **short circuit** |
+| Capacitor | **short circuit** ($v = 0$) | voltage source of $v_C(0^-)$ | **open circuit** |
+```
+
+```remember
+"An uncharged capacitor starts as a short and ends as an open; an un-energised inductor starts as an open and ends as a short."
+```
+
+```example Step into a series RL circuit
+:::given
+A unit step voltage is applied at $t = 0$ to series R–L with zero initial current.
+:::find
+Voltage across R at $0^+$, and the steady state.
+:::step $i(0^+) = i(0^-)$
+$0$
+:::step $v_R(0^+) = R\times0$
+$0$ — all the step appears across L
+:::step Steady state: L is a short
+$i(\infty) = 1/R$, $v_R = 1$, $v_L = 0$
+:::answer
+$v_R(0^+) = 0$. The current never oscillates (only one energy store) and it does not fall back to zero; the inductor ends up storing $\tfrac12L(1/R)^2$.
+```
+
+```example Final capacitor voltage
+:::given
+20 V source, switch, 10 Ω series, then 10 Ω in parallel with 20 µF; capacitor initially uncharged.
+:::find
+$v_C(\infty)$ and the time constant.
+:::step Steady state: capacitor open → divider
+$20\times\dfrac{10}{10 + 10} = 10$ V
+:::step Resistance seen by C (source shorted): 10 ∥ 10
+$5\ \Omega$
+:::step $\tau = RC = 5\times20\times10^{-6}$
+$100\ \mu$s
+:::answer
+$v_C(\infty) = 10$ V, $\tau = 100\ \mu$s.
+```
+
+## Integral and derivative relations
+
+```formula
+$$v_L = L\frac{di}{dt}\ \Leftrightarrow\ i_L(t) = \frac1L\int_0^tv_L\,dt + i_L(0)$$
+$$i_C = C\frac{dv}{dt}\ \Leftrightarrow\ v_C(t) = \frac1C\int_0^ti_C\,dt + v_C(0)$$
+```
+
+```example Inductor current from a given voltage
+:::given
+$v(t) = 12t^2$ V across a 1 H inductor, $i(0) = 0$.
+:::find
+$i(t)$.
+:::step $\int_0^t12t^2\,dt$
+$4t^3$
+:::step Divide by $L = 1$
+$4t^3$
+:::answer
+$i(t) = 4t^3$ A.
+```
+
+## Initial derivatives
+
+To find $di/dt$ at $0^+$, find $v_L(0^+)$ from KVL, then divide by L: $\dfrac{di_L}{dt}(0^+) = \dfrac{v_L(0^+)}{L}$. Similarly $\dfrac{dv_C}{dt}(0^+) = \dfrac{i_C(0^+)}{C}$.
+
+```example di/dt at switching
+:::given
+$V = 10$ V switched onto series $R = 2\ \Omega$, $L = 0.5$ H; $i(0^-) = 0$.
+:::find
+$di/dt$ at $0^+$.
+:::step $i(0^+) = 0$ → no drop on R
+$v_L(0^+) = 10$ V
+:::step $di/dt = v_L/L = 10/0.5$
+$20$ A/s
+:::answer
+20 A/s (= $V/L$).
+```
+
+## Quick revision
+
+```remember
+- $i_L$ and $v_C$ are continuous at switching.
+- Uncharged C: short at $0^+$, open at ∞. Un-energised L: open at $0^+$, short at ∞.
+- $di_L/dt(0^+) = v_L(0^+)/L$; $dv_C/dt(0^+) = i_C(0^+)/C$.
+```
+
+```watchout
+- Capacitor **current** and inductor **voltage** can jump.
+- In DC steady state, replace C by an open and L by a short before solving.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec5-first-order'), 1, 'First-order RC and RL circuits', '## First-order circuits
+
+A circuit with **one** energy store (one L or one C, possibly with many resistors and DC sources) is described by a first-order differential equation. Every current and voltage in it follows the same simple shape.
+
+## Charging a capacitor
+
+A DC source $V$ is switched onto series $R$–$C$ (capacitor initially uncharged). KVL: $V = Ri + v_C$ with $i = C\,dv_C/dt$:
+
+$$RC\frac{dv_C}{dt} + v_C = V$$
+
+```formula
+$$v_C(t) = V\left(1 - e^{-t/RC}\right), \qquad i(t) = \frac VR e^{-t/RC}, \qquad \tau = RC$$
+```
+
+At $t = \tau$ the capacitor is at 63.2 % of $V$; after $5\tau$ it is practically full (99.3 %).
+
+## Current in an RL circuit
+
+$V$ switched onto series $R$–$L$:
+
+```formula
+$$i(t) = \frac VR\left(1 - e^{-t/\tau}\right), \qquad v_L(t) = Ve^{-t/\tau}, \qquad \tau = \frac LR$$
+```
+
+## The universal formula
+
+Every first-order quantity $x(t)$ (any current or voltage) moves exponentially from its value just after switching to its final value:
+
+```formula
+$$x(t) = x(\infty) + \left[x(0^+) - x(\infty)\right]e^{-t/\tau}$$
+$\tau = R_{th}C$ or $L/R_{th}$, where $R_{th}$ is the resistance seen by the C or L with all independent sources switched off.
+```
+
+So every first-order problem reduces to finding **three numbers**: $x(0^+)$, $x(\infty)$ and $\tau$.
+
+```example Switch moves between two sources
+:::given
+A capacitor C is connected through R to a source $V_1$ for a long time. At $t = 0$ the switch moves it (through the same R) to a source $V_2$.
+:::find
+$v_C(t)$.
+:::step Before: steady state, C charged to
+$v_C(0^-) = V_1$
+:::step Continuity
+$v_C(0^+) = V_1$
+:::step Final: charged to the new source
+$v_C(\infty) = V_2$
+:::step Time constant
+$\tau = RC$
+:::step Universal formula
+$v_C = V_2 + (V_1 - V_2)e^{-t/RC}$
+:::answer
+$v_C(t) = (V_2 - V_1)\left(1 - e^{-t/RC}\right) + V_1$. (If the charging path contains two resistors $R$ in series, $\tau = 2RC$.)
+```
+
+## Finding the time constant of a bigger circuit
+
+```example Thevenin resistance seen by L
+:::given
+1 H inductor; looking from its terminals (sources off), a 1 Ω resistor in series with (1 Ω ∥ 1 Ω).
+:::find
+$\tau$.
+:::step $1 \parallel 1$
+$0.5\ \Omega$
+:::step Plus the series 1 Ω
+$R_{th} = 1.5\ \Omega$
+:::step $\tau = L/R_{th}$
+$1/1.5 = 0.67$ s
+:::answer
+$\tau = 2/3$ s.
+```
+
+```remember
+- Only resistors "seen" by the L or C (sources switched off) enter $\tau$.
+- Two inductors in series add; two capacitors in parallel add (before finding $\tau$).
+```
+
+## Energy
+
+```remember
+When a capacitor is charged from a DC source through any resistance, the energy lost in the resistance equals the energy finally stored in the capacitor, $\tfrac12CV^2$: the charging efficiency is always **50 %**.
+```
+
+## Quick revision
+
+```remember
+- $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$.
+- $\tau = R_{th}C$ or $L/R_{th}$.
+- 63.2 % at $\tau$; practically done at $5\tau$.
+- RC charging from DC: 50 % efficiency.
+```
+
+```watchout
+- $\tau$ uses the Thevenin resistance **seen by the element**, not the source''s series resistance alone.
+- $L/R$, not $R/L$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec5-second-order'), 1, 'Second-order RLC transients', '## Second-order circuits
+
+A circuit with **two** independent energy stores (one L and one C, as in a series or parallel RLC) gives a second-order differential equation. Now energy can swing back and forth between L and C, so the response **can oscillate**.
+
+## Series RLC with a DC step
+
+KVL for a series RLC switched onto $V$: $L\dfrac{di}{dt} + Ri + \dfrac1C\int i\,dt = V$. Differentiate:
+
+$$\frac{d^2i}{dt^2} + \frac RL\frac{di}{dt} + \frac{1}{LC}i = 0$$
+
+The characteristic equation $s^2 + \dfrac RLs + \dfrac{1}{LC} = 0$ has the same form as in Control: $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+
+```formula
+$$\omega_n = \frac{1}{\sqrt{LC}}, \qquad \zeta = \frac R2\sqrt{\frac CL}, \qquad \alpha = \zeta\omega_n = \frac{R}{2L}$$
+$\alpha$ = damping (neper) factor.
+```
+
+```formula
+| Condition | Name | Response |
+|---|---|---|
+| $R > 2\sqrt{L/C}$ ($\zeta > 1$) | overdamped | two real roots, slow, no oscillation |
+| $R = 2\sqrt{L/C}$ ($\zeta = 1$) | critically damped | fastest without oscillation |
+| $R < 2\sqrt{L/C}$ ($\zeta < 1$) | underdamped | decaying oscillation at $\omega_d = \sqrt{\omega_n^2 - \alpha^2}$ |
+| $R = 0$ | undamped | sustained oscillation at $\omega_n$ |
+```
+
+```example Nature of an RLC transient
+:::given
+Series RLC: $R = 10\ \Omega$, $L = 1$ mH, $C = 10\ \mu$F; step input.
+:::find
+Is it underdamped? $\omega_n$ and $\zeta$.
+:::step $LC = 10^{-3}\times10^{-5}$
+$10^{-8}$
+:::step $\omega_n = 1/\sqrt{10^{-8}}$
+$10^4$ rad/s
+:::step $\sqrt{C/L} = \sqrt{10^{-5}/10^{-3}}$
+$0.1$
+:::step $\zeta = \dfrac{10}{2}\times0.1$
+$0.5$
+:::answer
+Underdamped, $\zeta = 0.5$ → the capacitor voltage overshoots by about 16 %, at $\omega_d = 10^4\sqrt{0.75} = 8660$ rad/s.
+```
+
+## Parallel RLC
+
+For a parallel RLC (fed by a current source), the roles flip:
+
+```formula
+$$\omega_n = \frac{1}{\sqrt{LC}}, \qquad \alpha = \frac{1}{2RC}, \qquad \zeta = \frac{1}{2R}\sqrt{\frac LC}$$
+A **large** R gives **little** damping in a parallel circuit (opposite of series).
+```
+
+## Initial conditions for second order
+
+To solve a second-order circuit we need two initial conditions: the value and the first derivative of the unknown at $0^+$, found exactly as in topic 1 ($i_L$, $v_C$ continuous; $di_L/dt = v_L/L$; $dv_C/dt = i_C/C$).
+
+```example Initial derivative in an RLC circuit
+:::given
+Series RLC with $v_C(0^-) = 4$ V, $i(0^-) = 0$, switched onto 10 V; $L = 2$ H.
+:::find
+$di/dt$ at $0^+$.
+:::step $i(0^+) = 0$ → no drop on R
+$v_R = 0$
+:::step KVL: $v_L = 10 - v_C(0^+)$
+$10 - 4 = 6$ V
+:::step $di/dt = 6/2$
+$3$ A/s
+:::answer
+3 A/s.
+```
+
+## Quick revision
+
+```remember
+- Series RLC: $\omega_n = 1/\sqrt{LC}$, $\zeta = \frac R2\sqrt{C/L}$; critical $R = 2\sqrt{L/C}$.
+- Parallel RLC: $\zeta = \frac{1}{2R}\sqrt{L/C}$.
+- Two initial conditions: value and derivative at $0^+$.
+```
+
+```watchout
+- Series: more R → more damping. Parallel: more R → less damping.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec5-sinusoidal'), 1, 'Switching an AC source: the DC offset', '## Switching an AC source onto an RL circuit
+
+A sinusoidal source $v = V_m\sin(\omega t + \theta)$ is switched onto series R–L at $t = 0$ (initial current zero). The angle $\theta$ tells **where on the voltage wave** the switch closes.
+
+The solution is the steady-state AC current plus a decaying term that makes the total start at zero:
+
+```formula
+$$i(t) = \frac{V_m}{Z}\sin(\omega t + \theta - \phi) - \frac{V_m}{Z}\sin(\theta - \phi)\,e^{-Rt/L}$$
+$$Z = \sqrt{R^2 + \omega^2L^2}, \qquad \phi = \tan^{-1}\frac{\omega L}{R}$$
+```
+
+The second term is the **DC offset**. Its size depends on $\sin(\theta - \phi)$:
+
+```remember
+- **No DC offset** when $\theta = \phi$: the switch closes exactly where the steady current would be passing through zero anyway.
+- **Maximum DC offset** when $\theta - \phi = \pm90^\circ$. For a highly inductive circuit ($\phi \approx 90^\circ$) this means closing at **voltage zero** ($\theta \approx 0$ or 180°).
+- With maximum offset and a small $R/L$, the first current peak is nearly **twice** the steady AC peak (the **doubling effect**). This is why circuit breakers have a **making current** rating ≈ 2.55 × rms breaking current.
+```
+
+```example Angle for maximum DC offset
+:::given
+$R = 3.77\ \Omega$, $L = 10$ mH, $v = 150\sin(377t + \theta)$.
+:::find
+$\theta$ for no offset and for maximum offset.
+:::step $\omega L = 377\times0.01$
+$3.77\ \Omega$
+:::step $\phi = \tan^{-1}(3.77/3.77)$
+$45^\circ$
+:::step No offset: $\theta = \phi$
+$45^\circ$
+:::step Maximum: $\theta = \phi - 90^\circ$
+$-45^\circ$ (or $\phi + 90^\circ = 135^\circ$)
+:::answer
+No offset at 45°; maximum offset at −45° (or 135°).
+```
+
+## The same idea elsewhere
+
+```remember
+- **Power system faults:** a fault on a line behaves like closing an RL circuit; the asymmetric fault current is this DC offset (Power Systems, symmetrical faults).
+- **Transformer inrush:** switching a transformer at voltage zero makes the core flux swing to nearly twice its normal peak (the flux version of the doubling effect), saturating the core.
+- **Capacitor switching:** an AC source switched onto a capacitor at voltage peak gives a huge current spike (capacitor voltage cannot jump).
+```
+
+## Quick revision
+
+```remember
+- DC offset $\propto \sin(\theta - \phi)$, decays with $\tau = L/R$.
+- No offset at $\theta = \phi$; maximum at $\theta - \phi = \pm90^\circ$.
+- Doubling effect: first peak up to 2× steady peak.
+```
+
+```watchout
+- $\phi$ is the circuit''s impedance angle; $\theta$ is the switching angle on the voltage wave.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -14603,6 +14957,178 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-superposition');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the...', 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
+', '**Idea:** For an inductor $i = \dfrac1L\int_0^t v\,dt + i(0)$.
+
+**Steps:** $i = \int_0^t 12t^2\,dt = 4t^3$ A. **$4t^3$**.
+
+**Trap:** $24t$ is the derivative, which is the capacitor relation.
+
+**Also remember:** $v = L\,di/dt$ ⇔ $i = \frac1L\int v\,dt$.
+
+**Asked before (APSC):** UTO 2025 Q21 (same question)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the...'), stem_md = 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
+', solution_md = '**Idea:** For an inductor $i = \dfrac1L\int_0^t v\,dt + i(0)$.
+
+**Steps:** $i = \int_0^t 12t^2\,dt = 4t^3$ A. **$4t^3$**.
+
+**Trap:** $24t$ is the derivative, which is the capacitor relation.
+
+**Also remember:** $v = L\,di/dt$ ⇔ $i = \frac1L\int v\,dt$.
+
+**Asked before (APSC):** UTO 2025 Q21 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$12t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$24t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$12t^3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4t^3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A unit step voltage is applied at $t = 0$ to a series RL circuit with zero initial conditions.', 'A unit step voltage is applied at $t = 0$ to a series RL circuit with zero initial conditions.
+', '**Idea:** An inductor''s current cannot jump; at $t = 0^+$ it is an **open circuit**.
+
+**Steps:** $i(0^+) = i(0^-) = 0$, so $v_R(0^+) = 0$ (all the step appears across $L$). **(B)**.
+
+**Trap:** (A) needs both L and C; (C) and (D) are false: in steady state $i = 1/R$ and the inductor stores $\frac12Li^2 > 0$.
+
+**Also remember:** $i(t) = \frac1R(1 - e^{-Rt/L})$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unit step voltage is applied at $t = 0$ to a series RL circuit with zero initial conditions.'), stem_md = 'A unit step voltage is applied at $t = 0$ to a series RL circuit with zero initial conditions.
+', solution_md = '**Idea:** An inductor''s current cannot jump; at $t = 0^+$ it is an **open circuit**.
+
+**Steps:** $i(0^+) = i(0^-) = 0$, so $v_R(0^+) = 0$ (all the step appears across $L$). **(B)**.
+
+**Trap:** (A) needs both L and C; (C) and (D) are false: in steady state $i = 1/R$ and the inductor stores $\frac12Li^2 > 0$.
+
+**Also remember:** $i(t) = \frac1R(1 - e^{-Rt/L})$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is possible for the current to be oscillatory.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The voltage across the resistor at $t = 0^+$ is zero.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The energy stored in the inductor in the steady state is zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The resistor current eventually falls to zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A 20 V source is connected through a switch and a 10 Ω series resistor to a parallel combination of a 10 Ω resistor and a 20 µF capacitor. The initial...', 'A 20 V source is connected through a switch and a 10 Ω series resistor to a parallel combination of a 10 Ω resistor and a 20 µF capacitor. The initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is
+', '**Idea:** In DC steady state a capacitor is an **open circuit**.
+
+**Steps:** With C open, the two 10 Ω resistors form a divider: $v_C = 20\times\dfrac{10}{10 + 10} = $ **10 V**.
+
+**Trap:** 20 V forgets the parallel 10 Ω; 0 V is the value at $t = 0^+$.
+
+**Also remember:** time constant $= C\times(10 \parallel 10) = 20\ \mu\text{F}\times5\ \Omega = 100\ \mu$s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 20 V source is connected through a switch and a 10 Ω series resistor to a parallel combination of a 10 Ω resistor and a 20 µF capacitor. The initial...'), stem_md = 'A 20 V source is connected through a switch and a 10 Ω series resistor to a parallel combination of a 10 Ω resistor and a 20 µF capacitor. The initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is
+', solution_md = '**Idea:** In DC steady state a capacitor is an **open circuit**.
+
+**Steps:** With C open, the two 10 Ω resistors form a divider: $v_C = 20\times\dfrac{10}{10 + 10} = $ **10 V**.
+
+**Trap:** 20 V forgets the parallel 10 Ω; 0 V is the value at $t = 0^+$.
+
+**Also remember:** time constant $= C\times(10 \parallel 10) = 20\ \mu\text{F}\times5\ \Omega = 100\ \mu$s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-sinusoidal';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched at $t = 0$ onto $v(t) = 150\sin(377t + \theta)$. The value of $\theta$ in degrees which...', 'A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched at $t = 0$ onto $v(t) = 150\sin(377t + \theta)$. The value of $\theta$ in degrees which will give the maximum value of DC offset of the current at the time of switching is
+', '**Idea:** DC offset $\propto \sin(\theta - \phi)$ where $\phi = \tan^{-1}(\omega L/R)$. Maximum when $\theta - \phi = \pm90^\circ$.
+
+**Steps:** $\omega L = 377\times0.01 = 3.77 = R$, so $\phi = 45^\circ$. $\theta = 45 - 90 = $ **−45°** (or 135°).
+
+**Trap:** $\theta = 45^\circ$ gives **zero** offset.
+
+**Also remember:** the maximum first peak is nearly twice the AC peak (doubling effect).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched at $t = 0$ onto $v(t) = 150\sin(377t + \theta)$. The value of $\theta$ in degrees which...'), stem_md = 'A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched at $t = 0$ onto $v(t) = 150\sin(377t + \theta)$. The value of $\theta$ in degrees which will give the maximum value of DC offset of the current at the time of switching is
+', solution_md = '**Idea:** DC offset $\propto \sin(\theta - \phi)$ where $\phi = \tan^{-1}(\omega L/R)$. Maximum when $\theta - \phi = \pm90^\circ$.
+
+**Steps:** $\omega L = 377\times0.01 = 3.77 = R$, so $\phi = 45^\circ$. $\theta = 45 - 90 = $ **−45°** (or 135°).
+
+**Trap:** $\theta = 45^\circ$ gives **zero** offset.
+
+**Also remember:** the maximum first peak is nearly twice the AC peak (doubling effect).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−45', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−30', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-sinusoidal');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 110, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq');
