@@ -1,0 +1,68 @@
+## The p-n junction diode
+
+```definition
+**Diode:** a p-n junction that conducts easily in one direction (forward bias: p side positive) and blocks in the other (reverse bias).
+**Diode equation:** $$I = I_s\left(e^{V/\eta V_T} - 1\right), \quad V_T = \frac{kT}{q} \approx 26\text{ mV at room temperature}$$
+Cut-in voltage: about **0.7 V for silicon**, 0.3 V for germanium.
+```
+
+## Diode models (for circuit problems)
+
+| Model | Forward | Reverse |
+|---|---|---|
+| Ideal | short circuit (0 V) | open circuit |
+| Constant drop | 0.7 V battery | open |
+| Piecewise linear | 0.7 V + resistance $r_d$ | open |
+
+```example Piecewise-linear diode
+:::given
+Diode: $i = (v - 0.7)/500$ for $v \ge 0.7$ V; in series with 1 kΩ across 10 V (forward).
+:::find
+Current.
+:::step KVL: $10 = 0.7 + 500i + 1000i$
+$1500i = 9.3$
+:::step Solve
+$i = 6.2$ mA
+:::answer
+**6.2 mA.**
+```
+
+```remember
+**Method for circuits with several diodes:** assume each diode ON or OFF, solve, then check: an ON diode must carry forward current; an OFF diode must have reverse (or < 0.7 V) voltage. If a check fails, change the assumption.
+```
+
+## Rectifiers and filters (quick recap)
+
+```formula
+| Circuit | $V_{dc}$ (no filter) | PIV |
+|---|---|---|
+| Half-wave | $V_m/\pi$ | $V_m$; **$2V_m$ with a capacitor filter** |
+| Centre-tap full-wave | $2V_m/\pi$ | $2V_m$ |
+| Bridge | $2V_m/\pi$ | $V_m$ |
+```
+
+```example PIV with a capacitor filter
+:::given
+Half-wave rectifier with capacitor-input filter, input 10 V rms.
+:::find
+Peak reverse voltage on the diode.
+:::step $V_m = 10\sqrt2$
+$14.14$ V
+:::step Capacitor holds $+V_m$ while the input swings to $-V_m$
+PIV $= 2V_m = 28.3$ V
+:::answer
+**28.3 V.**
+```
+
+## Clippers and clampers
+
+```definition
+- **Clipper (limiter):** removes the part of the signal above (or below) a set level. Diode + reference battery; output limited to $V_{ref} + 0.7$ V.
+- **Clamper (DC restorer):** shifts the whole waveform up or down without changing its shape. Capacitor + diode; the capacitor charges to the peak, so the output swings between 0 and $\pm2V_m$.
+- **Voltage doubler:** two diodes + two capacitors give $2V_m$ DC.
+```
+
+```remember
+- Clipper: shape changes, no capacitor (needed).
+- Clamper: shape same, DC level changes; needs $RC \gg T$.
+```

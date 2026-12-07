@@ -1,0 +1,284 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2015-s2-25
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2015
+    q: S2-Q25
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base (CB) and the base-emitter (BE) junctions?
+  options:
+  - label: A
+    md: The CB junction is forward biased and the BE junction is reverse biased.
+  - label: B
+    md: The CB junction is reverse biased and the BE junction is forward biased.
+  - label: C
+    md: Both the CB and BE junctions are forward biased.
+    correct: true
+  - label: D
+    md: Both the CB and BE junctions are reverse biased.
+  solution: |
+    **Idea:** Four modes from the two junction biases.
+
+    **Steps:** Saturation: **both forward biased** ($V_{CE} \approx 0.2$ V).
+
+    **Trap:** (B) is the active (amplifier) region.
+
+    **Also remember:** cut-off: both reverse; reverse-active: CB forward, BE reverse.
+- key: aegcl-2023-63
+  topic: ad6-bjt
+  sources:
+  - code: AEGCL-2023
+    q: '63'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
+  options:
+  - label: A
+    md: 4.5 V
+    correct: true
+  - label: B
+    md: 4.0 V
+  - label: C
+    md: 8.0 V
+  - label: D
+    md: 12.0 V
+  solution: |
+    **Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
+
+    **Steps:** $V_o/V_i = 10^{15/20} = 5.62$ → $V_o = 0.8\times5.62 = $ **4.5 V**.
+
+    **Trap:** Using $10\log$ (power) gives 25.3.
+
+    **Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
+- key: gate-2022-30
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2022
+    q: '30'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If only 5 % of the supplied power to a cable reaches the output terminal, the power loss in the cable, in decibels, is (round off to nearest integer)
+  nat:
+    min: 13
+    max: 13
+  options:
+  - label: A
+    md: '5'
+  - label: B
+    md: '10'
+  - label: C
+    md: '13'
+    correct: true
+  - label: D
+    md: '26'
+  solution: |
+    **Idea:** Power ratio in dB $= 10\log_{10}(P_1/P_2)$.
+
+    **Steps:** $10\log(1/0.05) = 10\log20 = $ **13 dB**.
+
+    **Trap:** Using $20\log$ (26 dB) for a power ratio.
+
+    **Also remember:** 3 dB = half power.
+- key: gate-2019-16
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2019
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given $V_{GS}$ is the gate-source voltage, $V_{DS}$ is the drain-source voltage, and $V_{TH}$ is the threshold voltage of an enhancement type NMOS transistor, the conditions for the transistor to be biased in saturation are
+  options:
+  - label: A
+    md: $V_{GS} < V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$
+  - label: B
+    md: $V_{GS} > V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$
+    correct: true
+  - label: C
+    md: $V_{GS} > V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$
+  - label: D
+    md: $V_{GS} < V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$
+  solution: |
+    **Idea:** The channel must exist, and be pinched off at the drain.
+
+    **Steps:** **$V_{GS} > V_{TH}$** and **$V_{DS} \ge V_{GS} - V_{TH}$**.
+
+    **Trap:** (C) is the triode (linear) region.
+
+    **Also remember:** in saturation $I_D = \frac12k(V_{GS} - V_{TH})^2$, independent of $V_{DS}$ (ideally).
+- key: gate-2020-14
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2020
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A common-source amplifier with a drain resistance $R_D = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $g_m$ is 520 µA/V, the voltage gain of the amplifier is closest to
+  options:
+  - label: A
+    md: −2.44
+    correct: true
+  - label: B
+    md: −1.22
+  - label: C
+    md: '1.22'
+  - label: D
+    md: '2.44'
+  solution: |
+    **Idea:** CS gain $= -g_mR_D$ (ignoring $r_o$).
+
+    **Steps:** $-520\times10^{-6}\times4700 = $ **−2.44**.
+
+    **Trap:** The supply voltage is not needed; CS is inverting.
+
+    **Also remember:** CE BJT: $A_v = -g_mR_C$, $g_m = I_C/V_T$.
+- key: gate-2025-16
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2025
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is true about the small signal voltage gain of a MOSFET based single stage amplifier?
+  options:
+  - label: A
+    md: Common source and common gate amplifiers are both inverting amplifiers
+  - label: B
+    md: Common source and common gate amplifiers are both non-inverting amplifiers
+  - label: C
+    md: Common source amplifier is inverting and common gate amplifier is non-inverting amplifier
+    correct: true
+  - label: D
+    md: Common source amplifier is non-inverting and common gate amplifier is inverting amplifier
+  solution: |
+    **Idea:** Where the input goes decides the sign.
+
+    **Steps:** CS: input at gate, output at drain → $-g_mR_D$ (**inverting**). CG: input at source → $+g_mR_D$ (**non-inverting**).
+
+    **Trap:** Common drain (follower) is non-inverting with gain ≈ 1.
+
+    **Also remember:** BJT: CE inverting, CB and CC non-inverting.
+- key: gate-2022-12
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2022
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: '1'
+  - label: C
+    md: '100'
+  - label: D
+    md: infinite
+    correct: true
+  solution: |
+    **Idea:** An ideal MOSFET gate draws **no current**.
+
+    **Steps:** Current gain $= i_{out}/i_{in}$ with $i_{in} = 0$ → **infinite**.
+
+    **Trap:** Voltage gain of a common drain is ≈ 1; current gain is not.
+
+    **Also remember:** common drain = source follower: high input, low output impedance (buffer).
+- key: gate-2019-17
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2019
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A current controlled current source (CCCS) has an input impedance of 10 Ω and output impedance of 100 kΩ. When this CCCS is used in a negative feedback closed loop with a loop gain of 9, the closed loop output impedance is
+  options:
+  - label: A
+    md: 10 Ω
+  - label: B
+    md: 100 Ω
+  - label: C
+    md: 100 kΩ
+  - label: D
+    md: 1000 kΩ
+    correct: true
+  solution: |
+    **Idea:** A current amplifier samples output **current** (series at output) → feedback **raises** output impedance by $(1 + T)$.
+
+    **Steps:** $100\text{ k}\times(1 + 9) = $ **1000 kΩ**. (Input impedance falls to 1 Ω: shunt mixing.)
+
+    **Trap:** Dividing instead of multiplying.
+
+    **Also remember:** voltage sampling (shunt) lowers output impedance; series mixing raises input impedance.
+- key: gate-2013-13
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2013
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a feedback network, an amplifier of gain $A_0$ has its output voltage $v_{out}$ sampled, and a fraction $v_f = kv_{out}$ is subtracted in series from the input voltage. If the feedback factor k is increased, then the
+  options:
+  - label: A
+    md: input impedance increases and output impedance decreases
+    correct: true
+  - label: B
+    md: input impedance increases and output impedance also increases
+  - label: C
+    md: input impedance decreases and output impedance also decreases
+  - label: D
+    md: input impedance decreases and output impedance increases
+  solution: |
+    **Idea:** This is series–shunt (voltage) feedback: series at input, shunt (voltage sampling) at output.
+
+    **Steps:** $Z_{in}\times(1 + kA_0)$ ↑, $Z_{out}\div(1 + kA_0)$ ↓. More $k$ → **input up, output down**.
+
+    **Trap:** Mixing up the type of feedback.
+
+    **Also remember:** this is the ideal voltage amplifier (op-amp non-inverting stage).

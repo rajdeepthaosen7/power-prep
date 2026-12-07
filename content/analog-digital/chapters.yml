@@ -51,12 +51,20 @@ chapters:
                     a-d-converter-sar-16, a-d-converter-flash-294, a-d-converter-resolution-bits-287, a-d-converter-quantization-output-code-349]
 
   - slug: diodes
+    dir: 05-diodes
+    topics:
+      - {slug: ad5-diode-circuits, name: "Diode models and circuits", note: 01-diode-circuits.md}
+      - {slug: ad5-zener, name: "Zener regulator and special diodes", note: 02-zener-regulator.md}
     name: Diodes and their circuits
     sort: 5
     description: Semiconductor basics, diode models, clippers, clampers, rectifiers and peak inverse voltage, Zener regulators.
     legacy_topics: [diode-circuits-7, diode-rectifiers-peak-inverse-voltage-160, zener-regulator-162, semiconductor-devices-mos-capacitor-327]
 
   - slug: transistors-amplifiers
+    dir: 06-transistors-amplifiers
+    topics:
+      - {slug: ad6-bjt, name: "BJT regions, biasing and gain", note: 01-bjt.md}
+      - {slug: ad6-mosfet-feedback, name: "MOSFET amplifiers and feedback", note: 02-mosfet-feedback.md}
     name: Transistors and amplifiers
     sort: 6
     description: BJT and MOSFET biasing and regions, small-signal amplifiers, current mirrors, gain in dB, feedback amplifiers, power amplifiers.

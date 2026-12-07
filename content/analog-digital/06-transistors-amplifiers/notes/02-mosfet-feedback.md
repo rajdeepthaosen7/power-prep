@@ -1,0 +1,63 @@
+## MOSFET
+
+```definition
+**Enhancement NMOS:** no channel at $V_{GS} = 0$; a channel forms when $V_{GS} > V_{TH}$. The gate is insulated (oxide), so the **gate current is zero**.
+```
+
+```formula
+| Region | Condition | Drain current |
+|---|---|---|
+| Cut-off | $V_{GS} < V_{TH}$ | $0$ |
+| Triode (linear) | $V_{GS} > V_{TH}$, $V_{DS} < V_{GS} - V_{TH}$ | $k\left[(V_{GS} - V_{TH})V_{DS} - \frac12V_{DS}^2\right]$ |
+| **Saturation** (amplifier) | $V_{GS} > V_{TH}$, $V_{DS} \ge V_{GS} - V_{TH}$ | $\frac12k(V_{GS} - V_{TH})^2$ |
+Transconductance: $g_m = k(V_{GS} - V_{TH}) = \sqrt{2kI_D}$.
+```
+
+## MOSFET amplifiers
+
+| Configuration | Input / output | Voltage gain | Notes |
+|---|---|---|---|
+| **Common source** | gate / drain | $-g_mR_D$ (**inverting**) | main gain stage |
+| **Common gate** | source / drain | $+g_mR_D$ (**non-inverting**) | low input impedance |
+| **Common drain** (source follower) | gate / source | ≈ 1 | buffer; current gain **infinite** (ideal, no gate current) |
+
+```example Common-source gain
+:::given
+$R_D = 4.7$ kΩ, $g_m = 520$ µA/V.
+:::find
+Voltage gain.
+:::step $A_v = -g_mR_D = -520\times10^{-6}\times4700$
+$-2.44$
+:::answer
+**−2.44.**
+```
+
+## Negative feedback
+
+```formula
+$$A_f = \frac{A}{1 + A\beta}$$
+$A\beta$ = **loop gain**. If $A\beta \gg 1$: $A_f \approx 1/\beta$ (set by the passive feedback network).
+```
+
+```remember
+**Benefits:** stable gain, wider bandwidth (gain × bandwidth constant), less distortion and noise, controlled impedances. **Cost:** lower gain.
+**Effect on impedances** (factor $1 + A\beta$):
+| Feedback type (sampling–mixing) | $Z_{in}$ | $Z_{out}$ | Ideal amplifier |
+|---|---|---|---|
+| Voltage–series (series–shunt) | ↑ | ↓ | voltage amplifier |
+| Current–series (series–series) | ↑ | ↑ | transconductance |
+| Voltage–shunt (shunt–shunt) | ↓ | ↓ | transresistance |
+| Current–shunt (shunt–series) | ↓ | ↑ | **current amplifier** |
+Rule: **series** connection raises impedance; **shunt** lowers it.
+```
+
+```example Current amplifier with feedback
+:::given
+CCCS: $Z_{in} = 10$ Ω, $Z_{out} = 100$ kΩ; negative feedback with loop gain 9.
+:::find
+Closed-loop output impedance.
+:::step Current sampling (series at output) multiplies $Z_{out}$ by $1 + 9$
+$100\text{ k}\times10$
+:::answer
+**1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
+```

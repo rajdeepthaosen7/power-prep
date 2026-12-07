@@ -1,0 +1,95 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-66
+  topic: me6-transducers
+  sources:
+  - code: APGCL-2023
+    q: '66'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
+  options:
+  - label: A
+    md: 240 Ω
+  - label: B
+    md: $2\times10^{-6}$ Ω
+  - label: C
+    md: $24\times10^{-5}$ Ω
+    correct: true
+  - label: D
+    md: $1.2\times10^{-4}$ Ω
+  solution: |
+    **Idea:** Gauge factor $G = \dfrac{\Delta R/R}{\varepsilon}$.
+
+    **Steps:** $\Delta R = GR\varepsilon = 2\times120\times10^{-6} = 2.4\times10^{-4} = $ **$24\times10^{-5}$ Ω**.
+
+    **Trap:** Forgetting $\varepsilon$ (240 Ω).
+
+    **Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
+- key: gate-1997-1-7
+  topic: me6-transducers
+  sources:
+  - code: GATE-1997
+    q: '1.7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an LVDT, the two secondary voltages
+  options:
+  - label: A
+    md: are independent of the core position
+  - label: B
+    md: vary unequally depending on the core position
+    correct: true
+  - label: C
+    md: vary equally depending on the core position
+  - label: D
+    md: are always in phase quadrature
+  solution: |
+    **Idea:** The secondaries are connected in series opposition; the core position decides how much flux links each.
+
+    **Steps:** Moving the core raises one secondary voltage and lowers the other → they **vary unequally**; the difference is the output.
+
+    **Trap:** At the null (centre) they are equal, but not in general.
+
+    **Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
+- key: apdcl-2023-99
+  topic: me6-transducers
+  sources:
+  - code: APDCL-2023
+    q: '99'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following types of instrument is used to measure very small currents of high frequency?
+  options:
+  - label: A
+    md: Induction type instrument
+  - label: B
+    md: Dynamometer type instrument
+  - label: C
+    md: Permanent magnet moving-coil type instrument
+  - label: D
+    md: Thermocouple type instrument
+    correct: true
+  solution: |
+    **Idea:** Heating ($I^2R$) depends on rms value at **any** frequency.
+
+    **Steps:** A **thermocouple instrument** (heater + thermocouple + PMMC meter) reads true rms up to RF.
+
+    **Trap:** PMMC alone reads only DC (average).
+
+    **Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).

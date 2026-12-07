@@ -70,6 +70,9 @@ chapters:
     legacy_topics: [cro-6, digital-meters-timer-counter-306]
 
   - slug: transducers
+    dir: 06-transducers
+    topics:
+      - {slug: me6-transducers, name: "Transducers", note: 01-transducers.md}
     name: Transducers
     sort: 6
     description: Strain gauge and gauge factor, LVDT, thermistor, thermocouple and RTD, transducer bridges.

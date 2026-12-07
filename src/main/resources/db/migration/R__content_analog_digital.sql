@@ -58,8 +58,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Counters, registers and sequence detectors', 'ad3-counters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('bjt-biasing-region-of-operation-8', 'bjt-current-mirror-210', 'bjt-small-signal-amplifier-11', 'mosfet-region-of-operation-317', 'mosfet-small-signal-amplifier-325', 'mosfet-amplifiers-small-signal-334', 'amplifier-gain-in-db-158', 'feedback-amplifiers-impedance-240', 'power-amplifiers-push-pull-efficiency-178');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Diode models and circuits', 'ad5-diode-circuits', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Zener regulator and special diodes', 'ad5-zener', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'BJT regions, biasing and gain', 'ad6-bjt', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'MOSFET amplifiers and feedback', 'ad6-mosfet-feedback', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('bjt-biasing-region-of-operation-8', 'bjt-current-mirror-210', 'bjt-small-signal-amplifier-11', 'mosfet-region-of-operation-317', 'mosfet-small-signal-amplifier-325', 'mosfet-amplifiers-small-signal-334', 'amplifier-gain-in-db-158', 'feedback-amplifiers-impedance-240', 'power-amplifiers-push-pull-efficiency-178');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'The op-amp and its ideal model', 'ad7-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Feedback: negative or positive, and its four types', 'ad7-feedback', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Linear op-amp circuits', 'ad7-circuits', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -879,6 +883,288 @@ Output sequence.
 ```remember
 - **Moore machine:** output depends only on the present state.
 - **Mealy machine:** output depends on state **and** input (usually needs fewer states).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits'), 1, 'Diode models and circuits', '## The p-n junction diode
+
+```definition
+**Diode:** a p-n junction that conducts easily in one direction (forward bias: p side positive) and blocks in the other (reverse bias).
+**Diode equation:** $$I = I_s\left(e^{V/\eta V_T} - 1\right), \quad V_T = \frac{kT}{q} \approx 26\text{ mV at room temperature}$$
+Cut-in voltage: about **0.7 V for silicon**, 0.3 V for germanium.
+```
+
+## Diode models (for circuit problems)
+
+| Model | Forward | Reverse |
+|---|---|---|
+| Ideal | short circuit (0 V) | open circuit |
+| Constant drop | 0.7 V battery | open |
+| Piecewise linear | 0.7 V + resistance $r_d$ | open |
+
+```example Piecewise-linear diode
+:::given
+Diode: $i = (v - 0.7)/500$ for $v \ge 0.7$ V; in series with 1 kΩ across 10 V (forward).
+:::find
+Current.
+:::step KVL: $10 = 0.7 + 500i + 1000i$
+$1500i = 9.3$
+:::step Solve
+$i = 6.2$ mA
+:::answer
+**6.2 mA.**
+```
+
+```remember
+**Method for circuits with several diodes:** assume each diode ON or OFF, solve, then check: an ON diode must carry forward current; an OFF diode must have reverse (or < 0.7 V) voltage. If a check fails, change the assumption.
+```
+
+## Rectifiers and filters (quick recap)
+
+```formula
+| Circuit | $V_{dc}$ (no filter) | PIV |
+|---|---|---|
+| Half-wave | $V_m/\pi$ | $V_m$; **$2V_m$ with a capacitor filter** |
+| Centre-tap full-wave | $2V_m/\pi$ | $2V_m$ |
+| Bridge | $2V_m/\pi$ | $V_m$ |
+```
+
+```example PIV with a capacitor filter
+:::given
+Half-wave rectifier with capacitor-input filter, input 10 V rms.
+:::find
+Peak reverse voltage on the diode.
+:::step $V_m = 10\sqrt2$
+$14.14$ V
+:::step Capacitor holds $+V_m$ while the input swings to $-V_m$
+PIV $= 2V_m = 28.3$ V
+:::answer
+**28.3 V.**
+```
+
+## Clippers and clampers
+
+```definition
+- **Clipper (limiter):** removes the part of the signal above (or below) a set level. Diode + reference battery; output limited to $V_{ref} + 0.7$ V.
+- **Clamper (DC restorer):** shifts the whole waveform up or down without changing its shape. Capacitor + diode; the capacitor charges to the peak, so the output swings between 0 and $\pm2V_m$.
+- **Voltage doubler:** two diodes + two capacitors give $2V_m$ DC.
+```
+
+```remember
+- Clipper: shape changes, no capacitor (needed).
+- Clamper: shape same, DC level changes; needs $RC \gg T$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-zener'), 1, 'Zener regulator and special diodes', '## Zener diode
+
+```definition
+**Zener diode:** a heavily doped diode designed to work in **reverse breakdown**. In breakdown, the voltage stays almost constant at $V_Z$ over a wide range of current → used as a **voltage regulator** and reference.
+- Below about 5 V: **Zener breakdown** (field emission, negative temperature coefficient).
+- Above about 6 V: **avalanche breakdown** (positive temperature coefficient).
+```
+
+## Zener shunt regulator
+
+A series resistor $R_s$ from the input, Zener in parallel with the load.
+
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+Design rules:
+- **Worst case for staying in regulation:** minimum $V_{in}$ and maximum $I_L$ → $I_Z \ge I_{Z,min}$.
+- **Worst case for Zener power:** maximum $V_{in}$ and minimum $I_L$ → $P_Z = V_ZI_Z \le P_{Z,max}$.
+```
+
+```example Series resistor
+:::given
+$V_{in}$ = 20–30 V, $I_L$ = 10–15 mA, $V_Z = 5$ V, $I_{Z,min} = 0$.
+:::find
+$R_s$.
+:::step Minimum input must still supply the maximum load
+$R_s = \dfrac{20 - 5}{15\text{ mA}}$
+:::step Evaluate
+$1$ kΩ
+:::step Check Zener current at 30 V, 10 mA: $I_s = 25/1000 = 25$ mA
+$I_Z = 15$ mA (Zener must handle $5\times0.015 = 75$ mW)
+:::answer
+**$R_s = 1$ kΩ.**
+```
+
+```example Minimum load resistance
+:::given
+5 V, 2.5 W Zener; $R_s = 6$ Ω; input 6–8 V.
+:::find
+Minimum $R_L$.
+:::step Zener current limit $= 2.5/5$
+$0.5$ A
+:::step At 8 V: $I_s = 3/6 = 0.5$ A — Zener can take all of it (open load is safe)
+OK
+:::step At 6 V: $I_s = 1/6 = 0.167$ A; the load can take at most this
+$R_L \ge 5/0.167$
+:::answer
+**$R_{L,min} = 30$ Ω.**
+```
+
+```formula
+**Line regulation** $= \dfrac{\Delta V_o}{\Delta V_{in}}$; **load regulation** $= \dfrac{V_{NL} - V_{FL}}{V_{FL}}\times100\%$.
+A **series pass transistor** (emitter follower) with the Zener at its base handles larger currents: $V_o = V_Z - V_{BE}$.
+```
+
+## Other special diodes
+
+- **LED:** emits light when forward biased (GaAs, GaP); forward drop 1.5–3 V.
+- **Photodiode:** reverse biased; current proportional to light.
+- **Varactor:** reverse-biased junction used as a voltage-controlled capacitor.
+- **Schottky:** metal–semiconductor, low drop (0.3 V), very fast (no stored charge).
+- **Tunnel diode:** negative resistance region (very heavy doping).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt'), 1, 'BJT regions, biasing and gain', '## BJT basics
+
+```formula
+$$I_E = I_C + I_B, \qquad I_C = \beta I_B, \qquad \alpha = \frac{I_C}{I_E} = \frac{\beta}{1 + \beta}$$
+```
+
+## Regions of operation
+
+| Region | BE junction | CB junction | Use |
+|---|---|---|---|
+| **Cut-off** | reverse | reverse | switch OFF |
+| **Active** | forward | reverse | **amplifier** |
+| **Saturation** | forward | **forward** | switch ON ($V_{CE,sat} \approx 0.2$ V) |
+| Reverse active | reverse | forward | rarely used |
+
+```remember
+**Test for saturation:** find $I_B$, then $\beta I_B$. If this is more than the largest possible collector current $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$, the transistor is **saturated**.
+```
+
+```example Active or saturated?
+:::given
+$V_{CC} = 10$ V, $R_B = 100$ kΩ from 10 V, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V.
+:::find
+Region.
+:::step $I_B = (10 - 0.7)/100\text{ k}$
+$93$ µA
+:::step $\beta I_B$
+$9.3$ mA
+:::step Maximum $I_C = (10 - 0.2)/2\text{ k}$
+$4.9$ mA < 9.3 mA
+:::answer
+**Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
+```
+
+## Biasing
+
+The **voltage-divider bias** with an emitter resistor is the most stable: $V_B = V_{CC}\dfrac{R_2}{R_1 + R_2}$, $V_E = V_B - 0.7$, $I_E = V_E/R_E$. The emitter resistor gives negative feedback that keeps $I_C$ steady against changes in $\beta$ and temperature.
+
+```formula
+Stability factor $S = \dfrac{\partial I_C}{\partial I_{CO}}$: fixed bias $S = 1 + \beta$ (poor); voltage-divider bias $S$ small (good).
+```
+
+## Small-signal amplifier
+
+```formula
+$$g_m = \frac{I_C}{V_T}, \qquad r_\pi = \frac{\beta}{g_m}$$
+Common emitter (no $R_E$ bypass issues): $$A_v = -g_mR_C = -\frac{\beta R_C}{r_\pi}$$
+With an unbypassed $R_E$: $A_v \approx -\dfrac{R_C}{R_E}$.
+```
+
+| Configuration | Voltage gain | Current gain | $Z_{in}$ | $Z_{out}$ | Phase |
+|---|---|---|---|---|---|
+| **CE** | high | high | medium | medium-high | **180°** |
+| **CB** | high | ≈ 1 | low | high | 0° |
+| **CC (emitter follower)** | ≈ 1 | high | high | low | 0° |
+
+## Gain in decibels
+
+```formula
+Power: $G_{dB} = 10\log\dfrac{P_2}{P_1}$; voltage (same impedance): $G_{dB} = 20\log\dfrac{V_2}{V_1}$.
+Cascade: total dB gain = sum of stage gains.
+```
+
+```example From dB to volts
+:::given
+Voltage gain 15 dB, input 0.8 V.
+:::find
+Output.
+:::step $10^{15/20}$
+$5.62$
+:::step $0.8\times5.62$
+$4.5$ V
+:::answer
+**4.5 V.**
+```
+
+```example Cable loss
+:::given
+Only 5 % of the input power reaches the end of a cable.
+:::find
+Loss in dB.
+:::step $10\log(1/0.05) = 10\log20$
+$13.0$
+:::answer
+**13 dB.**
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback'), 1, 'MOSFET amplifiers and feedback', '## MOSFET
+
+```definition
+**Enhancement NMOS:** no channel at $V_{GS} = 0$; a channel forms when $V_{GS} > V_{TH}$. The gate is insulated (oxide), so the **gate current is zero**.
+```
+
+```formula
+| Region | Condition | Drain current |
+|---|---|---|
+| Cut-off | $V_{GS} < V_{TH}$ | $0$ |
+| Triode (linear) | $V_{GS} > V_{TH}$, $V_{DS} < V_{GS} - V_{TH}$ | $k\left[(V_{GS} - V_{TH})V_{DS} - \frac12V_{DS}^2\right]$ |
+| **Saturation** (amplifier) | $V_{GS} > V_{TH}$, $V_{DS} \ge V_{GS} - V_{TH}$ | $\frac12k(V_{GS} - V_{TH})^2$ |
+Transconductance: $g_m = k(V_{GS} - V_{TH}) = \sqrt{2kI_D}$.
+```
+
+## MOSFET amplifiers
+
+| Configuration | Input / output | Voltage gain | Notes |
+|---|---|---|---|
+| **Common source** | gate / drain | $-g_mR_D$ (**inverting**) | main gain stage |
+| **Common gate** | source / drain | $+g_mR_D$ (**non-inverting**) | low input impedance |
+| **Common drain** (source follower) | gate / source | ≈ 1 | buffer; current gain **infinite** (ideal, no gate current) |
+
+```example Common-source gain
+:::given
+$R_D = 4.7$ kΩ, $g_m = 520$ µA/V.
+:::find
+Voltage gain.
+:::step $A_v = -g_mR_D = -520\times10^{-6}\times4700$
+$-2.44$
+:::answer
+**−2.44.**
+```
+
+## Negative feedback
+
+```formula
+$$A_f = \frac{A}{1 + A\beta}$$
+$A\beta$ = **loop gain**. If $A\beta \gg 1$: $A_f \approx 1/\beta$ (set by the passive feedback network).
+```
+
+```remember
+**Benefits:** stable gain, wider bandwidth (gain × bandwidth constant), less distortion and noise, controlled impedances. **Cost:** lower gain.
+**Effect on impedances** (factor $1 + A\beta$):
+| Feedback type (sampling–mixing) | $Z_{in}$ | $Z_{out}$ | Ideal amplifier |
+|---|---|---|---|
+| Voltage–series (series–shunt) | ↑ | ↓ | voltage amplifier |
+| Current–series (series–series) | ↑ | ↑ | transconductance |
+| Voltage–shunt (shunt–shunt) | ↓ | ↓ | transresistance |
+| Current–shunt (shunt–series) | ↓ | ↑ | **current amplifier** |
+Rule: **series** connection raises impedance; **shunt** lowers it.
+```
+
+```example Current amplifier with feedback
+:::given
+CCCS: $Z_{in} = 10$ Ω, $Z_{out} = 100$ kΩ; negative feedback with loop gain 9.
+:::find
+Closed-loop output impedance.
+:::step Current sampling (series at output) multiplies $Z_{out}$ by $1 + 9$
+$100\text{ k}\times10$
+:::answer
+**1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
@@ -4688,6 +4974,553 @@ bit 1
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '18'), ('AEGCL-2023', '75')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series...', 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
+', '**Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
+
+**Steps:** $10 = 0.7 + i(1000 + 500)$ → $i = 9.3/1500 = $ **6.2 mA**.
+
+**Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
+
+**Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series...'), stem_md = 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
+', solution_md = '**Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
+
+**Steps:** $10 = 0.7 + i(1000 + 500)$ → $i = 9.3/1500 = $ **6.2 mA**.
+
+**Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
+
+**Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '75', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18', '75');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9.3 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.67 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.2 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-68';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '68')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
+', '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
+
+**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+
+**Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
+
+**Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-68', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...'), stem_md = 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
+', solution_md = '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
+
+**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+
+**Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
+
+**Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '68', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '14.1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '28.3 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-zener';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-70';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '70')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the...', 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
+', '**Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
+
+**Steps:** $R = \dfrac{20 - 5}{15\text{ mA}} = $ **1 kΩ**.
+
+**Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
+
+**Also remember:** check Zener power at **maximum input, minimum load**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-70', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the...'), stem_md = 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
+', solution_md = '**Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
+
+**Steps:** $R = \dfrac{20 - 5}{15\text{ mA}} = $ **1 kΩ**.
+
+**Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
+
+**Also remember:** check Zener power at **maximum input, minimum load**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 kΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.5 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-zener');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-zener';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 5 V Zener diode is used to regulate the voltage across load $RL$. The input is an unregulated DC voltage with a minimum value of 6 V and a maximum value...', 'A 5 V Zener diode is used to regulate the voltage across load $R_L$. The input is an unregulated DC voltage with a minimum value of 6 V and a maximum value of 8 V. The series resistance $R_s$ is 6 Ω. The Zener diode has a maximum rated power dissipation of 2.5 W. Assuming the Zener diode to be ideal, the minimum value of $R_L$ is
+', '**Idea:** At minimum input, the series current must cover the load current.
+
+**Steps:** At 6 V: $I_s = (6 - 5)/6 = 0.167$ A. Load may take all of it: $R_L \ge 5/0.167 = $ **30 Ω**. (At 8 V, $I_s = 0.5$ A = Zener limit 2.5/5, so no load is fine.)
+
+**Trap:** Using the maximum input current.
+
+**Also remember:** smaller $R_L$ (more load) → Zener drops out of regulation.
+', 'READY', 'NAT', 30, 30, 1, 'UNVERIFIED', 'gate-2021-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 5 V Zener diode is used to regulate the voltage across load $RL$. The input is an unregulated DC voltage with a minimum value of 6 V and a maximum value...'), stem_md = 'A 5 V Zener diode is used to regulate the voltage across load $R_L$. The input is an unregulated DC voltage with a minimum value of 6 V and a maximum value of 8 V. The series resistance $R_s$ is 6 Ω. The Zener diode has a maximum rated power dissipation of 2.5 W. Assuming the Zener diode to be ideal, the minimum value of $R_L$ is
+', solution_md = '**Idea:** At minimum input, the series current must cover the load current.
+
+**Steps:** At 6 V: $I_s = (6 - 5)/6 = 0.167$ A. Load may take all of it: $R_L \ge 5/0.167 = $ **30 Ω**. (At 8 V, $I_s = 0.5$ A = Zener limit 2.5/5, so no load is fine.)
+
+**Trap:** Using the maximum input current.
+
+**Also remember:** smaller $R_L$ (more load) → Zener drops out of regulation.
+', status = 'READY', answer_type = 'NAT', nat_min = 30, nat_max = 30, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '20 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '30 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-zener');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base...', 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base (CB) and the base-emitter (BE) junctions?
+', '**Idea:** Four modes from the two junction biases.
+
+**Steps:** Saturation: **both forward biased** ($V_{CE} \approx 0.2$ V).
+
+**Trap:** (B) is the active (amplifier) region.
+
+**Also remember:** cut-off: both reverse; reverse-active: CB forward, BE reverse.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base...'), stem_md = 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base (CB) and the base-emitter (BE) junctions?
+', solution_md = '**Idea:** Four modes from the two junction biases.
+
+**Steps:** Saturation: **both forward biased** ($V_{CE} \approx 0.2$ V).
+
+**Trap:** (B) is the active (amplifier) region.
+
+**Also remember:** cut-off: both reverse; reverse-active: CB forward, BE reverse.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The CB junction is forward biased and the BE junction is reverse biased.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The CB junction is reverse biased and the BE junction is forward biased.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both the CB and BE junctions are forward biased.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both the CB and BE junctions are reverse biased.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '63')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is', 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
+', '**Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
+
+**Steps:** $V_o/V_i = 10^{15/20} = 5.62$ → $V_o = 0.8\times5.62 = $ **4.5 V**.
+
+**Trap:** Using $10\log$ (power) gives 25.3.
+
+**Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is'), stem_md = 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
+', solution_md = '**Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
+
+**Steps:** $V_o/V_i = 10^{15/20} = 5.62$ → $V_o = 0.8\times5.62 = $ **4.5 V**.
+
+**Trap:** Using $10\log$ (power) gives 25.3.
+
+**Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.5 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If only 5 % of the supplied power to a cable reaches the output terminal, the power loss in the cable, in decibels, is (round off to nearest integer)', 'If only 5 % of the supplied power to a cable reaches the output terminal, the power loss in the cable, in decibels, is (round off to nearest integer)
+', '**Idea:** Power ratio in dB $= 10\log_{10}(P_1/P_2)$.
+
+**Steps:** $10\log(1/0.05) = 10\log20 = $ **13 dB**.
+
+**Trap:** Using $20\log$ (26 dB) for a power ratio.
+
+**Also remember:** 3 dB = half power.
+', 'READY', 'NAT', 13, 13, 1, 'UNVERIFIED', 'gate-2022-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If only 5 % of the supplied power to a cable reaches the output terminal, the power loss in the cable, in decibels, is (round off to nearest integer)'), stem_md = 'If only 5 % of the supplied power to a cable reaches the output terminal, the power loss in the cable, in decibels, is (round off to nearest integer)
+', solution_md = '**Idea:** Power ratio in dB $= 10\log_{10}(P_1/P_2)$.
+
+**Steps:** $10\log(1/0.05) = 10\log20 = $ **13 dB**.
+
+**Trap:** Using $20\log$ (26 dB) for a power ratio.
+
+**Also remember:** 3 dB = half power.
+', status = 'READY', answer_type = 'NAT', nat_min = 13, nat_max = 13, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '13', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '26', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Given $V{GS}$ is the gate-source voltage, $V{DS}$ is the drain-source voltage, and $V{TH}$ is the threshold voltage of an enhancement type NMOS transistor,...', 'Given $V_{GS}$ is the gate-source voltage, $V_{DS}$ is the drain-source voltage, and $V_{TH}$ is the threshold voltage of an enhancement type NMOS transistor, the conditions for the transistor to be biased in saturation are
+', '**Idea:** The channel must exist, and be pinched off at the drain.
+
+**Steps:** **$V_{GS} > V_{TH}$** and **$V_{DS} \ge V_{GS} - V_{TH}$**.
+
+**Trap:** (C) is the triode (linear) region.
+
+**Also remember:** in saturation $I_D = \frac12k(V_{GS} - V_{TH})^2$, independent of $V_{DS}$ (ideally).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $V{GS}$ is the gate-source voltage, $V{DS}$ is the drain-source voltage, and $V{TH}$ is the threshold voltage of an enhancement type NMOS transistor,...'), stem_md = 'Given $V_{GS}$ is the gate-source voltage, $V_{DS}$ is the drain-source voltage, and $V_{TH}$ is the threshold voltage of an enhancement type NMOS transistor, the conditions for the transistor to be biased in saturation are
+', solution_md = '**Idea:** The channel must exist, and be pinched off at the drain.
+
+**Steps:** **$V_{GS} > V_{TH}$** and **$V_{DS} \ge V_{GS} - V_{TH}$**.
+
+**Trap:** (C) is the triode (linear) region.
+
+**Also remember:** in saturation $I_D = \frac12k(V_{GS} - V_{TH})^2$, independent of $V_{DS}$ (ideally).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$V_{GS} < V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$V_{GS} > V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$V_{GS} > V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$V_{GS} < V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A common-source amplifier with a drain resistance $RD = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $gm$ is 520 µA/V,...', 'A common-source amplifier with a drain resistance $R_D = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $g_m$ is 520 µA/V, the voltage gain of the amplifier is closest to
+', '**Idea:** CS gain $= -g_mR_D$ (ignoring $r_o$).
+
+**Steps:** $-520\times10^{-6}\times4700 = $ **−2.44**.
+
+**Trap:** The supply voltage is not needed; CS is inverting.
+
+**Also remember:** CE BJT: $A_v = -g_mR_C$, $g_m = I_C/V_T$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A common-source amplifier with a drain resistance $RD = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $gm$ is 520 µA/V,...'), stem_md = 'A common-source amplifier with a drain resistance $R_D = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $g_m$ is 520 µA/V, the voltage gain of the amplifier is closest to
+', solution_md = '**Idea:** CS gain $= -g_mR_D$ (ignoring $r_o$).
+
+**Steps:** $-520\times10^{-6}\times4700 = $ **−2.44**.
+
+**Trap:** The supply voltage is not needed; CS is inverting.
+
+**Also remember:** CE BJT: $A_v = -g_mR_C$, $g_m = I_C/V_T$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−2.44', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−1.22', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.22', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.44', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following statements is true about the small signal voltage gain of a MOSFET based single stage amplifier?', 'Which one of the following statements is true about the small signal voltage gain of a MOSFET based single stage amplifier?
+', '**Idea:** Where the input goes decides the sign.
+
+**Steps:** CS: input at gate, output at drain → $-g_mR_D$ (**inverting**). CG: input at source → $+g_mR_D$ (**non-inverting**).
+
+**Trap:** Common drain (follower) is non-inverting with gain ≈ 1.
+
+**Also remember:** BJT: CE inverting, CB and CC non-inverting.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is true about the small signal voltage gain of a MOSFET based single stage amplifier?'), stem_md = 'Which one of the following statements is true about the small signal voltage gain of a MOSFET based single stage amplifier?
+', solution_md = '**Idea:** Where the input goes decides the sign.
+
+**Steps:** CS: input at gate, output at drain → $-g_mR_D$ (**inverting**). CG: input at source → $+g_mR_D$ (**non-inverting**).
+
+**Trap:** Common drain (follower) is non-inverting with gain ≈ 1.
+
+**Also remember:** BJT: CE inverting, CB and CC non-inverting.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Common source and common gate amplifiers are both inverting amplifiers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Common source and common gate amplifiers are both non-inverting amplifiers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Common source amplifier is inverting and common gate amplifier is non-inverting amplifier', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Common source amplifier is non-inverting and common gate amplifier is inverting amplifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is', 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is
+', '**Idea:** An ideal MOSFET gate draws **no current**.
+
+**Steps:** Current gain $= i_{out}/i_{in}$ with $i_{in} = 0$ → **infinite**.
+
+**Trap:** Voltage gain of a common drain is ≈ 1; current gain is not.
+
+**Also remember:** common drain = source follower: high input, low output impedance (buffer).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is'), stem_md = 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is
+', solution_md = '**Idea:** An ideal MOSFET gate draws **no current**.
+
+**Steps:** Current gain $= i_{out}/i_{in}$ with $i_{in} = 0$ → **infinite**.
+
+**Trap:** Voltage gain of a common drain is ≈ 1; current gain is not.
+
+**Also remember:** common drain = source follower: high input, low output impedance (buffer).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinite', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A current controlled current source (CCCS) has an input impedance of 10 Ω and output impedance of 100 kΩ. When this CCCS is used in a negative feedback...', 'A current controlled current source (CCCS) has an input impedance of 10 Ω and output impedance of 100 kΩ. When this CCCS is used in a negative feedback closed loop with a loop gain of 9, the closed loop output impedance is
+', '**Idea:** A current amplifier samples output **current** (series at output) → feedback **raises** output impedance by $(1 + T)$.
+
+**Steps:** $100\text{ k}\times(1 + 9) = $ **1000 kΩ**. (Input impedance falls to 1 Ω: shunt mixing.)
+
+**Trap:** Dividing instead of multiplying.
+
+**Also remember:** voltage sampling (shunt) lowers output impedance; series mixing raises input impedance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current controlled current source (CCCS) has an input impedance of 10 Ω and output impedance of 100 kΩ. When this CCCS is used in a negative feedback...'), stem_md = 'A current controlled current source (CCCS) has an input impedance of 10 Ω and output impedance of 100 kΩ. When this CCCS is used in a negative feedback closed loop with a loop gain of 9, the closed loop output impedance is
+', solution_md = '**Idea:** A current amplifier samples output **current** (series at output) → feedback **raises** output impedance by $(1 + T)$.
+
+**Steps:** $100\text{ k}\times(1 + 9) = $ **1000 kΩ**. (Input impedance falls to 1 Ω: shunt mixing.)
+
+**Trap:** Dividing instead of multiplying.
+
+**Also remember:** voltage sampling (shunt) lowers output impedance; series mixing raises input impedance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1000 kΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a feedback network, an amplifier of gain $A0$ has its output voltage $v{out}$ sampled, and a fraction $vf = kv{out}$ is subtracted in series from the...', 'In a feedback network, an amplifier of gain $A_0$ has its output voltage $v_{out}$ sampled, and a fraction $v_f = kv_{out}$ is subtracted in series from the input voltage. If the feedback factor k is increased, then the
+', '**Idea:** This is series–shunt (voltage) feedback: series at input, shunt (voltage sampling) at output.
+
+**Steps:** $Z_{in}\times(1 + kA_0)$ ↑, $Z_{out}\div(1 + kA_0)$ ↓. More $k$ → **input up, output down**.
+
+**Trap:** Mixing up the type of feedback.
+
+**Also remember:** this is the ideal voltage amplifier (op-amp non-inverting stage).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a feedback network, an amplifier of gain $A0$ has its output voltage $v{out}$ sampled, and a fraction $vf = kv{out}$ is subtracted in series from the...'), stem_md = 'In a feedback network, an amplifier of gain $A_0$ has its output voltage $v_{out}$ sampled, and a fraction $v_f = kv_{out}$ is subtracted in series from the input voltage. If the feedback factor k is increased, then the
+', solution_md = '**Idea:** This is series–shunt (voltage) feedback: series at input, shunt (voltage sampling) at output.
+
+**Steps:** $Z_{in}\times(1 + kA_0)$ ↑, $Z_{out}\div(1 + kA_0)$ ↓. More $k$ → **input up, output down**.
+
+**Trap:** Mixing up the type of feedback.
+
+**Also remember:** this is the ideal voltage amplifier (op-amp non-inverting stage).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'input impedance increases and output impedance decreases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'input impedance increases and output impedance also increases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'input impedance decreases and output impedance also decreases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'input impedance decreases and output impedance increases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-feedback';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-12';

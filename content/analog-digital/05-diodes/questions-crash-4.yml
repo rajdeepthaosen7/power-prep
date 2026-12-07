@@ -1,0 +1,132 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2012-18
+  topic: ad5-diode-circuits
+  sources:
+  - code: GATE-2012
+    q: '18'
+    marks: 1
+    primary: true
+  - code: AEGCL-2023
+    q: '75'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
+  options:
+  - label: A
+    md: 10 mA
+  - label: B
+    md: 9.3 mA
+  - label: C
+    md: 6.67 mA
+  - label: D
+    md: 6.2 mA
+    correct: true
+  solution: |
+    **Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
+
+    **Steps:** $10 = 0.7 + i(1000 + 500)$ → $i = 9.3/1500 = $ **6.2 mA**.
+
+    **Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
+
+    **Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
+- key: aegcl-2023-68
+  topic: ad5-diode-circuits
+  sources:
+  - code: AEGCL-2023
+    q: '68'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
+  options:
+  - label: A
+    md: 10 V
+  - label: B
+    md: 14.1 V
+  - label: C
+    md: 20 V
+  - label: D
+    md: 28.3 V
+    correct: true
+  solution: |
+    **Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
+
+    **Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+
+    **Trap:** Without the capacitor, a half-wave diode's PIV is only $V_m$ (14.1 V).
+
+    **Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+- key: aegcl-2023-70
+  topic: ad5-zener
+  sources:
+  - code: AEGCL-2023
+    q: '70'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
+  options:
+  - label: A
+    md: 1 kΩ
+    correct: true
+  - label: B
+    md: 1.5 kΩ
+  - label: C
+    md: 2 kΩ
+  - label: D
+    md: 500 Ω
+  solution: |
+    **Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
+
+    **Steps:** $R = \dfrac{20 - 5}{15\text{ mA}} = $ **1 kΩ**.
+
+    **Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
+
+    **Also remember:** check Zener power at **maximum input, minimum load**.
+- key: gate-2021-25
+  topic: ad5-zener
+  sources:
+  - code: GATE-2021
+    q: '25'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 5 V Zener diode is used to regulate the voltage across load $R_L$. The input is an unregulated DC voltage with a minimum value of 6 V and a maximum value of 8 V. The series resistance $R_s$ is 6 Ω. The Zener diode has a maximum rated power dissipation of 2.5 W. Assuming the Zener diode to be ideal, the minimum value of $R_L$ is
+  nat:
+    min: 30
+    max: 30
+  options:
+  - label: A
+    md: 10 Ω
+  - label: B
+    md: 20 Ω
+  - label: C
+    md: 30 Ω
+    correct: true
+  - label: D
+    md: 60 Ω
+  solution: |
+    **Idea:** At minimum input, the series current must cover the load current.
+
+    **Steps:** At 6 V: $I_s = (6 - 5)/6 = 0.167$ A. Load may take all of it: $R_L \ge 5/0.167 = $ **30 Ω**. (At 8 V, $I_s = 0.5$ A = Zener limit 2.5/5, so no load is fine.)
+
+    **Trap:** Using the maximum input current.
+
+    **Also remember:** smaller $R_L$ (more load) → Zener drops out of regulation.
