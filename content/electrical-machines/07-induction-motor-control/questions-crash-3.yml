@@ -1,0 +1,162 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: jephe-2025-51
+  topic: em7-starting
+  sources:
+  - code: JEPHE-2025
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is
+  options:
+  - label: A
+    md: 300 N m
+  - label: B
+    md: 600 N m
+  - label: C
+    md: 900 N m
+  - label: D
+    md: 100 N m
+    correct: true
+  solution: |
+    **Idea:** In star, each phase gets $1/\sqrt3$ of the voltage; torque $\propto V^2$.
+
+    **Steps:** $T = 300/3 = $ **100 N m**. Line current also falls to 1/3.
+
+    **Trap:** Dividing by $\sqrt3$ (173 N m).
+
+    **Also remember:** an autotransformer starter with tap $x$ gives $x^2$ of DOL torque and line current.
+- key: gate-1999-1-25
+  topic: em7-starting
+  sources:
+  - code: GATE-1999
+    q: '1.25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:
+  options:
+  - label: A
+    md: Direct line starting
+  - label: B
+    md: Auto transformer method of starting
+  - label: C
+    md: Series inductor method of starting
+    correct: true
+  - label: D
+    md: Star-Delta method of starting
+  solution: |
+    **Idea:** Compare how torque and line current fall.
+
+    **Steps:** Autotransformer and star–delta: both torque and line current fall by the **same** factor ($x^2$). Series reactor: torque falls as $x^2$ but line current only as $x$ → **worst torque per ampere**.
+
+    **Trap:** DOL has the best ratio (just a high current).
+
+    **Also remember:** that is why series reactors are rarely used.
+- key: gate-2004-9
+  topic: em7-starting
+  sources:
+  - code: GATE-2004
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence A-B-C. For counter clockwise rotation of the motor, the phase sequence of the power supply should be
+  options:
+  - label: A
+    md: B-C-A
+  - label: B
+    md: C-A-B
+  - label: C
+    md: A-C-B
+    correct: true
+  - label: D
+    md: B-C-A or C-A-B
+  solution: |
+    **Idea:** B-C-A and C-A-B are the **same** sequence as A-B-C (just starting elsewhere).
+
+    **Steps:** Swapping any two lines gives the reverse sequence **A-C-B** → field reverses → motor reverses.
+
+    **Trap:** (D) is still A-B-C.
+
+    **Also remember:** this is how plugging is done.
+
+    **Asked before (APSC):** UTO 2025 Q27 (same question)
+- key: gate-2002-1-6
+  topic: em7-speed-control
+  sources:
+  - code: GATE-2002
+    q: '1.6'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '34'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide while drawing rated current from the supply
+  options:
+  - label: A
+    md: reduces
+    correct: true
+  - label: B
+    md: increases
+  - label: C
+    md: remains the same
+  - label: D
+    md: increases or reduces depending upon the rotor resistance
+  solution: |
+    **Idea:** Flux $\propto V/f$. Torque at a given current $\propto$ flux × current.
+
+    **Steps:** $V/f$ falls to $2/3$ → flux $2/3$ → torque at rated current **reduces** (field-weakening region).
+
+    **Trap:** Speed increases, but torque capability falls; power stays about constant.
+
+    **Also remember:** above base speed: constant power; below: constant torque (constant $V/f$).
+- key: gate-2014-s2-25
+  topic: em7-speed-control
+  sources:
+  - code: GATE-2014
+    q: S2-Q25
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at fundamental frequency f. Which of the following statements relating to low frequency operation of the motor is TRUE?
+  options:
+  - label: A
+    md: At low frequency, the stator flux increases from its rated value.
+  - label: B
+    md: At low frequency, the stator flux decreases from its rated value.
+    correct: true
+  - label: C
+    md: At low frequency, the motor saturates.
+  - label: D
+    md: At low frequency, the stator flux remains unchanged at its rated value.
+  solution: |
+    **Idea:** The stator resistance drop $I_1R_1$ does not fall with frequency.
+
+    **Steps:** At low $V$, $I_1R_1$ is a big part of $V$, leaving less for the magnetising branch → **flux decreases**. Drives add **voltage boost** at low speed to fix this.
+
+    **Trap:** (D) is true only if $R_1 = 0$.
+
+    **Also remember:** this shows up as poor torque at very low speed.

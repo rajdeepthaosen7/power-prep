@@ -148,12 +148,22 @@ chapters:
                     fault-analysis-unsymmetrical-slg-216, fault-analysis-fault-location-from-phasors-274]
 
   - slug: protection
+    dir: 15-protection
+    topics:
+      - {slug: ps15-basics, name: "Protection basics, zones and relays", note: 01-protection-basics.md}
+      - {slug: ps15-distance, name: "Distance protection", note: 02-distance-protection.md}
+      - {slug: ps15-equipment, name: "Generator, transformer and bus protection", note: 03-equipment-protection.md}
     name: Protection and relays
     sort: 15
     description: Zones of protection, relay types, overcurrent, distance and differential protection, CTs and PTs.
     legacy_topics: [protection-relays-and-zones-69, protection-transformer-differential-ct-currents-282]
 
   - slug: circuit-breakers
+    dir: 16-circuit-breakers
+    topics:
+      - {slug: ps16-arc, name: "Arc interruption and recovery voltage", note: 01-arc-interruption.md}
+      - {slug: ps16-types, name: "Types of breakers, fuses, isolators and arresters", note: 02-breaker-types.md}
+      - {slug: ps16-ratings, name: "Breaker ratings", note: 03-ratings.md}
     name: Circuit breakers
     sort: 16
     description: Arc interruption, restriking and recovery voltage, breaker types (oil, air blast, SF6, vacuum), ratings.

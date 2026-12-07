@@ -25,6 +25,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
@@ -35,14 +36,18 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
@@ -85,10 +90,19 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Voltage regulation', 'em3-regulation', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Losses, efficiency and all-day efficiency', 'em3-efficiency', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-no-load-phasor-diagram-64', 'transformers-equivalent-circuit-262', 'transformers-equivalent-circuit-inductance-270', 'transformers-oc-sc-tests-65', 'transformers-voltage-regulation-177', 'transformers-losses-efficiency-100', 'transformers-kva-loading-322');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-3-phase-connections-vector-groups-146', 'transformers-third-harmonics-connections-223', 'transformers-three-winding-284', 'transformers-parallel-operation-140', 'transformers-autotransformer-141');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), 'Three-phase connections and vector groups', 'em4-connections', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), 'Parallel operation', 'em4-parallel', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), 'Autotransformer', 'em4-auto', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-3-phase-connections-vector-groups-146', 'transformers-third-harmonics-connections-223', 'transformers-three-winding-284', 'transformers-parallel-operation-140', 'transformers-autotransformer-141');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'energy-conversion-windings'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('electromechanical-energy-conversion-138', 'windings-pitch-distribution-factor-105', 'machine-construction-damper-bars-skewing-compensating-winding-329');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-slip-rotor-frequency-power-flow-67', 'induction-motor-air-gap-no-load-pf-143', 'induction-motor-crawling-cogging-142', 'induction-motor-double-cage-rotor-367', 'induction-motor-equivalent-circuit-314', 'induction-motor-equivalent-circuit-starting-current-224', 'induction-motor-equivalent-circuit-torque-252', 'induction-motor-leakage-flux-243', 'induction-motor-rotor-resistance-max-torque-285', 'induction-motor-space-harmonics-104', 'induction-motor-torque-slip-maximum-torque-197', 'induction-generator-255');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-starting-298', 'induction-motor-starting-methods-199', 'induction-motor-v-f-speed-control-106', 'single-phase-induction-motor-101', 'special-machines-stepper-motor-189');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), 'Rotating field, crawling and cogging', 'em6-rotating-field', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), 'Slip, rotor frequency and power flow', 'em6-slip-power', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), 'Equivalent circuit and torque', 'em6-equivalent-torque', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), 'Single-phase induction motor', 'em6-single-phase', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-slip-rotor-frequency-power-flow-67', 'induction-motor-air-gap-no-load-pf-143', 'induction-motor-crawling-cogging-142', 'induction-motor-double-cage-rotor-367', 'induction-motor-equivalent-circuit-314', 'induction-motor-equivalent-circuit-starting-current-224', 'induction-motor-equivalent-circuit-torque-252', 'induction-motor-leakage-flux-243', 'induction-motor-rotor-resistance-max-torque-285', 'induction-motor-space-harmonics-104', 'induction-motor-torque-slip-maximum-torque-197', 'induction-generator-255');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), 'Starting methods', 'em7-starting', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), 'Speed control', 'em7-speed-control', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-starting-298', 'induction-motor-starting-methods-199', 'induction-motor-v-f-speed-control-106', 'single-phase-induction-motor-101', 'special-machines-stepper-motor-189');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'synchronous-generator'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('synchronous-machines-phasor-induced-emf-323', 'synchronous-machines-speed-poles-frequency-366', 'synchronous-machines-armature-reaction-103', 'synchronous-machines-oc-sc-test-regulation-188', 'synchronous-machines-voltage-regulation-305', 'synchronous-machines-salient-pole-two-reaction-296');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'synchronous-machines-grid'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('synchronous-machines-synchronization-parallel-operation-144', 'synchronous-machines-excitation-on-infinite-bus-145', 'synchronous-machines-load-torque-angle-60', 'synchronous-machines-power-torque-59', 'synchronous-machines-phasor-diagram-power-factor-359', 'synchronous-machines-hunting-damper-259');
 -- notes
@@ -3169,6 +3183,860 @@ $$\eta_{all\text{-}day} = \frac{\text{energy output in 24 h (kWh)}}{\text{energy
 - Remember the square root in $x$.
 - Copper loss at half load is one quarter, not one half.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections'), 1, 'Three-phase connections and vector groups', '## Three-phase transformation
+
+Three-phase power can be transformed in two ways:
+- a **bank of three single-phase transformers**, or
+- one **three-phase transformer** (three limbs on one core).
+
+A 3-phase unit is cheaper, lighter and smaller (about 15 % less iron), but if one phase fails the whole unit must be replaced. A bank allows one spare unit.
+
+## The four basic connections
+
+Each side (primary and secondary) can be connected in **star (Y)** or **delta (Δ)**.
+
+```formula
+Line and phase relations:
+- **Star:** $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$
+- **Delta:** $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$
+Each winding sees its **phase** values; the turns ratio $a = N_1/N_2$ relates phase voltages.
+```
+
+| Connection | Line voltage ratio $V_{L1}/V_{L2}$ | Phase shift | Typical use |
+|---|---|---|---|
+| Y–Y | $a$ | 0° | rarely; problems with unbalance and 3rd harmonics |
+| Δ–Δ | $a$ | 0° | LV, large currents; allows open-delta |
+| Y–Δ | $\sqrt3a$ | ±30° | **step-down** at the receiving end of a line |
+| Δ–Y | $a/\sqrt3$ | ±30° | **step-up** at generating stations; **distribution** (gives a neutral for 4-wire supply) |
+
+```example Line voltage of a Δ–Y transformer
+:::given
+Three single-phase transformers, each 11 kV / 400 V, connected Δ–Y. Primary line voltage 11 kV.
+:::find
+Secondary line voltage.
+:::step Primary is delta: phase voltage = line voltage
+$11$ kV
+:::step Secondary phase voltage from the turns ratio
+$400$ V
+:::step Secondary is star: $V_L = \sqrt3V_{ph}$
+$\sqrt3\times400 = 693$ V
+:::answer
+**693 V** line to line.
+```
+
+## Why the 30° shift?
+
+```remember
+- In **Y–Y** and **Δ–Δ**, the secondary line voltage is built the same way as the primary line voltage, so they are in phase (0°) (or 180° if a winding is reversed).
+- In **Y–Δ** (or Δ–Y), one side''s **line** voltage equals a **phase** voltage, while the other side''s line voltage is the difference of two phase voltages. Line and phase voltages of a 3-phase set are **30° apart**. So there is a **30° shift**.
+```
+
+## Vector groups and the clock notation
+
+The phase shift is written like a clock. The **HV line voltage** is the minute hand fixed at **12**; the **LV line voltage** is the hour hand. Each hour = 30°.
+
+```definition
+**Vector group** (IS / IEC): capital letter = HV connection, small letter = LV connection, number = clock position of the LV voltage.
+- **Yy0, Dd0:** 0° shift (group 1).
+- **Yy6, Dd6:** 180° (group 2).
+- **Yd1, Dy1:** LV lags HV by 30° (group 3).
+- **Yd11, Dy11:** LV **leads** HV by 30° (group 4).
+```
+
+```remember
+- **Dyn11** is the standard distribution transformer (n = neutral brought out).
+- Only transformers of the **same vector group** (or groups 3 and 4 after relabelling) can be paralleled.
+- Zigzag (Z) windings are used for **earthing transformers** and to handle unbalanced loads.
+```
+
+## Problems with star–star
+
+```watchout
+- The magnetising current of a transformer contains a large **third harmonic** (because of the non-linear B–H curve). Third harmonics of the three phases are **in phase** (zero-sequence). In a Y–Y bank with isolated neutral they cannot flow, so the **flux and phase voltages** become distorted (peaky) — especially in a bank of single-phase units or a shell-type core.
+- Unbalanced single-phase loads shift the neutral.
+- Cures: earth the primary neutral, or add a **tertiary delta winding** (stabilising winding). A delta lets the third-harmonic current circulate.
+```
+
+## Open-delta (V–V) connection
+
+If one transformer of a Δ–Δ bank fails, the other two can still supply a 3-phase load.
+
+```formula
+$$\frac{\text{Capacity in V–V}}{\text{Capacity in }\Delta\text{–}\Delta} = \frac{1}{\sqrt3} = 57.7\%$$
+Utilisation of the two remaining units: $\dfrac{\sqrt3}{2} = 86.6\%$.
+```
+
+```example Open-delta capacity
+:::given
+A Δ–Δ bank of three 100 kVA transformers; one unit is removed.
+:::find
+Load the V–V bank can supply.
+:::step Full bank capacity
+$300$ kVA
+:::step V–V capacity $= 300/\sqrt3$
+$173.2$ kVA
+:::answer
+**173.2 kVA** (not 200 kVA). Each remaining unit carries 86.6 kVA of useful power at full current.
+```
+
+## Scott (T) connection
+
+Two single-phase transformers (a main and a **teaser** with $\frac{\sqrt3}{2}$ of the main''s turns, tapped at the centre of the main) convert **3-phase to 2-phase** (or back). Used for electric furnaces and traction supplies.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel'), 1, 'Parallel operation', '## Why run transformers in parallel?
+
+- Load has grown beyond one unit''s rating.
+- Better **reliability**: if one fails, the other carries part of the load.
+- One unit can be switched off at light load to save core loss.
+- Spares are smaller and cheaper.
+
+## Conditions for parallel operation
+
+```remember
+**Must be satisfied (essential):**
+1. **Same polarity** (single-phase) — otherwise a dead short circuit.
+2. **Same voltage ratio** — otherwise a circulating current flows even at no load.
+3. For three-phase: **same phase sequence** and **same phase shift (vector group)**.
+
+**Desirable (for good load sharing):**
+4. **Equal per-unit impedances** — so each shares load in proportion to its kVA rating.
+5. **Same X/R ratio** — so the currents are in phase and the total loss is least.
+```
+
+## Load sharing
+
+Two transformers in parallel act like two impedances in parallel feeding the same load. The current divides **inversely** as the impedances:
+
+```formula
+With impedances $Z_1$ and $Z_2$ (in ohms, referred to the same side) and total load $S$:
+$$S_1 = S\frac{Z_2}{Z_1 + Z_2}, \qquad S_2 = S\frac{Z_1}{Z_1 + Z_2}$$
+If **pu impedances** are used, each must be on its own rating; then load shares as $\dfrac{S_{rated}}{Z_{pu}}$.
+```
+
+```example Load shared by two transformers
+:::given
+Two 10 kV / 440 V transformers, 600 kVA and 350 kVA, in parallel; load 800 kVA. Reactances referred to the secondary: 0.0198 Ω and 0.0304 Ω (resistance negligible).
+:::find
+Load on each.
+:::step Sum of reactances
+$0.0198 + 0.0304 = 0.0502$ Ω
+:::step $S_1 = 800\times0.0304/0.0502$
+$484.5$ kVA
+:::step $S_2 = 800\times0.0198/0.0502$
+$315.5$ kVA
+:::answer
+**484.5 kVA and 315.5 kVA.** Neither is overloaded (600 and 350 kVA ratings).
+```
+
+```example Equal pu impedance
+:::given
+A 500 kVA and a 250 kVA transformer, both with 5 % impedance (same X/R), share a 600 kVA load.
+:::find
+Load on each.
+:::step Equal pu impedance: load shares in ratio of ratings $500:250$
+$2:1$
+:::step $S_1 = 600\times\dfrac23$
+$400$ kVA
+:::step $S_2 = 600\times\dfrac13$
+$200$ kVA
+:::answer
+**400 kVA and 200 kVA:** both at 80 % of rating — ideal sharing.
+```
+
+## Unequal voltage ratios
+
+If the open-circuit secondary voltages differ by $\Delta E$, a **circulating current** flows round the loop formed by the two secondaries, even with no load:
+
+```formula
+$$I_c = \frac{E_1 - E_2}{Z_1 + Z_2}$$
+```
+
+```watchout
+Because transformer impedances are small (a few %), even a 1 % difference in voltage ratio causes a large circulating current, which heats both units and reduces usable capacity.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto'), 1, 'Autotransformer', '## What is an autotransformer?
+
+```definition
+**Autotransformer:** a transformer with **one** winding, part of which is common to both primary and secondary. The primary and secondary are connected **electrically** as well as magnetically.
+```
+
+Part of the power goes from input to output by **conduction** (directly through the copper) and only the rest is **transformed** (by induction). That is why an autotransformer is smaller and cheaper for the same output, especially when the two voltages are close.
+
+## Copper saving
+
+```formula
+Let $k = \dfrac{V_{low}}{V_{high}}$ (ratio less than 1).
+$$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transformer}} = 1 - k$$
+$$\text{Saving} = k\times\text{(copper of the two-winding transformer)}$$
+Power transformed (inductively) $= (1 - k)\times$ output; power conducted $= k\times$ output.
+```
+
+```example Copper saving
+:::given
+An autotransformer steps 230 V down to 200 V.
+:::find
+Fraction of copper saved compared with a two-winding transformer.
+:::step $k = 200/230$
+$0.87$
+:::step Saving $= k$
+$87\%$
+:::answer
+**87 % saving** — huge, because the two voltages are close.
+```
+
+## Two-winding transformer reconnected as an autotransformer
+
+This is the most asked type. Join the two windings **in series** (additive). Each winding must still carry no more than its **own rated current** and see no more than its **own rated voltage**.
+
+```formula
+Method:
+1. Rated currents: $I_{HV} = S/V_{HV}$, $I_{LV} = S/V_{LV}$ (the LV winding carries the larger current).
+2. The **series** winding (the one not shared with the input) carries the **output line current**.
+3. Auto rating $=$ (output voltage) $\times$ (series winding current).
+Shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{out}}{V_{series\ winding}}$ when the series winding is on the output side.
+```
+
+```example 15 kVA, 1100/220 V as a 1.32 kV/1.1 kV autotransformer
+:::given
+Two-winding transformer: 15 kVA, 1100 V / 220 V. Reconnected so that 1.1 kV input gives 1.32 kV output.
+:::find
+kVA rating as an autotransformer.
+:::step The 1100 V winding is common (across the input); the 220 V winding is in series
+$1100 + 220 = 1320$ V output ✓
+:::step Rated current of the 220 V winding
+$\dfrac{15000}{220} = 68.18$ A
+:::step This current is the output (1320 V side) line current: $S = 1320\times68.18$
+$90\,000$ VA
+:::answer
+**90 kVA** — six times the two-winding rating. Only 15 kVA is transformed; 75 kVA is conducted.
+```
+
+```example Supplying 2420 V from 2200 V
+:::given
+22 kVA, 2200/220 V transformer reconnected as an autotransformer, output 2420 V.
+:::find
+Maximum kVA.
+:::step Series winding = 220 V winding, current
+$\dfrac{22000}{220} = 100$ A
+:::step $S = 2420\times100$
+$242\,000$ VA
+:::answer
+**242 kVA.**
+```
+
+```watchout
+- If the series winding is the **HV** winding instead, the gain is much smaller. Always check which winding carries the output current.
+- **Disadvantages:** no electrical isolation (a break in the common winding puts full primary voltage on the secondary); larger short-circuit current (lower impedance).
+```
+
+## Uses
+
+```remember
+- Interconnecting systems of nearly equal voltage (e.g. **220 kV / 400 kV** grid ties).
+- **Autotransformer starter** for induction and synchronous motors.
+- Variac (continuously variable AC supply) in labs.
+- Boosting voltage at the end of a feeder.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-rotating-field'), 1, 'Rotating field, crawling and cogging', '## Construction in brief
+
+```definition
+**Three-phase induction motor:** an AC motor in which the rotor gets its current by **induction** from the stator field (no electrical connection to the rotor).
+- **Stator:** laminated core with a 3-phase distributed winding.
+- **Rotor:** either **squirrel cage** (copper or aluminium bars shorted by end rings; simple, rugged) or **wound (slip-ring)** rotor (3-phase winding, usually star-connected, brought out to slip rings so external resistance can be added).
+```
+
+The air gap is kept as **small as possible** (0.4–1 mm), because the magnetising current must drive flux through it.
+
+## The rotating magnetic field
+
+When a balanced 3-phase current flows in three windings placed 120° apart in space, the combined field has **constant magnitude** and **rotates** at a fixed speed.
+
+```formula
+Resultant field: $$B_{net} = \frac32B_m$$ (constant), rotating at the **synchronous speed**
+$$N_s = \frac{120f}{P}\ \text{rpm}$$
+$f$ = supply frequency, $P$ = number of poles.
+```
+
+```example Synchronous speeds at 50 Hz
+:::given
+$f = 50$ Hz.
+:::find
+$N_s$ for 2, 4, 6 and 8 poles.
+:::step 2 poles: $120\times50/2$
+$3000$ rpm
+:::step 4 poles: $6000/4$
+$1500$ rpm
+:::step 6 poles: $6000/6$
+$1000$ rpm
+:::step 8 poles: $6000/8$
+$750$ rpm
+:::answer
+**3000, 1500, 1000, 750 rpm.**
+```
+
+```remember
+- **Reversing:** swap **any two** supply lines → the phase sequence becomes A-C-B → the field (and motor) reverses. B-C-A and C-A-B are the **same** sequence as A-B-C.
+- The rotor flux, seen from a **stationary observer**, also turns at $N_s$. Relative to the rotor it turns at $sN_s$ and the rotor itself turns at $(1-s)N_s$; together $N_s$. So stator and rotor fields are always locked together — that is why a steady torque is produced.
+```
+
+```example Rotor flux speed for a stationary observer
+:::given
+4-pole, 50 Hz motor at slip 0.02.
+:::find
+Speed of the rotor flux in mechanical rad/s as seen from the stator.
+:::step $N_s = 120\times50/4$
+$1500$ rpm
+:::step Rotor flux moves at $N_s$ in space; convert $1500\times2\pi/60$
+$157.1$ rad/s
+:::answer
+**157 rad/s** (the rotor itself turns at $1470$ rpm $= 154$ rad/s).
+```
+
+## Why the rotor turns
+
+1. The rotating field cuts the stationary rotor conductors and induces an emf (Faraday).
+2. The rotor circuit is closed, so current flows.
+3. Current in a magnetic field feels a force → torque.
+4. By **Lenz''s law**, the rotor tries to catch up with the field to reduce the relative speed.
+
+The rotor can never reach $N_s$: at $N_s$ there would be no relative motion, no induced emf, no current and no torque.
+
+## Space harmonics: crawling and cogging
+
+A real winding does not produce a perfectly sinusoidal mmf. It also has **space harmonics** (5th, 7th, 11th, 13th…).
+
+```formula
+The $n$-th space harmonic acts like a field with $n$ times the poles, so it rotates at
+$$N_{s,n} = \frac{N_s}{n}$$
+- $n = 6k + 1$ (7, 13, …): rotates **forward** (same way as the fundamental).
+- $n = 6k - 1$ (5, 11, …): rotates **backward**.
+- Triplen harmonics (3, 9, …) cancel in a balanced 3-phase winding.
+```
+
+```example Seventh harmonic speed
+:::given
+8-pole, 50 Hz machine.
+:::find
+Synchronous speed of the 7th space harmonic.
+:::step $N_s = 6000/8$
+$750$ rpm
+:::step $N_{s,7} = 750/7$
+$107.14$ rpm
+:::step 7 = 6(1) + 1
+forward direction
+:::answer
+**107.14 rpm forward.**
+```
+
+```definition
+- **Crawling:** the motor runs steadily at a very low speed (about $N_s/7$) because the **7th harmonic** torque creates a dip in the torque–speed curve where the load torque gets trapped. Cause: **space harmonics**.
+- **Cogging (magnetic locking):** the motor **refuses to start** because the stator and rotor teeth lock magnetically. It happens when the number of stator slots equals (or is a multiple of) the number of rotor slots.
+- **Cure for both:** **skew** the rotor slots (by about one slot pitch) and choose suitable stator/rotor slot numbers. Skewing reduces **slot harmonics** and makes running quieter.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-slip-power'), 1, 'Slip, rotor frequency and power flow', '## Slip
+
+```definition
+**Slip** is the speed of the field relative to the rotor, as a fraction of synchronous speed:
+$$s = \frac{N_s - N}{N_s}, \qquad N = N_s(1 - s)$$
+Full-load slip of a normal motor: 2–5 %.
+```
+
+## Rotor frequency
+
+The field cuts the rotor at $sN_s$, so the rotor emf and current have frequency
+
+```formula
+$$f_r = sf$$
+At standstill ($s = 1$): $f_r = f$. Near synchronous speed: only 1–3 Hz.
+Also: rotor emf $E_{2r} = sE_2$, rotor reactance $X_{2r} = sX_2$ ($E_2$, $X_2$ = standstill values).
+```
+
+```example Rotor frequency
+:::given
+8-pole, 50 Hz motor running at 727.5 rpm.
+:::find
+Rotor emf frequency.
+:::step $N_s = 120\times50/8$
+$750$ rpm
+:::step $s = (750 - 727.5)/750$
+$0.03$
+:::step $f_r = sf = 0.03\times50$
+$1.5$ Hz
+:::answer
+**1.5 Hz.**
+```
+
+```example Speed from stator and rotor frequencies
+:::given
+8-pole motor on a 40 Hz supply (from a drive); rotor current frequency 1 Hz.
+:::find
+Speed.
+:::step $N_s = 120\times40/8$
+$600$ rpm
+:::step $s = f_r/f = 1/40$
+$0.025$
+:::step $N = 600(1 - 0.025)$
+$585$ rpm
+:::answer
+**585 rpm.**
+```
+
+## Modes of operation by slip
+
+```remember
+| Slip | Speed | Mode |
+|---|---|---|
+| $0 < s < 1$ | $0 < N < N_s$ | **Motor** |
+| $s < 0$ | $N > N_s$ | **Generator** (driven above $N_s$) |
+| $1 < s < 2$ | $N < 0$ (against the field) | **Braking / plugging** |
+| $s = 1$ | standstill | starting instant |
+```
+
+An **induction generator** must be driven above $N_s$ and needs reactive power from the grid (or from capacitors, in a **self-excited** induction generator). The frequency of a self-excited generator is set by the capacitors and load: it is always a little **below** the frequency matching its speed, and moves closer as the load falls.
+
+```example Speed of an induction generator
+:::given
+4-pole machine as a generator on a 60 Hz grid; rotor current frequency 5 Hz.
+:::find
+Rotor speed.
+:::step $N_s = 120\times60/4$
+$1800$ rpm
+:::step Generator: $s = -f_r/f = -5/60$
+$-0.0833$
+:::step $N = N_s(1 - s) = 1800\times1.0833$
+$1950$ rpm
+:::answer
+**1950 rpm.**
+```
+
+## Power flow
+
+```formula
+Starting with input power $P_{in}$:
+$$P_{in} \xrightarrow{-\text{stator Cu \& core loss}} P_g\ (\text{air-gap power})$$
+$$P_g \xrightarrow{-\text{rotor Cu loss}} P_m\ (\text{gross mechanical power})$$
+$$P_m \xrightarrow{-\text{friction \& windage}} P_{out}\ (\text{shaft})$$
+The key ratio:
+$$P_g : P_{cu2} : P_m = 1 : s : (1 - s)$$
+Torque: $T = \dfrac{P_g}{\omega_s} = \dfrac{P_m}{\omega}$
+```
+
+```remember
+- **Rotor copper loss $= s\times$ air-gap power.** So high slip means poor efficiency.
+- If all other losses are ignored, $\eta = 1 - s$ (the "rotor efficiency").
+- Gross output ÷ air-gap power $= 1 - s$.
+```
+
+```example Efficiency with only rotor loss
+:::given
+6-pole, 50 Hz motor at 960 rpm; stator loss, core loss and rotational loss neglected.
+:::find
+Efficiency.
+:::step $N_s = 1000$ rpm; $s = 40/1000$
+$0.04$
+:::step $\eta = 1 - s$
+$0.96$
+:::answer
+**96 %.**
+```
+
+```example Full power flow
+:::given
+500 V, 50 Hz, 6-pole motor at 975 rpm; input 40 kW; stator losses 1 kW; friction and windage 2.025 kW.
+:::find
+Efficiency.
+:::step $s = (1000 - 975)/1000$
+$0.025$
+:::step $P_g = 40 - 1$
+$39$ kW
+:::step Rotor Cu loss $= sP_g = 0.025\times39$
+$0.975$ kW
+:::step $P_m = 39 - 0.975$
+$38.025$ kW
+:::step $P_{out} = 38.025 - 2.025$
+$36$ kW
+:::step $\eta = 36/40$
+$0.90$
+:::answer
+**90 %.**
+```
+
+```example Shaft power from shaft torque
+:::given
+4-pole, 50 Hz cage motor; shaft torque 200 N m; rotor emf makes 150 cycles per minute.
+:::find
+Shaft output.
+:::step $f_r = 150/60$
+$2.5$ Hz
+:::step $s = 2.5/50$
+$0.05$
+:::step $N = 1500\times0.95$
+$1425$ rpm
+:::step $\omega = 1425\times2\pi/60$
+$149.2$ rad/s
+:::step $P = T\omega = 200\times149.2$
+$29\,845$ W
+:::answer
+**29.85 kW.** (Use rotor speed, not synchronous speed, with shaft torque.)
+```
+
+## Speed regulation
+
+```formula
+$$\text{Speed regulation} = \frac{N_{no\,load} - N_{full\,load}}{N_{full\,load}}\times100\%$$
+```
+
+```example Speed regulation
+:::given
+4-pole, 50 Hz motor: no-load slip 1 %, full-load slip 5 %.
+:::find
+Speed regulation.
+:::step $N_{nl} = 1500\times0.99$
+$1485$ rpm
+:::step $N_{fl} = 1500\times0.95$
+$1425$ rpm
+:::step $(1485 - 1425)/1425\times100$
+$4.21\%$
+:::answer
+**4.21 %.**
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-equivalent-torque'), 1, 'Equivalent circuit and torque', '## Equivalent circuit
+
+An induction motor is like a transformer whose secondary (rotor) is short-circuited and rotating. Referred to the stator, per phase:
+
+```formula
+Series: $R_1 + jX_1$ (stator) → shunt magnetising branch ($R_c \parallel jX_m$) → $jX_2''$ and $\dfrac{R_2''}{s}$ (rotor, referred).
+Split the rotor resistance:
+$$\frac{R_2''}{s} = R_2'' + R_2''\frac{1 - s}{s}$$
+$R_2''$ = rotor copper loss; $R_2''\dfrac{1-s}{s}$ = the **load** (mechanical power).
+$$P_g = 3I_2''^2\frac{R_2''}{s}, \qquad P_{cu2} = 3I_2''^2R_2'', \qquad P_m = 3I_2''^2R_2''\frac{1-s}{s}$$
+```
+
+```remember
+- **Magnetising reactance $X_m$** depends on saturation, so it changes when the supply voltage (flux) changes. Resistances and leakage reactances do not.
+- **Leakage flux** links only the stator **or** only the rotor winding, not both. It appears as $X_1$ and $X_2$.
+- Because of the air gap, an induction motor needs a much larger magnetising current (30–50 % of full-load current) than a transformer, so its **no-load power factor is low** (0.1–0.2). A **larger air gap** → more magnetising current → **poorer** power factor.
+- **Slip** depends on rotor speed, synchronous speed and load torque, **not** on the core-loss branch.
+```
+
+## Torque equation
+
+Using the approximate circuit (magnetising branch moved to the terminals, voltage $V$ per phase):
+
+```formula
+$$T = \frac{3}{\omega_s}\cdot\frac{V^2\,(R_2''/s)}{(R_1 + R_2''/s)^2 + (X_1 + X_2'')^2}$$
+Neglecting stator impedance (simple form with rotor values):
+$$T = \frac{3}{\omega_s}\cdot\frac{sE_2^2R_2}{R_2^2 + (sX_2)^2}$$
+```
+
+## Torque–slip curve
+
+```remember
+- **Low slip** (normal running, $sX_2 \ll R_2$): $T \propto \dfrac{s}{R_2}$ → torque is almost **proportional to slip**. Straight line, stable region.
+- **High slip** ($sX_2 \gg R_2$): $T \propto \dfrac{1}{s}$ → falls as slip rises (unstable region for most loads).
+- $T \propto V^2$ at a given slip.
+```
+
+## Maximum (breakdown) torque
+
+```formula
+Maximum torque occurs at the slip where $R_2 = sX_2$:
+$$s_{max\,T} = \frac{R_2}{X_2}$$
+$$T_{max} = \frac{3}{\omega_s}\cdot\frac{E_2^2}{2X_2}$$
+- $T_{max}$ **does not depend on $R_2$**; only the slip at which it occurs does.
+- $T_{max} \propto V^2$ and $\propto 1/X_2$.
+```
+
+```formula
+Useful ratios ($a = R_2/X_2 = s_m$):
+$$\frac{T_{start}}{T_{max}} = \frac{2a}{1 + a^2}, \qquad \frac{T}{T_{max}} = \frac{2ss_m}{s^2 + s_m^2}$$
+```
+
+```example Starting torque from breakdown torque
+:::given
+Rotor $R_2 = 0.1$ Ω, $X_2 = 0.5$ Ω per phase (at standstill).
+:::find
+$T_{start}/T_{max}$ and the slip at maximum torque.
+:::step $s_m = R_2/X_2 = 0.1/0.5$
+$0.2$
+:::step $T_{st}/T_{max} = 2\times0.2/(1 + 0.04)$
+$0.385$
+:::answer
+**Maximum torque at slip 0.2; starting torque is 38.5 % of maximum.** To get maximum torque at starting, make $R_2 = X_2 = 0.5$ Ω (add 0.4 Ω external resistance in a slip-ring motor).
+```
+
+## Starting current and tests
+
+At start ($s = 1$), with the approximate circuit:
+
+```formula
+$$I_{start} = \frac{V}{\sqrt{(R_1 + R_2'')^2 + (X_1 + X_2'')^2}}$$
+(4–7 times full-load current for a cage motor at full voltage.)
+```
+
+**No-load test** (rated voltage, no load): input = core loss + friction & windage + small stator Cu loss. Plotting input power against voltage and extending the curve to **zero voltage** gives the **friction and windage loss** (core loss vanishes at $V = 0$).
+
+**Blocked-rotor test** (rotor locked, reduced voltage, rated current): gives $R_1 + R_2''$ and $X_1 + X_2''$, like the short-circuit test of a transformer.
+
+## Double-cage and deep-bar rotors
+
+A cage motor needs **high rotor resistance at starting** (for high starting torque) and **low resistance when running** (for small slip and high efficiency).
+
+```definition
+**Double-cage rotor:**
+- **Outer cage:** thin bars of high-resistivity material → **high R, low X**.
+- **Inner cage:** thick copper bars deep in the iron → **low R, high X** (more leakage).
+At **starting** ($f_r = 50$ Hz), the inner cage''s reactance is large, so most current flows in the **outer** cage → high resistance → high starting torque.
+At **running** ($f_r$ = 1–2 Hz), reactance hardly matters, so current flows mostly in the **inner** low-resistance cage → good efficiency.
+```
+
+A **deep-bar** rotor gives the same effect through **skin effect** in a single tall bar.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-single-phase'), 1, 'Single-phase induction motor', '## Why a single-phase motor does not self-start
+
+One winding fed with single-phase AC produces a **pulsating** field (fixed in space, changing in size), not a rotating one.
+
+```definition
+**Double revolving field theory:** a pulsating field of maximum $\phi_m$ is the sum of **two** fields of $\phi_m/2$ each, rotating in **opposite** directions at synchronous speed (forward and backward).
+```
+
+- At standstill both make equal and opposite torques → **net starting torque is zero**.
+- If the rotor is given a push in either direction, the field in that direction wins and the motor keeps running that way.
+
+```formula
+For rotor slip $s$ with respect to the forward field:
+$$s_b = \frac{N_s + N}{N_s} = 2 - s$$
+Rotor currents due to the backward field have frequency $(2 - s)f$; due to the forward field, $sf$.
+```
+
+```example Rotor frequency from the backward field
+:::given
+10-pole, 50 Hz, single-phase motor at 540 rpm.
+:::find
+Rotor current frequency due to the backward field.
+:::step $N_s = 120\times50/10$
+$600$ rpm
+:::step $s = (600 - 540)/600$
+$0.1$
+:::step $f_b = (2 - s)f = 1.9\times50$
+$95$ Hz
+:::answer
+**95 Hz** (and 5 Hz from the forward field).
+```
+
+```remember
+Compared with a 3-phase motor of the same size, a single-phase induction motor has:
+- **zero** inherent starting torque;
+- **lower** efficiency and power factor (the backward field causes extra losses);
+- larger size for the same output; pulsating torque (twice supply frequency), so it is noisier.
+```
+
+## Starting methods: make it a two-phase motor at start
+
+An **auxiliary (starting) winding**, 90° in space from the main winding, carries a current **displaced in time** from the main current. Together they make a rotating field.
+
+```formula
+$$T_{start} \propto I_mI_a\sin\alpha$$
+$\alpha$ = time phase angle between main and auxiliary currents.
+```
+
+| Type | How the phase difference is made | $\alpha$ | Starting torque | Notes |
+|---|---|---|---|---|
+| **Split-phase (resistance start)** | auxiliary winding has high R / low X | 25–30° | moderate | cut out by a **centrifugal switch** at ~75 % speed; fans, blowers |
+| **Capacitor-start** | capacitor in series with auxiliary | ~80–90° | **high** | auxiliary cut out after start; compressors, pumps |
+| **Capacitor-start capacitor-run** | start + run capacitors | ~90° | high | **best running power factor and efficiency**, quiet |
+| **Permanent split capacitor (capacitor-run)** | one small capacitor always in | — | low | ceiling fans |
+| **Shaded-pole** | copper ring (shading coil) on part of each pole delays the flux | small | **very low** | **cheapest**, lowest efficiency; small fans, toys |
+
+```watchout
+- If the **centrifugal switch fails to open**, the starting winding stays in circuit and overheats (and in a capacitor-start motor the torque–speed curve stays that of the start connection).
+- A shaded-pole motor **cannot be reversed** by changing connections (its direction is fixed by the shading ring).
+- To reverse a split-phase or capacitor motor, reverse **either** the main or the auxiliary winding (not both).
+```
+
+## Other single-phase motors
+
+- **Universal motor:** a series DC motor that also runs on AC (laminated field). High speed, high starting torque: mixers, drills, vacuum cleaners.
+- **Repulsion motor**, **hysteresis motor** (clocks), **reluctance motor** (synchronous speed without excitation).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-starting'), 1, 'Starting methods', '## Why special starters?
+
+At the moment of starting, slip $s = 1$, the rotor sees the full supply frequency and the motor behaves like a **short-circuited transformer**. A cage motor started directly draws **5–7 times** its full-load current. This causes a big voltage dip on the supply, which disturbs other loads. So larger motors are started at **reduced voltage** (cage) or with **added rotor resistance** (slip-ring).
+
+```formula
+Key relations (at standstill):
+$$I_{start} \propto V, \qquad T_{start} \propto V^2$$
+So if the voltage is reduced to a fraction $x$, starting current falls to $x$ and starting torque to $x^2$ of their direct-on-line (DOL) values.
+```
+
+## 1. Direct-on-line (DOL) starter
+
+Full voltage directly. Simple and cheap; gives the **highest starting torque**. Used for small motors (up to about 5 kW) and wherever the supply is stiff.
+
+## 2. Star–delta starter
+
+The motor (normally delta-connected for running) is connected in **star** at start, then switched to delta near full speed.
+
+```formula
+In star, each phase gets $\dfrac{V_L}{\sqrt3}$ instead of $V_L$.
+- Starting **torque** $= \dfrac13$ of DOL torque.
+- Starting **line current** $= \dfrac13$ of DOL line current.
+It is the same as an autotransformer starter with $x = \dfrac{1}{\sqrt3} = 0.577$ (58 % tap).
+```
+
+```example Star–delta starting torque
+:::given
+A motor gives 300 N m starting torque with a DOL starter.
+:::find
+Starting torque with a star–delta starter.
+:::step Torque falls to $1/3$
+$300\times\dfrac13$
+:::step Result
+$100$ N m
+:::answer
+**100 N m.**
+```
+
+## 3. Autotransformer starter
+
+A 3-phase autotransformer gives a tap $x$ (e.g. 50 %, 65 %, 80 %) of line voltage at start.
+
+```formula
+Motor current $= x\,I_{DOL}$, but the **line** current is $x^2I_{DOL}$ (the autotransformer steps the current down again).
+Starting torque $= x^2T_{DOL}$.
+So torque per ampere of **line** current is the same as DOL.
+```
+
+## 4. Stator resistance / reactance starter
+
+Resistors or reactors in series with the stator drop part of the voltage.
+
+```watchout
+Here the **line current** falls only as $x$ while the torque falls as $x^2$. So the **torque per ampere of line current is the poorest** of all methods. Rarely used except for small motors.
+```
+
+## 5. Rotor resistance starter (slip-ring motors)
+
+External resistance is added to the rotor through slip rings, and cut out step by step as the motor speeds up.
+
+```remember
+- It **reduces starting current** and **increases starting torque** at the same time (moves maximum torque towards $s = 1$).
+- Maximum torque at starting when $R_2 + R_{ext} = X_2$.
+- Possible only with **wound-rotor** motors.
+```
+
+## Comparing starters
+
+| Method | Line current (× DOL) | Torque (× DOL) | Torque per line ampere |
+|---|---|---|---|
+| DOL | 1 | 1 | best |
+| Star–delta | 1/3 | 1/3 | same as DOL |
+| Autotransformer (tap $x$) | $x^2$ | $x^2$ | same as DOL |
+| Stator reactor (tap $x$) | $x$ | $x^2$ | **poorest** |
+
+```example Autotransformer starter tap
+:::given
+DOL starting current 6 times full-load (6 pu), DOL starting torque 1.8 pu. Line current at start must not exceed 2 pu.
+:::find
+Tap of the autotransformer and the starting torque.
+:::step Line current $= x^2\times6 = 2$
+$x^2 = 0.333$
+:::step Tap
+$x = 0.577$ (58 %)
+:::step Torque $= x^2\times1.8$
+$0.6$ pu
+:::answer
+**58 % tap; starting torque 0.6 pu** (60 % of full-load torque).
+```
+
+## Reversing and plugging
+
+Swap any two supply lines to reverse rotation. **Plugging** means doing this while running: the slip becomes nearly 2 and a large braking torque stops the motor quickly (supply must be cut at zero speed, else it runs backwards).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-speed-control'), 1, 'Speed control', '## Ways to change the speed
+
+From $N = N_s(1 - s) = \dfrac{120f}{P}(1 - s)$, speed can be changed by:
+- **changing the supply frequency** $f$ (most important today: VFDs);
+- **changing the number of poles** $P$ (pole changing);
+- **changing the slip** $s$ (stator voltage, rotor resistance, slip-power recovery).
+
+## 1. Constant V/f control (variable frequency drive)
+
+```definition
+The air-gap flux is set by the ratio of voltage to frequency:
+$$\phi \propto \frac{V}{f}$$
+If $f$ is reduced but $V$ is kept the same, the flux rises and the core **saturates** (high magnetising current, heating). So $V$ is reduced in proportion to $f$ to keep **flux constant**.
+```
+
+```remember
+- **Below base speed** (V/f constant): flux constant → the motor can give **constant (rated) torque** at rated current. "Constant torque region."
+- **Above base speed:** voltage cannot rise above rated, so increasing $f$ makes $V/f$ (and flux) **fall**: "field-weakening" or **constant power region**. Torque available at rated current falls as $1/f$.
+- **At very low frequency**, the stator resistance drop $I_1R_1$ is a large part of the small applied voltage, so the actual **flux falls** below rated. Drives add a **voltage boost** at low speed.
+```
+
+```example 400 V, 50 Hz motor run on 400 V, 75 Hz
+:::given
+A 400 V, 50 Hz cage motor is supplied at 400 V, 75 Hz.
+:::find
+What happens to the torque it can give at rated current?
+:::step New $V/f$ compared with rated
+$\dfrac{400/75}{400/50} = \dfrac{50}{75} = \dfrac23$
+:::step Flux falls to 2/3; torque at the same current $\propto \phi I$
+torque falls to about $\dfrac23$
+:::answer
+**Torque decreases** (speed rises 1.5 times, so power stays roughly the same).
+```
+
+## 2. Stator voltage control
+
+Reducing the supply voltage (by an AC voltage controller using back-to-back thyristors) lowers the torque ($T \propto V^2$), so for a given load the slip rises and speed falls.
+
+```watchout
+Speed range is small, and the high slip means large **rotor copper loss** ($sP_g$). Good only for fan and pump loads (torque $\propto N^2$).
+```
+
+## 3. Rotor resistance control (slip-ring motors)
+
+Adding rotor resistance increases the slip for the same torque → lower speed. Simple, but the extra power $sP_g$ is **wasted as heat** in the resistors, so efficiency is poor at low speed.
+
+## 4. Slip-power recovery
+
+Instead of wasting the slip power in resistors, it is taken from the rotor through slip rings and **fed back**:
+- **Static Kramer drive:** rotor power rectified and fed back to the supply through an inverter (speeds below synchronous).
+- **Static Scherbius drive:** bidirectional converter; speeds above and below synchronous (used in large pumps, wind generators: the **doubly-fed induction generator**).
+
+## 5. Pole changing
+
+The stator winding is reconnected to give a different number of poles (cage motors only, because a cage rotor adapts to any pole number).
+
+```remember
+- **Consequent-pole** method: one winding reconnected, gives speeds in the ratio **2 : 1** (e.g. 1500/750 rpm).
+- Two separate windings give other ratios (e.g. 1500/1000).
+- Speed changes in **steps**, not smoothly.
+```
+
+## 6. Cascade (concatenation)
+
+Two wound-rotor motors on one shaft, the rotor of the first feeding the stator of the second.
+
+```formula
+Possible speeds: $\dfrac{120f}{P_1}$, $\dfrac{120f}{P_2}$, $\dfrac{120f}{P_1 + P_2}$ (cumulative), $\dfrac{120f}{P_1 - P_2}$ (differential).
+```
+
+## Summary
+
+| Method | Smooth? | Efficiency | Motor |
+|---|---|---|---|
+| V/f (VFD) | yes | **high** | cage |
+| Stator voltage | yes | low | cage (fans) |
+| Rotor resistance | yes | low | slip-ring |
+| Slip-power recovery | yes | high | slip-ring |
+| Pole changing | steps | high | cage |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -12930,6 +13798,1379 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em4-connections';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?', 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
+', '**Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
+
+**Steps:** In **star–delta**, a secondary line voltage equals a phase voltage that is in phase with a primary **phase** voltage, which is 30° away from the primary **line** voltage → **30° shift**.
+
+**Trap:** Delta–zigzag gives 0°.
+
+**Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?'), stem_md = 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
+', solution_md = '**Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
+
+**Steps:** In **star–delta**, a secondary line voltage equals a phase voltage that is in phase with a primary **phase** voltage, which is 30° away from the primary **line** voltage → **30° shift**.
+
+**Trap:** Delta–zigzag gives 0°.
+
+**Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Star-star', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Star-delta', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Delta-delta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Delta-zigzag', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em4-connections');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em4-parallel';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the...', 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the transformers, referred to secondary side, are 0.0198 Ω and 0.0304 Ω, respectively (resistance negligible). The load shared by the two transformers will be respectively
+', '**Idea:** Parallel transformers share load in **inverse** proportion to their impedances.
+
+**Steps:** $S_1 = 800\times\dfrac{0.0304}{0.0198 + 0.0304} = 800\times0.6056 = $ **484.5 kVA**; $S_2 = 800 - 484.5 = 315.5$ kVA.
+
+**Trap:** Sharing in proportion to kVA ratings (B-like errors) applies only when pu impedances are equal.
+
+**Also remember:** same ratio and polarity are a must; equal pu impedance gives load sharing by rating.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the...'), stem_md = 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the transformers, referred to secondary side, are 0.0198 Ω and 0.0304 Ω, respectively (resistance negligible). The load shared by the two transformers will be respectively
+', solution_md = '**Idea:** Parallel transformers share load in **inverse** proportion to their impedances.
+
+**Steps:** $S_1 = 800\times\dfrac{0.0304}{0.0198 + 0.0304} = 800\times0.6056 = $ **484.5 kVA**; $S_2 = 800 - 484.5 = 315.5$ kVA.
+
+**Trap:** Sharing in proportion to kVA ratings (B-like errors) applies only when pu impedances are equal.
+
+**Also remember:** same ratio and polarity are a must; equal pu impedance gives load sharing by rating.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '17', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '484.5 kVA and 315.5 kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '315.5 kVA and 484.5 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '533 kVA and 267 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '400 kVA and 400 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em4-parallel');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em4-auto';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?', 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?
+', '**Idea:** The 220 V winding goes in series; it can carry its own rated current.
+
+**Steps:** $I_{220} = 15000/220 = 68.18$ A. This is the line current on the 1.32 kV side: $S = 1320\times68.18 = $ **90 kVA**.
+
+**Trap:** 75 kVA uses 1100 V.
+
+**Also remember:** shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{high}}{V_{series}} = 15\times\dfrac{1320}{220} = 90$.
+
+**Asked before (APSC):** JM AEGCL 2023 Q41 (15 kVA 600/120 V → 720 V auto: 90 kVA)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?'), stem_md = 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?
+', solution_md = '**Idea:** The 220 V winding goes in series; it can carry its own rated current.
+
+**Steps:** $I_{220} = 15000/220 = 68.18$ A. This is the line current on the 1.32 kV side: $S = 1320\times68.18 = $ **90 kVA**.
+
+**Trap:** 75 kVA uses 1100 V.
+
+**Also remember:** shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{high}}{V_{series}} = 15\times\dfrac{1320}{220} = 90$.
+
+**Asked before (APSC):** JM AEGCL 2023 Q41 (15 kVA 600/120 V → 720 V auto: 90 kVA)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '60 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '75 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90 kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em4-auto');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em4-auto';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase 22 kVA, 2200/220 V, 50 Hz distribution transformer is to be connected as an auto-transformer to get an output voltage of 2420 V. Its maximum...', 'A single-phase 22 kVA, 2200/220 V, 50 Hz distribution transformer is to be connected as an auto-transformer to get an output voltage of 2420 V. Its maximum kVA rating as an autotransformer is
+', '**Idea:** 220 V winding in series with the 2200 V winding.
+
+**Steps:** Series winding current $= 22000/220 = 100$ A. Output $= 2420\times100 = $ **242 kVA**.
+
+**Trap:** 24.2 uses the 2200 V winding''s current (10 A).
+
+**Also remember:** only $22$ kVA is transformed; $220$ kVA is conducted directly.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase 22 kVA, 2200/220 V, 50 Hz distribution transformer is to be connected as an auto-transformer to get an output voltage of 2420 V. Its maximum...'), stem_md = 'A single-phase 22 kVA, 2200/220 V, 50 Hz distribution transformer is to be connected as an auto-transformer to get an output voltage of 2420 V. Its maximum kVA rating as an autotransformer is
+', solution_md = '**Idea:** 220 V winding in series with the 2200 V winding.
+
+**Steps:** Series winding current $= 22000/220 = 100$ A. Output $= 2420\times100 = $ **242 kVA**.
+
+**Trap:** 24.2 uses the 2200 V winding''s current (10 A).
+
+**Also remember:** only $22$ kVA is transformed; $220$ kVA is conducted directly.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '22', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '24.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '242', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2420', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em4-auto');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of', 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of
+', '**Idea:** $f_r = sf$.
+
+**Steps:** $N_s = 120\times50/8 = 750$ rpm. $s = (750 - 727.5)/750 = 0.03$. $f_r = 0.03\times50 = $ **1.5 Hz**.
+
+**Trap:** 50 Hz is the rotor frequency only at standstill.
+
+**Also remember:** $f_r = \dfrac{P(N_s - N)}{120}$ directly: $8\times22.5/120 = 1.5$.
+
+**Asked before (APSC):** AE PHE 2024 Q64 (4-pole 1440 rpm: 2 Hz)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of'), stem_md = 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of
+', solution_md = '**Idea:** $f_r = sf$.
+
+**Steps:** $N_s = 120\times50/8 = 750$ rpm. $s = (750 - 727.5)/750 = 0.03$. $f_r = 0.03\times50 = $ **1.5 Hz**.
+
+**Trap:** 50 Hz is the rotor frequency only at standstill.
+
+**Also remember:** $f_r = \dfrac{P(N_s - N)}{120}$ directly: $8\times22.5/120 = 1.5$.
+
+**Asked before (APSC):** AE PHE 2024 Q64 (4-pole 1440 rpm: 2 Hz)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '19', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '75 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.5 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '51.5 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is', 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is
+', '**Idea:** $f_r = sf$.
+
+**Steps:** $N_s = 750$; $s = 50/750 = 0.0667$; $f_r = 0.0667\times50 = $ **3.33 Hz**.
+
+**Trap:** Using 4 poles in the synchronous speed.
+
+**Also remember:** a slip-ring rotor shows this frequency on an ammeter needle swinging.
+', 'READY', 'NAT', 3.3, 3.4, 1, 'UNVERIFIED', 'gate-2014-s1-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is'), stem_md = 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is
+', solution_md = '**Idea:** $f_r = sf$.
+
+**Steps:** $N_s = 750$; $s = 50/750 = 0.0667$; $f_r = 0.0667\times50 = $ **3.33 Hz**.
+
+**Trap:** Using 4 poles in the synchronous speed.
+
+**Also remember:** a slip-ring rotor shows this frequency on an ammeter needle swinging.
+', status = 'READY', answer_type = 'NAT', nat_min = 3.3, nat_max = 3.4, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.33', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm,...', 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm, is (round off to nearest integer)
+', '**Idea:** $N_s$ from the **stator** frequency; slip from the ratio.
+
+**Steps:** $N_s = 120\times40/8 = 600$ rpm. $s = 1/40 = 0.025$. $N = 600\times0.975 = $ **585 rpm**.
+
+**Trap:** Taking 50 Hz out of habit.
+
+**Also remember:** a VFD changes the stator frequency, so $N_s$ changes too.
+', 'READY', 'NAT', 585, 585, 1, 'UNVERIFIED', 'gate-2022-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm,...'), stem_md = 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm, is (round off to nearest integer)
+', solution_md = '**Idea:** $N_s$ from the **stator** frequency; slip from the ratio.
+
+**Steps:** $N_s = 120\times40/8 = 600$ rpm. $s = 1/40 = 0.025$. $N = 600\times0.975 = $ **585 rpm**.
+
+**Trap:** Taking 50 Hz out of habit.
+
+**Also remember:** a VFD changes the stator frequency, so $N_s$ changes too.
+', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 585, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '570', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '585', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '600', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '615', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The...', 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The mechanical speed of the rotor in RPM is
+', '**Idea:** As a generator, slip is **negative**: rotor runs faster than $N_s$.
+
+**Steps:** $N_s = 120\times60/4 = 1800$. $|s| = 5/60$; $N = 1800(1 + 1/12) = $ **1950 rpm**.
+
+**Trap:** 1650 is the motor case.
+
+**Also remember:** slip ranges: motor 0–1, generator < 0, braking (plugging) 1–2.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The...'), stem_md = 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The mechanical speed of the rotor in RPM is
+', solution_md = '**Idea:** As a generator, slip is **negative**: rotor runs faster than $N_s$.
+
+**Steps:** $N_s = 120\times60/4 = 1800$. $|s| = 5/60$; $N = 1800(1 + 1/12) = $ **1950 rpm**.
+
+**Trap:** 1650 is the motor case.
+
+**Also remember:** slip ranges: motor 0–1, generator < 0, braking (plugging) 1–2.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1350', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1650', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1950', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2250', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in...', 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in motor mode. Slip ranges: (p) from 0.0 to 1.0, (q) from 1.0 to 2.0, (r) from −1.0 to 0.0.
+', '**Idea:** $s = (N_s - N)/N_s$.
+
+**Steps:** Generator: $N > N_s$ → $s < 0$ (r). Motor: $0 < N < N_s$ → $0 < s < 1$ (p). Plugging: rotor turns against the field, $N < 0$ → $s > 1$ (q). **a-r, b-p, c-q.**
+
+**Trap:** Mixing up generator and plugging.
+
+**Also remember:** plugging is the fastest way to stop the motor, but it heats the rotor heavily.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in...'), stem_md = 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in motor mode. Slip ranges: (p) from 0.0 to 1.0, (q) from 1.0 to 2.0, (r) from −1.0 to 0.0.
+', solution_md = '**Idea:** $s = (N_s - N)/N_s$.
+
+**Steps:** Generator: $N > N_s$ → $s < 0$ (r). Motor: $0 < N < N_s$ → $0 < s < 1$ (p). Plugging: rotor turns against the field, $N < 0$ → $s > 1$ (q). **a-r, b-p, c-q.**
+
+**Trap:** Mixing up generator and plugging.
+
+**Also remember:** plugging is the fastest way to stop the motor, but it heats the rotor heavily.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a-r, b-p, c-q', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a-r, b-q, c-p', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a-p, b-r, c-q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a-q, b-p, c-r', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a...', 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a stationary observer, is closest to
+', '**Idea:** Rotor flux moves at $sN_s$ relative to the rotor, and the rotor moves at $(1 - s)N_s$: together $N_s$.
+
+**Steps:** $N_s = 1500$ rpm $= 1500\times2\pi/60 = $ **157 rad/s**.
+
+**Trap:** 1500 is in rpm, not rad/s; 154 rad/s is the rotor speed.
+
+**Also remember:** stator and rotor fields are always stationary with respect to each other: that is why steady torque exists.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a...'), stem_md = 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a stationary observer, is closest to
+', solution_md = '**Idea:** Rotor flux moves at $sN_s$ relative to the rotor, and the rotor moves at $(1 - s)N_s$: together $N_s$.
+
+**Steps:** $N_s = 1500$ rpm $= 1500\times2\pi/60 = $ **157 rad/s**.
+
+**Trap:** 1500 is in rpm, not rad/s; 154 rad/s is the rotor speed.
+
+**Also remember:** stator and rotor fields are always stationary with respect to each other: that is why steady torque exists.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1470', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '157', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '154', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is', 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is
+', '**Idea:** The $n$-th space harmonic has $n$ times the poles, so it moves at $N_s/n$. Harmonics $6k + 1$ go forward, $6k - 1$ go backward.
+
+**Steps:** $N_s = 750$; $750/7 = $ **107.14 rpm, forward** (7 = 6 + 1).
+
+**Trap:** The 5th harmonic would run backwards.
+
+**Also remember:** the 7th harmonic causes **crawling** near $N_s/7$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is'), stem_md = 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is
+', solution_md = '**Idea:** The $n$-th space harmonic has $n$ times the poles, so it moves at $N_s/n$. Harmonics $6k + 1$ go forward, $6k - 1$ go backward.
+
+**Steps:** $N_s = 750$; $750/7 = $ **107.14 rpm, forward** (7 = 6 + 1).
+
+**Trap:** The 5th harmonic would run backwards.
+
+**Also remember:** the 7th harmonic causes **crawling** near $N_s/7$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '32', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '107.14 r.p.m. in forward direction', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '107.14 r.p.m. in reverse direction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5250 r.p.m. in forward direction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5250 r.p.m. in reverse direction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The crawling in the induction motor is caused by', 'The crawling in the induction motor is caused by
+', '**Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
+
+**Steps:** The 7th-harmonic torque has a dip near $N_s/7$; the motor can get stuck running at about 1/7 of speed: **crawling**, caused by **harmonics**.
+
+**Trap:** Cogging (refusing to start) is due to slot locking, not crawling.
+
+**Also remember:** skewing the rotor slots reduces both.
+
+**Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The crawling in the induction motor is caused by'), stem_md = 'The crawling in the induction motor is caused by
+', solution_md = '**Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
+
+**Steps:** The 7th-harmonic torque has a dip near $N_s/7$; the motor can get stuck running at about 1/7 of speed: **crawling**, caused by **harmonics**.
+
+**Trap:** Cogging (refusing to start) is due to slot locking, not crawling.
+
+**Also remember:** skewing the rotor slots reduces both.
+
+**Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'improper design of the machine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'low supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'harmonics developed in the motor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The...', 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The percentage efficiency of the motor is
+', '**Idea:** Power split: air gap power $P_g$ → rotor copper loss $sP_g$ + mechanical $(1 - s)P_g$.
+
+**Steps:** $N_s = 1000$; $s = 0.04$. With other losses zero, $\eta = 1 - s = $ **96 %**.
+
+**Trap:** Using rotor speed / 1500.
+
+**Also remember:** $P_g : P_{cu2} : P_m = 1 : s : (1 - s)$.
+
+**Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The...'), stem_md = 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The percentage efficiency of the motor is
+', solution_md = '**Idea:** Power split: air gap power $P_g$ → rotor copper loss $sP_g$ + mechanical $(1 - s)P_g$.
+
+**Steps:** $N_s = 1000$; $s = 0.04$. With other losses zero, $\eta = 1 - s = $ **96 %**.
+
+**Trap:** Using rotor speed / 1500.
+
+**Also remember:** $P_g : P_{cu2} : P_m = 1 : s : (1 - s)$.
+
+**Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '92', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '94', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '96', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '98', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and...', 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and windage losses are 2.025 kW, then the efficiency is ____ %.
+', '**Idea:** Follow the power flow step by step.
+
+**Steps:** $s = 25/1000 = 0.025$. $P_g = 40 - 1 = 39$ kW. $P_m = 0.975\times39 = 38.025$ kW. Output $= 38.025 - 2.025 = 36$ kW. $\eta = 36/40 = $ **90 %**.
+
+**Trap:** Forgetting the rotor copper loss ($sP_g = 0.975$ kW).
+
+**Also remember:** friction & windage come out of mechanical power, not air-gap power.
+', 'READY', 'NAT', 90, 90, 1, 'UNVERIFIED', 'gate-2021-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and...'), stem_md = 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and windage losses are 2.025 kW, then the efficiency is ____ %.
+', solution_md = '**Idea:** Follow the power flow step by step.
+
+**Steps:** $s = 25/1000 = 0.025$. $P_g = 40 - 1 = 39$ kW. $P_m = 0.975\times39 = 38.025$ kW. Output $= 38.025 - 2.025 = 36$ kW. $\eta = 36/40 = $ **90 %**.
+
+**Trap:** Forgetting the rotor copper loss ($sP_g = 0.975$ kW).
+
+**Also remember:** friction & windage come out of mechanical power, not air-gap power.
+', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '87.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '90', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '92.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '95', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-76';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '76')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f....', 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f. makes 150 complete cycles per minute. If the mechanical torque lost in friction and core loss is 10 N m, and the total stator loss is 1000 W, the shaft power output is
+', '**Idea:** Shaft power $=$ shaft torque × speed. Find speed from rotor frequency.
+
+**Steps:** $f_r = 150/60 = 2.5$ Hz → $s = 0.05$. $N = 1500\times0.95 = 1425$ rpm, $\omega = 149.2$ rad/s. $P = 200\times149.2 = $ **29 845 W**.
+
+**Trap:** Using $N_s$ gives 31 416 W.
+
+**Also remember:** the lost torque and stator loss are needed only for efficiency.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-76', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f....'), stem_md = 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f. makes 150 complete cycles per minute. If the mechanical torque lost in friction and core loss is 10 N m, and the total stator loss is 1000 W, the shaft power output is
+', solution_md = '**Idea:** Shaft power $=$ shaft torque × speed. Find speed from rotor frequency.
+
+**Steps:** $f_r = 150/60 = 2.5$ Hz → $s = 0.05$. $N = 1500\times0.95 = 1425$ rpm, $\omega = 149.2$ rad/s. $P = 200\times149.2 = $ **29 845 W**.
+
+**Trap:** Using $N_s$ gives 31 416 W.
+
+**Also remember:** the lost torque and stator loss are needed only for efficiency.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '76', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '19896.75 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '29845.13 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '31415.93 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1570.80 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the...', 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the motor (rounded off to 2 decimal places) is
+', '**Idea:** Speed regulation $= \dfrac{N_{nl} - N_{fl}}{N_{fl}}\times100$.
+
+**Steps:** $N_{nl} = 1485$, $N_{fl} = 1425$. $\dfrac{60}{1425}\times100 = $ **4.21 %**.
+
+**Trap:** Dividing by no-load speed gives 4.04 %.
+
+**Also remember:** regulation is always over the **full-load** value.
+', 'READY', 'NAT', 4.2, 4.22, 1, 'UNVERIFIED', 'gate-2020-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the...'), stem_md = 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the motor (rounded off to 2 decimal places) is
+', solution_md = '**Idea:** Speed regulation $= \dfrac{N_{nl} - N_{fl}}{N_{fl}}\times100$.
+
+**Steps:** $N_{nl} = 1485$, $N_{fl} = 1425$. $\dfrac{60}{1425}\times100 = $ **4.21 %**.
+
+**Trap:** Dividing by no-load speed gives 4.04 %.
+
+**Also remember:** regulation is always over the **full-load** value.
+', status = 'READY', answer_type = 'NAT', nat_min = 4.2, nat_max = 4.22, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4.21', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.04', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The slip of an induction motor normally does not depend on', 'The slip of an induction motor normally does not depend on
+', '**Idea:** $s = (N_s - N)/N_s$, and $N$ depends on the load torque.
+
+**Steps:** Rotor speed, synchronous speed and shaft torque all set the slip. The **core-loss** branch is on the stator side; it does not change it.
+
+**Trap:** Shaft torque does matter: more load → more slip.
+
+**Also remember:** in the normal range, $T \propto s$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slip of an induction motor normally does not depend on'), stem_md = 'The slip of an induction motor normally does not depend on
+', solution_md = '**Idea:** $s = (N_s - N)/N_s$, and $N$ depends on the load torque.
+
+**Steps:** Rotor speed, synchronous speed and shaft torque all set the slip. The **core-loss** branch is on the stator side; it does not change it.
+
+**Trap:** Shaft torque does matter: more load → more slip.
+
+**Also remember:** in the normal range, $T \propto s$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'rotor speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'synchronous speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'shaft torque', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'core-loss component', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Leakage flux in an induction motor is', 'Leakage flux in an induction motor is
+', '**Idea:** Mutual flux links both windings and transfers power; leakage flux links only one.
+
+**Steps:** **Links the stator or the rotor winding, but not both.** It shows up as $X_1$ and $X_2$ in the equivalent circuit.
+
+**Trap:** (B) is the useful mutual flux.
+
+**Also remember:** because of the air gap, an induction motor has more leakage than a transformer of the same rating.
+
+**Asked before (APSC):** JM AEGCL 2023 Q45 (leakage flux more than in a transformer)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Leakage flux in an induction motor is'), stem_md = 'Leakage flux in an induction motor is
+', solution_md = '**Idea:** Mutual flux links both windings and transfers power; leakage flux links only one.
+
+**Steps:** **Links the stator or the rotor winding, but not both.** It shows up as $X_1$ and $X_2$ in the equivalent circuit.
+
+**Trap:** (B) is the useful mutual flux.
+
+**Also remember:** because of the air gap, an induction motor has more leakage than a transformer of the same rating.
+
+**Asked before (APSC):** JM AEGCL 2023 Q45 (leakage flux more than in a transformer)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'flux that leaks through the machine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'flux that links both stator and rotor windings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'flux that links none of the windings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'flux that links the stator winding or the rotor winding but not both', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then', 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then
+', '**Idea:** A bigger air gap means more reluctance, so more magnetising current for the same flux.
+
+**Steps:** Same voltage → same flux. More magnetising (reactive) current → **poorer no-load power factor** for A.
+
+**Trap:** Flux is set by voltage, not by the gap.
+
+**Also remember:** that is why IM air gaps are kept as small as mechanically possible.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then'), stem_md = 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then
+', solution_md = '**Idea:** A bigger air gap means more reluctance, so more magnetising current for the same flux.
+
+**Steps:** Same voltage → same flux. More magnetising (reactive) current → **poorer no-load power factor** for A.
+
+**Trap:** Flux is set by voltage, not by the gap.
+
+**Also remember:** that is why IM air gaps are kept as small as mechanically possible.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the no-load power factor of A will be better than that of B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the no-load power factor of A will be poorer than that of B', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the core losses of A will be more than that of B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the operating flux of A will be smaller than that of B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is', 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is
+', '**Idea:** Lower $V/f$ → lower flux → less saturation of the iron.
+
+**Steps:** Less saturation → permeability changes → **magnetizing reactance** changes. Resistances and leakage (air paths) do not.
+
+**Trap:** Leakage reactance depends on frequency, not voltage.
+
+**Also remember:** $X_m$ is non-linear; the others are almost constant.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is'), stem_md = 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is
+', solution_md = '**Idea:** Lower $V/f$ → lower flux → less saturation of the iron.
+
+**Steps:** Less saturation → permeability changes → **magnetizing reactance** changes. Resistances and leakage (air paths) do not.
+
+**Trap:** Leakage reactance depends on frequency, not voltage.
+
+**Also remember:** $X_m$ is non-linear; the others are almost constant.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'rotor resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'rotor leakage reactance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'magnetizing reactance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stator resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?', 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?
+', '**Idea:** Outer cage: high R, low X. Inner cage: low R, high X (deep in iron).
+
+**Steps:** At start $f_r = 50$ Hz, the inner cage''s reactance is large → current goes to the **outer cage** (high R → high starting torque). At run $f_r$ is small → current moves to the inner, low-R cage.
+
+**Trap:** (D) is backwards: it **raises** starting resistance.
+
+**Also remember:** deep-bar rotors use the same skin effect.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?'), stem_md = 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?
+', solution_md = '**Idea:** Outer cage: high R, low X. Inner cage: low R, high X (deep in iron).
+
+**Steps:** At start $f_r = 50$ Hz, the inner cage''s reactance is large → current goes to the **outer cage** (high R → high starting torque). At run $f_r$ is small → current moves to the inner, low-R cage.
+
+**Trap:** (D) is backwards: it **raises** starting resistance.
+
+**Also remember:** deep-bar rotors use the same skin effect.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'At starting, a larger portion of the rotor current flows in the outer cage', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'At starting, a larger portion of the rotor current flows in the inner cage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'At rated speed, most of the rotor current flows in the outer cage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The purpose of the double-squirrel-cage structure is to lower the effective rotor resistance at starting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-equivalent-torque';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'No-load test on a 3-phase induction motor was conducted at different supply voltages and a plot of input power versus voltage was drawn. This curve was...', 'No-load test on a 3-phase induction motor was conducted at different supply voltages and a plot of input power versus voltage was drawn. This curve was extrapolated to intersect the y-axis. This intersection point yields
+', '**Idea:** At zero voltage, core loss ($\propto V^2$) and copper loss vanish.
+
+**Steps:** What is left at $V = 0$ is the speed-dependent mechanical loss: **friction and windage**.
+
+**Trap:** Core loss is the part that rises with voltage.
+
+**Also remember:** the blocked-rotor test gives copper loss and the series parameters.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'No-load test on a 3-phase induction motor was conducted at different supply voltages and a plot of input power versus voltage was drawn. This curve was...'), stem_md = 'No-load test on a 3-phase induction motor was conducted at different supply voltages and a plot of input power versus voltage was drawn. This curve was extrapolated to intersect the y-axis. This intersection point yields
+', solution_md = '**Idea:** At zero voltage, core loss ($\propto V^2$) and copper loss vanish.
+
+**Steps:** What is left at $V = 0$ is the speed-dependent mechanical loss: **friction and windage**.
+
+**Trap:** Core loss is the part that rises with voltage.
+
+**Also remember:** the blocked-rotor test gives copper loss and the series parameters.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Core loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Stator copper loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Stray load loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Friction and windage loss', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-slip-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f1$. If the load is partially removed, the frequency...', 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f_1$. If the load is partially removed, the frequency becomes $f_2$. If the speed of the generator is maintained at 1500 rpm in both the cases, then
+', '**Idea:** A generator runs **above** synchronous speed, so its synchronous speed must be below 1500 rpm.
+
+**Steps:** $N_s < 1500$ → $f < 50$ Hz in both cases. Less load → smaller |slip| → $N_s$ nearer 1500 → $f_2 > f_1$. **(C)**.
+
+**Trap:** Assuming frequency is fixed by the speed alone (true only for synchronous generators).
+
+**Also remember:** self-excitation needs capacitors and residual magnetism.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f1$. If the load is partially removed, the frequency...'), stem_md = 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f_1$. If the load is partially removed, the frequency becomes $f_2$. If the speed of the generator is maintained at 1500 rpm in both the cases, then
+', solution_md = '**Idea:** A generator runs **above** synchronous speed, so its synchronous speed must be below 1500 rpm.
+
+**Steps:** $N_s < 1500$ → $f < 50$ Hz in both cases. Less load → smaller |slip| → $N_s$ nearer 1500 → $f_2 > f_1$. **(C)**.
+
+**Trap:** Assuming frequency is fixed by the speed alone (true only for synchronous generators).
+
+**Also remember:** self-excitation needs capacitors and residual magnetism.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f_1, f_2 > 50$ Hz and $f_1 > f_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f_1 < 50$ Hz and $f_2 > 50$ Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f_1, f_2 < 50$ Hz and $f_2 > f_1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f_1 > 50$ Hz and $f_2 < 50$ Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is', 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is
+', '**Idea:** Slip with respect to the backward field is $2 - s$.
+
+**Steps:** $N_s = 600$; $s = 0.1$. Backward: $(2 - 0.1)\times50 = $ **95 Hz**.
+
+**Trap:** 5 Hz is the forward-field frequency.
+
+**Also remember:** double revolving field theory: two half-strength fields turning opposite ways.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is'), stem_md = 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is
+', solution_md = '**Idea:** Slip with respect to the backward field is $2 - s$.
+
+**Steps:** $N_s = 600$; $s = 0.1$. Backward: $(2 - 0.1)\times50 = $ **95 Hz**.
+
+**Trap:** 5 Hz is the forward-field frequency.
+
+**Also remember:** double revolving field theory: two half-strength fields turning opposite ways.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '95 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is', 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is
+', '**Idea:** A capacitor kept in circuit while running supplies reactive power.
+
+**Steps:** **Capacitor-start capacitor-run** keeps a run capacitor → best running power factor (and quieter, more efficient).
+
+**Trap:** Capacitor-start drops its capacitor after starting.
+
+**Also remember:** shaded-pole motors are the cheapest and least efficient.
+
+**Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is'), stem_md = 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is
+', solution_md = '**Idea:** A capacitor kept in circuit while running supplies reactive power.
+
+**Steps:** **Capacitor-start capacitor-run** keeps a run capacitor → best running power factor (and quieter, more efficient).
+
+**Trap:** Capacitor-start drops its capacitor after starting.
+
+**Also remember:** shaded-pole motors are the cheapest and least efficient.
+
+**Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'split phase (resistance start)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'shaded pole', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'capacitor start', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'capacitor start, capacitor run', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively', 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
+', '**Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
+
+**Steps:** Net starting torque **zero** (hence an auxiliary winding). The backward field adds losses → **lower efficiency**.
+
+**Trap:** "Low" starting torque is for the motor with its auxiliary winding.
+
+**Also remember:** once spun either way, it keeps running that way.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively'), stem_md = 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
+', solution_md = '**Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
+
+**Steps:** Net starting torque **zero** (hence an auxiliary winding). The backward field adds losses → **lower efficiency**.
+
+**Trap:** "Low" starting torque is for the motor with its auxiliary winding.
+
+**Also remember:** once spun either way, it keeps running that way.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '28', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high, high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'low, low', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero, low', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero, equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following motors will give a relatively high starting torque?', 'Which of the following motors will give a relatively high starting torque?
+', '**Idea:** Starting torque $\propto I_mI_a\sin\alpha$; a capacitor gives nearly 90° between the winding currents.
+
+**Steps:** A large start capacitor → biggest phase split → **capacitor-start** motor has the highest starting torque.
+
+**Trap:** The run capacitor is small (chosen for running), so less starting torque.
+
+**Also remember:** split-phase (resistance start) gives only about 30° split.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following motors will give a relatively high starting torque?'), stem_md = 'Which of the following motors will give a relatively high starting torque?
+', solution_md = '**Idea:** Starting torque $\propto I_mI_a\sin\alpha$; a capacitor gives nearly 90° between the winding currents.
+
+**Steps:** A large start capacitor → biggest phase split → **capacitor-start** motor has the highest starting torque.
+
+**Trap:** The run capacitor is small (chosen for running), so less starting torque.
+
+**Also remember:** split-phase (resistance start) gives only about 30° split.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Capacitor-run motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Split motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Capacitor-start motor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Split-phase motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em7-starting';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-51';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '51')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is', 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is
+', '**Idea:** In star, each phase gets $1/\sqrt3$ of the voltage; torque $\propto V^2$.
+
+**Steps:** $T = 300/3 = $ **100 N m**. Line current also falls to 1/3.
+
+**Trap:** Dividing by $\sqrt3$ (173 N m).
+
+**Also remember:** an autotransformer starter with tap $x$ gives $x^2$ of DOL torque and line current.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-51', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is'), stem_md = 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is
+', solution_md = '**Idea:** In star, each phase gets $1/\sqrt3$ of the voltage; torque $\propto V^2$.
+
+**Steps:** $T = 300/3 = $ **100 N m**. Line current also falls to 1/3.
+
+**Trap:** Dividing by $\sqrt3$ (173 N m).
+
+**Also remember:** an autotransformer starter with tap $x$ gives $x^2$ of DOL torque and line current.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '300 N m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '600 N m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '900 N m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 N m', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-starting');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em7-starting';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:', 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:
+', '**Idea:** Compare how torque and line current fall.
+
+**Steps:** Autotransformer and star–delta: both torque and line current fall by the **same** factor ($x^2$). Series reactor: torque falls as $x^2$ but line current only as $x$ → **worst torque per ampere**.
+
+**Trap:** DOL has the best ratio (just a high current).
+
+**Also remember:** that is why series reactors are rarely used.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:'), stem_md = 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:
+', solution_md = '**Idea:** Compare how torque and line current fall.
+
+**Steps:** Autotransformer and star–delta: both torque and line current fall by the **same** factor ($x^2$). Series reactor: torque falls as $x^2$ but line current only as $x$ → **worst torque per ampere**.
+
+**Trap:** DOL has the best ratio (just a high current).
+
+**Also remember:** that is why series reactors are rarely used.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Direct line starting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Auto transformer method of starting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Series inductor method of starting', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Star-Delta method of starting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-starting');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em7-starting';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence A-B-C. For...', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence A-B-C. For counter clockwise rotation of the motor, the phase sequence of the power supply should be
+', '**Idea:** B-C-A and C-A-B are the **same** sequence as A-B-C (just starting elsewhere).
+
+**Steps:** Swapping any two lines gives the reverse sequence **A-C-B** → field reverses → motor reverses.
+
+**Trap:** (D) is still A-B-C.
+
+**Also remember:** this is how plugging is done.
+
+**Asked before (APSC):** UTO 2025 Q27 (same question)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence A-B-C. For...'), stem_md = 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence A-B-C. For counter clockwise rotation of the motor, the phase sequence of the power supply should be
+', solution_md = '**Idea:** B-C-A and C-A-B are the **same** sequence as A-B-C (just starting elsewhere).
+
+**Steps:** Swapping any two lines gives the reverse sequence **A-C-B** → field reverses → motor reverses.
+
+**Trap:** (D) is still A-B-C.
+
+**Also remember:** this is how plugging is done.
+
+**Asked before (APSC):** UTO 2025 Q27 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'B-C-A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'C-A-B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A-C-B', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'B-C-A or C-A-B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-starting');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em7-speed-control';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2002-1-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.6'), ('APGCL-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide...', 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide while drawing rated current from the supply
+', '**Idea:** Flux $\propto V/f$. Torque at a given current $\propto$ flux × current.
+
+**Steps:** $V/f$ falls to $2/3$ → flux $2/3$ → torque at rated current **reduces** (field-weakening region).
+
+**Trap:** Speed increases, but torque capability falls; power stays about constant.
+
+**Also remember:** above base speed: constant power; below: constant torque (constant $V/f$).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide...'), stem_md = 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide while drawing rated current from the supply
+', solution_md = '**Idea:** Flux $\propto V/f$. Torque at a given current $\propto$ flux × current.
+
+**Steps:** $V/f$ falls to $2/3$ → flux $2/3$ → torque at rated current **reduces** (field-weakening region).
+
+**Trap:** Speed increases, but torque capability falls; power stays about constant.
+
+**Also remember:** above base speed: constant power; below: constant torque (constant $V/f$).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '34', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.6', '34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduces', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'remains the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increases or reduces depending upon the rotor resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-speed-control');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em7-speed-control';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at...', 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at fundamental frequency f. Which of the following statements relating to low frequency operation of the motor is TRUE?
+', '**Idea:** The stator resistance drop $I_1R_1$ does not fall with frequency.
+
+**Steps:** At low $V$, $I_1R_1$ is a big part of $V$, leaving less for the magnetising branch → **flux decreases**. Drives add **voltage boost** at low speed to fix this.
+
+**Trap:** (D) is true only if $R_1 = 0$.
+
+**Also remember:** this shows up as poor torque at very low speed.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at...'), stem_md = 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at fundamental frequency f. Which of the following statements relating to low frequency operation of the motor is TRUE?
+', solution_md = '**Idea:** The stator resistance drop $I_1R_1$ does not fall with frequency.
+
+**Steps:** At low $V$, $I_1R_1$ is a big part of $V$, leaving less for the magnetising branch → **flux decreases**. Drives add **voltage boost** at low speed to fix this.
+
+**Trap:** (D) is true only if $R_1 = 0$.
+
+**Also remember:** this shows up as poor torque at very low speed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'At low frequency, the stator flux increases from its rated value.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'At low frequency, the stator flux decreases from its rated value.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'At low frequency, the motor saturates.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'At low frequency, the stator flux remains unchanged at its rated value.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-speed-control');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('em-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 119, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE 1996-2026, ESE 2017-2026, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'em-ch1-mock-pyq');

@@ -1,0 +1,128 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-25
+  topic: em4-connections
+  sources:
+  - code: AEGCL-2023
+    q: '25'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
+  options:
+  - label: A
+    md: Star-star
+  - label: B
+    md: Star-delta
+    correct: true
+  - label: C
+    md: Delta-delta
+  - label: D
+    md: Delta-zigzag
+  solution: |
+    **Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
+
+    **Steps:** In **star–delta**, a secondary line voltage equals a phase voltage that is in phase with a primary **phase** voltage, which is 30° away from the primary **line** voltage → **30° shift**.
+
+    **Trap:** Delta–zigzag gives 0°.
+
+    **Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
+- key: aegcl-2023-17
+  topic: em4-parallel
+  sources:
+  - code: AEGCL-2023
+    q: '17'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the transformers, referred to secondary side, are 0.0198 Ω and 0.0304 Ω, respectively (resistance negligible). The load shared by the two transformers will be respectively
+  options:
+  - label: A
+    md: 484.5 kVA and 315.5 kVA
+    correct: true
+  - label: B
+    md: 315.5 kVA and 484.5 kVA
+  - label: C
+    md: 533 kVA and 267 kVA
+  - label: D
+    md: 400 kVA and 400 kVA
+  solution: |
+    **Idea:** Parallel transformers share load in **inverse** proportion to their impedances.
+
+    **Steps:** $S_1 = 800\times\dfrac{0.0304}{0.0198 + 0.0304} = 800\times0.6056 = $ **484.5 kVA**; $S_2 = 800 - 484.5 = 315.5$ kVA.
+
+    **Trap:** Sharing in proportion to kVA ratings (B-like errors) applies only when pu impedances are equal.
+
+    **Also remember:** same ratio and polarity are a must; equal pu impedance gives load sharing by rating.
+- key: gate-2026-17
+  topic: em4-auto
+  sources:
+  - code: GATE-2026
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?
+  options:
+  - label: A
+    md: 60 kVA
+  - label: B
+    md: 75 kVA
+  - label: C
+    md: 90 kVA
+    correct: true
+  - label: D
+    md: 100 kVA
+  solution: |
+    **Idea:** The 220 V winding goes in series; it can carry its own rated current.
+
+    **Steps:** $I_{220} = 15000/220 = 68.18$ A. This is the line current on the 1.32 kV side: $S = 1320\times68.18 = $ **90 kVA**.
+
+    **Trap:** 75 kVA uses 1100 V.
+
+    **Also remember:** shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{high}}{V_{series}} = 15\times\dfrac{1320}{220} = 90$.
+
+    **Asked before (APSC):** JM AEGCL 2023 Q41 (15 kVA 600/120 V → 720 V auto: 90 kVA)
+- key: forest-2025-26
+  topic: em4-auto
+  sources:
+  - code: FOREST-2025
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase 22 kVA, 2200/220 V, 50 Hz distribution transformer is to be connected as an auto-transformer to get an output voltage of 2420 V. Its maximum kVA rating as an autotransformer is
+  options:
+  - label: A
+    md: '22'
+  - label: B
+    md: '24.2'
+  - label: C
+    md: '242'
+    correct: true
+  - label: D
+    md: '2420'
+  solution: |
+    **Idea:** 220 V winding in series with the 2200 V winding.
+
+    **Steps:** Series winding current $= 22000/220 = 100$ A. Output $= 2420\times100 = $ **242 kVA**.
+
+    **Trap:** 24.2 uses the 2200 V winding's current (10 A).
+
+    **Also remember:** only $22$ kVA is transformed; $220$ kVA is conducted directly.

@@ -1,0 +1,261 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2010-18
+  topic: ps16-ratings
+  sources:
+  - code: GATE-2010
+    q: '18'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '44'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
+  options:
+  - label: A
+    md: 1200 A
+  - label: B
+    md: 3600 A
+  - label: C
+    md: 35 kA
+    correct: true
+  - label: D
+    md: 104.8 kA
+  solution: |
+    **Idea:** Breaking capacity (MVA) $= \sqrt3\times V\times I_{break}$.
+
+    **Steps:** $I = \dfrac{2000}{\sqrt3\times33} = \dfrac{2000}{57.16} = $ **35 kA**.
+
+    **Trap:** 1200 A is the normal current rating; 104.8 kA comes from wrongly dividing by the phase voltage ($33/\sqrt3$). The making current would be $2.55\times35 = 89.3$ kA peak.
+
+    **Also remember:** 3 s is the short-time rating (it must carry 35 kA for 3 s).
+
+    **Asked before (APSC):** UTO 2025 Q36 and Forest Ranger 2025 Q62 (same question)
+- key: jephe-2025-27
+  topic: ps16-ratings
+  sources:
+  - code: JEPHE-2025
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The normal practice to specify making current of a circuit breaker is in terms of
+  options:
+  - label: A
+    md: RMS value
+  - label: B
+    md: peak value
+    correct: true
+  - label: C
+    md: average value
+  - label: D
+    md: both RMS and peak values
+  solution: |
+    **Idea:** A breaker closing onto a fault must withstand the **first, asymmetrical peak**.
+
+    **Steps:** Making current is given as a **peak** value: $2.55\times$ (rms symmetrical breaking current).
+
+    **Trap:** Breaking current is given as rms.
+
+    **Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
+- key: aegcl-2023-40
+  topic: ps16-arc
+  sources:
+  - code: AEGCL-2023
+    q: '40'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    SF$_6$ gas has excellent heat transfer properties because of
+  options:
+  - label: A
+    md: its higher molecular weight
+  - label: B
+    md: its low gaseous viscosity
+  - label: C
+    md: its higher dielectric strength
+  - label: D
+    md: the combination of (A) and (B)
+    correct: true
+  solution: |
+    **Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
+
+    **Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
+
+    **Trap:** Dielectric strength is about insulation, not heat transfer.
+
+    **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+- key: jmapgcl-2023-34
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
+  options:
+  - label: A
+    md: Open circuit breaker → Open isolator → Close earthing switch
+    correct: true
+  - label: B
+    md: Open isolator → Open circuit breaker → Close earthing switch
+  - label: C
+    md: Open earthing switch → Open isolator → Open circuit breaker
+  - label: D
+    md: Open circuit breaker → Close earthing switch → Open isolator
+  solution: |
+    **Idea:** An isolator must never break current.
+
+    **Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
+
+    **Trap:** Opening the isolator first would draw an arc across it.
+
+    **Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
+
+    **Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
+- key: gate-2003-15
+  topic: ps16-arc
+  sources:
+  - code: GATE-2003
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The interrupting time of a circuit breaker is the period between the instant of
+  options:
+  - label: A
+    md: initiation of short circuit and the arc extinction on an opening operation
+  - label: B
+    md: energizing of the trip circuit and the arc extinction on an opening operation
+    correct: true
+  - label: C
+    md: initiation of short circuit and the parting of primary arc contacts
+  - label: D
+    md: energizing of the trip circuit and the parting of primary arc contacts
+  solution: |
+    **Idea:** Interrupting time = opening time + arcing time.
+
+    **Steps:** From **trip-coil energized** to **arc extinguished**. **(B)**.
+
+    **Trap:** (D) is only the opening time.
+
+    **Also remember:** modern EHV breakers interrupt in 2–3 cycles.
+- key: gate-2006-14
+  topic: ps16-types
+  sources:
+  - code: GATE-2006
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The following circuit breaker is best suited for capacitor bank switching:
+  options:
+  - label: A
+    md: vacuum
+    correct: true
+  - label: B
+    md: air blast
+  - label: C
+    md: SF$_6$
+  - label: D
+    md: oil
+  solution: |
+    **Idea:** Breaking capacitive current risks **restrikes** (high recovery voltage across the contacts).
+
+    **Steps:** A **vacuum** breaker recovers dielectric strength extremely fast, so it does not restrike: best for capacitor banks (medium voltage).
+
+    **Trap:** Vacuum breakers can cause current chopping with inductive loads, but capacitive switching is their strength.
+
+    **Also remember:** air-blast breakers suit EHV and frequent operation.
+- key: jmaegcl-2023-96
+  topic: ps16-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The lightning arrester acts as
+  options:
+  - label: A
+    md: surge absorber
+  - label: B
+    md: surge diverter
+    correct: true
+  - label: C
+    md: surge coil
+  - label: D
+    md: none of the above
+  solution: |
+    **Idea:** An arrester (non-linear resistor) is an open circuit at normal voltage and conducts at high voltage.
+
+    **Steps:** It sends the surge to **earth**: a **surge diverter**. It protects the **terminal equipment** against travelling surges.
+
+    **Trap:** A surge absorber (e.g. a ferranti surge absorber) dissipates the surge energy rather than diverting it.
+
+    **Also remember:** ground (earth) wires protect the line from direct strokes.
+
+    **Asked before (APSC):** EI/PED 2024 Q85 (arrester protects terminal equipment against travelling surges)
+- key: jmapgcl-2023-68
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which protective device will not operate due to overcurrent?
+  options:
+  - label: A
+    md: Fuse
+  - label: B
+    md: MCB
+  - label: C
+    md: MCCB
+  - label: D
+    md: ELCB
+    correct: true
+  solution: |
+    **Idea:** An **earth leakage** circuit breaker senses only current leaking to earth (imbalance between phase and neutral).
+
+    **Steps:** Pure overcurrent with no leakage leaves the currents balanced → **ELCB** does not trip.
+
+    **Trap:** MCB and MCCB have thermal–magnetic overcurrent trips.
+
+    **Also remember:** RCCB = residual current device (30 mA for human protection).
+
+    **Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q51 (fuse rating is in amperes)

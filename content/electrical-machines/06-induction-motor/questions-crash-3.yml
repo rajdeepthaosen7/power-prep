@@ -1,0 +1,737 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-19
+  topic: em6-slip-power
+  sources:
+  - code: AEGCL-2023
+    q: '19'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of
+  options:
+  - label: A
+    md: 50 Hz
+  - label: B
+    md: 75 Hz
+  - label: C
+    md: 1.5 Hz
+    correct: true
+  - label: D
+    md: 51.5 Hz
+  solution: |
+    **Idea:** $f_r = sf$.
+
+    **Steps:** $N_s = 120\times50/8 = 750$ rpm. $s = (750 - 727.5)/750 = 0.03$. $f_r = 0.03\times50 = $ **1.5 Hz**.
+
+    **Trap:** 50 Hz is the rotor frequency only at standstill.
+
+    **Also remember:** $f_r = \dfrac{P(N_s - N)}{120}$ directly: $8\times22.5/120 = 1.5$.
+
+    **Asked before (APSC):** AE PHE 2024 Q64 (4-pole 1440 rpm: 2 Hz)
+- key: gate-2014-s1-11
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2014
+    q: S1-Q11
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is
+  nat:
+    min: 3.3
+    max: 3.4
+  options:
+  - label: A
+    md: '1.67'
+  - label: B
+    md: '3.33'
+    correct: true
+  - label: C
+    md: '6.67'
+  - label: D
+    md: '50'
+  solution: |
+    **Idea:** $f_r = sf$.
+
+    **Steps:** $N_s = 750$; $s = 50/750 = 0.0667$; $f_r = 0.0667\times50 = $ **3.33 Hz**.
+
+    **Trap:** Using 4 poles in the synchronous speed.
+
+    **Also remember:** a slip-ring rotor shows this frequency on an ammeter needle swinging.
+- key: gate-2022-35
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2022
+    q: '35'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm, is (round off to nearest integer)
+  nat:
+    min: 585
+    max: 585
+  options:
+  - label: A
+    md: '570'
+  - label: B
+    md: '585'
+    correct: true
+  - label: C
+    md: '600'
+  - label: D
+    md: '615'
+  solution: |
+    **Idea:** $N_s$ from the **stator** frequency; slip from the ratio.
+
+    **Steps:** $N_s = 120\times40/8 = 600$ rpm. $s = 1/40 = 0.025$. $N = 600\times0.975 = $ **585 rpm**.
+
+    **Trap:** Taking 50 Hz out of habit.
+
+    **Also remember:** a VFD changes the stator frequency, so $N_s$ changes too.
+- key: gate-2017-1-8
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2017_1
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The mechanical speed of the rotor in RPM is
+  options:
+  - label: A
+    md: '1350'
+  - label: B
+    md: '1650'
+  - label: C
+    md: '1950'
+    correct: true
+  - label: D
+    md: '2250'
+  solution: |
+    **Idea:** As a generator, slip is **negative**: rotor runs faster than $N_s$.
+
+    **Steps:** $N_s = 120\times60/4 = 1800$. $|s| = 5/60$; $N = 1800(1 + 1/12) = $ **1950 rpm**.
+
+    **Trap:** 1650 is the motor case.
+
+    **Also remember:** slip ranges: motor 0–1, generator < 0, braking (plugging) 1–2.
+- key: gate-2023-15
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in motor mode. Slip ranges: (p) from 0.0 to 1.0, (q) from 1.0 to 2.0, (r) from −1.0 to 0.0.
+  options:
+  - label: A
+    md: a-r, b-p, c-q
+    correct: true
+  - label: B
+    md: a-r, b-q, c-p
+  - label: C
+    md: a-p, b-r, c-q
+  - label: D
+    md: a-q, b-p, c-r
+  solution: |
+    **Idea:** $s = (N_s - N)/N_s$.
+
+    **Steps:** Generator: $N > N_s$ → $s < 0$ (r). Motor: $0 < N < N_s$ → $0 < s < 1$ (p). Plugging: rotor turns against the field, $N < 0$ → $s > 1$ (q). **a-r, b-p, c-q.**
+
+    **Trap:** Mixing up generator and plugging.
+
+    **Also remember:** plugging is the fastest way to stop the motor, but it heats the rotor heavily.
+- key: gate-2017-2-14
+  topic: em6-rotating-field
+  sources:
+  - code: GATE-2017_2
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a stationary observer, is closest to
+  options:
+  - label: A
+    md: '1500'
+  - label: B
+    md: '1470'
+  - label: C
+    md: '157'
+    correct: true
+  - label: D
+    md: '154'
+  solution: |
+    **Idea:** Rotor flux moves at $sN_s$ relative to the rotor, and the rotor moves at $(1 - s)N_s$: together $N_s$.
+
+    **Steps:** $N_s = 1500$ rpm $= 1500\times2\pi/60 = $ **157 rad/s**.
+
+    **Trap:** 1500 is in rpm, not rad/s; 154 rad/s is the rotor speed.
+
+    **Also remember:** stator and rotor fields are always stationary with respect to each other: that is why steady torque exists.
+- key: apgcl-2023-32
+  topic: em6-rotating-field
+  sources:
+  - code: APGCL-2023
+    q: '32'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is
+  options:
+  - label: A
+    md: 107.14 r.p.m. in forward direction
+    correct: true
+  - label: B
+    md: 107.14 r.p.m. in reverse direction
+  - label: C
+    md: 5250 r.p.m. in forward direction
+  - label: D
+    md: 5250 r.p.m. in reverse direction
+  solution: |
+    **Idea:** The $n$-th space harmonic has $n$ times the poles, so it moves at $N_s/n$. Harmonics $6k + 1$ go forward, $6k - 1$ go backward.
+
+    **Steps:** $N_s = 750$; $750/7 = $ **107.14 rpm, forward** (7 = 6 + 1).
+
+    **Trap:** The 5th harmonic would run backwards.
+
+    **Also remember:** the 7th harmonic causes **crawling** near $N_s/7$.
+- key: aegcl-2023-20
+  topic: em6-rotating-field
+  sources:
+  - code: AEGCL-2023
+    q: '20'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The crawling in the induction motor is caused by
+  options:
+  - label: A
+    md: improper design of the machine
+  - label: B
+    md: low supply voltage
+  - label: C
+    md: high load
+  - label: D
+    md: harmonics developed in the motor
+    correct: true
+  solution: |
+    **Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
+
+    **Steps:** The 7th-harmonic torque has a dip near $N_s/7$; the motor can get stuck running at about 1/7 of speed: **crawling**, caused by **harmonics**.
+
+    **Trap:** Cogging (refusing to start) is due to slot locking, not crawling.
+
+    **Also remember:** skewing the rotor slots reduces both.
+
+    **Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
+- key: gate-2024-17
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2024
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The percentage efficiency of the motor is
+  options:
+  - label: A
+    md: '92'
+  - label: B
+    md: '94'
+  - label: C
+    md: '96'
+    correct: true
+  - label: D
+    md: '98'
+  solution: |
+    **Idea:** Power split: air gap power $P_g$ → rotor copper loss $sP_g$ + mechanical $(1 - s)P_g$.
+
+    **Steps:** $N_s = 1000$; $s = 0.04$. With other losses zero, $\eta = 1 - s = $ **96 %**.
+
+    **Trap:** Using rotor speed / 1500.
+
+    **Also remember:** $P_g : P_{cu2} : P_m = 1 : s : (1 - s)$.
+
+    **Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
+- key: gate-2021-18
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2021
+    q: '18'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and windage losses are 2.025 kW, then the efficiency is ____ %.
+  nat:
+    min: 90
+    max: 90
+  options:
+  - label: A
+    md: '87.5'
+  - label: B
+    md: '90'
+    correct: true
+  - label: C
+    md: '92.5'
+  - label: D
+    md: '95'
+  solution: |
+    **Idea:** Follow the power flow step by step.
+
+    **Steps:** $s = 25/1000 = 0.025$. $P_g = 40 - 1 = 39$ kW. $P_m = 0.975\times39 = 38.025$ kW. Output $= 38.025 - 2.025 = 36$ kW. $\eta = 36/40 = $ **90 %**.
+
+    **Trap:** Forgetting the rotor copper loss ($sP_g = 0.975$ kW).
+
+    **Also remember:** friction & windage come out of mechanical power, not air-gap power.
+- key: apdcl-2023-76
+  topic: em6-slip-power
+  sources:
+  - code: APDCL-2023
+    q: '76'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f. makes 150 complete cycles per minute. If the mechanical torque lost in friction and core loss is 10 N m, and the total stator loss is 1000 W, the shaft power output is
+  options:
+  - label: A
+    md: 19896.75 W
+  - label: B
+    md: 29845.13 W
+    correct: true
+  - label: C
+    md: 31415.93 W
+  - label: D
+    md: 1570.80 W
+  solution: |
+    **Idea:** Shaft power $=$ shaft torque × speed. Find speed from rotor frequency.
+
+    **Steps:** $f_r = 150/60 = 2.5$ Hz → $s = 0.05$. $N = 1500\times0.95 = 1425$ rpm, $\omega = 149.2$ rad/s. $P = 200\times149.2 = $ **29 845 W**.
+
+    **Trap:** Using $N_s$ gives 31 416 W.
+
+    **Also remember:** the lost torque and stator loss are needed only for efficiency.
+- key: gate-2020-17
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2020
+    q: '17'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the motor (rounded off to 2 decimal places) is
+  nat:
+    min: 4.2
+    max: 4.22
+  options:
+  - label: A
+    md: '4.00'
+  - label: B
+    md: '4.21'
+    correct: true
+  - label: C
+    md: '4.04'
+  - label: D
+    md: '5.00'
+  solution: |
+    **Idea:** Speed regulation $= \dfrac{N_{nl} - N_{fl}}{N_{fl}}\times100$.
+
+    **Steps:** $N_{nl} = 1485$, $N_{fl} = 1425$. $\dfrac{60}{1425}\times100 = $ **4.21 %**.
+
+    **Trap:** Dividing by no-load speed gives 4.04 %.
+
+    **Also remember:** regulation is always over the **full-load** value.
+- key: gate-2012-10
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2012
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The slip of an induction motor normally does not depend on
+  options:
+  - label: A
+    md: rotor speed
+  - label: B
+    md: synchronous speed
+  - label: C
+    md: shaft torque
+  - label: D
+    md: core-loss component
+    correct: true
+  solution: |
+    **Idea:** $s = (N_s - N)/N_s$, and $N$ depends on the load torque.
+
+    **Steps:** Rotor speed, synchronous speed and shaft torque all set the slip. The **core-loss** branch is on the stator side; it does not change it.
+
+    **Trap:** Shaft torque does matter: more load → more slip.
+
+    **Also remember:** in the normal range, $T \propto s$.
+- key: gate-2013-21
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2013
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Leakage flux in an induction motor is
+  options:
+  - label: A
+    md: flux that leaks through the machine
+  - label: B
+    md: flux that links both stator and rotor windings
+  - label: C
+    md: flux that links none of the windings
+  - label: D
+    md: flux that links the stator winding or the rotor winding but not both
+    correct: true
+  solution: |
+    **Idea:** Mutual flux links both windings and transfers power; leakage flux links only one.
+
+    **Steps:** **Links the stator or the rotor winding, but not both.** It shows up as $X_1$ and $X_2$ in the equivalent circuit.
+
+    **Trap:** (B) is the useful mutual flux.
+
+    **Also remember:** because of the air gap, an induction motor has more leakage than a transformer of the same rating.
+
+    **Asked before (APSC):** JM AEGCL 2023 Q45 (leakage flux more than in a transformer)
+- key: aegcl-2023-21
+  topic: em6-equivalent-torque
+  sources:
+  - code: AEGCL-2023
+    q: '21'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then
+  options:
+  - label: A
+    md: the no-load power factor of A will be better than that of B
+  - label: B
+    md: the no-load power factor of A will be poorer than that of B
+    correct: true
+  - label: C
+    md: the core losses of A will be more than that of B
+  - label: D
+    md: the operating flux of A will be smaller than that of B
+  solution: |
+    **Idea:** A bigger air gap means more reluctance, so more magnetising current for the same flux.
+
+    **Steps:** Same voltage → same flux. More magnetising (reactive) current → **poorer no-load power factor** for A.
+
+    **Trap:** Flux is set by voltage, not by the gap.
+
+    **Also remember:** that is why IM air gaps are kept as small as mechanically possible.
+- key: gate-2019-10
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2019
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is
+  options:
+  - label: A
+    md: rotor resistance
+  - label: B
+    md: rotor leakage reactance
+  - label: C
+    md: magnetizing reactance
+    correct: true
+  - label: D
+    md: stator resistance
+  solution: |
+    **Idea:** Lower $V/f$ → lower flux → less saturation of the iron.
+
+    **Steps:** Less saturation → permeability changes → **magnetizing reactance** changes. Resistances and leakage (air paths) do not.
+
+    **Trap:** Leakage reactance depends on frequency, not voltage.
+
+    **Also remember:** $X_m$ is non-linear; the others are almost constant.
+- key: gate-2026-21
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2026
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?
+  options:
+  - label: A
+    md: At starting, a larger portion of the rotor current flows in the outer cage
+    correct: true
+  - label: B
+    md: At starting, a larger portion of the rotor current flows in the inner cage
+  - label: C
+    md: At rated speed, most of the rotor current flows in the outer cage
+  - label: D
+    md: The purpose of the double-squirrel-cage structure is to lower the effective rotor resistance at starting
+  solution: |
+    **Idea:** Outer cage: high R, low X. Inner cage: low R, high X (deep in iron).
+
+    **Steps:** At start $f_r = 50$ Hz, the inner cage's reactance is large → current goes to the **outer cage** (high R → high starting torque). At run $f_r$ is small → current moves to the inner, low-R cage.
+
+    **Trap:** (D) is backwards: it **raises** starting resistance.
+
+    **Also remember:** deep-bar rotors use the same skin effect.
+- key: gate-2003-10
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2003
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    No-load test on a 3-phase induction motor was conducted at different supply voltages and a plot of input power versus voltage was drawn. This curve was extrapolated to intersect the y-axis. This intersection point yields
+  options:
+  - label: A
+    md: Core loss
+  - label: B
+    md: Stator copper loss
+  - label: C
+    md: Stray load loss
+  - label: D
+    md: Friction and windage loss
+    correct: true
+  solution: |
+    **Idea:** At zero voltage, core loss ($\propto V^2$) and copper loss vanish.
+
+    **Steps:** What is left at $V = 0$ is the speed-dependent mechanical loss: **friction and windage**.
+
+    **Trap:** Core loss is the part that rises with voltage.
+
+    **Also remember:** the blocked-rotor test gives copper loss and the series parameters.
+- key: gate-2014-s2-13
+  topic: em6-slip-power
+  sources:
+  - code: GATE-2014
+    q: S2-Q13
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f_1$. If the load is partially removed, the frequency becomes $f_2$. If the speed of the generator is maintained at 1500 rpm in both the cases, then
+  options:
+  - label: A
+    md: $f_1, f_2 > 50$ Hz and $f_1 > f_2$
+  - label: B
+    md: $f_1 < 50$ Hz and $f_2 > 50$ Hz
+  - label: C
+    md: $f_1, f_2 < 50$ Hz and $f_2 > f_1$
+    correct: true
+  - label: D
+    md: $f_1 > 50$ Hz and $f_2 < 50$ Hz
+  solution: |
+    **Idea:** A generator runs **above** synchronous speed, so its synchronous speed must be below 1500 rpm.
+
+    **Steps:** $N_s < 1500$ → $f < 50$ Hz in both cases. Less load → smaller |slip| → $N_s$ nearer 1500 → $f_2 > f_1$. **(C)**.
+
+    **Trap:** Assuming frequency is fixed by the speed alone (true only for synchronous generators).
+
+    **Also remember:** self-excitation needs capacitors and residual magnetism.
+- key: gate-2023-16
+  topic: em6-single-phase
+  sources:
+  - code: GATE-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is
+  options:
+  - label: A
+    md: 100 Hz
+  - label: B
+    md: 95 Hz
+    correct: true
+  - label: C
+    md: 10 Hz
+  - label: D
+    md: 5 Hz
+  solution: |
+    **Idea:** Slip with respect to the backward field is $2 - s$.
+
+    **Steps:** $N_s = 600$; $s = 0.1$. Backward: $(2 - 0.1)\times50 = $ **95 Hz**.
+
+    **Trap:** 5 Hz is the forward-field frequency.
+
+    **Also remember:** double revolving field theory: two half-strength fields turning opposite ways.
+- key: gate-2022-24
+  topic: em6-single-phase
+  sources:
+  - code: GATE-2022
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is
+  options:
+  - label: A
+    md: split phase (resistance start)
+  - label: B
+    md: shaded pole
+  - label: C
+    md: capacitor start
+  - label: D
+    md: capacitor start, capacitor run
+    correct: true
+  solution: |
+    **Idea:** A capacitor kept in circuit while running supplies reactive power.
+
+    **Steps:** **Capacitor-start capacitor-run** keeps a run capacitor → best running power factor (and quieter, more efficient).
+
+    **Trap:** Capacitor-start drops its capacitor after starting.
+
+    **Also remember:** shaded-pole motors are the cheapest and least efficient.
+
+    **Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
+- key: apgcl-2023-28
+  topic: em6-single-phase
+  sources:
+  - code: APGCL-2023
+    q: '28'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
+  options:
+  - label: A
+    md: high, high
+  - label: B
+    md: low, low
+  - label: C
+    md: zero, low
+    correct: true
+  - label: D
+    md: zero, equal
+  solution: |
+    **Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
+
+    **Steps:** Net starting torque **zero** (hence an auxiliary winding). The backward field adds losses → **lower efficiency**.
+
+    **Trap:** "Low" starting torque is for the motor with its auxiliary winding.
+
+    **Also remember:** once spun either way, it keeps running that way.
+- key: forest-2025-30
+  topic: em6-single-phase
+  sources:
+  - code: FOREST-2025
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following motors will give a relatively high starting torque?
+  options:
+  - label: A
+    md: Capacitor-run motor
+  - label: B
+    md: Split motor
+  - label: C
+    md: Capacitor-start motor
+    correct: true
+  - label: D
+    md: Split-phase motor
+  solution: |
+    **Idea:** Starting torque $\propto I_mI_a\sin\alpha$; a capacitor gives nearly 90° between the winding currents.
+
+    **Steps:** A large start capacitor → biggest phase split → **capacitor-start** motor has the highest starting torque.
+
+    **Trap:** The run capacitor is small (chosen for running), so less starting torque.
+
+    **Also remember:** split-phase (resistance start) gives only about 30° split.

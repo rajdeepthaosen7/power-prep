@@ -27,3 +27,11 @@ gate2016-s1-q39: ec5-first-order
 gate2016-s2-q37: ec5-first-order
 gate2016-s1-q41: ps14-faults
 gate2016-s2-q53: ps14-faults
+gate2016-s1-q16: em7-speed-control
+gate2016-s2-q43: em7-starting
+gate2016-s1-q42: em4-connections
+gate2016-s2-q51: em4-connections
+gate2016-s1-q49: em4-auto
+gate2016-s2-q44: em4-auto
+gate2016-s2-q13: ps15-basics
+gate2016-s2-q22: em6-single-phase

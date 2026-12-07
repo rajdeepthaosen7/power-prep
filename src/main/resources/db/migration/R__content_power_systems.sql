@@ -30,6 +30,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2006', 'GATE', 'GATE', 2006, 'GATE EE 2006') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
@@ -40,10 +41,14 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAPGCL-2023', 'STATE', 'JMAPGCL', 2023, 'APSC APGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Generation and economics', 'generation-economics', 1, 'The power system and the grid; load curves and load factors; thermal, hydro, nuclear, gas and diesel plants; solar and wind; base and peak load plants; cost of generation and tariffs.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -109,8 +114,14 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Unsymmetrical faults: LG, LL, LLG', 'ps14-faults', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Neutral grounding', 'ps14-grounding', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('neutral-grounding-73', 'symmetrical-components-sequence-impedance-107', 'fault-analysis-unsymmetrical-faults-311', 'fault-analysis-unsymmetrical-slg-216', 'fault-analysis-fault-location-from-phasors-274');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('protection-relays-and-zones-69', 'protection-transformer-differential-ct-currents-282');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('circuit-breakers-ratings-sf6-115');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), 'Protection basics, zones and relays', 'ps15-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), 'Distance protection', 'ps15-distance', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), 'Generator, transformer and bus protection', 'ps15-equipment', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('protection-relays-and-zones-69', 'protection-transformer-differential-ct-currents-282');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), 'Arc interruption and recovery voltage', 'ps16-arc', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), 'Types of breakers, fuses, isolators and arresters', 'ps16-types', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), 'Breaker ratings', 'ps16-ratings', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('circuit-breakers-ratings-sf6-115');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'hvdc-facts'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('hvdc-transmission-155', 'facts-voltage-source-converter-control-182');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-power-system-structure'), 1, 'The power system and the grid', '## What is a power system?
@@ -3718,6 +3729,541 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 
 ```watchout
 - The 3 in the Peterson coil formula: each healthy phase now sees line voltage ($\sqrt3$ times normal), and their two charging currents are 60° apart, so together they give $\sqrt3\times\sqrt3 = 3$ times one normal charging current.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics'), 1, 'Protection basics, zones and relays', '## Why we need protection
+
+Faults (short circuits, earth faults, overloads) will happen on any power system. A fault current can be 10–20 times the normal current. If it is not removed quickly, it melts conductors, burns insulation, damages machines and can make generators lose synchronism.
+
+The **protection system** has one job: **find the faulty part and disconnect only that part, quickly**, so the rest of the system keeps running.
+
+```definition
+**Protection system:** three parts working together.
+- **Instrument transformers** (CT and PT): bring the large line current and voltage down to small, safe values (5 A or 1 A, 110 V).
+- **Relay:** the "brain". It compares the measured values with its setting and decides whether there is a fault. If yes, it closes its contacts and energises the trip coil.
+- **Circuit breaker:** the "muscle". It opens the main circuit and breaks the fault current.
+```
+
+A relay never breaks the fault current itself. It only sends the trip signal.
+
+## Qualities of a good protection system
+
+```remember
+- **Selectivity (discrimination):** trip only the faulty section.
+- **Speed:** clear the fault fast (a few cycles) to limit damage and keep stability.
+- **Sensitivity:** detect even small fault currents.
+- **Reliability:** operate every time it should.
+- **Stability:** must **not** operate for faults outside its zone or for normal load and through-faults.
+- **Simplicity and economy.**
+```
+
+## Protective zones
+
+The power system is divided into **zones**: generator zone, transformer zone, bus zone, line zone, motor zone. Each zone has its own protection.
+
+```definition
+**Protective zone:** the part of the system that one protection scheme looks after. Its boundary is set by the **location of the current transformers (CTs)** that feed the relay.
+```
+
+Neighbouring zones are made to **overlap**, usually around a circuit breaker. If they did not overlap, a fault in the small gap between two zones would not be seen by anyone.
+
+```watchout
+A fault in the overlap region trips the breakers of **both** zones. This is accepted because the overlap is very small.
+```
+
+## Primary and back-up protection
+
+- **Primary protection:** the first line of defence. It should clear the fault in its zone.
+- **Back-up protection:** a second scheme that operates (after a time delay) if the primary protection or its breaker fails. Usually the relay of the next section upstream acts as back-up.
+
+## Basic relay ideas
+
+**Pick-up value:** the smallest value of the actuating quantity (current) at which the relay just operates.
+
+**Plug setting multiplier (PSM):**
+
+```formula
+$$\text{PSM} = \frac{\text{fault current in relay coil}}{\text{relay current setting}} = \frac{I_f/\text{CT ratio}}{\text{rated relay current}\times\text{plug setting}}$$
+**Time setting multiplier (TSM):** scales the time from the relay curve: actual time = TSM × time read at that PSM.
+```
+
+```example PSM of an overcurrent relay
+:::given
+Relay rated 5 A, plug setting 125 %, CT ratio 400/5, fault current 4000 A.
+:::find
+PSM.
+:::step Relay current setting
+$5\times1.25 = 6.25$ A
+:::step Fault current in the relay coil
+$4000\times\dfrac{5}{400} = 50$ A
+:::step PSM
+$\dfrac{50}{6.25} = 8$
+:::answer
+**PSM = 8.** Read the time at PSM 8 from the relay curve and multiply by the TSM.
+```
+
+## Types of relays by operating principle
+
+**1. Electromagnetic attraction relays** (attracted armature, plunger, balanced beam). Instant operation. Work on AC and DC.
+
+**2. Induction relays** (induction disc, induction cup). Work on AC only. Two fluxes, displaced in time and space, induce eddy currents in a disc and make it turn.
+
+```formula
+Torque of an induction relay:
+$$T \propto \phi_1\phi_2\sin\alpha$$
+where $\alpha$ is the phase angle between the two fluxes.
+- **Shaded-pole** relay: both fluxes come from the same coil current → $T \propto I^2$.
+- **Watt-hour (two-coil)** type: one flux from current, one from voltage → $T \propto VI\cos(\ldots)$.
+```
+
+**3. Static (solid-state) and numerical relays:** electronic circuits or microprocessors. Fast, low burden, many functions in one box.
+
+## Overcurrent relays: time characteristics
+
+- **Instantaneous:** operates with no intentional delay once the current exceeds the setting.
+- **Definite time:** operates after a fixed time, whatever the current (above pick-up).
+- **Inverse time:** the larger the current, the faster it operates.
+- **IDMT (Inverse Definite Minimum Time):** inverse at moderate currents, but the time never falls below a **definite minimum** at very large currents.
+
+```remember
+In an electromagnetic IDMT relay, the **minimum time** feature comes from **saturation** of the magnetic circuit: once the core saturates, the operating torque stops rising, so the disc speed (and time) levels off.
+```
+
+Other forms: very inverse and extremely inverse (for feeders where the fault current depends strongly on distance).
+
+## Directional relay
+
+An ordinary overcurrent relay operates for current in either direction. In ring mains and parallel feeders this causes wrong tripping. A **directional relay** operates only when power (current) flows in a **chosen direction**. It compares the phase of the current with a reference voltage.
+
+```remember
+- Fault current is inductive: it **lags** the voltage when measured in the direction from the relay **towards** the fault.
+- For a fault **behind** the relay, the measured current reverses (shifts by 180°), so now the voltage **lags** the current. This is how the relay tells "forward" from "reverse".
+- **Earth fault relays** are generally non-directional unless a direction is needed.
+```
+
+## Relay coordination (grading)
+
+On a radial feeder with relays at several points, the relay nearest the fault must trip first. Upstream relays are set with a time margin (grading margin, about 0.3–0.5 s) so they act only as back-up.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance'), 1, 'Distance protection', '## The idea of distance protection
+
+On a long line, the fault current changes a lot with source strength, so a plain overcurrent relay cannot judge where the fault is. A **distance relay** measures the **impedance** from the relay to the fault:
+
+```formula
+$$Z_{seen} = \frac{V_{relay}}{I_{relay}}$$
+For a solid fault at a distance $x$ along a line of impedance $z$ per km: $Z_{seen} = zx$. So the relay really measures **distance to the fault**.
+```
+
+The relay operates when the measured impedance is **less** than its setting:
+
+```definition
+**Distance relay operates when** $\dfrac{V}{I} < Z_{set}$. The setting is called the **reach** of the relay.
+```
+
+Because $Z = V/I$ does not depend much on source strength, the reach stays fixed.
+
+```example Threshold current of a distance relay
+:::given
+A lossless line of reactance 0.2 pu, relay at the generator bus set to cover 80 % of the line, generator voltage 1 pu, no source at the far end.
+:::find
+The smallest fault current (solid 3-phase fault) for which the relay operates.
+:::step Reach of the relay
+$0.8\times0.2 = 0.16$ pu
+:::step Fault exactly at the reach point: current
+$I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
+:::answer
+**6.25 pu.** A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+```
+
+## The R–X diagram
+
+Every distance relay is drawn as a region on the **R–X plane** (resistance on the x-axis, reactance on the y-axis). If the measured impedance falls **inside** the region, the relay operates.
+
+**1. Impedance relay (plain):** a circle centred at the origin. It operates for any $|Z| < Z_{set}$ in **any** direction, so it is **non-directional** and needs a separate directional unit.
+
+**2. Reactance relay:** a horizontal straight line $X = X_{set}$. It measures only reactance, so **fault (arc) resistance does not affect its reach**. It is non-directional, so it needs a mho starter.
+
+**3. Mho (admittance) relay:** a circle that **passes through the origin**, with its diameter along the line angle. It lies only in the first quadrant direction, so it is **inherently directional**.
+
+```remember
+| Relay | Shape on R–X | Directional? | Best for |
+|---|---|---|---|
+| Impedance | circle centred at origin | no | medium lines |
+| Reactance | horizontal line | no | **short lines**, **earth faults** (unaffected by arc resistance) |
+| Mho | circle through origin | **yes** | **long lines** (least affected by power swings) |
+```
+
+```watchout
+- Arc or tower-footing resistance adds $R$ to the measured impedance. An impedance or mho relay may then see the fault as "farther" and **under-reach**. A reactance relay is not affected.
+- During a **power swing**, the measured impedance moves across the R–X plane. The mho relay occupies the smallest area, so it is least likely to trip wrongly on swings.
+```
+
+## Zones of a distance relay (step distance protection)
+
+A distance relay is never set to 100 % of the line, because the CT/PT errors and line data errors might make it over-reach into the next line. So three zones are used:
+
+```remember
+- **Zone 1:** about **80–90 %** of the protected line. **Instantaneous** trip.
+- **Zone 2:** 100 % of the protected line + about **20–50 %** of the next line. Time delay about 0.3–0.5 s. Covers the end of its own line and backs up the next line.
+- **Zone 3:** 100 % of own line + 100 % of next line + part of the third line. Longer delay (about 1 s). Full back-up.
+```
+
+Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.
+
+## Pilot (carrier) protection
+
+For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). It is used on important EHV lines.
+
+## Summary
+
+```remember
+- Distance relay measures $Z = V/I$; it is the main protection for transmission lines.
+- **Mho** = inherently directional, long lines.
+- **Reactance** = earth faults, short lines.
+- **Zone 1 ≈ 80 %, instantaneous.**
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment'), 1, 'Generator, transformer and bus protection', '## Differential protection: the main idea
+
+```definition
+**Differential (Merz–Price) protection:** compares the current **entering** a protected unit with the current **leaving** it. In health (or for a fault outside the unit) the two are equal, and the relay operating coil carries zero. For an **internal** fault, the difference flows through the operating coil and the relay trips.
+```
+
+CTs of the same ratio are placed at both ends of the unit. Their secondaries are joined so that the healthy currents circulate between the CTs, and only the difference goes through the operating coil.
+
+```formula
+$$I_{\text{operating coil}} = \frac{|I_1 - I_2|}{\text{CT ratio}}$$
+```
+
+```example Current in the operating coil
+:::given
+An alternator winding has an internal high-resistance earth fault. Current at the line end $= 250$ A, at the neutral end $= 220$ A (both in phase). CTs of ratio 400/5 A at both ends.
+:::find
+Operating coil current.
+:::step Difference of primary currents
+$250 - 220 = 30$ A
+:::step Refer to the CT secondary
+$30\times\dfrac{5}{400} = 0.375$ A
+:::answer
+**0.375 A** flows in the operating coil.
+```
+
+**Percentage (biased) differential relay:** CTs never match perfectly, and during a heavy through-fault a small error current flows through the operating coil. To avoid false trips, a **restraining coil** carries the average through current. The relay operates only when the difference exceeds a set **percentage** of the through current.
+
+```remember
+- Differential protection is used for **generators, transformers, large motors and bus bars**.
+- In a biased relay, bias $= \dfrac{\text{operating coil current}}{\text{restraining coil current}}$.
+```
+
+## Generator (alternator) protection
+
+| Abnormal condition | Protection |
+|---|---|
+| Stator winding fault (phase or earth) | **Differential** protection |
+| Unbalanced loading / unbalanced faults | **Negative sequence relay** |
+| Loss of excitation (field failure) | **Offset mho relay** |
+| Rotor earth fault | Rotor earth fault relay |
+| Motoring (prime mover fails) | Reverse power relay |
+| Over-speed, over-voltage, over-heating | dedicated relays |
+
+**Why the negative sequence relay?** Unbalanced stator currents contain a negative-sequence part. It makes a magnetic field rotating **backwards** at synchronous speed, so relative to the rotor it moves at $2N_s$. It induces **double-frequency (100 Hz) currents** in the rotor surface and wedges, causing dangerous heating. The relay limits $I_2^2t$.
+
+```formula
+For a **line-to-line fault**: $I_1 = -I_2 = \dfrac{I_f}{\sqrt3}$, $I_0 = 0$. So $|I_2| = \dfrac{I_f}{\sqrt3}$.
+```
+
+```example Negative sequence relay pick-up
+:::given
+Negative sequence relay plug setting 0.2 A, CT ratio 5:1.
+:::find
+Smallest line-to-line fault current that operates it.
+:::step Primary negative-sequence current needed
+$0.2\times5 = 1$ A
+:::step For an LL fault $I_f = \sqrt3|I_2|$
+$\sqrt3\times1 = 1.732$ A
+:::answer
+**1.732 A.**
+```
+
+**Loss of excitation:** when the field fails, the machine runs as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the **negative reactance** region. An **offset mho relay** (a mho circle shifted down along the −X axis) detects this. This is the most common relay for loss of field.
+
+## Transformer protection
+
+| Fault | Protection |
+|---|---|
+| Internal winding faults (phase–phase, phase–earth) | **Percentage differential** |
+| Incipient faults (slow insulation breakdown, core heating, oil level falling) | **Buchholz relay** |
+| Over-current, through faults | over-current, earth fault relays |
+| Over-fluxing | V/f relay |
+
+```definition
+**Buchholz relay:** a gas-operated relay fitted in the pipe between the main tank and the **conservator** of an oil-immersed transformer.
+- A **slow** internal fault decomposes the oil and makes gas. The gas collects at the top of the relay, the oil level drops, the upper float tilts → **alarm**. This **anticipates** a major fault.
+- A **severe** fault makes a surge of oil towards the conservator → the lower float (flap) tilts → **trip**.
+```
+
+```watchout
+- Buchholz relay can be used **only** on oil-immersed transformers with a conservator (usually above about 500 kVA).
+- In transformer differential protection, CTs on the star side are connected in delta and on the delta side in star, to correct the **30° phase shift** and remove zero-sequence current.
+- **Magnetising inrush** current at switch-on flows only in the primary and looks like an internal fault. Relays use **second-harmonic restraint** to block tripping.
+```
+
+## Bus bar and feeder protection
+
+- **Bus bars:** differential protection (current summation) or frame leakage.
+- **Feeders and large bus bars:** distance and differential relays; radial feeders use graded overcurrent relays; translay relays are a pilot-wire form for feeders.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc'), 1, 'Arc interruption and recovery voltage', '## What a circuit breaker does
+
+```definition
+**Circuit breaker:** a switch that can **make and break** a circuit both in **normal** conditions and in **fault** conditions, by hand or automatically (on a trip signal from a relay).
+```
+
+Inside it, there are two contacts. Normally they are closed. When the trip coil is energised, a spring or other mechanism pulls the moving contact away from the fixed one.
+
+## The arc
+
+When the contacts start to separate under current, the current does not stop at once. The small contact area gets very hot, the medium between the contacts **ionises**, and current keeps flowing through this ionised gas. This conducting path is the **arc**.
+
+The breaker must "kill" the arc. Two things decide whether the arc survives:
+
+```remember
+Arc is maintained by:
+- the **potential difference** between the contacts (it drives the arc current);
+- **ionised particles** between the contacts.
+The breaker must either make the arc resistance very high, or wait for a **current zero** and then make the gap strong enough before the voltage comes back.
+```
+
+## Two methods of arc extinction
+
+**1. High resistance method:** the arc resistance is raised quickly (by cooling, lengthening and splitting the arc) until the current falls to a value that cannot maintain it. Energy is wasted in the arc. Used only in **low-power DC breakers and air-break breakers**.
+
+**2. Low resistance (current zero) method:** used in all AC breakers. An AC current passes through **zero** twice every cycle. At a current zero the arc naturally goes out for a moment. The breaker must then **de-ionise** the gap fast, so that the returning voltage cannot restart the arc.
+
+Two theories describe this race:
+- **Slepian''s (energy) theory:** a race between the rate at which the gap recovers its dielectric strength and the rate at which the restriking voltage rises.
+- **Cassie''s / energy balance theory:** the arc goes out if the heat removed is more than the heat produced.
+
+## Restriking voltage and recovery voltage
+
+```definition
+- **Restriking voltage (transient recovery voltage, TRV):** the high-frequency transient voltage that appears across the contacts **just after** current zero. It is caused by the line''s inductance and capacitance ringing together.
+- **Recovery voltage:** the normal-frequency (50 Hz) rms voltage that appears across the contacts **after** the transient has died out.
+- **Rate of rise of restriking voltage (RRRV):** the slope of the TRV, in kV/µs. The higher the RRRV, the harder the breaker''s job.
+```
+
+```formula
+Natural frequency of the TRV:
+$$f_n = \frac{1}{2\pi\sqrt{LC}}$$
+Peak TRV (no damping) reaches about **twice** the peak system voltage.
+$$\text{RRRV (max)} = \frac{2V_m}{\pi\sqrt{LC}}\ \text{(approx.)} = 4f_nV_m$$
+```
+
+```example Natural frequency of restriking voltage
+:::given
+Inductance up to the breaker $L = 6$ mH, stray capacitance $C = 0.01$ µF.
+:::find
+Natural frequency of the restriking voltage.
+:::step Product $LC$
+$6\times10^{-3}\times0.01\times10^{-6} = 6\times10^{-11}$
+:::step $\sqrt{LC}$
+$7.75\times10^{-6}$ s
+:::step $f_n = 1/(2\pi\sqrt{LC})$
+$\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
+:::answer
+**About 20.5 kHz.**
+```
+
+## Problem cases
+
+**Current chopping:** in breakers with very strong de-ionisation (air-blast, vacuum), a **small inductive current** (such as the no-load current of a transformer) may be forced to zero **before** its natural zero. The energy stored in the inductance, $\frac12Li^2$, then goes into the capacitance and gives a high overvoltage:
+
+```formula
+$$V = i\sqrt{\frac LC}$$
+Remedy: **resistance switching** (a resistor across the contacts) damps it.
+```
+
+**Capacitive current breaking:** opening an unloaded line or a capacitor bank. After current zero, the capacitor stays charged at peak voltage while the supply side swings to the opposite peak: up to $2V_m$ across the contacts. If the gap breaks down (**restrike**), the voltage can build up further. Breakers with very fast dielectric recovery (vacuum, SF$_6$) avoid restrikes.
+
+## Times in breaker operation
+
+```remember
+- **Opening time:** from energising the trip coil to the **parting of the contacts**.
+- **Arcing time:** from contact parting to **final arc extinction**.
+- **Total break time (interrupting time):** opening time + arcing time = from **trip coil energised** to **arc extinction**. Modern EHV breakers: 2–3 cycles.
+- **Auto-reclosing:** most line faults are temporary (lightning, birds). The breaker opens and recloses automatically after a dead time.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-types'), 1, 'Types of breakers, fuses, isolators and arresters', '## Classification
+
+Circuit breakers are named after the **medium** in which the arc is put out.
+
+## 1. Oil circuit breakers (OCB)
+
+The contacts sit in transformer oil. The arc **decomposes the oil** and forms a gas bubble, mostly **hydrogen** (about 70 %). Hydrogen has high thermal conductivity, so it cools the arc; the gas pressure also pushes fresh oil into the gap.
+
+- **Bulk oil** breakers: a big tank full of oil; the oil also insulates live parts from the earthed tank.
+- **Minimum oil** breakers: small arc chamber of oil, insulated from earth by porcelain; much less oil.
+
+```watchout
+Drawbacks of oil: fire risk, oil gets carbonised and must be replaced, not suitable for frequent operation.
+```
+
+## 2. Air-blast circuit breakers (ABCB)
+
+A blast of high-pressure air (20–30 bar) blows the arc out and sweeps away ionised gas. Fast, no fire risk, suitable for **frequent operation** and EHV. Drawbacks: needs a compressor plant, noisy, and prone to **current chopping**.
+
+## 3. SF$_6$ circuit breakers
+
+Sulphur hexafluoride gas at a few bar.
+
+```remember
+Why SF$_6$ is excellent:
+- **Electronegative:** it captures free electrons and forms heavy, slow negative ions, so the gap de-ionises very quickly.
+- **Dielectric strength** about 2–3 times that of air at the same pressure.
+- **Heat transfer:** high molecular weight (146) **and** low viscosity → excellent convective cooling.
+- Non-flammable, chemically stable, no carbon.
+- Used for 33 kV up to 765 kV and in **gas-insulated substations (GIS)**.
+```
+
+```watchout
+SF$_6$ liquefies at low temperature and high pressure (heaters may be needed), must be kept dry (moisture forms corrosive products), and is a strong greenhouse gas, so leaks must be avoided.
+```
+
+## 4. Vacuum circuit breakers (VCB)
+
+The contacts are in a sealed bottle at a very low pressure ($10^{-7}$ to $10^{-5}$ torr). There is almost no gas to ionise, so the arc is made only of **metal vapour** from the contacts. At current zero the vapour condenses within microseconds, and the gap regains its strength **very fast**.
+
+```remember
+- Best up to about **33 kV** (medium voltage).
+- Long life, silent, no fire risk, little maintenance.
+- Excellent for **capacitor bank switching** (no restrikes).
+- Drawback: current chopping with small inductive currents → use surge suppressors.
+```
+
+## 5. Air-break breakers and MCBs
+
+Used at low voltage. The arc is lengthened by **arc runners** and split in **arc chutes** (high resistance method).
+
+## Low-voltage protective devices
+
+| Device | Protects against |
+|---|---|
+| **Fuse** | overcurrent and short circuit; rating in **amperes** |
+| **MCB** (miniature circuit breaker) | overload (thermal) and short circuit (magnetic) |
+| **MCCB** (moulded case) | same as MCB, larger currents |
+| **ELCB / RCCB** | **earth leakage** only (imbalance between phase and neutral currents); does **not** trip on plain overcurrent |
+
+```definition
+**Fuse:** a short piece of wire that melts when the current exceeds a safe value for a certain time. The material should have low melting point, low resistivity and should not oxidise: **silver**, tin–lead alloy, copper.
+- **Fusing factor** $= \dfrac{\text{minimum fusing current}}{\text{current rating}}$ (always more than 1).
+- HRC (high rupturing capacity) fuses can break very large fault currents.
+```
+
+## Isolators and earthing switches
+
+```definition
+**Isolator (disconnector):** a switch that opens a circuit **only under no-load** condition. It has no arc-quenching ability. It is used to isolate equipment for maintenance after the breaker has opened.
+```
+
+```remember
+**Order of operation while opening:** open **circuit breaker** → open **isolator** → close **earthing switch**.
+**While closing:** open earthing switch → close isolator → close circuit breaker.
+Interlocks prevent opening an isolator while the breaker is closed.
+```
+
+## Surge protection
+
+```definition
+**Lightning (surge) arrester:** connected between line and earth at the terminals of transformers and substations. At normal voltage it is an open circuit; when a surge comes, its non-linear resistor (ZnO / SiC) conducts and **diverts the surge to earth**. So it is a **surge diverter**. It protects **terminal equipment against travelling surges**.
+```
+
+- **Earth (ground) wire** above the line protects it against **direct lightning strokes**.
+- **Surge absorber** (e.g. Ferranti surge absorber) absorbs and dissipates surge energy, flattening the wave front.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-ratings'), 1, 'Breaker ratings', '## Ratings of a circuit breaker
+
+A breaker has to do three hard jobs during a fault: **break** the fault current, **make** (close onto) a fault, and **carry** the fault current for a short time without damage. Each has a rating.
+
+## 1. Breaking capacity (breaking current)
+
+```definition
+**Symmetrical breaking current:** the rms value of the AC component of the current that the breaker can break at the instant the contacts separate.
+**Breaking capacity** (in MVA):
+$$\text{Breaking capacity} = \sqrt3\times V_{line}\times I_{break}\ \ \text{(3-phase)}$$
+with $V$ in kV and $I$ in kA giving MVA.
+```
+
+**Asymmetrical breaking current:** when the DC offset is still present at contact separation, the rms of the total current is larger.
+
+```formula
+$$I_{asym} = \sqrt{I_{ac}^2 + I_{dc}^2}$$
+Rough rule: asymmetrical breaking current ≈ 1.2–1.4 × symmetrical.
+```
+
+## 2. Making capacity
+
+When a breaker closes onto an existing fault, the first peak of the current is the largest (full DC offset, doubling effect). The breaker must withstand the electromagnetic forces of this peak.
+
+```formula
+$$\text{Making current (peak)} = 2.55\times\text{symmetrical breaking current (rms)}$$
+$2.55 = \sqrt2\times1.8$: $\sqrt2$ for the peak, 1.8 for the doubling effect allowing some decay.
+```
+
+```remember
+Making current is always quoted as a **peak** value; breaking current as an **rms** value.
+```
+
+## 3. Short-time rating
+
+The breaker must **carry** the fault current for a short time (1 s or 3 s) while other breakers clear the fault, without being damaged by heat. Written as the last figure of the rating, e.g. "3 s".
+
+## 4. Normal current rating
+
+The rms current the breaker can carry continuously without overheating, e.g. 1200 A.
+
+```example Ratings from a nameplate
+:::given
+A 3-phase, 33 kV oil circuit breaker rated 1200 A, 2000 MVA, 3 s.
+:::find
+Rated normal current, symmetrical breaking current, making current, short-time rating.
+:::step Rated normal current (directly from the nameplate)
+$1200$ A
+:::step Symmetrical breaking current $= \text{MVA}/(\sqrt3V)$
+$\dfrac{2000}{\sqrt3\times33} = \dfrac{2000}{57.16} = 35$ kA (rms)
+:::step Making current $= 2.55\times I_{break}$
+$2.55\times35 = 89.3$ kA (peak)
+:::step Short-time rating
+$35$ kA for $3$ s
+:::answer
+**Normal 1200 A; breaking 35 kA rms; making 89.3 kA peak; short time 35 kA for 3 s.**
+```
+
+```watchout
+- Do not confuse the **normal current** (1200 A) with the **breaking current** (35 kA).
+- Use $\sqrt3$ for three-phase breakers; for single-phase, MVA = $V\times I$.
+```
+
+## Choosing breaker ratings from a fault study
+
+The fault MVA at a bus (from the short-circuit study) decides the breaking capacity needed:
+
+```formula
+$$\text{Fault MVA} = \frac{\text{Base MVA}}{X_{pu,\ th}}$$
+The breaker at that bus must have breaking capacity **at least** this value.
+```
+
+```example Breaker for a bus
+:::given
+Base 100 MVA, Thevenin reactance at the bus $0.05$ pu, voltage 33 kV.
+:::find
+Breaking capacity and breaking current needed.
+:::step Fault MVA $= 100/0.05$
+$2000$ MVA
+:::step Breaking current $= 2000/(\sqrt3\times33)$
+$35$ kA
+:::answer
+Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -14469,6 +15015,879 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-components');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-49';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '49')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two protective zones in the electrical transmission system are decided by', 'Two protective zones in the electrical transmission system are decided by
+', '**Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
+
+**Steps:** Zone boundaries are set by the **CT locations**. Neighbouring zones are made to **overlap** around circuit breakers so no part is left unprotected.
+
+**Trap:** PTs give voltage only; they do not mark zone boundaries.
+
+**Also remember:** a fault in the overlap trips breakers of both zones.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-49', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two protective zones in the electrical transmission system are decided by'), stem_md = 'Two protective zones in the electrical transmission system are decided by
+', solution_md = '**Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
+
+**Steps:** Zone boundaries are set by the **CT locations**. Neighbouring zones are made to **overlap** around circuit breakers so no part is left unprotected.
+
+**Trap:** PTs give voltage only; they do not mark zone boundaries.
+
+**Also remember:** a fault in the overlap trips breakers of both zones.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'location of PT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'location of CT', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'relay''s size', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'relay''s sensitivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '64')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The torque produced in a shaded-pole structure induction-type relay is', 'The torque produced in a shaded-pole structure induction-type relay is
+', '**Idea:** Both interacting fluxes come from the same coil current.
+
+**Steps:** $T \propto \phi_1\phi_2\sin\alpha$, and each $\phi \propto I$, so **$T \propto I^2$**.
+
+**Trap:** In an induction relay with separate voltage and current coils, $T \propto VI$.
+
+**Also remember:** induction-disc relays are used as IDMT overcurrent relays.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque produced in a shaded-pole structure induction-type relay is'), stem_md = 'The torque produced in a shaded-pole structure induction-type relay is
+', solution_md = '**Idea:** Both interacting fluxes come from the same coil current.
+
+**Steps:** $T \propto \phi_1\phi_2\sin\alpha$, and each $\phi \propto I$, so **$T \propto I^2$**.
+
+**Trap:** In an induction relay with separate voltage and current coils, $T \propto VI$.
+
+**Also remember:** induction-disc relays are used as IDMT overcurrent relays.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'proportional to the square of the current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'proportional to the current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'inversely proportional to the current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'inversely proportional to the square of the current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of', 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of
+', '**Idea:** At high currents the relay core **saturates**, so the torque stops rising.
+
+**Steps:** Torque stops rising → speed of the disc stops rising → operating time levels off at a **definite minimum**. **Saturation.**
+
+**Trap:** No separate time-delay element is used.
+
+**Also remember:** IDMT: inverse at low multiples of plug setting, definite at high ones.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of'), stem_md = 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of
+', solution_md = '**Idea:** At high currents the relay core **saturates**, so the torque stops rising.
+
+**Steps:** Torque stops rising → speed of the disc stops rising → operating time levels off at a **definite minimum**. **Saturation.**
+
+**Trap:** No separate time-delay element is used.
+
+**Also remember:** IDMT: inverse at low multiples of plug setting, definite at high ones.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'saturation of the magnetic circuit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'proper mechanical design', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'appropriate time delay element', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'electromagnetic damping', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-distance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The transmission line distance protection relay having the property of being inherently directional is', 'The transmission line distance protection relay having the property of being inherently directional is
+', '**Idea:** Look at the R–X diagram.
+
+**Steps:** The **mho** characteristic is a circle **through the origin**: it covers only the forward direction. A plain impedance relay is a circle centred at the origin (non-directional).
+
+**Trap:** Reactance relays need a directional element added.
+
+**Also remember:** mho → long lines (least affected by power swings); reactance → short lines (unaffected by arc resistance).
+
+**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transmission line distance protection relay having the property of being inherently directional is'), stem_md = 'The transmission line distance protection relay having the property of being inherently directional is
+', solution_md = '**Idea:** Look at the R–X diagram.
+
+**Steps:** The **mho** characteristic is a circle **through the origin**: it covers only the forward direction. A plain impedance relay is a circle centred at the origin (non-directional).
+
+**Trap:** Reactance relays need a directional element added.
+
+**Also remember:** mho → long lines (least affected by power swings); reactance → short lines (unaffected by arc resistance).
+
+**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'impedance relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MHO relay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'OHM relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reactance relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-distance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Reactance relay is normally preferred for protection against', 'Reactance relay is normally preferred for protection against
+', '**Idea:** Earth faults often have a high **arc / tower-footing resistance**.
+
+**Steps:** A reactance relay measures only X, so extra fault resistance does not upset its reach: best for **earth faults** (and short lines).
+
+**Trap:** Mho relays are preferred for phase faults on long lines.
+
+**Also remember:** fault resistance shrinks an impedance relay''s apparent reach.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Reactance relay is normally preferred for protection against'), stem_md = 'Reactance relay is normally preferred for protection against
+', solution_md = '**Idea:** Earth faults often have a high **arc / tower-footing resistance**.
+
+**Steps:** A reactance relay measures only X, so extra fault resistance does not upset its reach: best for **earth faults** (and short lines).
+
+**Trap:** Mho relays are preferred for phase faults on long lines.
+
+**Also remember:** fault resistance shrinks an impedance relay''s apparent reach.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'earth faults', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'phase faults', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'open-circuit faults', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-distance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A lossless transmission line with 0.2 pu reactance per phase uniformly distributed along the length of the line, connecting a generator bus to a load bus,...', 'A lossless transmission line with 0.2 pu reactance per phase uniformly distributed along the length of the line, connecting a generator bus to a load bus, is protected up to 80 % of its length by a distance relay placed at the generator bus. The generator terminal voltage is 1 pu. There is no generation at the load bus. The threshold pu current for operation of the distance relay for a solid three phase-to-ground fault on the transmission line is closest to:
+', '**Idea:** The relay reaches 80 % of 0.2 pu = 0.16 pu. A fault exactly at the reach gives the threshold.
+
+**Steps:** $I = V/X_{reach} = 1/0.16 = $ **6.25 pu**. Faults closer than that give more current.
+
+**Trap:** 5.00 uses the whole line (0.2 pu).
+
+**Also remember:** a distance relay operates when $V/I < Z_{set}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A lossless transmission line with 0.2 pu reactance per phase uniformly distributed along the length of the line, connecting a generator bus to a load bus,...'), stem_md = 'A lossless transmission line with 0.2 pu reactance per phase uniformly distributed along the length of the line, connecting a generator bus to a load bus, is protected up to 80 % of its length by a distance relay placed at the generator bus. The generator terminal voltage is 1 pu. There is no generation at the load bus. The threshold pu current for operation of the distance relay for a solid three phase-to-ground fault on the transmission line is closest to:
+', solution_md = '**Idea:** The relay reaches 80 % of 0.2 pu = 0.16 pu. A fault exactly at the reach gives the threshold.
+
+**Steps:** $I = V/X_{reach} = 1/0.16 = $ **6.25 pu**. Faults closer than that give more current.
+
+**Trap:** 5.00 uses the whole line (0.2 pu).
+
+**Also remember:** a distance relay operates when $V/I < Z_{set}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.61', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.25', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A negative sequence relay is commonly used to protect', 'A negative sequence relay is commonly used to protect
+', '**Idea:** Negative-sequence currents in the stator make a field rotating **backwards**, inducing double-frequency currents in the rotor.
+
+**Steps:** These heat the rotor surface dangerously: the relay protects **alternators** against unbalanced loading.
+
+**Trap:** Transformers are protected by differential and Buchholz relays.
+
+**Also remember:** permissible $I_2^2t$ is a machine constant.
+
+**Asked before (APSC):** Forest Ranger 2025 Q58 (same question)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A negative sequence relay is commonly used to protect'), stem_md = 'A negative sequence relay is commonly used to protect
+', solution_md = '**Idea:** Negative-sequence currents in the stator make a field rotating **backwards**, inducing double-frequency currents in the rotor.
+
+**Steps:** These heat the rotor surface dangerously: the relay protects **alternators** against unbalanced loading.
+
+**Trap:** Transformers are protected by differential and Buchholz relays.
+
+**Also remember:** permissible $I_2^2t$ is a machine constant.
+
+**Asked before (APSC):** Forest Ranger 2025 Q58 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an alternator', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a transmission line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a bus bar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the...', 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
+', '**Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
+
+**Steps:** Primary negative-sequence current to operate: $0.2\times5 = 1$ A. $I_f = \sqrt3\times1 = $ **1.732 A**.
+
+**Trap:** 1 A is only the sequence current.
+
+**Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the...'), stem_md = 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
+', solution_md = '**Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
+
+**Steps:** Primary negative-sequence current to operate: $0.2\times5 = 1$ A. $I_f = \sqrt3\times1 = $ **1.732 A**.
+
+**Trap:** 1 A is only the sequence current.
+
+**Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{1}{\sqrt3}$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.732 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The most commonly used relay, for the protection of an alternator against loss of excitation, is', 'The most commonly used relay, for the protection of an alternator against loss of excitation, is
+', '**Idea:** On loss of field, the machine draws reactive power and the impedance seen at its terminals moves into the **negative-X** region of the R–X plane.
+
+**Steps:** An **offset mho** relay (circle shifted down the −X axis) detects this.
+
+**Trap:** Differential relays see no internal fault here.
+
+**Also remember:** Buchholz is for oil-immersed transformers only.
+
+**Asked before (APSC):** APDCL 2023 Q78 (loss of excitation of a large unit: offset mho)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most commonly used relay, for the protection of an alternator against loss of excitation, is'), stem_md = 'The most commonly used relay, for the protection of an alternator against loss of excitation, is
+', solution_md = '**Idea:** On loss of field, the machine draws reactive power and the impedance seen at its terminals moves into the **negative-X** region of the R–X plane.
+
+**Steps:** An **offset mho** relay (circle shifted down the −X axis) detects this.
+
+**Trap:** Differential relays see no internal fault here.
+
+**Also remember:** Buchholz is for oil-immersed transformers only.
+
+**Asked before (APSC):** APDCL 2023 Q78 (loss of excitation of a large unit: offset mho)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'offset Mho relay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'over current relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'differential relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Buchholz relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The stator winding of an alternator has an internal high-resistance ground fault. The currents at the two ends of the winding are 250 A (line side,...', 'The stator winding of an alternator has an internal high-resistance ground fault. The currents at the two ends of the winding are 250 A (line side, entering) and 220 A (neutral side). The winding is protected by a differential scheme with current transformers of ratio 400/5 A at both ends. The current through the operating coil is
+', '**Idea:** The operating coil carries the **difference** of the two CT secondary currents.
+
+**Steps:** Difference $= 250 - 220 = 30$ A primary; secondary $= 30\times\dfrac{5}{400} = $ **0.375 A**.
+
+**Trap:** Adding the currents or halving.
+
+**Also remember:** percentage (biased) differential relays add restraint proportional to the through current.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The stator winding of an alternator has an internal high-resistance ground fault. The currents at the two ends of the winding are 250 A (line side,...'), stem_md = 'The stator winding of an alternator has an internal high-resistance ground fault. The currents at the two ends of the winding are 250 A (line side, entering) and 220 A (neutral side). The winding is protected by a differential scheme with current transformers of ratio 400/5 A at both ends. The current through the operating coil is
+', solution_md = '**Idea:** The operating coil carries the **difference** of the two CT secondary currents.
+
+**Steps:** Difference $= 250 - 220 = 30$ A primary; secondary $= 30\times\dfrac{5}{400} = $ **0.375 A**.
+
+**Trap:** Adding the currents or halving.
+
+**Also remember:** percentage (biased) differential relays add restraint proportional to the through current.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.1875 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.3 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.375 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.6 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Differential relay is used for', 'Differential relay is used for
+', '**Idea:** A differential relay compares currents entering and leaving a protected unit.
+
+**Steps:** Any unit with CTs on both sides can use it: generators, transformers, large motors, bus bars → **all of the above**.
+
+**Trap:** It is not only for transformers.
+
+**Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relay is used for'), stem_md = 'Differential relay is used for
+', solution_md = '**Idea:** A differential relay compares currents entering and leaving a protected unit.
+
+**Steps:** Any unit with CTs on both sides can use it: generators, transformers, large motors, bus bars → **all of the above**.
+
+**Trap:** It is not only for transformers.
+
+**Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'generators', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'transformers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'motors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-77';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '80')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The relay that has capability of anticipating the possible major fault in a transformer is', 'The relay that has capability of anticipating the possible major fault in a transformer is
+', '**Idea:** Small internal faults slowly decompose the oil and produce **gas**.
+
+**Steps:** The **Buchholz relay** (in the pipe to the conservator) collects this gas and gives an alarm **before** the fault grows; a big fault surges the oil and trips.
+
+**Trap:** Differential relays act only on an actual fault current.
+
+**Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
+
+**Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-77', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relay that has capability of anticipating the possible major fault in a transformer is'), stem_md = 'The relay that has capability of anticipating the possible major fault in a transformer is
+', solution_md = '**Idea:** Small internal faults slowly decompose the oil and produce **gas**.
+
+**Steps:** The **Buchholz relay** (in the pipe to the conservator) collects this gas and gives an alarm **before** the fault grows; a big fault surges the oil and trips.
+
+**Trap:** Differential relays act only on an actual fault current.
+
+**Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
+
+**Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'over-current relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'differential relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Buchholz relay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-ratings';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '18'), ('APGCL-2023', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is', 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
+', '**Idea:** Breaking capacity (MVA) $= \sqrt3\times V\times I_{break}$.
+
+**Steps:** $I = \dfrac{2000}{\sqrt3\times33} = \dfrac{2000}{57.16} = $ **35 kA**.
+
+**Trap:** 1200 A is the normal current rating; 104.8 kA comes from wrongly dividing by the phase voltage ($33/\sqrt3$). The making current would be $2.55\times35 = 89.3$ kA peak.
+
+**Also remember:** 3 s is the short-time rating (it must carry 35 kA for 3 s).
+
+**Asked before (APSC):** UTO 2025 Q36 and Forest Ranger 2025 Q62 (same question)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is'), stem_md = 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
+', solution_md = '**Idea:** Breaking capacity (MVA) $= \sqrt3\times V\times I_{break}$.
+
+**Steps:** $I = \dfrac{2000}{\sqrt3\times33} = \dfrac{2000}{57.16} = $ **35 kA**.
+
+**Trap:** 1200 A is the normal current rating; 104.8 kA comes from wrongly dividing by the phase voltage ($33/\sqrt3$). The making current would be $2.55\times35 = 89.3$ kA peak.
+
+**Also remember:** 3 s is the short-time rating (it must carry 35 kA for 3 s).
+
+**Asked before (APSC):** UTO 2025 Q36 and Forest Ranger 2025 Q62 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '44', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18', '44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1200 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3600 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '35 kA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '104.8 kA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-ratings');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-ratings';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The normal practice to specify making current of a circuit breaker is in terms of', 'The normal practice to specify making current of a circuit breaker is in terms of
+', '**Idea:** A breaker closing onto a fault must withstand the **first, asymmetrical peak**.
+
+**Steps:** Making current is given as a **peak** value: $2.55\times$ (rms symmetrical breaking current).
+
+**Trap:** Breaking current is given as rms.
+
+**Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The normal practice to specify making current of a circuit breaker is in terms of'), stem_md = 'The normal practice to specify making current of a circuit breaker is in terms of
+', solution_md = '**Idea:** A breaker closing onto a fault must withstand the **first, asymmetrical peak**.
+
+**Steps:** Making current is given as a **peak** value: $2.55\times$ (rms symmetrical breaking current).
+
+**Trap:** Breaking current is given as rms.
+
+**Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'RMS value', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'peak value', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'average value', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both RMS and peak values', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-ratings');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-arc';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'SF$6$ gas has excellent heat transfer properties because of', 'SF$_6$ gas has excellent heat transfer properties because of
+', '**Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
+
+**Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
+
+**Trap:** Dielectric strength is about insulation, not heat transfer.
+
+**Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SF$6$ gas has excellent heat transfer properties because of'), stem_md = 'SF$_6$ gas has excellent heat transfer properties because of
+', solution_md = '**Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
+
+**Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
+
+**Trap:** Dielectric strength is about insulation, not heat transfer.
+
+**Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'its higher molecular weight', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'its low gaseous viscosity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'its higher dielectric strength', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the combination of (A) and (B)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-arc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-types';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
+', '**Idea:** An isolator must never break current.
+
+**Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
+
+**Trap:** Opening the isolator first would draw an arc across it.
+
+**Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
+
+**Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?'), stem_md = 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
+', solution_md = '**Idea:** An isolator must never break current.
+
+**Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
+
+**Trap:** Opening the isolator first would draw an arc across it.
+
+**Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
+
+**Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Open circuit breaker → Open isolator → Close earthing switch', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Open isolator → Open circuit breaker → Close earthing switch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Open earthing switch → Open isolator → Open circuit breaker', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Open circuit breaker → Close earthing switch → Open isolator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-arc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The interrupting time of a circuit breaker is the period between the instant of', 'The interrupting time of a circuit breaker is the period between the instant of
+', '**Idea:** Interrupting time = opening time + arcing time.
+
+**Steps:** From **trip-coil energized** to **arc extinguished**. **(B)**.
+
+**Trap:** (D) is only the opening time.
+
+**Also remember:** modern EHV breakers interrupt in 2–3 cycles.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The interrupting time of a circuit breaker is the period between the instant of'), stem_md = 'The interrupting time of a circuit breaker is the period between the instant of
+', solution_md = '**Idea:** Interrupting time = opening time + arcing time.
+
+**Steps:** From **trip-coil energized** to **arc extinguished**. **(B)**.
+
+**Trap:** (D) is only the opening time.
+
+**Also remember:** modern EHV breakers interrupt in 2–3 cycles.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'initiation of short circuit and the arc extinction on an opening operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'energizing of the trip circuit and the arc extinction on an opening operation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'initiation of short circuit and the parting of primary arc contacts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'energizing of the trip circuit and the parting of primary arc contacts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-arc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-types';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2006-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2006', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The following circuit breaker is best suited for capacitor bank switching:', 'The following circuit breaker is best suited for capacitor bank switching:
+', '**Idea:** Breaking capacitive current risks **restrikes** (high recovery voltage across the contacts).
+
+**Steps:** A **vacuum** breaker recovers dielectric strength extremely fast, so it does not restrike: best for capacitor banks (medium voltage).
+
+**Trap:** Vacuum breakers can cause current chopping with inductive loads, but capacitive switching is their strength.
+
+**Also remember:** air-blast breakers suit EHV and frequent operation.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2006-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following circuit breaker is best suited for capacitor bank switching:'), stem_md = 'The following circuit breaker is best suited for capacitor bank switching:
+', solution_md = '**Idea:** Breaking capacitive current risks **restrikes** (high recovery voltage across the contacts).
+
+**Steps:** A **vacuum** breaker recovers dielectric strength extremely fast, so it does not restrike: best for capacitor banks (medium voltage).
+
+**Trap:** Vacuum breakers can cause current chopping with inductive loads, but capacitive switching is their strength.
+
+**Also remember:** air-blast breakers suit EHV and frequent operation.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2006-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'vacuum', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'air blast', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'SF$_6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'oil', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-types';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-96';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '96')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The lightning arrester acts as', 'The lightning arrester acts as
+', '**Idea:** An arrester (non-linear resistor) is an open circuit at normal voltage and conducts at high voltage.
+
+**Steps:** It sends the surge to **earth**: a **surge diverter**. It protects the **terminal equipment** against travelling surges.
+
+**Trap:** A surge absorber (e.g. a ferranti surge absorber) dissipates the surge energy rather than diverting it.
+
+**Also remember:** ground (earth) wires protect the line from direct strokes.
+
+**Asked before (APSC):** EI/PED 2024 Q85 (arrester protects terminal equipment against travelling surges)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-96', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The lightning arrester acts as'), stem_md = 'The lightning arrester acts as
+', solution_md = '**Idea:** An arrester (non-linear resistor) is an open circuit at normal voltage and conducts at high voltage.
+
+**Steps:** It sends the surge to **earth**: a **surge diverter**. It protects the **terminal equipment** against travelling surges.
+
+**Trap:** A surge absorber (e.g. a ferranti surge absorber) dissipates the surge energy rather than diverting it.
+
+**Also remember:** ground (earth) wires protect the line from direct strokes.
+
+**Asked before (APSC):** EI/PED 2024 Q85 (arrester protects terminal equipment against travelling surges)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'surge absorber', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'surge diverter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'surge coil', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-types';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-68';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '68')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which protective device will not operate due to overcurrent?', 'Which protective device will not operate due to overcurrent?
+', '**Idea:** An **earth leakage** circuit breaker senses only current leaking to earth (imbalance between phase and neutral).
+
+**Steps:** Pure overcurrent with no leakage leaves the currents balanced → **ELCB** does not trip.
+
+**Trap:** MCB and MCCB have thermal–magnetic overcurrent trips.
+
+**Also remember:** RCCB = residual current device (30 mA for human protection).
+
+**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q51 (fuse rating is in amperes)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-68', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which protective device will not operate due to overcurrent?'), stem_md = 'Which protective device will not operate due to overcurrent?
+', solution_md = '**Idea:** An **earth leakage** circuit breaker senses only current leaking to earth (imbalance between phase and neutral).
+
+**Steps:** Pure overcurrent with no leakage leaves the currents balanced → **ELCB** does not trip.
+
+**Trap:** MCB and MCCB have thermal–magnetic overcurrent trips.
+
+**Also remember:** RCCB = residual current device (30 mA for human protection).
+
+**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q51 (fuse rating is in amperes)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Fuse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MCB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'MCCB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ELCB', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

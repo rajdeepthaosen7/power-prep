@@ -62,6 +62,11 @@ chapters:
                     transformers-oc-sc-tests-65, transformers-voltage-regulation-177, transformers-losses-efficiency-100, transformers-kva-loading-322]
 
   - slug: three-phase-transformers
+    dir: 04-three-phase-transformers
+    topics:
+      - {slug: em4-connections, name: "Three-phase connections and vector groups", note: 01-connections-vector-groups.md}
+      - {slug: em4-parallel, name: "Parallel operation", note: 02-parallel-operation.md}
+      - {slug: em4-auto, name: "Autotransformer", note: 03-autotransformer.md}
     name: Three-phase transformers and auto-transformer
     sort: 4
     description: Connections and vector groups, third harmonics, three-winding transformers, parallel operation, the auto-transformer.
@@ -76,6 +81,12 @@ chapters:
                     machine-construction-damper-bars-skewing-compensating-winding-329]
 
   - slug: induction-motor
+    dir: 06-induction-motor
+    topics:
+      - {slug: em6-rotating-field, name: "Rotating field, crawling and cogging", note: 01-rotating-field.md}
+      - {slug: em6-slip-power, name: "Slip, rotor frequency and power flow", note: 02-slip-power-flow.md}
+      - {slug: em6-equivalent-torque, name: "Equivalent circuit and torque", note: 03-equivalent-circuit-torque.md}
+      - {slug: em6-single-phase, name: "Single-phase induction motor", note: 04-single-phase-motor.md}
     name: Three-phase induction motor
     sort: 6
     description: Principle and types, slip and rotor frequency, power flow, equivalent circuit, torque-slip curve, no-load and blocked-rotor tests, induction generator.
@@ -85,6 +96,10 @@ chapters:
                     induction-motor-space-harmonics-104, induction-motor-torque-slip-maximum-torque-197, induction-generator-255]
 
   - slug: induction-motor-control
+    dir: 07-induction-motor-control
+    topics:
+      - {slug: em7-starting, name: "Starting methods", note: 01-starting.md}
+      - {slug: em7-speed-control, name: "Speed control", note: 02-speed-control.md}
     name: Starting and speed control; single-phase motors
     sort: 7
     description: Starting methods, speed control including V/f, single-phase induction motors, stepper motors.

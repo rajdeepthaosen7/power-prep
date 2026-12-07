@@ -1,0 +1,382 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-49
+  topic: ps15-basics
+  sources:
+  - code: APGCL-2023
+    q: '49'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two protective zones in the electrical transmission system are decided by
+  options:
+  - label: A
+    md: location of PT
+  - label: B
+    md: location of CT
+    correct: true
+  - label: C
+    md: relay's size
+  - label: D
+    md: relay's sensitivity
+  solution: |
+    **Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
+
+    **Steps:** Zone boundaries are set by the **CT locations**. Neighbouring zones are made to **overlap** around circuit breakers so no part is left unprotected.
+
+    **Trap:** PTs give voltage only; they do not mark zone boundaries.
+
+    **Also remember:** a fault in the overlap trips breakers of both zones.
+- key: jmapgcl-2023-63
+  topic: ps15-basics
+  sources:
+  - code: JMAPGCL-2023
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The torque produced in a shaded-pole structure induction-type relay is
+  options:
+  - label: A
+    md: proportional to the square of the current
+    correct: true
+  - label: B
+    md: proportional to the current
+  - label: C
+    md: inversely proportional to the current
+  - label: D
+    md: inversely proportional to the square of the current
+  solution: |
+    **Idea:** Both interacting fluxes come from the same coil current.
+
+    **Steps:** $T \propto \phi_1\phi_2\sin\alpha$, and each $\phi \propto I$, so **$T \propto I^2$**.
+
+    **Trap:** In an induction relay with separate voltage and current coils, $T \propto VI$.
+
+    **Also remember:** induction-disc relays are used as IDMT overcurrent relays.
+- key: gate-2000-1-14
+  topic: ps15-basics
+  sources:
+  - code: GATE-2000
+    q: '1.14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of
+  options:
+  - label: A
+    md: saturation of the magnetic circuit
+    correct: true
+  - label: B
+    md: proper mechanical design
+  - label: C
+    md: appropriate time delay element
+  - label: D
+    md: electromagnetic damping
+  solution: |
+    **Idea:** At high currents the relay core **saturates**, so the torque stops rising.
+
+    **Steps:** Torque stops rising → speed of the disc stops rising → operating time levels off at a **definite minimum**. **Saturation.**
+
+    **Trap:** No separate time-delay element is used.
+
+    **Also remember:** IDMT: inverse at low multiples of plug setting, definite at high ones.
+- key: gate-2004-15
+  topic: ps15-distance
+  sources:
+  - code: GATE-2004
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transmission line distance protection relay having the property of being inherently directional is
+  options:
+  - label: A
+    md: impedance relay
+  - label: B
+    md: MHO relay
+    correct: true
+  - label: C
+    md: OHM relay
+  - label: D
+    md: reactance relay
+  solution: |
+    **Idea:** Look at the R–X diagram.
+
+    **Steps:** The **mho** characteristic is a circle **through the origin**: it covers only the forward direction. A plain impedance relay is a circle centred at the origin (non-directional).
+
+    **Trap:** Reactance relays need a directional element added.
+
+    **Also remember:** mho → long lines (least affected by power swings); reactance → short lines (unaffected by arc resistance).
+
+    **Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
+- key: gate-1997-1-22
+  topic: ps15-distance
+  sources:
+  - code: GATE-1997
+    q: '1.22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Reactance relay is normally preferred for protection against
+  options:
+  - label: A
+    md: earth faults
+    correct: true
+  - label: B
+    md: phase faults
+  - label: C
+    md: open-circuit faults
+  - label: D
+    md: none of these
+  solution: |
+    **Idea:** Earth faults often have a high **arc / tower-footing resistance**.
+
+    **Steps:** A reactance relay measures only X, so extra fault resistance does not upset its reach: best for **earth faults** (and short lines).
+
+    **Trap:** Mho relays are preferred for phase faults on long lines.
+
+    **Also remember:** fault resistance shrinks an impedance relay's apparent reach.
+- key: gate-2020-8
+  topic: ps15-distance
+  sources:
+  - code: GATE-2020
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A lossless transmission line with 0.2 pu reactance per phase uniformly distributed along the length of the line, connecting a generator bus to a load bus, is protected up to 80 % of its length by a distance relay placed at the generator bus. The generator terminal voltage is 1 pu. There is no generation at the load bus. The threshold pu current for operation of the distance relay for a solid three phase-to-ground fault on the transmission line is closest to:
+  options:
+  - label: A
+    md: '1.00'
+  - label: B
+    md: '3.61'
+  - label: C
+    md: '5.00'
+  - label: D
+    md: '6.25'
+    correct: true
+  solution: |
+    **Idea:** The relay reaches 80 % of 0.2 pu = 0.16 pu. A fault exactly at the reach gives the threshold.
+
+    **Steps:** $I = V/X_{reach} = 1/0.16 = $ **6.25 pu**. Faults closer than that give more current.
+
+    **Trap:** 5.00 uses the whole line (0.2 pu).
+
+    **Also remember:** a distance relay operates when $V/I < Z_{set}$.
+- key: gate-2011-19
+  topic: ps15-equipment
+  sources:
+  - code: GATE-2011
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A negative sequence relay is commonly used to protect
+  options:
+  - label: A
+    md: an alternator
+    correct: true
+  - label: B
+    md: a transformer
+  - label: C
+    md: a transmission line
+  - label: D
+    md: a bus bar
+  solution: |
+    **Idea:** Negative-sequence currents in the stator make a field rotating **backwards**, inducing double-frequency currents in the rotor.
+
+    **Steps:** These heat the rotor surface dangerously: the relay protects **alternators** against unbalanced loading.
+
+    **Trap:** Transformers are protected by differential and Buchholz relays.
+
+    **Also remember:** permissible $I_2^2t$ is a machine constant.
+
+    **Asked before (APSC):** Forest Ranger 2025 Q58 (same question)
+- key: apgcl-2023-45
+  topic: ps15-equipment
+  sources:
+  - code: APGCL-2023
+    q: '45'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
+  options:
+  - label: A
+    md: 1 A
+  - label: B
+    md: $\dfrac{1}{\sqrt3}$ A
+  - label: C
+    md: 1.732 A
+    correct: true
+  - label: D
+    md: 0.2 A
+  solution: |
+    **Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
+
+    **Steps:** Primary negative-sequence current to operate: $0.2\times5 = 1$ A. $I_f = \sqrt3\times1 = $ **1.732 A**.
+
+    **Trap:** 1 A is only the sequence current.
+
+    **Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
+- key: gate-2022-13
+  topic: ps15-equipment
+  sources:
+  - code: GATE-2022
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The most commonly used relay, for the protection of an alternator against loss of excitation, is
+  options:
+  - label: A
+    md: offset Mho relay
+    correct: true
+  - label: B
+    md: over current relay
+  - label: C
+    md: differential relay
+  - label: D
+    md: Buchholz relay
+  solution: |
+    **Idea:** On loss of field, the machine draws reactive power and the impedance seen at its terminals moves into the **negative-X** region of the R–X plane.
+
+    **Steps:** An **offset mho** relay (circle shifted down the −X axis) detects this.
+
+    **Trap:** Differential relays see no internal fault here.
+
+    **Also remember:** Buchholz is for oil-immersed transformers only.
+
+    **Asked before (APSC):** APDCL 2023 Q78 (loss of excitation of a large unit: offset mho)
+- key: gate-2010-19
+  topic: ps15-equipment
+  sources:
+  - code: GATE-2010
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The stator winding of an alternator has an internal high-resistance ground fault. The currents at the two ends of the winding are 250 A (line side, entering) and 220 A (neutral side). The winding is protected by a differential scheme with current transformers of ratio 400/5 A at both ends. The current through the operating coil is
+  options:
+  - label: A
+    md: 0.1875 A
+  - label: B
+    md: 0.3 A
+  - label: C
+    md: 0.375 A
+    correct: true
+  - label: D
+    md: 0.6 A
+  solution: |
+    **Idea:** The operating coil carries the **difference** of the two CT secondary currents.
+
+    **Steps:** Difference $= 250 - 220 = 30$ A primary; secondary $= 30\times\dfrac{5}{400} = $ **0.375 A**.
+
+    **Trap:** Adding the currents or halving.
+
+    **Also remember:** percentage (biased) differential relays add restraint proportional to the through current.
+- key: aegcl-2023-36
+  topic: ps15-equipment
+  sources:
+  - code: AEGCL-2023
+    q: '36'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Differential relay is used for
+  options:
+  - label: A
+    md: generators
+  - label: B
+    md: transformers
+  - label: C
+    md: motors
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** A differential relay compares currents entering and leaving a protected unit.
+
+    **Steps:** Any unit with CTs on both sides can use it: generators, transformers, large motors, bus bars → **all of the above**.
+
+    **Trap:** It is not only for transformers.
+
+    **Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
+- key: aephe-2024-77
+  topic: ps15-equipment
+  sources:
+  - code: AEPHE-2024
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The relay that has capability of anticipating the possible major fault in a transformer is
+  options:
+  - label: A
+    md: over-current relay
+  - label: B
+    md: differential relay
+  - label: C
+    md: Buchholz relay
+    correct: true
+  - label: D
+    md: None of these
+  solution: |
+    **Idea:** Small internal faults slowly decompose the oil and produce **gas**.
+
+    **Steps:** The **Buchholz relay** (in the pipe to the conservator) collects this gas and gives an alarm **before** the fault grows; a big fault surges the oil and trips.
+
+    **Trap:** Differential relays act only on an actual fault current.
+
+    **Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
+
+    **Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
