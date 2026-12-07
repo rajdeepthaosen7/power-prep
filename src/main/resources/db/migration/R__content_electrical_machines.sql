@@ -69,9 +69,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'Core losses: hysteresis and eddy current', 'em1-core-losses', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'The ideal transformer', 'em1-ideal-transformer', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'Chapter 1 at a glance', 'em1-chapter-summary', 10) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Construction, windings, emf and armature reaction (quick notes)', 'em2-construction-emf', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'DC motor: back emf, torque, speed and types (quick notes)', 'em2-motor', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Starting, speed control and braking (quick notes)', 'em2-starting-control-braking', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Working principle and construction', 'em2-construction', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Armature windings and the emf equation', 'em2-windings-emf', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Armature reaction, commutation, interpoles', 'em2-armature-reaction', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Excitation, build-up and generator characteristics', 'em2-generators', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'DC motor: back emf, torque and speed equations', 'em2-motor', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Shunt, series and compound motors', 'em2-motor-types', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Starting, speed control, reversal and braking', 'em2-starting-control-braking', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('dc-machines-armature-reaction-61', 'dc-machines-armature-winding-96', 'dc-machines-braking-66', 'dc-machines-emf-equation-99', 'dc-machines-generator-basics-62', 'dc-machines-losses-efficiency-361', 'dc-machines-motor-applications-63', 'dc-machines-motor-back-emf-current-139', 'dc-machines-motor-starting-97', 'dc-machines-motor-torque-speed-98', 'dc-machines-speed-direction-control-102');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-no-load-phasor-diagram-64', 'transformers-equivalent-circuit-262', 'transformers-equivalent-circuit-inductance-270', 'transformers-oc-sc-tests-65', 'transformers-voltage-regulation-177', 'transformers-losses-efficiency-100', 'transformers-kva-loading-322');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-3-phase-connections-vector-groups-146', 'transformers-third-harmonics-connections-223', 'transformers-three-winding-284', 'transformers-parallel-operation-140', 'transformers-autotransformer-141');
@@ -1646,116 +1650,548 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Capacitance referred across a transformer is **divided** by $a^2$, not multiplied.
 - Check V/f is constant before separating hysteresis and eddy losses.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-construction-emf'), 1, 'Construction, windings, emf and armature reaction (quick notes)', '## Parts of a DC machine
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-construction'), 1, 'Working principle and construction', '## One machine, two jobs
+
+A **DC machine** is a rotating machine that works with direct current. The same machine can do two jobs:
+
+- As a **generator** (dynamo): we turn its shaft with an engine or turbine, and it gives out **electrical** energy (DC voltage).
+- As a **motor**: we give it DC electrical energy, and it turns a mechanical load.
+
+Nothing in the construction changes between the two. Only the direction of energy flow changes. So we learn the machine once and use it both ways.
+
+## The basic law: a conductor cutting flux
+
+Remember **Faraday''s law** from Chapter 1: when a conductor moves across a magnetic field, an emf is induced in it.
+
+```formula
+$$e = B\,l\,v \ \text{volts}$$
+$B$ = flux density (tesla, T), $l$ = length of conductor inside the field (m), $v$ = speed of the conductor across the field (m/s).
+```
+
+The direction is given by **Fleming''s right-hand rule**: First finger = Field, thuMb = Motion, seCond finger = Current (induced emf).
+
+```example EMF in one conductor
+:::given
+$B = 0.8$ T, active length $l = 0.25$ m, speed $v = 20$ m/s.
+:::find
+Induced emf.
+:::step Multiply $B\times l$
+$0.8\times0.25 = 0.2$
+:::step Multiply by $v$
+$0.2\times20 = 4$ V
+:::answer
+4 V in one conductor. A real armature joins many such conductors in series to get hundreds of volts.
+```
+
+Now look at what happens when a conductor goes round and round between a N pole and a S pole. Under the N pole it moves (say) up across the field; half a turn later, under the S pole, it moves the same way relative to its own path but the field is reversed. So **the emf in each armature conductor reverses every time it passes from one pole to the next**. The emf inside the armature is **alternating**.
+
+How then do we get DC at the terminals? With the **commutator**.
+
+## The commutator: a mechanical rectifier
 
 ```definition
-- **Field (stator) poles**, wound with field coils, make the main flux $\phi$ (weber per pole).
-- **Armature (rotor)**: conductors in slots. They cut the flux and an emf is induced in them ($e = Blv$).
-- **Commutator + brushes**: the emf in each conductor is **alternating**; the commutator, a mechanical switch, turns it into DC at the brushes.
-- **Interpoles** (small poles between main poles) and **compensating winding** (in slots in the main pole faces): fight armature reaction.
+The **commutator** is a cylinder made of copper **segments**, insulated from each other by thin mica, fixed on the shaft. Each armature coil end is joined to a segment. Carbon **brushes** press on the segments and are fixed in space.
 ```
+
+As the armature turns, each brush always touches the coil side that is under the **same pole**. Just when a coil''s emf reverses, the commutator also swaps which brush that coil is connected to. Two reversals cancel, so the brush voltage always has **one polarity**: DC.
+
+So the commutator does the job of a rectifier, mechanically. In a motor it does the reverse job: it reverses the current in each conductor as it moves from one pole to the next, so the torque always acts in the same direction.
 
 ```remember
-- Only the **coil sides inside the slots** (under the poles) produce emf. The end connections (overhangs) only join them.
-- A conductor''s current **reverses** each time it passes from one pole to the next. So inside the armature the current is AC; at the terminals it is DC.
+- Inside the armature, voltage and current are **AC**. At the brushes they are **DC**.
+- Each conductor''s current reverses as it passes from one pole to the next. With $P$ poles and speed $N$ rpm, the frequency of this reversal is $f = \dfrac{PN}{120}$.
 ```
 
-## Windings: lap and wave
+## Main parts of a DC machine
 
 ```formula
-| | Lap winding | Wave winding |
+| Part | Made of | Job |
 |---|---|---|
-| Parallel paths $A$ | $A = P$ (number of poles) | $A = 2$ always |
-| Suits | high current, low voltage | high voltage, low current |
-| Current per conductor | $I_a/P$ | $I_a/2$ |
-| Extra | needs equaliser rings | no equalisers |
-```
-
-```example Current in one conductor
-:::given
-4-pole lap winding, $I_a = 40$ A, speed 600 rpm.
-:::find
-Current in one conductor and how often it reverses.
-:::step Parallel paths (lap)
-$A = P = 4$
-:::step Conductor current
-$40/4 = 10$ A
-:::step Revolutions per second
-$600/60 = 10$ rps
-:::step Pairs of poles passed per second
-$10 \times 2 = 20$ Hz
-:::step Period
-$1/20 = 50$ ms, so each half (+10 A or −10 A) lasts 25 ms
-:::answer
-A trapezoidal ±10 A wave with 25 ms halves (the quick change happens during commutation).
-```
-
-## EMF equation
-
-```formula
-$$E = \frac{P\,\phi\,Z\,N}{60\,A}\ \text{volts}$$
-$P$ = poles, $\phi$ = flux per pole (Wb), $Z$ = total armature conductors, $N$ = speed (rpm), $A$ = parallel paths.
-
-Short form: $E = K\phi\omega$, with $\omega$ in rad/s and $K = PZ/(2\pi A)$.
-```
-
-```example Flux per pole
-:::given
-4-pole wave-wound dynamo; 51 slots × 20 conductors; $E = 357$ V at 8500 rpm.
-:::find
-$\phi$.
-:::step Total conductors
-$Z = 51\times20 = 1020$
-:::step Parallel paths (wave)
-$A = 2$
-:::step Rearrange
-$\phi = \dfrac{60\,A\,E}{P\,Z\,N}$
-:::step Top
-$60\times2\times357 = 42840$
-:::step Bottom
-$4\times1020\times8500 = 34{,}680{,}000$
-:::step Divide
-$42840/34{,}680{,}000 = 0.00124$ Wb
-:::answer
-$\phi \approx 1.2$ mWb.
-```
-
-## Armature reaction
-
-When the armature carries current, it makes its own flux. This **armature reaction** (1) **distorts** the main field (shifts the magnetic neutral axis: forward for a generator, backward for a motor) and (2) **weakens** it a little.
-
-```formula
-With brushes shifted by $\theta_m$ mechanical degrees ($I_c$ = conductor current):
-$$\text{Demagnetising AT/pole} = Z\,I_c\,\frac{\theta_m}{360}, \qquad \text{Cross-magnetising AT/pole} = Z\,I_c\left(\frac{1}{2P} - \frac{\theta_m}{360}\right)$$
+| **Yoke** (outer frame) | cast iron or rolled steel | holds the poles; carries the flux from pole to pole; protects the machine |
+| **Field poles** and **pole shoes** | laminated steel | carry the field winding; the shoe spreads the flux over the air gap |
+| **Field winding** | copper coils on the poles | carries DC; makes the main flux $\phi$ |
+| **Armature core** | **laminated** silicon steel, slotted | holds the armature conductors; laminations cut **eddy-current loss** |
+| **Armature winding** | copper conductors in slots | the emf is induced here and the load current flows here |
+| **Commutator** | hard-drawn copper segments + mica | AC ↔ DC conversion |
+| **Brushes** | carbon or graphite | collect current from the moving commutator |
+| **Interpoles, compensating winding** | small poles / pole-face winding | improve commutation (topic 3) |
 ```
 
 ```remember
-- **Interpoles** (in series with the armature): cancel armature reaction **in the commutating zone** and give sparkless commutation. Polarity: generator → same as the **next** main pole ahead; motor → same as the main pole **behind**.
-- **Compensating winding** (in pole-face slots, in series with the armature): cancels armature reaction **under the poles**, prevents **flashover** at the commutator. Used in large machines.
-- Because interpoles and compensating winding carry armature current, they reverse by themselves if the machine changes from motor to generator.
+- The armature core rotates in a magnetic field, so its flux keeps changing. That is why it must be **laminated** (against eddy currents) and of **silicon steel** (against hysteresis loss).
+- The poles carry steady DC flux, so the yoke can be solid; pole shoes are still laminated because the passing slots ripple the flux at their surface.
 ```
 
-## Generator basics
+## Which parts produce the emf?
+
+Look at one armature coil. It has two **coil sides** lying in slots, under the poles. They cut the flux and produce emf. The parts that join them at the two ends (the **end connections** or **overhang**) stay outside the core, where there is no flux, so they produce no emf.
 
 ```remember
-- **Self-excited** generators build up from **residual magnetism**. No residual flux → no build-up (cure: flash the field from a battery).
-- Build-up also fails if the field resistance is **above the critical resistance**, or if the field connection opposes the residual flux, or if run backwards.
-- **Polarity** depends on flux direction × rotation direction: reverse **one** of them to reverse polarity (both → no change).
-- As a generator on fixed mains: $E = V + I_aR_a$ (it feeds current when $E > V$).
+Only the **coil sides in the slots** (the active conductors) produce emf. The overhang only joins them and adds resistance.
+```
+
+## Generator action and motor action happen together
+
+Whenever current flows in a conductor that sits in a magnetic field, there is a **force** on it: $F = BIl$ (Fleming''s **left-hand** rule gives the direction). And whenever a conductor moves in a field, an **emf** is induced.
+
+So in **every** running DC machine both happen at the same time:
+- In a **generator**, the load current in the armature produces a force that **opposes** the rotation (the engine must overcome it; this is how mechanical energy becomes electrical).
+- In a **motor**, the rotating armature produces an emf that **opposes** the supply voltage (the **back emf**, topic 5).
+
+```example Force on a conductor
+:::given
+$B = 0.8$ T, $l = 0.25$ m, current 50 A.
+:::find
+Force on the conductor.
+:::step $F = BIl$: first $B\times I$
+$0.8\times50 = 40$
+:::step Times $l$
+$40\times0.25 = 10$ N
+:::answer
+10 N on each conductor. With hundreds of conductors at some radius, this adds up to the motor''s torque.
+```
+
+## Quick revision
+
+```remember
+- Same machine works as generator or motor; only the energy flow changes.
+- $e = Blv$ (right-hand rule); $F = BIl$ (left-hand rule).
+- Armature conductors carry AC; the commutator + brushes turn it into DC.
+- Armature core is laminated silicon steel (eddy and hysteresis losses).
+- Only coil sides in the slots produce emf.
 ```
 
 ```watchout
-- Wave winding: $A = 2$ no matter how many poles. Lap: $A = P$.
-- In the emf equation, $N$ is in rpm with the 60; with $\omega$ use $E = K\phi\omega$.
-- Interpoles → commutation; compensating winding → flashover and armature reaction under poles.
+- The commutator is a **rectifier** in a generator and an **inverter** (current reverser) in a motor. It is not a "slip ring": slip rings (two full rings) give AC out, as in an alternator.
+- Right-hand rule for generators, left-hand rule for motors.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-motor'), 1, 'DC motor: back emf, torque, speed and types (quick notes)', '## Back emf and current
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-windings-emf'), 1, 'Armature windings and the emf equation', '## Joining the conductors: the armature winding
 
-A motor''s armature also cuts flux while it turns, so it generates an emf that **opposes** the supply: the **back emf** $E_b$.
+An armature has many conductors (often hundreds). They are joined into coils, and the coils are joined through the commutator into one closed winding. Between the brushes, this winding splits into a number of **parallel paths** $A$. Each path has the same number of conductors in series, and the brush voltage equals the emf of **one** path.
+
+There are two ways to join the coils.
+
+### Lap winding
+
+The end of one coil goes to the commutator segment right **next to** its start, and the next coil starts there. The winding "laps" back over itself under each pair of poles. Result:
 
 ```formula
-$$V = E_b + I_aR_a \quad\Rightarrow\quad I_a = \frac{V - E_b}{R_a}, \qquad E_b = K\phi\omega$$
+$$\text{Lap winding: } A = P \quad(\text{number of parallel paths = number of poles})$$
+```
+
+Many paths in parallel → each path carries a small share of the current → good for **large current, low voltage** machines. Lap windings need **equaliser rings** to share current evenly between paths.
+
+### Wave winding
+
+The end of one coil is carried forward to a coil under the **next** pair of poles, so the winding goes round the armature like a wave before it comes back. Result:
+
+```formula
+$$\text{Wave winding: } A = 2 \quad(\text{always, whatever the number of poles})$$
+```
+
+Only two paths → each path has many conductors in series → good for **high voltage, low current** machines. No equaliser rings are needed.
+
+```formula
+| | Lap | Wave |
+|---|---|---|
+| Parallel paths $A$ | $P$ | 2 |
+| Brushes needed | $P$ | 2 (can be $P$) |
+| Best for | high current, low voltage | high voltage, low current |
+| Current per conductor | $I_a/P$ | $I_a/2$ |
+| Equaliser rings | needed | not needed |
+```
+
+```example Current in each conductor
+:::given
+A 4-pole lap-wound motor draws $I_a = 40$ A at 600 rpm.
+:::find
+Current in one conductor, and how often it reverses.
+:::step Parallel paths (lap)
+$A = P = 4$
+:::step Current per path (= per conductor)
+$40/4 = 10$ A
+:::step Speed in revolutions per second
+$600/60 = 10$ rps
+:::step Each revolution passes 2 pairs of poles, so cycles per second
+$10\times2 = 20$ Hz
+:::step Time for one cycle
+$1/20 = 50$ ms, so +10 A for 25 ms and −10 A for 25 ms
+:::answer
+The conductor carries a ±10 A, nearly square (trapezoidal) wave of period 50 ms. The sloped parts are the short commutation periods.
+```
+
+## Deriving the EMF equation
+
+We now find the brush voltage $E$ from the machine''s data. Let:
+
+```definition
+- $P$ = number of poles
+- $\phi$ = flux per pole (weber, Wb)
+- $Z$ = total number of armature conductors
+- $N$ = speed (revolutions per minute, rpm)
+- $A$ = number of parallel paths
+```
+
+Step by step:
+1. In one revolution a conductor cuts the flux of all $P$ poles: flux cut $= P\phi$.
+2. Time for one revolution $= 60/N$ seconds.
+3. Average emf in one conductor = flux cut ÷ time $= \dfrac{P\phi}{60/N} = \dfrac{P\phi N}{60}$.
+4. Each parallel path has $Z/A$ conductors in series.
+5. Brush emf = emf per conductor × conductors per path.
+
+```formula
+$$E = \frac{P\phi N}{60}\times\frac{Z}{A} = \frac{P\,\phi\,Z\,N}{60\,A}\ \text{volts}$$
+```
+
+For a given machine, $P$, $Z$ and $A$ are fixed, so
+
+```formula
+$$E = K\phi\omega \quad\text{with } \omega = \frac{2\pi N}{60}\ \text{rad/s}, \quad K = \frac{PZ}{2\pi A}$$
+$$\text{or simply } E \propto \phi N$$
+```
+
+This last form is the one you will use most: **emf is proportional to flux and speed.**
+
+```example Flux per pole (APSC question)
+:::given
+4-pole dynamo, wave-wound; 51 slots with 20 conductors each; $E = 357$ V at 8500 rpm.
+:::find
+Flux per pole.
+:::step Total conductors
+$Z = 51\times20 = 1020$
+:::step Paths (wave)
+$A = 2$
+:::step Rearrange: $\phi = \dfrac{60\,A\,E}{P\,Z\,N}$
+top and bottom separately
+:::step Top
+$60\times2\times357 = 42840$
+:::step Bottom: $4\times1020$
+$4080$
+:::step Times 8500
+$4080\times8500 = 34{,}680{,}000$
+:::step Divide
+$42840/34{,}680{,}000 = 0.001235$ Wb
+:::answer
+$\phi \approx 1.24$ mWb. Without a calculator: $42840 \approx 4.3\times10^4$ and $34.68\times10^6 \approx 3.5\times10^7$; $4.3/3.5 \approx 1.2$, and $10^4/10^7 = 10^{-3}$, so $\phi \approx 1.2\times10^{-3}$ Wb.
+```
+
+```example Same machine, lap instead of wave
+:::given
+A 4-pole machine gives 200 V when wave-wound.
+:::find
+Emf if the same conductors are lap-connected (same flux and speed).
+:::step $E \propto 1/A$
+ratio $= A_{wave}/A_{lap} = 2/4$
+:::step New emf
+$200\times\dfrac24 = 100$ V
+:::answer
+100 V. Lap halves the voltage here (more paths, fewer conductors per path) but doubles the current rating, so the power stays the same.
+```
+
+```example Using E ∝ φN
+:::given
+A generator gives 220 V at 1000 rpm.
+:::find
+Emf at 1200 rpm with flux reduced by 10 %.
+:::step Speed ratio
+$1200/1000 = 1.2$
+:::step Flux ratio
+$0.9$
+:::step New emf
+$220\times1.2\times0.9 = 237.6$ V
+:::answer
+237.6 V.
+```
+
+## Quick revision
+
+```remember
+- Lap: $A = P$, high current. Wave: $A = 2$, high voltage.
+- $E = \dfrac{P\phi ZN}{60A}$; for one machine $E \propto \phi N$, or $E = K\phi\omega$.
+- Conductor current $= I_a/A$; it reverses at $f = PN/120$.
+```
+
+```watchout
+- Wave winding always has $A = 2$; do not put $A = P$.
+- With $\omega$ in rad/s there is no "60" in the formula; with $N$ in rpm there is.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-armature-reaction'), 1, 'Armature reaction, commutation, interpoles', '## Two magnetic fields in one machine
+
+At no load, only the **field winding** makes flux. This main flux goes straight across from each N pole to the next S pole, evenly spread under the pole faces. The line exactly midway between two poles, where a conductor cuts no flux, is the **magnetic neutral axis (MNA)**. At no load it coincides with the **geometrical neutral axis (GNA)**, the line drawn midway between the poles. The brushes are placed so that they short the coils lying on this axis, where the coil emf is zero.
+
+When the machine is loaded, the **armature** carries current too. A current-carrying armature is itself an electromagnet: it makes its own flux, called the **armature flux**. Its axis lies along the brush axis, i.e. at 90° (electrical) to the main field.
+
+```definition
+**Armature reaction** is the effect of the armature flux on the main field flux.
+```
+
+## The two effects of armature reaction
+
+Add the two fluxes under a pole: on one half of each pole face the armature flux **helps** the main flux, on the other half it **opposes** it.
+
+1. **Cross-magnetising (distorting) effect.** The flux is crowded towards one tip of each pole and thinned at the other. The resultant field is twisted, so the **magnetic neutral axis shifts**:
+   - in a **generator**, forward (in the direction of rotation);
+   - in a **motor**, backward (against the direction of rotation).
+2. **Demagnetising effect.** The crowded tip saturates, so it cannot gain as much flux as the other tip loses. Net result: the total flux per pole **falls a little**. (If the brushes are shifted off the neutral axis, part of the armature mmf directly opposes the main field and the demagnetising effect becomes larger.)
+
+```remember
+- Armature reaction **distorts** the field and **weakens** it.
+- Weaker flux → generator voltage falls a little on load; motor speed rises a little on load.
+- The neutral axis moves **forward in a generator, backward in a motor**.
+```
+
+## Calculating the armature ampere-turns
+
+If the brushes are shifted by $\theta_m$ **mechanical degrees** from the GNA (usually to follow the MNA), the armature ampere-turns split into two parts:
+
+```formula
+$$\text{Demagnetising AT per pole} = Z\,I_c\,\frac{\theta_m}{360}$$
+$$\text{Cross-magnetising AT per pole} = Z\,I_c\left(\frac{1}{2P} - \frac{\theta_m}{360}\right)$$
+$Z$ = total conductors, $I_c$ = current in **one conductor** $= I_a/A$, $P$ = poles.
+```
+
+```example Demagnetising AT (APDCL question)
+:::given
+4-pole wave-wound armature, 880 conductors, delivers 120 A; brushes shifted 3° (mechanical).
+:::find
+Demagnetising AT per pole.
+:::step Paths (wave)
+$A = 2$
+:::step Conductor current
+$I_c = 120/2 = 60$ A
+:::step $\theta_m/360 = 3/360$
+$1/120$
+:::step $Z I_c = 880\times60$
+$52800$
+:::step Divide by 120
+$52800/120 = 440$
+:::answer
+440 AT per pole. (Using 120 A instead of 60 A would give the wrong 880.)
+```
+
+```example Cross-magnetising AT
+:::given
+Same machine.
+:::find
+Cross-magnetising AT per pole.
+:::step $\dfrac{1}{2P} = \dfrac18$
+$0.125$
+:::step $\theta_m/360 = 1/120$
+$0.00833$
+:::step Bracket
+$0.125 - 0.00833 = 0.1167$
+:::step Times $ZI_c = 52800$
+$52800\times0.1167 = 6160$
+:::answer
+6160 AT per pole.
+```
+
+## Commutation: why brushes spark
+
+**Commutation** is the reversal of current in a coil while its two ends are shorted by a brush. In the short time $T_c$ (a millisecond or so) the coil current must change from $+I_c$ to $-I_c$.
+
+But the coil has **self-inductance** $L$. A changing current induces a **reactance voltage** $L\,\dfrac{2I_c}{T_c}$ that opposes the change. If the current has not fully reversed when the segment leaves the brush, the leftover current jumps across as a **spark**. Sparking burns the commutator and brushes.
+
+Two cures:
+- **Resistance commutation:** use carbon brushes (high contact resistance), which force the current to divide properly.
+- **EMF (voltage) commutation:** induce in the commutating coil a small emf that **cancels** the reactance voltage. This is done by shifting brushes (old method) or, better, by **interpoles**.
+
+## Interpoles (commutating poles)
+
+```definition
+**Interpoles** are small, narrow poles fixed to the yoke **midway between** the main poles. Their winding is in **series with the armature**.
+```
+
+- They act only on the coils under commutation (in the neutral zone).
+- They **neutralise the armature reaction in the commutating zone** and induce an emf that cancels the reactance voltage → **sparkless commutation**.
+- Because they carry armature current, their strength rises with load automatically, exactly as needed.
+- Polarity: in a **generator**, an interpole has the polarity of the **next main pole ahead** (in the direction of rotation); in a **motor**, of the **main pole just behind**.
+
+## Compensating winding
+
+```definition
+A **compensating winding** is placed in slots cut in the **faces of the main poles** and connected in **series with the armature**, with current opposite to the armature conductors facing it.
+```
+
+- It cancels the armature reaction **under the pole faces**, so the field is no longer distorted.
+- Without it, in a large machine with a heavy or suddenly changing load, the distorted field raises the voltage between adjacent commutator segments under the crowded pole tip. This can strike an arc right round the commutator: **flashover**. The compensating winding prevents it.
+- It is costly, so it is used only in **large** machines and in machines with heavy, fluctuating loads (rolling mills).
+
+```formula
+| | Interpoles | Compensating winding |
+|---|---|---|
+| Where | between main poles (on the yoke) | in slots in the main pole faces |
+| Connected | in series with armature | in series with armature |
+| Cancels armature reaction | in the commutating zone only | under the pole faces |
+| Main purpose | **sparkless commutation** | prevent **flashover**, keep field undistorted |
+| Used in | almost all DC machines | large / heavy-duty machines only |
+```
+
+## When a motor becomes a generator
+
+Interpoles, compensating winding and any **series field** all carry **armature current**. If a machine changes from motor to generator (same direction of rotation, same terminal polarity), the armature current **reverses**. So all three reverse by themselves:
+- interpole polarity becomes correct for generator action **without** any rewiring;
+- a **differentially** compounded motor becomes a **cumulatively** compounded generator (and vice versa), because only the series field reversed.
+
+## Quick revision
+
+```remember
+- Armature reaction: cross-magnetising (distortion, MNA shift) + demagnetising (flux falls).
+- MNA moves forward in a generator, backward in a motor.
+- Demag AT/pole $= ZI_c\theta_m/360$; cross AT/pole $= ZI_c(1/2P - \theta_m/360)$; $I_c = I_a/A$.
+- Sparking comes from the reactance voltage during commutation.
+- Interpoles → commutation (neutral zone). Compensating winding → flashover (under poles).
+- Both are in series with the armature, so they self-adjust and self-reverse.
+```
+
+```watchout
+- Use conductor current $I_c$, not $I_a$, in the AT formulas.
+- Sparking at brushes → interpoles; flashover at commutator → compensating winding.
+- $\theta_m$ is in **mechanical** degrees in these formulas.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-generators'), 1, 'Excitation, build-up and generator characteristics', '## How the field is fed: types of excitation
+
+The field winding needs a DC current to make the flux. Where that current comes from gives the type of machine.
+
+```formula
+| Type | Field connection | Field winding |
+|---|---|---|
+| **Separately excited** | field fed from a separate DC source | many turns, thin wire |
+| **Self-excited, shunt** | field across the armature (in parallel) | many turns of thin wire, high resistance; small current (2–5 % of rated) |
+| **Self-excited, series** | field in series with the armature | few turns of thick wire, very low resistance; carries full load current |
+| **Self-excited, compound** | both a shunt and a series field | **cumulative**: series field helps the shunt field; **differential**: it opposes |
+```
+
+(Permanent-magnet machines have magnets instead of a field winding; they behave like separately excited machines with fixed flux.)
+
+## Voltage equations of a generator
+
+In a generator the armature emf $E$ drives current out, so the terminal voltage $V$ is $E$ minus the internal drops:
+
+```formula
+$$V = E - I_aR_a - V_{brush}\qquad(\text{generator})$$
+Shunt generator: $I_a = I_L + I_{sh}$, with $I_{sh} = V/R_{sh}$.
+Series generator: $I_a = I_L = I_{se}$, and $V = E - I_a(R_a + R_{se})$.
+```
+
+```example Shunt generator
+:::given
+Shunt generator: load 50 A at 230 V; $R_{sh} = 115\ \Omega$; $R_a = 0.1\ \Omega$; brush drop neglected.
+:::find
+Generated emf.
+:::step Field current
+$I_{sh} = 230/115 = 2$ A
+:::step Armature current
+$I_a = 50 + 2 = 52$ A
+:::step Armature drop
+$52\times0.1 = 5.2$ V
+:::step Emf
+$E = 230 + 5.2 = 235.2$ V
+:::answer
+$E = 235.2$ V.
+```
+
+### A machine connected to fixed mains
+
+When a DC machine is connected to mains of fixed voltage $V$:
+- if its emf $E$ is **greater** than $V$, it pushes current **into** the mains: it is a **generator**, $E = V + I_aR_a$;
+- if $E$ is **less** than $V$, the mains push current into it: it is a **motor**, $E = V - I_aR_a$.
+
+```example Emf needed to feed the mains
+:::given
+Mains 220 V; $R_a = 0.2\ \Omega$; the machine must feed 100 A into the mains.
+:::find
+Required emf.
+:::step Armature drop
+$100\times0.2 = 20$ V
+:::step Generator: add the drop
+$E = 220 + 20 = 240$ V
+:::answer
+240 V. (As a motor taking 100 A, it would be 200 V.)
+```
+
+## How a self-excited generator builds up voltage
+
+A shunt generator feeds its own field. But at start there is no voltage, so no field current. How does it ever start?
+
+1. The poles keep a little **residual magnetism** from earlier use.
+2. When the armature turns, this residual flux induces a small emf (a few volts).
+3. This small emf drives a small current through the shunt field.
+4. If that current''s flux **adds to** the residual flux, the flux grows, the emf grows, the field current grows, … The voltage builds up.
+5. It stops where the **field-resistance line** ($V = I_fR_f$) meets the **magnetisation (OCC) curve** ($E$ vs $I_f$), because the iron saturates.
+
+```definition
+**Critical field resistance:** the slope of the straight (initial) part of the OCC. If the field circuit resistance is **more** than this, the field-resistance line lies above the OCC and the voltage cannot build up.
+**Critical speed:** for a given field resistance, the speed below which the generator fails to build up.
+```
+
+### Why a shunt generator fails to build up
+
+```remember
+1. **No residual magnetism** (e.g. a new machine or one demagnetised). Cure: "flash" the field from a battery for a moment.
+2. **Field connections reversed**: the field current''s flux **opposes** the residual flux and wipes it out. Cure: swap the field leads.
+3. **Field resistance above critical** (e.g. an open field rheostat set too high).
+4. **Speed below critical speed**, or rotation in the wrong direction (same effect as reversed field leads).
+5. In a series generator: load circuit open (no current can flow in the field).
+```
+
+## Polarity of a generator
+
+The direction of the emf depends on two things: the **direction of the flux** and the **direction of rotation** (right-hand rule).
+
+```remember
+- Reverse **either** the field (flux) **or** the rotation → polarity reverses.
+- Reverse **both** → polarity stays the same.
+- In a self-excited generator, simply running backwards does not give reversed polarity: the field current then opposes the residual flux and the voltage fails to build up.
+```
+
+## Load characteristics (how $V$ changes with load)
+
+```formula
+| Generator | Terminal voltage as load rises | Why |
+|---|---|---|
+| Separately excited | falls slightly | $I_aR_a$ drop + armature reaction |
+| Shunt | falls more than separately excited | same drops, **plus** the field current falls as $V$ falls |
+| Series | **rises** with load (until saturation) | field current = load current; used as a booster |
+| Cumulative compound | can be level (flat-compound), rising (over-compound) or falling (under-compound) | series field makes up the drops |
+| Differential compound | falls steeply | series field opposes; used for arc welding (current-limited) |
+```
+
+## Quick revision
+
+```remember
+- Generator: $V = E - I_aR_a$; motor: $V = E + I_aR_a$.
+- On fixed mains: $E > V$ → generator; $E < V$ → motor.
+- Build-up needs residual flux, correct field connection, field resistance below critical, speed above critical.
+- Polarity: reverse flux or rotation (one of them).
+- Series generator voltage rises with load; differential compound falls steeply (welding).
+```
+
+```watchout
+- Shunt generator: $I_a = I_L + I_{sh}$, not $I_L$ alone.
+- Critical resistance is a **maximum** allowed field resistance; critical speed is a **minimum** speed.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-motor'), 1, 'DC motor: back emf, torque and speed equations', '## How a DC motor turns
+
+Feed DC to both the field and the armature. Each armature conductor now carries current in the field of a pole, so it feels a force $F = BIl$ (Fleming''s **left-hand** rule). All the conductors under N poles are pushed one way round, and all those under S poles carry opposite current (thanks to the commutator) in opposite field, so they are pushed the **same** way round. The forces add up to a **torque**, and the armature turns.
+
+## Back emf
+
+Once the armature turns, its conductors cut the flux, so an emf is induced in them, exactly as in a generator. By Lenz''s law this emf **opposes** the applied voltage. It is called the **back emf** $E_b$.
+
+```formula
+$$E_b = \frac{P\phi ZN}{60A} = K\phi\omega$$
+Same formula as the generator emf.
+```
+
+The supply must overcome both the back emf and the armature resistance drop:
+
+```formula
+$$V = E_b + I_aR_a \quad\Rightarrow\quad I_a = \frac{V - E_b}{R_a}$$
 ```
 
 ```example Armature current
@@ -1768,118 +2204,384 @@ $220 - 200 = 20$ V
 :::step Divide by $R_a$
 $20/0.5 = 40$ A
 :::answer
-$I_a = 40$ A. At standstill ($E_b = 0$) it would be $220/0.5 = 440$ A, which is why a starter is needed.
+$I_a = 40$ A.
 ```
 
-## Torque and speed
+### Why back emf is a good thing
+
+The back emf makes the motor **self-regulating**:
+- More load → motor slows a little → $E_b$ falls → $(V - E_b)$ rises → more current → more torque, until torque matches the load.
+- Less load → motor speeds up → $E_b$ rises → less current.
+
+At the instant of **starting**, the armature is still, so $E_b = 0$ and $I_a = V/R_a$, which is huge. In the example above it would be $220/0.5 = 440$ A, eleven times the running current. That is why a **starter** is needed (topic 7).
+
+## Power: the electrical becomes mechanical
+
+Multiply the voltage equation by $I_a$:
 
 ```formula
-$$T = K\phi I_a, \qquad \omega = \frac{V - I_aR_a}{K\phi}, \qquad N \propto \frac{E_b}{\phi}$$
-In SI units the **same** $K\phi$ (V·s/rad) links both: $E_b = K\phi\omega$ and $T = K\phi I_a$, so $E_bI_a = T\omega$ (power).
+$$VI_a = E_bI_a + I_a^2R_a$$
+- $VI_a$ = power given to the armature
+- $I_a^2R_a$ = copper loss in the armature
+- $E_bI_a$ = **gross mechanical power developed** $= T\omega$
+```
+
+## Torque equation
+
+From $E_bI_a = T\omega$ and $E_b = K\phi\omega$:
+
+```formula
+$$T = \frac{E_bI_a}{\omega} = K\phi I_a \qquad\text{(N·m)}, \qquad K = \frac{PZ}{2\pi A}$$
+So **torque ∝ flux × armature current**.
+```
+
+```remember
+In SI units the **same** constant $K\phi$ appears in $E_b = K\phi\omega$ (V per rad/s) and in $T = K\phi I_a$ (N·m per A). Find it once, use it for both.
 ```
 
 ```example Torque from no-load speed
 :::given
-230 V separately excited motor, no-load speed 1400 rpm ($I_aR_a$ neglected), field constant.
+230 V separately excited motor; no-load speed 1400 rpm ($I_aR_a$ neglected); field constant.
 :::find
-Torque at $I_a = 8$ A.
-:::step Speed in rad/s
-$\omega = 1400\times2\pi/60 = 146.6$ rad/s
-:::step Motor constant
-$K\phi = 230/146.6 = 1.569$ V·s/rad
-:::step Torque
-$T = 1.569\times8 = 12.55$ N·m
+Torque when $I_a = 8$ A.
+:::step Speed in rad/s: $1400\times2\pi/60$
+$146.6$ rad/s
+:::step At no load $E_b = V$, so $K\phi = 230/146.6$
+$1.569$ V·s/rad
+:::step $T = K\phi I_a = 1.569\times8$
+$12.55$ N·m
 :::answer
-12.55 N·m. Check by power: $230\times8/146.6 = 12.55$ ✓.
+12.55 N·m. Check by power: $E_bI_a/\omega = 230\times8/146.6 = 12.55$ ✓.
+```
+
+```example Torque at standstill gives K
+:::given
+Separately excited motor, $R_a = 0.05\ \Omega$, field constant. At 100 V it gives 500 N·m at zero speed.
+:::find
+No-load speed at 150 V.
+:::step At zero speed $E_b = 0$, so $I_a = 100/0.05$
+$2000$ A
+:::step $K\phi = T/I_a = 500/2000$
+$0.25$
+:::step No load: $E_b \approx V = 150$, so $\omega = 150/0.25$
+$600$ rad/s
+:::answer
+600 rad/s.
+```
+
+## Speed equation
+
+From $V = E_b + I_aR_a$ and $E_b = K\phi\omega$:
+
+```formula
+$$\omega = \frac{V - I_aR_a}{K\phi}, \qquad N \propto \frac{E_b}{\phi} = \frac{V - I_aR_a}{\phi}$$
+```
+
+Three handles to change speed: the supply voltage $V$, the armature circuit resistance, and the flux $\phi$. Notice the flux is in the **denominator**: **less flux → higher speed**. (Topic 7 uses this.)
+
+For comparing two operating points of the same motor:
+
+```formula
+$$\frac{N_2}{N_1} = \frac{E_{b2}}{E_{b1}}\times\frac{\phi_1}{\phi_2}$$
 ```
 
 ```example Speed after a supply dip (constant torque)
 :::given
-400 V, 15 A, 1500 rpm, $R_a = 1.2\ \Omega$; supply falls 10 %, field and load torque unchanged.
+400 V, 15 A, 1500 rpm; $R_a = 1.2\ \Omega$; supply falls 10 %; field and load torque unchanged.
 :::find
 New speed.
-:::step Same torque, same field → same current
+:::step Same torque and same flux → same current
 $I_a = 15$ A
-:::step Back emf before
-$400 - 15\times1.2 = 400 - 18 = 382$ V
-:::step Back emf after
-$360 - 18 = 342$ V
-:::step Speed ∝ back emf
-$1500\times342/382 = 1343$ rpm
+:::step Drop
+$15\times1.2 = 18$ V
+:::step $E_{b1} = 400 - 18$
+$382$ V
+:::step $E_{b2} = 360 - 18$
+$342$ V
+:::step Speed ∝ $E_b$: $1500\times342/382$
+$1343$ rpm
 :::answer
-About 1343 rpm (not 1350: the $I_aR_a$ drop does not scale with voltage).
+About 1343 rpm. Scaling speed with voltage (1350 rpm) is wrong, because the 18 V drop does not shrink with the voltage.
 ```
 
-## Characteristics and uses
-
-```formula
-| Motor | $T$ vs $I_a$ | Speed vs load | Uses |
-|---|---|---|---|
-| **Shunt** (or separately excited) | $T \propto I_a$ | nearly constant, drooping straight line (5–10 % drop) | lathes, fans, pumps, constant speed |
-| **Series** | $T \propto I_a^2$ (before saturation), $\propto I_a$ after | speed falls steeply with load; **dangerous at no load** | traction, cranes, hoists, car starters (high starting torque) |
-| **Cumulative compound** | between the two | falls more than shunt | presses, shears, rolling mills (flywheel loads) |
-| **Differential compound** | | can be made flat (zero regulation) but unstable | rarely used |
-```
+## Quick revision
 
 ```remember
-- A DC motor is chosen over an AC motor mainly for **wide, smooth speed control** (variable-speed drives).
-- A series motor on AC still runs (field and armature reverse together): torque is **pulsating but unidirectional**; this is the **universal motor**.
-- A series motor must **never be started or run without load** (speed runs away). A shunt motor''s field must **never open** while running (flux → residual only, speed shoots up).
+- $V = E_b + I_aR_a$; $E_b = K\phi\omega$; $T = K\phi I_a$; $E_bI_a = T\omega$.
+- Speed $\propto (V - I_aR_a)/\phi$: weaker field → faster.
+- Starting: $E_b = 0$, so current $= V/R_a$ (very large).
 ```
 
 ```watchout
-- Use rad/s, not rpm, when you equate $E = K\omega$ and $T = KI$.
-- "Speed ∝ voltage" is only roughly true; subtract $I_aR_a$ first.
+- Use $\omega$ in rad/s with $K\phi$; convert rpm by × $2\pi/60$.
+- For "speed after change", subtract $I_aR_a$ before scaling.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-starting-control-braking'), 1, 'Starting, speed control and braking (quick notes)', '## Why a starter
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-motor-types'), 1, 'Shunt, series and compound motors', '## Three kinds of motor, three personalities
 
-At the moment of starting, the armature is still, so $E_b = 0$ and $I_a = V/R_a$, which is huge ($R_a$ is a fraction of an ohm). A **starter** puts resistance in series with the armature and cuts it out step by step as the speed (and $E_b$) builds up. Its job: **limit the starting current**.
+The way the field is connected decides how flux changes with load, and so how **torque** and **speed** behave. Use the two equations from topic 5:
+
+$$T = K\phi I_a, \qquad N \propto \frac{V - I_aR_a}{\phi}$$
+
+## Shunt motor (and separately excited motor)
+
+The field is across the constant supply, so its current, and the flux $\phi$, stay **constant**.
+
+- **Torque:** $T \propto I_a$ → a straight line through the origin.
+- **Speed:** only the small $I_aR_a$ drop changes with load, so speed falls only a little (about 5–10 % from no load to full load). Armature reaction weakens the flux slightly, which partly cancels the drop.
+
+```remember
+- The speed–torque (or torque–speed) graph of a shunt motor is a **nearly horizontal, slightly drooping straight line**.
+- It is called a **constant-speed** motor.
+- Uses: lathes and machine tools, fans, centrifugal pumps, conveyors — loads that want steady speed.
+```
+
+```example Shunt motor speed on load
+:::given
+Shunt motor, 220 V, $R_a = 0.5\ \Omega$; no-load $I_a \approx 0$ at 1000 rpm; full load $I_a = 40$ A (flux constant).
+:::find
+Full-load speed.
+:::step No-load $E_b$
+$\approx 220$ V
+:::step Full-load $E_b = 220 - 40\times0.5$
+$200$ V
+:::step Speed ∝ $E_b$: $1000\times200/220$
+$909$ rpm
+:::answer
+About 909 rpm, a 9 % drop.
+```
+
+## Series motor
+
+The field carries the armature current, so (before saturation) $\phi \propto I_a$.
+
+- **Torque:** $T \propto \phi I_a \propto I_a^2$ before saturation; after saturation $\phi$ stops rising and $T \propto I_a$.
+- **Speed:** $N \propto \dfrac{E_b}{\phi} \propto \dfrac{1}{I_a}$ roughly. Heavy load → large current → large flux → **low speed**. Light load → small current → tiny flux → **very high speed**.
+
+```remember
+- Very high **starting torque** (torque ∝ $I^2$).
+- Speed changes a lot with load: a **variable-speed** motor.
+- **Never start or run a series motor without load** (or on a belt that can slip off): at no load the flux is almost zero and the speed rises dangerously (runaway).
+- Uses: **electric traction** (trains, trams), cranes, hoists, lifts, car starter motors — loads that need a big pull at start.
+```
+
+```example Series motor torque
+:::given
+Series motor (unsaturated) gives 50 N·m at 20 A.
+:::find
+Torque at 40 A.
+:::step $T \propto I^2$: current ratio
+$40/20 = 2$
+:::step Square it
+$2^2 = 4$
+:::answer
+$4\times50 = 200$ N·m.
+```
+
+### Series motor on AC: the universal motor
+
+If a series motor is connected to AC, the current reverses every half-cycle. But the field (in series) reverses **at the same moment**, so $\phi$ and $I_a$ change sign together and $T \propto \phi I_a$ stays **positive**. The torque **pulsates** (at twice the supply frequency) but always in **one direction**. With a laminated field, such a motor works on both AC and DC: the **universal motor** (mixers, drills, vacuum cleaners).
+
+A shunt motor on AC does not work well: its highly inductive field current lags far behind the armature current, so the torque is poor.
+
+## Compound motors
 
 ```formula
-| Starter | Used for | Key feature |
+| Motor | Behaviour | Uses |
 |---|---|---|
-| 2-point | series motors | no-load release (trips if load is lost) |
-| 3-point | shunt motors | hold-on (no-volt) coil **in series with the field** |
-| 4-point | shunt motors with **field-weakening** speed control | hold-on coil connected **directly across the supply**, so changing field current does not release it |
+| **Cumulative compound** | between shunt and series: good starting torque, speed falls more than shunt but has a definite no-load speed (safe) | presses, shears, punches, rolling mills — loads with sudden heavy peaks, often with a flywheel |
+| **Differential compound** | series field weakens the flux as load rises, so speed can be held **flat** (even rising) | seldom used: unstable, and at start the series field may overpower the shunt field and reverse it |
 ```
 
 ```remember
-- During starting, the shunt field is kept at **full** strength (field rheostat cut out): full flux gives the most torque per ampere, so the motor accelerates fast with the least current.
-- Overload release trips on too much current; no-volt release trips if supply fails.
+The **differential compound motor** is the one that can give **zero speed regulation** (constant speed from no load to full load) without any controller: its falling flux makes up for the $I_aR_a$ drop. But it is unstable, so in practice it is rarely used.
 ```
+
+## Summary of characteristics
+
+```formula
+| | Shunt | Series | Cumulative compound |
+|---|---|---|---|
+| Flux | constant | ∝ $I_a$ | rises with load |
+| $T$ vs $I_a$ | straight line | parabola ($\propto I_a^2$), then straight | in between |
+| Speed vs load | nearly constant | falls steeply; very high at light load | falls moderately |
+| Starting torque | medium | very high | high |
+| No load | safe | **dangerous** | safe |
+| Typical use | lathe, fan, pump | traction, crane, hoist | press, shear, rolling mill |
+```
+
+## Why use a DC motor at all?
+
+AC induction motors are cheaper and need less upkeep. DC motors are chosen when the load needs:
+- **wide and smooth speed control** (above and below base speed) — the main reason;
+- **high starting torque** (series motor in traction);
+- quick reversing and braking.
+
+So DC motors appear in steel mills, paper mills, traction, cranes and variable-speed drives (though power-electronic AC drives are replacing them).
+
+## Quick revision
+
+```remember
+- Shunt: constant speed, $T \propto I_a$; lathes, fans.
+- Series: $T \propto I_a^2$, very high starting torque, speed falls steeply; never at no load; traction, cranes.
+- Series motor on AC: unidirectional pulsating torque (universal motor).
+- Cumulative compound: presses, shears. Differential compound: can give zero regulation, but unstable.
+- DC motor preferred mainly for wide, smooth speed control.
+```
+
+```watchout
+- "Torque–speed of a shunt motor" is a nearly **horizontal** drooping line, not a hyperbola (that is the series motor).
+- A series motor on AC does **not** give alternating torque; it is pulsating but one-way.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em2-starting-control-braking'), 1, 'Starting, speed control, reversal and braking', '## Why a DC motor needs a starter
+
+At the moment of switching on, the armature is at rest, so the back emf is zero:
+
+$$I_{start} = \frac{V - 0}{R_a} = \frac{V}{R_a}$$
+
+$R_a$ is very small (a fraction of an ohm), so this current is many times the rated current.
+
+```example Starting current without a starter
+:::given
+220 V motor, $R_a = 0.5\ \Omega$, rated current 40 A.
+:::find
+Starting current, and the series resistance to limit it to 1.5 × rated.
+:::step Direct start
+$220/0.5 = 440$ A (11 times rated)
+:::step Allowed current
+$1.5\times40 = 60$ A
+:::step Total resistance needed
+$220/60 = 3.67\ \Omega$
+:::step External resistance
+$3.67 - 0.5 = 3.17\ \Omega$
+:::answer
+Without a starter 440 A would flow; about 3.2 Ω must be added at start.
+```
+
+Such a current would burn the armature, cause heavy sparking at the commutator, give a violent jerk to the load, and dip the supply voltage for others.
+
+```definition
+A **starter** is a variable resistance put **in series with the armature** at starting. It is cut out step by step as the motor speeds up and the back emf builds up. Its purpose: to **limit the starting current** to a safe value (about 1.5–2 times rated).
+```
+
+```remember
+During starting the **field must be at full strength** (field rheostat fully cut out). Full flux gives the most torque per ampere ($T = K\phi I_a$), so the motor gets going quickly with the least current; and a weak field would let the motor race.
+```
+
+### Kinds of starters
+
+```formula
+| Starter | For | Special feature |
+|---|---|---|
+| **Two-point** | series motors | **no-load release**: trips if the load (and so the current) disappears, protecting against runaway |
+| **Three-point** | shunt and compound motors | **hold-on (no-volt) coil in series with the shunt field**; it holds the handle in the RUN position; if supply fails or the field opens, the handle springs back to OFF |
+| **Four-point** | shunt motors whose speed is controlled by **weakening the field** | hold-on coil connected **directly across the supply** (through its own resistance), so it does not depend on field current |
+```
+
+Why a four-point starter: in a three-point starter, if you weaken the field a lot (to raise speed), the hold-on coil, being in the field circuit, gets too little current and releases the handle. The four-point starter removes this problem. Both have an **overload release** too.
 
 ## Speed control
 
-From $N \propto \dfrac{V - I_aR_a}{\phi}$ there are three handles:
+From topic 5:
+
+$$N \propto \frac{V - I_a(R_a + R_{ext})}{\phi}$$
+
+So there are three methods:
+
+### 1. Field (flux) control — for speeds above base speed
+
+Put a rheostat in series with the shunt field. More resistance → less field current → **less flux** → **higher speed**.
+
+- Gives speeds **above** base speed (base speed = speed at rated voltage and full field).
+- Cheap and efficient (field current is small, so little loss in the rheostat).
+- Since $V$ and $I_a$ stay at rated, power $VI_a$ is constant: a **constant-power** drive. Torque falls as speed rises.
+- Too weak a field → poor commutation and instability, so there is an upper limit (about 2–3 × base speed).
+
+### 2. Armature voltage control — for speeds below base speed
+
+Vary the voltage applied to the armature with the field kept full (Ward–Leonard set, or today a controlled rectifier or chopper).
+
+- Gives smooth control from zero up to base speed.
+- Flux and rated current fixed → torque $K\phi I_a$ constant: a **constant-torque** drive.
+- Efficient, smooth, wide range.
+
+### 3. Armature resistance (rheostatic) control — below base speed
+
+Add resistance in series with the armature.
+
+- Simple, but wasteful: the full armature current flows through the resistor and heats it.
+- Speed changes a lot with load (poor regulation).
 
 ```formula
-| Method | What changes | Speed range | Notes |
+| Method | Speed range | Regime | Efficiency |
 |---|---|---|---|
-| **Field (flux) control** | $\phi$ (rheostat in field) | **above** base speed | constant power region; more field resistance → less flux → **higher** speed |
-| **Armature voltage control** | $V$ (Ward-Leonard, converter) | **below** base speed | constant torque region; smooth, efficient |
-| **Armature resistance control** | $R$ in series with armature | below base speed | wasteful (heat), poor regulation |
+| Field control | **above** base | constant **power** | good |
+| Armature voltage control | **below** base | constant **torque** | good |
+| Armature resistance control | below base | constant torque | poor |
 ```
 
-```remember
-- Base speed = speed at rated voltage and rated field.
-- **Direction of rotation:** reverse the current in **either** the field **or** the armature. Reversing **both** (e.g. swapping the supply leads of a series or shunt motor) leaves the direction unchanged.
+```example Field weakening
+:::given
+Shunt motor at 1000 rpm; flux reduced by 20 %; armature current and drop neglected.
+:::find
+New speed.
+:::step $N \propto 1/\phi$
+$N_2 = 1000\times\dfrac{1}{0.8}$
+:::step Divide
+$1250$ rpm
+:::answer
+1250 rpm: weakening the field **raises** speed.
 ```
+
+## Reversing the direction of rotation
+
+The torque direction depends on the direction of the flux **and** of the armature current. So:
+
+```remember
+- Reverse the current in **either** the field **or** the armature (not both) → the motor reverses.
+- Simply swapping the two supply leads of a shunt or series motor reverses **both** → **no change** in direction.
+- For a series motor: reverse the series field connections (or the armature) only.
+- In practice the **armature** is reversed, because the field has high inductance (it reverses slowly and gives a high voltage when broken).
+```
+
+## What if the field opens while running?
+
+In a shunt motor the flux would drop to the small residual value. Since $N \propto 1/\phi$, the speed would rise dangerously, and the armature current would also rise heavily. This is why starters have a **no-volt / field-failure release**.
 
 ## Electric braking
 
+Braking means stopping (or slowing) the motor quickly by making it act as a **generator** that produces a torque opposing the rotation.
+
 ```formula
-| Method | How | Energy goes to | Remark |
+| Method | How it is done | Where the energy goes | Notes |
 |---|---|---|---|
-| **Regenerative** | motor runs faster than no-load speed (e.g. going downhill), $E_b > V$ | back to the supply | most efficient; cannot stop the motor |
-| **Dynamic (rheostatic)** | disconnect from supply, connect armature across a resistor, keep field excited | heat in the resistor | braking weakens as speed falls |
-| **Plugging (counter-current)** | reverse the **armature** supply connections | supply + resistor | fastest stop; very high current; switch off at zero speed or it reverses |
+| **Regenerative braking** | the load drives the motor **faster** than its no-load speed (e.g. a train going downhill, a crane lowering a load), so $E_b > V$ | **returned to the supply** | most efficient; holds speed down but cannot bring it to zero |
+| **Dynamic (rheostatic) braking** | armature **disconnected from the supply** and connected across a **resistance**; field kept excited | heat in the resistance | braking torque falls as speed falls |
+| **Plugging (counter-current braking)** | the **armature supply connections are reversed** while running | supply energy **and** kinetic energy both end up as heat | fastest stop; very high current (needs extra resistance); supply must be cut at zero speed, or the motor runs in reverse |
+```
+
+```remember
+- "Disconnect from source and short the armature through a resistance" = **dynamic** braking.
+- "Reverse the supply connections of a running motor" = **plugging**.
+- Plugging reverses the **armature** connections (the field is left alone).
+- In plugging the applied voltage and the back emf **add**: about $2V$ acts on the armature, so current is huge unless resistance is added.
+```
+
+## Quick revision
+
+```remember
+- Starter limits starting current ($E_b = 0$ at start). Field kept full during starting.
+- 2-point: series; 3-point: shunt (hold-on coil in field circuit); 4-point: shunt with field control (hold-on coil across supply).
+- Field control → above base speed, constant power. Armature voltage → below base, constant torque. Armature resistance → wasteful.
+- Weakening the field raises speed. Field open while running → dangerous overspeed.
+- Reverse field **or** armature, not both.
+- Regenerative (energy back to supply), dynamic (energy into resistor), plugging (reverse armature supply).
 ```
 
 ```watchout
-- "Disconnect and short through a resistance" = **dynamic** braking, not regenerative.
-- Plugging reverses the **armature** (the field has high inductance and reverses slowly).
-- Field control can only raise speed above base; to go below base use armature voltage.
+- More resistance in the **field** → **faster**; more resistance in the **armature** → **slower**.
+- Swapping the main supply leads does not reverse a DC shunt or series motor.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -9514,7 +10216,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-ideal-transformer');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9554,7 +10256,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'differential compound', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-5';
@@ -9730,7 +10432,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-armature-reaction';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9770,9 +10472,9 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'be a differentially compounded generator, but the interpole coil connections are to be reversed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-armature-reaction';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-8';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9812,7 +10514,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'is located on pole shoes to avoid the sparking at the brushes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-29';
@@ -9864,7 +10566,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-windings-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9908,9 +10610,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21 mWb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-windings-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-armature-reaction';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-69';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -9950,7 +10652,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6160', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-9';
@@ -10229,7 +10931,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-generators';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-70';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10269,9 +10971,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'any of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-generators';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-31';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10311,9 +11013,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'there is no residual magnetism', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10353,9 +11055,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the commutator segments', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-71';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10395,9 +11097,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Constant-speed operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-74';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10444,7 +11146,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high starting torque', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-29';
@@ -10493,7 +11195,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-36';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10533,9 +11235,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pulsating and unidirectional', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-windings-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-86';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10575,9 +11277,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'low current and low voltage rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-windings-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-generators';
   SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-63';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10617,9 +11319,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '260 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-53';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10659,9 +11361,9 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction-emf';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-armature-reaction';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-65';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -10701,7 +11403,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the speed of the machine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction-emf');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-30';
@@ -10760,5 +11462,9 @@ DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs W
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
 DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND t.slug IN ('transformers-emf-equation-213', 'transformers-impedance-referral-291', 'transformers-magnetizing-self-inductance-353');
 DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND t.slug IN ('transformers-emf-equation-213', 'transformers-impedance-referral-291', 'transformers-magnetizing-self-inductance-353') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM question_concept qc USING concept_section c WHERE qc.concept_section_id = c.id AND c.topic_id IN (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('em2-construction-emf'));
+DELETE FROM concept_section c WHERE c.topic_id IN (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('em2-construction-emf'));
+DELETE FROM syllabus_item_topic st WHERE st.topic_id IN (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('em2-construction-emf'));
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND t.slug IN ('em2-construction-emf') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM todo_item td WHERE td.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

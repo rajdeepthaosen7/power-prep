@@ -30,9 +30,14 @@ chapters:
 
     dir: 02-dc-machines
     topics:
-      - {slug: em2-construction-emf, name: "Construction, windings, emf and armature reaction (quick notes)", note: 01-construction-emf.md}
-      - {slug: em2-motor, name: "DC motor: back emf, torque, speed and types (quick notes)", note: 02-motor.md}
-      - {slug: em2-starting-control-braking, name: "Starting, speed control and braking (quick notes)", note: 03-starting-control-braking.md}
+      - {slug: em2-construction, name: "Working principle and construction", note: 01-principle-construction.md}
+      - {slug: em2-windings-emf, name: "Armature windings and the emf equation", note: 02-windings-emf.md}
+      - {slug: em2-armature-reaction, name: "Armature reaction, commutation, interpoles", note: 03-armature-reaction.md}
+      - {slug: em2-generators, name: "Excitation, build-up and generator characteristics", note: 04-generators.md}
+      - {slug: em2-motor, name: "DC motor: back emf, torque and speed equations", note: 05-motor-equations.md}
+      - {slug: em2-motor-types, name: "Shunt, series and compound motors", note: 06-motor-types.md}
+      - {slug: em2-starting-control-braking, name: "Starting, speed control, reversal and braking", note: 07-starting-control-braking.md}
+    drop_topics: [em2-construction-emf]
     name: DC machines
     sort: 2
     description: Construction, EMF and torque equations, armature reaction and commutation, generator and motor characteristics, starting, speed control, braking, losses and efficiency.

@@ -348,6 +348,17 @@ def main(subject):
                    "AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) "
                    "AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) "
                    "AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);")
+    # topics we wrote ourselves and later replaced (e.g. the crash quick-note topics): drop their notes, then the topic
+    drop = [s for ch in plan["chapters"] for s in ch.get("drop_topics", [])]
+    if drop:
+        lst = ", ".join(q(s) for s in drop)
+        sel = f"SELECT id FROM topic WHERE subject_id = {S} AND slug IN ({lst})"
+        out.append(f"DELETE FROM question_concept qc USING concept_section c WHERE qc.concept_section_id = c.id AND c.topic_id IN ({sel});")
+        out.append(f"DELETE FROM concept_section c WHERE c.topic_id IN ({sel});")
+        out.append(f"DELETE FROM syllabus_item_topic st WHERE st.topic_id IN ({sel});")
+        out.append(f"DELETE FROM topic t WHERE t.subject_id = {S} AND t.slug IN ({lst}) "
+                   "AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) "
+                   "AND NOT EXISTS (SELECT 1 FROM todo_item td WHERE td.topic_id = t.id);")
     # a topic with no questions and no notes is not shown in a chapter: a retired topic that cannot be deleted yet
     # (an attempt or a test still points at its questions, or it is named elsewhere) must not sit in the chapter's list
     out.append(f"UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = {S} AND t.chapter_id IS NOT NULL "

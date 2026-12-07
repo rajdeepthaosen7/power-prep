@@ -18,7 +18,7 @@ Read this file first in a new session; it is the progress file (saves quota).
   gets FULL Lakhmir Singh notes (same standard as CLAUDE.md "Writing concept notes"), with the quick-revision boxes kept
   inside. Round 1 chapters are rewritten first (Power Systems and Machines first); later rounds write full notes with the
   questions. Until a chapter is rewritten, its topics are named "(quick notes)".
-  Full rewrite progress (Round 1): PS6 line performance DONE 7 Dec (5 topics). Next: DC machines, then Control, Circuits,
+  Full rewrite progress (Round 1): PS6 line performance DONE 7 Dec (5 topics); DC machines DONE 7 Dec (7 topics). Next: Control, Circuits,
   Measurements, PE, Op-amps, Laplace, EMF. The Study page has a "Revision only"
   switch that shows just the definition / formula / remember / watch-out boxes.
 - **Concept notes (owner chose this, 5 Dec 2026):** every round also writes chapter notes in `<chapter>/notes/` covering

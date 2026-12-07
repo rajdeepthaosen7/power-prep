@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2007-16
-  topic: em2-motor
+  topic: em2-motor-types
   sources:
   - code: GATE-2007
     q: '16'
@@ -173,7 +173,7 @@
 
     **Also remember:** $N \propto E/\phi$.
 - key: gate-1995-1-11
-  topic: em2-construction-emf
+  topic: em2-armature-reaction
   sources:
   - code: GATE-1995
     q: '1.11'
@@ -204,7 +204,7 @@
 
     **Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
 - key: gate-2000-1-8
-  topic: em2-construction-emf
+  topic: em2-armature-reaction
   sources:
   - code: GATE-2000
     q: '1.8'
@@ -270,7 +270,7 @@
 
     **Also remember:** below base: constant torque region; above base: constant power region.
 - key: apgcl-2023-25
-  topic: em2-construction-emf
+  topic: em2-windings-emf
   sources:
   - code: APGCL-2023
     q: '25'
@@ -303,7 +303,7 @@
 
     **Asked before:** GATE EE 1996 (1 mark), same question.
 - key: apdcl-2023-69
-  topic: em2-construction-emf
+  topic: em2-armature-reaction
   sources:
   - code: APDCL-2023
     q: '69'
@@ -545,7 +545,7 @@
 
     **Also remember:** connecting a resistor across the armature is dynamic braking.
 - key: apdcl-2023-70
-  topic: em2-construction-emf
+  topic: em2-generators
   sources:
   - code: APDCL-2023
     q: '70'
@@ -576,7 +576,7 @@
 
     **Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
 - key: apgcl-2023-31
-  topic: em2-construction-emf
+  topic: em2-generators
   sources:
   - code: APGCL-2023
     q: '31'
@@ -607,7 +607,7 @@
 
     **Also remember:** field resistance must be below the critical resistance.
 - key: apgcl-2023-21
-  topic: em2-construction-emf
+  topic: em2-construction
   sources:
   - code: APGCL-2023
     q: '21'
@@ -638,7 +638,7 @@
 
     **Also remember:** $e = Blv$ per conductor.
 - key: apdcl-2023-71
-  topic: em2-motor
+  topic: em2-motor-types
   sources:
   - code: APDCL-2023
     q: '71'
@@ -669,7 +669,7 @@
 
     **Also remember:** today VFD-fed induction motors have replaced many DC drives.
 - key: apdcl-2023-74
-  topic: em2-motor
+  topic: em2-motor-types
   sources:
   - code: APDCL-2023
     q: '74'
@@ -747,7 +747,7 @@
 
     **Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
 - key: forest-2025-36
-  topic: em2-motor
+  topic: em2-motor-types
   sources:
   - code: FOREST-2025
     q: '36'
@@ -778,7 +778,7 @@
 
     **Also remember:** this is the universal motor (mixers, drills).
 - key: eiped-2024-86
-  topic: em2-construction-emf
+  topic: em2-windings-emf
   sources:
   - code: EIPED-2024
     q: '86'
@@ -809,7 +809,7 @@
 
     **Also remember:** lap windings need equaliser rings.
 - key: aephe-2024-63
-  topic: em2-construction-emf
+  topic: em2-generators
   sources:
   - code: AEPHE-2024
     q: '63'
@@ -840,7 +840,7 @@
 
     **Also remember:** a machine on fixed mains becomes a generator when $E > V$.
 - key: jephe-2025-53
-  topic: em2-motor
+  topic: em2-motor-types
   sources:
   - code: JEPHE-2025
     q: '53'
@@ -871,7 +871,7 @@
 
     **Also remember:** shunt motor speed regulation is about 5 to 10 %.
 - key: uto-2025-65
-  topic: em2-construction-emf
+  topic: em2-armature-reaction
   sources:
   - code: UTO-2025
     q: '65'
