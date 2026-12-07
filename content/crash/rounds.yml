@@ -334,3 +334,152 @@
     - gate-2007-15
     - gate-2008-16
     - gate-2004-24
+# Round 3 chapters: protection, circuit breakers, 3-phase transformers, induction motor + control, LTI convolution,
+# frequency response, instrument transformers, CRO + digital instruments, sequential circuits, diode rectifiers,
+# sinusoidal steady state, resonance, conductors-dielectrics-capacitance.
+- round: 3
+  name: Round 3
+  mocks:
+  - code: crash-r3-m1
+    title: 'Round 3: Mock 1'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - gate-2002-1-10
+    - aegcl-2023-25
+    - gate-2015-s1-33
+    - gate-2010-18
+    - apdcl-2023-39
+    - gate-1999-1-25
+    - gate-2014-s1-24
+    - gate-2004-19
+    - gate-2026-17
+    - uto-2025-54
+    - aegcl-2023-40
+    - jmapgcl-2023-98
+    - gate-2002-1-6
+    - gate-2004-28
+    - gate-2014-s1-21
+    - gate-2023-15
+    - jmapgcl-2023-87
+    - gate-2022-26
+    - gate-2014-s2-8
+    - gate-2025-20
+    - apgcl-2023-32
+    - jmaegcl-2023-96
+    - jmapgcl-2023-11
+    - jmapgcl-2023-68
+    - gate-2024-17
+    - gate-2021-18
+    - apdcl-2023-76
+    - gate-2020-17
+    - gate-2012-10
+    - gate-2017-1-3
+    - gate-2026-21
+    - gate-2022-24
+  - code: crash-r3-m2
+    title: 'Round 3: Mock 2'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - apgcl-2023-59
+    - aegcl-2023-19
+    - gate-2014-s1-20
+    - gate-2013-6
+    - gate-1999-1-9
+    - gate-2014-s1-14
+    - jmapgcl-2023-63
+    - gate-2017-1-6
+    - gate-2022-35
+    - gate-2009-4
+    - gate-2013-4
+    - gate-2022-28
+    - gate-2018-10
+    - gate-2004-15
+    - apdcl-2023-96
+    - gate-2014-s2-25
+    - gate-1997-1-22
+    - gate-2013-15
+    - gate-1999-1-7
+    - gate-2022-29
+    - apgcl-2023-93
+    - gate-2008-7
+    - aegcl-2023-20
+    - gate-2008-3
+    - gate-2022-13
+    - gate-2010-19
+    - aegcl-2023-36
+    - aephe-2024-77
+    - gate-2019-7
+    - aegcl-2023-21
+    - gate-2003-10
+    - apgcl-2023-28
+  - code: crash-r3-m3
+    title: 'Round 3: Mock 3'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - gate-2011-15
+    - jephe-2025-51
+    - gate-2022-32
+    - gate-2005-26
+    - aegcl-2023-17
+    - gate-2019-23
+    - jephe-2025-27
+    - gate-2021-21
+    - gate-2004-9
+    - gate-2020-11
+    - gate-2024-25
+    - forest-2025-26
+    - gate-2024-23
+    - jmapgcl-2023-34
+    - jmaegcl-2023-22
+    - gate-2019-20
+    - gate-2003-15
+    - gate-2001-1-2
+    - gate-2020-8
+    - gate-2021-20
+    - forest-2025-20
+    - gate-2021-22
+    - gate-1995-1-17
+    - gate-2020-15
+    - gate-2018-16
+    - gate-2008-19
+    - aegcl-2023-1
+    - gate-2013-5
+    - gate-2009-17
+    - gate-2024-15
+    - gate-2014-s2-13
+    - forest-2025-30
+  - code: crash-r3-m4
+    title: 'Round 3: Mock 4'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - jmaegcl-2023-14
+    - gate-2015-s2-19
+    - apgcl-2023-49
+    - gate-2012-6
+    - gate-2014-s1-11
+    - gate-2017-2-9
+    - aegcl-2023-4
+    - gate-2001-1-1
+    - forest-2025-24
+    - gate-2000-1-14
+    - gate-2022-17
+    - gate-2017-1-8
+    - gate-2002-1-4
+    - gate-2011-17
+    - gate-2022-27
+    - gate-2017-1-12
+    - gate-2021-7
+    - gate-2017-2-14
+    - gate-2006-14
+    - jephe-2025-43
+    - gate-2011-19
+    - gate-2011-8
+    - apgcl-2023-45
+    - gate-2017-1-22
+    - gate-2019-14
+    - gate-2020-24
+    - gate-2014-s3-18
+    - gate-2023-13
+    - gate-2013-21
+    - gate-2019-10
+    - gate-2023-16

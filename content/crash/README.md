@@ -36,7 +36,7 @@ Read this file first in a new session; it is the progress file (saves quota).
 |---|---|---|---|
 | 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026; notes (24 topics) done 5 Dec |
 | 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | 98 in 3 mocks (91 new + 7 GATE 2016 reused); full notes, 33 topics | Done 7 Dec 2026 |
-| 3 | PS protection & breakers, induction motor, LTI/convolution, frequency response, instrument transformers & CRO, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | | |
+| 3 | PS protection & breakers, 3-phase transformers, induction motor + control, LTI/convolution, frequency response, instrument transformers & CRO/digital, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | 127 in 4 mocks; full notes, 34 topics | Done 7 Dec 2026 |
 | 4 | PS stability & power flow, synchronous machines, sampling & Z-transform, compensators & state space, transducers, diodes & transistors, AC controllers & drives, AC power & 3-phase, (EMF done) | | |
 | 5+ | Remaining chapters, then full mixed papers | | |
 
@@ -51,3 +51,6 @@ Gap fill 7 Dec: 17 of these were rewritten as text (`r2_gaps.py`) and added to t
 S1-Q18, S2-Q7, 2015 S1-Q18, S2-Q28, 2017-1 Q16, Q24, 2020 Q22, 2022 Q11, Q19, Q31, 2023 Q23, Q29, 2024 Q14, 2025 Q29 (MSQ),
 Q34, 2026 Q19; GATE 2007 Q8, 2009 Q18 (text missing); APSC AEGCL Q67, APDCL Q5, Q13, Q20, APGCL Q19 (OCR unclear).
 Still skipped after the gap fill: GATE 2010 Q20, 2014 S1-Q16 (transformer symbols in options), 2017-1 Q16 (ambiguous), 2022 Q11 (two options fit), 2023 Q23, Q29, 2025 Q29 (MSQ), 2011 Q12, 2012 Q5, 2015 S2-Q24.
+
+Round 3 (7 Dec 2026): generators `r3_ps_em.py`, `r3_sig_ct.py`, `r3_me_ad.py`, `r3_rest.py` (lib `r3_lib.py`, writes questions-crash-3.yml).
+Skipped in Round 3 (figure needed or answer unclear): GATE 2010 Q15, 2011 Q23, 2012 Q20, 2013 Q3, 2014 S1-Q7, S1-Q9, S2-Q9, S3-Q12, S3-Q20, 2015 S1-Q30, S1-Q34, S2-Q35, 2017-2 Q12, 2023 Q20, Q27 (MSQ), Q31, 2025 Q23, 2026 Q29, Q34; GATE 2007 Q3, Q9, Q17, 2008 Q12, 2009 Q19; APSC AEGCL Q18, Q51, APGCL Q12, Q95, APDCL Q15.

@@ -25,6 +25,10 @@ chapters:
                            power-devices-switching-loss-295, power-devices-switching-transients-368]
 
   - slug: diode-rectifiers
+    dir: 02-diode-rectifiers
+    topics:
+      - {slug: pe2-single-phase, name: "Single-phase diode rectifiers", note: 01-single-phase-rectifiers.md}
+      - {slug: pe2-three-phase, name: "Three-phase diode rectifiers", note: 02-three-phase-rectifiers.md}
     name: Diode rectifiers
     sort: 2
     description: Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, diode circuit states.

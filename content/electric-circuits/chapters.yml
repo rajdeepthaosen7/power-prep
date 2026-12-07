@@ -75,6 +75,10 @@ chapters:
     legacy_topics: [transients-rc-ideal-elements-88, transients-rl-switching-dc-offset-315, state-equations-of-networks-190]
 
   - slug: sinusoidal-steady-state
+    dir: 06-sinusoidal-steady-state
+    topics:
+      - {slug: ec6-phasors, name: "Phasors and impedance", note: 01-phasors-impedance.md}
+      - {slug: ec6-power, name: "AC power and power factor", note: 02-ac-power.md}
     name: Sinusoidal steady state
     sort: 6
     description: Phasors, impedance and admittance, network functions, non-sinusoidal inputs.
@@ -83,6 +87,10 @@ chapters:
                     series-rlc-response-to-square-wave-harmonics-283]
 
   - slug: resonance
+    dir: 07-resonance
+    topics:
+      - {slug: ec7-series, name: "Series resonance", note: 01-series-resonance.md}
+      - {slug: ec7-parallel-q, name: "Parallel resonance, Q and bandwidth", note: 02-parallel-resonance.md}
     name: Resonance
     sort: 7
     description: Series and parallel resonance, Q-factor, bandwidth.

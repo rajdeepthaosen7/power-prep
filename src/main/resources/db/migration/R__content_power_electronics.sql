@@ -44,6 +44,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAPGCL-2023', 'STATE', 'JMAPGCL', 2023, 'APSC APGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Power semiconductor devices', 'power-devices', 1, 'What power electronics does; the ideal switch and switch quadrants; power diode and reverse recovery; the thyristor (SCR), its characteristics, turn-on, gate circuits, ratings and protection; commutation and turn-off time; power BJT, MOSFET, IGBT, GTO, TRIAC; conduction and switching losses; choosing a device.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Diode rectifiers', 'diode-rectifiers', 2, 'Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, diode circuit states.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -59,7 +60,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Turning a thyristor off: commutation', 'pe1-commutation', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC', 'pe1-transistors', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Chapter 1 at a glance', 'pe1-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Single-phase diode rectifiers', 'pe2-single-phase', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Three-phase diode rectifiers', 'pe2-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Phase control, half-wave converter, free-wheeling diode', 'pe3-half-wave', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Single-phase full and semi converters', 'pe3-single-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Three-phase converters', 'pe3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -559,6 +562,161 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - For the gate resistor, use the **lowest** supply voltage (worst case) so the gate always gets enough current.
 - The gate pulse must last until the anode current reaches the **latching** (not holding) current.
 - In a module with an anti-parallel diode, first find **which device carries the current** (its direction decides), then use that device''s $V_0$ and $r$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-single-phase'), 1, 'Single-phase diode rectifiers', '## What a rectifier does
+
+```definition
+**Rectifier:** converts AC to DC. A **diode** rectifier is **uncontrolled**: the diodes turn on by themselves whenever they are forward biased, so the output voltage cannot be adjusted (for a given input).
+```
+
+Notation: supply $v_s = V_m\sin\omega t$, $V_m = \sqrt2V_s$.
+
+## 1. Single-phase half-wave, resistive load
+
+The diode conducts only in the positive half cycle.
+
+```formula
+$$V_{dc} = \frac{V_m}{\pi} = 0.318V_m, \qquad V_{rms} = \frac{V_m}{2}$$
+PIV of the diode $= V_m$. Ripple frequency $= f$ (50 Hz).
+```
+
+## 2. Single-phase full-wave
+
+Two forms:
+- **Centre-tapped:** two diodes, transformer with a centre-tapped secondary. Each diode''s **PIV $= 2V_m$** (the off diode sees the whole secondary).
+- **Bridge:** four diodes, no centre tap. Each diode''s **PIV $= V_m$**.
+
+```formula
+With a resistive load:
+$$V_{dc} = \frac{2V_m}{\pi} = 0.637V_m = 0.9V_s, \qquad V_{rms} = \frac{V_m}{\sqrt2} = V_s$$
+Ripple frequency $= 2f$ (100 Hz).
+Form factor $= V_{rms}/V_{dc} = 1.11$; ripple factor $= \sqrt{FF^2 - 1} = 0.483$.
+```
+
+```example Power in a bridge rectifier load
+:::given
+Bridge rectifier, 200 V, 50 Hz supply, 50 Ω resistive load.
+:::find
+Load power.
+:::step Output rms equals input rms (full-wave)
+$V_{rms} = 200$ V
+:::step $P = V_{rms}^2/R = 200^2/50$
+$800$ W
+:::answer
+**800 W.** (Using $V_{dc}$ would give only the DC part of the power.)
+```
+
+```example PIV in a centre-tapped rectifier
+:::given
+Transformer 230 V / 50–0–50 V, two diodes.
+:::find
+PIV of each diode.
+:::step Peak of each half
+$50\sqrt2$ V
+:::step Off diode sees both halves
+$2\times50\sqrt2 = 100\sqrt2$ V
+:::answer
+**$100\sqrt2 = 141$ V.**
+```
+
+## Highly inductive load (constant current)
+
+If the load has a very large inductance, the load current is almost **constant** ($I_d$). The diodes simply steer this current, so the **AC source current is a square wave** of $\pm I_d$.
+
+```remember
+- Source current rms $= I_d$.
+- A square wave contains only **odd** harmonics: $I_n = \dfrac{4I_d}{n\pi\sqrt2}$ rms (fundamental $0.9I_d$, 3rd $= 1/3$ of fundamental, 5th $= 1/5$, …). So the dominant source frequencies are **50 Hz and 150 Hz**.
+- Displacement factor $= 1$ (fundamental in phase with voltage); distortion factor $= 0.9$ → input power factor $= 0.9$.
+- Output voltage is still $0.9V_s$ average.
+```
+
+```example Equivalent resistor
+:::given
+Bridge on 230 V, 50 Hz feeding a constant 10 A load.
+:::find
+Resistor that would draw the same rms source current.
+:::step Source current is a ±10 A square wave: rms
+$10$ A
+:::step With a resistor the source current is a sine with rms $230/R$; set $230/R = 10$
+$R = 23$ Ω
+:::answer
+**23 Ω.**
+```
+
+## Capacitor filter
+
+A capacitor across the load charges to the peak $V_m$ and discharges slowly between peaks. The diodes conduct only in short pulses near each peak (large, peaky current).
+
+```formula
+Peak-to-peak ripple (full-wave): $$\Delta V \approx \frac{I_{dc}}{2fC} = \frac{V_m}{2fRC}$$
+(half-wave: $f$ instead of $2f$). Average output $\approx V_m - \Delta V/2$.
+```
+
+## Freewheeling diode
+
+In a half-wave rectifier with an R–L load, a diode across the load (**freewheeling diode**) carries the inductor current when the supply reverses. It stops the output going negative, raises the average output voltage and makes the load current smoother.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-three-phase'), 1, 'Three-phase diode rectifiers', '## Three-phase half-wave (3-pulse) rectifier
+
+Three diodes, one per phase, with a common cathode. At any instant the diode on the **most positive** phase conducts; each conducts for 120°.
+
+```formula
+$V_{mp}$ = peak **phase** voltage, $V_{ml}$ = peak **line** voltage $= \sqrt3V_{mp}$.
+$$V_{dc} = \frac{3\sqrt3}{2\pi}V_{mp} = 0.827V_{mp}$$
+Ripple frequency $= 3f$ (150 Hz). PIV of each diode $= \sqrt3V_{mp} = V_{ml}$.
+```
+
+## Three-phase bridge (6-pulse) rectifier
+
+Six diodes. At any time, one diode of the top group (most positive phase) and one of the bottom group (most negative phase) conduct; the output is the **largest line voltage**. Each diode conducts for 120°; the output has six pulses per cycle.
+
+```formula
+$$V_{dc} = \frac{3V_{ml}}{\pi} = \frac{3\sqrt3V_{mp}}{\pi} = 1.35V_L$$
+($V_L$ = rms line voltage.)
+Ripple frequency $= 6f$ (300 Hz). PIV of each diode $= V_{ml}$.
+Output rms $\approx 1.352V_L$ — very close to $V_{dc}$: ripple factor only about 4 %.
+```
+
+```example DC output of a 3-phase bridge
+:::given
+3-phase bridge rectifier on a 415 V (line), 50 Hz supply, resistive load.
+:::find
+Average output voltage and ripple frequency.
+:::step $V_{dc} = 1.35V_L = 1.35\times415$
+$560$ V
+:::step Ripple frequency $= 6\times50$
+$300$ Hz
+:::answer
+**About 560 V DC with 300 Hz ripple.**
+```
+
+## Pulse number
+
+```remember
+| Rectifier | Pulse number $p$ | Ripple frequency | $V_{dc}$ |
+|---|---|---|---|
+| 1-ph half-wave | 1 | $f$ | $0.318V_m$ |
+| 1-ph full-wave (bridge or centre-tap) | 2 | $2f$ | $0.637V_m$ |
+| 3-ph half-wave | 3 | $3f$ | $0.827V_{mp}$ |
+| 3-ph bridge | 6 | $6f$ | $1.654V_{mp} = 1.35V_L$ |
+| 12-pulse (two bridges, Y and Δ fed) | 12 | $12f$ | — |
+The same pulse numbers apply to **controlled** (thyristor) converters: a 3-phase full converter is 6-pulse, so its ripple is **300 Hz** on 50 Hz.
+```
+
+## Source current harmonics
+
+With a highly inductive load, each line current of a 6-pulse bridge is a quasi-square wave (120° positive, 60° zero, 120° negative). It contains harmonics of order
+
+```formula
+$$n = 6k \pm 1 = 5, 7, 11, 13, \ldots$$
+No triplen (3rd, 9th) and no even harmonics. A 12-pulse rectifier removes the 5th and 7th as well ($n = 12k \pm 1$).
+Input power factor of a 6-pulse diode bridge (large L): $3/\pi = 0.955$.
+```
+
+```watchout
+- Use **line** voltage with the bridge formula ($1.35V_L$) and **phase** voltage with the half-wave formula ($0.827V_{mp}$). Mixing them is the most common error.
+- Diode rectifiers draw harmonic currents; large ones need filters or multi-pulse transformers.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe3-half-wave'), 1, 'Phase control, half-wave converter, free-wheeling diode', '## From diode rectifier to controlled rectifier
@@ -5295,6 +5453,216 @@ $20$ mJ
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+', '**Idea:** Full-wave rectified sine has the **same rms** as the AC input.
+
+**Steps:** $V_{rms} = 200$ V → $P = 200^2/50 = $ **800 W**.
+
+**Trap:** Using the average voltage ($0.9\times200 = 180$ V) gives 648 W.
+
+**Also remember:** a half-wave rectifier would give $V_m/2$ rms → half the power.
+', 'READY', 'NAT', 800, 800, 1, 'UNVERIFIED', 'gate-2022-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...'), stem_md = 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+', solution_md = '**Idea:** Full-wave rectified sine has the **same rms** as the AC input.
+
+**Steps:** $V_{rms} = 200$ V → $P = 200^2/50 = $ **800 W**.
+
+**Trap:** Using the average voltage ($0.9\times200 = 180$ V) gives 648 W.
+
+**Also remember:** a half-wave rectifier would give $V_m/2$ rms → half the power.
+', status = 'READY', answer_type = 'NAT', nat_min = 800, nat_max = 800, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '648', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '720', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+', '**Idea:** With a constant 10 A load, the source current is a ±10 A **square wave**: rms 10 A.
+
+**Steps:** With a resistor, source current is sinusoidal: rms $= 230/R$. Set $230/R = 10$ → **R = 23 Ω**.
+
+**Trap:** Matching **average** current instead of rms.
+
+**Also remember:** the square-wave source current has THD ≈ 48 %.
+', 'READY', 'NAT', 23, 23, 1, 'UNVERIFIED', 'gate-2014-s1-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...'), stem_md = 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+', solution_md = '**Idea:** With a constant 10 A load, the source current is a ±10 A **square wave**: rms 10 A.
+
+**Steps:** With a resistor, source current is sinusoidal: rms $= 230/R$. Set $230/R = 10$ → **R = 23 Ω**.
+
+**Trap:** Matching **average** current instead of rms.
+
+**Also remember:** the square-wave source current has THD ≈ 48 %.
+', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 23, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '11.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '20.7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+', '**Idea:** Very large L → constant load current → source current is a **square wave**.
+
+**Steps:** A square wave has only **odd** harmonics: 50 Hz (fundamental) then 150 Hz (3rd, one-third the size). **50 Hz, 150 Hz.**
+
+**Trap:** 100 Hz is the **output** ripple, not in the source current.
+
+**Also remember:** no DC in the AC source current of a bridge.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...'), stem_md = 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+', solution_md = '**Idea:** Very large L → constant load current → source current is a **square wave**.
+
+**Steps:** A square wave has only **odd** harmonics: 50 Hz (fundamental) then 150 Hz (3rd, one-third the size). **50 Hz, 150 Hz.**
+
+**Trap:** 100 Hz is the **output** ripple, not in the source current.
+
+**Also remember:** no DC in the AC source current of a bridge.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz, 0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz, 100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 Hz, 150 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150 Hz, 250 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
+', '**Idea:** In a centre-tapped rectifier, the off diode sees the **whole** secondary voltage.
+
+**Steps:** Each half: $50\sqrt2$ V peak. PIV $= 2V_m = $ **$100\sqrt2$ V**.
+
+**Trap:** $50\sqrt2$ is the PIV of a bridge rectifier diode.
+
+**Also remember:** that is why bridges are preferred at high voltage.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...'), stem_md = 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
+', solution_md = '**Idea:** In a centre-tapped rectifier, the off diode sees the **whole** secondary voltage.
+
+**Steps:** Each half: $50\sqrt2$ V peak. PIV $= 2V_m = $ **$100\sqrt2$ V**.
+
+**Trap:** $50\sqrt2$ is the PIV of a bridge rectifier diode.
+
+**Also remember:** that is why bridges are preferred at high voltage.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$100\sqrt2$ V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$50\sqrt2$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-87';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '88')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+', '**Idea:** Ripple frequency $= p\times f$, $p$ = pulse number.
+
+**Steps:** 3-phase full (bridge) converter is **6-pulse**: $6\times50 = $ **300 Hz**.
+
+**Trap:** 150 Hz is the 3-pulse (half-wave) converter.
+
+**Also remember:** higher pulse number → smaller, easier-to-filter ripple.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+', solution_md = '**Idea:** Ripple frequency $= p\times f$, $p$ = pulse number.
+
+**Steps:** 3-phase full (bridge) converter is **6-pulse**: $6\times50 = $ **300 Hz**.
+
+**Trap:** 150 Hz is the 3-pulse (half-wave) converter.
+
+**Also remember:** higher pulse number → smaller, easier-to-filter ripple.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe3-converters';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-13';

@@ -1,0 +1,224 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2015-s2-19
+  topic: ef2-dielectrics
+  sources:
+  - code: GATE-2015
+    q: S2-Q19
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y > 0$) are 2 and 5, respectively. Region 1 has uniform electric field $\vec E = 3\hat a_x + 4\hat a_y + 2\hat a_z$. The electric field in region 2 is
+  options:
+  - label: A
+    md: $3\hat a_x + 1.6\hat a_y + 2\hat a_z$
+    correct: true
+  - label: B
+    md: $1.2\hat a_x + 4\hat a_y + 2\hat a_z$
+  - label: C
+    md: $1.2\hat a_x + 4\hat a_y + 0.8\hat a_z$
+  - label: D
+    md: $3\hat a_x + 10\hat a_y + 0.8\hat a_z$
+  solution: |
+    **Idea:** Tangential $E$ is continuous; normal $D$ is continuous (no surface charge).
+
+    **Steps:** Normal is $y$. $E_x = 3$, $E_z = 2$ unchanged. $2\times4 = 5E_{y2}$ → $E_{y2} = 1.6$. **$3\hat a_x + 1.6\hat a_y + 2\hat a_z$**.
+
+    **Trap:** Scaling the tangential parts.
+
+    **Also remember:** the field bends **away** from the normal entering the higher-ε region.
+- key: gate-2014-s1-14
+  topic: ef2-dielectrics
+  sources:
+  - code: GATE-2014
+    q: S1-Q14
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The undesirable property of an electrical insulating material is
+  options:
+  - label: A
+    md: high dielectric strength
+  - label: B
+    md: high relative permittivity
+    correct: true
+  - label: C
+    md: high thermal conductivity
+  - label: D
+    md: high insulation resistivity
+  solution: |
+    **Idea:** An insulator should block current, withstand voltage and get rid of heat.
+
+    **Steps:** High permittivity raises **capacitance** and charging current, and dielectric loss. → **high relative permittivity** is undesirable (for cable/line insulation).
+
+    **Trap:** High thermal conductivity is good: it carries heat away.
+
+    **Also remember:** capacitor dielectrics are the exception — there high $\varepsilon_r$ is wanted.
+
+    **Asked before (APSC):** JM APGCL 2023 Q91 (moisture in insulation increases dielectric loss)
+- key: forest-2025-24
+  topic: ef2-dielectrics
+  sources:
+  - code: FOREST-2025
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is
+  options:
+  - label: A
+    md: $\omega CR$
+  - label: B
+    md: $\omega^2CR$
+  - label: C
+    md: $\dfrac{1}{\omega^2CR}$
+  - label: D
+    md: $\dfrac{1}{\omega CR}$
+    correct: true
+  solution: |
+    **Idea:** $\tan\delta = \dfrac{I_R}{I_C}$ for the parallel model.
+
+    **Steps:** $I_R = V/R$, $I_C = V\omega C$ → **$\tan\delta = \dfrac{1}{\omega CR}$**.
+
+    **Trap:** For the **series** model it is $\omega CR$.
+
+    **Also remember:** Schering bridge measures $\tan\delta$ of insulation.
+- key: gate-2018-10
+  topic: ef2-conductors
+  sources:
+  - code: GATE-2018
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take $\varepsilon_0 = 8.85\times10^{-12}$ F/m. The z component of the E field at (0, 0, 0.1) is closest to
+  options:
+  - label: A
+    md: −899.18 V/m
+  - label: B
+    md: 899.18 V/m
+  - label: C
+    md: −999.09 V/m
+    correct: true
+  - label: D
+    md: 999.09 V/m
+  solution: |
+    **Idea:** Method of images: replace the plane with −1 nC at (0, 0, −0.2).
+
+    **Steps:** $k = 1/4\pi\varepsilon_0 = 8.99\times10^9$. Real charge (0.1 m above the point) pushes down: $-k\times10^{-9}/0.01 = -899.2$. Image (0.3 m below) pulls down: $-k\times10^{-9}/0.09 = -99.9$. $E_z = $ **−999.09 V/m**.
+
+    **Trap:** Forgetting the image (−899.18).
+
+    **Also remember:** the image makes the plane's potential zero.
+- key: gate-2019-20
+  topic: ef2-capacitance
+  sources:
+  - code: GATE-2019
+    q: '20'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon_{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector running the full length) is replaced with another dielectric of relative permittivity $\varepsilon_{r2}$, the capacitance is doubled. The value of $\varepsilon_{r2}$ is
+  nat:
+    min: 10
+    max: 10
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '6'
+  - label: C
+    md: '8'
+  - label: D
+    md: '10'
+    correct: true
+  solution: |
+    **Idea:** Sectors side by side see the same voltage → capacitors in **parallel**.
+
+    **Steps:** $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$. Need $= 2\times\varepsilon_{r1} = 4$: $1.5 + \varepsilon_{r2}/4 = 4$ → **$\varepsilon_{r2} = 10$**.
+
+    **Trap:** Treating the sectors as series layers.
+
+    **Also remember:** layers (radial or along the field) → series; side-by-side → parallel.
+- key: gate-2014-s2-8
+  topic: ef2-capacitance
+  sources:
+  - code: GATE-2014
+    q: S2-Q8
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon_2$) of thickness $d/2$ placed symmetrically, with dielectric $\varepsilon_1$ filling the two outer layers of $d/4$ each. 10 V is applied across the plates. If the potential difference between one of the plates and the nearest surface of the dielectric interface is 2 V, then the ratio $\varepsilon_1 : \varepsilon_2$ is
+  options:
+  - label: A
+    md: '1 : 4'
+  - label: B
+    md: '2 : 3'
+  - label: C
+    md: '3 : 2'
+    correct: true
+  - label: D
+    md: '4 : 1'
+  solution: |
+    **Idea:** Normal $D$ is the same in every layer: $\varepsilon_1E_1 = \varepsilon_2E_2$.
+
+    **Steps:** Outer layers 2 V each → middle 6 V. $E_1 = \dfrac{2}{d/4} = \dfrac8d$, $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = $ **3 : 2**.
+
+    **Trap:** Inverting the ratio.
+
+    **Also remember:** the field is stronger in the lower-ε layer.
+- key: apgcl-2023-93
+  topic: ef2-capacitance
+  sources:
+  - code: APGCL-2023
+    q: '93'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
+  options:
+  - label: A
+    md: 8.85 pJ
+  - label: B
+    md: 44.25 nJ
+    correct: true
+  - label: C
+    md: 88.5 nJ
+  - label: D
+    md: 4.425 µJ
+  solution: |
+    **Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
+
+    **Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+
+    **Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
+
+    **Also remember:** energy density $= \frac12\varepsilon E^2$.

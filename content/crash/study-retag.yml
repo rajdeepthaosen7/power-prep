@@ -35,3 +35,15 @@ gate2016-s1-q49: em4-auto
 gate2016-s2-q44: em4-auto
 gate2016-s2-q13: ps15-basics
 gate2016-s2-q22: em6-single-phase
+gate2016-s1-q7: ct5-bode
+gate2016-s1-q30: ct5-bode
+gate2016-s1-q6: ct5-basics
+gate2016-s2-q18: ct5-basics
+gate2016-s1-q32: ct5-nyquist
+gate2016-s1-q36: ad3-flip-flops
+gate2016-s2-q19: pe2-single-phase
+gate2016-s1-q35: sg2-impulse-step
+gate2016-s2-q16: ef2-dielectrics
+gate2016-s1-q52: ec6-phasors
+gate2016-s2-q11: ec6-phasors
+gate2016-s1-q54: ec6-phasors

@@ -92,8 +92,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'Second-order RLC transients', 'ec5-second-order', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), 'Switching an AC source: the DC offset', 'ec5-sinusoidal', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'transients'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('transients-rc-ideal-elements-88', 'transients-rl-switching-dc-offset-315', 'state-equations-of-networks-190');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'sinusoidal-steady-state'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-phasor-circuits-impedance-35', 'network-functions-driving-point-impedance-258', 'transfer-function-of-rlc-network-239', 'constant-resistance-network-297', 'series-rlc-response-to-square-wave-harmonics-283');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('resonance-q-factor-337', 'q-factor-of-coils-246', 'ac-circuits-resonance-203', 'series-rlc-resonance-261', 'resonance-parallel-lc-impedance-vs-frequency-269');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'sinusoidal-steady-state'), 'Phasors and impedance', 'ec6-phasors', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'sinusoidal-steady-state'), 'AC power and power factor', 'ec6-power', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'sinusoidal-steady-state'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-phasor-circuits-impedance-35', 'network-functions-driving-point-impedance-258', 'transfer-function-of-rlc-network-239', 'constant-resistance-network-297', 'series-rlc-response-to-square-wave-harmonics-283');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), 'Series resonance', 'ec7-series', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), 'Parallel resonance, Q and bandwidth', 'ec7-parallel-q', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'resonance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('resonance-q-factor-337', 'q-factor-of-coils-246', 'ac-circuits-resonance-203', 'series-rlc-resonance-261', 'resonance-parallel-lc-impedance-vs-frequency-269');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ac-power'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('ac-power-p-q-pf-complex-power-34');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('inductors-in-series-parallel-coupled-coils-39', 'ideal-transformer-impedance-matching-279');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('two-port-parameters-37');
@@ -2800,6 +2804,321 @@ No offset at 45°; maximum offset at −45° (or 135°).
 ```watchout
 - $\phi$ is the circuit''s impedance angle; $\theta$ is the switching angle on the voltage wave.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors'), 1, 'Phasors and impedance', '## Sinusoids and their values
+
+```formula
+$v(t) = V_m\sin(\omega t + \theta)$, $\omega = 2\pi f$.
+- **RMS value:** $V = \dfrac{V_m}{\sqrt2} = 0.707V_m$
+- **Average (over a half cycle):** $V_{avg} = \dfrac{2V_m}{\pi} = 0.637V_m$
+- **Form factor** $= \dfrac{V_{rms}}{V_{avg}} = 1.11$; **peak (crest) factor** $= \dfrac{V_m}{V_{rms}} = 1.414$
+- $\dfrac{V_{avg}}{V_{rms}} = \dfrac{2\sqrt2}{\pi} = 0.9$
+```
+
+## Phasors
+
+```definition
+**Phasor:** a complex number that carries the **rms magnitude** and the **phase angle** of a sinusoid of known frequency: $v(t) = V_m\cos(\omega t + \theta) \ \leftrightarrow\ \mathbf V = \dfrac{V_m}{\sqrt2}\angle\theta$.
+Always write both quantities as the **same** function (both cosines or both sines) before comparing angles.
+```
+
+```formula
+Useful conversions: $\sin\theta = \cos(\theta - 90^\circ)$, $\cos\theta = \sin(\theta + 90^\circ)$.
+Rectangular ↔ polar: $a + jb = r\angle\phi$, $r = \sqrt{a^2 + b^2}$, $\phi = \tan^{-1}(b/a)$.
+```
+
+```example Writing a current phasor
+:::given
+$v = 100\sqrt2\cos(100\pi t)$ V (reference), $i = 10\sqrt2\sin(100\pi t + 45^\circ)$ A.
+:::find
+Current phasor.
+:::step Change sine to cosine: $\sin(\theta + 45^\circ) = \cos(\theta + 45^\circ - 90^\circ)$
+$\cos(\theta - 45^\circ)$
+:::step RMS magnitude $= 10\sqrt2/\sqrt2$
+$10$ A
+:::answer
+**$\mathbf I = 10\angle-45^\circ$ A** (current lags by 45°: an R–L load).
+```
+
+## Impedance
+
+```formula
+| Element | Impedance | Voltage vs current |
+|---|---|---|
+| R | $R$ | in phase |
+| L | $jX_L = j\omega L$ | V **leads** I by 90° |
+| C | $-jX_C = \dfrac{1}{j\omega C}$ | V **lags** I by 90° |
+Series: $Z = Z_1 + Z_2 + \ldots$; parallel: $\dfrac1Z = \dfrac1{Z_1} + \dfrac1{Z_2} + \ldots$ (admittance $Y = 1/Z = G + jB$).
+```
+
+```remember
+- $X_L \propto f$ (inductor: short at DC, open at very high $f$).
+- $X_C \propto \dfrac1f$ (capacitor: open at DC, short at very high $f$). Halving $f$ **doubles** $X_C$.
+- All DC circuit laws (KVL, KCL, Thevenin, superposition) work with phasors and impedances.
+```
+
+```example Total impedance from currents
+:::given
+$\mathbf V = 3 + j4$ V across two parallel impedances with currents $1 + j1$ A and $0.2 - j0.6$ A.
+:::find
+Total impedance.
+:::step Total current
+$\mathbf I = 1.2 + j0.4$ A
+:::step $Z = \mathbf V/\mathbf I$: multiply top and bottom by $1.2 - j0.4$
+$\dfrac{(3 + j4)(1.2 - j0.4)}{1.44 + 0.16}$
+:::step Numerator: $3.6 - j1.2 + j4.8 + 1.6$
+$5.2 + j3.6$
+:::step Divide by 1.6
+$3.25 + j2.25$ Ω
+:::answer
+**$Z = 3.25 + j2.25$ Ω.**
+```
+
+```example Capacitor loading a signal generator
+:::given
+Source with internal resistance 50 Ω at 1 kHz; open-circuit 10 V p-p; with a capacitor across it, 8 V p-p.
+:::find
+Capacitance.
+:::step Divider (phasor): $\dfrac{X_C}{\sqrt{50^2 + X_C^2}} = 0.8$; square both sides
+$X_C^2 = 0.64(2500 + X_C^2)$
+:::step $0.36X_C^2 = 1600$
+$X_C = 66.67$ Ω
+:::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\pi\times1000\times66.67}$
+$2.39\times10^{-6}$ F
+:::answer
+**C = 2.39 µF.**
+```
+
+```watchout
+Voltages across R and C (or L) do **not** add arithmetically: they are 90° apart. Use $V = \sqrt{V_R^2 + (V_L - V_C)^2}$ in a series circuit.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power'), 1, 'AC power and power factor', '## Power in AC circuits
+
+For $\mathbf V = V\angle\theta_v$ and $\mathbf I = I\angle\theta_i$ (rms), with $\phi = \theta_v - \theta_i$:
+
+```formula
+- **Active (real) power:** $P = VI\cos\phi$ (W) — the power actually used.
+- **Reactive power:** $Q = VI\sin\phi$ (VAR) — positive for inductive (lagging) loads.
+- **Apparent power:** $S = VI$ (VA).
+- **Complex power:** $\mathbf S = \mathbf V\mathbf I^* = P + jQ$
+- **Power triangle:** $S^2 = P^2 + Q^2$, power factor $\cos\phi = P/S$.
+```
+
+```example Current from P and Q
+:::given
+200 V rms source supplies 600 W and 800 VAR.
+:::find
+Current and power factor.
+:::step $S = \sqrt{600^2 + 800^2}$
+$1000$ VA
+:::step $I = S/V$
+$5$ A
+:::step $\cos\phi = P/S$
+$0.6$
+:::answer
+**5 A at power factor 0.6 (lagging, since Q > 0).**
+```
+
+```remember
+- Only resistors absorb $P$; inductors absorb $Q$ (+), capacitors supply $Q$ (−).
+- **Power factor correction:** add a shunt capacitor to supply part of the load''s reactive power. Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+- Low power factor → more current for the same power → more losses and bigger equipment.
+```
+
+## Three-phase power (balanced)
+
+```formula
+$$P = 3V_{ph}I_{ph}\cos\phi = \sqrt3V_LI_L\cos\phi$$
+$$Q = \sqrt3V_LI_L\sin\phi, \qquad S = \sqrt3V_LI_L$$
+$\phi$ is the angle between **phase** voltage and **phase** current (the load impedance angle).
+- Star: $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$. Delta: $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$.
+- Same three resistors: power in **delta = 3 ×** power in star (same supply).
+```
+
+## Maximum power transfer (AC)
+
+```formula
+Load gets maximum power when $Z_L = Z_{th}^*$ (conjugate match): $$P_{max} = \frac{|V_{th}|^2}{4R_{th}}$$
+If only a resistive load is allowed: $R_L = |Z_{th}|$.
+```
+
+## Lamps in series
+
+```example 40 W and 60 W bulbs in series
+:::given
+Two bulbs rated 40 W and 60 W (same rated voltage $V$) connected in series across $V$.
+:::find
+Which is brighter, and the total power.
+:::step Resistances $R = V^2/P$
+$R_{40} = \dfrac{V^2}{40}$, $R_{60} = \dfrac{V^2}{60}$ → $R_{40}$ is larger
+:::step Same current in series: power $I^2R$ is larger in the larger $R$
+40 W bulb brighter
+:::step Total power $= \dfrac{V^2}{R_{40} + R_{60}} = \dfrac{1}{1/40 + 1/60}$ W
+$24$ W
+:::answer
+**The 40 W bulb glows brighter; together they take only 24 W.**
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec7-series'), 1, 'Series resonance', '## Series RLC circuit
+
+```formula
+$$Z = R + j\left(\omega L - \frac{1}{\omega C}\right), \qquad |Z| = \sqrt{R^2 + (X_L - X_C)^2}$$
+```
+
+As frequency rises, $X_L$ rises and $X_C$ falls. At one frequency they are equal.
+
+```definition
+**Series resonance:** the condition $X_L = X_C$. Then the reactances cancel, and
+$$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+```
+
+```remember
+At series resonance:
+- Impedance is **minimum** and purely resistive: $Z = R$.
+- Current is **maximum**: $I_0 = V/R$, and in phase with $V$ → **power factor = 1**.
+- $V_L$ and $V_C$ are equal in size and opposite in phase (they cancel), but each can be **much larger** than the supply voltage: $V_L = V_C = QV$. They are 90° out of phase with the supply.
+- Below $f_0$ the circuit is capacitive; above $f_0$ it is inductive.
+```
+
+## Quality factor
+
+```formula
+$$Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR} = \frac{1}{R}\sqrt{\frac{L}{C}}$$
+$Q$ is also the **voltage magnification** at resonance: $V_L = V_C = QV$.
+```
+
+## Bandwidth and half-power frequencies
+
+The current falls to $I_0/\sqrt2$ (power to half) at two frequencies $f_1$ and $f_2$.
+
+```formula
+$$BW = f_2 - f_1 = \frac{R}{2\pi L}\ \text{(Hz)} = \frac{f_0}{Q}, \qquad \omega_2 - \omega_1 = \frac RL$$
+$$f_0 = \sqrt{f_1f_2}$$ (geometric mean; for high Q, $f_0 \approx \frac{f_1 + f_2}{2}$)
+```
+
+```example Voltage across L at resonance
+:::given
+Series RLC, 10 V supply, resonance at 100 Hz, 3-dB bandwidth 5 Hz.
+:::find
+Voltage across L at resonance.
+:::step $Q = f_0/BW = 100/5$
+$20$
+:::step $V_L = QV = 20\times10$
+$200$ V
+:::answer
+**200 V** — twenty times the supply.
+```
+
+```example Resonant frequency and Q
+:::given
+$R = 10$ Ω, $L = 0.1$ H, $C = 10$ µF.
+:::find
+$f_0$, $Q$, bandwidth.
+:::step $\sqrt{LC} = \sqrt{0.1\times10\times10^{-6}}$
+$10^{-3}$ s
+:::step $\omega_0 = 1/\sqrt{LC}$
+$1000$ rad/s → $f_0 = 159$ Hz
+:::step $Q = \omega_0L/R = 1000\times0.1/10$
+$10$
+:::step $BW = f_0/Q$
+$15.9$ Hz
+:::answer
+**$f_0 = 159$ Hz, $Q = 10$, BW = 15.9 Hz.**
+```
+
+## Combining Q of lossy parts
+
+Each part''s loss adds to the total loss, so the reciprocals of Q add:
+
+```formula
+$$\frac{1}{Q} = \frac{1}{Q_L} + \frac{1}{Q_C}$$
+```
+
+```example Inductor and capacitor with finite Q
+:::given
+Inductor Q = 60 in series with a capacitor Q = 240.
+:::find
+Overall Q.
+:::step $\dfrac1Q = \dfrac1{60} + \dfrac1{240}$
+$\dfrac{4 + 1}{240} = \dfrac{5}{240}$
+:::step Invert
+$48$
+:::answer
+**Q = 48.**
+```
+
+```watchout
+Series resonance in power systems (e.g. a series capacitor with line inductance) can create dangerous over-voltages across components even though the supply voltage is normal.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec7-parallel-q'), 1, 'Parallel resonance, Q and bandwidth', '## Ideal parallel LC (tank) circuit
+
+```formula
+Admittance: $$Y = \frac{1}{R} + j\left(\omega C - \frac{1}{\omega L}\right)$$
+Resonance when $\omega C = \dfrac{1}{\omega L}$: $$\omega_0 = \frac{1}{\sqrt{LC}}$$
+```
+
+```remember
+At parallel resonance (ideal):
+- **Admittance minimum** → **impedance maximum** (infinite for pure L ∥ C).
+- **Line current minimum** (zero for pure L ∥ C), in phase with voltage, pf = 1.
+- A large current circulates between L and C: $I_L = I_C = Q\,I_{line}$ (**current magnification**). That is why it is called a **tank** circuit.
+- **Below** $f_0$: the inductor''s current dominates → network is **inductive**. **Above** $f_0$: capacitive.
+- Pure L ∥ C impedance: $Z = \dfrac{j\omega L}{1 - \omega^2LC}$ — rises from 0 at DC to ∞ at $\omega_0$ (inductive), then comes back from $-j\infty$ towards 0 (capacitive).
+```
+
+## Practical tank circuit (coil with resistance R in parallel with C)
+
+```formula
+$$\omega_0 = \sqrt{\frac{1}{LC} - \frac{R^2}{L^2}}$$
+Impedance at resonance (dynamic impedance): $$Z_D = \frac{L}{CR}$$
+```
+
+```example Dynamic impedance
+:::given
+Coil $L = 0.25$ mH with $R = 10$ Ω, in parallel with $C = 100$ pF.
+:::find
+Resonant frequency and dynamic impedance.
+:::step $\dfrac{1}{LC} = \dfrac{1}{0.25\times10^{-3}\times100\times10^{-12}}$
+$4\times10^{13}$
+:::step $\dfrac{R^2}{L^2} = \dfrac{100}{6.25\times10^{-8}}$
+$1.6\times10^{9}$ (negligible)
+:::step $\omega_0 \approx \sqrt{4\times10^{13}}$
+$6.32\times10^6$ rad/s → $f_0 = 1.007$ MHz
+:::step $Z_D = \dfrac{L}{CR} = \dfrac{0.25\times10^{-3}}{100\times10^{-12}\times10}$
+$250$ kΩ
+:::answer
+**$f_0 \approx 1$ MHz, $Z_D = 250$ kΩ.**
+```
+
+## Q and bandwidth (parallel)
+
+```formula
+$$Q = \frac{f_0}{BW}, \qquad Q = \omega_0CR_p = \frac{R_p}{\omega_0L}$$ ($R_p$ = parallel resistance)
+```
+
+```example Q from bandwidth
+:::given
+Network resonant at 150 kHz with bandwidth 600 Hz.
+:::find
+Q.
+:::step $Q = f_0/BW = 150000/600$
+$250$
+:::answer
+**Q = 250.**
+```
+
+## Series versus parallel resonance
+
+| | Series | Parallel |
+|---|---|---|
+| Impedance at $f_0$ | minimum ($R$) | maximum ($L/CR$) |
+| Current at $f_0$ | maximum | minimum |
+| Magnification | voltage ($QV$) | current ($QI$) |
+| Below $f_0$ | capacitive | inductive |
+| Above $f_0$ | inductive | capacitive |
+| Called | acceptor circuit | rejector circuit |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -15340,6 +15659,557 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the...', 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the voltage as the reference phasor, the phasor representation of the current in amperes is
+', '**Idea:** Write both as cosines; phasors use **rms** values.
+
+**Steps:** $\sin(\theta + \pi/4) = \cos(\theta + \pi/4 - \pi/2) = \cos(\theta - \pi/4)$. RMS $= 10$. **$10\angle-\pi/4$** A.
+
+**Trap:** Forgetting the −90° between sine and cosine gives $+\pi/4$.
+
+**Also remember:** current lags voltage by 45° → R–L load.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the...'), stem_md = 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the voltage as the reference phasor, the phasor representation of the current in amperes is
+', solution_md = '**Idea:** Write both as cosines; phasors use **rms** values.
+
+**Steps:** $\sin(\theta + \pi/4) = \cos(\theta + \pi/4 - \pi/2) = \cos(\theta - \pi/4)$. RMS $= 10$. **$10\angle-\pi/4$** A.
+
+**Trap:** Forgetting the −90° between sine and cosine gives $+\pi/4$.
+
+**Also remember:** current lags voltage by 45° → R–L load.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$10\sqrt2\angle-\pi/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$10\angle-\pi/4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10\angle+\pi/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$10\sqrt2\angle+\pi/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A,...', 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A, then the total impedance of the circuit is
+', '**Idea:** $Z = V/I_{total}$.
+
+**Steps:** $I = 1.2 + j0.4$. $Z = \dfrac{(3 + j4)(1.2 - j0.4)}{1.2^2 + 0.4^2} = \dfrac{5.2 + j3.6}{1.6} = $ **$3.25 + j2.25$ Ω**.
+
+**Trap:** Adding impedances instead of currents.
+
+**Also remember:** multiply by the conjugate to divide complex numbers.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A,...'), stem_md = 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A, then the total impedance of the circuit is
+', solution_md = '**Idea:** $Z = V/I_{total}$.
+
+**Steps:** $I = 1.2 + j0.4$. $Z = \dfrac{(3 + j4)(1.2 - j0.4)}{1.2^2 + 0.4^2} = \dfrac{5.2 + j3.6}{1.6} = $ **$3.25 + j2.25$ Ω**.
+
+**Trap:** Adding impedances instead of currents.
+
+**Also remember:** multiply by the conjugate to divide complex numbers.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '39', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3.2 + j4.5$ Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$3.25 + j2.25$ Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2.25 + j3.5$ Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A signal generator having a source resistance of 50 Ω is set to generate a 1 kHz sinewave. Open circuit terminal voltage is 10 V peak-to-peak. Connecting a...', 'A signal generator having a source resistance of 50 Ω is set to generate a 1 kHz sinewave. Open circuit terminal voltage is 10 V peak-to-peak. Connecting a capacitor across the terminals reduces the voltage to 8 V peak-to-peak. The value of this capacitor is ______ µF. (Round off to 2 decimal places.)
+', '**Idea:** Voltage divider of 50 Ω and $X_C$, with phasor (not simple) addition.
+
+**Steps:** $\dfrac{X_C}{\sqrt{50^2 + X_C^2}} = 0.8$ → $0.36X_C^2 = 0.64\times2500$ → $X_C = 66.67$ Ω. $C = \dfrac{1}{2\pi\times1000\times66.67} = $ **2.39 µF**.
+
+**Trap:** Ordinary divider $X_C/(50 + X_C) = 0.8$ gives 200 Ω (wrong: R and C are 90° apart).
+
+**Also remember:** $|R + jX| = \sqrt{R^2 + X^2}$.
+', 'READY', 'NAT', 2.37, 2.41, 1, 'UNVERIFIED', 'gate-2021-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal generator having a source resistance of 50 Ω is set to generate a 1 kHz sinewave. Open circuit terminal voltage is 10 V peak-to-peak. Connecting a...'), stem_md = 'A signal generator having a source resistance of 50 Ω is set to generate a 1 kHz sinewave. Open circuit terminal voltage is 10 V peak-to-peak. Connecting a capacitor across the terminals reduces the voltage to 8 V peak-to-peak. The value of this capacitor is ______ µF. (Round off to 2 decimal places.)
+', solution_md = '**Idea:** Voltage divider of 50 Ω and $X_C$, with phasor (not simple) addition.
+
+**Steps:** $\dfrac{X_C}{\sqrt{50^2 + X_C^2}} = 0.8$ → $0.36X_C^2 = 0.64\times2500$ → $X_C = 66.67$ Ω. $C = \dfrac{1}{2\pi\times1000\times66.67} = $ **2.39 µF**.
+
+**Trap:** Ordinary divider $X_C/(50 + X_C) = 0.8$ gives 200 Ω (wrong: R and C are 90° apart).
+
+**Also remember:** $|R + jX| = \sqrt{R^2 + X^2}$.
+', status = 'READY', answer_type = 'NAT', nat_min = 2.37, nat_max = 2.41, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.59', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.39', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.77', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The reactance offered by a capacitor to alternating current of 50 Hz is 5 Ω. If frequency is decreased to 25 Hz, the reactance becomes', 'The reactance offered by a capacitor to alternating current of 50 Hz is 5 Ω. If frequency is decreased to 25 Hz, the reactance becomes
+', '**Idea:** $X_C = \dfrac{1}{2\pi fC}$ — inversely proportional to $f$.
+
+**Steps:** Half the frequency → double the reactance: **10 Ω**.
+
+**Trap:** Inductive reactance would halve (2.5 Ω).
+
+**Also remember:** at DC ($f = 0$) a capacitor is an open circuit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The reactance offered by a capacitor to alternating current of 50 Hz is 5 Ω. If frequency is decreased to 25 Hz, the reactance becomes'), stem_md = 'The reactance offered by a capacitor to alternating current of 50 Hz is 5 Ω. If frequency is decreased to 25 Hz, the reactance becomes
+', solution_md = '**Idea:** $X_C = \dfrac{1}{2\pi fC}$ — inversely proportional to $f$.
+
+**Steps:** Half the frequency → double the reactance: **10 Ω**.
+
+**Trap:** Inductive reactance would halve (2.5 Ω).
+
+**Also remember:** at DC ($f = 0$) a capacitor is an open circuit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The correct expression for electrical power in a balanced 3-phase system is', 'The correct expression for electrical power in a balanced 3-phase system is
+', '**Idea:** $P = 3V_{ph}I_{ph}\cos\phi$, and for star or delta this equals $\sqrt3V_LI_L\cos\phi$.
+
+**Steps:** **$\sqrt3V_LI_L\cos\phi$** ($\phi$ = angle between **phase** voltage and **phase** current).
+
+**Trap:** $\sqrt3V_LI_L$ is apparent power (VA).
+
+**Also remember:** reactive power $Q = \sqrt3V_LI_L\sin\phi$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The correct expression for electrical power in a balanced 3-phase system is'), stem_md = 'The correct expression for electrical power in a balanced 3-phase system is
+', solution_md = '**Idea:** $P = 3V_{ph}I_{ph}\cos\phi$, and for star or delta this equals $\sqrt3V_LI_L\cos\phi$.
+
+**Steps:** **$\sqrt3V_LI_L\cos\phi$** ($\phi$ = angle between **phase** voltage and **phase** current).
+
+**Trap:** $\sqrt3V_LI_L$ is apparent power (VA).
+
+**Also remember:** reactive power $Q = \sqrt3V_LI_L\sin\phi$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3V_LI_L$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sqrt3V_LI_L\cos\phi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$3V_LI_L\cos\phi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3V_LI_L$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2'), ('AEPHE-2024', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then', 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
+', '**Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
+
+**Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
+
+**Trap:** In parallel the 60 W bulb would be brighter.
+
+**Also remember:** $R_{40} = 1.5R_{60}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then'), stem_md = 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
+', solution_md = '**Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
+
+**Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
+
+**Trap:** In parallel the 60 W bulb would be brighter.
+
+**Also remember:** $R_{40} = 1.5R_{60}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '7', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the bulbs together consume 100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the bulbs together consume 50 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the 60 W bulb glows brighter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the 40 W bulb glows brighter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is', 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is
+', '**Idea:** $S = \sqrt{P^2 + Q^2}$ and $S = VI$.
+
+**Steps:** $S = \sqrt{600^2 + 800^2} = 1000$ VA → $I = 1000/200 = $ **5 A** (pf $= 0.6$).
+
+**Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
+
+**Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is'), stem_md = 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is
+', solution_md = '**Idea:** $S = \sqrt{P^2 + Q^2}$ and $S = VI$.
+
+**Steps:** $S = \sqrt{600^2 + 800^2} = 1000$ VA → $I = 1000/200 = $ **5 A** (pf $= 0.6$).
+
+**Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
+
+**Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is', 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
+', '**Idea:** $V_{avg} = \dfrac{2V_m}{\pi}$, $V_{rms} = \dfrac{V_m}{\sqrt2}$.
+
+**Steps:** $\dfrac{2V_m/\pi}{V_m/\sqrt2} = $ **$\dfrac{2\sqrt2}{\pi} = 0.9$**.
+
+**Trap:** (B) is the form factor (rms/average = 1.11).
+
+**Also remember:** crest (peak) factor $= \sqrt2 = 1.414$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is'), stem_md = 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
+', solution_md = '**Idea:** $V_{avg} = \dfrac{2V_m}{\pi}$, $V_{rms} = \dfrac{V_m}{\sqrt2}$.
+
+**Steps:** $\dfrac{2V_m/\pi}{V_m/\sqrt2} = $ **$\dfrac{2\sqrt2}{\pi} = 0.9$**.
+
+**Trap:** (B) is the form factor (rms/average = 1.11).
+
+**Also remember:** crest (peak) factor $= \sqrt2 = 1.414$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{2\sqrt2}{\pi}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{\pi}{2\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{2}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statements is correct regarding a resonant R-L-C series circuit?', 'Which of the following statements is correct regarding a resonant R-L-C series circuit?
+', '**Idea:** At series resonance $X_L = X_C$, so they cancel.
+
+**Steps:** $Z = R$ (**minimum**) → current **maximum**, pf = 1. **(B)**.
+
+**Trap:** $\omega_0 = 1/\sqrt{LC}$, not $\sqrt{LC}$.
+
+**Also remember:** parallel resonance is the opposite: impedance maximum, current minimum.
+
+**Asked before (APSC):** JE PHE 2025 Q48 (power factor of a series RLC circuit at resonance: unity)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is correct regarding a resonant R-L-C series circuit?'), stem_md = 'Which of the following statements is correct regarding a resonant R-L-C series circuit?
+', solution_md = '**Idea:** At series resonance $X_L = X_C$, so they cancel.
+
+**Steps:** $Z = R$ (**minimum**) → current **maximum**, pf = 1. **(B)**.
+
+**Trap:** $\omega_0 = 1/\sqrt{LC}$, not $\sqrt{LC}$.
+
+**Also remember:** parallel resonance is the opposite: impedance maximum, current minimum.
+
+**Asked before (APSC):** JE PHE 2025 Q48 (power factor of a series RLC circuit at resonance: unity)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Resonant frequency is $\omega = \sqrt{LC}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Impedance of the circuit is minimum and equal to the resistance R under resonance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Current is minimum in the circuit under resonance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Power factor of the circuit is zero under resonance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A series R-L-C circuit when excited by a 10 V sinusoidal voltage source of variable frequency, exhibits resonance at 100 Hz and has a 3 dB bandwidth of 5...', 'A series R-L-C circuit when excited by a 10 V sinusoidal voltage source of variable frequency, exhibits resonance at 100 Hz and has a 3 dB bandwidth of 5 Hz. The voltage across the inductor L at resonance is
+', '**Idea:** $Q = f_0/BW$, and at resonance $V_L = V_C = QV$.
+
+**Steps:** $Q = 100/5 = 20$ → $V_L = 20\times10 = $ **200 V**.
+
+**Trap:** Thinking no element can exceed the source voltage.
+
+**Also remember:** this voltage magnification is why series resonance is dangerous in power circuits.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A series R-L-C circuit when excited by a 10 V sinusoidal voltage source of variable frequency, exhibits resonance at 100 Hz and has a 3 dB bandwidth of 5...'), stem_md = 'A series R-L-C circuit when excited by a 10 V sinusoidal voltage source of variable frequency, exhibits resonance at 100 Hz and has a 3 dB bandwidth of 5 Hz. The voltage across the inductor L at resonance is
+', solution_md = '**Idea:** $Q = f_0/BW$, and at resonance $V_L = V_C = QV$.
+
+**Steps:** $Q = 100/5 = 20$ → $V_L = 20\times10 = $ **200 V**.
+
+**Trap:** Thinking no element can exceed the source voltage.
+
+**Also remember:** this voltage magnification is why series resonance is dangerous in power circuits.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$10\sqrt2$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10/\sqrt2$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a series RLC circuit at resonance, the magnitude of the voltage developed across the capacitor', 'In a series RLC circuit at resonance, the magnitude of the voltage developed across the capacitor
+', '**Idea:** At resonance the current is in phase with the input voltage.
+
+**Steps:** $V_C = I/(j\omega C)$ lags the current by 90° and has magnitude $QV$ → **can exceed the input, 90° out of phase** **(C)**.
+
+**Trap:** (D): only $V_R$ is in phase with the input.
+
+**Also remember:** $V_L$ and $V_C$ are equal and opposite, so they cancel.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a series RLC circuit at resonance, the magnitude of the voltage developed across the capacitor'), stem_md = 'In a series RLC circuit at resonance, the magnitude of the voltage developed across the capacitor
+', solution_md = '**Idea:** At resonance the current is in phase with the input voltage.
+
+**Steps:** $V_C = I/(j\omega C)$ lags the current by 90° and has magnitude $QV$ → **can exceed the input, 90° out of phase** **(C)**.
+
+**Trap:** (D): only $V_R$ is in phase with the input.
+
+**Also remember:** $V_L$ and $V_C$ are equal and opposite, so they cancel.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'is always zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'can never be greater than the input voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'can be greater than the input voltage, however, it is 90° out of phase with the input voltage', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'can be greater than the input voltage, and is in phase with the input voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-parallel-q';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A network has a resonant frequency of 150 kHz and a bandwidth of 600 Hz. The Q-factor of the network is (round off to nearest integer).', 'A network has a resonant frequency of 150 kHz and a bandwidth of 600 Hz. The Q-factor of the network is ______ (round off to nearest integer).
+', '**Idea:** $Q = \dfrac{f_0}{BW}$.
+
+**Steps:** $150000/600 = $ **250**.
+
+**Trap:** Using kHz and Hz mixed up.
+
+**Also remember:** high Q → narrow bandwidth → sharp selectivity.
+', 'READY', 'NAT', 250, 250, 1, 'UNVERIFIED', 'gate-2022-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A network has a resonant frequency of 150 kHz and a bandwidth of 600 Hz. The Q-factor of the network is (round off to nearest integer).'), stem_md = 'A network has a resonant frequency of 150 kHz and a bandwidth of 600 Hz. The Q-factor of the network is ______ (round off to nearest integer).
+', solution_md = '**Idea:** $Q = \dfrac{f_0}{BW}$.
+
+**Steps:** $150000/600 = $ **250**.
+
+**Trap:** Using kHz and Hz mixed up.
+
+**Also remember:** high Q → narrow bandwidth → sharp selectivity.
+', status = 'READY', answer_type = 'NAT', nat_min = 250, nat_max = 250, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '150', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '250', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '600', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-parallel-q');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-parallel-q';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An inductor having a Q-factor of 60 is connected in series with a capacitor having a Q-factor of 240. The overall Q-factor of the circuit is (round off to...', 'An inductor having a Q-factor of 60 is connected in series with a capacitor having a Q-factor of 240. The overall Q-factor of the circuit is ______ (round off to nearest integer).
+', '**Idea:** Losses add, so $\dfrac1Q$ values add (like resistors in parallel).
+
+**Steps:** $\dfrac1Q = \dfrac1{60} + \dfrac1{240} = \dfrac{5}{240}$ → **Q = 48**.
+
+**Trap:** Adding Q values (300) or averaging (150).
+
+**Also remember:** the overall Q is always below the smaller one.
+', 'READY', 'NAT', 48, 48, 1, 'UNVERIFIED', 'gate-2022-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An inductor having a Q-factor of 60 is connected in series with a capacitor having a Q-factor of 240. The overall Q-factor of the circuit is (round off to...'), stem_md = 'An inductor having a Q-factor of 60 is connected in series with a capacitor having a Q-factor of 240. The overall Q-factor of the circuit is ______ (round off to nearest integer).
+', solution_md = '**Idea:** Losses add, so $\dfrac1Q$ values add (like resistors in parallel).
+
+**Steps:** $\dfrac1Q = \dfrac1{60} + \dfrac1{240} = \dfrac{5}{240}$ → **Q = 48**.
+
+**Trap:** Adding Q values (300) or averaging (150).
+
+**Also remember:** the overall Q is always below the smaller one.
+', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '48', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-parallel-q');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 110, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq');

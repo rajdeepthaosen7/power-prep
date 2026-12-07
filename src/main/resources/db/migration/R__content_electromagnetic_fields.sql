@@ -7,12 +7,14 @@ DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE', 'AEGCL', 2023, 'APSC AEGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2018', 'ESE', 'ESE', 2018, 'UPSC ESE Prelims 2018, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2020', 'ESE', 'ESE', 2020, 'UPSC ESE Prelims 2020, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2021', 'ESE', 'ESE', 2021, 'UPSC ESE Prelims 2021, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2022', 'ESE', 'ESE', 2022, 'UPSC ESE Prelims 2022, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
@@ -33,6 +35,8 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
@@ -51,7 +55,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Electric flux and Gauss''s law', 'ef1-gauss', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Electric potential', 'ef1-potential', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Chapter 1 at a glance', 'ef1-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Conductors, images and Laplace''s equation', 'ef2-conductors', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Dielectrics and boundary conditions', 'ef2-dielectrics', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Capacitance and stored energy', 'ef2-capacitance', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic field of currents: Biot-Savart law', 'ef3-biot-savart', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Ampere''s circuital law', 'ef3-biot-ampere', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic flux, div B and boundary conditions', 'ef3-b-field-boundaries', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -599,6 +606,224 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Dense field lines = strong field.
 - $V_{PQ} = V_P - V_Q$: watch the sign.
 - Field inside a charged **insulating** sphere is not zero; inside a **conductor** it is.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', '## Current and current density
+
+```formula
+$$I = \int_S\vec J\cdot d\vec S, \qquad \vec J = \sigma\vec E\ \ \text{(point form of Ohm''s law)}$$
+$\sigma$ = conductivity (S/m). For a uniform bar: $R = \dfrac{\ell}{\sigma A}$.
+**Continuity equation** (charge is conserved): $$\nabla\cdot\vec J = -\frac{\partial\rho_v}{\partial t}$$
+```
+
+## Conductors in electrostatic equilibrium
+
+```remember
+In a perfect conductor in electrostatics:
+- $\vec E = 0$ **inside**.
+- Charge density inside is zero; any excess charge sits on the **surface**.
+- The conductor is an **equipotential** body.
+- Just outside, $\vec E$ is **normal** to the surface: $E_n = \dfrac{\rho_s}{\varepsilon}$, $E_t = 0$.
+- Free charge placed inside a good conductor spreads to the surface in about the **relaxation time** $\tau = \varepsilon/\sigma$ (about $10^{-19}$ s for copper).
+```
+
+## Method of images
+
+A charge near a large **grounded conducting plane** produces the same field (in the region above the plane) as the charge plus an **image charge** of opposite sign, placed at the mirror point below the plane. The plane is then exactly at zero potential.
+
+```formula
+Charge $+Q$ at height $h$ above a grounded plane $z = 0$ → image $-Q$ at $z = -h$.
+The image is used only to find the field **above** the plane; below the plane (inside the conductor) $E = 0$.
+```
+
+```example Field between a charge and a ground plane
+:::given
+$+1$ nC at (0, 0, 0.2) m above the grounded plane $z = 0$; $\varepsilon_0 = 8.85\times10^{-12}$ F/m.
+:::find
+$E_z$ at (0, 0, 0.1).
+:::step Constant $k = 1/4\pi\varepsilon_0$
+$8.99\times10^9$
+:::step From the real charge (0.1 m above the point, pushing down): $-kQ/0.1^2$
+$-899.2$ V/m
+:::step Image $-1$ nC at $z = -0.2$ (0.3 m below, pulling down): $-kQ/0.3^2$
+$-99.9$ V/m
+:::step Add
+$-999.1$ V/m
+:::answer
+**$E_z \approx -999.09$ V/m** (pointing towards the plane).
+```
+
+```remember
+- A line charge parallel to a ground plane → image line charge of opposite sign.
+- A charge between two planes at 90° → three images.
+- Images are why a transmission line''s capacitance to earth is calculated with an image conductor below ground.
+```
+
+## Poisson''s and Laplace''s equations
+
+```formula
+$$\nabla^2V = -\frac{\rho_v}{\varepsilon}\ \ \text{(Poisson)}, \qquad \nabla^2V = 0\ \ \text{(Laplace, charge-free region)}$$
+Solving Laplace''s equation with the boundary voltages gives $V$ everywhere; $\vec E = -\nabla V$.
+**Uniqueness theorem:** a solution that satisfies Laplace''s equation and the boundary conditions is the only one.
+```
+
+```example Parallel plates by Laplace
+:::given
+Plates at $x = 0$ ($V = 0$) and $x = d$ ($V = V_0$), no charge between.
+:::find
+$V(x)$ and $E$.
+:::step $\dfrac{d^2V}{dx^2} = 0$ → integrate twice
+$V = Ax + B$
+:::step $V(0) = 0$ → $B = 0$; $V(d) = V_0$ → $A = V_0/d$
+$V = \dfrac{V_0x}{d}$
+:::step $E = -dV/dx$
+$-\dfrac{V_0}{d}\hat a_x$
+:::answer
+**$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics'), 1, 'Dielectrics and boundary conditions', '## Dielectrics and polarisation
+
+A **dielectric** (insulator) has no free charges, but its molecules form tiny **dipoles** when placed in an electric field. This alignment is **polarisation** $\vec P$ (dipole moment per unit volume). It reduces the field inside the material.
+
+```formula
+$$\vec D = \varepsilon_0\vec E + \vec P = \varepsilon_0\varepsilon_r\vec E = \varepsilon\vec E$$
+$\vec P = \varepsilon_0\chi_e\vec E$, $\varepsilon_r = 1 + \chi_e$ ($\chi_e$ = electric susceptibility).
+**Gauss''s law** uses only free charge: $\nabla\cdot\vec D = \rho_v$.
+```
+
+```definition
+- **Dielectric strength:** the largest field a material can stand without breaking down (air ≈ 3 MV/m).
+- **Dielectric loss / loss tangent $\tan\delta$:** a real dielectric has a small conduction current in phase with the voltage. For the parallel model (C ∥ R): $\tan\delta = \dfrac{I_R}{I_C} = \dfrac{1}{\omega CR}$. Series model: $\tan\delta = \omega CR_s$.
+```
+
+## Good insulating materials
+
+```remember
+**Wanted:** high dielectric strength, high insulation resistivity, high thermal conductivity (to carry heat away), low dielectric loss, mechanical strength, not absorbing moisture.
+**Not wanted:** high **relative permittivity** (raises capacitance and charging current) for cable and line insulation; moisture (it **increases dielectric loss** and lowers resistivity and strength).
+(For a **capacitor** dielectric, high $\varepsilon_r$ is of course wanted.)
+```
+
+## Boundary conditions between two dielectrics
+
+```formula
+At a boundary with no free surface charge:
+$$E_{1t} = E_{2t}\ \ \text{(tangential E continuous)}$$
+$$D_{1n} = D_{2n} \Rightarrow \varepsilon_1E_{1n} = \varepsilon_2E_{2n}\ \ \text{(normal D continuous)}$$
+Refraction of field lines: $$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}$$ ($\theta$ measured from the normal)
+With free surface charge $\rho_s$: $D_{1n} - D_{2n} = \rho_s$.
+```
+
+```example Field across a dielectric boundary
+:::given
+Boundary $y = 0$; region 1 ($y < 0$): $\varepsilon_r = 2$, $\vec E_1 = 3\hat a_x + 4\hat a_y + 2\hat a_z$; region 2 ($y > 0$): $\varepsilon_r = 5$.
+:::find
+$\vec E_2$.
+:::step Normal is $y$: tangential parts ($x$, $z$) unchanged
+$E_{2x} = 3$, $E_{2z} = 2$
+:::step Normal D continuous: $2\times4 = 5E_{2y}$
+$E_{2y} = 1.6$
+:::answer
+**$\vec E_2 = 3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
+```
+
+```watchout
+- The **normal** component of $E$ jumps (it is $D_n$ that is continuous); the **tangential** component of $D$ jumps (it is $E_t$ that is continuous).
+- Conductor–dielectric boundary: $E_t = 0$, $D_n = \rho_s$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance'), 1, 'Capacitance and stored energy', '## Capacitance
+
+```definition
+**Capacitance** of two conductors carrying $+Q$ and $-Q$ with potential difference $V$:
+$$C = \frac{Q}{V}$$
+It depends only on the geometry and the dielectric, not on $Q$ or $V$.
+**Method:** assume $Q$ → find $\vec E$ (Gauss) → find $V = -\int\vec E\cdot d\vec l$ → $C = Q/V$.
+```
+
+## Standard capacitors
+
+```formula
+| Geometry | Capacitance |
+|---|---|
+| Parallel plates (area $A$, gap $d$) | $C = \dfrac{\varepsilon A}{d}$ |
+| Coaxial cable (radii $a < b$, length $L$) | $C = \dfrac{2\pi\varepsilon L}{\ln(b/a)}$ |
+| Concentric spheres ($a < b$) | $C = \dfrac{4\pi\varepsilon ab}{b - a}$ |
+| Isolated sphere (radius $a$) | $C = 4\pi\varepsilon a$ |
+| Two-wire line (radius $a$, spacing $d \gg a$), per metre | $C = \dfrac{\pi\varepsilon}{\ln(d/a)}$ |
+```
+
+## Energy stored
+
+```formula
+$$W = \frac12CV^2 = \frac12QV = \frac{Q^2}{2C}$$
+Energy density in the field: $w = \frac12\varepsilon E^2 = \frac12\vec D\cdot\vec E$ (J/m³).
+```
+
+```example Energy in a small capacitor
+:::given
+Plate area 100 mm², spacing 0.1 mm, air ($\varepsilon_0 = 8.85\times10^{-12}$ F/m), 100 V.
+:::find
+Stored energy.
+:::step Convert units
+$A = 10^{-4}$ m², $d = 10^{-4}$ m
+:::step $C = \varepsilon_0A/d$
+$8.85\times10^{-12}$ F
+:::step $W = \frac12CV^2 = \frac12\times8.85\times10^{-12}\times100^2$
+$4.425\times10^{-8}$ J
+:::answer
+**44.25 nJ.**
+```
+
+## Capacitors with more than one dielectric
+
+```remember
+- Dielectric layers **stacked across the gap** (the field passes through one after the other): **series** capacitors. $D$ is the same in all layers, so $E$ is larger in the layer with smaller $\varepsilon$.
+- Dielectrics **side by side** (each touching both plates): **parallel** capacitors; same $V$ and same $E$ in each.
+```
+
+```example Layered capacitor
+:::given
+Gap $d$: outer layers $\varepsilon_1$ (thickness $d/4$ each), middle slab $\varepsilon_2$ (thickness $d/2$). 10 V applied; 2 V across each outer layer.
+:::find
+$\varepsilon_1 : \varepsilon_2$.
+:::step Voltage across the middle slab
+$10 - 2 - 2 = 6$ V
+:::step Fields: $E_1 = 2/(d/4)$, $E_2 = 6/(d/2)$
+$E_1 = 8/d$, $E_2 = 12/d$
+:::step Same $D$: $\varepsilon_1E_1 = \varepsilon_2E_2$ → $\varepsilon_1/\varepsilon_2 = E_2/E_1$
+$12/8 = 1.5$
+:::answer
+**$\varepsilon_1 : \varepsilon_2 = 3 : 2$.**
+```
+
+```example Coaxial capacitor with a sector replaced
+:::given
+Coaxial capacitor with $\varepsilon_{r1} = 2$; a quarter (90° sector, full length) is replaced by $\varepsilon_{r2}$; capacitance doubles.
+:::find
+$\varepsilon_{r2}$.
+:::step Sectors are in parallel: $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$
+$1.5 + \varepsilon_{r2}/4$
+:::step Must equal twice the original ($2\times2$)
+$1.5 + \varepsilon_{r2}/4 = 4$
+:::step Solve
+$\varepsilon_{r2} = 10$
+:::answer
+**$\varepsilon_{r2} = 10$.**
+```
+
+```example Half the gap filled
+:::given
+Air capacitor $C_0$ (gap $d$); half the **gap thickness** is filled with a dielectric of relative permittivity $\varepsilon_r$.
+:::find
+New capacitance.
+:::step Two layers in series: $C_a = \dfrac{\varepsilon_0A}{d/2} = 2C_0$, $C_b = \dfrac{\varepsilon_r\varepsilon_0A}{d/2} = 2\varepsilon_rC_0$
+series
+:::step $C = \dfrac{C_aC_b}{C_a + C_b} = \dfrac{4\varepsilon_rC_0^2}{2C_0(1 + \varepsilon_r)}$
+$\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
+:::answer
+**$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## Currents make magnetic fields
@@ -5381,6 +5606,304 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-potential');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y 0$) are 2...', 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y > 0$) are 2 and 5, respectively. Region 1 has uniform electric field $\vec E = 3\hat a_x + 4\hat a_y + 2\hat a_z$. The electric field in region 2 is
+', '**Idea:** Tangential $E$ is continuous; normal $D$ is continuous (no surface charge).
+
+**Steps:** Normal is $y$. $E_x = 3$, $E_z = 2$ unchanged. $2\times4 = 5E_{y2}$ → $E_{y2} = 1.6$. **$3\hat a_x + 1.6\hat a_y + 2\hat a_z$**.
+
+**Trap:** Scaling the tangential parts.
+
+**Also remember:** the field bends **away** from the normal entering the higher-ε region.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y 0$) are 2...'), stem_md = 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y > 0$) are 2 and 5, respectively. Region 1 has uniform electric field $\vec E = 3\hat a_x + 4\hat a_y + 2\hat a_z$. The electric field in region 2 is
+', solution_md = '**Idea:** Tangential $E$ is continuous; normal $D$ is continuous (no surface charge).
+
+**Steps:** Normal is $y$. $E_x = 3$, $E_z = 2$ unchanged. $2\times4 = 5E_{y2}$ → $E_{y2} = 1.6$. **$3\hat a_x + 1.6\hat a_y + 2\hat a_z$**.
+
+**Trap:** Scaling the tangential parts.
+
+**Also remember:** the field bends **away** from the normal entering the higher-ε region.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3\hat a_x + 1.6\hat a_y + 2\hat a_z$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1.2\hat a_x + 4\hat a_y + 2\hat a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1.2\hat a_x + 4\hat a_y + 0.8\hat a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3\hat a_x + 10\hat a_y + 0.8\hat a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-dielectrics');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The undesirable property of an electrical insulating material is', 'The undesirable property of an electrical insulating material is
+', '**Idea:** An insulator should block current, withstand voltage and get rid of heat.
+
+**Steps:** High permittivity raises **capacitance** and charging current, and dielectric loss. → **high relative permittivity** is undesirable (for cable/line insulation).
+
+**Trap:** High thermal conductivity is good: it carries heat away.
+
+**Also remember:** capacitor dielectrics are the exception — there high $\varepsilon_r$ is wanted.
+
+**Asked before (APSC):** JM APGCL 2023 Q91 (moisture in insulation increases dielectric loss)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The undesirable property of an electrical insulating material is'), stem_md = 'The undesirable property of an electrical insulating material is
+', solution_md = '**Idea:** An insulator should block current, withstand voltage and get rid of heat.
+
+**Steps:** High permittivity raises **capacitance** and charging current, and dielectric loss. → **high relative permittivity** is undesirable (for cable/line insulation).
+
+**Trap:** High thermal conductivity is good: it carries heat away.
+
+**Also remember:** capacitor dielectrics are the exception — there high $\varepsilon_r$ is wanted.
+
+**Asked before (APSC):** JM APGCL 2023 Q91 (moisture in insulation increases dielectric loss)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high dielectric strength', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'high relative permittivity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high thermal conductivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high insulation resistivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-dielectrics');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is', 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is
+', '**Idea:** $\tan\delta = \dfrac{I_R}{I_C}$ for the parallel model.
+
+**Steps:** $I_R = V/R$, $I_C = V\omega C$ → **$\tan\delta = \dfrac{1}{\omega CR}$**.
+
+**Trap:** For the **series** model it is $\omega CR$.
+
+**Also remember:** Schering bridge measures $\tan\delta$ of insulation.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is'), stem_md = 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is
+', solution_md = '**Idea:** $\tan\delta = \dfrac{I_R}{I_C}$ for the parallel model.
+
+**Steps:** $I_R = V/R$, $I_C = V\omega C$ → **$\tan\delta = \dfrac{1}{\omega CR}$**.
+
+**Trap:** For the **series** model it is $\omega CR$.
+
+**Also remember:** Schering bridge measures $\tan\delta$ of insulation.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\omega CR$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\omega^2CR$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\omega^2CR}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\omega CR}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-dielectrics');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-conductors';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take...', 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take $\varepsilon_0 = 8.85\times10^{-12}$ F/m. The z component of the E field at (0, 0, 0.1) is closest to
+', '**Idea:** Method of images: replace the plane with −1 nC at (0, 0, −0.2).
+
+**Steps:** $k = 1/4\pi\varepsilon_0 = 8.99\times10^9$. Real charge (0.1 m above the point) pushes down: $-k\times10^{-9}/0.01 = -899.2$. Image (0.3 m below) pulls down: $-k\times10^{-9}/0.09 = -99.9$. $E_z = $ **−999.09 V/m**.
+
+**Trap:** Forgetting the image (−899.18).
+
+**Also remember:** the image makes the plane''s potential zero.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take...'), stem_md = 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take $\varepsilon_0 = 8.85\times10^{-12}$ F/m. The z component of the E field at (0, 0, 0.1) is closest to
+', solution_md = '**Idea:** Method of images: replace the plane with −1 nC at (0, 0, −0.2).
+
+**Steps:** $k = 1/4\pi\varepsilon_0 = 8.99\times10^9$. Real charge (0.1 m above the point) pushes down: $-k\times10^{-9}/0.01 = -899.2$. Image (0.3 m below) pulls down: $-k\times10^{-9}/0.09 = -99.9$. $E_z = $ **−999.09 V/m**.
+
+**Trap:** Forgetting the image (−899.18).
+
+**Also remember:** the image makes the plane''s potential zero.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−899.18 V/m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '899.18 V/m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−999.09 V/m', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '999.09 V/m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-conductors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector...', 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon_{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector running the full length) is replaced with another dielectric of relative permittivity $\varepsilon_{r2}$, the capacitance is doubled. The value of $\varepsilon_{r2}$ is
+', '**Idea:** Sectors side by side see the same voltage → capacitors in **parallel**.
+
+**Steps:** $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$. Need $= 2\times\varepsilon_{r1} = 4$: $1.5 + \varepsilon_{r2}/4 = 4$ → **$\varepsilon_{r2} = 10$**.
+
+**Trap:** Treating the sectors as series layers.
+
+**Also remember:** layers (radial or along the field) → series; side-by-side → parallel.
+', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2019-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector...'), stem_md = 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon_{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector running the full length) is replaced with another dielectric of relative permittivity $\varepsilon_{r2}$, the capacitance is doubled. The value of $\varepsilon_{r2}$ is
+', solution_md = '**Idea:** Sectors side by side see the same voltage → capacitors in **parallel**.
+
+**Steps:** $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$. Need $= 2\times\varepsilon_{r1} = 4$: $1.5 + \varepsilon_{r2}/4 = 4$ → **$\varepsilon_{r2} = 10$**.
+
+**Trap:** Treating the sectors as series layers.
+
+**Also remember:** layers (radial or along the field) → series; side-by-side → parallel.
+', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon2$) of thickness $d/2$ placed symmetrically, with dielectric...', 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon_2$) of thickness $d/2$ placed symmetrically, with dielectric $\varepsilon_1$ filling the two outer layers of $d/4$ each. 10 V is applied across the plates. If the potential difference between one of the plates and the nearest surface of the dielectric interface is 2 V, then the ratio $\varepsilon_1 : \varepsilon_2$ is
+', '**Idea:** Normal $D$ is the same in every layer: $\varepsilon_1E_1 = \varepsilon_2E_2$.
+
+**Steps:** Outer layers 2 V each → middle 6 V. $E_1 = \dfrac{2}{d/4} = \dfrac8d$, $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = $ **3 : 2**.
+
+**Trap:** Inverting the ratio.
+
+**Also remember:** the field is stronger in the lower-ε layer.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon2$) of thickness $d/2$ placed symmetrically, with dielectric...'), stem_md = 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon_2$) of thickness $d/2$ placed symmetrically, with dielectric $\varepsilon_1$ filling the two outer layers of $d/4$ each. 10 V is applied across the plates. If the potential difference between one of the plates and the nearest surface of the dielectric interface is 2 V, then the ratio $\varepsilon_1 : \varepsilon_2$ is
+', solution_md = '**Idea:** Normal $D$ is the same in every layer: $\varepsilon_1E_1 = \varepsilon_2E_2$.
+
+**Steps:** Outer layers 2 V each → middle 6 V. $E_1 = \dfrac{2}{d/4} = \dfrac8d$, $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = $ **3 : 2**.
+
+**Trap:** Inverting the ratio.
+
+**Also remember:** the field is stronger in the lower-ε layer.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 : 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 : 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3 : 2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4 : 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-93';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '93')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
+', '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
+
+**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+
+**Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
+
+**Also remember:** energy density $= \frac12\varepsilon E^2$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-93', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...'), stem_md = 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
+', solution_md = '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
+
+**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+
+**Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
+
+**Also remember:** energy density $= \frac12\varepsilon E^2$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '93', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8.85 pJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '44.25 nJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '88.5 nJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.425 µJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-10';

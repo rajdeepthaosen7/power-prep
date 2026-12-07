@@ -1,0 +1,165 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: jmaegcl-2023-14
+  topic: ec7-series
+  sources:
+  - code: JMAEGCL-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is correct regarding a resonant R-L-C series circuit?
+  options:
+  - label: A
+    md: Resonant frequency is $\omega = \sqrt{LC}$
+  - label: B
+    md: Impedance of the circuit is minimum and equal to the resistance R under resonance
+    correct: true
+  - label: C
+    md: Current is minimum in the circuit under resonance
+  - label: D
+    md: Power factor of the circuit is zero under resonance
+  solution: |
+    **Idea:** At series resonance $X_L = X_C$, so they cancel.
+
+    **Steps:** $Z = R$ (**minimum**) → current **maximum**, pf = 1. **(B)**.
+
+    **Trap:** $\omega_0 = 1/\sqrt{LC}$, not $\sqrt{LC}$.
+
+    **Also remember:** parallel resonance is the opposite: impedance maximum, current minimum.
+
+    **Asked before (APSC):** JE PHE 2025 Q48 (power factor of a series RLC circuit at resonance: unity)
+- key: gate-1999-1-9
+  topic: ec7-series
+  sources:
+  - code: GATE-1999
+    q: '1.9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A series R-L-C circuit when excited by a 10 V sinusoidal voltage source of variable frequency, exhibits resonance at 100 Hz and has a 3 dB bandwidth of 5 Hz. The voltage across the inductor L at resonance is
+  options:
+  - label: A
+    md: 10 V
+  - label: B
+    md: $10\sqrt2$ V
+  - label: C
+    md: $10/\sqrt2$ V
+  - label: D
+    md: 200 V
+    correct: true
+  solution: |
+    **Idea:** $Q = f_0/BW$, and at resonance $V_L = V_C = QV$.
+
+    **Steps:** $Q = 100/5 = 20$ → $V_L = 20\times10 = $ **200 V**.
+
+    **Trap:** Thinking no element can exceed the source voltage.
+
+    **Also remember:** this voltage magnification is why series resonance is dangerous in power circuits.
+- key: gate-2001-1-1
+  topic: ec7-series
+  sources:
+  - code: GATE-2001
+    q: '1.1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a series RLC circuit at resonance, the magnitude of the voltage developed across the capacitor
+  options:
+  - label: A
+    md: is always zero
+  - label: B
+    md: can never be greater than the input voltage
+  - label: C
+    md: can be greater than the input voltage, however, it is 90° out of phase with the input voltage
+    correct: true
+  - label: D
+    md: can be greater than the input voltage, and is in phase with the input voltage
+  solution: |
+    **Idea:** At resonance the current is in phase with the input voltage.
+
+    **Steps:** $V_C = I/(j\omega C)$ lags the current by 90° and has magnitude $QV$ → **can exceed the input, 90° out of phase** **(C)**.
+
+    **Trap:** (D): only $V_R$ is in phase with the input.
+
+    **Also remember:** $V_L$ and $V_C$ are equal and opposite, so they cancel.
+- key: gate-2022-28
+  topic: ec7-parallel-q
+  sources:
+  - code: GATE-2022
+    q: '28'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A network has a resonant frequency of 150 kHz and a bandwidth of 600 Hz. The Q-factor of the network is ______ (round off to nearest integer).
+  nat:
+    min: 250
+    max: 250
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '150'
+  - label: C
+    md: '250'
+    correct: true
+  - label: D
+    md: '600'
+  solution: |
+    **Idea:** $Q = \dfrac{f_0}{BW}$.
+
+    **Steps:** $150000/600 = $ **250**.
+
+    **Trap:** Using kHz and Hz mixed up.
+
+    **Also remember:** high Q → narrow bandwidth → sharp selectivity.
+- key: gate-2022-27
+  topic: ec7-parallel-q
+  sources:
+  - code: GATE-2022
+    q: '27'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An inductor having a Q-factor of 60 is connected in series with a capacitor having a Q-factor of 240. The overall Q-factor of the circuit is ______ (round off to nearest integer).
+  nat:
+    min: 48
+    max: 48
+  options:
+  - label: A
+    md: '48'
+    correct: true
+  - label: B
+    md: '60'
+  - label: C
+    md: '150'
+  - label: D
+    md: '300'
+  solution: |
+    **Idea:** Losses add, so $\dfrac1Q$ values add (like resistors in parallel).
+
+    **Steps:** $\dfrac1Q = \dfrac1{60} + \dfrac1{240} = \dfrac{5}{240}$ → **Q = 48**.
+
+    **Trap:** Adding Q values (300) or averaging (150).
+
+    **Also remember:** the overall Q is always below the smaller one.

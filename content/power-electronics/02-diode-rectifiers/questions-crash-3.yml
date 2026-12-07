@@ -1,0 +1,163 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2022-32
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2022
+    q: '32'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+  nat:
+    min: 800
+    max: 800
+  options:
+  - label: A
+    md: '400'
+  - label: B
+    md: '648'
+  - label: C
+    md: '720'
+  - label: D
+    md: '800'
+    correct: true
+  solution: |
+    **Idea:** Full-wave rectified sine has the **same rms** as the AC input.
+
+    **Steps:** $V_{rms} = 200$ V → $P = 200^2/50 = $ **800 W**.
+
+    **Trap:** Using the average voltage ($0.9\times200 = 180$ V) gives 648 W.
+
+    **Also remember:** a half-wave rectifier would give $V_m/2$ rms → half the power.
+- key: gate-2014-s1-24
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2014
+    q: S1-Q24
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+  nat:
+    min: 23
+    max: 23
+  options:
+  - label: A
+    md: '11.5'
+  - label: B
+    md: '20.7'
+  - label: C
+    md: '23'
+    correct: true
+  - label: D
+    md: '32.5'
+  solution: |
+    **Idea:** With a constant 10 A load, the source current is a ±10 A **square wave**: rms 10 A.
+
+    **Steps:** With a resistor, source current is sinusoidal: rms $= 230/R$. Set $230/R = 10$ → **R = 23 Ω**.
+
+    **Trap:** Matching **average** current instead of rms.
+
+    **Also remember:** the square-wave source current has THD ≈ 48 %.
+- key: gate-2020-11
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2020
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+  options:
+  - label: A
+    md: 50 Hz, 0 Hz
+  - label: B
+    md: 50 Hz, 100 Hz
+  - label: C
+    md: 50 Hz, 150 Hz
+    correct: true
+  - label: D
+    md: 150 Hz, 250 Hz
+  solution: |
+    **Idea:** Very large L → constant load current → source current is a **square wave**.
+
+    **Steps:** A square wave has only **odd** harmonics: 50 Hz (fundamental) then 150 Hz (3rd, one-third the size). **50 Hz, 150 Hz.**
+
+    **Trap:** 100 Hz is the **output** ripple, not in the source current.
+
+    **Also remember:** no DC in the AC source current of a bridge.
+- key: gate-2004-28
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2004
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
+  options:
+  - label: A
+    md: $100\sqrt2$ V
+    correct: true
+  - label: B
+    md: 100 V
+  - label: C
+    md: $50\sqrt2$ V
+  - label: D
+    md: 50 V
+  solution: |
+    **Idea:** In a centre-tapped rectifier, the off diode sees the **whole** secondary voltage.
+
+    **Steps:** Each half: $50\sqrt2$ V peak. PIV $= 2V_m = $ **$100\sqrt2$ V**.
+
+    **Trap:** $50\sqrt2$ is the PIV of a bridge rectifier diode.
+
+    **Also remember:** that is why bridges are preferred at high voltage.
+- key: jmapgcl-2023-87
+  topic: pe2-three-phase
+  sources:
+  - code: JMAPGCL-2023
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+  options:
+  - label: A
+    md: 50 Hz
+  - label: B
+    md: 100 Hz
+  - label: C
+    md: 150 Hz
+  - label: D
+    md: 300 Hz
+    correct: true
+  solution: |
+    **Idea:** Ripple frequency $= p\times f$, $p$ = pulse number.
+
+    **Steps:** 3-phase full (bridge) converter is **6-pulse**: $6\times50 = $ **300 Hz**.
+
+    **Trap:** 150 Hz is the 3-pulse (half-wave) converter.
+
+    **Also remember:** higher pulse number → smaller, easier-to-filter ripple.

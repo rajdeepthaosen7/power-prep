@@ -1,0 +1,256 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2011-15
+  topic: ec6-phasors
+  sources:
+  - code: GATE-2011
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the voltage as the reference phasor, the phasor representation of the current in amperes is
+  options:
+  - label: A
+    md: $10\sqrt2\angle-\pi/4$
+  - label: B
+    md: $10\angle-\pi/4$
+    correct: true
+  - label: C
+    md: $10\angle+\pi/4$
+  - label: D
+    md: $10\sqrt2\angle+\pi/4$
+  solution: |
+    **Idea:** Write both as cosines; phasors use **rms** values.
+
+    **Steps:** $\sin(\theta + \pi/4) = \cos(\theta + \pi/4 - \pi/2) = \cos(\theta - \pi/4)$. RMS $= 10$. **$10\angle-\pi/4$** A.
+
+    **Trap:** Forgetting the −90° between sine and cosine gives $+\pi/4$.
+
+    **Also remember:** current lags voltage by 45° → R–L load.
+- key: apdcl-2023-39
+  topic: ec6-phasors
+  sources:
+  - code: APDCL-2023
+    q: '39'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A, then the total impedance of the circuit is
+  options:
+  - label: A
+    md: $3.2 + j4.5$ Ω
+  - label: B
+    md: $3.25 + j2.25$ Ω
+    correct: true
+  - label: C
+    md: $2.25 + j3.5$ Ω
+  - label: D
+    md: None of these
+  solution: |
+    **Idea:** $Z = V/I_{total}$.
+
+    **Steps:** $I = 1.2 + j0.4$. $Z = \dfrac{(3 + j4)(1.2 - j0.4)}{1.2^2 + 0.4^2} = \dfrac{5.2 + j3.6}{1.6} = $ **$3.25 + j2.25$ Ω**.
+
+    **Trap:** Adding impedances instead of currents.
+
+    **Also remember:** multiply by the conjugate to divide complex numbers.
+- key: gate-2021-21
+  topic: ec6-phasors
+  sources:
+  - code: GATE-2021
+    q: '21'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A signal generator having a source resistance of 50 Ω is set to generate a 1 kHz sinewave. Open circuit terminal voltage is 10 V peak-to-peak. Connecting a capacitor across the terminals reduces the voltage to 8 V peak-to-peak. The value of this capacitor is ______ µF. (Round off to 2 decimal places.)
+  nat:
+    min: 2.37
+    max: 2.41
+  options:
+  - label: A
+    md: '1.59'
+  - label: B
+    md: '2.39'
+    correct: true
+  - label: C
+    md: '3.18'
+  - label: D
+    md: '4.77'
+  solution: |
+    **Idea:** Voltage divider of 50 Ω and $X_C$, with phasor (not simple) addition.
+
+    **Steps:** $\dfrac{X_C}{\sqrt{50^2 + X_C^2}} = 0.8$ → $0.36X_C^2 = 0.64\times2500$ → $X_C = 66.67$ Ω. $C = \dfrac{1}{2\pi\times1000\times66.67} = $ **2.39 µF**.
+
+    **Trap:** Ordinary divider $X_C/(50 + X_C) = 0.8$ gives 200 Ω (wrong: R and C are 90° apart).
+
+    **Also remember:** $|R + jX| = \sqrt{R^2 + X^2}$.
+- key: jmapgcl-2023-98
+  topic: ec6-phasors
+  sources:
+  - code: JMAPGCL-2023
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The reactance offered by a capacitor to alternating current of 50 Hz is 5 Ω. If frequency is decreased to 25 Hz, the reactance becomes
+  options:
+  - label: A
+    md: 20 Ω
+  - label: B
+    md: 5 Ω
+  - label: C
+    md: 10 Ω
+    correct: true
+  - label: D
+    md: 2.5 Ω
+  solution: |
+    **Idea:** $X_C = \dfrac{1}{2\pi fC}$ — inversely proportional to $f$.
+
+    **Steps:** Half the frequency → double the reactance: **10 Ω**.
+
+    **Trap:** Inductive reactance would halve (2.5 Ω).
+
+    **Also remember:** at DC ($f = 0$) a capacitor is an open circuit.
+- key: jmaegcl-2023-22
+  topic: ec6-power
+  sources:
+  - code: JMAEGCL-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The correct expression for electrical power in a balanced 3-phase system is
+  options:
+  - label: A
+    md: $3V_LI_L$
+  - label: B
+    md: $\sqrt3V_LI_L\cos\phi$
+    correct: true
+  - label: C
+    md: $3V_LI_L\cos\phi$
+  - label: D
+    md: $\sqrt3V_LI_L$
+  solution: |
+    **Idea:** $P = 3V_{ph}I_{ph}\cos\phi$, and for star or delta this equals $\sqrt3V_LI_L\cos\phi$.
+
+    **Steps:** **$\sqrt3V_LI_L\cos\phi$** ($\phi$ = angle between **phase** voltage and **phase** current).
+
+    **Trap:** $\sqrt3V_LI_L$ is apparent power (VA).
+
+    **Also remember:** reactive power $Q = \sqrt3V_LI_L\sin\phi$.
+- key: gate-2001-1-2
+  topic: ec6-power
+  sources:
+  - code: GATE-2001
+    q: '1.2'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '7'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
+  options:
+  - label: A
+    md: the bulbs together consume 100 W
+  - label: B
+    md: the bulbs together consume 50 W
+  - label: C
+    md: the 60 W bulb glows brighter
+  - label: D
+    md: the 40 W bulb glows brighter
+    correct: true
+  solution: |
+    **Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
+
+    **Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
+
+    **Trap:** In parallel the 60 W bulb would be brighter.
+
+    **Also remember:** $R_{40} = 1.5R_{60}$.
+- key: jephe-2025-43
+  topic: ec6-power
+  sources:
+  - code: JEPHE-2025
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is
+  options:
+  - label: A
+    md: 3 A
+  - label: B
+    md: 4 A
+  - label: C
+    md: 5 A
+    correct: true
+  - label: D
+    md: 7 A
+  solution: |
+    **Idea:** $S = \sqrt{P^2 + Q^2}$ and $S = VI$.
+
+    **Steps:** $S = \sqrt{600^2 + 800^2} = 1000$ VA → $I = 1000/200 = $ **5 A** (pf $= 0.6$).
+
+    **Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
+
+    **Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
+- key: jmapgcl-2023-11
+  topic: ec6-power
+  sources:
+  - code: JMAPGCL-2023
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
+  options:
+  - label: A
+    md: $\dfrac{2\sqrt2}{\pi}$
+    correct: true
+  - label: B
+    md: $\dfrac{\pi}{2\sqrt2}$
+  - label: C
+    md: $\dfrac{2}{\pi}$
+  - label: D
+    md: $\dfrac{1}{\sqrt2}$
+  solution: |
+    **Idea:** $V_{avg} = \dfrac{2V_m}{\pi}$, $V_{rms} = \dfrac{V_m}{\sqrt2}$.
+
+    **Steps:** $\dfrac{2V_m/\pi}{V_m/\sqrt2} = $ **$\dfrac{2\sqrt2}{\pi} = 0.9$**.
+
+    **Trap:** (B) is the form factor (rms/average = 1.11).
+
+    **Also remember:** crest (peak) factor $= \sqrt2 = 1.414$.
