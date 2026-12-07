@@ -126,3 +126,161 @@
     **Trap:** $\theta = 45^\circ$ gives **zero** offset.
 
     **Also remember:** the maximum first peak is nearly twice the AC peak (doubling effect).
+- key: gate-2010-5
+  topic: ec5-initial-final
+  sources:
+  - code: GATE-2010
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a long time. It is opened at $t = 0$. At $t = 0^+$, the current through the 1 µF capacitor is
+  options:
+  - label: A
+    md: 0 A
+  - label: B
+    md: 1 A
+    correct: true
+  - label: C
+    md: 1.25 A
+  - label: D
+    md: 5 A
+  solution: |
+    **Idea:** Before opening, the capacitor is open (DC steady state); its voltage cannot jump.
+
+    **Steps:** Before: divider $v_C = 5\times\dfrac{4}{1 + 4} = 4$ V. After opening, C discharges through the 4 Ω: $i = 4/4 = $ **1 A** (flowing out of the capacitor).
+
+    **Trap:** 0 A is the current **before** opening; 1.25 A ignores the 1 Ω.
+
+    **Also remember:** a capacitor's current can jump; its voltage cannot.
+- key: gate-2014-s2-7
+  topic: ec5-first-order
+  sources:
+  - code: GATE-2014
+    q: S2-Q7
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A capacitor C (voltage $v_C$) has a resistor R in series. A switch SW, kept at position '1' for a long time, connects this R–C branch to a source $V_{o1}$; at $t = 0^+$ it moves to position '2', which connects the branch to a source $V_{o2}$ through another resistor R. Assuming $|V_{o2}| > |V_{o1}|$, the voltage $v_C(t)$ across the capacitor is
+  options:
+  - label: A
+    md: $v_C(t) = -V_{o2}(1 - e^{-t/2RC}) - V_{o1}$
+  - label: B
+    md: $v_C(t) = V_{o2}(1 - e^{-t/2RC}) + V_{o1}$
+  - label: C
+    md: $v_C(t) = -(V_{o2} + V_{o1})(1 - e^{-t/2RC}) - V_{o1}$
+  - label: D
+    md: $v_C(t) = (V_{o2} - V_{o1})(1 - e^{-t/2RC}) + V_{o1}$
+    correct: true
+  solution: |
+    **Idea:** First-order formula $v = v(\infty) + [v(0^+) - v(\infty)]e^{-t/\tau}$.
+
+    **Steps:** $v_C(0^+) = V_{o1}$; $v_C(\infty) = V_{o2}$; charging path has two R's: $\tau = 2RC$. So $v_C = V_{o2} + (V_{o1} - V_{o2})e^{-t/2RC} = $ **$(V_{o2} - V_{o1})(1 - e^{-t/2RC}) + V_{o1}$**.
+
+    **Trap:** (B) starts at $V_{o1}$ but ends at $V_{o1} + V_{o2}$.
+
+    **Also remember:** check both ends: $t = 0$ gives $V_{o1}$, $t = \infty$ gives $V_{o2}$.
+- key: gate-2015-s2-28
+  topic: ec5-first-order
+  sources:
+  - code: GATE-2015
+    q: S2-Q28
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at $t = 0^+$ is
+  options:
+  - label: A
+    md: $\dfrac VL$
+  - label: B
+    md: $\dfrac{-V}{R}$
+  - label: C
+    md: '0'
+  - label: D
+    md: $\dfrac{-RV}{L^2}$
+    correct: true
+  solution: |
+    **Idea:** $i = \dfrac VR(1 - e^{-Rt/L})$; differentiate twice.
+
+    **Steps:** $\dfrac{di}{dt} = \dfrac VLe^{-Rt/L}$; $\dfrac{d^2i}{dt^2} = -\dfrac{RV}{L^2}e^{-Rt/L}$; at $0^+$: **$-RV/L^2$**.
+
+    **Trap:** $V/L$ is the **first** derivative.
+
+    **Also remember:** without solving: $L\,di/dt + Ri = V$ → differentiate: $L\,i'' = -R\,i'$.
+- key: gate-2022-31
+  topic: ec5-initial-final
+  sources:
+  - code: GATE-2022
+    q: '31'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Four branches are connected in parallel between two nodes: (1) a 6 Ω resistor, (2) a 3 Ω resistor, (3) a 1 µF capacitor in series with a 10 Ω resistor, (4) a 10 V source in series with a switch S and a 2 Ω resistor. The switch S is closed at $t = 0$. The magnitude of the steady state voltage, in volts, across the 6 Ω resistor is
+  nat:
+    min: 5
+    max: 5
+  options:
+  - label: A
+    md: '3.33'
+  - label: B
+    md: '5.00'
+    correct: true
+  - label: C
+    md: '6.67'
+  - label: D
+    md: '10.00'
+  solution: |
+    **Idea:** DC steady state: capacitor = open circuit.
+
+    **Steps:** $6 \parallel 3 = 2\ \Omega$. Source branch: $10$ V through 2 Ω into 2 Ω → $I = 10/4 = 2.5$ A, voltage $= 2.5\times2 = $ **5.00 V**.
+
+    **Trap:** Including the 10 Ω capacitor branch (it carries no DC current).
+
+    **Also remember:** in DC steady state, a resistor in series with a capacitor carries no current.
+- key: gate-2024-14
+  topic: ec5-first-order
+  sources:
+  - code: GATE-2024
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 1 A current source is connected across a branch of 1 Ω in series with 1 H. Through a switch S (open, circuit in steady state) the same nodes connect to a path made of 1 Ω and 1 H in series, followed by two 1 H inductors in parallel, back to the source. After the switch S is closed, the time constant of the circuit in seconds is
+  options:
+  - label: A
+    md: '1.25'
+    correct: true
+  - label: B
+    md: '0'
+  - label: C
+    md: '1'
+  - label: D
+    md: '1.5'
+  solution: |
+    **Idea:** Switch off the current source (open) and find $L_{eq}/R_{eq}$ of the single loop.
+
+    **Steps:** All elements form one series loop: $R = 1 + 1 = 2\ \Omega$; $L = 1 + 1 + (1\parallel1) = 2.5$ H. $\tau = 2.5/2 = $ **1.25 s**.
+
+    **Trap:** Adding the two parallel inductors as 2 H gives 2 s.
+
+    **Also remember:** inductors combine like resistors.

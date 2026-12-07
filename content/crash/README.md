@@ -47,6 +47,7 @@ GATE 1992–94 and 1996 (scans not split yet).
 Round 2 (7 Dec 2026): generators `/home/claude/work/crash/r2_ps.py`, `r2_em.py`, `r2_rest.py` (lib `r2_lib.py`, chapter wiring
 `add_ch.py`), source finder `/home/claude/work/r2/kw.py` + `g.py`. Leftover old-topic questions are moved by
 `content/crash/study-retag.yml` (applied by build_crash.py on every deploy).
-Skipped in Round 2 (need a figure crop; add later): GATE 2010 Q5, 2010 Q6, 2010 Q20, 2011 Q4, 2011 Q22, 2014 S1-Q15, S1-Q16,
+Gap fill 7 Dec: 17 of these were rewritten as text (`r2_gaps.py`) and added to the mocks. Still skipped (figure in the options or answer unclear): GATE 2010 Q5, 2010 Q6, 2010 Q20, 2011 Q4, 2011 Q22, 2014 S1-Q15, S1-Q16,
 S1-Q18, S2-Q7, 2015 S1-Q18, S2-Q28, 2017-1 Q16, Q24, 2020 Q22, 2022 Q11, Q19, Q31, 2023 Q23, Q29, 2024 Q14, 2025 Q29 (MSQ),
 Q34, 2026 Q19; GATE 2007 Q8, 2009 Q18 (text missing); APSC AEGCL Q67, APDCL Q5, Q13, Q20, APGCL Q19 (OCR unclear).
+Still skipped after the gap fill: GATE 2010 Q20, 2014 S1-Q16 (transformer symbols in options), 2017-1 Q16 (ambiguous), 2022 Q11 (two options fit), 2023 Q23, Q29, 2025 Q29 (MSQ), 2011 Q12, 2012 Q5, 2015 S2-Q24.

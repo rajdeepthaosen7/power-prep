@@ -285,3 +285,71 @@
     **Trap:** Forgetting to double the half-angle.
 
     **Also remember:** full square wave ($w = 180^\circ$) gives the maximum, 0.9.
+- key: gate-2017-1-24
+  topic: pe5-single-phase
+  sources:
+  - code: GATE-2017_1
+    q: '24'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave. The RMS value of the fundamental component of $v_o(t)$ in volts is
+  nat:
+    min: 197
+    max: 199
+  options:
+  - label: A
+    md: '99'
+  - label: B
+    md: '155.6'
+  - label: C
+    md: '198'
+    correct: true
+  - label: D
+    md: '220'
+  solution: |
+    **Idea:** Full-bridge square wave $\pm V_{dc}$: fundamental rms $= 0.9V_{dc}$.
+
+    **Steps:** $0.9\times220 = $ **198 V**. (Frequency does not matter.)
+
+    **Trap:** 220 V is the rms of the whole square wave.
+
+    **Also remember:** $0.9 = \dfrac{2\sqrt2}{\pi}$.
+- key: gate-2020-22
+  topic: pe5-single-phase
+  sources:
+  - code: GATE-2020
+    q: '22'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of every zero crossing, and ±100 V in between. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is
+  nat:
+    min: 19.9
+    max: 20.1
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: '11.55'
+  - label: C
+    md: '20.00'
+    correct: true
+  - label: D
+    md: '33.33'
+  solution: |
+    **Idea:** For this wave, harmonic $n$ is proportional to $\dfrac{\cos n\sigma}{n}$.
+
+    **Steps:** No 3rd: $\cos3\sigma = 0$ → $\sigma = 30^\circ$. Ratio $= \dfrac{|\cos150^\circ|/5}{\cos30^\circ} = \dfrac{0.866/5}{0.866} = $ **20 %**.
+
+    **Trap:** Forgetting the $1/n$.
+
+    **Also remember:** same as a pulse of width 120° per half cycle.

@@ -93,3 +93,34 @@
     **Trap:** $+\sqrt5$ is not on the locus.
 
     **Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+- key: gate-2014-s1-18
+  topic: ct4-concept
+  sources:
+  - code: GATE-2014
+    q: S1-Q18
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the right towards $+\infty$ and the branch from $-2$ moves to the left towards $-\infty$. The closed loop transfer function of the system is
+  options:
+  - label: A
+    md: $\dfrac{K}{(s + 1)(s + 2)}$
+  - label: B
+    md: $\dfrac{-K}{(s + 1)(s + 2) + K}$
+  - label: C
+    md: $\dfrac{K}{(s + 1)(s + 2) - K}$
+    correct: true
+  - label: D
+    md: $\dfrac{K}{(s + 1)(s + 2) + K}$
+  solution: |
+    **Idea:** For normal negative feedback the segment **between** −1 and −2 would be on the locus and the branches would break away. Here the segments **outside** them are on the locus: that is the complementary (positive-feedback, $K < 0$) locus.
+
+    **Steps:** Characteristic equation $(s + 1)(s + 2) - K = 0$ → $T = $ **$\dfrac{K}{(s+1)(s+2) - K}$**.
+
+    **Trap:** Option D is the ordinary negative-feedback system.
+
+    **Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).

@@ -43,6 +43,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), 'Generation and economics', 'generation-economics', 1, 'The power system and the grid; load curves and load factors; thermal, hydro, nuclear, gas and diesel plants; solar and wind; base and peak load plants; cost of generation and tariffs.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -14384,6 +14385,90 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-grounding');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-faults';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A line joins bus A (fed by source $EA\angle\delta$ on its left) to bus B (fed by source $EB\angle0$ on its right). Point F1 is on the source-A side of bus...', 'A line joins bus A (fed by source $E_A\angle\delta$ on its left) to bus B (fed by source $E_B\angle0$ on its right). Point F1 is on the source-A side of bus A, and point F2 is on the line between bus A and bus B. The current at bus A is measured flowing from A towards B. A three-phase-to-ground fault at F1 gives voltage $V_{F1}$ and current $I_{F1}$ at bus A; a fault at F2 gives $V_{F2}$ and $I_{F2}$. The correct statement is
+', '**Idea:** Fault current is inductive (lags the voltage) in the direction from the bus **into** the fault.
+
+**Steps:** Fault at F2 (ahead, in the measured direction): current flows A → F2, lagging $V$: **$V_{F2}$ leads $I_{F2}$**. Fault at F1 (behind bus A): fault current at A comes from B, i.e. **opposite** to the measured direction, so the measured current is reversed (180°): **$V_{F1}$ lags $I_{F1}$**. **(C)**.
+
+**Trap:** Forgetting the reference direction of the measured current.
+
+**Also remember:** this is the basis of **directional relays**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A line joins bus A (fed by source $EA\angle\delta$ on its left) to bus B (fed by source $EB\angle0$ on its right). Point F1 is on the source-A side of bus...'), stem_md = 'A line joins bus A (fed by source $E_A\angle\delta$ on its left) to bus B (fed by source $E_B\angle0$ on its right). Point F1 is on the source-A side of bus A, and point F2 is on the line between bus A and bus B. The current at bus A is measured flowing from A towards B. A three-phase-to-ground fault at F1 gives voltage $V_{F1}$ and current $I_{F1}$ at bus A; a fault at F2 gives $V_{F2}$ and $I_{F2}$. The correct statement is
+', solution_md = '**Idea:** Fault current is inductive (lags the voltage) in the direction from the bus **into** the fault.
+
+**Steps:** Fault at F2 (ahead, in the measured direction): current flows A → F2, lagging $V$: **$V_{F2}$ leads $I_{F2}$**. Fault at F1 (behind bus A): fault current at A comes from B, i.e. **opposite** to the measured direction, so the measured current is reversed (180°): **$V_{F1}$ lags $I_{F1}$**. **(C)**.
+
+**Trap:** Forgetting the reference direction of the measured current.
+
+**Also remember:** this is the basis of **directional relays**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$V_{F1}$ leads $I_{F1}$ and $V_{F2}$ leads $I_{F2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$V_{F1}$ leads $I_{F1}$ and $V_{F2}$ lags $I_{F2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$V_{F1}$ lags $I_{F1}$ and $V_{F2}$ leads $I_{F2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$V_{F1}$ lags $I_{F1}$ and $V_{F2}$ lags $I_{F2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-components';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The initial three-phase voltage phasors $VA\angle\thetaA$, $VB\angle\thetaB$, $VC\angle\thetaC$ at a bus are not necessarily balanced (Case 1). Due to a...', 'The initial three-phase voltage phasors $V_A\angle\theta_A$, $V_B\angle\theta_B$, $V_C\angle\theta_C$ at a bus are not necessarily balanced (Case 1). Due to a disturbance, all three phasors change in phase by the same small angle $\Delta\theta$, with magnitudes unchanged (Case 2). Which one of the following statements is correct about the zero sequence components?
+', '**Idea:** $V_0 = \frac13(V_A + V_B + V_C)$.
+
+**Steps:** Rotating every phasor by $\Delta\theta$ rotates their sum by $\Delta\theta$: $V_{0,2} = V_{0,1}\angle\Delta\theta$. **Same magnitude, different angle.**
+
+**Trap:** (A) would need no rotation.
+
+**Also remember:** a common rotation changes no sequence magnitude at all.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The initial three-phase voltage phasors $VA\angle\thetaA$, $VB\angle\thetaB$, $VC\angle\thetaC$ at a bus are not necessarily balanced (Case 1). Due to a...'), stem_md = 'The initial three-phase voltage phasors $V_A\angle\theta_A$, $V_B\angle\theta_B$, $V_C\angle\theta_C$ at a bus are not necessarily balanced (Case 1). Due to a disturbance, all three phasors change in phase by the same small angle $\Delta\theta$, with magnitudes unchanged (Case 2). Which one of the following statements is correct about the zero sequence components?
+', solution_md = '**Idea:** $V_0 = \frac13(V_A + V_B + V_C)$.
+
+**Steps:** Rotating every phasor by $\Delta\theta$ rotates their sum by $\Delta\theta$: $V_{0,2} = V_{0,1}\angle\Delta\theta$. **Same magnitude, different angle.**
+
+**Trap:** (A) would need no rotation.
+
+**Also remember:** a common rotation changes no sequence magnitude at all.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The zero sequence components in Case-1 and Case-2 have the same phase angle and magnitude', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The magnitude of the zero sequence component in Case-1 is greater than that in Case-2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The magnitude of the zero sequence component in Case-2 is greater than that in Case-1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The zero sequence components in Case-1 and Case-2 have the same magnitude but different phase angles', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-components');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

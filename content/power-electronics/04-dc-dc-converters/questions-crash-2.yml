@@ -192,3 +192,71 @@
     **Trap:** Using $CV/2I$.
 
     **Also remember:** circuit turn-off time must exceed the SCR's $t_q$.
+- key: gate-2015-s1-18
+  topic: pe4-commutation
+  sources:
+  - code: GATE-2015
+    q: S1-Q18
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a step-down chopper fed from 20 V, the duty ratio of switch S is 0.4. The output (after a freewheeling diode, a series inductor L and a capacitor C) charges a 5 V battery through a 3 Ω resistor. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in ampere) of the 5 V battery, under steady state, is
+  nat:
+    min: 1
+    max: 1
+  options:
+  - label: A
+    md: '0.5'
+  - label: B
+    md: '1'
+    correct: true
+  - label: C
+    md: '1.67'
+  - label: D
+    md: '2.67'
+  solution: |
+    **Idea:** Buck output $= DV_s$ on average; the inductor has no average voltage.
+
+    **Steps:** $V_o = 0.4\times20 = 8$ V. $I = \dfrac{8 - 5}{3} = $ **1 A**.
+
+    **Trap:** $8/3 = 2.67$ ignores the battery emf.
+
+    **Also remember:** battery charging current $= (DV_s - E)/R$.
+- key: gate-2025-34
+  topic: pe4-commutation
+  sources:
+  - code: GATE-2025
+    q: '34'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC current source $I$ is connected across a power MOSFET (with its body diode). When the MOSFET is off, the current flows through a diode into a battery of voltage $V$. The MOSFET is operated with a duty cycle of 0.4 with $I = 10$ A and $V = 15$ V. The power delivered by the current source, in W, is
+  nat:
+    min: 90
+    max: 90
+  options:
+  - label: A
+    md: '60'
+  - label: B
+    md: '90'
+    correct: true
+  - label: C
+    md: '150'
+  - label: D
+    md: '240'
+  solution: |
+    **Idea:** The source current is constant; the voltage across it is 0 when the MOSFET is on and $V$ when it is off.
+
+    **Steps:** Average voltage $= (1 - 0.4)\times15 = 9$ V. Power $= 9\times10 = $ **90 W** (all of it goes into the battery).
+
+    **Trap:** Using $D$ instead of $1 - D$ gives 60 W.
+
+    **Also remember:** this is a boost-type cell: the switch shorts the source during $DT$.

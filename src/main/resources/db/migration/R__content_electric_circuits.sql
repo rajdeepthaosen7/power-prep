@@ -41,6 +41,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
@@ -15129,6 +15130,216 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-sinusoidal');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a...', 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a long time. It is opened at $t = 0$. At $t = 0^+$, the current through the 1 µF capacitor is
+', '**Idea:** Before opening, the capacitor is open (DC steady state); its voltage cannot jump.
+
+**Steps:** Before: divider $v_C = 5\times\dfrac{4}{1 + 4} = 4$ V. After opening, C discharges through the 4 Ω: $i = 4/4 = $ **1 A** (flowing out of the capacitor).
+
+**Trap:** 0 A is the current **before** opening; 1.25 A ignores the 1 Ω.
+
+**Also remember:** a capacitor''s current can jump; its voltage cannot.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a...'), stem_md = 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a long time. It is opened at $t = 0$. At $t = 0^+$, the current through the 1 µF capacitor is
+', solution_md = '**Idea:** Before opening, the capacitor is open (DC steady state); its voltage cannot jump.
+
+**Steps:** Before: divider $v_C = 5\times\dfrac{4}{1 + 4} = 4$ V. After opening, C discharges through the 4 Ω: $i = 4/4 = $ **1 A** (flowing out of the capacitor).
+
+**Trap:** 0 A is the current **before** opening; 1.25 A ignores the 1 Ω.
+
+**Also remember:** a capacitor''s current can jump; its voltage cannot.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.25 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-first-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A capacitor C (voltage $vC$) has a resistor R in series. A switch SW, kept at position ''1'' for a long time, connects this R–C branch to a source $V{o1}$; at...', 'A capacitor C (voltage $v_C$) has a resistor R in series. A switch SW, kept at position ''1'' for a long time, connects this R–C branch to a source $V_{o1}$; at $t = 0^+$ it moves to position ''2'', which connects the branch to a source $V_{o2}$ through another resistor R. Assuming $|V_{o2}| > |V_{o1}|$, the voltage $v_C(t)$ across the capacitor is
+', '**Idea:** First-order formula $v = v(\infty) + [v(0^+) - v(\infty)]e^{-t/\tau}$.
+
+**Steps:** $v_C(0^+) = V_{o1}$; $v_C(\infty) = V_{o2}$; charging path has two R''s: $\tau = 2RC$. So $v_C = V_{o2} + (V_{o1} - V_{o2})e^{-t/2RC} = $ **$(V_{o2} - V_{o1})(1 - e^{-t/2RC}) + V_{o1}$**.
+
+**Trap:** (B) starts at $V_{o1}$ but ends at $V_{o1} + V_{o2}$.
+
+**Also remember:** check both ends: $t = 0$ gives $V_{o1}$, $t = \infty$ gives $V_{o2}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A capacitor C (voltage $vC$) has a resistor R in series. A switch SW, kept at position ''1'' for a long time, connects this R–C branch to a source $V{o1}$; at...'), stem_md = 'A capacitor C (voltage $v_C$) has a resistor R in series. A switch SW, kept at position ''1'' for a long time, connects this R–C branch to a source $V_{o1}$; at $t = 0^+$ it moves to position ''2'', which connects the branch to a source $V_{o2}$ through another resistor R. Assuming $|V_{o2}| > |V_{o1}|$, the voltage $v_C(t)$ across the capacitor is
+', solution_md = '**Idea:** First-order formula $v = v(\infty) + [v(0^+) - v(\infty)]e^{-t/\tau}$.
+
+**Steps:** $v_C(0^+) = V_{o1}$; $v_C(\infty) = V_{o2}$; charging path has two R''s: $\tau = 2RC$. So $v_C = V_{o2} + (V_{o1} - V_{o2})e^{-t/2RC} = $ **$(V_{o2} - V_{o1})(1 - e^{-t/2RC}) + V_{o1}$**.
+
+**Trap:** (B) starts at $V_{o1}$ but ends at $V_{o1} + V_{o2}$.
+
+**Also remember:** check both ends: $t = 0$ gives $V_{o1}$, $t = \infty$ gives $V_{o2}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$v_C(t) = -V_{o2}(1 - e^{-t/2RC}) - V_{o1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$v_C(t) = V_{o2}(1 - e^{-t/2RC}) + V_{o1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$v_C(t) = -(V_{o2} + V_{o1})(1 - e^{-t/2RC}) - V_{o1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$v_C(t) = (V_{o2} - V_{o1})(1 - e^{-t/2RC}) + V_{o1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-first-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at...', 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at $t = 0^+$ is
+', '**Idea:** $i = \dfrac VR(1 - e^{-Rt/L})$; differentiate twice.
+
+**Steps:** $\dfrac{di}{dt} = \dfrac VLe^{-Rt/L}$; $\dfrac{d^2i}{dt^2} = -\dfrac{RV}{L^2}e^{-Rt/L}$; at $0^+$: **$-RV/L^2$**.
+
+**Trap:** $V/L$ is the **first** derivative.
+
+**Also remember:** without solving: $L\,di/dt + Ri = V$ → differentiate: $L\,i'''' = -R\,i''$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at...'), stem_md = 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at $t = 0^+$ is
+', solution_md = '**Idea:** $i = \dfrac VR(1 - e^{-Rt/L})$; differentiate twice.
+
+**Steps:** $\dfrac{di}{dt} = \dfrac VLe^{-Rt/L}$; $\dfrac{d^2i}{dt^2} = -\dfrac{RV}{L^2}e^{-Rt/L}$; at $0^+$: **$-RV/L^2$**.
+
+**Trap:** $V/L$ is the **first** derivative.
+
+**Also remember:** without solving: $L\,di/dt + Ri = V$ → differentiate: $L\,i'''' = -R\,i''$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac VL$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{-V}{R}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{-RV}{L^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Four branches are connected in parallel between two nodes: (1) a 6 Ω resistor, (2) a 3 Ω resistor, (3) a 1 µF capacitor in series with a 10 Ω resistor, (4)...', 'Four branches are connected in parallel between two nodes: (1) a 6 Ω resistor, (2) a 3 Ω resistor, (3) a 1 µF capacitor in series with a 10 Ω resistor, (4) a 10 V source in series with a switch S and a 2 Ω resistor. The switch S is closed at $t = 0$. The magnitude of the steady state voltage, in volts, across the 6 Ω resistor is
+', '**Idea:** DC steady state: capacitor = open circuit.
+
+**Steps:** $6 \parallel 3 = 2\ \Omega$. Source branch: $10$ V through 2 Ω into 2 Ω → $I = 10/4 = 2.5$ A, voltage $= 2.5\times2 = $ **5.00 V**.
+
+**Trap:** Including the 10 Ω capacitor branch (it carries no DC current).
+
+**Also remember:** in DC steady state, a resistor in series with a capacitor carries no current.
+', 'READY', 'NAT', 5, 5, 1, 'UNVERIFIED', 'gate-2022-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Four branches are connected in parallel between two nodes: (1) a 6 Ω resistor, (2) a 3 Ω resistor, (3) a 1 µF capacitor in series with a 10 Ω resistor, (4)...'), stem_md = 'Four branches are connected in parallel between two nodes: (1) a 6 Ω resistor, (2) a 3 Ω resistor, (3) a 1 µF capacitor in series with a 10 Ω resistor, (4) a 10 V source in series with a switch S and a 2 Ω resistor. The switch S is closed at $t = 0$. The magnitude of the steady state voltage, in volts, across the 6 Ω resistor is
+', solution_md = '**Idea:** DC steady state: capacitor = open circuit.
+
+**Steps:** $6 \parallel 3 = 2\ \Omega$. Source branch: $10$ V through 2 Ω into 2 Ω → $I = 10/4 = 2.5$ A, voltage $= 2.5\times2 = $ **5.00 V**.
+
+**Trap:** Including the 10 Ω capacitor branch (it carries no DC current).
+
+**Also remember:** in DC steady state, a resistor in series with a capacitor carries no current.
+', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-first-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 1 A current source is connected across a branch of 1 Ω in series with 1 H. Through a switch S (open, circuit in steady state) the same nodes connect to a...', 'A 1 A current source is connected across a branch of 1 Ω in series with 1 H. Through a switch S (open, circuit in steady state) the same nodes connect to a path made of 1 Ω and 1 H in series, followed by two 1 H inductors in parallel, back to the source. After the switch S is closed, the time constant of the circuit in seconds is
+', '**Idea:** Switch off the current source (open) and find $L_{eq}/R_{eq}$ of the single loop.
+
+**Steps:** All elements form one series loop: $R = 1 + 1 = 2\ \Omega$; $L = 1 + 1 + (1\parallel1) = 2.5$ H. $\tau = 2.5/2 = $ **1.25 s**.
+
+**Trap:** Adding the two parallel inductors as 2 H gives 2 s.
+
+**Also remember:** inductors combine like resistors.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1 A current source is connected across a branch of 1 Ω in series with 1 H. Through a switch S (open, circuit in steady state) the same nodes connect to a...'), stem_md = 'A 1 A current source is connected across a branch of 1 Ω in series with 1 H. Through a switch S (open, circuit in steady state) the same nodes connect to a path made of 1 Ω and 1 H in series, followed by two 1 H inductors in parallel, back to the source. After the switch S is closed, the time constant of the circuit in seconds is
+', solution_md = '**Idea:** Switch off the current source (open) and find $L_{eq}/R_{eq}$ of the single loop.
+
+**Steps:** All elements form one series loop: $R = 1 + 1 = 2\ \Omega$; $L = 1 + 1 + (1\parallel1) = 2.5$ H. $\tau = 2.5/2 = $ **1.25 s**.
+
+**Trap:** Adding the two parallel inductors as 2 H gives 2 s.
+
+**Also remember:** inductors combine like resistors.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.25', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 110, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq');

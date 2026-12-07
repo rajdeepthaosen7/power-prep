@@ -33,11 +33,13 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', 'GATE', 2016, 'GATE EE 2016') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
@@ -6533,6 +6535,90 @@ $20$ mJ
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a step-down chopper fed from 20 V, the duty ratio of switch S is 0.4. The output (after a freewheeling diode, a series inductor L and a capacitor C)...', 'In a step-down chopper fed from 20 V, the duty ratio of switch S is 0.4. The output (after a freewheeling diode, a series inductor L and a capacitor C) charges a 5 V battery through a 3 Ω resistor. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in ampere) of the 5 V battery, under steady state, is
+', '**Idea:** Buck output $= DV_s$ on average; the inductor has no average voltage.
+
+**Steps:** $V_o = 0.4\times20 = 8$ V. $I = \dfrac{8 - 5}{3} = $ **1 A**.
+
+**Trap:** $8/3 = 2.67$ ignores the battery emf.
+
+**Also remember:** battery charging current $= (DV_s - E)/R$.
+', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-2015-s1-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a step-down chopper fed from 20 V, the duty ratio of switch S is 0.4. The output (after a freewheeling diode, a series inductor L and a capacitor C)...'), stem_md = 'In a step-down chopper fed from 20 V, the duty ratio of switch S is 0.4. The output (after a freewheeling diode, a series inductor L and a capacitor C) charges a 5 V battery through a 3 Ω resistor. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in ampere) of the 5 V battery, under steady state, is
+', solution_md = '**Idea:** Buck output $= DV_s$ on average; the inductor has no average voltage.
+
+**Steps:** $V_o = 0.4\times20 = 8$ V. $I = \dfrac{8 - 5}{3} = $ **1 A**.
+
+**Trap:** $8/3 = 2.67$ ignores the battery emf.
+
+**Also remember:** battery charging current $= (DV_s - E)/R$.
+', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A DC current source $I$ is connected across a power MOSFET (with its body diode). When the MOSFET is off, the current flows through a diode into a battery...', 'A DC current source $I$ is connected across a power MOSFET (with its body diode). When the MOSFET is off, the current flows through a diode into a battery of voltage $V$. The MOSFET is operated with a duty cycle of 0.4 with $I = 10$ A and $V = 15$ V. The power delivered by the current source, in W, is
+', '**Idea:** The source current is constant; the voltage across it is 0 when the MOSFET is on and $V$ when it is off.
+
+**Steps:** Average voltage $= (1 - 0.4)\times15 = 9$ V. Power $= 9\times10 = $ **90 W** (all of it goes into the battery).
+
+**Trap:** Using $D$ instead of $1 - D$ gives 60 W.
+
+**Also remember:** this is a boost-type cell: the switch shorts the source during $DT$.
+', 'READY', 'NAT', 90, 90, 1, 'UNVERIFIED', 'gate-2025-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC current source $I$ is connected across a power MOSFET (with its body diode). When the MOSFET is off, the current flows through a diode into a battery...'), stem_md = 'A DC current source $I$ is connected across a power MOSFET (with its body diode). When the MOSFET is off, the current flows through a diode into a battery of voltage $V$. The MOSFET is operated with a duty cycle of 0.4 with $I = 10$ A and $V = 15$ V. The power delivered by the current source, in W, is
+', solution_md = '**Idea:** The source current is constant; the voltage across it is 0 when the MOSFET is on and $V$ when it is off.
+
+**Steps:** Average voltage $= (1 - 0.4)\times15 = 9$ V. Power $= 9\times10 = $ **90 W** (all of it goes into the battery).
+
+**Trap:** Using $D$ instead of $1 - D$ gives 60 W.
+
+**Also remember:** this is a boost-type cell: the switch shorts the source during $DT$.
+', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '90', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '240', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-23';
   IF qid IS NULL THEN
@@ -6908,6 +6994,90 @@ $20$ mJ
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '112.9', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '120.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '135.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz...', 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave. The RMS value of the fundamental component of $v_o(t)$ in volts is
+', '**Idea:** Full-bridge square wave $\pm V_{dc}$: fundamental rms $= 0.9V_{dc}$.
+
+**Steps:** $0.9\times220 = $ **198 V**. (Frequency does not matter.)
+
+**Trap:** 220 V is the rms of the whole square wave.
+
+**Also remember:** $0.9 = \dfrac{2\sqrt2}{\pi}$.
+', 'READY', 'NAT', 197, 199, 1, 'UNVERIFIED', 'gate-2017-1-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz...'), stem_md = 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave. The RMS value of the fundamental component of $v_o(t)$ in volts is
+', solution_md = '**Idea:** Full-bridge square wave $\pm V_{dc}$: fundamental rms $= 0.9V_{dc}$.
+
+**Steps:** $0.9\times220 = $ **198 V**. (Frequency does not matter.)
+
+**Trap:** 220 V is the rms of the whole square wave.
+
+**Also remember:** $0.9 = \dfrac{2\sqrt2}{\pi}$.
+', status = 'READY', answer_type = 'NAT', nat_min = 197, nat_max = 199, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '155.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '198', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '220', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of...', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of every zero crossing, and ±100 V in between. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is
+', '**Idea:** For this wave, harmonic $n$ is proportional to $\dfrac{\cos n\sigma}{n}$.
+
+**Steps:** No 3rd: $\cos3\sigma = 0$ → $\sigma = 30^\circ$. Ratio $= \dfrac{|\cos150^\circ|/5}{\cos30^\circ} = \dfrac{0.866/5}{0.866} = $ **20 %**.
+
+**Trap:** Forgetting the $1/n$.
+
+**Also remember:** same as a pulse of width 120° per half cycle.
+', 'READY', 'NAT', 19.9, 20.1, 1, 'UNVERIFIED', 'gate-2020-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of...'), stem_md = 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of every zero crossing, and ±100 V in between. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is
+', solution_md = '**Idea:** For this wave, harmonic $n$ is proportional to $\dfrac{\cos n\sigma}{n}$.
+
+**Steps:** No 3rd: $\cos3\sigma = 0$ → $\sigma = 30^\circ$. Ratio $= \dfrac{|\cos150^\circ|/5}{\cos30^\circ} = \dfrac{0.866/5}{0.866} = $ **20 %**.
+
+**Trap:** Forgetting the $1/n$.
+
+**Also remember:** same as a pulse of width 120° per half cycle.
+', status = 'READY', answer_type = 'NAT', nat_min = 19.9, nat_max = 20.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.55', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '33.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');

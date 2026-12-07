@@ -157,3 +157,65 @@
     **Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
 
     **Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.
+- key: gate-2010-6
+  topic: sg3-symmetry
+  sources:
+  - code: GATE-2010
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A periodic waveform is $+1$ for $0 < t < T/2$ and $-1$ for $T/2 < t < T$ (repeating). The second harmonic component of this waveform has an amplitude of
+  options:
+  - label: A
+    md: '0'
+    correct: true
+  - label: B
+    md: '1'
+  - label: C
+    md: $2/\pi$
+  - label: D
+    md: $\sqrt5$
+  solution: |
+    **Idea:** The wave has half-wave symmetry: $x(t + T/2) = -x(t)$.
+
+    **Steps:** Half-wave symmetry → only odd harmonics → 2nd harmonic **0**.
+
+    **Trap:** $2/\pi$ is not any harmonic of this wave; the fundamental is $4/\pi$.
+
+    **Also remember:** the square wave's harmonics are $4/(n\pi)$ for odd $n$.
+- key: gate-2011-4
+  topic: sg3-symmetry
+  sources:
+  - code: GATE-2011
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A periodic pulse train $f(t)$ has height 1 and 50 % duty cycle (pulses of width $T/2$, zero in between), with one pulse centred at $t = 0$. Its Fourier series $f(t) = a_0 + \sum(a_n\cos n\omega t + b_n\sin n\omega t)$ will contain the following nonzero terms:
+  options:
+  - label: A
+    md: $a_0$ and $b_n$, $n = 1, 3, 5, \dots$
+  - label: B
+    md: $a_0$ and $a_n$, $n = 1, 2, 3, \dots$
+  - label: C
+    md: $a_0$, $a_n$ and $b_n$, $n = 1, 2, 3, \dots$
+  - label: D
+    md: $a_0$ and $a_n$, $n = 1, 3, 5, \dots$
+    correct: true
+  solution: |
+    **Idea:** Use symmetry.
+
+    **Steps:** Average 0.5 → $a_0 \ne 0$. Pulse centred at $t = 0$ → **even** → only cosines. Removing the DC leaves a ±0.5 square wave with half-wave symmetry → **odd** $n$ only. **$a_0$ and $a_n$, $n$ odd.**
+
+    **Trap:** Forgetting that 50 % duty kills the even harmonics.
+
+    **Also remember:** a different duty cycle would bring back even harmonics.

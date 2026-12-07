@@ -35,6 +35,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
@@ -6915,6 +6916,48 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
+', '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+
+**Steps:** $k - 5 > 0$ → **$k > 5$**.
+
+**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+
+**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...'), stem_md = 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
+', solution_md = '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+
+**Steps:** $k - 5 > 0$ → **$k > 5$**.
+
+**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+
+**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$k > 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$k < 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$k > 5$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$k < 5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-50';
   IF qid IS NULL THEN
@@ -7040,6 +7083,48 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-concept';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the...', 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the right towards $+\infty$ and the branch from $-2$ moves to the left towards $-\infty$. The closed loop transfer function of the system is
+', '**Idea:** For normal negative feedback the segment **between** −1 and −2 would be on the locus and the branches would break away. Here the segments **outside** them are on the locus: that is the complementary (positive-feedback, $K < 0$) locus.
+
+**Steps:** Characteristic equation $(s + 1)(s + 2) - K = 0$ → $T = $ **$\dfrac{K}{(s+1)(s+2) - K}$**.
+
+**Trap:** Option D is the ordinary negative-feedback system.
+
+**Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the...'), stem_md = 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the right towards $+\infty$ and the branch from $-2$ moves to the left towards $-\infty$. The closed loop transfer function of the system is
+', solution_md = '**Idea:** For normal negative feedback the segment **between** −1 and −2 would be on the locus and the branches would break away. Here the segments **outside** them are on the locus: that is the complementary (positive-feedback, $K < 0$) locus.
+
+**Steps:** Characteristic equation $(s + 1)(s + 2) - K = 0$ → $T = $ **$\dfrac{K}{(s+1)(s+2) - K}$**.
+
+**Trap:** Option D is the ordinary negative-feedback system.
+
+**Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{K}{(s + 1)(s + 2)}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{-K}{(s + 1)(s + 2) + K}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{K}{(s + 1)(s + 2) - K}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{K}{(s + 1)(s + 2) + K}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-concept');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ct-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 52, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1992-2024, ESE 2021-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ct-ch1-mock-pyq');

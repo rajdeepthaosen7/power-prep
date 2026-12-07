@@ -289,3 +289,65 @@
     **Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
 
     **Also remember:** resistance grounding limits earth-fault current and arcing grounds.
+- key: gate-2014-s1-15
+  topic: ps14-faults
+  sources:
+  - code: GATE-2014
+    q: S1-Q15
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A line joins bus A (fed by source $E_A\angle\delta$ on its left) to bus B (fed by source $E_B\angle0$ on its right). Point F1 is on the source-A side of bus A, and point F2 is on the line between bus A and bus B. The current at bus A is measured flowing from A towards B. A three-phase-to-ground fault at F1 gives voltage $V_{F1}$ and current $I_{F1}$ at bus A; a fault at F2 gives $V_{F2}$ and $I_{F2}$. The correct statement is
+  options:
+  - label: A
+    md: $V_{F1}$ leads $I_{F1}$ and $V_{F2}$ leads $I_{F2}$
+  - label: B
+    md: $V_{F1}$ leads $I_{F1}$ and $V_{F2}$ lags $I_{F2}$
+  - label: C
+    md: $V_{F1}$ lags $I_{F1}$ and $V_{F2}$ leads $I_{F2}$
+    correct: true
+  - label: D
+    md: $V_{F1}$ lags $I_{F1}$ and $V_{F2}$ lags $I_{F2}$
+  solution: |
+    **Idea:** Fault current is inductive (lags the voltage) in the direction from the bus **into** the fault.
+
+    **Steps:** Fault at F2 (ahead, in the measured direction): current flows A → F2, lagging $V$: **$V_{F2}$ leads $I_{F2}$**. Fault at F1 (behind bus A): fault current at A comes from B, i.e. **opposite** to the measured direction, so the measured current is reversed (180°): **$V_{F1}$ lags $I_{F1}$**. **(C)**.
+
+    **Trap:** Forgetting the reference direction of the measured current.
+
+    **Also remember:** this is the basis of **directional relays**.
+- key: gate-2026-19
+  topic: ps14-components
+  sources:
+  - code: GATE-2026
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The initial three-phase voltage phasors $V_A\angle\theta_A$, $V_B\angle\theta_B$, $V_C\angle\theta_C$ at a bus are not necessarily balanced (Case 1). Due to a disturbance, all three phasors change in phase by the same small angle $\Delta\theta$, with magnitudes unchanged (Case 2). Which one of the following statements is correct about the zero sequence components?
+  options:
+  - label: A
+    md: The zero sequence components in Case-1 and Case-2 have the same phase angle and magnitude
+  - label: B
+    md: The magnitude of the zero sequence component in Case-1 is greater than that in Case-2
+  - label: C
+    md: The magnitude of the zero sequence component in Case-2 is greater than that in Case-1
+  - label: D
+    md: The zero sequence components in Case-1 and Case-2 have the same magnitude but different phase angles
+    correct: true
+  solution: |
+    **Idea:** $V_0 = \frac13(V_A + V_B + V_C)$.
+
+    **Steps:** Rotating every phasor by $\Delta\theta$ rotates their sum by $\Delta\theta$: $V_{0,2} = V_{0,1}\angle\Delta\theta$. **Same magnitude, different angle.**
+
+    **Trap:** (A) would need no rotation.
+
+    **Also remember:** a common rotation changes no sequence magnitude at all.

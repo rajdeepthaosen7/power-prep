@@ -250,3 +250,34 @@
     **Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
 
     **Asked before (APSC):** GATE 2008 (same question)
+- key: gate-2022-19
+  topic: ct3-routh
+  sources:
+  - code: GATE-2022
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
+  options:
+  - label: A
+    md: $k > 3$
+  - label: B
+    md: $k < 3$
+  - label: C
+    md: $k > 5$
+    correct: true
+  - label: D
+    md: $k < 5$
+  solution: |
+    **Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+
+    **Steps:** $k - 5 > 0$ → **$k > 5$**.
+
+    **Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+
+    **Also remember:** at $k = 5$ a closed-loop pole sits at the origin.

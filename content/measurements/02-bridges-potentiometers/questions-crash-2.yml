@@ -255,3 +255,34 @@
     **Trap:** The Megger measures resistance too, but by deflection.
 
     **Also remember:** null methods are more accurate because the detector only has to show zero.
+- key: gate-2011-22
+  topic: me2-ac-bridges
+  sources:
+  - code: GATE-2011
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An AC bridge has, in one arm, a variable capacitor $C_1$ in parallel with a resistor $R_1$; the arms next to it are resistors $R_2$ and $R_4$; the unknown $Z_x$ is in the arm opposite $C_1 \parallel R_1$. The bridge is best suited when $Z_x$ is a
+  options:
+  - label: A
+    md: low resistance
+  - label: B
+    md: high resistance
+  - label: C
+    md: low Q inductor
+    correct: true
+  - label: D
+    md: lossy capacitor
+  solution: |
+    **Idea:** At balance $Z_x = \dfrac{R_2R_4}{Z_1}$ with $Z_1 = R_1 \parallel C_1$: $Z_x = R_2R_4\left(\dfrac{1}{R_1} + j\omega C_1\right)$.
+
+    **Steps:** $Z_x$ comes out as a resistance in series with $j\omega(R_2R_4C_1)$: an **inductor** with resistance. This is Maxwell's inductance–capacitance bridge, best for **low-Q** (1–10) coils.
+
+    **Trap:** For high-Q coils Hay's bridge (series RC) is used.
+
+    **Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.

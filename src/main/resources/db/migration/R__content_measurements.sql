@@ -8853,6 +8853,48 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'An AC bridge has, in one arm, a variable capacitor $C1$ in parallel with a resistor $R1$; the arms next to it are resistors $R2$ and $R4$; the unknown $Zx$...', 'An AC bridge has, in one arm, a variable capacitor $C_1$ in parallel with a resistor $R_1$; the arms next to it are resistors $R_2$ and $R_4$; the unknown $Z_x$ is in the arm opposite $C_1 \parallel R_1$. The bridge is best suited when $Z_x$ is a
+', '**Idea:** At balance $Z_x = \dfrac{R_2R_4}{Z_1}$ with $Z_1 = R_1 \parallel C_1$: $Z_x = R_2R_4\left(\dfrac{1}{R_1} + j\omega C_1\right)$.
+
+**Steps:** $Z_x$ comes out as a resistance in series with $j\omega(R_2R_4C_1)$: an **inductor** with resistance. This is Maxwell''s inductance–capacitance bridge, best for **low-Q** (1–10) coils.
+
+**Trap:** For high-Q coils Hay''s bridge (series RC) is used.
+
+**Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An AC bridge has, in one arm, a variable capacitor $C1$ in parallel with a resistor $R1$; the arms next to it are resistors $R2$ and $R4$; the unknown $Zx$...'), stem_md = 'An AC bridge has, in one arm, a variable capacitor $C_1$ in parallel with a resistor $R_1$; the arms next to it are resistors $R_2$ and $R_4$; the unknown $Z_x$ is in the arm opposite $C_1 \parallel R_1$. The bridge is best suited when $Z_x$ is a
+', solution_md = '**Idea:** At balance $Z_x = \dfrac{R_2R_4}{Z_1}$ with $Z_1 = R_1 \parallel C_1$: $Z_x = R_2R_4\left(\dfrac{1}{R_1} + j\omega C_1\right)$.
+
+**Steps:** $Z_x$ comes out as a resistance in series with $j\omega(R_2R_4C_1)$: an **inductor** with resistance. This is Maxwell''s inductance–capacitance bridge, best for **low-Q** (1–10) coils.
+
+**Trap:** For high-Q coils Hay''s bridge (series RC) is used.
+
+**Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'high resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'low Q inductor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'lossy capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';
   IF qid IS NULL THEN
