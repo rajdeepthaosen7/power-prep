@@ -47,6 +47,14 @@ chapters:
                     dc-machines-speed-direction-control-102]
 
   - slug: single-phase-transformer
+    dir: 03-single-phase-transformer
+    topics:
+      - {slug: em3-principle, name: "Working principle, emf equation and V/f", note: 01-principle-emf.md}
+      - {slug: em3-no-load, name: "Transformer on no load: magnetising current and inrush", note: 02-no-load.md}
+      - {slug: em3-equivalent, name: "Leakage, referred values and the equivalent circuit", note: 03-equivalent-circuit.md}
+      - {slug: em3-tests, name: "Open-circuit and short-circuit tests", note: 04-oc-sc-tests.md}
+      - {slug: em3-regulation, name: "Voltage regulation", note: 05-regulation.md}
+      - {slug: em3-efficiency, name: "Losses, efficiency and all-day efficiency", note: 06-losses-efficiency.md}
     name: Single-phase transformer
     sort: 3
     description: The practical transformer, no-load and on-load phasor diagrams, equivalent circuit, OC and SC tests, regulation, losses and efficiency.

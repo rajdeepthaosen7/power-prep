@@ -33,6 +33,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
@@ -77,7 +78,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Shunt, series and compound motors', 'em2-motor-types', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), 'Starting, speed control, reversal and braking', 'em2-starting-control-braking', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'dc-machines'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('dc-machines-armature-reaction-61', 'dc-machines-armature-winding-96', 'dc-machines-braking-66', 'dc-machines-emf-equation-99', 'dc-machines-generator-basics-62', 'dc-machines-losses-efficiency-361', 'dc-machines-motor-applications-63', 'dc-machines-motor-back-emf-current-139', 'dc-machines-motor-starting-97', 'dc-machines-motor-torque-speed-98', 'dc-machines-speed-direction-control-102');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-no-load-phasor-diagram-64', 'transformers-equivalent-circuit-262', 'transformers-equivalent-circuit-inductance-270', 'transformers-oc-sc-tests-65', 'transformers-voltage-regulation-177', 'transformers-losses-efficiency-100', 'transformers-kva-loading-322');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Working principle, emf equation and V/f', 'em3-principle', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Transformer on no load: magnetising current and inrush', 'em3-no-load', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Leakage, referred values and the equivalent circuit', 'em3-equivalent', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Open-circuit and short-circuit tests', 'em3-tests', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Voltage regulation', 'em3-regulation', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), 'Losses, efficiency and all-day efficiency', 'em3-efficiency', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'single-phase-transformer'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-no-load-phasor-diagram-64', 'transformers-equivalent-circuit-262', 'transformers-equivalent-circuit-inductance-270', 'transformers-oc-sc-tests-65', 'transformers-voltage-regulation-177', 'transformers-losses-efficiency-100', 'transformers-kva-loading-322');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'three-phase-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('transformers-3-phase-connections-vector-groups-146', 'transformers-third-harmonics-connections-223', 'transformers-three-winding-284', 'transformers-parallel-operation-140', 'transformers-autotransformer-141');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'energy-conversion-windings'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('electromechanical-energy-conversion-138', 'windings-pitch-distribution-factor-105', 'machine-construction-damper-bars-skewing-compensating-winding-329');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-slip-rotor-frequency-power-flow-67', 'induction-motor-air-gap-no-load-pf-143', 'induction-motor-crawling-cogging-142', 'induction-motor-double-cage-rotor-367', 'induction-motor-equivalent-circuit-314', 'induction-motor-equivalent-circuit-starting-current-224', 'induction-motor-equivalent-circuit-torque-252', 'induction-motor-leakage-flux-243', 'induction-motor-rotor-resistance-max-torque-285', 'induction-motor-space-harmonics-104', 'induction-motor-torque-slip-maximum-torque-197', 'induction-generator-255');
@@ -2582,6 +2589,585 @@ Braking means stopping (or slowing) the motor quickly by making it act as a **ge
 ```watchout
 - More resistance in the **field** → **faster**; more resistance in the **armature** → **slower**.
 - Swapping the main supply leads does not reverse a DC shunt or series motor.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-principle'), 1, 'Working principle, emf equation and V/f', '## What a transformer does
+
+A **transformer** is a static machine (no moving parts) that transfers AC power from one circuit to another **at the same frequency**, usually changing the voltage up or down. It works only on **AC**.
+
+It has:
+- a **core** of thin, insulated silicon-steel **laminations** (to keep eddy-current and hysteresis losses small);
+- a **primary winding** ($N_1$ turns) connected to the supply;
+- a **secondary winding** ($N_2$ turns) connected to the load.
+
+The two windings are not connected electrically; they are linked only by the **magnetic flux** in the core (**mutual induction**). Chapter 1 (Magnetic basics, "Ideal transformer") introduced the ideal case; here we build the full practical picture.
+
+## How it works
+
+1. The AC supply drives a small current through the primary.
+2. That current sets up an alternating flux $\phi = \phi_m\sin\omega t$ in the core.
+3. The same flux passes through both windings.
+4. By Faraday''s law, an emf is induced in each turn: $e = -\dfrac{d\phi}{dt}$.
+5. So both windings get the **same volts per turn**, and the winding with more turns gets more voltage.
+
+```remember
+- On **DC** the flux would be constant → no induced emf → the primary current would be limited only by its small resistance → the winding burns. Never connect a transformer to DC.
+- The emf **lags the flux by 90°**: with $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
+```
+
+## The EMF equation
+
+From step 4, the peak emf per turn is $\omega\phi_m = 2\pi f\phi_m$. Its rms value is $\dfrac{2\pi f\phi_m}{\sqrt2} = 4.44f\phi_m$.
+
+```formula
+$$E_1 = 4.44\,f\,N_1\,\phi_m, \qquad E_2 = 4.44\,f\,N_2\,\phi_m \qquad (\phi_m = B_mA_i)$$
+$f$ = frequency (Hz), $\phi_m$ = peak core flux (Wb), $B_m$ = peak flux density (T), $A_i$ = net iron area (m²).
+```
+
+```example Number of turns
+:::given
+A 230 V, 50 Hz primary; core area 0.01 m²; peak flux density 1.2 T.
+:::find
+Primary turns.
+:::step $\phi_m = 1.2\times0.01$
+$0.012$ Wb
+:::step $4.44\times50\times0.012$
+$2.664$ V per turn
+:::step $N_1 = 230/2.664$
+$86.3$
+:::answer
+About 87 turns.
+```
+
+## Transformation ratio
+
+Dividing the two emf equations:
+
+```formula
+$$\frac{E_2}{E_1} = \frac{N_2}{N_1} = K \qquad\text{and (ideal, power in = power out)}\qquad \frac{I_2}{I_1} = \frac{N_1}{N_2} = \frac1K$$
+```
+
+```remember
+- $K > 1$: **step-up**; $K < 1$: **step-down**.
+- The winding with **more turns** has **higher voltage** and **lower current**.
+- VA is the same on both sides: $V_1I_1 = V_2I_2$ (ideal).
+```
+
+## Voltage and frequency: keep $V/f$ constant
+
+From $V \approx 4.44fN\phi_m$: $\phi_m \propto \dfrac{V}{f}$.
+
+```remember
+- Same $V/f$ → same flux → same magnetising current.
+- Running a 50 Hz transformer on a **lower** frequency at the **same** voltage raises the flux, saturates the core, and the magnetising current shoots up.
+- Raising the voltage at the same frequency does the same.
+```
+
+```example Changing frequency
+:::given
+A 400/230 V, 50 Hz transformer; LV winding to be fed at 25 Hz.
+:::find
+LV voltage for the same magnetising current.
+:::step Keep $V/f$: $230\times\dfrac{25}{50}$
+$115$ V
+:::answer
+115 V.
+```
+
+```example Feeding from the other side
+:::given
+200/100 V, 50 Hz transformer, to be excited at 40 Hz from the 100 V side, same exciting current.
+:::find
+Voltage.
+:::step $100\times\dfrac{40}{50}$
+$80$ V
+:::answer
+80 V.
+```
+
+## Quick revision
+
+```remember
+- Transformer: AC only, same frequency, mutual induction, laminated core.
+- $E = 4.44fN\phi_m$; $E_2/E_1 = N_2/N_1$; $I_2/I_1 = N_1/N_2$.
+- emf lags flux by 90°.
+- Flux ∝ $V/f$: keep $V/f$ constant to keep the same flux and magnetising current.
+```
+
+```watchout
+- The 4.44 already includes the rms conversion; use peak flux $\phi_m$, not rms flux.
+- Current ratio is the **inverse** of the turns ratio.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-no-load'), 1, 'Transformer on no load: magnetising current and inrush', '## The practical transformer on no load
+
+Even with no load, the primary draws a small current $I_0$, the **no-load current** (2–5 % of rated). It has two jobs:
+
+```definition
+- **Magnetising component $I_m$** (or $I_\mu$): sets up the core flux. It is **in phase with the flux** and lags $V_1$ by 90°. It does no work (reactive).
+- **Working (core-loss) component $I_w$**: supplies the **iron (core) losses** (hysteresis + eddy current). It is **in phase with $V_1$**.
+$$I_0 = \sqrt{I_m^2 + I_w^2}, \qquad I_w = I_0\cos\phi_0, \qquad I_m = I_0\sin\phi_0$$
+```
+
+```remember
+- Iron loss is small, but a lot of magnetising current is needed, so $I_m \gg I_w$: the **no-load power factor is very low** (about 0.1–0.3 lagging).
+- Core loss $= V_1I_0\cos\phi_0 = V_1I_w$.
+```
+
+## The no-load phasor diagram
+
+Since the flux is common to both windings, it is drawn as the **reference** phasor:
+1. $\phi$ along the horizontal axis.
+2. $I_m$ along $\phi$.
+3. $E_1$ and $E_2$ lag $\phi$ by 90° (they are induced by it).
+4. $V_1 = -E_1$ (ignoring the tiny primary drop) leads $\phi$ by 90°.
+5. $I_w$ in phase with $V_1$; $I_0$ is the sum of $I_m$ and $I_w$, lagging $V_1$ by $\phi_0$ (close to 90°).
+
+## The magnetising branch
+
+On no load the transformer looks like a shunt branch across the supply:
+
+```formula
+$$R_0 = \frac{V_1}{I_w}\ \ (\text{represents core loss}), \qquad X_0 = \frac{V_1}{I_m}\ \ (\text{represents magnetising})$$
+$$Z_0 = \frac{V_1}{I_0}\ \ \text{at an angle of } \phi_0 \text{ (inductive)}$$
+```
+
+```example Magnetising branch from waveforms
+:::given
+$v = 400\sin314t$; no-load current $i_0 = 2\sin(314t - 85^\circ)$.
+:::find
+Magnetising branch impedance.
+:::step $|Z| = 400/2$
+$200\ \Omega$
+:::step Current lags by 85° → inductive angle
+$+85^\circ$
+:::answer
+$200\angle85^\circ\ \Omega$; no-load pf $= \cos85^\circ = 0.087$.
+```
+
+## Primary current on load
+
+When a load draws $I_2$, the secondary mmf $N_2I_2$ tries to change the core flux. The primary immediately draws an extra **load component** $I_2'' = \dfrac{N_2}{N_1}I_2$ whose mmf cancels it, so the flux stays (almost) the same. Then:
+
+```formula
+$$\vec I_1 = \vec I_0 + \vec I_2'' \qquad\text{(phasor sum)}$$
+```
+
+```example Primary current with a resistive load
+:::given
+Turns ratio 1:2; magnetising current 1 A (core loss neglected); secondary current 1 A into a resistor.
+:::find
+Primary current.
+:::step Load component: $1\times\dfrac21$
+$2$ A, in phase with $V$
+:::step Magnetising current lags $V$ by 90°
+$1$ A
+:::step Phasor sum $\sqrt{2^2 + 1^2}$
+$\sqrt5 = 2.24$ A
+:::answer
+2.24 A.
+```
+
+## Harmonics and inrush current
+
+```remember
+- **Harmonics:** the core''s B–H curve bends (saturation). To get a sinusoidal flux (forced by a sinusoidal voltage), the magnetising current must be **peaky**, rich in the **3rd harmonic** (then 5th, 7th…).
+- **Inrush current:** when a transformer is switched on, the flux must start from zero (or residual), but in steady state it should be at the value fixed by the voltage. If switched on at **voltage zero**, the flux has to swing up to nearly $2\phi_m$ (the doubling effect, like the DC offset of an RL circuit); the core saturates hard and the inrush current can reach 6–10 times rated current for a short time.
+- **Minimum inrush:** switch on at **maximum voltage** (where the steady-state flux passes through zero).
+- Inrush is rich in the **2nd harmonic**; differential relays use 2nd-harmonic restraint so they do not trip on it.
+```
+
+## Quick revision
+
+```remember
+- $I_0 = I_m + I_w$ (phasors); $I_m \gg I_w$ → low no-load pf.
+- Phasor diagram reference: core flux; $E$ lags flux by 90°.
+- $R_0 = V/I_w$, $X_0 = V/I_m$.
+- $I_1 = I_0 + I_2''$ (phasor sum).
+- Magnetising current: 3rd harmonic. Inrush: worst at voltage zero, least at voltage maximum; 2nd harmonic.
+```
+
+```watchout
+- Add $I_0$ and $I_2''$ as phasors, never arithmetically.
+- Large iron-loss component would **raise** the no-load pf; it is the large magnetising component that keeps it low.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-equivalent'), 1, 'Leakage, referred values and the equivalent circuit', '## Why a practical transformer is not ideal
+
+A real transformer differs from the ideal one in four ways:
+
+```formula
+| Imperfection | Effect | Shown in the circuit as |
+|---|---|---|
+| Winding resistance | $I^2R$ copper loss, voltage drop | $R_1$, $R_2$ in series |
+| **Leakage flux**: a little flux links only its own winding | voltage drop (reactive) | leakage reactances $X_1$, $X_2$ in series |
+| Core loss | power loss even at no load | $R_0$ in shunt |
+| Finite permeability | magnetising current | $X_0$ in shunt |
+```
+
+## Referring quantities to one side
+
+To draw one circuit for both windings, we move ("refer") all secondary quantities to the primary side (or the other way). The rule keeps the power and the mmf unchanged:
+
+```formula
+$$R_2'' = R_2\left(\frac{N_1}{N_2}\right)^2, \qquad X_2'' = X_2\left(\frac{N_1}{N_2}\right)^2, \qquad Z_L'' = Z_L\left(\frac{N_1}{N_2}\right)^2$$
+$$V_2'' = V_2\frac{N_1}{N_2}, \qquad I_2'' = I_2\frac{N_2}{N_1}$$
+```
+
+In words: impedances are referred by the **square** of the turns ratio; voltages by the ratio; currents by the inverse ratio.
+
+```example Referring the secondary resistance
+:::given
+A 2000/200 V transformer has $R_2 = 0.02\ \Omega$.
+:::find
+$R_2$ referred to the HV side.
+:::step $(N_1/N_2)^2 = (2000/200)^2$
+$100$
+:::step Multiply
+$0.02\times100 = 2\ \Omega$
+:::answer
+$R_2'' = 2\ \Omega$.
+```
+
+## The equivalent circuit
+
+The **exact equivalent circuit** (referred to the primary): $R_1 + jX_1$ in series, then the shunt branch $R_0 \parallel X_0$, then $R_2'' + jX_2''$ in series, then the load $Z_L''$.
+
+Since $I_0$ is tiny, the shunt branch can be moved to the supply terminals with little error. Then the series parts combine:
+
+```formula
+$$R_{01} = R_1 + R_2'', \qquad X_{01} = X_1 + X_2'', \qquad Z_{01} = \sqrt{R_{01}^2 + X_{01}^2} \quad\text{(equivalent, referred to primary)}$$
+```
+
+This **approximate equivalent circuit** is what we use for regulation and efficiency.
+
+## Per-unit / percentage drops
+
+```definition
+- $\varepsilon_r = \dfrac{I_{1,FL}R_{01}}{V_1}$ — per-unit resistance drop (also = full-load copper loss ÷ rating).
+- $\varepsilon_x = \dfrac{I_{1,FL}X_{01}}{V_1}$ — per-unit reactance drop.
+- $\varepsilon_z = \sqrt{\varepsilon_r^2 + \varepsilon_x^2}$ — per-unit impedance drop (the "% impedance" on the nameplate).
+```
+
+## The transformer as coupled coils
+
+Leakage can also be described by self and mutual inductances. With the secondary **shorted** ($V_2 = 0$):
+
+$$0 = j\omega L_2I_2 + j\omega MI_1 \Rightarrow I_2 = -\frac{M}{L_2}I_1$$
+$$V_1 = j\omega L_1I_1 + j\omega MI_2 = j\omega\left(L_1 - \frac{M^2}{L_2}\right)I_1$$
+
+```formula
+$$L_{eff} = L_1 - \frac{M^2}{L_2} = L_1(1 - k^2), \qquad k = \frac{M}{\sqrt{L_1L_2}}$$
+This is the leakage inductance seen from the primary during an SC test.
+```
+
+```example Effective inductance with the secondary shorted
+:::given
+$L_1 = 800$ mH, $L_2 = 600$ mH, $M = 480$ mH.
+:::find
+Inductance seen by the source.
+:::step $M^2 = 480^2$
+$230\,400$
+:::step $\div L_2 = 600$
+$384$ mH
+:::step $800 - 384$
+$416$ mH
+:::answer
+416 mH. Check: $k = 480/\sqrt{800\times600} = 480/692.8 = 0.693$; $800(1 - 0.48) = 416$ ✓.
+```
+
+## Why the flux falls slightly with load
+
+In the exact circuit, $E_1 = V_1 - I_1(R_1 + jX_1)$. More load → more $I_1$ → bigger drop → $E_1$ falls a little → flux ($\propto E_1$) **decreases slightly** with load. In an ideal transformer it would be strictly constant.
+
+## Quick revision
+
+```remember
+- Series: $R_1, X_1, R_2, X_2$ (copper loss and leakage). Shunt: $R_0, X_0$ (core loss, magnetising).
+- Refer impedances by $(N_1/N_2)^2$.
+- Approximate circuit: $R_{01} = R_1 + R_2''$, $X_{01} = X_1 + X_2''$.
+- Secondary shorted: $L_{eff} = L_1 - M^2/L_2$.
+- Flux decreases slightly as load rises (practical transformer).
+```
+
+```watchout
+- Impedances use the **square** of the turns ratio.
+- Referring to the HV side makes impedances **bigger**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-tests'), 1, 'Open-circuit and short-circuit tests', '## Why tests instead of loading
+
+To find a large transformer''s losses, efficiency and regulation, we could load it fully, but that would waste a lot of power and need a huge load. Two simple tests give all the equivalent-circuit values while using very little power.
+
+## Open-circuit (no-load) test
+
+```definition
+- **Done on:** the **LV side** (HV side left open).
+- **Applied:** **rated voltage** (of the LV side) at rated frequency.
+- **Measured:** $V_0$, $I_0$, $W_0$.
+- **Gives:** **iron (core) loss** and the shunt branch $R_0$, $X_0$.
+```
+
+Why the LV side: rated LV voltage is easy to supply and safe to measure; the current is only a few % of the LV rating.
+
+Why the wattmeter reads core loss: at rated voltage the flux is normal, so the core loss is full; the current is tiny, so copper loss is negligible.
+
+```formula
+$$W_0 = \text{iron loss}, \quad \cos\phi_0 = \frac{W_0}{V_0I_0}, \quad I_w = I_0\cos\phi_0, \quad I_m = I_0\sin\phi_0, \quad R_0 = \frac{V_0}{I_w}, \quad X_0 = \frac{V_0}{I_m}$$
+(values belong to the side on which the test is done)
+```
+
+## Short-circuit test
+
+```definition
+- **Done on:** the **HV side** (LV side shorted by a thick link).
+- **Applied:** a **small voltage** (5–10 % of rated), raised until **rated current** flows.
+- **Measured:** $V_{sc}$, $I_{sc}$, $W_{sc}$.
+- **Gives:** **full-load copper loss** and the series values $R_{eq}$, $X_{eq}$, $Z_{eq}$.
+```
+
+Why the HV side: its rated current is smaller, so ammeters and wattmeter coils are easier; the needed voltage (a few % of HV) is convenient.
+
+Why iron loss is negligible: the applied voltage is only 5–10 % of rated, so the **flux is a small fraction of normal**; iron loss ($\propto$ about $B^2$) is tiny.
+
+```formula
+$$W_{sc} = \text{copper loss at } I_{sc}, \quad Z_{eq} = \frac{V_{sc}}{I_{sc}}, \quad R_{eq} = \frac{W_{sc}}{I_{sc}^2}, \quad X_{eq} = \sqrt{Z_{eq}^2 - R_{eq}^2}$$
+If the test is not at rated current: $P_{cu,FL} = W_{sc}\left(\dfrac{I_{rated}}{I_{sc}}\right)^2$.
+```
+
+```example SC test at 90 % current
+:::given
+SC loss measured at 90 % of rated current: 81 W.
+:::find
+Full-load copper loss.
+:::step Copper loss ∝ current²: $81/(0.9)^2$
+$81/0.81$
+:::answer
+100 W.
+```
+
+## Choosing the meters
+
+```remember
+- OC test: rated voltage, very small current, **very low pf** → a **low power factor (LPF) wattmeter**, small current range.
+- SC test: rated current, small voltage, pf moderate → an ordinary (high pf) wattmeter with a current range above rated current.
+```
+
+```example Pick the wattmeters
+:::given
+230/115 V, 2 kVA. Available: W1 250 V 10 A LPF; W2 250 V 5 A LPF; W3 150 V 10 A HPF; W4 150 V 5 A HPF.
+:::find
+Meters for OC and SC tests.
+:::step OC on 115 V side: voltage range ≥ 115 V, LPF, small current
+W2
+:::step SC on 230 V side: rated current $2000/230$
+$8.7$ A → 10 A range, small voltage, ordinary pf → W3
+:::answer
+W2 for OC, W3 for SC.
+```
+
+## Quick revision
+
+```remember
+- OC test: LV side, rated V → iron loss, $R_0$, $X_0$.
+- SC test: HV side, rated I at 5–10 % V → copper loss, $R_{eq}$, $X_{eq}$; iron loss negligible (low flux).
+- Copper loss scales with current²; iron loss is constant.
+```
+
+```watchout
+- OC on LV, SC on HV — don''t swap them.
+- In the SC test the HV winding is **energized** and the LV winding is **shorted**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-regulation'), 1, 'Voltage regulation', '## What voltage regulation is
+
+When load is put on a transformer, its secondary voltage drops a little because of the drops in $R_{eq}$ and $X_{eq}$. Consumers want this change to be small.
+
+```definition
+**Voltage regulation** = the change in secondary terminal voltage from no load to full load, as a fraction of the rated (no-load) secondary voltage, with primary voltage kept constant:
+$$\text{Regulation} = \frac{V_{2,NL} - V_{2,FL}}{V_{2,NL}}\times100\%$$
+```
+
+(Some books divide by the full-load voltage, "regulation up"; the usual exam convention divides by the rated/no-load voltage.)
+
+```example Regulation from terminal voltages
+:::given
+50/100 V transformer; secondary voltage 95 V on load.
+:::find
+Regulation.
+:::step No-load secondary = rated
+$100$ V
+:::step $(100 - 95)/100$
+$0.05$
+:::answer
+5 %.
+```
+
+## The approximate formula
+
+Exactly as for a short line (Power Systems, "Line performance"), the drop along $V_2$ is about $I(R\cos\phi \pm X\sin\phi)$. In per unit:
+
+```formula
+$$\text{Regulation} \approx \varepsilon_r\cos\phi + \varepsilon_x\sin\phi \quad(\text{lagging})$$
+$$\text{Regulation} \approx \varepsilon_r\cos\phi - \varepsilon_x\sin\phi \quad(\text{leading})$$
+$\varepsilon_r$, $\varepsilon_x$ = per-unit resistance and reactance drops at full load (for a fraction $x$ of full load, multiply by $x$).
+```
+
+```example From % impedance
+:::given
+5 % impedance drop at full load, of which 3 % is resistance; pf 0.8 lagging.
+:::find
+Regulation.
+:::step $\varepsilon_x = \sqrt{5^2 - 3^2}$
+$4\%$
+:::step $3\times0.8$
+$2.4$
+:::step $4\times0.6$
+$2.4$
+:::step Add (lagging)
+$4.8\%$
+:::answer
+4.8 %.
+```
+
+## Effect of power factor
+
+```remember
+- **Lagging pf:** both terms add → positive regulation, larger as pf falls (while $X > R$).
+- **Unity pf:** regulation $= \varepsilon_r$, small.
+- **Leading pf:** the reactance term subtracts → regulation can be **zero** or **negative** (voltage rises on load).
+- **Zero regulation:** leading pf with $\tan\phi = \varepsilon_r/\varepsilon_x$.
+- **Maximum regulation:** lagging pf with $\tan\phi = \varepsilon_x/\varepsilon_r$, i.e. $\cos\phi = \varepsilon_r/\varepsilon_z$; its value is $\varepsilon_z$.
+```
+
+```example Maximum regulation
+:::given
+$\varepsilon_r = 3\%$, $\varepsilon_x = 4\%$.
+:::find
+Maximum regulation and the pf at which it occurs.
+:::step $\varepsilon_z = 5\%$
+maximum regulation 5 %
+:::step $\cos\phi = 3/5$
+$0.6$ lagging
+:::answer
+5 % at pf 0.6 lagging.
+```
+
+## Quick revision
+
+```remember
+- Regulation $= (V_{NL} - V_{FL})/V_{NL}$.
+- $\approx \varepsilon_r\cos\phi \pm \varepsilon_x\sin\phi$.
+- Zero regulation only at leading pf; maximum $= \varepsilon_z$ at $\cos\phi = \varepsilon_r/\varepsilon_z$ lagging.
+```
+
+```watchout
+- $\varepsilon_x = \sqrt{\varepsilon_z^2 - \varepsilon_r^2}$; don''t use $\varepsilon_z$ in place of $\varepsilon_x$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-efficiency'), 1, 'Losses, efficiency and all-day efficiency', '## The two kinds of loss
+
+A transformer has no moving parts, so no friction or windage loss. It has only:
+
+```formula
+| Loss | Where | Depends on | Found by |
+|---|---|---|---|
+| **Iron (core) loss** $P_i$ = hysteresis + eddy current | core | voltage and frequency; **constant** with load | OC test |
+| **Copper loss** $P_{cu}$ = $I_1^2R_1 + I_2^2R_2$ | windings | **(load current)²** | SC test |
+```
+
+```formula
+$$\text{Hysteresis loss } P_h = k_hfB_m^{1.6}, \qquad \text{Eddy loss } P_e = k_ef^2B_m^2t^2 \ (t = \text{lamination thickness})$$
+At a fraction $x$ of full load: $P_{cu} = x^2P_{cu,FL}$.
+```
+
+```example Losses at half load
+:::given
+Full-load copper loss 1000 W; iron loss 500 W.
+:::find
+Copper and iron losses at 50 % load.
+:::step Copper: $1000\times0.5^2$
+$250$ W
+:::step Iron: unchanged
+$500$ W
+:::answer
+250 W and 500 W. At no load the total loss is the iron loss alone.
+```
+
+## Efficiency
+
+```formula
+$$\eta = \frac{\text{output}}{\text{output} + \text{losses}} = \frac{xS\cos\phi}{xS\cos\phi + P_i + x^2P_{cu,FL}}$$
+$S$ = rating (VA), $x$ = fraction of full load, $\cos\phi$ = load pf.
+```
+
+Transformers are very efficient: 95–99 %.
+
+## Condition for maximum efficiency
+
+Divide top and bottom by $x$: the losses per unit output are $\dfrac{P_i}{x} + xP_{cu,FL}$. This is smallest when the two parts are equal:
+
+```formula
+$$\eta_{max}\ \text{when}\ \ x^2P_{cu,FL} = P_i \quad\Longleftrightarrow\quad \textbf{copper loss = iron loss}$$
+$$x = \sqrt{\frac{P_i}{P_{cu,FL}}}$$
+```
+
+```example Load for maximum efficiency
+:::given
+500 kVA; iron loss 500 W; full-load copper loss 2000 W.
+:::find
+Load at maximum efficiency.
+:::step $x = \sqrt{500/2000}$
+$\sqrt{0.25} = 0.5$
+:::step Load
+$0.5\times500 = 250$ kVA
+:::answer
+250 kVA.
+```
+
+```example From OC and SC tests
+:::given
+No-load loss 64 W; SC test at 90 % current gives 81 W.
+:::find
+Current at maximum efficiency.
+:::step Full-load copper loss $81/0.81$
+$100$ W
+:::step $x = \sqrt{64/100}$
+$0.8$
+:::answer
+80 % of rated current.
+```
+
+```remember
+- If the efficiency is the **same** at two loads $x_1$ and $x_2$, the maximum is at $x = \sqrt{x_1x_2}$. Same at full and half load → max at 0.707 → $P_i = 0.5P_{cu,FL}$, so at full load copper loss is **more** than iron loss.
+- Maximum efficiency does not depend on pf (pf only changes the output); the value of $\eta$ is higher at unity pf.
+```
+
+## All-day efficiency
+
+A **distribution transformer** is energised all 24 hours, but fully loaded only for a few. Its iron loss runs all day, while copper loss depends on the load.
+
+```formula
+$$\eta_{all\text{-}day} = \frac{\text{energy output in 24 h (kWh)}}{\text{energy output} + \text{energy losses in 24 h}}$$
+```
+
+```remember
+- Distribution transformers are designed with **low iron loss** (maximum efficiency at a lower load, about 50–70 %).
+- Power transformers (always near full load in a station) are designed for maximum efficiency near full load.
+```
+
+## Quick revision
+
+```remember
+- Iron loss constant; copper loss ∝ load².
+- $\eta_{max}$ when copper loss = iron loss; $x = \sqrt{P_i/P_{cu,FL}}$.
+- Same η at $x_1$ and $x_2$ → $x_{max} = \sqrt{x_1x_2}$.
+- All-day efficiency matters for distribution transformers.
+```
+
+```watchout
+- Remember the square root in $x$.
+- Copper loss at half load is one quarter, not one half.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -11446,6 +12032,904 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-principle';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 200 V / 100 V, 50 Hz transformer is to be excited at 40 Hz from the 100 V side. For the exciting current to be the same, the applied voltage should be', 'A 200 V / 100 V, 50 Hz transformer is to be excited at 40 Hz from the 100 V side. For the exciting current to be the same, the applied voltage should be
+', '**Idea:** Same exciting current means the same core flux, and flux $\propto V/f$.
+
+**Steps:** Keep $V/f$ constant: $V = 100\times\dfrac{40}{50} = $ **80 V**.
+
+**Trap:** 125 V scales the wrong way (it would raise the flux and the magnetising current).
+
+**Also remember:** $E = 4.44fN\phi_m$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 200 V / 100 V, 50 Hz transformer is to be excited at 40 Hz from the 100 V side. For the exciting current to be the same, the applied voltage should be'), stem_md = 'A 200 V / 100 V, 50 Hz transformer is to be excited at 40 Hz from the 100 V side. For the exciting current to be the same, the applied voltage should be
+', solution_md = '**Idea:** Same exciting current means the same core flux, and flux $\propto V/f$.
+
+**Steps:** Keep $V/f$ constant: $V = 100\times\dfrac{40}{50} = $ **80 V**.
+
+**Trap:** 125 V scales the wrong way (it would raise the flux and the magnetising current).
+
+**Also remember:** $E = 4.44fN\phi_m$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '150 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '80 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '125 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-principle');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-principle';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the...', 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
+', '**Idea:** Same magnetising current ⇔ same flux ⇔ same $V/f$.
+
+**Steps:** $V = 230\times\dfrac{25}{50} = $ **115 V**.
+
+**Trap:** 230 V at 25 Hz would double the flux and saturate the core.
+
+**Also remember:** this is why a 50 Hz transformer must not be used on 25 Hz at full voltage.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the...'), stem_md = 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
+', solution_md = '**Idea:** Same magnetising current ⇔ same flux ⇔ same $V/f$.
+
+**Steps:** $V = 230\times\dfrac{25}{50} = $ **115 V**.
+
+**Trap:** 230 V at 25 Hz would double the flux and saturate the core.
+
+**Also remember:** this is why a 50 Hz transformer must not be used on 25 Hz at full voltage.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '230 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '460 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '115 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '65 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-principle');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-principle';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-68';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '68')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The e.m.f. induced in the windings of a transformer will', 'The e.m.f. induced in the windings of a transformer will
+', '**Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
+
+**Steps:** The induced emf **lags the flux by 90°**.
+
+**Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
+
+**Also remember:** the magnetising current is in phase with the flux.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-68', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The e.m.f. induced in the windings of a transformer will'), stem_md = 'The e.m.f. induced in the windings of a transformer will
+', solution_md = '**Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
+
+**Steps:** The induced emf **lags the flux by 90°**.
+
+**Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
+
+**Also remember:** the magnetising current is in phase with the flux.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'lag the core flux by 90°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'be in phase with the core flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'lead the core flux by 90°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'be in anti-phase with the core flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-principle');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-72';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '72')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The phasor diagram of a transformer shows all voltage and current phasors relative to', 'The phasor diagram of a transformer shows all voltage and current phasors relative to
+', '**Idea:** The mutual flux is common to both windings, so it is the natural reference.
+
+**Steps:** The phasor diagram is drawn with the **core flux** as reference; $E_1$, $E_2$ lag it by 90°, $I_m$ is along it.
+
+**Trap:** The primary voltage changes with load; the flux stays almost constant.
+
+**Also remember:** in machines the reference is usually the terminal voltage, in a transformer the flux.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-72', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phasor diagram of a transformer shows all voltage and current phasors relative to'), stem_md = 'The phasor diagram of a transformer shows all voltage and current phasors relative to
+', solution_md = '**Idea:** The mutual flux is common to both windings, so it is the natural reference.
+
+**Steps:** The phasor diagram is drawn with the **core flux** as reference; $E_1$, $E_2$ lag it by 90°, $I_m$ is along it.
+
+**Trap:** The primary voltage changes with load; the flux stays almost constant.
+
+**Also remember:** in machines the reference is usually the terminal voltage, in a transformer the flux.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '72', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'core magnetic flux phasor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'primary input voltage phasor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'no-load current phasor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'core loss component of the no-load current phasor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The no-load power factor of a transformer is small because', 'The no-load power factor of a transformer is small because
+', '**Idea:** $I_0$ has a working (core-loss) part $I_w$ in phase with $V$ and a magnetising part $I_m$ lagging by 90°.
+
+**Steps:** $I_m$ is much larger than $I_w$, so $I_0$ lags $V$ by nearly 90°: pf $= I_w/I_0 \approx 0.1$–0.3. **Magnetizing component is large.**
+
+**Trap:** A large iron-loss component would make the pf higher, not lower.
+
+**Also remember:** $I_0$ is only 2–5 % of rated current.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The no-load power factor of a transformer is small because'), stem_md = 'The no-load power factor of a transformer is small because
+', solution_md = '**Idea:** $I_0$ has a working (core-loss) part $I_w$ in phase with $V$ and a magnetising part $I_m$ lagging by 90°.
+
+**Steps:** $I_m$ is much larger than $I_w$, so $I_0$ lags $V$ by nearly 90°: pf $= I_w/I_0 \approx 0.1$–0.3. **Magnetizing component is large.**
+
+**Trap:** A large iron-loss component would make the pf higher, not lower.
+
+**Also remember:** $I_0$ is only 2–5 % of rated current.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '27', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'iron loss component of $I_0$ is large', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'magnetizing component of $I_0$ is large', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'magnetizing component of $I_0$ is small', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage $v = 400\sin314.16t$ is applied to a 1-phase transformer on no-load. If the no-load current of the transformer is $2\sin(314.16t - 85^\circ)$,...', 'A voltage $v = 400\sin314.16t$ is applied to a 1-phase transformer on no-load. If the no-load current of the transformer is $2\sin(314.16t - 85^\circ)$, then the magnetization branch impedance will be approximately equal to
+', '**Idea:** $Z = V/I$ (peak/peak gives the same ratio as rms/rms).
+
+**Steps:** $|Z| = 400/2 = 200\ \Omega$; current lags by 85°, so the impedance angle is $+85^\circ$: **$200\angle85^\circ$ Ω**.
+
+**Trap:** A lagging current means a **positive** (inductive) impedance angle.
+
+**Also remember:** no-load pf $= \cos85^\circ \approx 0.087$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage $v = 400\sin314.16t$ is applied to a 1-phase transformer on no-load. If the no-load current of the transformer is $2\sin(314.16t - 85^\circ)$,...'), stem_md = 'A voltage $v = 400\sin314.16t$ is applied to a 1-phase transformer on no-load. If the no-load current of the transformer is $2\sin(314.16t - 85^\circ)$, then the magnetization branch impedance will be approximately equal to
+', solution_md = '**Idea:** $Z = V/I$ (peak/peak gives the same ratio as rms/rms).
+
+**Steps:** $|Z| = 400/2 = 200\ \Omega$; current lags by 85°, so the impedance angle is $+85^\circ$: **$200\angle85^\circ$ Ω**.
+
+**Trap:** A lagging current means a **positive** (inductive) impedance angle.
+
+**Also remember:** no-load pf $= \cos85^\circ \approx 0.087$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$141\angle90^\circ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$200\angle-85^\circ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$200\angle85^\circ$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$282\angle-80^\circ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The magnetizing current in a transformer is rich in', 'The magnetizing current in a transformer is rich in
+', '**Idea:** The B–H curve saturates, so a sinusoidal flux needs a peaky (non-sinusoidal) current.
+
+**Steps:** A peaky, half-wave-symmetric wave has odd harmonics, mainly the **3rd**.
+
+**Trap:** Even harmonics cannot appear in a half-wave-symmetric wave (except in inrush, which has a DC offset).
+
+**Also remember:** a delta winding gives a path for these 3rd-harmonic currents.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The magnetizing current in a transformer is rich in'), stem_md = 'The magnetizing current in a transformer is rich in
+', solution_md = '**Idea:** The B–H curve saturates, so a sinusoidal flux needs a peaky (non-sinusoidal) current.
+
+**Steps:** A peaky, half-wave-symmetric wave has odd harmonics, mainly the **3rd**.
+
+**Trap:** Even harmonics cannot appear in a half-wave-symmetric wave (except in inrush, which has a DC offset).
+
+**Also remember:** a delta winding gives a path for these 3rd-harmonic currents.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3rd harmonic', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5th harmonic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7th harmonic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '13th harmonic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-phase transformer is to be switched to the supply to have minimum inrush current. The switch should be closed at', 'A single-phase transformer is to be switched to the supply to have minimum inrush current. The switch should be closed at
+', '**Idea:** In steady state the flux lags the voltage by 90°: flux is zero when the voltage is at its maximum.
+
+**Steps:** Switch on at **maximum voltage** → the flux can start from zero exactly as in steady state → no DC offset in flux → minimum inrush.
+
+**Trap:** Switching at zero voltage is the worst case: flux swings to $2\phi_m$ (doubling effect), the core saturates, and inrush can be 6–8 times rated current.
+
+**Also remember:** harmonic restraint (2nd harmonic) in differential relays prevents tripping on inrush.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer is to be switched to the supply to have minimum inrush current. The switch should be closed at'), stem_md = 'A single-phase transformer is to be switched to the supply to have minimum inrush current. The switch should be closed at
+', solution_md = '**Idea:** In steady state the flux lags the voltage by 90°: flux is zero when the voltage is at its maximum.
+
+**Steps:** Switch on at **maximum voltage** → the flux can start from zero exactly as in steady state → no DC offset in flux → minimum inrush.
+
+**Trap:** Switching at zero voltage is the worst case: flux swings to $2\phi_m$ (doubling effect), the core saturates, and inrush can be 6–8 times rated current.
+
+**Also remember:** harmonic restraint (2nd harmonic) in differential relays prevents tripping on inrush.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'maximum supply voltage', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'zero supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'half of the maximum supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}$ of the maximum supply voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-no-load';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary...', 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary current is 1 A. If core losses and leakage reactances are neglected, the primary current is
+', '**Idea:** Primary current = load component (referred secondary current) + magnetising current, added as phasors.
+
+**Steps:** Load component $= 1\times\dfrac{2}{1} = 2$ A, in phase with $V$ (resistive load). Magnetising current 1 A lags by 90°. $I_1 = \sqrt{2^2 + 1^2} = $ **2.24 A**.
+
+**Trap:** 3 A adds the two arithmetically.
+
+**Also remember:** with turns ratio 1:2 (step-up) the primary current is **twice** the secondary.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary...'), stem_md = 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary current is 1 A. If core losses and leakage reactances are neglected, the primary current is
+', solution_md = '**Idea:** Primary current = load component (referred secondary current) + magnetising current, added as phasors.
+
+**Steps:** Load component $= 1\times\dfrac{2}{1} = 2$ A, in phase with $V$ (resistive load). Magnetising current 1 A lags by 90°. $I_1 = \sqrt{2^2 + 1^2} = $ **2.24 A**.
+
+**Trap:** 3 A adds the two arithmetically.
+
+**Also remember:** with turns ratio 1:2 (step-up) the primary current is **twice** the secondary.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.41 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.24 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-equivalent';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The core flux of a practical transformer with a resistive load', 'The core flux of a practical transformer with a resistive load
+', '**Idea:** In a practical transformer the primary has resistance and leakage reactance.
+
+**Steps:** More load → more primary current → more drop in $R_1$ and $X_1$ → $E_1 = V_1 - I_1Z_1$ falls → flux ($\propto E_1$) **decreases slightly**.
+
+**Trap:** "Strictly constant" is true only for an ideal transformer.
+
+**Also remember:** that is why we say the flux is "practically" constant from no load to full load.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The core flux of a practical transformer with a resistive load'), stem_md = 'The core flux of a practical transformer with a resistive load
+', solution_md = '**Idea:** In a practical transformer the primary has resistance and leakage reactance.
+
+**Steps:** More load → more primary current → more drop in $R_1$ and $X_1$ → $E_1 = V_1 - I_1Z_1$ falls → flux ($\propto E_1$) **decreases slightly**.
+
+**Trap:** "Strictly constant" is true only for an ideal transformer.
+
+**Also remember:** that is why we say the flux is "practically" constant from no load to full load.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'is strictly constant with load changes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increases linearly with load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increases as the square root of the load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decreases with increased load', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-equivalent');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-equivalent';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual...', 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual inductance between these two windings is 480 mH. The secondary winding is short circuited and the primary winding is connected to a 50 Hz sinusoidal voltage source. The resistance of both windings can be neglected. The effective inductance (in mH) seen by the source is
+', '**Idea:** With the secondary shorted, $0 = j\omega L_2I_2 + j\omega MI_1$, so $I_2 = -\dfrac{M}{L_2}I_1$. Then $V_1 = j\omega\left(L_1 - \dfrac{M^2}{L_2}\right)I_1$.
+
+**Steps:** $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230400}{600} = 384$. $L_{eff} = 800 - 384 = $ **416 mH**.
+
+**Trap:** 920 or 200 come from adding or subtracting $M$ directly.
+
+**Also remember:** $L_1 - M^2/L_2 = L_1(1 - k^2)$, the leakage inductance seen from the primary in an SC test.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual...'), stem_md = 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual inductance between these two windings is 480 mH. The secondary winding is short circuited and the primary winding is connected to a 50 Hz sinusoidal voltage source. The resistance of both windings can be neglected. The effective inductance (in mH) seen by the source is
+', solution_md = '**Idea:** With the secondary shorted, $0 = j\omega L_2I_2 + j\omega MI_1$, so $I_2 = -\dfrac{M}{L_2}I_1$. Then $V_1 = j\omega\left(L_1 - \dfrac{M^2}{L_2}\right)I_1$.
+
+**Steps:** $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230400}{600} = 384$. $L_{eff} = 800 - 384 = $ **416 mH**.
+
+**Trap:** 920 or 200 come from adding or subtracting $M$ directly.
+
+**Also remember:** $L_1 - M^2/L_2 = L_1(1 - k^2)$, the leakage inductance seen from the primary in an SC test.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '416', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '440', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '920', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-equivalent');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-tests';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'During SC test, the iron loss of a transformer is negligible because', 'During SC test, the iron loss of a transformer is negligible because
+', '**Idea:** In the SC test only a small voltage (5–10 % of rated) is applied, just enough to circulate rated current.
+
+**Steps:** Flux $\propto V$, so it is a **small fraction of normal flux**; iron loss ($\propto B^{1.6}$ to $B^2$) becomes negligible.
+
+**Trap:** Option A is a result, not the reason.
+
+**Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During SC test, the iron loss of a transformer is negligible because'), stem_md = 'During SC test, the iron loss of a transformer is negligible because
+', solution_md = '**Idea:** In the SC test only a small voltage (5–10 % of rated) is applied, just enough to circulate rated current.
+
+**Steps:** Flux $\propto V$, so it is a **small fraction of normal flux**; iron loss ($\propto B^{1.6}$ to $B^2$) becomes negligible.
+
+**Trap:** Option A is a result, not the reason.
+
+**Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the entire input power is just sufficient to meet copper losses only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the flux produced is a small fraction of the normal flux', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'iron core becomes fully saturated', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'supply frequency is held constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-tests');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-tests';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-73';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '73')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In case of a short-circuit test of a transformer', 'In case of a short-circuit test of a transformer
+', '**Idea:** The SC test needs rated current at a small voltage.
+
+**Steps:** The HV side has the smaller rated current, so meters are easy; the needed voltage (5–10 % of HV rating) is convenient. **HV energized, LV shorted.**
+
+**Trap:** Energizing the LV side would need very large currents at a tiny voltage.
+
+**Also remember:** the OC test is done on the **LV side** (rated LV voltage is easy to supply), HV side open.
+
+**Asked before (APSC):** Forest Ranger 2025 Q31 (OC test always on the low-voltage winding)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-73', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In case of a short-circuit test of a transformer'), stem_md = 'In case of a short-circuit test of a transformer
+', solution_md = '**Idea:** The SC test needs rated current at a small voltage.
+
+**Steps:** The HV side has the smaller rated current, so meters are easy; the needed voltage (5–10 % of HV rating) is convenient. **HV energized, LV shorted.**
+
+**Trap:** Energizing the LV side would need very large currents at a tiny voltage.
+
+**Also remember:** the OC test is done on the **LV side** (rated LV voltage is easy to supply), HV side open.
+
+**Asked before (APSC):** Forest Ranger 2025 Q31 (OC test always on the low-voltage winding)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '73', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high-voltage winding is short-circuited and low-voltage winding is energized', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'high-voltage winding is open-circuited and low-voltage winding is short-circuited', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high-voltage winding is short-circuited and low-voltage winding is open-circuited', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high-voltage winding is energized and low-voltage winding is short-circuited', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-tests');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-tests';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available: W1: 250 V, 10 A, low power...', 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available:
+W1: 250 V, 10 A, low power factor; W2: 250 V, 5 A, low power factor; W3: 150 V, 10 A, high power factor; W4: 150 V, 5 A, high power factor.
+The wattmeters used in the open-circuit test and the short-circuit test will respectively be
+', '**Idea:** OC test: rated voltage, very small current, very low pf. SC test: rated current, small voltage, higher pf.
+
+**Steps:** OC on the 115 V side: needs a voltage range above 115 V (150 or 250 V) and a **low-pf** meter with a small current range → W2 (W1 also fits but 5 A suits the tiny current better). SC on the 230 V side: rated current $2000/230 = 8.7$ A → 10 A range; small voltage; pf not low → **W3**. Answer **W2 and W3**.
+
+**Trap:** Using a 5 A coil for the SC test (8.7 A would overload it).
+
+**Also remember:** LPF wattmeters exist exactly for no-load tests.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available: W1: 250 V, 10 A, low power...'), stem_md = 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available:
+W1: 250 V, 10 A, low power factor; W2: 250 V, 5 A, low power factor; W3: 150 V, 10 A, high power factor; W4: 150 V, 5 A, high power factor.
+The wattmeters used in the open-circuit test and the short-circuit test will respectively be
+', solution_md = '**Idea:** OC test: rated voltage, very small current, very low pf. SC test: rated current, small voltage, higher pf.
+
+**Steps:** OC on the 115 V side: needs a voltage range above 115 V (150 or 250 V) and a **low-pf** meter with a small current range → W2 (W1 also fits but 5 A suits the tiny current better). SC on the 230 V side: rated current $2000/230 = 8.7$ A → 10 A range; small voltage; pf not low → **W3**. Answer **W2 and W3**.
+
+**Trap:** Using a 5 A coil for the SC test (8.7 A would overload it).
+
+**Also remember:** LPF wattmeters exist exactly for no-load tests.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'W1 and W2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'W2 and W4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'W1 and W4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'W2 and W3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-tests');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-regulation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a transformer, zero voltage regulation at full load is', 'In a transformer, zero voltage regulation at full load is
+', '**Idea:** Regulation $\approx \varepsilon_r\cos\phi \pm \varepsilon_x\sin\phi$ (+ lagging, − leading).
+
+**Steps:** It can be zero only when the second term is subtracted: **leading pf**, with $\tan\phi = \varepsilon_r/\varepsilon_x$.
+
+**Trap:** At unity pf the regulation is $\varepsilon_r$, small but not zero.
+
+**Also remember:** at leading pf the regulation can even be negative.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a transformer, zero voltage regulation at full load is'), stem_md = 'In a transformer, zero voltage regulation at full load is
+', solution_md = '**Idea:** Regulation $\approx \varepsilon_r\cos\phi \pm \varepsilon_x\sin\phi$ (+ lagging, − leading).
+
+**Steps:** It can be zero only when the second term is subtracted: **leading pf**, with $\tan\phi = \varepsilon_r/\varepsilon_x$.
+
+**Trap:** At unity pf the regulation is $\varepsilon_r$, small but not zero.
+
+**Also remember:** at leading pf the regulation can even be negative.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'not possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'possible at unity power factor load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'possible at leading power factor load', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'possible at lagging power factor load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-regulation');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-regulation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to...', 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to resistance. The percentage regulation of the transformer at full load with 0.8 lagging power factor is
+', '**Idea:** $\varepsilon_z = 5\%$, $\varepsilon_r = 3\%$, so $\varepsilon_x = \sqrt{25 - 9} = 4\%$. Regulation $= \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$.
+
+**Steps:** $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8 %**.
+
+**Trap:** 6.8 uses 5 % instead of 4 % for the reactance part.
+
+**Also remember:** maximum regulation equals $\varepsilon_z$ (5 %), at a pf of $\varepsilon_r/\varepsilon_z = 0.6$ lagging.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to...'), stem_md = 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to resistance. The percentage regulation of the transformer at full load with 0.8 lagging power factor is
+', solution_md = '**Idea:** $\varepsilon_z = 5\%$, $\varepsilon_r = 3\%$, so $\varepsilon_x = \sqrt{25 - 9} = 4\%$. Regulation $= \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$.
+
+**Steps:** $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8 %**.
+
+**Trap:** 6.8 uses 5 % instead of 4 % for the reactance part.
+
+**Also remember:** maximum regulation equals $\varepsilon_z$ (5 %), at a pf of $\varepsilon_r/\varepsilon_z = 0.6$ lagging.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-regulation');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-regulation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is', 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is
+', '**Idea:** Regulation $= \dfrac{V_{no-load} - V_{full-load}}{V_{rated}}$; the no-load secondary voltage is the rated 100 V.
+
+**Steps:** $\dfrac{100 - 95}{100} = $ **5 %**.
+
+**Trap:** Dividing by 95 V gives 5.26 % (not offered).
+
+**Also remember:** a good transformer has 2–5 % regulation.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is'), stem_md = 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is
+', solution_md = '**Idea:** Regulation $= \dfrac{V_{no-load} - V_{full-load}}{V_{rated}}$; the no-load secondary voltage is the rated 100 V.
+
+**Steps:** $\dfrac{100 - 95}{100} = $ **5 %**.
+
+**Trap:** Dividing by 95 V gives 5.26 % (not offered).
+
+**Also remember:** a good transformer has 2–5 % regulation.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.5 %', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9 %', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 %', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 %', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-regulation');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?', 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?
+', '**Idea:** Maximum efficiency when copper loss = iron loss: fraction of full load $x = \sqrt{P_i/P_{cu,FL}}$.
+
+**Steps:** $x = \sqrt{500/2000} = \sqrt{0.25} = 0.5$ → $0.5\times500 = $ **250 kVA**.
+
+**Trap:** 125 kVA uses $x = 0.25$ (forgot the square root).
+
+**Also remember:** distribution transformers are designed for maximum efficiency at about 50–70 % load.
+
+**Asked before (APSC):** Forest Ranger 2025 Q28 (300 W iron, 600 W copper → 70.7 %)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?'), stem_md = 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?
+', solution_md = '**Idea:** Maximum efficiency when copper loss = iron loss: fraction of full load $x = \sqrt{P_i/P_{cu,FL}}$.
+
+**Steps:** $x = \sqrt{500/2000} = \sqrt{0.25} = 0.5$ → $0.5\times500 = $ **250 kVA**.
+
+**Trap:** 125 kVA uses $x = 0.25$ (forgot the square root).
+
+**Also remember:** distribution transformers are designed for maximum efficiency at about 50–70 % load.
+
+**Asked before (APSC):** Forest Ranger 2025 Q28 (300 W iron, 600 W copper → 70.7 %)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '15', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '250 kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '500 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1000 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '125 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer...', 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer will be respectively
+', '**Idea:** Copper loss $\propto (\text{load})^2$; iron loss is constant (depends on voltage and frequency, not load).
+
+**Steps:** Copper: $1000\times0.5^2 = 250$ W. Iron: 500 W. **250 W and 500 W.**
+
+**Trap:** Halving the copper loss (500 W) instead of quartering it.
+
+**Also remember:** at no load the total loss is just the core loss.
+
+**Asked before (APSC):** JE PHE 2025 Q48 (total loss at no load = core loss)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer...'), stem_md = 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer will be respectively
+', solution_md = '**Idea:** Copper loss $\propto (\text{load})^2$; iron loss is constant (depends on voltage and frequency, not load).
+
+**Steps:** Copper: $1000\times0.5^2 = 250$ W. Iron: 500 W. **250 W and 500 W.**
+
+**Trap:** Halving the copper loss (500 W) instead of quartering it.
+
+**Also remember:** at no load the total loss is just the core loss.
+
+**Asked before (APSC):** JE PHE 2025 Q48 (total loss at no load = core loss)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '16', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '500 W and 500 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '250 W and 500 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '250 W and 250 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 W and 250 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the...', 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the rated currents flowing in its both LV and HV windings, the measured loss is 81 W. The transformer has maximum efficiency when operated at
+', '**Idea:** First get full-load copper loss, then $x = \sqrt{P_i/P_{cu,FL}}$.
+
+**Steps:** $P_{cu,FL} = 81/0.9^2 = 81/0.81 = 100$ W. $x = \sqrt{64/100} = 0.8$: **80 % of rated current**.
+
+**Trap:** Using 81 W directly gives 88.9 %.
+
+**Also remember:** the numbers 64, 81, 100 are chosen as perfect squares; expect such clean numbers.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the...'), stem_md = 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the rated currents flowing in its both LV and HV windings, the measured loss is 81 W. The transformer has maximum efficiency when operated at
+', solution_md = '**Idea:** First get full-load copper loss, then $x = \sqrt{P_i/P_{cu,FL}}$.
+
+**Steps:** $P_{cu,FL} = 81/0.9^2 = 81/0.81 = 100$ W. $x = \sqrt{64/100} = 0.8$: **80 % of rated current**.
+
+**Trap:** Using 81 W directly gives 88.9 %.
+
+**Also remember:** the numbers 64, 81, 100 are chosen as perfect squares; expect such clean numbers.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50.0 % of the rated current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '64.0 % of the rated current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '80.0 % of the rated current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '88.8 % of the rated current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The efficiency of a 100 kVA transformer is 0.98 at full as well as at half load. For this transformer at full load the copper loss', 'The efficiency of a 100 kVA transformer is 0.98 at full as well as at half load. For this transformer at full load the copper loss
+', '**Idea:** Efficiency is the same at two loads, so its maximum lies between them, at $x = \sqrt{1\times0.5} = 0.707$.
+
+**Steps:** Maximum efficiency at 70.7 % load means $P_i = 0.5P_{cu,FL}$: at full load copper loss is **more than** core loss (twice).
+
+**Trap:** Equal losses happen at the maximum-efficiency load, not at full load.
+
+**Also remember:** if η is equal at loads $x_1$ and $x_2$, then $x_{max} = \sqrt{x_1x_2}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The efficiency of a 100 kVA transformer is 0.98 at full as well as at half load. For this transformer at full load the copper loss'), stem_md = 'The efficiency of a 100 kVA transformer is 0.98 at full as well as at half load. For this transformer at full load the copper loss
+', solution_md = '**Idea:** Efficiency is the same at two loads, so its maximum lies between them, at $x = \sqrt{1\times0.5} = 0.707$.
+
+**Steps:** Maximum efficiency at 70.7 % load means $P_i = 0.5P_{cu,FL}$: at full load copper loss is **more than** core loss (twice).
+
+**Trap:** Equal losses happen at the maximum-efficiency load, not at full load.
+
+**Also remember:** if η is equal at loads $x_1$ and $x_2$, then $x_{max} = \sqrt{x_1x_2}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'is less than core loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'is equal to core loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'is more than core loss', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('em-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 119, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'magnetic-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE 1996-2026, ESE 2017-2026, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'em-ch1-mock-pyq');
