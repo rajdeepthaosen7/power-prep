@@ -1,0 +1,266 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-gs-2023-56
+  topic: gs-as-history
+  sources:
+  - code: AEGCLGS-2023
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In which year was Assam separated from Bengal and made a Chief Commissioner's province?
+  options:
+  - label: A
+    md: '1905'
+  - label: B
+    md: '1947'
+  - label: C
+    md: '1874'
+    correct: true
+  - label: D
+    md: '1857'
+  solution: |
+    **Idea:** In **1874** Assam became a Chief Commissioner's province with Shillong as capital.
+
+    **Also remember:** 1905: it joined 'Eastern Bengal and Assam' (Partition of Bengal).
+- key: aegcl-gs-2023-58
+  topic: gs-as-history
+  sources:
+  - code: AEGCLGS-2023
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Who among the following from Assam participated in the Round Table Conference in London in 1930?
+  options:
+  - label: A
+    md: Tarun Ram Phukan
+  - label: B
+    md: Gopinath Bordoloi
+  - label: C
+    md: Chandradhar Barua
+    correct: true
+  - label: D
+    md: Bijoy Bhagawati
+  solution: |
+    **Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam ('Other Provinces') at the First Round Table Conference.
+- key: aegcl-gs-2023-63
+  topic: gs-as-history
+  sources:
+  - code: AEGCLGS-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?
+  options:
+  - label: A
+    md: Rudra Singha
+  - label: B
+    md: Gadadhar Singha
+    correct: true
+  - label: C
+    md: Pratap Singha
+  - label: D
+    md: Gaurinath Singha
+  solution: |
+    **Idea:** **Gadadhar Singha** (1681–96) built the Dhodar Ali with labour of the poor ('dhodar' = idle).
+
+    **Also remember:** Rudra Singha built the Jaysagar tank.
+- key: aegcl-gs-2023-65
+  topic: gs-as-geography
+  sources:
+  - code: AEGCLGS-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f. Pani-Dihing WLS — 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sibsagar, 6. Sonitpur
+  options:
+  - label: A
+    md: a-5, b-4, c-1, d-6, e-3, f-2
+  - label: B
+    md: a-6, b-4, c-2, d-1, e-3, f-5
+    correct: true
+  - label: C
+    md: a-2, b-1, c-6, d-4, e-3, f-5
+  - label: D
+    md: a-6, b-3, c-1, d-2, e-3, f-5
+  solution: |
+    **Idea:** Nameri–Sonitpur, Raimona–Kokrajhar, Laokhowa–Nagaon, Gibbon–Jorhat, Pabitora–Morigaon, Pani-Dihing–Sibsagar.
+
+    **Also remember:** Pobitora has the densest rhino population.
+- key: aegcl-gs-2023-66
+  topic: gs-as-culture
+  sources:
+  - code: AEGCLGS-2023
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the writers with their novels: a. Homen Borgohain, b. Syed Abdul Malik, c. Debendranath Acharya, d. Chandra Prasad Saikia, e. Birendra Kumar Bhattacharya, f. Nirupama Borgohain — 1. Abhijatri, 2. Mrityunjay, 3. Maharathi, 4. Aghari Atmar Kahini, 5. Jangam, 6. Pita Putra
+  options:
+  - label: A
+    md: 5 4 2 1 3 6
+  - label: B
+    md: 5 6 1 2 3 4
+  - label: C
+    md: 6 1 2 3 5 4
+  - label: D
+    md: 6 4 5 3 2 1
+    correct: true
+  solution: |
+    **Idea:** Pita Putra – Homen; Aghari Atmar Kahini – Malik; Jangam – Acharya; Maharathi – Saikia; Mrityunjay – Birendra; Abhijatri – Nirupama → **6 4 5 3 2 1**.
+
+    **Also remember:** Mrityunjay won the Jnanpith (1979).
+- key: aegcl-gs-2023-73
+  topic: gs-as-culture
+  sources:
+  - code: AEGCLGS-2023
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Kirtan Ghosha composed by Srimanta Sankardev is a collection of spiritual verses meant for community singing. Who was the first person to retrieve and print the Kirtan Ghosha from the original written on the bark of the Sanchi tree?
+  options:
+  - label: A
+    md: Ananda Chandra Agarwala
+  - label: B
+    md: Jyoti Prasad Agarwala
+  - label: C
+    md: Haribilash Agarwala
+    correct: true
+  - label: D
+    md: Chandra Kumar Agarwala
+  solution: |
+    **Idea:** **Haribilash Agarwala** first printed the Kirtan Ghosha from the sanchipat manuscript.
+
+    **Also remember:** Jyoti Prasad Agarwala made the first Assamese film, Joymati (1935).
+- key: aegcl-gs-2023-74
+  topic: gs-as-culture
+  sources:
+  - code: AEGCLGS-2023
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra Baruah, f. Binanda Chandra Baruah — 1. Sewali Kavi, 2. Bihogi Kavi, 3. Luit Konwar, 4. Geeti Kavi, 5. Dhwani Kavi, 6. Agni Kavi
+  options:
+  - label: A
+    md: 6 4 1 2 3 5
+    correct: true
+  - label: B
+    md: 5 3 1 2 4 6
+  - label: C
+    md: 4 5 6 3 1 2
+  - label: D
+    md: 3 2 5 1 6 4
+  solution: |
+    **Idea:** Agni Kavi – Kamalakanta; Geeti Kavi – Parvati Prasad; Sewali Kavi – Ratnakanta; Bihogi Kavi – Raghunath; Luit Konwar – Rudra Baruah; Dhwani Kavi – Binanda → **6 4 1 2 3 5**.
+- key: aegcl-gs-2023-72
+  topic: gs-as-culture
+  sources:
+  - code: AEGCLGS-2023
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Who is the director of the movie 'Anunaad — The Resonance', awarded the best film on social issues at the 69th National Film Awards (for 2021)?
+  options:
+  - label: A
+    md: Biswajeet Bora
+  - label: B
+    md: Rima Das
+  - label: C
+    md: Reema Borah
+    correct: true
+  - label: D
+    md: Reema Kagti
+  solution: |
+    **Idea:** **Reema Borah** directed *Anunaad*.
+
+    **Also remember:** Rima Das made *Village Rockstars*.
+- key: apgcl-gs-2023-87
+  topic: gs-as-culture
+  sources:
+  - code: APGCLGS-2023
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
+  options:
+  - label: A
+    md: 1 2 3 4
+  - label: B
+    md: 2 4 1 3
+    correct: true
+  - label: C
+    md: 3 4 1 2
+  - label: D
+    md: 4 1 2 3
+  solution: |
+    **Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
+- key: apgcl-gs-2023-89
+  topic: gs-as-culture
+  sources:
+  - code: APGCLGS-2023
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv) Birendra Kumar Bhattacharya
+  options:
+  - label: A
+    md: (i), (ii) and (iii)
+  - label: B
+    md: (i), (ii) and (iv)
+    correct: true
+  - label: C
+    md: (i), (iii) and (iv)
+  - label: D
+    md: (ii), (iii) and (iv)
+  solution: |
+    **Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
+
+    **Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.

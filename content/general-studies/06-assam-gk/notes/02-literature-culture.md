@@ -1,0 +1,37 @@
+## Assamese literature
+
+```remember
+**Jnanpith Award winners from Assam:**
+- **Birendra Kumar Bhattacharya** (1979) — *Mrityunjay*
+- **Mamoni Raisom (Indira) Goswami** (2000)
+- **Nilmani Phukan** (2021, poet)
+Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pita Putra*).
+```
+
+| Writer | Work |
+|---|---|
+| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (first Sahitya Akademi for Assamese, 1961) |
+| Homen Borgohain | *Pita Putra*, *Aatmanusandhan* |
+| Syed Abdul Malik | *Aghari Atmar Kahini*, *Dhanya Nara Tanu Bhal* |
+| Debendranath Acharya | *Jangam* |
+| Chandra Prasad Saikia | *Maharathi* |
+| Nirupama Borgohain | *Abhijatri* |
+| Kanchan Baruah | *Asimat Jar Heral Seema* |
+| Mamoni Raisom Goswami | *Datal Hatir Uye Khowa Howdah*, *Mamore Dhora Tarowal* |
+| Lakshminath Bezbaroa | *O Mur Apunar Desh* (state song), "father of the Assamese short story" (Rasaraj) |
+| Jyoti Prasad Agarwala | *Joymati* (1935) — first Assamese film; called **Rupkonwar** |
+| Bishnu Prasad Rabha | **Kalaguru** |
+| Bhupen Hazarika | singer–composer, **Sudhakantha**; Bharat Ratna 2019, Dadasaheb Phalke 1992 |
+
+**Poets and their titles:** Kamalakanta Bhattacharya – **Agni Kavi**; Parvati Prasad Baruah – **Geeti Kavi**; Ratnakanta Borkakoti – **Sewali Kavi**; Raghunath Choudhary – **Bihogi Kavi**; Rudra Baruah – **Luit Konwar**; Binanda Chandra Baruah – **Dhwani Kavi**.
+
+## Neo-Vaishnavism and culture
+
+```remember
+- **Srimanta Sankardev** (1449–1568) founded **Ekasarana Dharma**; created **Bhaona** (theatre, the play is an **Ankiya Naat**), **Borgeet** and **Sattriya** dance (a classical dance since 2000). His chief disciple: **Madhavdev**.
+- **Kirtan Ghosha** (Sankardev) — first retrieved and printed by **Haribilash Agarwala** from the original written on **sanchipat** (bark of the agarwood tree).
+- **Majuli**: river island, the centre of satras (monasteries).
+- Festivals: **Bihu** (Rongali/Bohag in April, Kongali/Kati in October, Bhogali/Magh in January); **Ambubachi Mela** at **Kamakhya** (June); **Ali-Aye-Ligang** (Mising); **Baishagu** (Bodo); **Me-Dam-Me-Phi** (Ahom, 31 Jan).
+- Assam's GI tags include muga silk, Joha rice, Tezpur litchi, Bhut Jolokia, Karbi Anglong ginger, gamosa.
+- Folk theatres of India: Tamasha – Maharashtra; Therukoothu – Tamil Nadu; Theyyam – Kerala; Jatra – West Bengal; **Bhaona – Assam**; Dashavatar – Goa/Konkan.
+```

@@ -49,3 +49,20 @@ chapters:
     topics:
       - {slug: gs-re-series, name: "Series, analogies and coding", note: 01-series-analogy-coding.md}
       - {slug: gs-re-directions, name: "Directions, relations, cubes and dice", note: 02-directions-relations-cubes.md}
+  - slug: assam-gk
+    name: Assam GK
+    sort: 6
+    description: Ahom kingdom and freedom struggle; Assamese literature, Jnanpith winners, poets' titles; Sankardev and culture; rivers, national parks and sanctuaries.
+    dir: 06-assam-gk
+    topics:
+      - {slug: gs-as-history, name: "History of Assam", note: 01-history.md}
+      - {slug: gs-as-culture, name: "Literature and culture", note: 02-literature-culture.md}
+      - {slug: gs-as-geography, name: "Geography and wildlife", note: 03-geography-wildlife.md}
+  - slug: static-gk
+    name: General knowledge
+    sort: 7
+    description: Important days, awards and their fields, books, Constitution basics, abbreviations; science facts, capitals, operations and sports.
+    dir: 07-static-gk
+    topics:
+      - {slug: gs-st-days-awards, name: "Days, awards, books and abbreviations", note: 01-days-awards-books.md}
+      - {slug: gs-st-science, name: "Science, world and sports", note: 02-science-world.md}

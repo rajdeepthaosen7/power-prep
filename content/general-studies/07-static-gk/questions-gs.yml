@@ -1,0 +1,547 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-gs-2023-51
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following parts of the Sun is visible to humans?
+  options:
+  - label: A
+    md: Photosphere
+    correct: true
+  - label: B
+    md: Corona
+  - label: C
+    md: Chromosphere
+  - label: D
+    md: Core
+  solution: |
+    **Idea:** The bright surface we see is the **photosphere**.
+
+    **Also remember:** corona: seen in a total eclipse.
+- key: aegcl-gs-2023-52
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which is the first city in India to have 100 percent drink-from-tap water supply?
+  options:
+  - label: A
+    md: Puri
+    correct: true
+  - label: B
+    md: Guwahati
+  - label: C
+    md: Gangtok
+  - label: D
+    md: Pune
+  solution: |
+    **Idea:** **Puri** (Odisha, 2021, 'Drink from Tap' mission).
+- key: aegcl-gs-2023-54
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In which country does the Indian Government organise an annual flagship cultural festival called SARANG?
+  options:
+  - label: A
+    md: South Korea
+    correct: true
+  - label: B
+    md: Vietnam
+  - label: C
+    md: Cambodia
+  - label: D
+    md: Malaysia
+  solution: |
+    **Idea:** **SARANG** (Korean for 'love') is held in **South Korea**.
+- key: aegcl-gs-2023-55
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Name the rescue operation launched by the Indian Government to evacuate its stranded citizens from conflict-ridden Sudan.
+  options:
+  - label: A
+    md: Operation Ganga
+  - label: B
+    md: Operation Kaveri
+    correct: true
+  - label: C
+    md: Operation Narmada
+  - label: D
+    md: Operation Krishna
+  solution: |
+    **Idea:** **Operation Kaveri** (April 2023).
+
+    **Also remember:** Ganga = Ukraine (2022); Ajay = Israel (2023).
+- key: aegcl-gs-2023-57
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
+  options:
+  - label: A
+    md: 4 1 2 3
+  - label: B
+    md: 2 3 4 1
+  - label: C
+    md: 1 4 2 3
+  - label: D
+    md: 3 4 1 2
+    correct: true
+  solution: |
+    **Idea:** Baku, Tashkent, Ashgabat, Astana → **3 4 1 2**.
+- key: aegcl-gs-2023-60
+  topic: gs-st-days-awards
+  sources:
+  - code: AEGCLGS-2023
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How many goals and targets were earmarked?
+  options:
+  - label: A
+    md: 7 goals, 169 targets
+  - label: B
+    md: 17 goals, 169 targets
+    correct: true
+  - label: C
+    md: 25 goals, 150 targets
+  - label: D
+    md: 15 goals, 175 targets
+  solution: |
+    **Idea:** **17 goals, 169 targets** (2015).
+- key: aegcl-gs-2023-61
+  topic: gs-st-days-awards
+  sources:
+  - code: AEGCLGS-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3. West Bengal, 4. Kerala, 5. Goa and Konkan region, 6. Assam
+  options:
+  - label: A
+    md: 2 1 4 3 6 5
+    correct: true
+  - label: B
+    md: 5 4 1 6 3 2
+  - label: C
+    md: 2 1 4 5 3 6
+  - label: D
+    md: 5 4 1 6 2 3
+  solution: |
+    **Idea:** Tamasha–Maharashtra, Therukoothu–Tamil Nadu, Theyyam–Kerala, Jatra–West Bengal, Bhaona–Assam, Dashavatar–Goa/Konkan.
+- key: aegcl-gs-2023-64
+  topic: gs-st-days-awards
+  sources:
+  - code: AEGCLGS-2023
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Who amongst the following did not win the Nobel Prize for literature?
+  options:
+  - label: A
+    md: Leo Tolstoy
+    correct: true
+  - label: B
+    md: Winston Churchill
+  - label: C
+    md: Ernest Hemingway
+  - label: D
+    md: None of these
+  solution: |
+    **Idea:** **Tolstoy** was nominated but never won.
+
+    **Also remember:** Churchill 1953, Hemingway 1954.
+- key: aegcl-gs-2023-67
+  topic: gs-st-days-awards
+  sources:
+  - code: AEGCLGS-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Indian Constitution was adopted on 26th November, 1949 and came into force on 26th January, 1950. How many articles and schedules constituted the original Constitution?
+  options:
+  - label: A
+    md: 375 articles, 7 schedules
+  - label: B
+    md: 395 articles, 8 schedules
+    correct: true
+  - label: C
+    md: 395 articles, 12 schedules
+  - label: D
+    md: 390 articles, 12 schedules
+  solution: |
+    **Idea:** Original: **395 articles, 8 schedules** (22 parts).
+
+    **Also remember:** now 12 schedules.
+- key: aegcl-gs-2023-70
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?
+  options:
+  - label: A
+    md: Albert Einstein
+  - label: B
+    md: J. Robert Oppenheimer
+    correct: true
+  - label: C
+    md: Ernest Rutherford
+  - label: D
+    md: Enrico Fermi
+  solution: |
+    **Idea:** **J. Robert Oppenheimer** led the Manhattan Project.
+- key: aegcl-gs-2023-71
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '71'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
+  options:
+  - label: A
+    md: Nasik
+  - label: B
+    md: Rajkot
+  - label: C
+    md: Port Blair
+    correct: true
+  - label: D
+    md: Pune
+  solution: |
+    **Idea:** Veer Savarkar International Airport is at **Port Blair** (Sri Vijaya Puram).
+
+    **Also remember:** Port Blair was renamed Sri Vijaya Puram in 2024.
+- key: aegcl-gs-2023-75
+  topic: gs-st-science
+  sources:
+  - code: AEGCLGS-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following is an mRNA vaccine used against COVID-19 infection?
+  options:
+  - label: A
+    md: Sinovac
+  - label: B
+    md: Moderna
+    correct: true
+  - label: C
+    md: Sputnik
+  - label: D
+    md: Novavax
+  solution: |
+    **Idea:** **Moderna** (and Pfizer-BioNTech) are mRNA vaccines.
+
+    **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
+- key: apgcl-gs-2023-88
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
+  options:
+  - label: A
+    md: Both (i) and (ii) are true
+  - label: B
+    md: (i) is true and (ii) is false
+    correct: true
+  - label: C
+    md: (i) is false and (ii) is true
+  - label: D
+    md: Both (i) and (ii) are false
+  solution: |
+    **Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
+- key: apgcl-gs-2023-90
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following movies was India's official entry to the Academy Awards, 2023?
+  options:
+  - label: A
+    md: RRR
+  - label: B
+    md: The Elephant Whisperers
+  - label: C
+    md: Chhello Show
+    correct: true
+  - label: D
+    md: Sardar Udham
+  solution: |
+    **Idea:** **Chhello Show** (Gujarati) was India's official entry; RRR's 'Naatu Naatu' and *The Elephant Whisperers* won Oscars in other categories.
+- key: apgcl-gs-2023-91
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
+  options:
+  - label: A
+    md: 3 1 4 2
+    correct: true
+  - label: B
+    md: 2 1 4 3
+  - label: C
+    md: 1 3 2 4
+  - label: D
+    md: 4 1 3 2
+  solution: |
+    **Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
+- key: apgcl-gs-2023-92
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What does GPT stand for in ChatGPT?
+  options:
+  - label: A
+    md: General Purpose Trainee
+  - label: B
+    md: Generated Transformer Programmable
+  - label: C
+    md: Generate Program Train
+  - label: D
+    md: Generative Pre-trained Transformer
+    correct: true
+  solution: |
+    **Idea:** **Generative Pre-trained Transformer**.
+- key: apgcl-gs-2023-93
+  topic: gs-st-science
+  sources:
+  - code: APGCLGS-2023
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
+  options:
+  - label: A
+    md: (i) and (ii)
+  - label: B
+    md: (i) and (iv)
+    correct: true
+  - label: C
+    md: (ii) and (iii)
+  - label: D
+    md: (ii) and (iv)
+  solution: |
+    **Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
+
+    **Also remember:** Domiasiat is known for uranium.
+- key: apgcl-gs-2023-95
+  topic: gs-st-science
+  sources:
+  - code: APGCLGS-2023
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
+  options:
+  - label: A
+    md: (i)
+  - label: B
+    md: (ii)
+  - label: C
+    md: (iii)
+  - label: D
+    md: (iv)
+    correct: true
+  solution: |
+    **Idea:** Chandrayaan-3 was **ISRO's own** mission — not with Roscosmos.
+
+    **Also remember:** V. Narayanan became ISRO chairman in January 2025.
+- key: apgcl-gs-2023-96
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the days to their dates: a. International Women's Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
+  options:
+  - label: A
+    md: 3 2 4 1
+  - label: B
+    md: 4 3 2 1
+    correct: true
+  - label: C
+    md: 2 3 1 4
+  - label: D
+    md: 1 2 3 4
+  solution: |
+    **Idea:** Women's Day 8 Mar, Yoga Day 21 Jun, Environment Day 5 Jun, Labour Day 1 May → **4 3 2 1**.
+- key: apgcl-gs-2023-97
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements are true? (i) Children's Day in India is celebrated on November 14. (ii) World Children's Day takes place on November 20. (iii) November 14 marks the birthday of Pandit Jawaharlal Nehru. (iv) November 20 marks the adoption of the Declaration of the Rights of the Child by the UN in 1959.
+  options:
+  - label: A
+    md: (i) and (ii) only
+  - label: B
+    md: (i), (ii) and (iii) only
+  - label: C
+    md: (i), (iii) and (iv) only
+  - label: D
+    md: (i), (ii), (iii) and (iv)
+    correct: true
+  solution: |
+    **Idea:** All four are true.
+
+    **Also remember:** the UN Convention on the Rights of the Child was also adopted on 20 Nov (1989).
+- key: apgcl-gs-2023-98
+  topic: gs-st-days-awards
+  sources:
+  - code: APGCLGS-2023
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is false regarding Vijay Diwas?
+  options:
+  - label: A
+    md: It takes place on 17 December.
+    correct: true
+  - label: B
+    md: It marks the day of surrender by Pakistani troops in the 1971 war.
+  - label: C
+    md: It is celebrated in India and Bangladesh.
+  - label: D
+    md: It honours the soldiers of the 1971 war.
+  solution: |
+    **Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
+
+    **Also remember:** Kargil Vijay Diwas: 26 July.
