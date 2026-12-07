@@ -1,0 +1,320 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-22
+  topic: em9-v-curves
+  sources:
+  - code: AEGCL-2023
+    q: '22'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What are the conditions to be satisfied for an alternator to be synchronized with an incoming supply? 1. Equal voltage 2. Equal frequency 3. Same power rating 4. Same phase sequence
+  options:
+  - label: A
+    md: 1, 2 and 3
+  - label: B
+    md: 1, 2 and 4
+    correct: true
+  - label: C
+    md: 2, 3 and 4
+  - label: D
+    md: 1, 3 and 4
+  solution: |
+    **Idea:** At the instant of closing, the two voltages must match exactly.
+
+    **Steps:** Equal **voltage**, equal **frequency**, same **phase sequence** (and in phase at the moment). Power rating does not matter. **1, 2, 4**.
+
+    **Trap:** Machines of any size can run in parallel.
+
+    **Also remember:** checked with voltmeters, frequency meter, **synchroscope** or lamps (dark-lamp method).
+- key: aegcl-2023-23
+  topic: em9-v-curves
+  sources:
+  - code: AEGCL-2023
+    q: '23'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the excitation of a 3-phase alternator operating on infinite bus-bars is changed, then which one of the following shall alter?
+  options:
+  - label: A
+    md: Active power of the machine
+  - label: B
+    md: Reactive power of the machine
+    correct: true
+  - label: C
+    md: Terminal voltage of the machine
+  - label: D
+    md: Frequency of the machine
+  solution: |
+    **Idea:** On an infinite bus, V and f are fixed; real power is set by the prime mover.
+
+    **Steps:** Changing the field changes only the **reactive power** (and the power factor, current, load angle).
+
+    **Trap:** Active power changes only by changing the turbine input.
+
+    **Also remember:** over-excited generator supplies VARs (lagging pf); under-excited absorbs them.
+
+    **Asked before (APSC):** GATE 2026 Q22 (raising excitation at upf: current rises, pf becomes lagging, load angle falls)
+- key: gate-2017-2-5
+  topic: em9-v-curves
+  sources:
+  - code: GATE-2017_2
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If a synchronous motor is running at a leading power factor, its excitation induced voltage $E_f$ is
+  options:
+  - label: A
+    md: equal to terminal voltage $V_t$
+  - label: B
+    md: higher than the terminal voltage $V_t$
+    correct: true
+  - label: C
+    md: less than terminal voltage $V_t$
+  - label: D
+    md: dependent upon supply voltage $V_t$
+  solution: |
+    **Idea:** For a motor, $E_f = V_t - jX_sI$.
+
+    **Steps:** Leading current → the $-jX_sI$ term adds → $E_f > V_t$: the motor is **over-excited**.
+
+    **Trap:** For a **generator**, leading pf goes with under-excitation.
+
+    **Also remember:** an over-excited synchronous motor on no load = synchronous condenser.
+- key: gate-2019-11
+  topic: em9-v-curves
+  sources:
+  - code: GATE-2019
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase synchronous motor draws 200 A from the line at unity power factor at rated load. Considering the same line voltage and load, the line current at a power factor of 0.5 leading is
+  options:
+  - label: A
+    md: 100 A
+  - label: B
+    md: 200 A
+  - label: C
+    md: 300 A
+  - label: D
+    md: 400 A
+    correct: true
+  solution: |
+    **Idea:** Same load and voltage → same real power → $I\cos\phi$ constant.
+
+    **Steps:** $200\times1 = I\times0.5$ → **I = 400 A**.
+
+    **Trap:** Unity pf gives the **minimum** current (bottom of the V-curve).
+
+    **Also remember:** V-curve: current against field current at constant load.
+- key: gate-2017-1-20
+  topic: em9-power-angle
+  sources:
+  - code: GATE-2017_1
+    q: '20'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase, 50 Hz, star-connected cylindrical-rotor synchronous machine is running as a motor. The machine is operated from a 6.6 kV grid and draws current at unity power factor (UPF). The synchronous reactance of the motor is 30 Ω per phase. The load angle is 30°. The power delivered to the motor in kW is
+  nat:
+    min: 837
+    max: 839.5
+  options:
+  - label: A
+    md: '419.2'
+  - label: B
+    md: '726.0'
+  - label: C
+    md: '838.3'
+    correct: true
+  - label: D
+    md: '1452'
+  solution: |
+    **Idea:** At upf, $V$, $IX$ and $E$ form a right triangle with $\delta$ opposite $IX$.
+
+    **Steps:** $V_{ph} = 3810.5$ V. $IX = V\tan30^\circ = 2200$ V → $I = 73.33$ A. $P = 3VI = 3\times3810.5\times73.33 = $ **838.3 kW**.
+
+    **Trap:** Using line voltage with $3VI$.
+
+    **Also remember:** check with $P = \dfrac{3EV}{X}\sin\delta$, $E = V/\cos30^\circ$.
+- key: gate-2025-35
+  topic: em9-power-angle
+  sources:
+  - code: GATE-2025
+    q: '35'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The induced emf in a 3.3 kV, 4 pole, 3-phase star connected synchronous motor is equal and in phase with the terminal voltage at no load. On application of a mechanical load, the induced emf phasor is deflected by an angle of 2° mechanical with respect to the terminal voltage phasor. If the synchronous reactance is 2 Ω and stator resistance is negligible, then the motor armature current magnitude, in ampere, during loaded condition is closest to
+  nat:
+    min: 66.3
+    max: 66.7
+  options:
+  - label: A
+    md: '33.24'
+  - label: B
+    md: '66.48'
+    correct: true
+  - label: C
+    md: '95.25'
+  - label: D
+    md: '132.9'
+  solution: |
+    **Idea:** Electrical angle = (P/2) × mechanical angle; current $= |V - E|/X_s$.
+
+    **Steps:** $\delta = 2\times2^\circ = 4^\circ$. $V = E = 1905.3$ V. $|V - E| = 2V\sin(\delta/2) = 2\times1905.3\times\sin2^\circ = 132.98$ V. $I = 132.98/2 = $ **66.48 A**.
+
+    **Trap:** Using 2° electrical gives 33.24 A.
+
+    **Also remember:** electrical degrees = (poles/2) × mechanical degrees.
+- key: aegcl-2023-24
+  topic: em9-power-angle
+  sources:
+  - code: AEGCL-2023
+    q: '24'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the alternator is connected to an infinite busbar, the maximum output at the given excitation is
+  options:
+  - label: A
+    md: 5.0 MW
+  - label: B
+    md: 8.9 MW
+  - label: C
+    md: 15.4 MW
+    correct: true
+  - label: D
+    md: 46.2 MW
+  solution: |
+    **Idea:** $P_{max} = \dfrac{3E_{ph}V_{ph}}{X} = \dfrac{E_LV_L}{X}$.
+
+    **Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
+
+    **Trap:** Multiplying line values by 3 (46.2 MW).
+
+    **Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
+- key: gate-2018-2
+  topic: em9-power-angle
+  sources:
+  - code: GATE-2018
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a salient pole synchronous motor, the developed reluctance torque attains the maximum value when the load angle in electrical degrees is
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: '45'
+    correct: true
+  - label: C
+    md: '60'
+  - label: D
+    md: '90'
+  solution: |
+    **Idea:** Reluctance power $\propto \sin2\delta$.
+
+    **Steps:** $\sin2\delta$ is maximum at $2\delta = 90^\circ$ → **$\delta = 45^\circ$**.
+
+    **Trap:** 90° is the maximum of the excitation (cylindrical) term.
+
+    **Also remember:** reluctance term $= \dfrac{V^2}{2}\left(\dfrac1{X_q} - \dfrac1{X_d}\right)\sin2\delta$.
+- key: apdcl-2023-68
+  topic: em9-power-angle
+  sources:
+  - code: APDCL-2023
+    q: '68'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The angle between the rotor poles and stator poles in a synchronous motor is known as
+  options:
+  - label: A
+    md: power factor angle
+  - label: B
+    md: torque angle
+    correct: true
+  - label: C
+    md: synchronizing angle
+  - label: D
+    md: angle of retardation
+  solution: |
+    **Idea:** Under load the rotor falls back a little behind the rotating stator field.
+
+    **Steps:** That angle is the **torque (load) angle** $\delta$; torque $\propto\sin\delta$.
+
+    **Trap:** Power factor angle is between voltage and current.
+
+    **Also remember:** if $\delta$ exceeds 90° (cylindrical rotor), the motor pulls out of step.
+- key: gate-2014-s3-11
+  topic: em9-v-curves
+  sources:
+  - code: GATE-2014
+    q: S3-Q11
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a synchronous machine, hunting is predominantly damped by
+  options:
+  - label: A
+    md: mechanical losses in the rotor
+  - label: B
+    md: iron losses in the rotor
+  - label: C
+    md: copper losses in the stator
+  - label: D
+    md: copper losses in the rotor
+    correct: true
+  solution: |
+    **Idea:** During hunting the rotor speed swings around synchronous speed, so the damper bars see slip.
+
+    **Steps:** Induced currents in the **damper (rotor) bars** dissipate energy → **copper losses in the rotor** damp the oscillations.
+
+    **Trap:** Stator losses hardly depend on rotor swings.
+
+    **Also remember:** hunting = rotor oscillation about the new load angle after a sudden load change.

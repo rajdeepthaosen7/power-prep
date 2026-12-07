@@ -1,0 +1,160 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-35
+  topic: em8-armature-reaction
+  sources:
+  - code: APGCL-2023
+    q: '35'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A synchronous generator is feeding a zero power factor (lagging) load at rated current. The armature reaction is
+  options:
+  - label: A
+    md: magnetizing
+  - label: B
+    md: demagnetizing
+    correct: true
+  - label: C
+    md: cross-magnetizing
+  - label: D
+    md: ineffective
+  solution: |
+    **Idea:** The armature mmf's position depends on the current's phase relative to the emf.
+
+    **Steps:** ZPF **lagging** current puts the armature mmf directly **against** the field → **demagnetizing**.
+
+    **Trap:** Leading ZPF → magnetizing; unity pf → cross-magnetizing.
+
+    **Also remember:** that is why lagging loads need more field current to hold voltage.
+- key: apgcl-2023-30
+  topic: em8-armature-reaction
+  sources:
+  - code: APGCL-2023
+    q: '30'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The resultant flux density in the air gap of a synchronous generator is the lowest during
+  options:
+  - label: A
+    md: open circuit
+  - label: B
+    md: solid short circuit
+    correct: true
+  - label: C
+    md: full load
+  - label: D
+    md: half load
+  solution: |
+    **Idea:** Short-circuit current is almost purely inductive (lagging 90°).
+
+    **Steps:** Strong **demagnetizing** armature reaction cancels most of the field flux → air-gap flux is **lowest on short circuit** (the core is unsaturated).
+
+    **Trap:** Open circuit has the full field flux.
+
+    **Also remember:** that is why the SC characteristic is a straight line.
+- key: gate-2009-6
+  topic: em8-regulation
+  sources:
+  - code: GATE-2009
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A field excitation of 20 A in a certain alternator results in an armature current of 400 A in short circuit and a terminal voltage of 2000 V on open circuit. The magnitude of the internal voltage drop within the machine at a load current of 200 A is
+  options:
+  - label: A
+    md: 1 V
+  - label: B
+    md: 10 V
+  - label: C
+    md: 100 V
+  - label: D
+    md: 1000 V
+    correct: true
+  solution: |
+    **Idea:** $Z_s = \dfrac{E_{oc}}{I_{sc}}$ at the same field current.
+
+    **Steps:** $Z_s = 2000/400 = 5$ Ω. Drop $= 200\times5 = $ **1000 V**.
+
+    **Trap:** Using the field current anywhere.
+
+    **Also remember:** this is the EMF (synchronous impedance) method — it overestimates regulation.
+- key: gate-2014-s1-13
+  topic: em8-regulation
+  sources:
+  - code: GATE-2014
+    q: S1-Q13
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A star connected 400 V, 50 Hz, 4 pole synchronous machine gave: open circuit test $V_{oc} = 400$ V (rms, line-to-line) at field current 2.3 A; short circuit test $I_{sc} = 10$ A (rms, phase) at field current 1.5 A. The value of per phase synchronous impedance in Ω at rated voltage is
+  nat:
+    min: 14.9
+    max: 15.2
+  options:
+  - label: A
+    md: '9.8'
+  - label: B
+    md: '15.06'
+    correct: true
+  - label: C
+    md: '23.1'
+  - label: D
+    md: '26.1'
+  solution: |
+    **Idea:** Use the same field current for both: scale the (linear) SC current.
+
+    **Steps:** At 2.3 A, $I_{sc} = 10\times\dfrac{2.3}{1.5} = 15.33$ A. $Z_s = \dfrac{400/\sqrt3}{15.33} = \dfrac{230.9}{15.33} = $ **15.06 Ω**.
+
+    **Trap:** Using line voltage (26.1 Ω) or not scaling $I_{sc}$ (23.1 Ω).
+
+    **Also remember:** the SC characteristic is linear, the OC one saturates.
+- key: gate-2020-7
+  topic: em8-regulation
+  sources:
+  - code: GATE-2020
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three-phase cylindrical rotor synchronous generator has synchronous reactance $X_s$ and negligible armature resistance. Terminal voltage per phase is $V_t$ and induced emf per phase is $E_f$. P: For any three-phase balanced leading load, $V_t$ is always more than $E_f$. Q: For any three-phase balanced lagging load, $E_f$ is always more than $V_t$. Which is correct?
+  options:
+  - label: A
+    md: P is true, Q is false
+  - label: B
+    md: P is false, Q is true
+    correct: true
+  - label: C
+    md: Both are true
+  - label: D
+    md: Both are false
+  solution: |
+    **Idea:** $E_f = V_t + jX_sI$.
+
+    **Steps:** Lagging current: $jX_sI$ adds to $V_t$ in phase-ish → $E_f > V_t$ **always** (Q true). Leading: if the lead is small (near upf), $E_f$ is still larger than $V_t$ → P is **not always** true.
+
+    **Trap:** Thinking every leading load gives negative regulation.
+
+    **Also remember:** regulation is negative only for sufficiently leading pf.

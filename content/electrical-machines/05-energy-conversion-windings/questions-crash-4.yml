@@ -1,0 +1,97 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-33
+  topic: em5-windings
+  sources:
+  - code: APGCL-2023
+    q: '33'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    It is desirable to eliminate 5th harmonic voltage from the phase voltage of an alternator. The coils should be short-pitched by an electrical angle of
+  options:
+  - label: A
+    md: 30°
+  - label: B
+    md: 36°
+    correct: true
+  - label: C
+    md: 72°
+  - label: D
+    md: 18°
+  solution: |
+    **Idea:** Pitch factor for harmonic $n$: $k_{pn} = \cos\dfrac{n\alpha}{2}$, $\alpha$ = short-pitch angle.
+
+    **Steps:** Make $\cos\dfrac{5\alpha}{2} = 0$ → $\dfrac{5\alpha}{2} = 90^\circ$ → **$\alpha = 36^\circ$** (coil span 144°).
+
+    **Trap:** 72° is $2\times36$ (that would kill the 5th too but cut the fundamental a lot more).
+
+    **Also remember:** to kill the $n$-th harmonic: short-pitch by $180^\circ/n$.
+- key: gate-2021-8
+  topic: em5-windings
+  sources:
+  - code: GATE-2021
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match each constructional feature with its machine type and the problem it reduces. Features: (P) damper bars, (Q) skewed rotor slots, (R) compensating winding. Machines: (S) induction motor, (U) synchronous machine, (V) DC machine. Problems: (X) hunting, (Y) magnetic locking, (Z) armature reaction.
+  options:
+  - label: A
+    md: P-U-X, Q-S-Y, R-V-Z
+    correct: true
+  - label: B
+    md: P-S-Y, Q-U-X, R-V-Z
+  - label: C
+    md: P-U-Z, Q-S-Y, R-V-X
+  - label: D
+    md: P-V-X, Q-S-Z, R-U-Y
+  solution: |
+    **Idea:** Recall where each feature is used.
+
+    **Steps:** Damper bars → synchronous machine → **hunting**. Skewed slots → induction motor → **magnetic locking (cogging)**. Compensating winding → DC machine → **armature reaction** (under the pole faces). **P-U-X, Q-S-Y, R-V-Z.**
+
+    **Trap:** Interpoles also help commutation in DC machines, but the compensating winding is the one in the pole faces.
+
+    **Also remember:** damper bars also help a synchronous motor **start**.
+- key: gate-2026-20
+  topic: em5-energy
+  sources:
+  - code: GATE-2026
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A certain application requires power at a frequency of 16.67 Hz, while the available grid frequency is 50 Hz. A 3-phase synchronous motor connected to the 50 Hz grid, driving a synchronous generator, is used for this application. Which one of the following combinations is a suitable choice for the number of poles in the motor and generator, respectively?
+  options:
+  - label: A
+    md: 2, 6
+  - label: B
+    md: 6, 2
+    correct: true
+  - label: C
+    md: 4, 4
+  - label: D
+    md: 2, 4
+  solution: |
+    **Idea:** Both machines share one shaft speed: $\dfrac{120f_m}{P_m} = \dfrac{120f_g}{P_g}$.
+
+    **Steps:** $\dfrac{P_g}{P_m} = \dfrac{16.67}{50} = \dfrac13$ → motor **6** poles (1000 rpm), generator **2** poles (1000 rpm → 16.67 Hz).
+
+    **Trap:** (A) gives 50 × 3 = 150 Hz.
+
+    **Also remember:** $f = \dfrac{PN}{120}$ for any synchronous machine.
+
+    **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)

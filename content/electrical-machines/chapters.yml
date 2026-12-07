@@ -74,6 +74,10 @@ chapters:
                     transformers-parallel-operation-140, transformers-autotransformer-141]
 
   - slug: energy-conversion-windings
+    dir: 05-energy-conversion-windings
+    topics:
+      - {slug: em5-windings, name: "AC windings, pitch and distribution factors", note: 01-ac-windings.md}
+      - {slug: em5-energy, name: "Electromechanical energy conversion", note: 02-energy-conversion.md}
     name: Energy conversion and AC windings
     sort: 5
     description: Electromechanical energy conversion, rotating magnetic field, pitch and distribution factors, machine construction details.
@@ -107,6 +111,10 @@ chapters:
                     single-phase-induction-motor-101, special-machines-stepper-motor-189]
 
   - slug: synchronous-generator
+    dir: 08-synchronous-generator
+    topics:
+      - {slug: em8-armature-reaction, name: "Construction and armature reaction", note: 01-construction-armature-reaction.md}
+      - {slug: em8-regulation, name: "OC/SC tests and voltage regulation", note: 02-tests-regulation.md}
     name: Synchronous generators
     sort: 8
     description: Cylindrical and salient pole machines, induced EMF, armature reaction, OC and SC tests, regulation, two-reaction theory.
@@ -115,6 +123,10 @@ chapters:
                     synchronous-machines-salient-pole-two-reaction-296]
 
   - slug: synchronous-machines-grid
+    dir: 09-synchronous-machines-grid
+    topics:
+      - {slug: em9-power-angle, name: "Power angle and synchronous motor", note: 01-power-angle.md}
+      - {slug: em9-v-curves, name: "Excitation and V-curves", note: 02-excitation-v-curves.md}
     name: Synchronous machines on the grid
     sort: 9
     description: Parallel operation and synchronising, infinite bus, power and load angle, excitation and V-curves, synchronous motor starting, hunting.
