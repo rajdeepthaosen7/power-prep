@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2008-15
-  topic: ps6-sil-ferranti
+  topic: ps6-long-line
   sources:
   - code: GATE-2008
     q: '15'
@@ -131,7 +131,7 @@
 
     **Also remember:** SIL $= V_L^2/Z_c$ with $Z_c \approx 400\ \Omega$ for overhead lines.
 - key: gate-2014-s3-14
-  topic: ps6-sil-ferranti
+  topic: ps6-long-line
   sources:
   - code: GATE-2014
     q: S3-Q14
@@ -162,7 +162,7 @@
 
     **Also remember:** then attenuation $\alpha = \sqrt{rg}$ and speed are the same for all frequencies, so the wave shape is kept.
 - key: gate-2017-s2-24
-  topic: ps6-sil-ferranti
+  topic: ps6-long-line
   sources:
   - code: GATE-2017_2
     q: '24'
@@ -230,7 +230,7 @@
 
     **Also remember:** zero voltage regulation happens at a **leading** angle with $\tan\phi = R/X$.
 - key: gate-1995-1-12
-  topic: ps6-sil-ferranti
+  topic: ps6-long-line
   sources:
   - code: GATE-1995
     q: '1.12'
@@ -581,7 +581,7 @@
 
     **Also remember:** surge arresters clip such waves near equipment.
 - key: forest-2025-45
-  topic: ps6-sil-ferranti
+  topic: ps6-long-line
   sources:
   - code: FOREST-2025
     q: '45'

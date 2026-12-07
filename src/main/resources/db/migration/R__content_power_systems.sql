@@ -82,9 +82,11 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Chapter 3 at a glance', 'ps3-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('distribution-radial-system-losses-214', 'distribution-fed-from-both-ends-253', 'distribution-loss-minimization-reconfiguration-356');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-inductance-134', 'transmission-line-capacitance-256');
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Line models, regulation and efficiency (quick notes)', 'ps6-line-models', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Surge impedance, SIL and Ferranti effect (quick notes)', 'ps6-sil-ferranti', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Travelling waves (quick notes)', 'ps6-travelling-waves', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Line constants and the short line', 'ps6-line-models', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Medium lines and ABCD constants', 'ps6-medium-line', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Long lines: surge impedance and propagation', 'ps6-long-line', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'SIL, power limits and Ferranti effect', 'ps6-sil-ferranti', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), 'Travelling waves', 'ps6-travelling-waves', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-performance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-voltage-regulation-149', 'transmission-line-losses-efficiency-154', 'transmission-line-ferranti-effect-150', 'transmission-line-sil-surge-impedance-148', 'transmission-line-propagation-wavelength-108', 'transmission-line-distortionless-line-260', 'travelling-waves-cable-parameters-112', 'transmission-line-transmission-configuration-228');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'power-flow-compensation'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('power-flow-between-two-buses-116', 'power-transfer-capability-113', 'reactive-power-compensation-109', 'voltage-control-shunt-reactor-110');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'per-unit'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('per-unit-system-153');
@@ -2258,210 +2260,823 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Longer cable → **less** insulation resistance.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line models, regulation and efficiency (quick notes)', '## Short, medium and long lines
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line constants and the short line', '## What "performance of a line" means
 
-A transmission line has series resistance $R$ and inductance $L$, and shunt capacitance $C$ (and a tiny conductance $G$), spread along its whole length. How we model it depends on its length:
+A transmission line takes power from a **sending end** (S, the power station side) to a **receiving end** (R, the load side). When we say "performance", we ask three questions:
 
-```formula
-| Line | Length (50 Hz) | Model |
-|---|---|---|
-| Short | up to about 80 km | series $R + jX$ only; capacitance ignored |
-| Medium | 80 to 250 km | nominal-$\pi$ (half the capacitance at each end) or nominal-T |
-| Long | above about 250 km | distributed parameters (exact equations, $Z_c$ and $\gamma$) |
+1. **Voltage:** how much does the voltage change from no load to full load at the receiving end? (voltage regulation)
+2. **Losses:** how much power is lost as heat in the line? (efficiency)
+3. **Limits:** how much power can the line carry?
+
+To answer them we need a **model** (an equivalent circuit) of the line. Let us first meet the four things a line has.
+
+```definition
+Every line has four **line constants**, spread evenly along its whole length (per km):
+- **Resistance $R$** (Ω): the conductor''s resistance. Causes $I^2R$ loss.
+- **Inductance $L$** (H): from the magnetic field around the conductors. Its reactance $X_L = 2\pi fL$ causes most of the voltage drop.
+- **Capacitance $C$** (F): the two conductors (or a conductor and earth) with air between them form a capacitor. It draws a **charging current** even at no load.
+- **Conductance $G$** (S): leakage over insulators and corona. Very small; almost always neglected.
 ```
 
-```remember
-- Nominal-$\pi$: series $Z$ in the middle, **$Y/2$ at each end**. So each shunt branch is **half** of the total line admittance $Y$.
-- Every line is described by $V_s = AV_r + BI_r$, $I_s = CV_r + DI_r$ with $AD - BC = 1$; for a symmetrical line $A = D$.
-- Short line: $A = D = 1$, $B = Z$, $C = 0$.
+$R$ and $L$ are in **series** with the line (the load current flows through them). $C$ and $G$ are in **shunt** (they sit between the conductor and the neutral).
+
+## Short, medium and long lines
+
+The capacitance matters only when the line is long, because the charging current grows with length (and with voltage). So lines are put in three classes:
+
+```formula
+| Class | Length (approx.) | Voltage | Capacitance | Model used |
+|---|---|---|---|---|
+| **Short** | up to 80 km | up to about 20 kV | neglected | series $R + jX$ only |
+| **Medium** | 80 km to 250 km | 20 kV to 100 kV | lumped at one or two points | nominal T or nominal π |
+| **Long** | above 250 km | above 100 kV | spread along the line | exact (distributed) equations |
+```
+
+These limits are rough; books differ a little (some say 50 km and 150 km). The idea matters more: **the longer the line, the more the capacitance matters.**
+
+## The short line model
+
+In a short line we neglect $C$ and $G$. What remains is just a series impedance:
+
+```formula
+$$Z = R + jX_L \quad\text{(for the whole line, per phase)}, \qquad I_S = I_R = I$$
+$$V_S = V_R + I\,Z$$
+```
+
+$V_S$, $V_R$ = sending- and receiving-end **phase** voltages; $I$ = line current. The same current flows at both ends because there is no shunt branch to take any current away.
+
+Always work **per phase** (phase voltage = line voltage ÷ $\sqrt3$ for a star system), then multiply power by 3 at the end.
+
+## The phasor picture and the approximate drop
+
+Take $V_R$ as the reference (along the real axis). The load draws $I$ lagging $V_R$ by $\phi_R$ (the load power factor angle). Then:
+- The drop $IR$ is **in phase with $I$**.
+- The drop $IX$ is **90° ahead of $I$**.
+- $V_S$ is the phasor sum $V_R + IR + jIX$.
+
+Breaking $I$ into $I\cos\phi_R$ (in phase with $V_R$) and $I\sin\phi_R$ (lagging by 90°), the part of $IZ$ **along** $V_R$ is $IR\cos\phi_R + IX\sin\phi_R$. Since the angle between $V_S$ and $V_R$ is small, $|V_S|$ is almost $V_R$ plus this part:
+
+```formula
+$$V_S \approx V_R + I(R\cos\phi_R + X\sin\phi_R) \qquad (\text{lagging pf})$$
+$$V_S \approx V_R + I(R\cos\phi_R - X\sin\phi_R) \qquad (\text{leading pf})$$
+```
+
+```example Sending-end voltage
+:::given
+Short line per phase: $R = 3\ \Omega$, $X = 4\ \Omega$. Load: $V_R = 6000$ V (phase), $I = 100$ A at pf 0.8 lagging.
+:::find
+$V_S$ (approximate).
+:::step $\sin\phi_R$ for pf 0.8 (3-4-5 triangle)
+$\sin\phi_R = 0.6$
+:::step $R\cos\phi_R$
+$3\times0.8 = 2.4$
+:::step $X\sin\phi_R$
+$4\times0.6 = 2.4$
+:::step Add
+$2.4 + 2.4 = 4.8\ \Omega$
+:::step Drop
+$100\times4.8 = 480$ V
+:::step $V_S$
+$6000 + 480 = 6480$ V
+:::answer
+$V_S \approx 6480$ V. The exact phasor sum is $6480 + j140$, magnitude 6481.5 V, so the shortcut is very good.
 ```
 
 ## Voltage regulation
 
-```formula
-$$\text{Regulation} = \frac{|V_{r,\,no\,load}| - |V_{r,\,full\,load}|}{|V_{r,\,full\,load}|}\times100\%$$
-
-For a short line: $\quad \text{Regulation} \approx \dfrac{I\,(R\cos\phi \pm X\sin\phi)}{V_r}$ ( **+** lagging load, **−** leading load )
+```definition
+**Voltage regulation** is the rise in receiving-end voltage when full load is removed (sending-end voltage kept constant), as a fraction of the full-load voltage:
+$$\text{Regulation} = \frac{V_{R,\text{no load}} - V_{R,\text{full load}}}{V_{R,\text{full load}}}\times100\%$$
 ```
 
-```remember
-- The drop is **largest** when $\tan\phi = X/R$ (lagging). For a feeder with $R/X = 5$: $\tan\phi = 0.2$, pf $= 0.981$.
-- Regulation is **zero** at a **leading** pf with $\tan\phi = R/X$; more leading than that, regulation becomes **negative** (receiving voltage rises above sending).
-- For a medium or long line at no load: $V_{r,\,no\,load} = V_s/|A|$ (since $I_r = 0$).
-```
-
-## Losses and efficiency
+For a short line at no load there is no current, so $V_{R,\text{no load}} = V_S$. Therefore
 
 ```formula
-$$P_{loss} = 3I^2R, \qquad I = \frac{S}{\sqrt3\,V_L} \quad\Rightarrow\quad P_{loss} = \frac{S^2R}{V_L^2}$$
-
-$$\eta = \frac{P_r}{P_r + P_{loss}}$$
+$$\text{Regulation (short line)} = \frac{V_S - V_R}{V_R}\times100\% \approx \frac{I(R\cos\phi_R \pm X\sin\phi_R)}{V_R}\times100\%$$
+(+ for lagging, − for leading pf)
 ```
 
-```example
+In the example above: regulation $= 480/6000 = 8\%$. A **smaller** regulation is better: the consumer''s voltage hardly changes with load.
+
+### How power factor changes regulation
+
+- **Lagging pf:** both terms add → regulation is **positive and large**. The more lagging, the worse (as long as $X > R$).
+- **Unity pf:** only $IR$ remains → small positive regulation.
+- **Leading pf:** the $X\sin\phi_R$ term subtracts → regulation can become **zero or even negative** (receiving voltage higher than sending voltage).
+
+### Zero regulation
+
+Regulation is zero when the bracket is zero (leading pf):
+
+```formula
+$$R\cos\phi_R - X\sin\phi_R = 0 \ \Rightarrow\ \tan\phi_R = \frac{R}{X}\ \text{(leading)}$$
+Equivalently the load power factor $\cos\phi_R = \dfrac{X}{\sqrt{R^2+X^2}} = \dfrac{X}{Z}$, and $\phi_R = 90^\circ - \theta$ where $\theta = \tan^{-1}(X/R)$ is the line impedance angle.
+```
+
+### Maximum regulation
+
+Regulation is largest when $R\cos\phi + X\sin\phi$ is largest. Differentiate and set to zero: $-R\sin\phi + X\cos\phi = 0$, so
+
+```formula
+$$\tan\phi_R = \frac{X}{R}\ \text{(lagging)} \quad\Leftrightarrow\quad \phi_R = \theta \ \ (\text{load angle = line impedance angle})$$
+Then the drop is $IZ$ itself (all of $IZ$ lies along $V_R$).
+```
+
+```example Feeder with R/X = 5
 :::given
-150 MVA load at 110 kV, line loss 15 MW.
+A distribution feeder has $R/X = 5$.
+:::find
+Load pf for the **maximum** voltage drop.
+:::step Maximum drop when $\tan\phi = X/R$
+$\tan\phi = 1/5 = 0.2$
+:::step Small angle: $\cos\phi = 1/\sqrt{1 + 0.2^2}$
+$1/\sqrt{1.04}$
+:::step $\sqrt{1.04} \approx 1.02$
+$\cos\phi \approx 0.98$ lagging
+:::answer
+pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance ($R \gg X$) has its worst drop at a pf close to unity ✓.
+```
+
+## Line losses and efficiency
+
+```formula
+$$\text{Loss (3-phase)} = 3I^2R, \qquad \eta = \frac{P_R}{P_R + 3I^2R}\times100\%$$
+$R$ = resistance per phase; $P_R$ = power delivered at the receiving end.
+```
+
+Write the current in terms of the load. For a 3-phase load of $S$ VA at line voltage $V_L$: $I = S/(\sqrt3V_L)$. So
+
+```formula
+$$\text{Loss} = 3\left(\frac{S}{\sqrt3V_L}\right)^2R = \frac{S^2R}{V_L^2} = \frac{P^2R}{V_L^2\cos^2\phi}$$
+```
+
+This one line explains three exam favourites:
+- For fixed **complex power** $S$, loss $\propto 1/V^2$: double the voltage, quarter the loss.
+- For fixed real power $P$, loss $\propto 1/\cos^2\phi$: a poor power factor raises loss.
+- Loss is the same whether you use per-phase or 3-phase values, as long as you are consistent.
+
+```example Resistance from loss
+:::given
+110 kV line, load 150 MVA, line loss 15 MW.
 :::find
 Resistance per phase.
-:::step
-$I = 150\times10^6/(\sqrt3\times110\times10^3) = 787.3$ A
-:::step
-$R = P_{loss}/(3I^2) = 15\times10^6/(3\times787.3^2)$
+:::step Rearrange $\text{Loss} = S^2R/V_L^2$
+$R = \text{Loss}\times V_L^2/S^2$
+:::step $V_L^2/S^2$ in easy units: $(110/150)^2$
+$(0.7333)^2 = 0.5378$
+:::step Units: kV²/MVA² × MW gives Ω
+$R = 15\times0.5378$
+:::step Multiply
+$8.07\ \Omega$
 :::answer
-$R = 8.06\ \Omega$ per phase
+About 8.06 Ω. Sense check: current $= 150\text{M}/(1.732\times110\text{k}) = 787$ A; $3\times787^2\times8.07 = 15$ MW ✓.
 ```
 
+```example Efficiency
+:::given
+Line delivers 30 MW; current 200 A; $R = 10\ \Omega$ per phase.
+:::find
+Efficiency.
+:::step Loss
+$3\times200^2\times10 = 3\times40000\times10 = 1.2$ MW
+:::step Input
+$30 + 1.2 = 31.2$ MW
+:::step Efficiency
+$30/31.2 = 0.9615$
+:::answer
+96.2 %.
+```
+
+## Quick revision
+
 ```remember
-- For the same power sent, loss $\propto 1/V^2$: doubling the voltage cuts the loss to one quarter. This is why power is transmitted at high voltage.
-- Loss also $\propto 1/\cos^2\phi$: poor power factor means more current and more loss.
+- Short line: only series $R + jX$; $I_S = I_R$; regulation $= (V_S - V_R)/V_R$.
+- Approximate drop $= I(R\cos\phi \pm X\sin\phi)$; + lagging, − leading.
+- Zero regulation: leading pf with $\tan\phi = R/X$. Maximum regulation: lagging pf with $\tan\phi = X/R$ (pf angle = impedance angle).
+- Negative regulation only at leading pf.
+- Loss $= S^2R/V_L^2$; loss ∝ $1/V^2$ and ∝ $1/\cos^2\phi$.
 ```
 
 ```watchout
-- $1/V$ is how the **current** varies; the **loss** varies as $1/V^2$.
-- In 3-phase loss problems, do not forget the factor 3 (or use $S^2R/V_L^2$ directly).
+- Use **phase** voltage with per-phase impedance. Using line voltage with per-phase $Z$ gives $\sqrt3$ errors.
+- Zero regulation needs **leading** pf; maximum regulation needs **lagging** pf. Do not swap $R/X$ and $X/R$.
+- Regulation is divided by the **full-load** receiving voltage, not by $V_S$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti'), 1, 'Surge impedance, SIL and Ferranti effect (quick notes)', '## Surge impedance $Z_c$
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line'), 1, 'Medium lines and ABCD constants', '## Why a medium line needs a new model
 
-A long line is not one lumped $R$, $L$, $C$; every metre has a little series inductance $L$ (henry per metre) and a little shunt capacitance $C$ (farad per metre). A wave that runs along such a line "sees" a fixed ratio of voltage to current. This ratio is the **surge (characteristic) impedance**:
+In a line longer than about 80 km, the **capacitance** between the conductors can no longer be ignored. It draws a **charging current** $I_C$ that flows even when no load is connected. So now the sending-end current is **not** equal to the receiving-end current:
+
+$$I_S = I_R + I_C$$
+
+The capacitance is really spread along the whole line. In a medium line we make life simple: we **lump** it at one or two points. That gives two standard models.
+
+```definition
+- $Y$ = total shunt admittance of the line per phase $= j\omega C\times$ length (siemens). For a lossless shunt, $Y = j/X_C$.
+- $Z$ = total series impedance per phase $= R + jX_L$.
+```
+
+## Nominal-π model
+
+Put **half** the capacitance at each end ($Y/2$ at S and $Y/2$ at R), and the full $Z$ in the middle. It looks like the Greek letter π.
+
+Let us find $V_S$ and $I_S$ step by step.
+1. Current in the receiving-end capacitor: $\dfrac{Y}{2}V_R$.
+2. Current through $Z$: $I_R + \dfrac{Y}{2}V_R$.
+3. Sending voltage: $V_S = V_R + Z\left(I_R + \dfrac{Y}{2}V_R\right) = \left(1 + \dfrac{YZ}{2}\right)V_R + Z\,I_R$.
+4. Sending current = current through $Z$ + current in the sending-end capacitor $\dfrac{Y}{2}V_S$.
 
 ```formula
-$$Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{R + j\omega L}{G + j\omega C}} \quad\xrightarrow{\text{lossless}}\quad Z_c = \sqrt{\frac{L}{C}}\ \ \Omega$$
+$$V_S = \left(1 + \frac{YZ}{2}\right)V_R + Z\,I_R$$
+$$I_S = Y\left(1 + \frac{YZ}{4}\right)V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
+```
+
+## Nominal-T model
+
+Put **all** the capacitance $Y$ at the middle, with $Z/2$ on each side. It looks like the letter T.
+
+```formula
+$$V_S = \left(1 + \frac{YZ}{2}\right)V_R + Z\left(1 + \frac{YZ}{4}\right)I_R$$
+$$I_S = Y\,V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
+```
+
+Compare: the two models share the same $A$ and $D$; they differ in where the extra factor $\left(1 + YZ/4\right)$ appears.
+
+## ABCD (transmission) constants
+
+Every line model above has the same shape: $V_S$ and $I_S$ are each a straight combination of $V_R$ and $I_R$. So we can write **any** line, short or long, as a two-port network:
+
+```formula
+$$V_S = A\,V_R + B\,I_R$$
+$$I_S = C\,V_R + D\,I_R$$
+```
+
+What each constant means, found by opening or shorting the receiving end:
+
+```definition
+- $A = \dfrac{V_S}{V_R}$ with the receiving end **open** ($I_R = 0$). No unit. So the **no-load** receiving voltage is $V_{R0} = V_S/A$.
+- $B = \dfrac{V_S}{I_R}$ with the receiving end **shorted** ($V_R = 0$). Unit: ohm.
+- $C = \dfrac{I_S}{V_R}$ with the receiving end open. Unit: siemens.
+- $D = \dfrac{I_S}{I_R}$ with the receiving end shorted. No unit.
+```
+
+```formula
+| Model | $A$ | $B$ | $C$ | $D$ |
+|---|---|---|---|---|
+| Short line | 1 | $Z$ | 0 | 1 |
+| Nominal π | $1 + \dfrac{YZ}{2}$ | $Z$ | $Y\left(1 + \dfrac{YZ}{4}\right)$ | $1 + \dfrac{YZ}{2}$ |
+| Nominal T | $1 + \dfrac{YZ}{2}$ | $Z\left(1 + \dfrac{YZ}{4}\right)$ | $Y$ | $1 + \dfrac{YZ}{2}$ |
+| Long line | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ | $\cosh\gamma l$ |
 ```
 
 ```remember
-- $L$ and $C$ are **per unit length**, so $Z_c$ does **not** depend on the length of the line. A 400 km line and 200 km of the same line both have the same $Z_c$.
-- Typical values: overhead line $\approx 400\ \Omega$ (300–500); underground cable $\approx 40\ \Omega$ (30–60).
-- From a nominal-$\pi$ model: use the **total** shunt admittance $Y$ (each end branch is only $Y/2$): $Z_c = \sqrt{Z/Y}$.
+- For every passive line: $AD - BC = 1$ (the network is **reciprocal**).
+- For a line that looks the same from both ends (symmetrical): $A = D$.
+- Check with the short line: $1\times1 - Z\times0 = 1$ ✓.
 ```
 
-```example From nominal-π values
+```example Check AD − BC for nominal π
 :::given
-Series $Z = 100\angle80^\circ\ \Omega$; each shunt branch has reactance $X = 3300\ \Omega$.
+Nominal π: $A = D = 1 + \dfrac{YZ}{2}$, $B = Z$, $C = Y\left(1 + \dfrac{YZ}{4}\right)$.
+:::find
+$AD - BC$.
+:::step $AD = \left(1 + \dfrac{YZ}{2}\right)^2$
+$1 + YZ + \dfrac{Y^2Z^2}{4}$
+:::step $BC = Z\,Y\left(1 + \dfrac{YZ}{4}\right)$
+$YZ + \dfrac{Y^2Z^2}{4}$
+:::step Subtract
+$1$
+:::answer
+$AD - BC = 1$ ✓.
+```
+
+### Lines in cascade
+
+Two lines (or a line and a transformer) one after the other: multiply their ABCD matrices **in order**:
+
+```formula
+$$\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D_1\end{bmatrix}\begin{bmatrix}A_2 & B_2\\ C_2 & D_2\end{bmatrix}$$
+```
+
+## Using A: no-load voltage and regulation
+
+At no load ($I_R = 0$): $V_S = A\,V_{R0}$, so $V_{R0} = V_S/|A|$. The general regulation formula is then
+
+```formula
+$$\text{Regulation} = \frac{V_S/|A| - V_{R,\text{FL}}}{V_{R,\text{FL}}}\times100\%$$
+```
+
+```example Receiving voltage at no load (nominal π)
+:::given
+Nominal π: $Z = 100\angle80^\circ\ \Omega$ (take it as almost $j100$), each shunt branch $-j3300\ \Omega$. $V_S = 400$ kV, load removed.
+:::find
+$V_R$ at no load.
+:::step Each shunt admittance $Y/2 = 1/(-j3300)$
+$j\,3.03\times10^{-4}$ S
+:::step $YZ/2 = (Y/2)\times Z = j3.03\times10^{-4}\times j100$
+$-0.0303$
+:::step $A = 1 + YZ/2$
+$1 - 0.0303 = 0.9697$
+:::step $V_{R0} = V_S/A = 400/0.9697$
+$412.5$ kV
+:::answer
+About 412 kV: **higher** than the sending voltage. This rise at light load is the Ferranti effect (topic 4).
+Simpler view: at no load the circuit is just $Z$ in series with $-j3300$; the divider gives $400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓.
+```
+
+```example Charging current
+:::given
+132 kV, 3-phase, 100 km line; capacitance $0.01\ \mu$F/km per phase; 50 Hz.
+:::find
+Charging current per phase (whole capacitance taken at the sending end, a rough value).
+:::step Total $C$
+$0.01\times100 = 1\ \mu\text{F}$
+:::step $X_C = 1/(2\pi fC) = 1/(314\times10^{-6})$
+$3183\ \Omega$
+:::step Phase voltage $= 132/\sqrt3$
+$76.2$ kV
+:::step $I_C = 76200/3183$
+$23.9$ A
+:::answer
+About 24 A. It flows even at no load, and it grows with **voltage** and **length**.
+```
+
+## Quick revision
+
+```remember
+- Medium line: capacitance lumped; nominal π (half $Y$ at each end) or nominal T (all $Y$ in the middle).
+- $V_S = AV_R + BI_R$, $I_S = CV_R + DI_R$; $AD - BC = 1$; symmetrical line: $A = D$.
+- Short line: $A = D = 1$, $B = Z$, $C = 0$.
+- $A$ and $D$ have no unit, $B$ is in ohm, $C$ in siemens.
+- No-load receiving voltage $= V_S/|A|$; with shunt capacitance $|A| < 1$, so it is above $V_S$.
+```
+
+```watchout
+- In nominal π, $B = Z$ exactly; in nominal T, $C = Y$ exactly. Do not swap them.
+- Cascade: multiply matrices in the order the power flows (S side first).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line'), 1, 'Long lines: surge impedance and propagation', '## Why a long line is different
+
+In a long line (above about 250 km) the series impedance and the shunt capacitance are **both spread evenly** along the whole length. Every small piece of line has a little series drop and a little charging current. Lumping them at one or two points (like the π or T model) is no longer accurate enough.
+
+So we study a tiny piece of line of length $dx$ and see how voltage and current change along it.
+
+```definition
+Per unit length (per km, per phase):
+- $z = r + j\omega l$ = series impedance (Ω/km), $r$ = resistance, $l$ = inductance.
+- $y = g + j\omega c$ = shunt admittance (S/km), $g$ = leakage conductance, $c$ = capacitance.
+```
+
+Over the small piece $dx$:
+- the voltage changes by the series drop: $dV = I\,z\,dx$
+- the current changes by the shunt current: $dI = V\,y\,dx$
+
+Combining these two gives a wave equation. Its solution brings in two new constants of the line.
+
+## Characteristic (surge) impedance $Z_c$
+
+```formula
+$$Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{r + j\omega l}{g + j\omega c}}\ \ \Omega \qquad\text{Lossless line } (r = g = 0):\ \ Z_c = \sqrt{\frac{l}{c}}$$
+```
+
+Meaning: a voltage wave travelling along the line is always accompanied by a current wave with $V/I = Z_c$. If the line were infinitely long, this is the impedance you would see looking into it. That is why it is also called the **surge impedance**.
+
+```remember
+- $Z_c$ uses $l$ and $c$ **per unit length**. Both scale with length in the same way, so **$Z_c$ does not depend on line length**. A 400 km line and a 200 km piece of it have the same $Z_c$.
+- Typical values: overhead line 300–500 Ω (about 400 Ω); underground cable 30–60 Ω (cables have much higher capacitance and lower inductance).
+- $Z_c$ is purely resistive for a lossless line.
+```
+
+```example Surge impedance from l and c
+:::given
+Lossless line: $l = 1.6$ mH/km, $c = 10$ nF/km.
+:::find
+$Z_c$.
+:::step Ratio $l/c = 1.6\times10^{-3}/(10\times10^{-9})$
+$1.6\times10^{5}$
+:::step Write it as a perfect square: $16\times10^4$
+$\sqrt{16\times10^4} = 4\times10^2$
+:::answer
+$Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
+```
+
+The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = total series impedance and $Y$ = **total** shunt admittance (length cancels in the ratio).
+
+```example Surge impedance from a nominal-π circuit
+:::given
+Nominal π: $Z = 100\angle80^\circ\ \Omega$; each shunt branch has reactance $3300\ \Omega$.
 :::find
 $|Z_c|$.
-:::step Admittance of one branch
-$Y/2 = 1/3300$ S
+:::step One shunt branch is only $Y/2$
+$|Y/2| = 1/3300$ S
 :::step Total shunt admittance
-$Y = 2/3300$ S
-:::step Ratio
-$|Z|/|Y| = 100 \times 3300/2 = 165000$
-:::step Square root
-$\sqrt{165000} = 406.2$
+$|Y| = 2/3300$ S
+:::step $|Z|/|Y| = 100\div(2/3300)$
+$100\times3300/2 = 165000$
+:::step Square root ($\sqrt{16.5}\approx4.06$)
+$\sqrt{165000} \approx 406$
 :::answer
-$|Z_c| = 406.2\ \Omega$. Sense check: close to the usual 400 Ω.
+$|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
 ```
 
-## Propagation constant and wavelength
+## Propagation constant $\gamma$
 
 ```formula
-$$\gamma = \alpha + j\beta = \sqrt{zy}, \qquad \text{lossless: } \beta = \omega\sqrt{LC}\ \text{rad/m}$$
-
-$$\lambda = \frac{2\pi}{\beta}, \qquad v = \frac{1}{\sqrt{LC}} \approx 3\times10^8\ \text{m/s (overhead line)}$$
+$$\gamma = \sqrt{z\,y} = \alpha + j\beta \quad\text{(per km)}$$
+- $\alpha$ = **attenuation constant** (neper/km): how fast the wave shrinks. Lossless line: $\alpha = 0$.
+- $\beta$ = **phase constant** (rad/km): how fast the phase turns along the line. Lossless: $\beta = \omega\sqrt{lc}$.
 ```
+
+```formula
+$$\text{Wavelength } \lambda = \frac{2\pi}{\beta}, \qquad \text{speed } v = \frac{\omega}{\beta} = \frac{1}{\sqrt{lc}} \approx 3\times10^5\ \text{km/s for an overhead line}$$
+At 50 Hz: $\lambda = v/f = 3\times10^5/50 = 6000$ km.
+```
+
+```example Phase constant and wavelength
+:::given
+Lossless 300 km line with $\beta = 0.00127$ rad/km; 50 Hz.
+:::find
+Wavelength and the speed of the wave.
+:::step $\lambda = 2\pi/\beta = 6.2832/0.00127$
+$\approx 4947$ km
+:::step Speed $v = f\lambda = 50\times4947$
+$2.47\times10^5$ km/s
+:::answer
+About 4950 km; the wave moves at about 0.82 times the speed of light. (Total phase shift over 300 km $= 300\times0.00127 = 0.381$ rad ≈ 21.8°.)
+```
+
+## The long-line equations
+
+```formula
+$$V_S = V_R\cosh\gamma l + I_R\,Z_c\sinh\gamma l$$
+$$I_S = \frac{V_R}{Z_c}\sinh\gamma l + I_R\cosh\gamma l$$
+So $A = D = \cosh\gamma l$, $B = Z_c\sinh\gamma l$, $C = \dfrac{\sinh\gamma l}{Z_c}$.
+```
+
+For a **lossless** line, $\gamma l = j\beta l$, and $\cosh(j\beta l) = \cos\beta l$, $\sinh(j\beta l) = j\sin\beta l$:
+
+```formula
+$$V_S = V_R\cos\beta l + j\,I_RZ_c\sin\beta l, \qquad I_S = j\frac{V_R}{Z_c}\sin\beta l + I_R\cos\beta l$$
+```
+
+At no load ($I_R = 0$): $V_S = V_R\cos\beta l$, so $V_R = V_S/\cos\beta l$. Since $\cos\beta l < 1$, the receiving voltage is **higher** than the sending voltage: this is the **Ferranti effect** in exact form.
+
+```example No-load voltage rise
+:::given
+Lossless line, 300 km, $\beta l = 0.381$ rad (≈ 21.8°), $V_S = 400$ kV.
+:::find
+$V_R$ at no load.
+:::step $\cos21.8^\circ$
+$0.928$
+:::step $V_R = 400/0.928$
+$431$ kV
+:::answer
+About 431 kV, a 7.8 % rise. A quick rule: rise ≈ $(\beta l)^2/2 = 0.381^2/2 = 0.073$, about 7 % ✓.
+```
+
+## Equivalent π of a long line
+
+A long line can still be drawn as a π, but with corrected values (the "equivalent π"):
+
+```formula
+$$Z'' = Z_c\sinh\gamma l = Z\,\frac{\sinh\gamma l}{\gamma l}, \qquad \frac{Y''}{2} = \frac{Y}{2}\,\frac{\tanh(\gamma l/2)}{\gamma l/2}$$
+```
+
+For short lengths the correction factors are close to 1, which is why the nominal π works well for medium lines.
+
+## The distortionless line
+
+```definition
+A line is **distortionless** when every frequency travels with the same speed and the same attenuation, so a pulse keeps its shape. The condition (Heaviside''s condition) is
+$$\frac{r}{l} = \frac{g}{c} \quad\text{i.e.}\quad rc = lg$$
+Then $Z_c = \sqrt{l/c}$ (purely resistive), $\alpha = \sqrt{rg}$, and $\beta = \omega\sqrt{lc}$ (proportional to frequency).
+```
+
+Telephone lines were made distortionless by adding inductance (loading coils) to raise $l$.
+
+## Quick revision
 
 ```remember
-- At 50 Hz, $\lambda = v/f \approx 3\times10^8/50 = 6000$ km. A 300 km line is only about 5 % of a wavelength.
-- **Distortionless line** (Heaviside condition): $\dfrac{R}{L} = \dfrac{G}{C}$, i.e. $RC = LG$. Then all frequencies travel at the same speed and get the same attenuation $\alpha = \sqrt{RG}$, so a signal keeps its shape.
+- $Z_c = \sqrt{z/y}$; lossless $Z_c = \sqrt{l/c}$; independent of length; overhead ≈ 400 Ω, cable ≈ 40 Ω.
+- $\gamma = \sqrt{zy} = \alpha + j\beta$; lossless $\beta = \omega\sqrt{lc}$, $v = 1/\sqrt{lc}$, 50 Hz wavelength ≈ 6000 km.
+- $A = D = \cosh\gamma l$, $B = Z_c\sinh\gamma l$, $C = \sinh\gamma l/Z_c$.
+- Lossless no load: $V_R = V_S/\cos\beta l$ (Ferranti rise).
+- Distortionless: $r/l = g/c$.
 ```
+
+```watchout
+- Length does not enter $Z_c$; it enters $\gamma l$.
+- $\cosh(j x) = \cos x$, but $\sinh(jx) = j\sin x$ (keep the $j$).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti'), 1, 'SIL, power limits and Ferranti effect', '## A line both makes and uses reactive power
+
+Think of a line as having two "reactive" parts that work against each other:
+
+- Its **shunt capacitance** acts like a capacitor bank spread along the line. It **makes** (generates) reactive power. The amount depends on **voltage**: $Q_C = V^2\omega c$ per km. Since the voltage of a line stays nearly constant, this is almost fixed.
+- Its **series inductance** **uses** (absorbs) reactive power, like any inductor carrying current. The amount depends on **current**: $Q_L = I^2\omega l$ per km. This grows with the load.
+
+```formula
+| Load | Current | VAR used by $L$ ($\propto I^2$) | VAR made by $C$ ($\propto V^2$) | Net effect |
+|---|---|---|---|---|
+| Light (no load) | small | small | same as always | line **makes** extra VAR → voltage **rises** |
+| At SIL | "natural" | equal to VAR made | equal | balance → **flat** voltage |
+| Heavy | large | large | same as always | line **uses** extra VAR → voltage **falls** |
+```
+
+This one table explains SIL, the Ferranti effect and why we need reactors at light load and capacitors at heavy load.
 
 ## Surge impedance loading (SIL)
 
+Where exactly is the balance? Set the VARs equal per km:
+
+$$I^2\omega l = V^2\omega c \ \Rightarrow\ \frac{V}{I} = \sqrt{\frac{l}{c}} = Z_c$$
+
+So the balance happens when the line feeds a load whose impedance equals the surge impedance $Z_c$ (topic 3).
+
 ```definition
-**SIL** is the power a line delivers when it is terminated in a resistance equal to $Z_c$ (a "natural load"):
-$$\text{SIL} = \frac{V_L^2}{Z_c}\quad (V_L = \text{line voltage})$$
+**Surge impedance loading (SIL)**, or natural load, is the power a line delivers to a pure resistance equal to its surge impedance:
+$$\text{SIL} = \frac{V_L^2}{Z_c}\qquad (V_L = \text{line-to-line voltage, } Z_c \text{ in ohm})$$
+With $V_L$ in kV, SIL comes out in MW.
 ```
 
-At SIL, the VARs **made** by the line''s capacitance ($\propto V^2$) exactly equal the VARs **used** by its inductance ($\propto I^2$). So:
+At SIL:
+- the voltage magnitude is the **same at every point** of the line (a flat voltage profile);
+- current and voltage are **in phase** everywhere (unity power factor along the line);
+- the line needs no reactive support from either end.
+
+```example SIL of a 400 kV line
+:::given
+400 kV line, $Z_c = 400\ \Omega$.
+:::find
+SIL.
+:::step $V_L^2$ in kV²
+$400\times400 = 160000$
+:::step Divide by $Z_c$
+$160000/400 = 400$
+:::answer
+SIL = 400 MW.
+```
+
+```formula
+| Voltage (with $Z_c \approx 400\ \Omega$) | SIL |
+|---|---|
+| 132 kV | ≈ 44 MW |
+| 220 kV | ≈ 121 MW |
+| 400 kV | 400 MW |
+| 765 kV | ≈ 1460 MW |
+```
 
 ```remember
-- Voltage is the **same** all along the line (flat profile) and the power factor is **unity** at every point.
-- SIL does not depend on length. Quick values ($Z_c = 400\ \Omega$): 132 kV → 44 MW; 220 kV → 121 MW; 400 kV → 400 MW; 765 kV → about 1460 MW.
-- Load **below SIL** → line makes extra VARs → receiving voltage **rises** → use **shunt reactors** (inductive compensation).
-- Load **above SIL** → line uses extra VARs → voltage **falls** → use **shunt capacitors** or series capacitors.
-- Long lines are limited by **stability**, not by conductor heating: $P_{max} = V_sV_r/X$, and $X$ grows with length. Short lines are limited by **thermal** rating.
-- $P_{max} \propto V^2$: running an 800 kV line at 400 kV gives a quarter of the power. Bundled conductors and series capacitors **reduce $X$** and raise $P_{max}$.
+- SIL depends on **voltage** and $Z_c$ only, **not on length**.
+- SIL ∝ $V^2$: double the voltage → four times the SIL. This is a main reason EHV lines are used for bulk power.
+- **Bundled conductors** lower $l$ and raise $c$, so they **lower** $Z_c$ and **raise** SIL.
+- A cable has a very low $Z_c$ (≈ 40 Ω), so its SIL is very high: a cable almost always runs **below** SIL and makes lots of VAR.
 ```
 
-## Ferranti effect
+## How much power can a line carry?
+
+For a lossless line with series reactance $X$ between voltages $V_S$ and $V_R$ (angle $\delta$ between them):
+
+```formula
+$$P = \frac{V_SV_R}{X}\sin\delta, \qquad P_{max} = \frac{V_SV_R}{X}\ (\delta = 90^\circ)$$
+```
+
+(The next chapter, Power flow, derives this.) Three limits decide the real carrying capability:
+
+```formula
+| Line length | What limits it |
+|---|---|
+| Short (up to ~80 km) | **thermal** limit (conductor heating, sag) |
+| Medium (~80–300 km) | **voltage drop** limit |
+| Long (above ~300 km) | **stability** limit: $X$ grows with length, so $P_{max}$ falls |
+```
+
+So the load-carrying capability of a long AC line is set mainly by **stability**, and it **falls as the line gets longer** (roughly ∝ 1/length).
+
+```example Lower operating voltage
+:::given
+A line has maximum power transfer $P$ at 800 kV. It is run at 400 kV with $X$ unchanged.
+:::find
+New maximum power.
+:::step $P_{max} \propto V^2$
+ratio $= (400/800)^2$
+:::step Square
+$(1/2)^2 = 1/4$
+:::answer
+$P/4$.
+```
+
+### Ways to raise the power limit
+
+- Higher voltage ($P \propto V^2$).
+- **Series capacitors**: cancel part of $X$ → smaller $X$ → larger $P_{max}$.
+- Bundled conductors and double circuits (smaller $X$).
+- For very long distances and very large blocks of power, **HVDC** has no stability limit of this kind.
+
+```example Choosing a configuration
+:::given
+A 500 MW nuclear station, 300 km from the load centre.
+:::find
+Which line suits best?
+:::step SIL of one 400 kV line
+$400$ MW (from the table)
+:::step One 400 kV single circuit is just below 500 MW and gives no back-up
+not enough
+:::step Two 400 kV circuits (double circuit)
+$2\times400 = 800$ MW, and one can fail without losing the station
+:::answer
+A **400 kV double-circuit** line. (A 220 kV line has SIL of only ~121 MW; 765 kV would be oversized for 500 MW.)
+```
+
+## The Ferranti effect
 
 ```definition
-**Ferranti effect:** on a long line at **light load or no load**, the receiving-end voltage is **higher** than the sending-end voltage.
+**Ferranti effect:** at **no load or light load**, the receiving-end voltage of a long line becomes **higher** than the sending-end voltage.
 ```
 
-Why: with almost no load current, the line''s capacitive charging current flows through the series inductance. The drop across an inductor carrying a leading current **adds** to the voltage, so the voltage rises along the line. It grows with the square of the length ($\Delta V \propto \omega^2LC\,l^2$).
+### Why it happens (in plain words)
+
+At no load the only current is the **charging current** $I_C$ of the capacitance. Follow the phasors one at a time:
+1. $I_C$ **leads** $V_R$ by 90°.
+2. The drop across the inductance, $jX_LI_C$, leads $I_C$ by another 90°.
+3. So this drop is 180° from $V_R$: it points **opposite** to $V_R$.
+4. $V_S = V_R + jX_LI_C$ is therefore $V_R$ **minus** a little bit. So
+
+$$V_S = V_R - X_LI_C \quad\Rightarrow\quad V_R > V_S$$
+
+```formula
+For a line of length $l$ (lossless, no load):
+$$\frac{V_R - V_S}{V_S} \approx \frac{\omega^2lc\,\ell^2}{2} = \frac{(\beta\ell)^2}{2}$$
+The rise grows with the **square of the length** and with frequency squared.
+```
+
+```example How big is the rise?
+:::given
+Overhead line at 50 Hz, $\beta = 0.06^\circ$/km (wavelength 6000 km). Length 300 km.
+:::find
+Approximate Ferranti rise.
+:::step $\beta\ell$ in degrees
+$0.06\times300 = 18^\circ$
+:::step In radians ($18^\circ = \pi/10$)
+$0.314$ rad
+:::step Square and halve
+$0.314^2/2 = 0.0987/2 = 0.049$
+:::answer
+About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
+```
+
+```remember
+- It appears at **light load / no load**, on **long** lines (and on cables, which have high capacitance).
+- It is **more** with longer lines, higher voltage and higher frequency.
+- Cure: **shunt reactors** at the receiving end (they absorb the extra VAR). Switched off at heavy load.
+- Also seen in the nominal-π model: $V_{R0} = V_S/A$ with $A < 1$ (topic 2).
+```
+
+## Quick revision
+
+```remember
+- Capacitance makes VAR ($\propto V^2$); inductance uses VAR ($\propto I^2$).
+- SIL $= V_L^2/Z_c$; flat voltage, unity pf; independent of length; 400 kV ≈ 400 MW.
+- Below SIL → voltage rises → shunt reactors. Above SIL → voltage falls → shunt/series capacitors.
+- Long lines are stability-limited; $P_{max} = V_SV_R/X \propto V^2$.
+- Ferranti: light load, $V_R > V_S$, rise ∝ length².
+```
 
 ```watchout
-- Ferranti effect is a **light-load** effect, never a heavy-load one.
-- Cure: **shunt reactors** at the receiving end, not capacitors.
-- $1/\sqrt{LC}$ is the wave **velocity**, $\sqrt{L/C}$ is the **impedance**: do not mix them up.
+- Ferranti is a **light-load** effect, never a heavy-load one; its cure is a **reactor**, not a capacitor.
+- $\sqrt{l/c}$ is the impedance; $1/\sqrt{lc}$ is the speed. Do not mix them.
+- SIL uses **line** voltage squared (no factor 3).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves (quick notes)', '## What a travelling wave is
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves', '## Why waves travel on a line
 
-When lightning strikes a line, or a breaker closes, the voltage does not appear everywhere at once. A **surge** (a step or impulse of voltage) runs along the line at nearly the speed of light, with current $i = v/Z_c$ travelling with it. The line behaves like a resistance $Z_c$ to this wave.
+So far we looked at a line in **steady state**: 50 Hz voltages that have been on for a long time. Now think of a **sudden** event: lightning strikes the line, or a breaker closes. The voltage at that point jumps suddenly. Does the far end feel it at the same instant? No.
 
-```example Lightning stroke on a line
+To charge the next small piece of line, current must flow through the inductance of the piece before it, and inductance does not let current change instantly. So the voltage spreads along the line piece by piece, as a **wave**, at a definite speed.
+
+```definition
+- A **surge** (travelling wave) is a sudden voltage (and its current) moving along a line.
+- **Speed:** $v = \dfrac{1}{\sqrt{lc}}$ ≈ $3\times10^5$ km/s on an overhead line (the speed of light); about half of that in a cable (higher $c$ and permittivity).
+- Voltage and current waves travel together with $\dfrac{v}{i} = Z_c$ (the surge impedance, topic 3).
+```
+
+So for a wave, the line behaves like a **resistance $Z_c$**. That one fact solves most surge questions.
+
+## Lightning stroke on a line
+
+When lightning injects a current $I$ at some point, the line on **both sides** carries the wave away. Each side looks like $Z_c$, so the stroke "sees" two $Z_c$ in parallel, that is $Z_c/2$.
+
+```formula
+$$V = I\times\frac{Z_c}{2}, \qquad \text{each wave: } \frac{I}{2}\ \text{amperes travelling each way}$$
+```
+
+```example Lightning on a 400 kV line
 :::given
-A stroke injects 10 kA (peak) into a line with $Z_c = 250\ \Omega$.
+Stroke current 10 kA (peak); $Z_c = 250\ \Omega$.
 :::find
-Voltage of each travelling wave.
-:::step The current splits: half goes each way
-$I/2 = 10/2 = 5$ kA
-:::step Each wave sees $Z_c$
-$V = 5\ \text{kA} \times 250\ \Omega$
+Over-voltage of the travelling waves.
+:::step The line seen from the stroke point: two $Z_c$ in parallel
+$250/2 = 125\ \Omega$
+:::step Voltage
+$10\ \text{kA}\times125\ \Omega$
 :::step Multiply
-$V = 1250$ kV
+$1250$ kV
 :::answer
-1250 kV in each direction. Sense check: the line looks like two $Z_c$ in parallel ($125\ \Omega$), and $10\ \text{kA}\times125 = 1250$ kV.
+1250 kV, travelling both ways, each wave carrying 5 kA ($5\ \text{kA}\times250\ \Omega = 1250$ kV ✓).
 ```
 
-## Reflection and transmission at a junction
+## What happens at a junction
 
-When the wave reaches a point where the impedance changes (line end, cable joint, transformer), part of it is **reflected** and part **transmitted**.
+When a wave reaches a point where the impedance changes (the end of the line, a joint with a cable, a transformer), the wave cannot simply carry on: the ratio $v/i$ must suddenly change. So part of the wave **bounces back** (reflected wave) and part **goes on** (transmitted wave).
+
+Let the wave come along a line of impedance $Z_1$ and meet $Z_2$. Two rules hold at the junction:
+1. The voltage on both sides of the junction is the same: $V + V_{ref} = V_{tr}$.
+2. The current on both sides is the same: $\dfrac{V}{Z_1} - \dfrac{V_{ref}}{Z_1} = \dfrac{V_{tr}}{Z_2}$ (the reflected current flows back, so it is subtracted).
+
+Solving these two gives:
 
 ```formula
-$$\Gamma_v = \frac{Z_2 - Z_1}{Z_2 + Z_1}\ (\text{reflected} = \Gamma_v V), \qquad \tau_v = \frac{2Z_2}{Z_1 + Z_2}\ (\text{transmitted} = \tau_v V)$$
-
-$Z_1$ = the line the wave comes from, $Z_2$ = what it meets. Always $\tau_v = 1 + \Gamma_v$.
+$$\Gamma = \frac{V_{ref}}{V} = \frac{Z_2 - Z_1}{Z_2 + Z_1} \qquad (\text{reflection coefficient})$$
+$$\tau = \frac{V_{tr}}{V} = \frac{2Z_2}{Z_1 + Z_2} \qquad (\text{transmission coefficient}), \qquad \tau = 1 + \Gamma$$
+$Z_1$ = the line the wave **comes from**; $Z_2$ = what it **meets**.
 ```
 
+## Special ends you must know
+
 ```formula
-| End of line | $Z_2$ | $\Gamma_v$ | Voltage at the end |
+| What the wave meets | $Z_2$ | $\Gamma$ | Voltage at that point |
 |---|---|---|---|
-| Open circuit | $\infty$ | $+1$ | **doubles** ($2V$) |
-| Short circuit | 0 | $-1$ | zero |
-| Matched ($Z_2 = Z_1$) | $Z_c$ | 0 | $V$ (no reflection) |
-| Inductor (first instant) | acts open | $+1$ | $2V$ |
-| Capacitor (first instant) | acts short | $-1$ | 0 |
+| Open end | $\infty$ | $+1$ | **doubles**: $2V$ |
+| Short-circuited end | 0 | $-1$ | zero |
+| Matched load $Z_2 = Z_1$ | $Z_1$ | 0 | $V$; **no reflection** at all |
+| Inductor (reactor, transformer winding): first instant | behaves as open | $+1$ | $2V$, then falls to 0 |
+| Capacitor: first instant | behaves as short | $-1$ | 0, then rises to $2V$ |
 ```
 
-```example Line meets a cable
+Why the inductor acts as an open circuit at first: its current cannot jump, so at $t = 0^+$ it takes **no** current, just like an open end. Later it behaves like a short (DC), and the voltage across it decays. A capacitor is the opposite: its voltage cannot jump, so at first it is a short.
+
+```example Wave meeting a reactor
 :::given
-Overhead line $Z_1 = 400\ \Omega$ joined to a cable $Z_2 = 100\ \Omega$; incoming surge 50 kV.
+A 1 pu step wave reaches a line terminated in a reactor.
+:::find
+Voltage across the reactor at the instant the wave arrives.
+:::step Reactor at $t = 0^+$ behaves like an open end
+$\Gamma = +1$
+:::step Voltage = incident + reflected
+$1 + 1 = 2$ pu
+:::answer
+2 pu (then it decays towards zero).
+```
+
+```example Matched end
+:::given
+$Z_0 = 300\ \Omega$ terminated in a 300 Ω resistor.
+:::find
+Reflection coefficient.
+:::step $\Gamma = (300 - 300)/(300 + 300)$
+$0$
+:::answer
+0: the wave is fully absorbed, nothing comes back.
+```
+
+```example Overhead line meets a cable
+:::given
+Line $Z_1 = 400\ \Omega$, cable $Z_2 = 100\ \Omega$, incoming surge 50 kV.
 :::find
 Transmitted and reflected waves.
-:::step Transmission factor
-$\tau = 2\times100/(400+100) = 200/500 = 0.4$
-:::step Transmitted wave
+:::step $\tau = 2\times100/(400 + 100)$
+$200/500 = 0.4$
+:::step Transmitted
 $0.4\times50 = 20$ kV
-:::step Reflection factor
-$\Gamma = (100-400)/(100+400) = -300/500 = -0.6$
-:::step Reflected wave
+:::step $\Gamma = (100 - 400)/(100 + 400)$
+$-300/500 = -0.6$
+:::step Reflected
 $-0.6\times50 = -30$ kV
 :::answer
-Transmitted 20 kV, reflected −30 kV. Check: $50 + (-30) = 20$ ✓ (voltage is the same on both sides of the junction).
+20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
 ```
 
 ```remember
-- An inductor (reactor, transformer winding) does not let its current change suddenly, so at the first instant it behaves like an **open circuit**: the voltage there **doubles**. Later it settles towards a short (DC).
-- A capacitor at the end behaves like a **short** at the first instant: voltage 0, then it charges up.
-- A cable has a low $Z_c$, so a short cable section in front of a substation **reduces** the surge voltage reaching the equipment.
+- A short **cable section** in front of a substation lowers the surge reaching the equipment, because its low $Z_c$ gives a small $\tau$.
+- The open end of a line sees **double** the incoming voltage. This is why line ends and transformers need surge arresters.
+```
+
+## Quick revision
+
+```remember
+- For a wave, the line is a resistance $Z_c$; $v = 1/\sqrt{lc}$.
+- Lightning: $V = I Z_c/2$.
+- $\Gamma = (Z_2 - Z_1)/(Z_2 + Z_1)$, $\tau = 2Z_2/(Z_1 + Z_2) = 1 + \Gamma$.
+- Open end: $2V$; short: 0; matched: no reflection.
+- Inductor: open at first (2V); capacitor: short at first (0).
 ```
 
 ```watchout
-- The reflected wave of a line → cable junction is **negative**; the transmitted wave is the one asked as "voltage at the junction".
-- Use $Z_1$ = side the wave comes **from**.
+- $Z_1$ is the side the wave comes **from**.
+- The reflected wave at a line-to-cable joint is **negative**.
+- In the lightning case use $Z_c/2$, not $Z_c$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -11846,7 +12461,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11887,7 +12502,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.06 %', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-9';
@@ -12016,7 +12631,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12056,9 +12671,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$g = \sqrt{c/l}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-s2-24';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12098,7 +12713,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '812.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-line-models';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-32';
@@ -12142,7 +12757,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12182,7 +12797,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-14';
@@ -12614,7 +13229,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-sil-ferranti';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12654,7 +13269,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/\sqrt{LC}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-sil-ferranti');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

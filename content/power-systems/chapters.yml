@@ -72,9 +72,11 @@ chapters:
 
     dir: 06-line-performance
     topics:
-      - {slug: ps6-line-models, name: "Line models, regulation and efficiency (quick notes)", note: 01-line-models.md}
-      - {slug: ps6-sil-ferranti, name: "Surge impedance, SIL and Ferranti effect (quick notes)", note: 02-sil-ferranti.md}
-      - {slug: ps6-travelling-waves, name: "Travelling waves (quick notes)", note: 03-travelling-waves.md}
+      - {slug: ps6-line-models, name: "Line constants and the short line", note: 01-short-line.md}
+      - {slug: ps6-medium-line, name: "Medium lines and ABCD constants", note: 02-medium-line-abcd.md}
+      - {slug: ps6-long-line, name: "Long lines: surge impedance and propagation", note: 03-long-line.md}
+      - {slug: ps6-sil-ferranti, name: "SIL, power limits and Ferranti effect", note: 04-sil-ferranti.md}
+      - {slug: ps6-travelling-waves, name: "Travelling waves", note: 05-travelling-waves.md}
     name: Performance of transmission lines
     sort: 6
     description: Short, medium and long lines, ABCD constants, regulation and efficiency, Ferranti effect, SIL, travelling waves.
