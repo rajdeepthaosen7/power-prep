@@ -1481,7 +1481,7 @@ $\vec a_z - \vec a_z = 0$, correct
 **Note on this question.** Checked strictly, (C) and (D) are also true: in (C) both sides are zero ($\vec a_y \times \vec a_z = \vec a_x$ and $\vec a_x \times \vec a_x = 0$; $\vec a_z \times \vec a_y = -\vec a_x$ and $\vec a_x \times (-\vec a_x) = 0$), and in (D) $\vec a_r$ and $\vec a_\theta$ are at right angles, so each dot product is 0. The option the setter built the question around is (B), the reverse-order rule for cross products. In the exam mark (B).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-92', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following equations is correct?'), stem_md = 'Which of the following equations is correct?
 ', solution_md = '**Idea used:** cross products of unit vectors follow the cyclic order and change sign when the order is reversed; a vector crossed with itself is zero (see *Vector algebra and coordinate systems → Dot and cross products*).
@@ -1499,7 +1499,7 @@ $\vec a_z - \vec a_z = 0$, correct
 **Note on this question.** Checked strictly, (C) and (D) are also true: in (C) both sides are zero ($\vec a_y \times \vec a_z = \vec a_x$ and $\vec a_x \times \vec a_x = 0$; $\vec a_z \times \vec a_y = -\vec a_x$ and $\vec a_x \times (-\vec a_x) = 0$), and in (D) $\vec a_r$ and $\vec a_\theta$ are at right angles, so each dot product is 0. The option the setter built the question around is (B), the reverse-order rule for cross products. In the exam mark (B).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '92', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
@@ -1817,7 +1817,7 @@ So the electrostatic field is **conservative** (irrotational) everywhere, whatev
 **Asked before:** GATE EE 1992 Q2.2 (true/false: "In electrostatic field $\nabla \times \vec E = 0$" — true).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-49', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An electric field is said to be conservative, when'), stem_md = 'An electric field is said to be conservative, when
 ', solution_md = '**Idea used:** conservative = curl-free; solenoidal = divergence-free (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
@@ -1827,7 +1827,7 @@ So the electrostatic field is **conservative** (irrotational) everywhere, whatev
 **Asked before:** GATE EE 1992 Q2.2 (true/false: "In electrostatic field $\nabla \times \vec E = 0$" — true).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '49', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
@@ -1941,7 +1941,7 @@ $4 + c = 0$
 The constants $a$ and $b$ do not matter for divergence (they would matter for curl).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-94', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The vector $$F = (2x + 3ay)i + (2y + 3bx)j + (2x + cz)k$$ is solenoidal if the value of $c$ is'), stem_md = 'The vector
 
@@ -1963,7 +1963,7 @@ $4 + c = 0$
 The constants $a$ and $b$ do not matter for divergence (they would matter for curl).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '94', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
@@ -2177,7 +2177,9 @@ Put $m_1 = m_2 = 1$ Wb and $r = 1$ m: $F = \dfrac{1}{4\pi\mu_0}$ N.
 APSC AEGCL 2023 Q88 copied this ESE 2020 question word for word.
 
 **Answer: (D).** *(Our solution; UPSC and APSC keys not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-32', 'PYQ') RETURNING id INTO qid;
+
+**APSC key:** In AEGCL 2023 (Q88) APSC''s provisional key gives (B) $\dfrac{\mu_0}{4\pi}$ N. That is the answer when pole strength is measured in A·m, where $F = \dfrac{\mu_0 m_1m_2}{4\pi r^2}$ (= $10^{-7}$ N for unit poles). With pole strength in weber, as above, the answer is (D). In an APSC paper, mark (B).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ese-2020-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of'), stem_md = 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of
 ', solution_md = '**Idea used:** Coulomb''s law for magnetic poles, $F = \dfrac{m_1m_2}{4\pi\mu_0 r^2}$ with pole strengths in weber (see *Coulomb''s law and electric field → Coulomb''s law*).
@@ -2187,7 +2189,9 @@ Put $m_1 = m_2 = 1$ Wb and $r = 1$ m: $F = \dfrac{1}{4\pi\mu_0}$ N.
 APSC AEGCL 2023 Q88 copied this ESE 2020 question word for word.
 
 **Answer: (D).** *(Our solution; UPSC and APSC keys not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**APSC key:** In AEGCL 2023 (Q88) APSC''s provisional key gives (B) $\dfrac{\mu_0}{4\pi}$ N. That is the answer when pole strength is measured in A·m, where $F = \dfrac{\mu_0 m_1m_2}{4\pi r^2}$ (= $10^{-7}$ N for unit poles). With pole strength in weber, as above, the answer is (D). In an APSC paper, mark (B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ese-2020-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '88', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2218,7 +2222,7 @@ APSC AEGCL 2023 Q88 copied this ESE 2020 question word for word.
 Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = F/m. (D) V/m is the unit of electric field.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-54', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Permittivity is expressed in'), stem_md = 'Permittivity is expressed in
 ', solution_md = '**Idea used:** $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m (see *Coulomb''s law and electric field → Coulomb''s law*).
@@ -2226,7 +2230,7 @@ Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = 
 Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = F/m. (D) V/m is the unit of electric field.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '54', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
@@ -2262,7 +2266,7 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 ```
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-93', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force...'), stem_md = 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force exerted on the point charge $Q$?
 ', solution_md = '**Idea used:** the forces are only between the three charges, so by Newton''s third law they add to zero (see *Coulomb''s law and electric field → Coulomb''s law*).
@@ -2276,7 +2280,7 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 ```
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '93', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
@@ -2706,7 +2710,7 @@ So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of t
 - (C) A Gaussian sphere drawn between the two spheres encloses only the inner sphere''s charge; the outer sphere''s charge is outside it. True.
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-52', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Gauss'' law of electrostatics'), stem_md = 'According to Gauss'' law of electrostatics
 ', solution_md = '**Idea used:** the flux out of a closed surface depends only on the charge inside it (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
@@ -2716,7 +2720,7 @@ So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of t
 - (C) A Gaussian sphere drawn between the two spheres encloses only the inner sphere''s charge; the outer sphere''s charge is outside it. True.
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '52', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
@@ -2846,7 +2850,7 @@ So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of t
 "Divergence" means the dot operator $\nabla \cdot$, so (B) (a curl) and (D) (no dot) are out; (C) has a wrong $2\pi$.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-47', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Maxwell''s divergence equation for electric field is'), stem_md = 'Maxwell''s divergence equation for electric field is
 ', solution_md = '**Idea used:** Gauss''s law in point form, $\nabla \cdot \vec D = \rho$, so in free space $\nabla \cdot \vec E = \rho/\varepsilon_0$ (see *Electric flux and Gauss''s law → Gauss''s law*).
@@ -2854,7 +2858,7 @@ So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of t
 "Divergence" means the dot operator $\nabla \cdot$, so (B) (a curl) and (D) (no dot) are out; (C) has a wrong $2\pi$.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '47', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
@@ -3164,7 +3168,7 @@ APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
 **Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
 
 **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2007-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the...'), stem_md = 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the electric field intensity, $E$, at a distance $r$ $(0 < r < R)$ inside the sphere?
 ', solution_md = '**Idea used:** Gauss''s law with a sphere of radius $r$; only the charge inside it counts (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
@@ -3186,7 +3190,7 @@ APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
 **Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
 
 **Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '91', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3253,13 +3257,13 @@ The electrons repel one another and move as far apart as they can: to the outer 
 ', '**Idea used:** a Gaussian sphere inside the hollow encloses no charge (all the charge is on the metal), so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-56', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Electric field inside a hollow metallic charged sphere is'), stem_md = 'Electric field inside a hollow metallic charged sphere is
 ', solution_md = '**Idea used:** a Gaussian sphere inside the hollow encloses no charge (all the charge is on the metal), so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '56', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
@@ -3528,7 +3532,7 @@ $\psi = Q$
 Check the units: E is in V/m, so it must be V divided by a length.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-89', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is'), stem_md = 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is
 ', solution_md = '**Idea used:** between parallel plates the field is uniform, so $V = Ed$ (see *Electric potential → Potential and potential difference*).
@@ -3536,7 +3540,7 @@ Check the units: E is in V/m, so it must be V divided by a length.
 Check the units: E is in V/m, so it must be V divided by a length.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '89', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
@@ -5877,30 +5881,30 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     VALUES (subj, tid, 'NUMERICAL', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
 ', '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
 
-**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ ≈ 44.3 nJ (D)**.
 
 **Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
 
 **Also remember:** energy density $= \frac12\varepsilon E^2$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-93', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...'), stem_md = 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
 ', solution_md = '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
 
-**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ ≈ 44.3 nJ (D)**.
 
 **Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
 
 **Also remember:** energy density $= \frac12\varepsilon E^2$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '93', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8.85 pJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '44.25 nJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '88.5 nJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.425 µJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '440 pJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '22.1 nJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '44.3 nJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
@@ -6262,7 +6266,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
 **Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
 
 **Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-50', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following expressions is not Maxwell''s equation for time-varying fields?'), stem_md = 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
 ', solution_md = '**Idea:** Faraday''s law is about the **curl** of E.
@@ -6274,7 +6278,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
 **Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
 
 **Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
@@ -6306,7 +6310,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
 **Trap:** Faraday''s law was already complete.
 
 **Also remember:** displacement current lets current "flow" through a capacitor''s gap.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-51', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?'), stem_md = 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
 ', solution_md = '**Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
@@ -6316,7 +6320,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
 **Trap:** Faraday''s law was already complete.
 
 **Also remember:** displacement current lets current "flow" through a capacitor''s gap.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '51', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');

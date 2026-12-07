@@ -7,7 +7,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following equations is correct?
   options:
@@ -193,7 +193,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An electric field is said to be conservative, when
   options:
@@ -253,7 +253,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The vector
 
@@ -390,7 +390,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of
   options:
@@ -407,13 +407,14 @@
 
     **Answer: (D).** *(Our solution; UPSC and APSC keys not in the dump.)*
 
+    **APSC key:** In AEGCL 2023 (Q88) APSC's provisional key gives (B) $\dfrac{\mu_0}{4\pi}$ N. That is the answer when pole strength is measured in A·m, where $F = \dfrac{\mu_0 m_1m_2}{4\pi r^2}$ (= $10^{-7}$ N for unit poles). With pole strength in weber, as above, the answer is (D). In an APSC paper, mark (B).
 - key: apdcl-2023-54
   topic: ef1-coulomb-field
   sources: [{code: APDCL-2023, q: "54"}]
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Permittivity is expressed in
   options:
@@ -434,7 +435,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force exerted on the point charge $Q$?
   options:

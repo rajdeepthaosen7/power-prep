@@ -569,7 +569,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A single-phase transformer when supplied from 220 V, 50 Hz has eddy current loss of 50 W. If the transformer is connected to a voltage source of 330 V, 50 Hz, then the eddy current loss will be
   options:
@@ -604,7 +604,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     When load on a transformer is increased, eddy current loss
   options:

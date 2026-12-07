@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
   options:
@@ -72,7 +72,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following types of instrument is used to measure very small currents of high frequency?
   options:

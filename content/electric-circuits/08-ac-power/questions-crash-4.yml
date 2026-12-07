@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is
   options:
@@ -44,7 +44,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a single-phase circuit, $v(t) = 120\sin(314t + 45^\circ)$ V and $i(t) = 10\sin(314t - 10^\circ)$ A. The average power absorbed by the circuit is
   options:
@@ -75,7 +75,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A circuit delivers energy at the rate of 30 W and 30 VAR (lag) at 230 V, 50 Hz. The power factor of the circuit is
   options:
@@ -137,19 +137,19 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
-    A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+    A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8 lagging p.f. The complex power delivered by the source is
   options:
   - label: A
-    md: 18 − j1.5 kVA
-    correct: true
+    md: (18 + j1.5) kVA
   - label: B
-    md: 18 + j1.5 kVA
+    md: (18 − j1.5) kVA
+    correct: true
   - label: C
-    md: 20 + j0 kVA
+    md: (20 + j1.5) kVA
   - label: D
-    md: 18 − j13.5 kVA
+    md: (20 − j1.5) kVA
   solution: |
     **Idea:** Add P's and Q's separately (leading Q negative).
 

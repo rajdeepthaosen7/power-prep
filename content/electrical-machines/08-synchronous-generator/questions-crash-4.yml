@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A synchronous generator is feeding a zero power factor (lagging) load at rated current. The armature reaction is
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The resultant flux density in the air gap of a synchronous generator is the lowest during
   options:

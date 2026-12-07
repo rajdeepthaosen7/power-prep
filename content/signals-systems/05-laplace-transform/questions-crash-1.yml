@@ -359,7 +359,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
   options:
@@ -390,25 +390,25 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
-    $u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+    $u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is
   options:
   - label: A
-    md: $\dfrac{1}{s}$
+    md: $\dfrac{1}{s\tau}$
   - label: B
-    md: $\dfrac{e^{s}}{s}$
-  - label: C
-    md: $\dfrac{e^{-s}}{s}$
+    md: $\dfrac{e^{-s\tau}}{s}$
     correct: true
+  - label: C
+    md: $\dfrac{1}{s - \tau}$
   - label: D
-    md: $e^{-s}$
+    md: $e^{-s\tau}$
   solution: |
     **Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
 
-    **Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+    **Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-\tau) \leftrightarrow$ **$e^{-s\tau}/s$** (B).
 
-    **Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+    **Trap:** $e^{-s\tau}$ alone is a delayed impulse $\delta(t-\tau)$.
 
     **Also remember:** a delay changes phase only, never the magnitude.
 - key: apgcl-2023-20
@@ -421,27 +421,29 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
   options:
   - label: A
-    md: $\tfrac14(1 - e^{-4t})u(t)$
+    md: $\tfrac14(e^{-4t} - 1)u(t)$
   - label: B
     md: $e^{-4t}u(t)$
     correct: true
   - label: C
     md: $-e^{-4t}u(t)$
   - label: D
-    md: $4e^{-4t}u(t)$
+    md: $\tfrac14(1 - e^{-4t})u(t)$
   solution: |
     **Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
 
     **Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
 
-    **Trap:** Option A is the step response itself.
+    **Trap:** Option (D) is the step response itself; (A) is its negative.
 
     **Also remember:** step response = integral of impulse response.
+
+    **Official key:** APSC's provisional key gives (C) $-e^{-4t}u(t)$. The minus sign has no basis: $1/(s+4)$ is $e^{-4t}u(t)$. We keep (B).
 - key: uto-2025-18
   topic: sg5-laplace
   sources:
@@ -452,7 +454,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
   options:

@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     It is desirable to eliminate 5th harmonic voltage from the phase voltage of an alternator. The coils should be short-pitched by an electrical angle of
   options:

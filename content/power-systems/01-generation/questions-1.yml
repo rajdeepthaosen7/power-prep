@@ -111,7 +111,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A generating station has connected load of 500 MW and maximum demand of 200 MW. The demand factor of the station will be
   options:

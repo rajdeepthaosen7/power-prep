@@ -47,7 +47,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 4-point starter is used to start and control the speed of a
   options:
@@ -279,7 +279,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
   options:
@@ -312,7 +312,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
   options:
@@ -343,7 +343,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
   options:
@@ -382,7 +382,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
   options:
@@ -421,7 +421,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If the field winding of a d.c. motor is opened while running, then
   options:
@@ -454,7 +454,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
   options:
@@ -490,7 +490,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Reversing the supply connections of a running motor as a method of electric braking is called
   options:
@@ -523,7 +523,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Plugging of DC motors is normally achieved by
   options:
@@ -554,7 +554,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The polarity of a d.c. generator can be reversed by
   options:
@@ -585,7 +585,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
   options:
@@ -616,7 +616,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The parts of the armature electric circuit which take active part in electromotive force generation are
   options:
@@ -647,7 +647,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     For which of the following applications is a d.c. motor preferred over an a.c. motor?
   options:
@@ -687,7 +687,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     DC series motors are used in those applications where it is desired to have
   options:
@@ -723,7 +723,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The direction of rotation of a DC series motor can be reversed
   options:
@@ -849,7 +849,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The torque-speed characteristic of a DC shunt motor is
   options:
@@ -880,7 +880,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Interpoles are used in DC machines to
   options:

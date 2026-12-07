@@ -254,13 +254,13 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An ideal voltage source will charge an ideal capacitor
   options:
     - {label: A, md: "in infinite time"}
     - {label: B, md: "exponentially"}
-    - {label: C, md: "immediately", correct: true}
+    - {label: C, md: "immediately"}
     - {label: D, md: "instantaneously", correct: true}
   solution: |
     **Idea used:** an ideal voltage source has zero internal resistance, and an ideal capacitor has no resistance either, so the charging time constant $RC$ is zero (see *The capacitor → The capacitor voltage cannot jump* and *Independent sources → The ideal voltage source*).
@@ -271,9 +271,9 @@
 
     So the capacitor charges **at once**. Options (A) and (B) need resistance in the loop.
 
-    **Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. Both are marked correct here. (APSC gave no answer key for this paper.)
+    **Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. APSC's provisional answer key gives **(D)**, so mark (D) in the exam.
 
-    **Answer: (C) / (D) charged at once.**
+    **Answer: (D) instantaneously.**
 
 - key: gate-2009-22
   topic: ec1-capacitor
@@ -572,7 +572,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and increasing at a rate 5 A/sec is
   options:
@@ -601,7 +601,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is
 

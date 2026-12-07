@@ -67,7 +67,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is
   options:
@@ -268,7 +268,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is
   options:
@@ -289,7 +289,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In an electromechanical energy conversion device, the developed torque depends upon
   options:

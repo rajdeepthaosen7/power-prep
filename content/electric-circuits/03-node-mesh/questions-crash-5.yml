@@ -13,7 +13,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by
   options:

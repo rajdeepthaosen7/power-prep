@@ -1248,13 +1248,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Walter Cannon''s fight-or-flight was later widened to **fight, flight, freeze, fawn** (fawn = trying to please the threat).
 
 **Also remember:** freeze = going still; fawn = appeasing.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In refining Cannon''s work, which of the following are people''s reaction to threat?'), stem_md = 'In refining Cannon''s work, which of the following are people''s reaction to threat?
 ', solution_md = '**Idea:** Walter Cannon''s fight-or-flight was later widened to **fight, flight, freeze, fawn** (fawn = trying to please the threat).
 
 **Also remember:** freeze = going still; fawn = appeasing.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
@@ -1282,13 +1282,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Mixed models (Goleman, Bar-On) mix emotional **abilities** with **personality traits**.
 
 **Also remember:** ability model = pure abilities (MSCEIT); trait model = self-perceived traits (Petrides).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-52', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Mixed models of emotional intelligence combine mental capacity with'), stem_md = 'Mixed models of emotional intelligence combine mental capacity with
 ', solution_md = '**Idea:** Mixed models (Goleman, Bar-On) mix emotional **abilities** with **personality traits**.
 
 **Also remember:** ability model = pure abilities (MSCEIT); trait model = self-perceived traits (Petrides).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
@@ -1316,13 +1316,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The **Genos** model (Palmer and Stough) was built for the workplace.
 
 **Also remember:** the other three names are made up.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-53', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following models of emotional intelligence is specifically designed for the workspace?'), stem_md = 'Which of the following models of emotional intelligence is specifically designed for the workspace?
 ', solution_md = '**Idea:** The **Genos** model (Palmer and Stough) was built for the workplace.
 
 **Also remember:** the other three names are made up.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
@@ -1352,7 +1352,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Hippocampus stores the facts themselves.
 
 **Also remember:** amygdala hijack = emotion takes over before thinking.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-54', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The emotional flavour of dry facts is retained by'), stem_md = 'The emotional flavour of dry facts is retained by
 ', solution_md = '**Idea:** Goleman: the hippocampus keeps the dry facts; the **amygdala** keeps their emotional flavour.
@@ -1360,7 +1360,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Hippocampus stores the facts themselves.
 
 **Also remember:** amygdala hijack = emotion takes over before thinking.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
@@ -1388,13 +1388,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Bar-On''s EQ-i has five composite scales: **intrapersonal, interpersonal, stress management, adaptability, general mood**.
 
 **Also remember:** options A, B, D list sub-scales mixed up.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-55', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (A). Option (A) lists the sub-scales of only the intrapersonal domain, not the model''s domains. We keep (C), the five composite scales from Bar-On''s own EQ-i.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-gs-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Bar-On model comprises which of the following domains?'), stem_md = 'The Bar-On model comprises which of the following domains?
 ', solution_md = '**Idea:** Bar-On''s EQ-i has five composite scales: **intrapersonal, interpersonal, stress management, adaptability, general mood**.
 
 **Also remember:** options A, B, D list sub-scales mixed up.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (A). Option (A) lists the sub-scales of only the intrapersonal domain, not the model''s domains. We keep (C), the five composite scales from Bar-On''s own EQ-i.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-gs-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '55', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
@@ -1422,13 +1426,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** MSCEIT (Mayer–Salovey–Caruso) is an **ability (performance) test**: answers are scored as right or wrong, unlike self-report EI tools.
 
 **Also remember:** MSCEIT measures the four branches: perceive, use, understand, manage.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The MSCEIT is a unique tool, because'), stem_md = 'The MSCEIT is a unique tool, because
 ', solution_md = '**Idea:** MSCEIT (Mayer–Salovey–Caruso) is an **ability (performance) test**: answers are scored as right or wrong, unlike self-report EI tools.
 
 **Also remember:** MSCEIT measures the four branches: perceive, use, understand, manage.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
@@ -1456,13 +1460,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **DSM-5-TR** (text revision), published by the American Psychiatric Association in 2022.
 
 **Also remember:** WHO''s classification is ICD-11.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-57', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The latest edition of DSM is'), stem_md = 'The latest edition of DSM is
 ', solution_md = '**Idea:** **DSM-5-TR** (text revision), published by the American Psychiatric Association in 2022.
 
 **Also remember:** WHO''s classification is ICD-11.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
@@ -1490,13 +1494,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** A disorder becomes a disability only when it limits daily functioning, which depends on severity → **true**.
 
 **Also remember:** disorder = condition; disability = resulting limitation.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-58', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A disorder is a medical condition that may or may not give rise to a disability depending on its severity. This statement is'), stem_md = 'A disorder is a medical condition that may or may not give rise to a disability depending on its severity. This statement is
 ', solution_md = '**Idea:** A disorder becomes a disability only when it limits daily functioning, which depends on severity → **true**.
 
 **Also remember:** disorder = condition; disability = resulting limitation.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
@@ -1524,13 +1528,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Schizophrenia** is a psychotic disorder, not a personality disorder.
 
 **Also remember:** schizoid and schizotypal ARE personality disorders (Cluster A).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify which is not a personality disorder.'), stem_md = 'Identify which is not a personality disorder.
 ', solution_md = '**Idea:** **Schizophrenia** is a psychotic disorder, not a personality disorder.
 
 **Also remember:** schizoid and schizotypal ARE personality disorders (Cluster A).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
@@ -1558,13 +1562,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Symptoms and severity vary widely from person to person → **heterogeneity**.
 
 **Also remember:** ASD is a neurodevelopmental disorder (DSM-5).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-60', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The word ''spectrum'' in autism spectrum disorder signifies'), stem_md = 'The word ''spectrum'' in autism spectrum disorder signifies
 ', solution_md = '**Idea:** Symptoms and severity vary widely from person to person → **heterogeneity**.
 
 **Also remember:** ASD is a neurodevelopmental disorder (DSM-5).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
@@ -1592,13 +1596,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** EI is made of many abilities (perceiving, using, understanding, managing…) → **multifactorial**.
 
 **Also remember:** Bar-On''s model alone has five composites and fifteen sub-scales.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-61', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Emotional intelligence'), stem_md = 'Emotional intelligence
 ', solution_md = '**Idea:** EI is made of many abilities (perceiving, using, understanding, managing…) → **multifactorial**.
 
 **Also remember:** Bar-On''s model alone has five composites and fifteen sub-scales.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
@@ -1626,13 +1630,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Goleman** (HBR, ''What Makes a Leader'', 1998) called EI the sine qua non (essential condition) of leadership.
 
 **Also remember:** Salovey and Mayer coined EI (1990); Caruso co-authored the MSCEIT.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-62', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Emotional intelligence is the ''sine qua non'' of leadership. This view was put forward by'), stem_md = 'Emotional intelligence is the ''sine qua non'' of leadership. This view was put forward by
 ', solution_md = '**Idea:** **Goleman** (HBR, ''What Makes a Leader'', 1998) called EI the sine qua non (essential condition) of leadership.
 
 **Also remember:** Salovey and Mayer coined EI (1990); Caruso co-authored the MSCEIT.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
@@ -1660,13 +1664,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Cluster C (avoidant, dependent, obsessive-compulsive) = **anxious and fearful**.
 
 **Also remember:** A = odd/eccentric; B = dramatic/emotional/erratic.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cluster C of the personality disorders is best described as'), stem_md = 'Cluster C of the personality disorders is best described as
 ', solution_md = '**Idea:** Cluster C (avoidant, dependent, obsessive-compulsive) = **anxious and fearful**.
 
 **Also remember:** A = odd/eccentric; B = dramatic/emotional/erratic.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
@@ -1694,13 +1698,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Mallika Sarabhai is a classical **dancer** → bodily-**kinesthetic** intelligence.
 
 **Also remember:** fluid/crystallised are Cattell''s terms, not Gardner''s.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-64', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Gardner''s influential book, Frames of Mind, the kind of intelligence that will be displayed by Mallika Sarabhai is'), stem_md = 'According to Gardner''s influential book, Frames of Mind, the kind of intelligence that will be displayed by Mallika Sarabhai is
 ', solution_md = '**Idea:** Mallika Sarabhai is a classical **dancer** → bodily-**kinesthetic** intelligence.
 
 **Also remember:** fluid/crystallised are Cattell''s terms, not Gardner''s.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
@@ -1728,13 +1732,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Hot intelligences (Mayer) deal with information of personal and **emotional** significance.
 
 **Also remember:** verbal, spatial and maths are ''cool'' intelligences.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hot intelligence processes information pertaining to'), stem_md = 'Hot intelligence processes information pertaining to
 ', solution_md = '**Idea:** Hot intelligences (Mayer) deal with information of personal and **emotional** significance.
 
 **Also remember:** verbal, spatial and maths are ''cool'' intelligences.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
@@ -1762,13 +1766,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** OCEAN: **O**penness, **C**onscientiousness, **E**xtraversion, **A**greeableness, **N**euroticism.
 
 **Also remember:** aggression and humility are not Big Five traits (humility is in the HEXACO model).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-66', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Big Five personality traits are'), stem_md = 'The Big Five personality traits are
 ', solution_md = '**Idea:** OCEAN: **O**penness, **C**onscientiousness, **E**xtraversion, **A**greeableness, **N**euroticism.
 
 **Also remember:** aggression and humility are not Big Five traits (humility is in the HEXACO model).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
@@ -1796,13 +1800,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The two classic mixed models: **Bar-On''s** and **Goleman''s** performance model.
 
 **Also remember:** the trait model (Petrides) is a separate type.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-67', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The mixed model of emotional intelligence comprises of two models. They are'), stem_md = 'The mixed model of emotional intelligence comprises of two models. They are
 ', solution_md = '**Idea:** The two classic mixed models: **Bar-On''s** and **Goleman''s** performance model.
 
 **Also remember:** the trait model (Petrides) is a separate type.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('67');
@@ -1830,13 +1834,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** They are **different** neurodevelopmental conditions (they can occur together, but are not the same).
 
 **Also remember:** ID = low intellectual and adaptive functioning; ASD = social-communication difficulty + repetitive behaviour.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-68', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Autism spectrum disorder and intellectual disability are the terms used interchangeably by a psychologist. This statement is'), stem_md = 'Autism spectrum disorder and intellectual disability are the terms used interchangeably by a psychologist. This statement is
 ', solution_md = '**Idea:** They are **different** neurodevelopmental conditions (they can occur together, but are not the same).
 
 **Also remember:** ID = low intellectual and adaptive functioning; ASD = social-communication difficulty + repetitive behaviour.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
@@ -1864,13 +1868,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Renamed **dissociative identity disorder (DID)** in DSM-IV (1994).
 
 **Also remember:** dissociative fugue = sudden travel with memory loss (now part of dissociative amnesia).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-70', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Multiple personality disorder is now known as'), stem_md = 'Multiple personality disorder is now known as
 ', solution_md = '**Idea:** Renamed **dissociative identity disorder (DID)** in DSM-IV (1994).
 
 **Also remember:** dissociative fugue = sudden travel with memory loss (now part of dissociative amnesia).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
@@ -1898,13 +1902,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
 
 **Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (B) incorrect. In psychometrics the statement is a standard true fact (reliable does not mean valid), so we keep (A).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A standardized test may be reliable but may not be valid. This statement is'), stem_md = 'A standardized test may be reliable but may not be valid. This statement is
 ', solution_md = '**Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
 
 **Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (B) incorrect. In psychometrics the statement is a standard true fact (reliable does not mean valid), so we keep (A).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
@@ -1932,13 +1940,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** People skills (communication, teamwork) = **soft skills**.
 
 **Also remember:** hard skills = technical, teachable skills.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-72', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as'), stem_md = 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as
 ', solution_md = '**Idea:** People skills (communication, teamwork) = **soft skills**.
 
 **Also remember:** hard skills = technical, teachable skills.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
@@ -1966,13 +1974,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Classic restricted, repetitive behaviours of **autism spectrum disorder**.
 
 **Also remember:** echolalia = repeating others'' words.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of'), stem_md = 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of
 ', solution_md = '**Idea:** Classic restricted, repetitive behaviours of **autism spectrum disorder**.
 
 **Also remember:** echolalia = repeating others'' words.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75');
@@ -2000,13 +2008,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Homeostasis = the steady **internal environment** of the body (temperature, heart rate…).
 
 **Also remember:** strong emotion upsets it (stress response).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an emotional upheaval, the ''homeostasis'' is disturbed. The word ''homeostasis'' implies'), stem_md = 'In an emotional upheaval, the ''homeostasis'' is disturbed. The word ''homeostasis'' implies
 ', solution_md = '**Idea:** Homeostasis = the steady **internal environment** of the body (temperature, heart rate…).
 
 **Also remember:** strong emotion upsets it (stress response).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
@@ -2034,13 +2042,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The limbic system''s key parts: **amygdala and hippocampus**.
 
 **Also remember:** Triune brain = reptilian + limbic + neocortex.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Paul D. MacLean''s Triune brain model, the limbic system is considered as the emotional brain. It consists of'), stem_md = 'According to Paul D. MacLean''s Triune brain model, the limbic system is considered as the emotional brain. It consists of
 ', solution_md = '**Idea:** The limbic system''s key parts: **amygdala and hippocampus**.
 
 **Also remember:** Triune brain = reptilian + limbic + neocortex.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
@@ -2068,13 +2076,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Listening to understand the other''s feelings from their side = **empathy**.
 
 **Also remember:** empathy = feeling with; sympathy = feeling for.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most powerful form of non-defensive listening is'), stem_md = 'The most powerful form of non-defensive listening is
 ', solution_md = '**Idea:** Listening to understand the other''s feelings from their side = **empathy**.
 
 **Also remember:** empathy = feeling with; sympathy = feeling for.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
@@ -2102,13 +2110,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Low intensity + long lasting + no clear cause → **mood**.
 
 **Also remember:** emotion = short, strong, clear cause.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes'), stem_md = '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes
 ', solution_md = '**Idea:** Low intensity + long lasting + no clear cause → **mood**.
 
 **Also remember:** emotion = short, strong, clear cause.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
@@ -2136,13 +2144,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Performance tests with right/wrong answers (MSCEIT) belong to the **ability model**.
 
 **Also remember:** trait model uses self-report.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-32', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the'), stem_md = 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the
 ', solution_md = '**Idea:** Performance tests with right/wrong answers (MSCEIT) belong to the **ability model**.
 
 **Also remember:** trait model uses self-report.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
@@ -2170,13 +2178,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** A quotient is a **measured amount** (a score).
 
 **Also remember:** IQ was originally mental age ÷ age × 100.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The term ''quotient'' in emotional quotient (EQ) refers to'), stem_md = 'The term ''quotient'' in emotional quotient (EQ) refers to
 ', solution_md = '**Idea:** A quotient is a **measured amount** (a score).
 
 **Also remember:** IQ was originally mental age ÷ age × 100.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
@@ -2204,13 +2212,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Seeing the same event from a new angle = **cognitive reframing**.
 
 **Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he...'), stem_md = 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he saw the loss differently. This is an example of
 ', solution_md = '**Idea:** Seeing the same event from a new angle = **cognitive reframing**.
 
 **Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
@@ -2238,13 +2246,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
 
 **Also remember:** Genos = the workplace EI model.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.'), stem_md = 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.
 ', solution_md = '**Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
 
 **Also remember:** Genos = the workplace EI model.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
@@ -2272,13 +2280,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** EI is measured by **self-report, ability tests (MSCEIT) or 360° ratings**, not projective tests → **incorrect**.
 
 **Also remember:** projective tests: Rorschach, TAT.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques." The above statement is'), stem_md = '"While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques." The above statement is
 ', solution_md = '**Idea:** EI is measured by **self-report, ability tests (MSCEIT) or 360° ratings**, not projective tests → **incorrect**.
 
 **Also remember:** projective tests: Rorschach, TAT.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
@@ -2308,7 +2316,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** The American Psychological Association (APA too!) publishes the APA style guide, not the DSM.
 
 **Also remember:** WHO publishes the ICD.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by'), stem_md = 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by
 ', solution_md = '**Idea:** DSM is published by the **American Psychiatric Association**.
@@ -2316,7 +2324,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** The American Psychological Association (APA too!) publishes the APA style guide, not the DSM.
 
 **Also remember:** WHO publishes the ICD.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
@@ -2344,13 +2352,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Unstable mood, fear of rejection, risky self-damaging acts, chronic emptiness → **borderline** (Cluster B).
 
 **Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears...'), stem_md = 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears rejection and has engaged in dangerous, risky and potentially self-damaging activities. These symptoms along with chronic emptiness have been present for over 1 year. These symptoms match
 ', solution_md = '**Idea:** Unstable mood, fear of rejection, risky self-damaging acts, chronic emptiness → **borderline** (Cluster B).
 
 **Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
@@ -2378,13 +2386,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Emotional Intelligence 2.0*: a whole person = **IQ + EQ + personality**.
 
 **Also remember:** IQ and personality are fairly fixed; EQ can be developed.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bradberry and Greaves (2009) consider emotional intelligence and intelligence as compositions of a complete whole individual. Which among the following is...'), stem_md = 'Bradberry and Greaves (2009) consider emotional intelligence and intelligence as compositions of a complete whole individual. Which among the following is the third missing piece?
 ', solution_md = '**Idea:** *Emotional Intelligence 2.0*: a whole person = **IQ + EQ + personality**.
 
 **Also remember:** IQ and personality are fairly fixed; EQ can be developed.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
@@ -2412,13 +2420,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** This is Goleman''s own line about social skill → **true**.
 
 **Also remember:** social skill = managing emotions in relationships.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate...'), stem_md = '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is
 ', solution_md = '**Idea:** This is Goleman''s own line about social skill → **true**.
 
 **Also remember:** social skill = managing emotions in relationships.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
@@ -2443,24 +2451,28 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea...', '"Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea was put forward by
-', '**Idea:** Of the options, only **Reuven Bar-On** is an EI theorist; he stressed that EQ can be developed.
+', '**Idea:** This line ("EI is learned … EQ can be developed and enhanced") is quoted in EI study material from **Glossop and Mitchell**. APSC''s provisional key also gives (C).
+
+**Trap:** Reuven Bar-On also believed EQ can be improved, so (D) is tempting; but the quote is credited to Glossop and Mitchell.
 
 **Also remember:** Pavlov = classical conditioning; James–Lange = a theory of emotion.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea...'), stem_md = '"Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea was put forward by
-', solution_md = '**Idea:** Of the options, only **Reuven Bar-On** is an EI theorist; he stressed that EQ can be developed.
+', solution_md = '**Idea:** This line ("EI is learned … EQ can be developed and enhanced") is quoted in EI study material from **Glossop and Mitchell**. APSC''s provisional key also gives (C).
+
+**Trap:** Reuven Bar-On also believed EQ can be improved, so (D) is tempting; but the quote is credited to Glossop and Mitchell.
 
 **Also remember:** Pavlov = classical conditioning; James–Lange = a theory of emotion.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ivan P. Pavlov', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'James and Lange', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Glossop and Mitchell', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Reuven Bar-On', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Glossop and Mitchell', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Reuven Bar-On', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
@@ -2480,13 +2492,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** They begin in the developmental period → **neurodevelopmental disorders**.
 
 **Also remember:** learning and communication disorders are in the same group.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as'), stem_md = 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as
 ', solution_md = '**Idea:** They begin in the developmental period → **neurodevelopmental disorders**.
 
 **Also remember:** learning and communication disorders are in the same group.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
@@ -2514,13 +2526,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Feedback from everyone around the person — boss, peers, juniors → **360°**.
 
 **Also remember:** used in mixed-model EI tools (Goleman''s ESCI).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-43', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Most assessments of emotional intelligence use 360 degree ratings. A 360 degree rating implies'), stem_md = 'Most assessments of emotional intelligence use 360 degree ratings. A 360 degree rating implies
 ', solution_md = '**Idea:** Feedback from everyone around the person — boss, peers, juniors → **360°**.
 
 **Also remember:** used in mixed-model EI tools (Goleman''s ESCI).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
@@ -2548,13 +2560,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Goleman calls it **categorical thinking**.
 
 **Also remember:** the rational mind sees shades of grey.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The emotional mind is childlike; it thinks everything in black and white with no shades of grey. This kind of thinking is also called'), stem_md = 'The emotional mind is childlike; it thinks everything in black and white with no shades of grey. This kind of thinking is also called
 ', solution_md = '**Idea:** Goleman calls it **categorical thinking**.
 
 **Also remember:** the rational mind sees shades of grey.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
@@ -2582,13 +2594,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Adversity quotient (AQ)** (Paul Stoltz) measures how well a person handles adversity.
 
 **Also remember:** EQ = emotions; IQ = reasoning.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Resilience is the ability to overcome a difficult situation and bounce back to life again. It is sometimes assessed through'), stem_md = 'Resilience is the ability to overcome a difficult situation and bounce back to life again. It is sometimes assessed through
 ', solution_md = '**Idea:** **Adversity quotient (AQ)** (Paul Stoltz) measures how well a person handles adversity.
 
 **Also remember:** EQ = emotions; IQ = reasoning.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '46', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
@@ -2616,13 +2628,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Dark Triad = **narcissism, Machiavellianism, psychopathy**.
 
 **Also remember:** adding sadism gives the ''Dark Tetrad''.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include'), stem_md = 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include
 ', solution_md = '**Idea:** Dark Triad = **narcissism, Machiavellianism, psychopathy**.
 
 **Also remember:** adding sadism gives the ''Dark Tetrad''.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
@@ -2650,13 +2662,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Executive EQ* (1997): **literacy, fitness, depth, alchemy**.
 
 **Also remember:** ''hardiness'' and ''flexibility'' are not cornerstones.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-49', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cooper and Sawaf put forth the four cornerstones of emotional intelligence at the executive level. It comprises of'), stem_md = 'Cooper and Sawaf put forth the four cornerstones of emotional intelligence at the executive level. It comprises of
 ', solution_md = '**Idea:** *Executive EQ* (1997): **literacy, fitness, depth, alchemy**.
 
 **Also remember:** ''hardiness'' and ''flexibility'' are not cornerstones.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
@@ -2684,13 +2696,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** An answer must be **pertinent** (relevant) to the question.
 
 **Also remember:** pertinent to = relevant to.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was to the question.'), stem_md = 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was ___ to the question.
 ', solution_md = '**Idea:** An answer must be **pertinent** (relevant) to the question.
 
 **Also remember:** pertinent to = relevant to.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
@@ -2718,13 +2730,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Subject = **a pair** (singular) → *is*; *lie* = rest (no object) → **is lying**.
 
 **Also remember:** lay = put something down (needs an object).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: A pair of sharp scissors on the table.'), stem_md = 'Complete the sentence: A pair of sharp scissors ___ on the table.
 ', solution_md = '**Idea:** Subject = **a pair** (singular) → *is*; *lie* = rest (no object) → **is lying**.
 
 **Also remember:** lay = put something down (needs an object).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
@@ -2752,13 +2764,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Scolding often (**rebuked**) makes students dislike her (**resented**); both blanks point the same way.
 
 **Also remember:** eulogize = praise highly.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: The teacher was by her students because she often them for not working hard enough.'), stem_md = 'Complete the sentence: The teacher was ___ by her students because she often ___ them for not working hard enough.
 ', solution_md = '**Idea:** Scolding often (**rebuked**) makes students dislike her (**resented**); both blanks point the same way.
 
 **Also remember:** eulogize = praise highly.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
@@ -2786,13 +2798,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Putting off the very people it should encourage = **daunt**; that is a **drawback**.
 
 **Also remember:** daunt = discourage.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: One the new scheme is that it might actually those applicants that it was intended to encourage.'), stem_md = 'Complete the sentence: One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.
 ', solution_md = '**Idea:** Putting off the very people it should encourage = **daunt**; that is a **drawback**.
 
 **Also remember:** daunt = discourage.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
@@ -2820,13 +2832,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
 
 **Also remember:** know, believe, belong, contain are stative too.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.'), stem_md = 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.
 ', solution_md = '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
 
 **Also remember:** know, believe, belong, contain are stative too.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
@@ -2854,13 +2866,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
 
 **Also remember:** second conditional: if + past → would + verb.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: He would surely assist me if I had requested him to do so.'), stem_md = 'Improve the underlined part: He would surely assist me if I had requested him to do so.
 ', solution_md = '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
 
 **Also remember:** second conditional: if + past → would + verb.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
@@ -2888,13 +2900,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
 
 **Also remember:** arrive at a place, arrive in a city.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-7', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.'), stem_md = 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.
 ', solution_md = '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
 
 **Also remember:** arrive at a place, arrive in a city.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
@@ -2922,13 +2934,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
 
 **Also remember:** the earlier of two past actions takes had + V3.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: The thief stole the cycle which he bought yesterday.'), stem_md = 'Improve the underlined part: The thief stole the cycle which he bought yesterday.
 ', solution_md = '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
 
 **Also remember:** the earlier of two past actions takes had + V3.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
@@ -2956,13 +2968,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** from **the atmosphere and the food** (R) **we eat, and we must have** (P) **a process of purging these impurities** (Q).
 
 **Also remember:** start with the part that fits the opening word.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food'), stem_md = 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food
 ', solution_md = '**Idea:** from **the atmosphere and the food** (R) **we eat, and we must have** (P) **a process of purging these impurities** (Q).
 
 **Also remember:** start with the part that fits the opening word.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
@@ -2990,13 +3002,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The grocer **who was in the habit of weighing less** (Q) **did not listen to protests of the customer** (P) **whom he had cheated** (R) **with great audacity** (S).
 
 **Also remember:** ''who'' goes right after the noun it describes.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great...'), stem_md = 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great audacity
 ', solution_md = '**Idea:** The grocer **who was in the habit of weighing less** (Q) **did not listen to protests of the customer** (P) **whom he had cheated** (R) **with great audacity** (S).
 
 **Also remember:** ''who'' goes right after the noun it describes.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
@@ -3024,13 +3036,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** we ran for shelter (Q) to the neighbouring house (R) where many people had gathered (S) to celebrate the new year (P).
 
 **Also remember:** ''where'' follows the place it describes.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house...'), stem_md = 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house / S: where many people had gathered
 ', solution_md = '**Idea:** we ran for shelter (Q) to the neighbouring house (R) where many people had gathered (S) to celebrate the new year (P).
 
 **Also remember:** ''where'' follows the place it describes.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
@@ -3058,13 +3070,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** ''Had you not…'' is the third conditional → **would** have lost.
 
 **Also remember:** inverted ''Had you…'' = ''If you had…''.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).'), stem_md = 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).
 ', solution_md = '**Idea:** ''Had you not…'' is the third conditional → **would** have lost.
 
 **Also remember:** inverted ''Had you…'' = ''If you had…''.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
@@ -3092,13 +3104,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Sings* is a verb → needs an **adverb**: very **sweetly**.
 
 **Also remember:** after linking verbs (looks, tastes) use an adjective.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).'), stem_md = 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).
 ', solution_md = '**Idea:** *Sings* is a verb → needs an **adverb**: very **sweetly**.
 
 **Also remember:** after linking verbs (looks, tastes) use an adjective.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
@@ -3126,13 +3138,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The fixed phrase is **door to door**.
 
 **Also remember:** other fixed phrases: one of the + plural noun; too… to.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).'), stem_md = 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).
 ', solution_md = '**Idea:** The fixed phrase is **door to door**.
 
 **Also remember:** other fixed phrases: one of the + plural noun; too… to.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
@@ -3160,13 +3172,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** *Loan* is mainly a noun; the verb is **lend** (If you lend him a book…).
 
 **Also remember:** lend = give for a time; borrow = take.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-15', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).'), stem_md = 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).
 ', solution_md = '**Idea:** *Loan* is mainly a noun; the verb is **lend** (If you lend him a book…).
 
 **Also remember:** lend = give for a time; borrow = take.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
@@ -3194,13 +3206,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Unreal present condition → subjunctive **were** with every subject.
 
 **Also remember:** I wish I **were**…
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: If she a bird, she would fly.'), stem_md = 'Fill in the blank: If she ___ a bird, she would fly.
 ', solution_md = '**Idea:** Unreal present condition → subjunctive **were** with every subject.
 
 **Also remember:** I wish I **were**…
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
@@ -3228,13 +3240,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Drag on** = continue for too long.
 
 **Also remember:** drag down = make worse or sadder.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the phrasal verb: The custody battle for the child for many months.'), stem_md = 'Fill in the phrasal verb: The custody battle for the child ___ for many months.
 ', solution_md = '**Idea:** **Drag on** = continue for too long.
 
 **Also remember:** drag down = make worse or sadder.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
@@ -3262,13 +3274,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Look back on** = think about the past.
 
 **Also remember:** look forward to = wait eagerly.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-94', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the phrasal verb: He started to his life and then decided to embark on another journey.'), stem_md = 'Fill in the phrasal verb: He started to ___ his life and then decided to embark on another journey.
 ', solution_md = '**Idea:** **Look back on** = think about the past.
 
 **Also remember:** look forward to = wait eagerly.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
@@ -3296,13 +3308,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Handouts** = free gifts of money or food.
 
 **Also remember:** hand-me-downs = used clothes passed on.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: His uncle is too proud to ask for .'), stem_md = 'Fill in the blank: His uncle is too proud to ask for ___.
 ', solution_md = '**Idea:** **Handouts** = free gifts of money or food.
 
 **Also remember:** hand-me-downs = used clothes passed on.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
@@ -3330,13 +3342,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** A gift **from** someone (to/for someone).
 
 **Also remember:** presented to someone, by someone (passive).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: The watch is a gift my father.'), stem_md = 'Fill in the preposition: The watch is a gift ___ my father.
 ', solution_md = '**Idea:** A gift **from** someone (to/for someone).
 
 **Also remember:** presented to someone, by someone (passive).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('97');
@@ -3364,13 +3376,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Clock time → **at**.
 
 **Also remember:** on Monday, in May.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: They will leave the school 9 PM.'), stem_md = 'Fill in the preposition: They will leave the school ___ 9 PM.
 ', solution_md = '**Idea:** Clock time → **at**.
 
 **Also remember:** on Monday, in May.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
@@ -3398,13 +3410,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Quarrel **with** a person **over/about** a thing.
 
 **Also remember:** angry with a person, at a thing.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-99', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: They have quarrelled a plot of land.'), stem_md = 'Fill in the preposition: They have quarrelled ___ a plot of land.
 ', solution_md = '**Idea:** Quarrel **with** a person **over/about** a thing.
 
 **Also remember:** angry with a person, at a thing.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');
@@ -3432,13 +3444,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Positive sentence, verb ''sings'' (does) → **doesn''t she**.
 
 **Also remember:** negative sentence → positive tag.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-100', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Add the question tag: Pranita sings very well, ?'), stem_md = 'Add the question tag: Pranita sings very well, ___?
 ', solution_md = '**Idea:** Positive sentence, verb ''sings'' (does) → **doesn''t she**.
 
 **Also remember:** negative sentence → positive tag.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
@@ -3466,13 +3478,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Plagiarism = copying another''s work or **ideas** as your own.
 
 **Also remember:** arson = setting fire deliberately.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Plagiarism'), stem_md = 'Select the synonym of: Plagiarism
 ', solution_md = '**Idea:** Plagiarism = copying another''s work or **ideas** as your own.
 
 **Also remember:** arson = setting fire deliberately.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
@@ -3500,13 +3512,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Licentious = lacking moral restraint → **immoral**.
 
 **Also remember:** licence (freedom) taken too far.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Licentious'), stem_md = 'Select the synonym of: Licentious
 ', solution_md = '**Idea:** Licentious = lacking moral restraint → **immoral**.
 
 **Also remember:** licence (freedom) taken too far.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
@@ -3534,13 +3546,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Reprisal = an act of **retaliation**.
 
 **Also remember:** unequivocal = clear, without doubt.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Reprisal'), stem_md = 'Select the synonym of: Reprisal
 ', solution_md = '**Idea:** Reprisal = an act of **retaliation**.
 
 **Also remember:** unequivocal = clear, without doubt.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
@@ -3570,7 +3582,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Favouritism means the same thing.
 
 **Also remember:** favouritism is a synonym (trap).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Nepotism'), stem_md = 'Select the antonym of: Nepotism
 ', solution_md = '**Idea:** Nepotism = favouring relatives; opposite = **impartiality**.
@@ -3578,7 +3590,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Favouritism means the same thing.
 
 **Also remember:** favouritism is a synonym (trap).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
@@ -3606,13 +3618,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Illegible = cannot be read → opposite **readable**.
 
 **Also remember:** illegible ≠ illegal.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Illegible'), stem_md = 'Select the antonym of: Illegible
 ', solution_md = '**Idea:** Illegible = cannot be read → opposite **readable**.
 
 **Also remember:** illegible ≠ illegal.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
@@ -3640,13 +3652,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Something that does not fit → a person **unsuitable** for the job.
 
 **Also remember:** the opposite: the right man in the right place.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: A square peg in a round hole'), stem_md = 'Meaning of the idiom: A square peg in a round hole
 ', solution_md = '**Idea:** Something that does not fit → a person **unsuitable** for the job.
 
 **Also remember:** the opposite: the right man in the right place.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
@@ -3674,13 +3686,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Start afresh = **change one''s behaviour for the better**.
 
 **Also remember:** leaf = a page of a book.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To turn over a new leaf'), stem_md = 'Meaning of the idiom: To turn over a new leaf
 ', solution_md = '**Idea:** Start afresh = **change one''s behaviour for the better**.
 
 **Also remember:** leaf = a page of a book.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
@@ -3708,13 +3720,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** A **school** (or shoal) of fish.
 
 **Also remember:** a pride of lions, a pack of wolves.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A group of fish is called .'), stem_md = 'Fill in the blank: A group of fish is called ___.
 ', solution_md = '**Idea:** A **school** (or shoal) of fish.
 
 **Also remember:** a pride of lions, a pack of wolves.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
@@ -3744,7 +3756,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Troop is for soldiers.
 
 **Also remember:** troupe and troop sound alike — a common trap.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A group of actors or performers is a .'), stem_md = 'Fill in the blank: A group of actors or performers is a ___.
 ', solution_md = '**Idea:** Performers = a **troupe**; soldiers = a troop.
@@ -3752,7 +3764,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Trap:** Troop is for soldiers.
 
 **Also remember:** troupe and troop sound alike — a common trap.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -3780,13 +3792,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Penitent = sorry for wrongdoing → **remorseful**.
 
 **Also remember:** break words into roots when unsure.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-76', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Penitent'), stem_md = 'Choose the word nearest in meaning to: Penitent
 ', solution_md = '**Idea:** Penitent = sorry for wrongdoing → **remorseful**.
 
 **Also remember:** break words into roots when unsure.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
@@ -3814,13 +3826,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Monticule = a **small hill** (mont = mountain).
 
 **Also remember:** break words into roots when unsure.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-77', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Monticule'), stem_md = 'Choose the word nearest in meaning to: Monticule
 ', solution_md = '**Idea:** Monticule = a **small hill** (mont = mountain).
 
 **Also remember:** break words into roots when unsure.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '77', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('77');
@@ -3848,13 +3860,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Primordial = existing from the beginning, basic → **elementary**.
 
 **Also remember:** break words into roots when unsure.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-78', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Primordial'), stem_md = 'Choose the word nearest in meaning to: Primordial
 ', solution_md = '**Idea:** Primordial = existing from the beginning, basic → **elementary**.
 
 **Also remember:** break words into roots when unsure.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('78');
@@ -3882,13 +3894,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Veracity = truthfulness → **truth** (ver = true).
 
 **Also remember:** break words into roots when unsure.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-79', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Veracity'), stem_md = 'Choose the word nearest in meaning to: Veracity
 ', solution_md = '**Idea:** Veracity = truthfulness → **truth** (ver = true).
 
 **Also remember:** break words into roots when unsure.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('79');
@@ -3916,13 +3928,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Burgeoning: growing fast; opposite **dwindling** (shrinking).
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-80', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Burgeoning'), stem_md = 'Choose the word opposite in meaning to: Burgeoning
 ', solution_md = '**Idea:** Burgeoning: growing fast; opposite **dwindling** (shrinking).
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
@@ -3950,13 +3962,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Cessation: stopping; opposite **commencement** (start).
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-81', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Cessation'), stem_md = 'Choose the word opposite in meaning to: Cessation
 ', solution_md = '**Idea:** Cessation: stopping; opposite **commencement** (start).
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81');
@@ -3984,13 +3996,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Consanguinity: blood relationship (sang = blood); opposite **estrangement**.
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-82', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Consanguinity'), stem_md = 'Choose the word opposite in meaning to: Consanguinity
 ', solution_md = '**Idea:** Consanguinity: blood relationship (sang = blood); opposite **estrangement**.
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
@@ -4018,13 +4030,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Rancid: stale, rotten; opposite **fresh**.
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-83', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Rancid'), stem_md = 'Choose the word opposite in meaning to: Rancid
 ', solution_md = '**Idea:** Rancid: stale, rotten; opposite **fresh**.
 
 **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
@@ -4052,13 +4064,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** ''To read between the lines'' = to understand the hidden meaning.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-84', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To read between the lines'), stem_md = 'Choose the correct meaning of the idiom: To read between the lines
 ', solution_md = '**Idea:** ''To read between the lines'' = to understand the hidden meaning.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
@@ -4086,13 +4098,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** ''Between the devil and the deep sea'' = to be in a dilemma.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-85', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: Between the devil and the deep sea'), stem_md = 'Choose the correct meaning of the idiom: Between the devil and the deep sea
 ', solution_md = '**Idea:** ''Between the devil and the deep sea'' = to be in a dilemma.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
@@ -4120,13 +4132,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** ''To burn one''s fingers'' = to suffer from meddling in something.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To burn one''s fingers'), stem_md = 'Choose the correct meaning of the idiom: To burn one''s fingers
 ', solution_md = '**Idea:** ''To burn one''s fingers'' = to suffer from meddling in something.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
@@ -4154,13 +4166,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** ''Hobson''s choice'' = no choice at all.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: Hobson''s choice'), stem_md = 'Choose the correct meaning of the idiom: Hobson''s choice
 ', solution_md = '**Idea:** ''Hobson''s choice'' = no choice at all.
 
 **Also remember:** idioms never mean their literal words (trap: the literal option).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
@@ -4188,13 +4200,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Correct: **Danseuse**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
 ', solution_md = '**Idea:** Correct: **Danseuse**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
@@ -4222,13 +4234,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Correct: **Rehearsal**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
 ', solution_md = '**Idea:** Correct: **Rehearsal**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
@@ -4256,13 +4268,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Correct: **Massacre**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
 ', solution_md = '**Idea:** Correct: **Massacre**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
@@ -4290,13 +4302,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Correct: **Sanctimonious**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-91', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
 ', solution_md = '**Idea:** Correct: **Sanctimonious**.
 
 **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('91');
@@ -4324,13 +4336,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Wolves come in a **pack**; flock is for sheep and birds.
 
 **Also remember:** pride – lions; parliament – owls; dray – squirrels.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-92', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following collective nouns is not appropriate?'), stem_md = 'Which one of the following collective nouns is not appropriate?
 ', solution_md = '**Idea:** Wolves come in a **pack**; flock is for sheep and birds.
 
 **Also remember:** pride – lions; parliament – owls; dray – squirrels.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
@@ -4358,13 +4370,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Net 0.5 m per 2 min. The last 1 m climb starts from 11 m: 11 ÷ 0.5 = 22 cycles = 44 min; +1 min climb = **45 min**.
 
 **Also remember:** the final climb has no slip — 48 forgets this.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A monkey climbs a slippery pole 12 metres high. It rises 1 metre in every 1 minute and slips half a metre in every next minute. Find the time (in minutes)...'), stem_md = 'A monkey climbs a slippery pole 12 metres high. It rises 1 metre in every 1 minute and slips half a metre in every next minute. Find the time (in minutes) taken to reach the top of the pole.
 ', solution_md = '**Steps:** Net 0.5 m per 2 min. The last 1 m climb starts from 11 m: 11 ÷ 0.5 = 22 cycles = 44 min; +1 min climb = **45 min**.
 
 **Also remember:** the final climb has no slip — 48 forgets this.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
@@ -4392,13 +4404,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Time $= A + \frac{B}{60} = \frac{60A + B}{60}$ h. Speed $= C\div$ time $= \dfrac{60C}{60A + B}$.
 
 **Also remember:** convert minutes to hours before dividing.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In A hours and B minutes, a man travels C miles. The man''s speed in miles per hour is'), stem_md = 'In A hours and B minutes, a man travels C miles. The man''s speed in miles per hour is
 ', solution_md = '**Steps:** Time $= A + \frac{B}{60} = \frac{60A + B}{60}$ h. Speed $= C\div$ time $= \dfrac{60C}{60A + B}$.
 
 **Also remember:** convert minutes to hours before dividing.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
@@ -4426,13 +4438,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Opposite directions → speeds add: 80 mph. 240 ÷ 80 = **3 h**.
 
 **Also remember:** same direction → subtract.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two trains start at the same point and travel in opposite directions. If one train travels at 30 miles per hour and the other at 50 miles per hour, then the...'), stem_md = 'Two trains start at the same point and travel in opposite directions. If one train travels at 30 miles per hour and the other at 50 miles per hour, then the time lapsed before they are 240 miles apart is
 ', solution_md = '**Steps:** Opposite directions → speeds add: 80 mph. 240 ÷ 80 = **3 h**.
 
 **Also remember:** same direction → subtract.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
@@ -4460,13 +4472,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Distance $= 48\times\frac{50}{60} = 40$ km. 40 km in 40 min = **60 kmph**.
 
 **Also remember:** speed × time = constant → 48 × 50 = v × 40.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A car covers a distance in 50 minutes at an average speed of 48 kmph. The speed at which the car should run to reduce the time of journey to 40 minutes will be'), stem_md = 'A car covers a distance in 50 minutes at an average speed of 48 kmph. The speed at which the car should run to reduce the time of journey to 40 minutes will be
 ', solution_md = '**Steps:** Distance $= 48\times\frac{50}{60} = 40$ km. 40 km in 40 min = **60 kmph**.
 
 **Also remember:** speed × time = constant → 48 × 50 = v × 40.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
@@ -4492,11 +4504,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which...', 'A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which he has to return will be
 ', '**Steps:** Going: 30 ÷ 15 = 2 h. Return time = 2.5 − 2 = 0.5 h → 30 ÷ 0.5 = **60 mph**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which...'), stem_md = 'A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which he has to return will be
 ', solution_md = '**Steps:** Going: 30 ÷ 15 = 2 h. Return time = 2.5 − 2 = 0.5 h → 30 ÷ 0.5 = **60 mph**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
@@ -4522,11 +4534,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By...', 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
 ', '**Steps:** 180 km in 3 h; 200 km in 4 h → 380 km in 7 h. Left: 120 km in 3 h → **40 km/h**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By...'), stem_md = 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
 ', solution_md = '**Steps:** 180 km in 3 h; 200 km in 4 h → 380 km in 7 h. Left: 120 km in 3 h → **40 km/h**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
@@ -4552,11 +4564,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q...', 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
 ', '**Steps:** R: 100 m/min; Q: 300; P: 600. P finishes in 7.5 min; Q has done 2250 m → **2250 m** from the finish.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q...'), stem_md = 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
 ', solution_md = '**Steps:** R: 100 m/min; Q: 300; P: 600. P finishes in 7.5 min; Q has done 2250 m → **2250 m** from the finish.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
@@ -4582,11 +4594,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.', 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
 ', '**Steps:** Time = 1 + 40/60 + 48/3600 = 1.68 h. Speed = 42/1.68 = 25 km/h = 5/7 of actual → actual = **35 km/h**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-28', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.'), stem_md = 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
 ', solution_md = '**Steps:** Time = 1 + 40/60 + 48/3600 = 1.68 h. Speed = 42/1.68 = 25 km/h = 5/7 of actual → actual = **35 km/h**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
@@ -4614,13 +4626,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** $v_A : v_B = \sqrt{t_B} : \sqrt{t_A} = 17 : 19$.
 
 **Also remember:** the one who takes longer after meeting is slower.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-29', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours...'), stem_md = 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours and 289 hours, respectively. Find out the ratio of the speed of A to that of B.
 ', solution_md = '**Steps:** $v_A : v_B = \sqrt{t_B} : \sqrt{t_A} = 17 : 19$.
 
 **Also remember:** the one who takes longer after meeting is slower.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
@@ -4646,11 +4658,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late...', 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
 ', '**Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late...'), stem_md = 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
 ', solution_md = '**Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
@@ -4678,13 +4690,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** (8.5 − 3) × (10 − 3) = 5.5 × 7 = **38.5**.
 
 **Also remember:** subtract the margin from both sides.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?'), stem_md = 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?
 ', solution_md = '**Steps:** (8.5 − 3) × (10 − 3) = 5.5 × 7 = **38.5**.
 
 **Also remember:** subtract the margin from both sides.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '46', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
@@ -4712,13 +4724,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Digit sums: 1+7 = 4+4 = 6+2 = 5+3 = 8. Option with digit sum 8: **26**.
 
 **Also remember:** try differences first; when they look random, try digit sums.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 17, 44, 62, 53, ?'), stem_md = 'Complete the series: 17, 44, 62, 53, ?
 ', solution_md = '**Steps:** Digit sums: 1+7 = 4+4 = 6+2 = 5+3 = 8. Option with digit sum 8: **26**.
 
 **Also remember:** try differences first; when they look random, try digit sums.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
@@ -4746,13 +4758,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Each term = sum of the previous two: 3 + 8 = 11, 8 + 11 = **19**, 11 + 19 = 30 ✓.
 
 **Also remember:** Fibonacci-type series.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 5, 3, 8, 11, ?, 30'), stem_md = 'Complete the series: 5, 3, 8, 11, ?, 30
 ', solution_md = '**Steps:** Each term = sum of the previous two: 3 + 8 = 11, 8 + 11 = **19**, 11 + 19 = 30 ✓.
 
 **Also remember:** Fibonacci-type series.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
@@ -4780,13 +4792,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Differences 18, 24, 30, 36, 42 (+6). Before 18 comes 12: 19 − 12 = **7**.
 
 **Also remember:** second differences constant → quadratic pattern.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: ?, 19, 37, 61, 91, 127, 169'), stem_md = 'Complete the series: ?, 19, 37, 61, 91, 127, 169
 ', solution_md = '**Steps:** Differences 18, 24, 30, 36, 42 (+6). Before 18 comes 12: 19 − 12 = **7**.
 
 **Also remember:** second differences constant → quadratic pattern.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
@@ -4814,13 +4826,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** ×2 + 8: 152 × 2 + 8 = **312**; 312 × 2 + 8 = 632 ✓.
 
 **Also remember:** check the next term too.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 12, 32, 72, 152, ?, 632'), stem_md = 'Complete the series: 12, 32, 72, 152, ?, 632
 ', solution_md = '**Steps:** ×2 + 8: 152 × 2 + 8 = **312**; 312 × 2 + 8 = 632 ✓.
 
 **Also remember:** check the next term too.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
@@ -4848,13 +4860,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** We see bacteria with a microscope; the moon with a **telescope**.
 
 **Also remember:** make a sentence for the first pair.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bacteria : Microscope :: Moon : ?'), stem_md = 'Bacteria : Microscope :: Moon : ?
 ', solution_md = '**Steps:** We see bacteria with a microscope; the moon with a **telescope**.
 
 **Also remember:** make a sentence for the first pair.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
@@ -4882,13 +4894,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Each letter +8: L→T, N→V, P→X, R→Z. N→V, P→X, R→Z, T→B (wraps) → **VXZB**.
 
 **Also remember:** after Z, start again at A.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'LNPR : TVXZ :: NPRT : ?'), stem_md = 'LNPR : TVXZ :: NPRT : ?
 ', solution_md = '**Steps:** Each letter +8: L→T, N→V, P→X, R→Z. N→V, P→X, R→Z, T→B (wraps) → **VXZB**.
 
 **Also remember:** after Z, start again at A.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
@@ -4916,13 +4928,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** 3³ : 5³ :: 4³ : 6³ = **216**.
 
 **Also remember:** know cubes up to 12³ = 1728.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '27 : 125 :: 64 : ?'), stem_md = '27 : 125 :: 64 : ?
 ', solution_md = '**Steps:** 3³ : 5³ :: 4³ : 6³ = **216**.
 
 **Also remember:** know cubes up to 12³ = 1728.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
@@ -4948,11 +4960,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'EGIK : FILO :: FHJL : ?', 'EGIK : FILO :: FHJL : ?
 ', '**Steps:** Shifts +1, +2, +3, +4: F→G, H→J, J→M, L→P → **GJMP**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'EGIK : FILO :: FHJL : ?'), stem_md = 'EGIK : FILO :: FHJL : ?
 ', solution_md = '**Steps:** Shifts +1, +2, +3, +4: F→G, H→J, J→M, L→P → **GJMP**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
@@ -4978,11 +4990,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'PLUMBER : REBMULP :: ? : LABREV', 'PLUMBER : REBMULP :: ? : LABREV
 ', '**Steps:** The second word is the first written backwards; LABREV backwards = **VERBAL**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'PLUMBER : REBMULP :: ? : LABREV'), stem_md = 'PLUMBER : REBMULP :: ? : LABREV
 ', solution_md = '**Steps:** The second word is the first written backwards; LABREV backwards = **VERBAL**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
@@ -5010,13 +5022,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** South 20; right (west) 10; right (north) 15 → 5 m south and 10 m west of start → **South-West**.
 
 **Also remember:** facing south, right = west.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'S walks towards South for 20 m and from there she goes towards right-hand side for 10 m and again turns right-hand side for 15 m. She is in which direction...'), stem_md = 'S walks towards South for 20 m and from there she goes towards right-hand side for 10 m and again turns right-hand side for 15 m. She is in which direction now from the starting point?
 ', solution_md = '**Steps:** South 20; right (west) 10; right (north) 15 → 5 m south and 10 m west of start → **South-West**.
 
 **Also remember:** facing south, right = west.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
@@ -5044,13 +5056,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** N → SE is 135° clockwise. NW + 135° clockwise = **East**.
 
 **Also remember:** rotate every direction by the same angle.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If North is replaced by South-East, then which of the following directions will replace North-West?'), stem_md = 'If North is replaced by South-East, then which of the following directions will replace North-West?
 ', solution_md = '**Steps:** N → SE is 135° clockwise. NW + 135° clockwise = **East**.
 
 **Also remember:** rotate every direction by the same angle.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
@@ -5078,13 +5090,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Net = 45 + 180 − 270 = −45° (anticlockwise). West turned 45° anticlockwise = **South-West**.
 
 **Also remember:** add clockwise, subtract anticlockwise.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man is facing West. He turns 45 degree in the clockwise direction and then another 180 degree in the same direction and then 270 degree in the...'), stem_md = 'A man is facing West. He turns 45 degree in the clockwise direction and then another 180 degree in the same direction and then 270 degree in the anticlockwise direction. Find which direction he is facing now.
 ', solution_md = '**Steps:** Net = 45 + 180 − 270 = −45° (anticlockwise). West turned 45° anticlockwise = **South-West**.
 
 **Also remember:** add clockwise, subtract anticlockwise.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
@@ -5112,13 +5124,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** East 90 − west 30 = 60 m east; south 20, north 100 → 80 m north. Distance $= \sqrt{60^2 + 80^2} = $ **100 m**.
 
 **Also remember:** 6-8-10 triangle.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A child went 90 metres East, turned right and went 20 metres, turned right again and went 30 metres, then went 100 metres North and met his father. How far...'), stem_md = 'A child went 90 metres East, turned right and went 20 metres, turned right again and went 30 metres, then went 100 metres North and met his father. How far did the son meet his father from the starting point?
 ', solution_md = '**Steps:** East 90 − west 30 = 60 m east; south 20, north 100 → 80 m north. Distance $= \sqrt{60^2 + 80^2} = $ **100 m**.
 
 **Also remember:** 6-8-10 triangle.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
@@ -5146,13 +5158,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** No siblings → ''my father''s son'' = me. So that man''s father is me → **my son**.
 
 **Also remember:** replace phrases from the end.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pointing to a photograph, a man said, "I have no brother or sister but that man''s father is my father''s son." Whose photograph was it?'), stem_md = 'Pointing to a photograph, a man said, "I have no brother or sister but that man''s father is my father''s son." Whose photograph was it?
 ', solution_md = '**Steps:** No siblings → ''my father''s son'' = me. So that man''s father is me → **my son**.
 
 **Also remember:** replace phrases from the end.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
@@ -5180,13 +5192,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Grass is green, and green is called **red**.
 
 **Also remember:** answer in the new names.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If ''air'' is called ''green'', ''green'' is called ''red'', ''red'' is called ''sea'', ''sea'' is called ''blue'', ''blue'' is called ''water'' and ''water'' is called ''pink'',...'), stem_md = 'If ''air'' is called ''green'', ''green'' is called ''red'', ''red'' is called ''sea'', ''sea'' is called ''blue'', ''blue'' is called ''water'' and ''water'' is called ''pink'', then what is the colour of grass?
 ', solution_md = '**Steps:** Grass is green, and green is called **red**.
 
 **Also remember:** answer in the new names.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
@@ -5212,11 +5224,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery', 'Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery
 ', '**Steps:** Infection → Doctor → Consultation → Treatment → Recovery: **1, 3, 2, 4, 5**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery'), stem_md = 'Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery
 ', solution_md = '**Steps:** Infection → Doctor → Consultation → Treatment → Recovery: **1, 3, 2, 4, 5**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
@@ -5242,11 +5254,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?', 'If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?
 ', '**Steps:** Each letter +1: D→E, E→F, L→M, H→I, I→J → **EFMIJ**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?'), stem_md = 'If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?
 ', solution_md = '**Steps:** Each letter +1: D→E, E→F, L→M, H→I, I→J → **EFMIJ**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -5274,13 +5286,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Differences −4, −2, −4, −2 → next −4: 5 − 4 = **1**.
 
 **Also remember:** alternating differences.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 17, 13, 11, 7, 5, ?'), stem_md = 'Complete the series: 17, 13, 11, 7, 5, ?
 ', solution_md = '**Steps:** Differences −4, −2, −4, −2 → next −4: 5 − 4 = **1**.
 
 **Also remember:** alternating differences.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
@@ -5306,11 +5318,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: 4, 9, 19, 39, ?', 'Complete the series: 4, 9, 19, 39, ?
 ', '**Steps:** ×2 + 1: 39 × 2 + 1 = **79**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 4, 9, 19, 39, ?'), stem_md = 'Complete the series: 4, 9, 19, 39, ?
 ', solution_md = '**Steps:** ×2 + 1: 39 × 2 + 1 = **79**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
@@ -5338,21 +5350,21 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Prime numbers → **23**.
 
 **Also remember:** 21 = 3 × 7 is not prime.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 7, 11, 13, 17, 19, ?'), stem_md = 'Complete the series: 7, 11, 13, 17, 19, ?
 ', solution_md = '**Steps:** Prime numbers → **23**.
 
 **Also remember:** 21 = 3 × 7 is not prime.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '21', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '27', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '29', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '31', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-series');
@@ -5369,23 +5381,23 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: KUZ, MOX, OIV, QET, ?', 'Complete the series: KUZ, MOX, OIV, QET, ?
-', '**Steps:** 1st letters +2 (K M O Q **S**); 2nd −6 (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+', '**Steps:** 1st letters +2 (K M O Q **S**); 2nd are the vowels going back (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
 
 **Also remember:** treat each letter position as its own series.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: KUZ, MOX, OIV, QET, ?'), stem_md = 'Complete the series: KUZ, MOX, OIV, QET, ?
-', solution_md = '**Steps:** 1st letters +2 (K M O Q **S**); 2nd −6 (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+', solution_md = '**Steps:** 1st letters +2 (K M O Q **S**); 2nd are the vowels going back (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
 
 **Also remember:** treat each letter position as its own series.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'SAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'SBR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'SZR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'SDR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'SUR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'SAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'SMR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -5406,13 +5418,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Light comes from the sun; heat from **fire**.
 
 **Also remember:** say the first pair as a sentence.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Light : Sun :: Heat : ?'), stem_md = 'Complete the analogy: Light : Sun :: Heat : ?
 ', solution_md = '**Steps:** Light comes from the sun; heat from **fire**.
 
 **Also remember:** say the first pair as a sentence.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
@@ -5440,13 +5452,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** An odometer measures mileage; a compass shows **direction**.
 
 **Also remember:** say the first pair as a sentence.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Odometer : Mileage :: Compass : ?'), stem_md = 'Complete the analogy: Odometer : Mileage :: Compass : ?
 ', solution_md = '**Steps:** An odometer measures mileage; a compass shows **direction**.
 
 **Also remember:** say the first pair as a sentence.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
@@ -5474,13 +5486,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** An optimist is cheerful; a pessimist is **gloomy**.
 
 **Also remember:** say the first pair as a sentence.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?'), stem_md = 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?
 ', solution_md = '**Steps:** An optimist is cheerful; a pessimist is **gloomy**.
 
 **Also remember:** say the first pair as a sentence.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
@@ -5508,13 +5520,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** The tool and its user: needle – **tailor**.
 
 **Also remember:** say the first pair as a sentence.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Pen : Poet :: Needle : ?'), stem_md = 'Complete the analogy: Pen : Poet :: Needle : ?
 ', solution_md = '**Steps:** The tool and its user: needle – **tailor**.
 
 **Also remember:** say the first pair as a sentence.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
@@ -5542,13 +5554,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** The activity and its place: eating – **restaurant**.
 
 **Also remember:** say the first pair as a sentence.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Exercise : Gym :: Eating : ?'), stem_md = 'Complete the analogy: Exercise : Gym :: Eating : ?
 ', solution_md = '**Steps:** The activity and its place: eating – **restaurant**.
 
 **Also remember:** say the first pair as a sentence.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
@@ -5576,13 +5588,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** Morning sun in the east → shadows point **west**. So U''s left = west → U faces **North**.
 
 **Also remember:** evening shadows point east.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?'), stem_md = 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?
 ', solution_md = '**Steps:** Morning sun in the east → shadows point **west**. So U''s left = west → U faces **North**.
 
 **Also remember:** evening shadows point east.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
@@ -5608,11 +5620,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the...', 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
 ', '**Steps:** South 5, west 3, south 5 → 10 km south, 3 km west → **South-West**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the...'), stem_md = 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
 ', solution_md = '**Steps:** South 5, west 3, south 5 → 10 km south, 3 km west → **South-West**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
@@ -5638,11 +5650,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How...', 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
 ', '**Steps:** North $x$, west 1, south 2 → ends $(x - 2)$ north and 1 west. It is exactly 1 km west → $x - 2 = 0$ → **2 km**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How...'), stem_md = 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
 ', solution_md = '**Steps:** North $x$, west 1, south 2 → ends $(x - 2)$ north and 1 west. It is exactly 1 km west → $x - 2 = 0$ → **2 km**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
@@ -5668,11 +5680,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in...', 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
 ', '**Steps:** Facing north, right = east: P east of A; Q south of P; R north of A → Q is **South-East** of R.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-45', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in...'), stem_md = 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
 ', solution_md = '**Steps:** Facing north, right = east: P east of A; Q south of P; R north of A → Q is **South-East** of R.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
@@ -5700,13 +5712,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** All six faces painted; $n = 6$ → unpainted $= (n - 2)^3 = 4^3 = $ **64**.
 
 **Also remember:** colours do not matter here.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-47', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is...'), stem_md = 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is cut into 216 smaller cubes of equal sizes. Find the number of cubes with no surface painted.
 ', solution_md = '**Steps:** All six faces painted; $n = 6$ → unpainted $= (n - 2)^3 = 4^3 = $ **64**.
 
 **Also remember:** colours do not matter here.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '47', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
@@ -5734,13 +5746,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Steps:** 1 touches four faces: 2, 4, 6 and one of 3/5; the other is opposite 1. The face opposite 1 touches all four of 1''s neighbours, which include the other of 3/5 → **3 and 5 are adjacent**.
 
 **Also remember:** each face has 4 neighbours and 1 opposite.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?'), stem_md = 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?
 ', solution_md = '**Steps:** 1 touches four faces: 2, 4, 6 and one of 3/5; the other is opposite 1. The face opposite 1 touches all four of 1''s neighbours, which include the other of 3/5 → **3 and 5 are adjacent**.
 
 **Also remember:** each face has 4 neighbours and 1 opposite.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
@@ -5768,13 +5780,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** In **1874** Assam became a Chief Commissioner''s province with Shillong as capital.
 
 **Also remember:** 1905: it joined ''Eastern Bengal and Assam'' (Partition of Bengal).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?'), stem_md = 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?
 ', solution_md = '**Idea:** In **1874** Assam became a Chief Commissioner''s province with Shillong as capital.
 
 **Also remember:** 1905: it joined ''Eastern Bengal and Assam'' (Partition of Bengal).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
@@ -5788,11 +5800,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-history');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-history';
-  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-58';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-59';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCLGS-2023', '58')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEGCLGS-2023', '59')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -5800,14 +5812,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who among the following from Assam participated in the Round Table Conference in London in 1930?', 'Who among the following from Assam participated in the Round Table Conference in London in 1930?
 ', '**Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam (''Other Provinces'') at the First Round Table Conference.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-58', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who among the following from Assam participated in the Round Table Conference in London in 1930?'), stem_md = 'Who among the following from Assam participated in the Round Table Conference in London in 1930?
 ', solution_md = '**Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam (''Other Provinces'') at the First Round Table Conference.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Tarun Ram Phukan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gopinath Bordoloi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5832,13 +5844,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Gadadhar Singha** (1681–96) built the Dhodar Ali with labour of the poor (''dhodar'' = idle).
 
 **Also remember:** Rudra Singha built the Jaysagar tank.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?'), stem_md = 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?
 ', solution_md = '**Idea:** **Gadadhar Singha** (1681–96) built the Dhodar Ali with labour of the poor (''dhodar'' = idle).
 
 **Also remember:** Rudra Singha built the Jaysagar tank.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
@@ -5866,13 +5878,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Nameri–Sonitpur, Raimona–Kokrajhar, Laokhowa–Nagaon, Gibbon–Jorhat, Pabitora–Morigaon, Pani-Dihing–Sibsagar.
 
 **Also remember:** Pobitora has the densest rhino population.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f....'), stem_md = 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f. Pani-Dihing WLS — 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sibsagar, 6. Sonitpur
 ', solution_md = '**Idea:** Nameri–Sonitpur, Raimona–Kokrajhar, Laokhowa–Nagaon, Gibbon–Jorhat, Pabitora–Morigaon, Pani-Dihing–Sibsagar.
 
 **Also remember:** Pobitora has the densest rhino population.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
@@ -5900,13 +5912,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Pita Putra – Homen; Aghari Atmar Kahini – Malik; Jangam – Acharya; Maharathi – Saikia; Mrityunjay – Birendra; Abhijatri – Nirupama → **6 4 5 3 2 1**.
 
 **Also remember:** Mrityunjay won the Jnanpith (1979).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-66', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the writers with their novels: a. Homen Borgohain, b. Syed Abdul Malik, c. Debendranath Acharya, d. Chandra Prasad Saikia, e. Birendra Kumar...'), stem_md = 'Match the writers with their novels: a. Homen Borgohain, b. Syed Abdul Malik, c. Debendranath Acharya, d. Chandra Prasad Saikia, e. Birendra Kumar Bhattacharya, f. Nirupama Borgohain — 1. Abhijatri, 2. Mrityunjay, 3. Maharathi, 4. Aghari Atmar Kahini, 5. Jangam, 6. Pita Putra
 ', solution_md = '**Idea:** Pita Putra – Homen; Aghari Atmar Kahini – Malik; Jangam – Acharya; Maharathi – Saikia; Mrityunjay – Birendra; Abhijatri – Nirupama → **6 4 5 3 2 1**.
 
 **Also remember:** Mrityunjay won the Jnanpith (1979).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
@@ -5934,13 +5946,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Haribilash Agarwala** first printed the Kirtan Ghosha from the sanchipat manuscript.
 
 **Also remember:** Jyoti Prasad Agarwala made the first Assamese film, Joymati (1935).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-73', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kirtan Ghosha composed by Srimanta Sankardev is a collection of spiritual verses meant for community singing. Who was the first person to retrieve and print...'), stem_md = 'Kirtan Ghosha composed by Srimanta Sankardev is a collection of spiritual verses meant for community singing. Who was the first person to retrieve and print the Kirtan Ghosha from the original written on the bark of the Sanchi tree?
 ', solution_md = '**Idea:** **Haribilash Agarwala** first printed the Kirtan Ghosha from the sanchipat manuscript.
 
 **Also remember:** Jyoti Prasad Agarwala made the first Assamese film, Joymati (1935).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
@@ -5966,11 +5978,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra...', 'Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra Baruah, f. Binanda Chandra Baruah — 1. Sewali Kavi, 2. Bihogi Kavi, 3. Luit Konwar, 4. Geeti Kavi, 5. Dhwani Kavi, 6. Agni Kavi
 ', '**Idea:** Agni Kavi – Kamalakanta; Geeti Kavi – Parvati Prasad; Sewali Kavi – Ratnakanta; Bihogi Kavi – Raghunath; Luit Konwar – Rudra Baruah; Dhwani Kavi – Binanda → **6 4 1 2 3 5**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-74', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra...'), stem_md = 'Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra Baruah, f. Binanda Chandra Baruah — 1. Sewali Kavi, 2. Bihogi Kavi, 3. Luit Konwar, 4. Geeti Kavi, 5. Dhwani Kavi, 6. Agni Kavi
 ', solution_md = '**Idea:** Agni Kavi – Kamalakanta; Geeti Kavi – Parvati Prasad; Sewali Kavi – Ratnakanta; Bihogi Kavi – Raghunath; Luit Konwar – Rudra Baruah; Dhwani Kavi – Binanda → **6 4 1 2 3 5**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74');
@@ -5998,13 +6010,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Reema Borah** directed *Anunaad*.
 
 **Also remember:** Rima Das made *Village Rockstars*.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-72', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is the director of the movie ''Anunaad — The Resonance'', awarded the best film on social issues at the 69th National Film Awards (for 2021)?'), stem_md = 'Who is the director of the movie ''Anunaad — The Resonance'', awarded the best film on social issues at the 69th National Film Awards (for 2021)?
 ', solution_md = '**Idea:** **Reema Borah** directed *Anunaad*.
 
 **Also remember:** Rima Das made *Village Rockstars*.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
@@ -6018,11 +6030,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-culture');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-culture';
-  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-87';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-86';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '87')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '86')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6030,14 +6042,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2....', 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
 ', '**Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2....'), stem_md = 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
 ', solution_md = '**Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 2 3 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 4 1 3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -6048,11 +6060,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-culture');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-culture';
-  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-89';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-88';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '89')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '88')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6062,16 +6074,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
 
 **Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv)...'), stem_md = 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv) Birendra Kumar Bhattacharya
 ', solution_md = '**Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
 
 **Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i), (ii) and (iv)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -6096,13 +6108,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** The bright surface we see is the **photosphere**.
 
 **Also remember:** corona: seen in a total eclipse.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following parts of the Sun is visible to humans?'), stem_md = 'Which of the following parts of the Sun is visible to humans?
 ', solution_md = '**Idea:** The bright surface we see is the **photosphere**.
 
 **Also remember:** corona: seen in a total eclipse.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
@@ -6128,11 +6140,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is the first city in India to have 100 percent drink-from-tap water supply?', 'Which is the first city in India to have 100 percent drink-from-tap water supply?
 ', '**Idea:** **Puri** (Odisha, 2021, ''Drink from Tap'' mission).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-52', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is the first city in India to have 100 percent drink-from-tap water supply?'), stem_md = 'Which is the first city in India to have 100 percent drink-from-tap water supply?
 ', solution_md = '**Idea:** **Puri** (Odisha, 2021, ''Drink from Tap'' mission).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
@@ -6158,11 +6170,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In which country does the Indian Government organise an annual flagship cultural festival called SARANG?', 'In which country does the Indian Government organise an annual flagship cultural festival called SARANG?
 ', '**Idea:** **SARANG** (Korean for ''love'') is held in **South Korea**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-54', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which country does the Indian Government organise an annual flagship cultural festival called SARANG?'), stem_md = 'In which country does the Indian Government organise an annual flagship cultural festival called SARANG?
 ', solution_md = '**Idea:** **SARANG** (Korean for ''love'') is held in **South Korea**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
@@ -6190,13 +6202,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Operation Kaveri** (April 2023).
 
 **Also remember:** Ganga = Ukraine (2022); Ajay = Israel (2023).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-55', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Name the rescue operation launched by the Indian Government to evacuate its stranded citizens from conflict-ridden Sudan.'), stem_md = 'Name the rescue operation launched by the Indian Government to evacuate its stranded citizens from conflict-ridden Sudan.
 ', solution_md = '**Idea:** **Operation Kaveri** (April 2023).
 
 **Also remember:** Ganga = Ukraine (2022); Ajay = Israel (2023).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '55', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
@@ -6222,11 +6234,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent', 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
 ', '**Idea:** Baku, Tashkent, Ashgabat, Astana → **3 4 1 2**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-57', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent'), stem_md = 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
 ', solution_md = '**Idea:** Baku, Tashkent, Ashgabat, Astana → **3 4 1 2**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
@@ -6252,11 +6264,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How...', 'The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How many goals and targets were earmarked?
 ', '**Idea:** **17 goals, 169 targets** (2015).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-60', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How...'), stem_md = 'The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How many goals and targets were earmarked?
 ', solution_md = '**Idea:** **17 goals, 169 targets** (2015).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
@@ -6282,11 +6294,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3....', 'Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3. West Bengal, 4. Kerala, 5. Goa and Konkan region, 6. Assam
 ', '**Idea:** Tamasha–Maharashtra, Therukoothu–Tamil Nadu, Theyyam–Kerala, Jatra–West Bengal, Bhaona–Assam, Dashavatar–Goa/Konkan.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-61', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3....'), stem_md = 'Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3. West Bengal, 4. Kerala, 5. Goa and Konkan region, 6. Assam
 ', solution_md = '**Idea:** Tamasha–Maharashtra, Therukoothu–Tamil Nadu, Theyyam–Kerala, Jatra–West Bengal, Bhaona–Assam, Dashavatar–Goa/Konkan.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
@@ -6314,13 +6326,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Tolstoy** was nominated but never won.
 
 **Also remember:** Churchill 1953, Hemingway 1954.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-64', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who amongst the following did not win the Nobel Prize for literature?'), stem_md = 'Who amongst the following did not win the Nobel Prize for literature?
 ', solution_md = '**Idea:** **Tolstoy** was nominated but never won.
 
 **Also remember:** Churchill 1953, Hemingway 1954.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
@@ -6348,13 +6360,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Original: **395 articles, 8 schedules** (22 parts).
 
 **Also remember:** now 12 schedules.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-67', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Indian Constitution was adopted on 26th November, 1949 and came into force on 26th January, 1950. How many articles and schedules constituted the...'), stem_md = 'The Indian Constitution was adopted on 26th November, 1949 and came into force on 26th January, 1950. How many articles and schedules constituted the original Constitution?
 ', solution_md = '**Idea:** Original: **395 articles, 8 schedules** (22 parts).
 
 **Also remember:** now 12 schedules.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('67');
@@ -6380,11 +6392,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?', 'Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?
 ', '**Idea:** **J. Robert Oppenheimer** led the Manhattan Project.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-70', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?'), stem_md = 'Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?
 ', solution_md = '**Idea:** **J. Robert Oppenheimer** led the Manhattan Project.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
@@ -6412,13 +6424,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Veer Savarkar International Airport is at **Port Blair** (Sri Vijaya Puram).
 
 **Also remember:** Port Blair was renamed Sri Vijaya Puram in 2024.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?'), stem_md = 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
 ', solution_md = '**Idea:** Veer Savarkar International Airport is at **Port Blair** (Sri Vijaya Puram).
 
 **Also remember:** Port Blair was renamed Sri Vijaya Puram in 2024.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
@@ -6446,13 +6458,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Moderna** (and Pfizer-BioNTech) are mRNA vaccines.
 
 **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is an mRNA vaccine used against COVID-19 infection?'), stem_md = 'Which of the following is an mRNA vaccine used against COVID-19 infection?
 ', solution_md = '**Idea:** **Moderna** (and Pfizer-BioNTech) are mRNA vaccines.
 
 **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75');
@@ -6466,11 +6478,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
-  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-88';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-87';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '88')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '87')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6478,19 +6490,49 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.', 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
 ', '**Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.'), stem_md = 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
 ', solution_md = '**Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Both (i) and (ii) are true', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) is true and (ii) is false', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) is false and (ii) is true', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-89';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '89')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
+', '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following movies was India''s official entry to the Academy Awards, 2023?'), stem_md = 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
+', solution_md = '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'RRR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The Elephant Whisperers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Chhello Show', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sardar Udham', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
@@ -6506,46 +6548,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
-', '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following movies was India''s official entry to the Academy Awards, 2023?'), stem_md = 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
-', solution_md = '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'RRR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The Elephant Whisperers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Chhello Show', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sardar Udham', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
-  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
-  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-91';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCLGS-2023', '91')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1....', 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
 ', '**Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-91', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1....'), stem_md = 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
 ', solution_md = '**Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('91');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3 1 4 2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 1 4 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -6568,11 +6580,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What does GPT stand for in ChatGPT?', 'What does GPT stand for in ChatGPT?
 ', '**Idea:** **Generative Pre-trained Transformer**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-92', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What does GPT stand for in ChatGPT?'), stem_md = 'What does GPT stand for in ChatGPT?
 ', solution_md = '**Idea:** **Generative Pre-trained Transformer**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
@@ -6600,13 +6612,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
 
 **Also remember:** Domiasiat is known for uranium.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...'), stem_md = 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
 ', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
 
 **Also remember:** Domiasiat is known for uranium.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
@@ -6634,13 +6646,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Chandrayaan-3 was **ISRO''s own** mission — not with Roscosmos.
 
 **Also remember:** V. Narayanan became ISRO chairman in January 2025.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-95', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12...'), stem_md = 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
 ', solution_md = '**Idea:** Chandrayaan-3 was **ISRO''s own** mission — not with Roscosmos.
 
 **Also remember:** V. Narayanan became ISRO chairman in January 2025.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('95');
@@ -6666,11 +6678,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2....', 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
 ', '**Idea:** Women''s Day 8 Mar, Yoga Day 21 Jun, Environment Day 5 Jun, Labour Day 1 May → **4 3 2 1**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2....'), stem_md = 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
 ', solution_md = '**Idea:** Women''s Day 8 Mar, Yoga Day 21 Jun, Environment Day 5 Jun, Labour Day 1 May → **4 3 2 1**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
@@ -6698,13 +6710,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** All four are true.
 
 **Also remember:** the UN Convention on the Rights of the Child was also adopted on 20 Nov (1989).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20....'), stem_md = 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20. (iii) November 14 marks the birthday of Pandit Jawaharlal Nehru. (iv) November 20 marks the adoption of the Declaration of the Rights of the Child by the UN in 1959.
 ', solution_md = '**Idea:** All four are true.
 
 **Also remember:** the UN Convention on the Rights of the Child was also adopted on 20 Nov (1989).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('97');
@@ -6732,13 +6744,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', '**Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
 
 **Also remember:** Kargil Vijay Diwas: 26 July.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is false regarding Vijay Diwas?'), stem_md = 'Which of the following statements is false regarding Vijay Diwas?
 ', solution_md = '**Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
 
 **Also remember:** Kargil Vijay Diwas: 26 July.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');

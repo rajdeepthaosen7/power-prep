@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of
   options:
@@ -204,7 +204,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is
   options:
@@ -235,7 +235,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The crawling in the induction motor is caused by
   options:
@@ -335,7 +335,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f. makes 150 complete cycles per minute. If the mechanical torque lost in friction and core loss is 10 N m, and the total stator loss is 1000 W, the shaft power output is
   options:
@@ -464,7 +464,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then
   options:
@@ -683,7 +683,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
   options:

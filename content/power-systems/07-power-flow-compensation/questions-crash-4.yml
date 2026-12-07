@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Consider two buses connected by an impedance of $(0 + j5)$ Ω. The bus 1 voltage is $100\angle30^\circ$ V, and bus 2 voltage is $100\angle0^\circ$ V. The real and reactive power supplied by bus 1, respectively, are
   options:
@@ -47,7 +47,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An 800 kV transmission line has a maximum power transfer capacity of P. If it is operated at 400 kV with the series reactance unchanged, then the new maximum power transfer capacity is approximately
   options:
@@ -142,27 +142,29 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Series capacitor can be used in distribution lines
   options:
   - label: A
     md: to provide reactive power compensation
+    correct: true
   - label: B
     md: to reduce the receiving-end voltage under light load conditions
   - label: C
     md: to reduce the voltage drops
-    correct: true
   - label: D
     md: to reduce the line losses
   solution: |
     **Idea:** Line drop $\approx I(R\cos\phi + X\sin\phi)$; a series capacitor cancels part of $X$.
 
-    **Steps:** So it **reduces the voltage drop** (and flicker from fluctuating loads) — an automatic, load-dependent booster.
+    **Steps:** The capacitor supplies reactive power $I^2X_C$ in series, which cancels part of the line's $I^2X_L$. That is **series reactive power compensation**, and its result is a smaller voltage drop (and less flicker).
 
     **Trap:** Shunt capacitors are the usual way to supply reactive power and cut losses.
 
     **Also remember:** series capacitors act instantly, in proportion to current.
+
+    **Official key:** APSC's provisional key gives (A). Option (C) describes the effect of that compensation, so (C) is also true in a sense; follow the key and mark (A).
 - key: gate-2014-s2-14
   topic: ps7-compensation
   sources:
@@ -207,7 +209,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at 0.97 lagging. If the capacitor goes out of service, the load power factor becomes
   options:
@@ -238,7 +240,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
   options:
@@ -247,18 +249,20 @@
   - label: B
     md: 55.56 MVAR
   - label: C
-    md: 45.0 MVAR
+    md: 45.5 MVAR
   - label: D
-    md: 40.5 MVAR
+    md: 40 MVAR
     correct: true
   solution: |
     **Idea:** A reactor absorbs $Q = V^2/X$: proportional to $V^2$.
 
-    **Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**.
+    **Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**, nearest option **40 MVAR (D)**.
 
-    **Trap:** Proportional to $V$ gives 45; inverse gives 61.7.
+    **Trap:** Taking $Q \propto V$ gives 45 MVAR; $Q \propto 1/V^2$ gives 61.7 MVAR.
 
     **Also remember:** a shunt capacitor's output also falls as $V^2$ — just when it is needed most.
+
+    **Official key:** APSC's provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor's MVAR goes as $V^2$, so we keep (D).
 - key: uto-2025-32
   topic: ps7-compensation
   sources:
@@ -269,19 +273,19 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A shunt reactor of 100 MVAR is operated at 98 % of its rated voltage and 96 % of its rated frequency. The reactive power absorbed by the reactor is
   options:
   - label: A
-    md: 98.00 MVAR
+    md: 98 MVAR
   - label: B
+    md: 104.02 MVAR
+  - label: C
+    md: 96.04 MVAR
+  - label: D
     md: 100.04 MVAR
     correct: true
-  - label: C
-    md: 104.02 MVAR
-  - label: D
-    md: 96.04 MVAR
   solution: |
     **Idea:** $Q = \dfrac{V^2}{\omega L} \propto \dfrac{V^2}{f}$.
 

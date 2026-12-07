@@ -72,7 +72,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The e.m.f. induced in the windings of a transformer will
   options:
@@ -103,7 +103,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The phasor diagram of a transformer shows all voltage and current phasors relative to
   options:
@@ -134,7 +134,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The no-load power factor of a transformer is small because
   options:
@@ -351,7 +351,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     During SC test, the iron loss of a transformer is negligible because
   options:
@@ -382,7 +382,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In case of a short-circuit test of a transformer
   options:
@@ -541,7 +541,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?
   options:
@@ -574,7 +574,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer will be respectively
   options:

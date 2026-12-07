@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two protective zones in the electrical transmission system are decided by
   options:
@@ -231,7 +231,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
   options:
@@ -326,7 +326,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Differential relay is used for
   options:

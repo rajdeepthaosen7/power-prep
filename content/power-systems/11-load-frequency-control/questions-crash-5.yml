@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Load frequency control is achieved by properly matching the individual machine's
   options:
@@ -75,7 +75,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
   options:

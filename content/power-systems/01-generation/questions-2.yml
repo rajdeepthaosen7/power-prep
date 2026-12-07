@@ -56,7 +56,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In coal-fired thermal power station, what are the electrostatic precipitators used for?
   options:
@@ -185,7 +185,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The output from a hydroelectric power plant depends on
   options:
@@ -233,7 +233,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A hydel power plant of run-off-river type should be provided with a pondage so that the
   options:
@@ -256,7 +256,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     For harnessing low variable water heads, the suitable hydraulic turbine with high percentage of reaction and runner adjustable vanes is
   options:

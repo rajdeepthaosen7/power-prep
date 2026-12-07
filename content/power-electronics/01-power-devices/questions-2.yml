@@ -9,7 +9,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An SCR is considered to be a semi-controlled device because
   options:
@@ -72,7 +72,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?
   options:
@@ -91,7 +91,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
   options:
@@ -118,14 +118,14 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current required to turn on the SCR is
   options:
-    - {label: A, md: "100 μsec", correct: true}
+    - {label: A, md: "100 μsec"}
     - {label: B, md: "100 msec"}
     - {label: C, md: "50 msec"}
-    - {label: D, md: "0.1 msec"}
+    - {label: D, md: "0.1 msec", correct: true}
   solution: |
     **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
 
@@ -141,9 +141,9 @@
     :::answer $\ans{100\ \mu\text{s}}$
     ```
 
-    Note: (D) 0.1 ms is the same time as (A) 100 μs. Mark (A) in the exam; the printed question has a misprint.
+    Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC's provisional answer key gives **(D)**, so mark (D).
 
-    **Answer: (A) (same as D).** *(Our solution; APSC key not in the dump.)*
+    **Answer: (D) 0.1 ms (same as A).**
 
 - key: gate-2014-s2-q55
   topic: pe1-scr
@@ -411,7 +411,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Circuit turn-off time of an SCR is defined as the time
   options:
@@ -424,6 +424,7 @@
 
     **Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
 
+    **APSC key:** APGCL 2023 Q87 printed these options in a different order; APSC's provisional key (D) is the same answer: reverse biased by the commutation circuit.
 - key: gate-1998-1-25
   topic: pe1-commutation
   sources: [{code: GATE-1998, q: "1.25", marks: 1}]
@@ -449,7 +450,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Natural commutation of a thyristor occurs when
   options:

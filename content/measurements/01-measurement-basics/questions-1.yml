@@ -120,7 +120,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 0 to 300 V voltmeter has an error ±2% for full-scale reading. What is the range of reading if true voltage is 30 V?
   options:
@@ -155,7 +155,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 3
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Resistances $R_1$ and $R_2$ have, respectively, nominal values of 10 Ω and 5 Ω, and tolerances of ±5% and ±10%. The range of values for the parallel combination of $R_1$ and $R_2$ is
   options:
@@ -590,7 +590,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 0-10 mA PMMC ammeter reads 4 mA in a circuit. Its bottom control spring snaps suddenly. The meter will now read nearly
   options:
@@ -608,3 +608,5 @@
     **Asked before (APSC):** APSC JE (PHE) 2025 Q31 asked the same idea for a 0–10 A meter reading 5 A (answer 0 A).
 
     **Answer: (D).** *(Our solution; GATE 1994 and APSC keys not in the dump. APGCL 2023 Q65 copied this question word for word.)*
+
+    **APSC key:** APGCL 2023 Q65 printed the options as 10 mA, 8 mA, zero, 2 mA; APSC's provisional key (C) zero is the same answer.

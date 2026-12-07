@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 17, 44, 62, 53, ?
   options:
@@ -37,7 +37,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 5, 3, 8, 11, ?, 30
   options:
@@ -64,7 +64,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: ?, 19, 37, 61, 91, 127, 169
   options:
@@ -91,7 +91,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 12, 32, 72, 152, ?, 632
   options:
@@ -118,7 +118,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Bacteria : Microscope :: Moon : ?
   options:
@@ -145,7 +145,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     LNPR : TVXZ :: NPRT : ?
   options:
@@ -172,7 +172,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     27 : 125 :: 64 : ?
   options:
@@ -199,7 +199,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     EGIK : FILO :: FHJL : ?
   options:
@@ -224,7 +224,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     PLUMBER : REBMULP :: ? : LABREV
   options:
@@ -249,7 +249,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     S walks towards South for 20 m and from there she goes towards right-hand side for 10 m and again turns right-hand side for 15 m. She is in which direction now from the starting point?
   options:
@@ -276,7 +276,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If North is replaced by South-East, then which of the following directions will replace North-West?
   options:
@@ -303,7 +303,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A man is facing West. He turns 45 degree in the clockwise direction and then another 180 degree in the same direction and then 270 degree in the anticlockwise direction. Find which direction he is facing now.
   options:
@@ -330,7 +330,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A child went 90 metres East, turned right and went 20 metres, turned right again and went 30 metres, then went 100 metres North and met his father. How far did the son meet his father from the starting point?
   options:
@@ -357,7 +357,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Pointing to a photograph, a man said, "I have no brother or sister but that man's father is my father's son." Whose photograph was it?
   options:
@@ -384,7 +384,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If 'air' is called 'green', 'green' is called 'red', 'red' is called 'sea', 'sea' is called 'blue', 'blue' is called 'water' and 'water' is called 'pink', then what is the colour of grass?
   options:
@@ -411,7 +411,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery
   options:
@@ -436,7 +436,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?
   options:
@@ -461,7 +461,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 17, 13, 11, 7, 5, ?
   options:
@@ -488,7 +488,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 4, 9, 19, 39, ?
   options:
@@ -513,19 +513,19 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: 7, 11, 13, 17, 19, ?
   options:
   - label: A
-    md: '21'
+    md: 21
   - label: B
-    md: '23'
-    correct: true
+    md: 29
   - label: C
-    md: '25'
+    md: 23
+    correct: true
   - label: D
-    md: '27'
+    md: 31
   solution: |
     **Steps:** Prime numbers → **23**.
 
@@ -540,21 +540,21 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the series: KUZ, MOX, OIV, QET, ?
   options:
   - label: A
+    md: SDR
+  - label: B
+    md: SUR
+  - label: C
     md: SAR
     correct: true
-  - label: B
-    md: SBR
-  - label: C
-    md: SZR
   - label: D
     md: SMR
   solution: |
-    **Steps:** 1st letters +2 (K M O Q **S**); 2nd −6 (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+    **Steps:** 1st letters +2 (K M O Q **S**); 2nd are the vowels going back (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
 
     **Also remember:** treat each letter position as its own series.
 - key: apgcl-gs-2023-36
@@ -567,7 +567,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the analogy: Light : Sun :: Heat : ?
   options:
@@ -594,7 +594,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the analogy: Odometer : Mileage :: Compass : ?
   options:
@@ -621,7 +621,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the analogy: Optimist : Cheerful :: Pessimist : ?
   options:
@@ -648,7 +648,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the analogy: Pen : Poet :: Needle : ?
   options:
@@ -675,7 +675,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Complete the analogy: Exercise : Gym :: Eating : ?
   options:
@@ -702,7 +702,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     One morning U and V were talking to each other face-to-face at a crossing. If V's shadow was exactly to the left of U, which direction was U facing?
   options:
@@ -729,7 +729,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
   options:
@@ -754,7 +754,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
   options:
@@ -779,7 +779,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
   options:
@@ -804,7 +804,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is cut into 216 smaller cubes of equal sizes. Find the number of cubes with no surface painted.
   options:
@@ -831,7 +831,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?
   options:

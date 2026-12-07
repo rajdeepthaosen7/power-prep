@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the transformers, referred to secondary side, are 0.0198 Ω and 0.0304 Ω, respectively (resistance negligible). The load shared by the two transformers will be respectively
   options:

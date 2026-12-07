@@ -236,7 +236,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is
 

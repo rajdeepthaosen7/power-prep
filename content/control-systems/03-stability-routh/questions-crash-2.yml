@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
   options:
@@ -72,7 +72,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
   options:
@@ -227,7 +227,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
   options:

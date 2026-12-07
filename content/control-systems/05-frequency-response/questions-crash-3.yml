@@ -10,19 +10,19 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
   options:
   - label: A
-    md: $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$
-    correct: true
+    md: $\dfrac{1}{\sqrt2}\cos t$
   - label: B
-    md: $\sin t$
+    md: 1
   - label: C
     md: $\dfrac{1}{\sqrt2}\sin t$
   - label: D
-    md: $\dfrac{1}{\sqrt2}\sin\left(t + \dfrac{\pi}{4}\right)$
+    md: $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$
+    correct: true
   solution: |
     **Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
 
@@ -134,7 +134,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
   options:

@@ -7,7 +7,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of
   options:
@@ -54,7 +54,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two insulator discs of identical capacitance value $C$ make up a string for a 22 kV, 50 Hz, single-phase overhead line insulation system. If the pin to earth capacitance is also $C$, then the string efficiency is
   options:

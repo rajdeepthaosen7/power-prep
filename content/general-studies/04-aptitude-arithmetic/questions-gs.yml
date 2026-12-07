@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A monkey climbs a slippery pole 12 metres high. It rises 1 metre in every 1 minute and slips half a metre in every next minute. Find the time (in minutes) taken to reach the top of the pole.
   options:
@@ -37,7 +37,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In A hours and B minutes, a man travels C miles. The man's speed in miles per hour is
   options:
@@ -64,7 +64,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two trains start at the same point and travel in opposite directions. If one train travels at 30 miles per hour and the other at 50 miles per hour, then the time lapsed before they are 240 miles apart is
   options:
@@ -91,7 +91,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A car covers a distance in 50 minutes at an average speed of 48 kmph. The speed at which the car should run to reduce the time of journey to 40 minutes will be
   options:
@@ -118,7 +118,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which he has to return will be
   options:
@@ -143,7 +143,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
   options:
@@ -168,7 +168,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
   options:
@@ -193,7 +193,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
   options:
@@ -218,7 +218,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours and 289 hours, respectively. Find out the ratio of the speed of A to that of B.
   options:
@@ -245,7 +245,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
   options:
@@ -270,7 +270,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?
   options:

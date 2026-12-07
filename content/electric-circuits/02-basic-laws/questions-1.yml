@@ -84,7 +84,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In Fig., the value of the source voltage is
 
@@ -115,7 +115,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The value of the current $I$ shown in the figure below is
 
@@ -308,7 +308,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the values of all resistors are halved, then the voltage across each resistor will be
   options:

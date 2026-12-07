@@ -7,7 +7,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is
   options:
@@ -42,7 +42,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The r.m.s. value of the half-wave rectified symmetrical square wave current of 2 A is
   options:
@@ -77,7 +77,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The r.m.s. value of the periodic waveform given in the figure below is
 
@@ -116,7 +116,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The average value of current $i$ is
 
@@ -464,7 +464,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied to a system with impulse response $h(t - \tau)$, the output will be
   options:
@@ -737,7 +737,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     For input $x(t)$, an ideal impulse system produces the output
 

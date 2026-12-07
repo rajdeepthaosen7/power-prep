@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An extra high voltage transmission line of length 300 km can be approximated by a lossless line having propagation constant $\beta = 0.00127$ radians per km. Then the percentage ratio of line length to wavelength will be given by
   options:
@@ -78,7 +78,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Consider a step voltage wave of magnitude 1 pu travelling along a lossless transmission line that terminates in a reactor. The voltage magnitude across the reactor at the instant the travelling wave reaches the reactor is
   options:
@@ -397,7 +397,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An 800 kV transmission line has a maximum power transfer capacity of $P$. If it is operated at 400 kV with the series reactance unchanged, the new maximum power transfer capacity is approximately
   options:
@@ -433,7 +433,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The surge impedance of a 3-phase, 400 kV transmission line is 400 Ω. The surge impedance loading (SIL) is
   options:
@@ -466,23 +466,23 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to
   options:
   - label: A
-    md: $\tan^{-1}(X/R)$ lagging
+    md: $\tan^{-1}(X/R)$
   - label: B
-    md: $\tan^{-1}(R/X)$ lagging
-  - label: C
-    md: $\tan^{-1}(X/R)$ leading
-  - label: D
-    md: $\tan^{-1}(R/X)$ leading
+    md: $\tan^{-1}(R/X)$
     correct: true
+  - label: C
+    md: $\tan^{-1}(X/Z)$
+  - label: D
+    md: $\tan^{-1}(R/Z)$
   solution: |
     **Idea:** Regulation $\approx \dfrac{I(R\cos\phi \pm X\sin\phi)}{V_r}$; with a leading load the $X$ term subtracts.
 
-    **Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, **leading**.
+    **Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, so $\phi = \tan^{-1}(R/X)$, **leading** → (B).
 
     **Trap:** $\tan^{-1}(X/R)$ lagging is where the drop is **maximum**.
 
@@ -497,7 +497,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Ferranti effect on a long overhead line is experienced when
   options:
@@ -528,7 +528,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is
   options:

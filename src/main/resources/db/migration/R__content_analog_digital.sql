@@ -1977,7 +1977,7 @@ $.632$
 $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-64', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The binary equivalent of hexadecimal number 4FAD is'), stem_md = 'The binary equivalent of hexadecimal number 4FAD is
 ', solution_md = '**Idea used:** each hex digit is 4 bits (see *Number systems and codes → Conversions*).
@@ -1985,7 +1985,7 @@ $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
 $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '64', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
@@ -2515,7 +2515,7 @@ $A + BC$
 ```
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to'), stem_md = 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to
 ', solution_md = '**Idea used:** the second distributive law $A + BC = (A + B)(A + C)$ (see *Boolean algebra → Laws of Boolean algebra*).
@@ -2533,7 +2533,7 @@ $A + BC$
 ```
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '65', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
@@ -2571,7 +2571,7 @@ $\bar AD + \bar B\bar CD$
 ```
 
 **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q77 copied this question with the same options.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-66', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2004-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as'), stem_md = 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as
 ', solution_md = '**Idea used:** multiply out, drop terms with $X\bar X$, then absorb (see *Boolean algebra → Laws of Boolean algebra*, Worked example 2, which is this expression).
@@ -2587,7 +2587,7 @@ $\bar AD + \bar B\bar CD$
 ```
 
 **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q77 copied this question with the same options.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '66', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '77', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2632,7 +2632,7 @@ Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
 **Asked before:** GATE EE 1999 Q2.6, the same function (traced in our APSC 2023 analysis).
 
 **Answer: (B).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-78', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as'), stem_md = 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as
 ', solution_md = '**Idea used:** $x\bar y + \bar xy$ is XOR, and $(\bar x + \bar y)(x + y)$ multiplies out to the same XOR (see *Boolean algebra → Laws of Boolean algebra*).
@@ -2654,7 +2654,7 @@ Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
 **Asked before:** GATE EE 1999 Q2.6, the same function (traced in our APSC 2023 analysis).
 
 **Answer: (B).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '78', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('78');
@@ -2971,6 +2971,8 @@ Zero groups: 4, 5, 12, 13 → $(\bar B + C)$; 8, 9, 12, 13 → $(\bar A + C)$; 1
 Quick check of (B): at $m_{11} = 1011$, $(\bar A + \bar C) = 0 + 0 = 0$, but F must be 1. So (B) is out; (C) also contains $(\bar A + \bar C)$.
 
 **Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
+
+**APSC key:** APDCL 2023 Q12 printed the options in a different order; APSC''s provisional key (B) is this same expression.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent...'), stem_md = 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent minimized expression of the function is
@@ -2981,6 +2983,8 @@ Zero groups: 4, 5, 12, 13 → $(\bar B + C)$; 8, 9, 12, 13 → $(\bar A + C)$; 1
 Quick check of (B): at $m_{11} = 1011$, $(\bar A + \bar C) = 0 + 0 = 0$, but F must be 1. So (B) is out; (C) also contains $(\bar A + \bar C)$.
 
 **Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
+
+**APSC key:** APDCL 2023 Q12 printed the options in a different order; APSC''s provisional key (B) is this same expression.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4433,7 +4437,7 @@ bit 1
 **Trap:** 10 counts $A \ge B$.
 
 **Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-19', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output...'), stem_md = 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
 ', solution_md = '**Idea:** Count pairs (A, B) from 0–3 with A > B.
@@ -4443,7 +4447,7 @@ bit 1
 **Trap:** 10 counts $A \ge B$.
 
 **Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '80', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4476,7 +4480,7 @@ bit 1
 **Trap:** 8 is only the first level.
 
 **Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-66', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is'), stem_md = 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
 ', solution_md = '**Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
@@ -4486,7 +4490,7 @@ bit 1
 **Trap:** 8 is only the first level.
 
 **Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
@@ -4518,7 +4522,7 @@ bit 1
 **Trap:** 16/4 is not the rule.
 
 **Also remember:** a 1:16 demultiplexer also needs 4 select lines.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-14', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a design of (16:1) multiplexer, how many select lines will be required?'), stem_md = 'For a design of (16:1) multiplexer, how many select lines will be required?
 ', solution_md = '**Idea:** $n$ select lines choose among $2^n$ inputs.
@@ -4528,7 +4532,7 @@ bit 1
 **Trap:** 16/4 is not the rule.
 
 **Also remember:** a 1:16 demultiplexer also needs 4 select lines.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
@@ -5110,7 +5114,7 @@ bit 1
 **Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
 
 **Also remember:** wired open-collector outputs give wired-**AND**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In standard TTL gates, the totem pole output stage is primarily used to'), stem_md = 'In standard TTL gates, the totem pole output stage is primarily used to
 ', solution_md = '**Idea:** A totem pole has an active pull-up and an active pull-down transistor.
@@ -5120,7 +5124,7 @@ bit 1
 **Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
 
 **Also remember:** wired open-collector outputs give wired-**AND**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '16', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
@@ -5152,7 +5156,7 @@ bit 1
 **Trap:** Thinking wired outputs give OR.
 
 **Also remember:** the pull-up resistor is essential for open-collector outputs.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-82', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively,...'), stem_md = 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
 ', solution_md = '**Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
@@ -5162,15 +5166,15 @@ bit 1
 **Trap:** Thinking wired outputs give OR.
 
 **Also remember:** the pull-up resistor is essential for open-collector outputs.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\overline{PQ}\cdot RS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$PQ + RS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\overline{PQ + RS}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\overline{PQ}\cdot\overline{RS}\cdot PQ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\overline{PQ}\cdot\overline{RS}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\overline{PQ}+\overline{RS}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$PQ + RS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$PQRS$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
@@ -5194,7 +5198,7 @@ bit 1
 **Trap:** Keeping the 2nd bit (3.75 V is too high).
 
 **Also remember:** an n-bit SAR always takes n clocks, whatever the input.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-81', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The...'), stem_md = 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
 ', solution_md = '**Idea:** SAR tries one bit per clock from the MSB (binary search).
@@ -5204,7 +5208,7 @@ bit 1
 **Trap:** Keeping the 2nd bit (3.75 V is too high).
 
 **Also remember:** an n-bit SAR always takes n clocks, whatever the input.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '81', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81');
@@ -5320,7 +5324,7 @@ bit 1
 **Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
 
 **Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series...'), stem_md = 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
 ', solution_md = '**Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
@@ -5330,7 +5334,7 @@ bit 1
 **Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
 
 **Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '75', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5358,30 +5362,34 @@ bit 1
     VALUES (subj, tid, 'NUMERICAL', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
 ', '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
 
-**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**, nearest option **30 V (D)**.
 
 **Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
 
 **Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-68', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'aegcl-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...'), stem_md = 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
 ', solution_md = '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
 
-**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**, nearest option **30 V (D)**.
 
 **Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
 
 **Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'aegcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '68', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '14.1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '14 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '28.3 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '30 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
@@ -5405,7 +5413,7 @@ bit 1
 **Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
 
 **Also remember:** check Zener power at **maximum input, minimum load**.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-70', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the...'), stem_md = 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
 ', solution_md = '**Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
@@ -5415,7 +5423,7 @@ bit 1
 **Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
 
 **Also remember:** check Zener power at **maximum input, minimum load**.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
@@ -5531,7 +5539,7 @@ bit 1
 **Trap:** Using $10\log$ (power) gives 25.3.
 
 **Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-63', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is'), stem_md = 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
 ', solution_md = '**Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
@@ -5541,7 +5549,7 @@ bit 1
 **Trap:** Using $10\log$ (power) gives 25.3.
 
 **Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
@@ -5971,7 +5979,7 @@ bit 1
 **Trap:** If the HPF cut-off were above the LPF cut-off, nothing would pass (all-stop).
 
 **Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-11', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters...'), stem_md = 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters will function as
 ', solution_md = '**Idea:** In cascade, a frequency must pass **both** filters.
@@ -5981,7 +5989,7 @@ bit 1
 **Trap:** If the HPF cut-off were above the LPF cut-off, nothing would pass (all-stop).
 
 **Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '74', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6530,7 +6538,7 @@ S. High output impedance
 **Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-62', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An operational amplifier possesses'), stem_md = 'An operational amplifier possesses
 ', solution_md = '**Idea:** An op-amp should draw no input current and drive any load.
@@ -6542,7 +6550,7 @@ S. High output impedance
 **Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '88', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -216,7 +216,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     How many 200W/220V incandescent lamps connected in series would consume the same total power as a single 100W/220V incandescent lamp?
   options:

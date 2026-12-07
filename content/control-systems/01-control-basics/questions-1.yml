@@ -137,7 +137,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The open-loop transfer function of a unit feedback control system is
 
@@ -176,7 +176,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following statements is most appropriate?
   options:

@@ -72,7 +72,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
   options:
@@ -82,17 +82,19 @@
     md: TCR and a capacitor bank
   - label: C
     md: TCR bank and a thyristor-switched capacitor (TSC) bank
-    correct: true
   - label: D
-    md: fixed reactor and fixed capacitor
+    md: TCR banks and TSC banks
+    correct: true
   solution: |
     **Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
 
-    **Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+    **Steps:** **TCR banks + TSC banks** (option D) cover the whole range, smoothly, with low losses at light compensation → most versatile.
 
     **Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
 
     **Also remember:** STATCOM (VSC based) is the modern alternative.
+
+    **Official key:** APSC's provisional answer key for this paper agrees: (D).
 - key: jmapgcl-2023-76
   topic: pe6-ac-controllers
   sources:

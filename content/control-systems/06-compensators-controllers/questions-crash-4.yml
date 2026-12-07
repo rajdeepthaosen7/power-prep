@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
   options:
@@ -44,7 +44,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
   options:
@@ -137,7 +137,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A derivative controller in the system
   options:

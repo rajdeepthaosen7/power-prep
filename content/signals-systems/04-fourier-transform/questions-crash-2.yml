@@ -103,7 +103,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
   options:

@@ -485,7 +485,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
   options:

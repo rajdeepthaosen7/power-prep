@@ -9,7 +9,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A moving coil of a meter has 100 turns, and a length and depth of 10 mm and 20 mm respectively. It is positioned in a uniform radial flux density of 200 mT. The coil carries a current of 50 mA. The torque on the coil is
   options:
@@ -40,7 +40,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading of MI type is 230 V, the reading of PMMC type is
   options:
@@ -320,7 +320,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A moving-iron instrument can be used for
   options:
@@ -670,7 +670,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following types of instrument is used to measure very small currents of high frequency?
   options:
@@ -862,7 +862,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An ammeter has a current range of 0–5 A, and its internal resistance is 0.2 Ω. In order to change the range to 0–25 A, we need to add a resistance of
   options:
@@ -893,7 +893,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A DC ammeter has a resistance of 0.1 Ω and its current range is 0–100 A. If the range is to be extended to 0–500 A, the meter requires the following shunt resistance:
   options:

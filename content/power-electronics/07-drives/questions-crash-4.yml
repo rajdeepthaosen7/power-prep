@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A four-quadrant operation (of a DC drive fed from AC) requires
   options:

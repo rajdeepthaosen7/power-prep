@@ -77,19 +77,19 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
   options:
   - label: A
-    md: 25 A
+    md: $2.5\times(5/100)^2$ A
   - label: B
-    md: 50 A
+    md: $2.5\times(100/5)$ A
     correct: true
   - label: C
-    md: 100 A
+    md: $2.5\times(5/100)$ A
   - label: D
-    md: 200 A
+    md: $2.5\times(100/5)^2$ A
   solution: |
     **Idea:** Line current = ammeter reading × CT ratio.
 
@@ -98,6 +98,8 @@
     **Trap:** Dividing by the ratio.
 
     **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+
+    **Official key:** APSC's provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
 - key: gate-2024-23
   topic: me4-pt
   sources:

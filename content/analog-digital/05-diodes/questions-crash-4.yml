@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
   options:
@@ -44,27 +44,29 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
   options:
   - label: A
     md: 10 V
   - label: B
-    md: 14.1 V
+    md: 14 V
   - label: C
     md: 20 V
   - label: D
-    md: 28.3 V
+    md: 30 V
     correct: true
   solution: |
     **Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
 
-    **Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**.
+    **Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**, nearest option **30 V (D)**.
 
     **Trap:** Without the capacitor, a half-wave diode's PIV is only $V_m$ (14.1 V).
 
     **Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+
+    **Official key:** APSC's provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
 - key: aegcl-2023-70
   topic: ad5-zener
   sources:
@@ -75,7 +77,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
   options:

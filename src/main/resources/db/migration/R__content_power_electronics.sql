@@ -2014,7 +2014,7 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 **Asked before:** TSPSC AEE 2023 Paper II (traced in our APSC 2023 analysis).
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-69', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which among the following is an example for a voltage bidirectional two-quadrant switch?'), stem_md = 'Which among the following is an example for a voltage bidirectional two-quadrant switch?
 ', solution_md = '**Idea used:** see *Power electronics and power switches → Switch quadrants*. The SCR conducts one way but blocks both forward and reverse voltage. A BJT or MOSFET blocks only forward voltage; a diode blocks only reverse voltage.
@@ -2022,7 +2022,7 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 **Asked before:** TSPSC AEE 2023 Paper II (traced in our APSC 2023 analysis).
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '69', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('69');
@@ -2154,7 +2154,9 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 200 kHz is too fast for an IGBT, BJT or thyristor; at 20 V the MOSFET''s on-resistance is tiny.
 
 **Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-22', 'PYQ') RETURNING id INTO qid;
+
+**APSC key:** APGCL 2023 Q76 printed the options as IGBT, MOSFET, SCR, BJT; APSC''s provisional key (B) MOSFET is the same answer.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2022-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching...'), stem_md = 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching frequency of 200 kHz. Which power device is best suited for this purpose?
 ', solution_md = '**Idea used:** low voltage and very high frequency: the MOSFET (see *Power electronics and power switches → Choosing a device*).
@@ -2162,7 +2164,9 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 200 kHz is too fast for an IGBT, BJT or thyristor; at 20 V the MOSFET''s on-resistance is tiny.
 
 **Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**APSC key:** APGCL 2023 Q76 printed the options as IGBT, MOSFET, SCR, BJT; APSC''s provisional key (B) MOSFET is the same answer.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2022-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '76', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2227,7 +2231,7 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 **Asked before:** GATE EE 2024 Q27 asks the same idea ("which one is the fastest": power MOSFET).
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-72', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is the power semiconductor device having highest switching speed?'), stem_md = 'Which is the power semiconductor device having highest switching speed?
 ', solution_md = '**Idea used:** see *Power electronics and power switches → Choosing a device*. CMOS is a logic technology, not a power device.
@@ -2235,7 +2239,7 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
 **Asked before:** GATE EE 2024 Q27 asks the same idea ("which one is the fastest": power MOSFET).
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '72', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
@@ -2973,7 +2977,7 @@ Which of the above statements is/are correct?
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q30, word for word.
 
 **Answer: (C).** *(Our solution; GATE 2009 key not in the dump. APDCL 2023 Q17 copied this question word for word.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2009-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An SCR is considered to be a semi-controlled device because'), stem_md = 'An SCR is considered to be a semi-controlled device because
 ', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Once latched, the gate loses control; the circuit must bring the current below the holding current.
@@ -2981,7 +2985,7 @@ Which of the above statements is/are correct?
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q30, word for word.
 
 **Answer: (C).** *(Our solution; GATE 2009 key not in the dump. APDCL 2023 Q17 copied this question word for word.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2009-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '17', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3086,13 +3090,13 @@ Which of the above statements is/are correct?
 ', '**Idea used:** regenerative (two-transistor) action latches a thyristor on (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). Transistors stay on only while the base/gate signal is there.
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-74', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?'), stem_md = 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?
 ', solution_md = '**Idea used:** regenerative (two-transistor) action latches a thyristor on (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). Transistors stay on only while the base/gate signal is there.
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '74', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74');
@@ -3128,7 +3132,7 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 ```
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...'), stem_md = 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
 ', solution_md = '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 1, which is this question).
@@ -3142,7 +3146,7 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 ```
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('77');
@@ -3181,10 +3185,10 @@ $0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
 :::answer $\ans{100\ \mu\text{s}}$
 ```
 
-Note: (D) 0.1 ms is the same time as (A) 100 μs. Mark (A) in the exam; the printed question has a misprint.
+Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
 
-**Answer: (A) (same as D).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-22', 'PYQ') RETURNING id INTO qid;
+**Answer: (D) 0.1 ms (same as A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current...'), stem_md = 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current required to turn on the SCR is
 ', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
@@ -3201,18 +3205,18 @@ $0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
 :::answer $\ans{100\ \mu\text{s}}$
 ```
 
-Note: (D) 0.1 ms is the same time as (A) 100 μs. Mark (A) in the exam; the printed question has a misprint.
+Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
 
-**Answer: (A) (same as D).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (D) 0.1 ms (same as A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '22', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 μsec', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 μsec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 msec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 msec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1 msec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1 msec', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
@@ -3710,13 +3714,17 @@ $V_g \approx 6.12$ V
 ', '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*. (A) describes the **device** turn-off time.
 
 **Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-25', 'PYQ') RETURNING id INTO qid;
+
+**APSC key:** APGCL 2023 Q87 printed these options in a different order; APSC''s provisional key (D) is the same answer: reverse biased by the commutation circuit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Circuit turn-off time of an SCR is defined as the time'), stem_md = 'Circuit turn-off time of an SCR is defined as the time
 ', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*. (A) describes the **device** turn-off time.
 
 **Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**APSC key:** APGCL 2023 Q87 printed these options in a different order; APSC''s provisional key (D) is the same answer: reverse biased by the commutation circuit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '87', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3779,13 +3787,13 @@ $V_g \approx 6.12$ V
 ', '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. On ac the anode current falls to zero by itself; removing the gate current never turns a latched SCR off.
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Natural commutation of a thyristor occurs when'), stem_md = 'Natural commutation of a thyristor occurs when
 ', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. On ac the anode current falls to zero by itself; removing the gate current never turns a latched SCR off.
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '18', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
@@ -5886,7 +5894,7 @@ $20$ mJ
 **Trap:** $\cos25^\circ = 0.906$ ignores overlap.
 
 **Also remember:** overlap lowers the output voltage: $V_{dc} = \frac{V_m}{\pi}[\cos\alpha + \cos(\alpha+\mu)]$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-13', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2007-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output...'), stem_md = 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
 ', solution_md = '**Idea:** With overlap $\mu$, displacement factor $\approx \cos(\alpha + \mu/2)$.
@@ -5896,7 +5904,7 @@ $20$ mJ
 **Trap:** $\cos25^\circ = 0.906$ ignores overlap.
 
 **Also remember:** overlap lowers the output voltage: $V_{dc} = \frac{V_m}{\pi}[\cos\alpha + \cos(\alpha+\mu)]$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '86', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6013,7 +6021,7 @@ $20$ mJ
 **Trap:** $(1+\cos\alpha)/2$ applies to half-controlled bridges (gives 225 V).
 
 **Also remember:** for $\alpha > 90^\circ$ the output goes negative (inverter mode).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What...'), stem_md = 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What will be the output voltage for a firing angle of 60°, assuming continuous conduction?
 ', solution_md = '**Idea:** Full converter, continuous current: $V_{dc} = V_{d0}\cos\alpha$.
@@ -6023,7 +6031,7 @@ $20$ mJ
 **Trap:** $(1+\cos\alpha)/2$ applies to half-controlled bridges (gives 225 V).
 
 **Also remember:** for $\alpha > 90^\circ$ the output goes negative (inverter mode).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '88', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6663,7 +6671,7 @@ $20$ mJ
 **Trap:** The full-wave formula doubles it (155 V).
 
 **Also remember:** at $\alpha = 0$: $V_m/\pi = 0.45V_{rms}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-73', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c....'), stem_md = 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
 ', solution_md = '**Idea:** Half-wave controlled, resistive load: $V_{dc} = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$.
@@ -6673,7 +6681,7 @@ $20$ mJ
 **Trap:** The full-wave formula doubles it (155 V).
 
 **Also remember:** at $\alpha = 0$: $V_m/\pi = 0.45V_{rms}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '73', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
@@ -6705,7 +6713,7 @@ $20$ mJ
 **Trap:** 230 V is the rms ac, not the dc output.
 
 **Also remember:** 3-phase bridge: $1.35V_L$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-76', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is'), stem_md = 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
 ', solution_md = '**Idea:** Maximum at $\alpha = 0$: $V_{dc} = 2V_m/\pi = 0.9V_{rms}$.
@@ -6715,7 +6723,7 @@ $20$ mJ
 **Trap:** 230 V is the rms ac, not the dc output.
 
 **Also remember:** 3-phase bridge: $1.35V_L$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '76', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
@@ -6747,7 +6755,9 @@ $20$ mJ
 **Trap:** It is not zero (that is single-phase overlap).
 
 **Also remember:** in a single-phase bridge the output is zero during overlap.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-19', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase full converter, the output voltage during overlap is equal to'), stem_md = 'In a 3-phase full converter, the output voltage during overlap is equal to
 ', solution_md = '**Idea:** During overlap two phases are shorted through the source inductances.
@@ -6757,7 +6767,9 @@ $20$ mJ
 **Trap:** It is not zero (that is single-phase overlap).
 
 **Also remember:** in a single-phase bridge the output is zero during overlap.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '19', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
@@ -6873,7 +6885,7 @@ $20$ mJ
 **Trap:** $1/(1 - D)$ is the boost.
 
 **Also remember:** buck-boost $\dfrac{D}{1 - D}$ (inverted).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-90', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $Vo$ is the DC output voltage and $Vs$...'), stem_md = 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $V_o$ is the DC output voltage and $V_s$ is the DC input voltage, the ratio $V_o/V_s$ is
 ', solution_md = '**Idea:** Inductor volt-seconds balance: $(V_s - V_o)DT = V_o(1 - D)T$.
@@ -6883,7 +6895,7 @@ $20$ mJ
 **Trap:** $1/(1 - D)$ is the boost.
 
 **Also remember:** buck-boost $\dfrac{D}{1 - D}$ (inverted).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '90', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
@@ -6915,7 +6927,7 @@ $20$ mJ
 **Trap:** (A) describes a variable-voltage DC drive, not a regulated supply.
 
 **Also remember:** this is closed-loop (feedback) control of $D$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a buck converter is used in an application like regulated d.c. power supply, then'), stem_md = 'When a buck converter is used in an application like regulated d.c. power supply, then
 ', solution_md = '**Idea:** A regulated supply must hold $V_o$ fixed whatever the input does.
@@ -6925,7 +6937,7 @@ $20$ mJ
 **Trap:** (A) describes a variable-voltage DC drive, not a regulated supply.
 
 **Also remember:** this is closed-loop (feedback) control of $D$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '24', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
@@ -6957,7 +6969,7 @@ $20$ mJ
 **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
 
 **Also remember:** boost output rises steeply as $D \to 1$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-71', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept...'), stem_md = 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
 ', solution_md = '**Idea:** Boost: $V_o = \dfrac{V_s}{1 - D}$.
@@ -6967,7 +6979,7 @@ $20$ mJ
 **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
 
 **Also remember:** boost output rises steeply as $D \to 1$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
@@ -7209,7 +7221,7 @@ $20$ mJ
 **Trap:** Half-bridge would give $0.45V_{dc}$.
 
 **Also remember:** the square wave''s own rms is $V_{dc}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.'), stem_md = 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
 ', solution_md = '**Idea:** Square wave $\pm V_{dc}$: fundamental peak $= \dfrac{4V_{dc}}{\pi}$, rms $= \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
@@ -7219,7 +7231,7 @@ $20$ mJ
 **Trap:** Half-bridge would give $0.45V_{dc}$.
 
 **Also remember:** the square wave''s own rms is $V_{dc}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
@@ -7251,7 +7263,7 @@ $20$ mJ
 **Trap:** 270 V would be the full square wave.
 
 **Also remember:** a 120° pulse also removes the 3rd harmonic.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-91', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in...'), stem_md = 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
 ', solution_md = '**Idea:** Single pulse of width $2d$ per half cycle: $V_{1,rms} = 0.9V_{dc}\sin d$.
@@ -7261,7 +7273,7 @@ $20$ mJ
 **Trap:** 270 V would be the full square wave.
 
 **Also remember:** a 120° pulse also removes the 3rd harmonic.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '91', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('91');
@@ -7293,7 +7305,7 @@ $20$ mJ
 **Trap:** "Only triplen" is the opposite of what happens.
 
 **Also remember:** lowest harmonic in a 3-phase square-wave line voltage: 5th.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output voltage waveform of a three-phase square-wave inverter contains'), stem_md = 'The output voltage waveform of a three-phase square-wave inverter contains
 ', solution_md = '**Idea:** The output has half-wave symmetry → no even harmonics.
@@ -7303,7 +7315,7 @@ $20$ mJ
 **Trap:** "Only triplen" is the opposite of what happens.
 
 **Also remember:** lowest harmonic in a 3-phase square-wave line voltage: 5th.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '92', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7504,7 +7516,7 @@ $20$ mJ
 **Trap:** The big inductor is the DC source, not the commutating element.
 
 **Also remember:** a CSI is naturally short-circuit proof.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Force-commutated current source inverters need'), stem_md = 'Force-commutated current source inverters need
 ', solution_md = '**Idea:** In a CSI the current is fixed by a big DC-link inductor; to turn off a thyristor we need a reverse voltage.
@@ -7514,7 +7526,7 @@ $20$ mJ
 **Trap:** The big inductor is the DC source, not the commutating element.
 
 **Also remember:** a CSI is naturally short-circuit proof.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -7751,30 +7763,34 @@ $20$ mJ
     VALUES (subj, tid, 'THEORY', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
 ', '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
 
-**Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+**Steps:** **TCR banks + TSC banks** (option D) cover the whole range, smoothly, with low losses at light compensation → most versatile.
 
 **Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
 
 **Also remember:** STATCOM (VSC based) is the modern alternative.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-26', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional answer key for this paper agrees: (D).
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,'), stem_md = 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
 ', solution_md = '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
 
-**Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+**Steps:** **TCR banks + TSC banks** (option D) cover the whole range, smoothly, with low losses at light compensation → most versatile.
 
 **Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
 
 **Also remember:** STATCOM (VSC based) is the modern alternative.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional answer key for this paper agrees: (D).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '26', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'thyristor-controlled reactor (TCR) and a fixed capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'TCR and a capacitor bank', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'TCR bank and a thyristor-switched capacitor (TSC) bank', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'fixed reactor and fixed capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'TCR bank and a thyristor-switched capacitor (TSC) bank', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'TCR banks and TSC banks', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-svc');
@@ -7840,7 +7856,7 @@ $20$ mJ
 **Trap:** Using motor torque alone (7.5).
 
 **Also remember:** $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-94', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the...'), stem_md = 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
 ', solution_md = '**Idea:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
@@ -7850,7 +7866,7 @@ $20$ mJ
 **Trap:** Using motor torque alone (7.5).
 
 **Also remember:** $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
@@ -7882,7 +7898,7 @@ $20$ mJ
 **Trap:** Half-controlled (semi) converters cannot invert at all.
 
 **Also remember:** quadrants: I forward motoring, II forward braking (regenerative), III reverse motoring, IV reverse braking.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-21', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A four-quadrant operation (of a DC drive fed from AC) requires'), stem_md = 'A four-quadrant operation (of a DC drive fed from AC) requires
 ', solution_md = '**Idea:** One full converter gives both voltage polarities but only one current direction (quadrants I and IV).
@@ -7892,7 +7908,7 @@ $20$ mJ
 **Trap:** Half-controlled (semi) converters cannot invert at all.
 
 **Also remember:** quadrants: I forward motoring, II forward braking (regenerative), III reverse motoring, IV reverse braking.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');

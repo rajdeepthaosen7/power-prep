@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In standard TTL gates, the totem pole output stage is primarily used to
   options:
@@ -41,19 +41,19 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
   options:
   - label: A
-    md: $\overline{PQ}\cdot RS$
-  - label: B
-    md: $PQ + RS$
-  - label: C
-    md: $\overline{PQ + RS}$
+    md: $\overline{PQ}\cdot\overline{RS}$
     correct: true
+  - label: B
+    md: $\overline{PQ}+\overline{RS}$
+  - label: C
+    md: $PQ + RS$
   - label: D
-    md: $\overline{PQ}\cdot\overline{RS}\cdot PQ$
+    md: $PQRS$
   solution: |
     **Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
 
@@ -72,7 +72,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
   options:

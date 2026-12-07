@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In refining Cannon's work, which of the following are people's reaction to threat?
   options:
@@ -37,7 +37,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Mixed models of emotional intelligence combine mental capacity with
   options:
@@ -64,7 +64,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following models of emotional intelligence is specifically designed for the workspace?
   options:
@@ -91,7 +91,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The emotional flavour of dry facts is retained by
   options:
@@ -120,7 +120,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     The Bar-On model comprises which of the following domains?
   options:
@@ -137,6 +137,8 @@
     **Idea:** Bar-On's EQ-i has five composite scales: **intrapersonal, interpersonal, stress management, adaptability, general mood**.
 
     **Also remember:** options A, B, D list sub-scales mixed up.
+
+    **Official key:** APSC's provisional key gives (A). Option (A) lists the sub-scales of only the intrapersonal domain, not the model's domains. We keep (C), the five composite scales from Bar-On's own EQ-i.
 - key: apgcl-gs-2023-56
   topic: gs-ei-models
   sources:
@@ -147,7 +149,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The MSCEIT is a unique tool, because
   options:
@@ -174,7 +176,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The latest edition of DSM is
   options:
@@ -201,7 +203,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A disorder is a medical condition that may or may not give rise to a disability depending on its severity. This statement is
   options:
@@ -228,7 +230,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Identify which is not a personality disorder.
   options:
@@ -255,7 +257,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The word 'spectrum' in autism spectrum disorder signifies
   options:
@@ -282,7 +284,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Emotional intelligence
   options:
@@ -309,7 +311,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Emotional intelligence is the 'sine qua non' of leadership. This view was put forward by
   options:
@@ -336,7 +338,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Cluster C of the personality disorders is best described as
   options:
@@ -363,7 +365,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     According to Gardner's influential book, Frames of Mind, the kind of intelligence that will be displayed by Mallika Sarabhai is
   options:
@@ -390,7 +392,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Hot intelligence processes information pertaining to
   options:
@@ -417,7 +419,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Big Five personality traits are
   options:
@@ -444,7 +446,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The mixed model of emotional intelligence comprises of two models. They are
   options:
@@ -471,7 +473,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Autism spectrum disorder and intellectual disability are the terms used interchangeably by a psychologist. This statement is
   options:
@@ -498,7 +500,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Multiple personality disorder is now known as
   options:
@@ -525,7 +527,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     A standardized test may be reliable but may not be valid. This statement is
   options:
@@ -542,6 +544,8 @@
     **Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
 
     **Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
+
+    **Official key:** APSC's provisional key gives (B) incorrect. In psychometrics the statement is a standard true fact (reliable does not mean valid), so we keep (A).
 - key: apgcl-gs-2023-72
   topic: gs-ei-work
   sources:
@@ -552,7 +556,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as
   options:
@@ -579,7 +583,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of
   options:
@@ -606,7 +610,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In an emotional upheaval, the 'homeostasis' is disturbed. The word 'homeostasis' implies
   options:
@@ -633,7 +637,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     According to Paul D. MacLean's Triune brain model, the limbic system is considered as the emotional brain. It consists of
   options:
@@ -660,7 +664,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The most powerful form of non-defensive listening is
   options:
@@ -687,7 +691,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     "They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes
   options:
@@ -714,7 +718,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the
   options:
@@ -741,7 +745,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The term 'quotient' in emotional quotient (EQ) refers to
   options:
@@ -768,7 +772,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he saw the loss differently. This is an example of
   options:
@@ -795,7 +799,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.
   options:
@@ -822,7 +826,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     "While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques." The above statement is
   options:
@@ -849,7 +853,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by
   options:
@@ -878,7 +882,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears rejection and has engaged in dangerous, risky and potentially self-damaging activities. These symptoms along with chronic emptiness have been present for over 1 year. These symptoms match
   options:
@@ -905,7 +909,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Bradberry and Greaves (2009) consider emotional intelligence and intelligence as compositions of a complete whole individual. Which among the following is the third missing piece?
   options:
@@ -932,7 +936,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     "If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is
   options:
@@ -959,7 +963,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     "Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea was put forward by
   options:
@@ -969,11 +973,13 @@
     md: James and Lange
   - label: C
     md: Glossop and Mitchell
+    correct: true
   - label: D
     md: Reuven Bar-On
-    correct: true
   solution: |
-    **Idea:** Of the options, only **Reuven Bar-On** is an EI theorist; he stressed that EQ can be developed.
+    **Idea:** This line ("EI is learned … EQ can be developed and enhanced") is quoted in EI study material from **Glossop and Mitchell**. APSC's provisional key also gives (C).
+
+    **Trap:** Reuven Bar-On also believed EQ can be improved, so (D) is tempting; but the quote is credited to Glossop and Mitchell.
 
     **Also remember:** Pavlov = classical conditioning; James–Lange = a theory of emotion.
 - key: aegcl-gs-2023-42
@@ -986,7 +992,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as
   options:
@@ -1013,7 +1019,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Most assessments of emotional intelligence use 360 degree ratings. A 360 degree rating implies
   options:
@@ -1040,7 +1046,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The emotional mind is childlike; it thinks everything in black and white with no shades of grey. This kind of thinking is also called
   options:
@@ -1067,7 +1073,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Resilience is the ability to overcome a difficult situation and bounce back to life again. It is sometimes assessed through
   options:
@@ -1094,7 +1100,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include
   options:
@@ -1121,7 +1127,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Cooper and Sawaf put forth the four cornerstones of emotional intelligence at the executive level. It comprises of
   options:

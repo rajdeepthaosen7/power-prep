@@ -3204,7 +3204,7 @@ is
 ', '**Idea used:** the unit impulse is the limit of a pulse of width $\varepsilon$ and height $1/\varepsilon$, whose area is always $\varepsilon \times 1/\varepsilon = 1$ (see *Basic signals: step, ramp, impulse, exponential → Unit impulse*). Its height is "infinite" but its **area** is exactly 1; that is why it is called the **unit** impulse.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-99', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The area under the curve $$\int{-\infty}^{\infty} \delta(t)\,dt$$ is'), stem_md = 'The area under the curve
 
@@ -3214,7 +3214,7 @@ is
 ', solution_md = '**Idea used:** the unit impulse is the limit of a pulse of width $\varepsilon$ and height $1/\varepsilon$, whose area is always $\varepsilon \times 1/\varepsilon = 1$ (see *Basic signals: step, ramp, impulse, exponential → Unit impulse*). Its height is "infinite" but its **area** is exactly 1; that is why it is called the **unit** impulse.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '99', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');
@@ -4073,7 +4073,7 @@ For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). It
 **Option elimination:** (A) is impossible for any signal. (B) would need a **decaying** exponential like $e^{-t}u(t)$.
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-14', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is'), stem_md = 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is
 ', solution_md = '**Idea used:** some signals are neither (see *Energy and power signals → Where the formulas come from*).
@@ -4083,7 +4083,7 @@ For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). It
 **Option elimination:** (A) is impossible for any signal. (B) would need a **decaying** exponential like $e^{-t}u(t)$.
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '14', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
@@ -4117,7 +4117,7 @@ For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). It
 All three statements are correct, so none is "incorrect".
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-61', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pick the incorrect statement from the options given below.'), stem_md = 'Pick the incorrect statement from the options given below.
 ', solution_md = '**Idea used:** energy and power of discrete signals (see *Energy and power signals → Worked example 5* and the lines after it).
@@ -4129,7 +4129,7 @@ All three statements are correct, so none is "incorrect".
 All three statements are correct, so none is "incorrect".
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '61', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
@@ -4173,7 +4173,7 @@ $I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
 **Asked before:** GATE EE 2004 Q37 (word for word, options 14.1 / 17.3 / 22.4 / 30.0 A).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is'), stem_md = 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is
 ', solution_md = '**Idea used:** DC plus a sinusoid: the mean squares add (see *Average and RMS values of waveforms → Worked example 3*).
@@ -4195,7 +4195,7 @@ $I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
 **Asked before:** GATE EE 2004 Q37 (word for word, options 14.1 / 17.3 / 22.4 / 30.0 A).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '5', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '37', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4240,7 +4240,7 @@ $I_{\text{rms}} = \sqrt2 \approx 1.414$ A
 **Asked before:** GATE EE 1999 Q1.10 (word for word).
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-6', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of the half-wave rectified symmetrical square wave current of 2 A is'), stem_md = 'The r.m.s. value of the half-wave rectified symmetrical square wave current of 2 A is
 ', solution_md = '**Idea used:** pulse of height $A$ and duty $D$ has RMS $A\sqrt D$ (see *Average and RMS values of waveforms → Worked example 2*).
@@ -4262,7 +4262,7 @@ $I_{\text{rms}} = \sqrt2 \approx 1.414$ A
 **Asked before:** GATE EE 1999 Q1.10 (word for word).
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '6', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.10', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4311,7 +4311,7 @@ $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
 **Asked before:** GATE EE 2004 Q31 (word for word).
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-10', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of the periodic waveform given in the figure below is'), stem_md = 'The r.m.s. value of the periodic waveform given in the figure below is
 
@@ -4337,7 +4337,7 @@ $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
 **Asked before:** GATE EE 2004 Q31 (word for word).
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '10', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '31', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4391,7 +4391,7 @@ One period is a single ramp from 0 to 50 A: average $= \dfrac{0 + 50}{2} = 25$ A
 For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average value of current $i$ is'), stem_md = 'The average value of current $i$ is
 
@@ -4403,7 +4403,7 @@ One period is a single ramp from 0 to 50 A: average $= \dfrac{0 + 50}{2} = 25$ A
 For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '65', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
@@ -5188,7 +5188,7 @@ $y(t - \tau) \to \text{delay } \tau \to y(t - 2\tau)$
 **Asked before:** GATE EE 2009 Q11 (word for word).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-11', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied...'), stem_md = 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied to a system with impulse response $h(t - \tau)$, the output will be
 ', solution_md = '**Idea used:** time invariance, and a system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a delay $\tau$ (see *Properties of systems → LTI systems and delays*).
@@ -5208,7 +5208,7 @@ $y(t - \tau) \to \text{delay } \tau \to y(t - 2\tau)$
 **Asked before:** GATE EE 2009 Q11 (word for word).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '11', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '11', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5684,7 +5684,7 @@ where $\delta(t)$ is the Dirac delta function. The system is
 - **Time-varying:** the sampling instants $kT$ are fixed to the clock. Delay the input by $T/2$: the sampler reads $x(kT - T/2)$ at the **same** instants $kT$, which is not the old output shifted by $T/2$ (that would have impulses at $kT + T/2$).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-57', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For input $x(t)$, an ideal impulse system produces the output $$y(t) = \sum{k=-\infty}^{\infty} x(kT)\,\delta(t - kT)$$ where $\delta(t)$ is the Dirac delta...'), stem_md = 'For input $x(t)$, an ideal impulse system produces the output
 
@@ -5697,7 +5697,7 @@ where $\delta(t)$ is the Dirac delta function. The system is
 - **Time-varying:** the sampling instants $kT$ are fixed to the clock. Delay the input by $T/2$: the sampler reads $x(kT - T/2)$ at the **same** instants $kT$, which is not the old output shifted by $T/2$ (that would have impulses at $kT + T/2$).
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '57', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
@@ -8519,7 +8519,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
 
 **Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-4', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is'), stem_md = 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
 ', solution_md = '**Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
@@ -8529,7 +8529,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
 
 **Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '4', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
@@ -8897,7 +8897,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Finite energy ($\sum|h|^2$) is not enough.
 
 **Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-1', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is'), stem_md = 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
 ', solution_md = '**Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
@@ -8907,7 +8907,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Finite energy ($\sum|h|^2$) is not enough.
 
 **Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
@@ -9107,7 +9107,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Mixing up which basic function is even.
 
 **Also remember:** half-wave symmetry → only odd harmonics.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-3', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...'), stem_md = 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
 ', solution_md = '**Idea:** cos is even, sin is odd; an even function is built only from even pieces.
@@ -9117,7 +9117,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Mixing up which basic function is even.
 
 **Also remember:** half-wave symmetry → only odd harmonics.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '3', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
@@ -9151,7 +9151,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Also remember:** odd function → $a_0 = a_n = 0$.
 
 **Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-63', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The trigonometric Fourier series of an even function of time does not have'), stem_md = 'The trigonometric Fourier series of an even function of time does not have
 ', solution_md = '**Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
@@ -9163,7 +9163,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Also remember:** odd function → $a_0 = a_n = 0$.
 
 **Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
@@ -9531,7 +9531,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Treating $g$ as the inverse transform (option A).
 
 **Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-58', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship...'), stem_md = 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
 ', solution_md = '**Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
@@ -9541,7 +9541,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Treating $g$ as the inverse transform (option A).
 
 **Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
@@ -10082,7 +10082,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
 
 **Also remember:** GATE EC 2007 asked this exact question.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-98', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is'), stem_md = 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
 ', solution_md = '**Idea:** Check poles before using the final value theorem.
@@ -10092,7 +10092,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
 
 **Also remember:** GATE EC 2007 asked this exact question.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
@@ -10116,33 +10116,33 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+    VALUES (subj, tid, 'THEORY', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is
 ', '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
 
-**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-\tau) \leftrightarrow$ **$e^{-s\tau}/s$** (B).
 
-**Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+**Trap:** $e^{-s\tau}$ alone is a delayed impulse $\delta(t-\tau)$.
 
 **Also remember:** a delay changes phase only, never the magnitude.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-100', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is'), stem_md = '$u(t)$ represents the unit step function. The Laplace transform of $u(t-1)$ is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is'), stem_md = '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is
 ', solution_md = '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
 
-**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-1) \leftrightarrow$ **$e^{-s}/s$**.
+**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-\tau) \leftrightarrow$ **$e^{-s\tau}/s$** (B).
 
-**Trap:** $e^{-s}$ alone is a delayed impulse $\delta(t-1)$.
+**Trap:** $e^{-s\tau}$ alone is a delayed impulse $\delta(t-\tau)$.
 
 **Also remember:** a delay changes phase only, never the magnitude.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '100', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{e^{s}}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{e^{-s}}{s}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{s\tau}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{e^{-s\tau}}{s}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{s - \tau}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s\tau}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
@@ -10163,28 +10163,32 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 
 **Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
 
-**Trap:** Option A is the step response itself.
+**Trap:** Option (D) is the step response itself; (A) is its negative.
 
 **Also remember:** step response = integral of impulse response.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-20', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (C) $-e^{-4t}u(t)$. The minus sign has no basis: $1/(s+4)$ is $e^{-4t}u(t)$. We keep (B).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is'), stem_md = 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
 ', solution_md = '**Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
 
 **Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
 
-**Trap:** Option A is the step response itself.
+**Trap:** Option (D) is the step response itself; (A) is its negative.
 
 **Also remember:** step response = integral of impulse response.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (C) $-e^{-4t}u(t)$. The minus sign has no basis: $1/(s+4)$ is $e^{-4t}u(t)$. We keep (B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\tfrac14(1 - e^{-4t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\tfrac14(e^{-4t} - 1)u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{-4t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-e^{-4t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4e^{-4t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\tfrac14(1 - e^{-4t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
@@ -10208,7 +10212,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
 
 **Also remember:** $-1 = X(0)$ is not an initial value.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is'), stem_md = 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
 ', solution_md = '**Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
@@ -10218,7 +10222,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
 
 **Also remember:** $-1 = X(0)$ is not an initial value.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
@@ -10376,7 +10380,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** 150 Hz is $f_{max}$ itself.
 
 **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-64', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is'), stem_md = 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
 ', solution_md = '**Idea:** Nyquist rate $= 2f_{max}$.
@@ -10386,7 +10390,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** 150 Hz is $f_{max}$ itself.
 
 **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '64', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
@@ -10418,7 +10422,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Taking the larger input frequency (700 Hz).
 
 **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-6', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by'), stem_md = 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
 ', solution_md = '**Idea:** A product of sines makes sum and difference frequencies.
@@ -10428,7 +10432,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Taking the larger input frequency (700 Hz).
 
 **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '6', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
@@ -10460,7 +10464,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The continuous-time Fourier transform is not periodic.
 
 **Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-2', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete-time Fourier transform is periodic with period'), stem_md = 'The discrete-time Fourier transform is periodic with period
 ', solution_md = '**Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
@@ -10470,7 +10474,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The continuous-time Fourier transform is not periodic.
 
 **Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '2', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
@@ -10502,7 +10506,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The phase is linear; the magnitude is the cosine.
 
 **Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-13', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as'), stem_md = 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as
 ', solution_md = '**Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
@@ -10512,7 +10516,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** The phase is linear; the magnitude is the cosine.
 
 **Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '13', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
@@ -10544,7 +10548,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
 
 **Also remember:** ROC never contains a pole.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be'), stem_md = 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
 ', solution_md = '**Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
@@ -10554,7 +10558,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
 
 **Also remember:** ROC never contains a pole.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '5', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
@@ -10586,7 +10590,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
 
 **Also remember:** $Z\{\delta[n]\} = 1$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-62', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The z-transform of the unit-step sequence $u[n]$ is'), stem_md = 'The z-transform of the unit-step sequence $u[n]$ is
 ', solution_md = '**Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
@@ -10596,15 +10600,15 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
 
 **Also remember:** $Z\{\delta[n]\} = 1$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{z}{z - 1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{z - 1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{z}{z + 1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{z - 1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{z}{z - 1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{z + 1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{z}{z + 1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-transform');
@@ -10628,7 +10632,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Delaying by 3 instead of 4.
 
 **Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is'), stem_md = 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
 ', solution_md = '**Idea:** $\delta[n - 4]$ simply delays the signal by 4.
@@ -10638,7 +10642,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Delaying by 3 instead of 4.
 
 **Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '17', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
@@ -10670,7 +10674,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
 
 **Also remember:** causal + stable → all poles inside the unit circle.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?'), stem_md = 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
 ', solution_md = '**Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
@@ -10680,7 +10684,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
 
 **Also remember:** causal + stable → all poles inside the unit circle.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '18', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');

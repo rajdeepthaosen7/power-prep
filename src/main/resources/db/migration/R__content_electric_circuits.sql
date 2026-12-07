@@ -4027,7 +4027,7 @@ The same question was asked word for word in **AEGCL 2023 (Q81)**.
 **Without a calculator:** You do not need $220^2$ at all. At the same rated voltage, $R \propto 1/P$, so a 200 W lamp has **half** the resistance of a 100 W lamp. Two of them in series make the same resistance, so the answer is 2.
 
 **Answer: (D) 2.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-10', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2009-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How many 200W/220V incandescent lamps connected in series would consume the same total power as a single 100W/220V incandescent lamp?'), stem_md = 'How many 200W/220V incandescent lamps connected in series would consume the same total power as a single 100W/220V incandescent lamp?
 ', solution_md = '**Idea used:** a rated device has $R = V_r^2/P_r$; from the same supply, equal power needs equal resistance (see *The resistor → Ratings of lamps and heaters*).
@@ -4044,7 +4044,7 @@ The same question was asked word for word in **AEGCL 2023 (Q81)**.
 **Without a calculator:** You do not need $220^2$ at all. At the same rated voltage, $R \propto 1/P$, so a 200 W lamp has **half** the resistance of a 100 W lamp. Two of them in series make the same resistance, so the answer is 2.
 
 **Answer: (D) 2.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2009-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '81', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5225,10 +5225,10 @@ So $i(t) = q\,\delta(t)$: an impulse. (Option C would be correct only if there w
 
 So the capacitor charges **at once**. Options (A) and (B) need resistance in the loop.
 
-**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. Both are marked correct here. (APSC gave no answer key for this paper.)
+**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. APSC''s provisional answer key gives **(D)**, so mark (D) in the exam.
 
-**Answer: (C) / (D) charged at once.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-2', 'PYQ') RETURNING id INTO qid;
+**Answer: (D) instantaneously.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An ideal voltage source will charge an ideal capacitor'), stem_md = 'An ideal voltage source will charge an ideal capacitor
 ', solution_md = '**Idea used:** an ideal voltage source has zero internal resistance, and an ideal capacitor has no resistance either, so the charging time constant $RC$ is zero (see *The capacitor → The capacitor voltage cannot jump* and *Independent sources → The ideal voltage source*).
@@ -5239,17 +5239,17 @@ So the capacitor charges **at once**. Options (A) and (B) need resistance in the
 
 So the capacitor charges **at once**. Options (A) and (B) need resistance in the loop.
 
-**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. Both are marked correct here. (APSC gave no answer key for this paper.)
+**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. APSC''s provisional answer key gives **(D)**, so mark (D) in the exam.
 
-**Answer: (C) / (D) charged at once.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (D) instantaneously.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'in infinite time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'exponentially', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'immediately', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'immediately', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'instantaneously', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -5946,7 +5946,7 @@ Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act
 **Asked before:** the same question (same coil, same rate of rise) was asked in UPSC ESE Electronics & Telecom 2019, with slightly different options.
 
 **Answer: (C) 175 V.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-46', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and...'), stem_md = 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and increasing at a rate 5 A/sec is
 ', solution_md = '**Idea used:** a real coil: $v = Ri + L\,\dfrac{di}{dt}$ (see *The inductor → A real coil*).
@@ -5962,7 +5962,7 @@ Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act
 **Asked before:** the same question (same coil, same rate of rise) was asked in UPSC ESE Electronics & Telecom 2019, with slightly different options.
 
 **Answer: (C) 175 V.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '46', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
@@ -6000,7 +6000,7 @@ The power grows with time because the current grows while the voltage stays cons
 **Without a calculator:** Slope $= 10$ A in 2 ms $= 5000$ A/s. $v = 3\ \text{mH} \times 5000 = 15$ V. Then $15 \times 5000 = 75000$. All options have the form $k\,t$, so only the number matters.
 
 **Answer: (B) 75000 t.**
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-83', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is'), stem_md = 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is
 
@@ -6016,7 +6016,7 @@ The power grows with time because the current grows while the voltage stays cons
 **Without a calculator:** Slope $= 10$ A in 2 ms $= 5000$ A/s. $v = 3\ \text{mH} \times 5000 = 15$ V. Then $15 \times 5000 = 75000$. All options have the form $k\,t$, so only the number matters.
 
 **Answer: (B) 75000 t.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
@@ -6867,7 +6867,7 @@ This question was repeated word for word in **APGCL 2023 (Q8)**.
 **Without a calculator:** $10 + 5 \times 2 = 20$ V.
 
 **Answer: (D) 20.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2016-s2-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2016-s2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V{out}$) across the current source, in volts, is'), stem_md = 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V_{out}$) across the current source, in volts, is
 
@@ -6886,7 +6886,7 @@ This question was repeated word for word in **APGCL 2023 (Q8)**.
 **Without a calculator:** $10 + 5 \times 2 = 20$ V.
 
 **Answer: (D) 20.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2016-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2016-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '8', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7606,7 +7606,7 @@ The analysis found the same stem in GATE EE 1998 (2 marks); we could not see tha
 **Without a calculator:** $6 - 2 = 4$.
 
 **Answer: (B) 4 H.**
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-43', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The effective value of the inductances across $ab$ of the following circuit is'), stem_md = 'The effective value of the inductances across $ab$ of the following circuit is
 
@@ -7625,7 +7625,7 @@ The analysis found the same stem in GATE EE 1998 (2 marks); we could not see tha
 **Without a calculator:** $6 - 2 = 4$.
 
 **Answer: (B) 4 H.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '43', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
@@ -7662,7 +7662,7 @@ Traps: the sum $49 + 64 = 113$ (B), the difference $64 - 49 = 15$ (C) and the pr
 **Without a calculator:** take the roots one by one: $\sqrt{49} = 7$, $\sqrt{64} = 8$, so $7\times8 = 56$.
 
 **Answer: (A) 56 mH.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-84', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L1 = 49$ mH and $L2 = 64$ mH is'), stem_md = 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L_1 = 49$ mH and $L_2 = 64$ mH is
 ', solution_md = '**Idea used:** $M = k\sqrt{L_1L_2}$ with $0 \le k \le 1$ — see *Mutual inductance → How strong is the coupling?*.
@@ -7675,7 +7675,7 @@ Traps: the sum $49 + 64 = 113$ (B), the difference $64 - 49 = 15$ (C) and the pr
 **Without a calculator:** take the roots one by one: $\sqrt{49} = 7$, $\sqrt{64} = 8$, so $7\times8 = 56$.
 
 **Answer: (A) 56 mH.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
@@ -11716,7 +11716,7 @@ Step 2 (KVL from the node to the source): the 2 A flows from P to the node throu
 **Without a calculator:** $3\times6 = 18$, $2\times6 = 12$, $18 + 12 = 30$.
 
 **Answer: (C) 30 V.**
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-32', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2004-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In Fig., the value of the source voltage is'), stem_md = 'In Fig., the value of the source voltage is
 
@@ -11734,7 +11734,7 @@ Step 2 (KVL from the node to the source): the 2 A flows from P to the node throu
 **Without a calculator:** $3\times6 = 18$, $2\times6 = 12$, $18 + 12 = 30$.
 
 **Answer: (C) 30 V.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '32', qid, 2, TRUE, 'https://questions.examside.com/past-years/year-wise/gate/gate-ee/gate-ee-2004/NqnTOSxoQQqFkBRQ') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '4', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11779,7 +11779,7 @@ The minus sign means 4.4 A actually flows **down** into the 8 V source''s + term
 **Without a calculator:** $(8-5)/5 = 0.6$; $0.6 - 5 = -4.4$.
 
 **Answer: (C) −4.4 A.**
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-42', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the current $I$ shown in the figure below is'), stem_md = 'The value of the current $I$ shown in the figure below is
 
@@ -11799,7 +11799,7 @@ The minus sign means 4.4 A actually flows **down** into the 8 V source''s + term
 **Without a calculator:** $(8-5)/5 = 0.6$; $0.6 - 5 = -4.4$.
 
 **Answer: (C) −4.4 A.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '42', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
@@ -12137,7 +12137,7 @@ $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
 All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resistor keeps them equal: the share stays $V/n$. Only the current doubles (from $V/nR$ to $2V/nR$).
 
 **Answer: (C) $V/n$.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-78', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the...'), stem_md = 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the values of all resistors are halved, then the voltage across each resistor will be
 ', solution_md = '**Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* (Example 2) and *Series and parallel → Series connection*.
@@ -12145,7 +12145,7 @@ All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resisto
 All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resistor keeps them equal: the share stays $V/n$. Only the current doubles (from $V/nR$ to $2V/nR$).
 
 **Answer: (C) $V/n$.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('78');
@@ -12831,7 +12831,7 @@ Four equal arms: balanced, so the middle resistor carries no current and can be 
 $R_{AB} = (10 + 10) \parallel (10 + 10) = 20 \parallel 20 = 10$ Ω.
 
 **Answer: (C) 10 Ω.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-37', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is'), stem_md = 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is
 
@@ -12843,7 +12843,7 @@ Four equal arms: balanced, so the middle resistor carries no current and can be 
 $R_{AB} = (10 + 10) \parallel (10 + 10) = 20 \parallel 20 = 10$ Ω.
 
 **Answer: (C) 10 Ω.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '37', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
@@ -15125,7 +15125,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** N − 1 is the number of twigs (and of independent node equations).
 
 **Also remember:** mesh equations = L; node equations = N − 1.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-9', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by'), stem_md = 'The graph of an electric network has N nodes and B branches. The number of links L, with respect to the choice of a tree, is given by
 ', solution_md = '**Idea:** A tree touches all N nodes with N − 1 branches (twigs); the rest are links.
@@ -15135,7 +15135,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** N − 1 is the number of twigs (and of independent node equations).
 
 **Also remember:** mesh equations = L; node equations = N − 1.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15388,7 +15388,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The conjugate needs a reactive load, which is not allowed here.
 
 **Also remember:** efficiency at maximum power (DC) is 50 %.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A non-ideal voltage source $Vs$ has an internal impedance of $Zs$. If a purely resistive load is to be chosen that maximizes the power transferred to the...'), stem_md = 'A non-ideal voltage source $V_s$ has an internal impedance of $Z_s$. If a purely resistive load is to be chosen that maximizes the power transferred to the load, its value must be
 ', solution_md = '**Idea:** With only $R_L$ free, set $dP/dR_L = 0$.
@@ -15398,7 +15398,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The conjugate needs a reactive load, which is not allowed here.
 
 **Also remember:** efficiency at maximum power (DC) is 50 %.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '87', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15658,7 +15658,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Also remember:** if the currents opposed, the power would be $(2-1)^2\times2 = 2$ W.
 
 *Note:* in the paper a figure fixes the directions; the expected answer (18 W) is for currents in the same direction, as stated here.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-79', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A d.c. circuit has a voltage source V, a current source I and several resistors. A particular resistor R dissipates a power of 2 W when V alone is active....'), stem_md = 'A d.c. circuit has a voltage source V, a current source I and several resistors. A particular resistor R dissipates a power of 2 W when V alone is active. The same resistor dissipates a power of 8 W when I alone is active. Both sources drive current through R in the same direction. The power dissipated by R when both the sources are active will be
 ', solution_md = '**Idea:** Superposition applies to **currents**, not powers.
@@ -15670,7 +15670,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Also remember:** if the currents opposed, the power would be $(2-1)^2\times2 = 2$ W.
 
 *Note:* in the paper a figure fixes the directions; the expected answer (18 W) is for currents in the same direction, as stated here.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '79', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('79');
@@ -15702,7 +15702,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The source also feeds its own internal resistance.
 
 **Also remember:** that is why power systems never run at maximum power transfer.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-44', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Under the condition of maximum power transfer, a voltage source is delivering a power of 30 W to the load. The power generated by the source is'), stem_md = 'Under the condition of maximum power transfer, a voltage source is delivering a power of 30 W to the load. The power generated by the source is
 ', solution_md = '**Idea:** At maximum power transfer $R_L = R_{Th}$, so the same power is lost inside.
@@ -15712,7 +15712,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The source also feeds its own internal resistance.
 
 **Also remember:** that is why power systems never run at maximum power transfer.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '44', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
@@ -15833,7 +15833,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** With one source there is nothing to superpose.
 
 **Also remember:** turn off voltage sources by shorting, current sources by opening; keep dependent sources.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The superposition theorem is used when the circuit contains'), stem_md = 'The superposition theorem is used when the circuit contains
 ', solution_md = '**Idea:** Superposition takes one source at a time.
@@ -15843,7 +15843,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** With one source there is nothing to superpose.
 
 **Also remember:** turn off voltage sources by shorting, current sources by opening; keep dependent sources.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
@@ -16299,7 +16299,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Adding impedances instead of currents.
 
 **Also remember:** multiply by the conjugate to divide complex numbers.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-39', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A,...'), stem_md = 'A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A, then the total impedance of the circuit is
 ', solution_md = '**Idea:** $Z = V/I_{total}$.
@@ -16309,7 +16309,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Adding impedances instead of currents.
 
 **Also remember:** multiply by the conjugate to divide complex numbers.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '39', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
@@ -16510,7 +16510,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
 
 **Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-43', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is'), stem_md = 'An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is
 ', solution_md = '**Idea:** $S = \sqrt{P^2 + Q^2}$ and $S = VI$.
@@ -16520,7 +16520,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
 
 **Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
@@ -16808,7 +16808,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Using $|Z| = 5$ Ω (62.5 W) or the peak current (100 W).
 
 **Also remember:** the phase 100 of the current does not matter.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is'), stem_md = 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is
 ', solution_md = '**Idea:** Only the resistance absorbs average power: $P = I_{rms}^2R$.
@@ -16818,7 +16818,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Using $|Z| = 5$ Ω (62.5 W) or the peak current (100 W).
 
 **Also remember:** the phase 100 of the current does not matter.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '7', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16851,7 +16851,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Forgetting the ½ (688 W).
 
 **Also remember:** reactive power $= 600\sin55^\circ = 491$ VAR (lagging).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-86', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase circuit, $v(t) = 120\sin(314t + 45^\circ)$ V and $i(t) = 10\sin(314t - 10^\circ)$ A. The average power absorbed by the circuit is'), stem_md = 'In a single-phase circuit, $v(t) = 120\sin(314t + 45^\circ)$ V and $i(t) = 10\sin(314t - 10^\circ)$ A. The average power absorbed by the circuit is
 ', solution_md = '**Idea:** $P = \dfrac{V_mI_m}{2}\cos\phi$.
@@ -16861,7 +16861,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Forgetting the ½ (688 W).
 
 **Also remember:** reactive power $= 600\sin55^\circ = 491$ VAR (lagging).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '86', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
@@ -16893,7 +16893,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The 230 V is not needed.
 
 **Also remember:** P = Q ↔ 45°.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-38', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A circuit delivers energy at the rate of 30 W and 30 VAR (lag) at 230 V, 50 Hz. The power factor of the circuit is'), stem_md = 'A circuit delivers energy at the rate of 30 W and 30 VAR (lag) at 230 V, 50 Hz. The power factor of the circuit is
 ', solution_md = '**Idea:** $\cos\phi = \dfrac{P}{\sqrt{P^2 + Q^2}}$.
@@ -16903,7 +16903,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** The 230 V is not needed.
 
 **Also remember:** P = Q ↔ 45°.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '38', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
@@ -16969,7 +16969,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at...', 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+    VALUES (subj, tid, 'NUMERICAL', 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8...', 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8 lagging p.f. The complex power delivered by the source is
 ', '**Idea:** Add P''s and Q''s separately (leading Q negative).
 
 **Steps:** Load 1: 10 kW, $Q = -10\tan36.87^\circ = -7.5$ kVAR. Load 2: $8 + j6$. Total **18 − j1.5 kVA** (net leading).
@@ -16977,9 +16977,9 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Treating 10 kW and 10 kVA alike.
 
 **Also remember:** apparent powers do not add arithmetically.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-85', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at...'), stem_md = 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8...'), stem_md = 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8 lagging p.f. The complex power delivered by the source is
 ', solution_md = '**Idea:** Add P''s and Q''s separately (leading Q negative).
 
 **Steps:** Load 1: 10 kW, $Q = -10\tan36.87^\circ = -7.5$ kVAR. Load 2: $8 + j6$. Total **18 − j1.5 kVA** (net leading).
@@ -16987,15 +16987,15 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Treating 10 kW and 10 kVA alike.
 
 **Also remember:** apparent powers do not add arithmetically.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '85', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '18 − j1.5 kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '18 + j1.5 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 + j0 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '18 − j13.5 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(18 + j1.5) kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(18 − j1.5) kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(20 + j1.5) kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(20 − j1.5) kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
@@ -17103,7 +17103,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
 
 **Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-41', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point...'), stem_md = 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
 ', solution_md = '**Idea:** Z-parameters are open-circuit parameters.
@@ -17113,7 +17113,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
 
 **Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '41', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
@@ -17187,7 +17187,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Using 400 V across each phase (40 A, the delta case).
 
 **Also remember:** in delta, $I_L = \sqrt3I_{ph}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-45', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A balanced star-connected load of $10\angle36.87^\circ$ Ω per phase is connected to a balanced 3-phase, 400 V supply. The line current of the load is'), stem_md = 'A balanced star-connected load of $10\angle36.87^\circ$ Ω per phase is connected to a balanced 3-phase, 400 V supply. The line current of the load is
 ', solution_md = '**Idea:** Star: phase voltage $= V_L/\sqrt3$, line current = phase current.
@@ -17197,7 +17197,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Trap:** Using 400 V across each phase (40 A, the delta case).
 
 **Also remember:** in delta, $I_L = \sqrt3I_{ph}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
@@ -17273,7 +17273,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Also remember:** equal readings → upf; one zero → 0.5 pf; one negative → pf < 0.5.
 
 **Asked before (APSC):** Forest Ranger 2025 Q18 (one wattmeter reads half the other)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-58', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is'), stem_md = 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is
 ', solution_md = '**Idea:** $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
@@ -17285,7 +17285,7 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 **Also remember:** equal readings → upf; one zero → 0.5 pf; one negative → pf < 0.5.
 
 **Asked before (APSC):** Forest Ranger 2025 Q18 (one wattmeter reads half the other)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');

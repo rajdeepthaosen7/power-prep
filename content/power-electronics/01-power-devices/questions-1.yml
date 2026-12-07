@@ -104,7 +104,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which among the following is an example for a voltage bidirectional two-quadrant switch?
   options:
@@ -184,7 +184,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching frequency of 200 kHz. Which power device is best suited for this purpose?
   options:
@@ -199,6 +199,7 @@
 
     **Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
 
+    **APSC key:** APGCL 2023 Q76 printed the options as IGBT, MOSFET, SCR, BJT; APSC's provisional key (B) MOSFET is the same answer.
 - key: gate-2024-27
   topic: pe1-intro-devices
   sources: [{code: GATE-2024, q: "27", marks: 1}]
@@ -224,7 +225,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which is the power semiconductor device having highest switching speed?
   options:

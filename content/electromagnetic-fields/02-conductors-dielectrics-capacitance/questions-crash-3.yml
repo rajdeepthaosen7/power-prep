@@ -201,23 +201,23 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
   options:
   - label: A
     md: 8.85 pJ
   - label: B
-    md: 44.25 nJ
-    correct: true
+    md: 440 pJ
   - label: C
-    md: 88.5 nJ
+    md: 22.1 nJ
   - label: D
-    md: 4.425 µJ
+    md: 44.3 nJ
+    correct: true
   solution: |
     **Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
 
-    **Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ**.
+    **Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ ≈ 44.3 nJ (D)**.
 
     **Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
 

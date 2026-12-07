@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H constant of the two units on a 100 MVA base is
   options:
@@ -103,7 +103,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     For which one of the following types of motors is the equal area criterion for stability applicable?
   options:
@@ -136,7 +136,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The transient stability of the power system can be effectively improved by
   options:

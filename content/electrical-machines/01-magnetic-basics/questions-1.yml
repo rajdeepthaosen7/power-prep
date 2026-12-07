@@ -92,7 +92,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400. Also, the length of the magnetic circuit is 70 cm and the cross-sectional area of the core is 5 cm².
   options:

@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following parts of the Sun is visible to humans?
   options:
@@ -37,7 +37,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which is the first city in India to have 100 percent drink-from-tap water supply?
   options:
@@ -62,7 +62,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In which country does the Indian Government organise an annual flagship cultural festival called SARANG?
   options:
@@ -87,7 +87,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Name the rescue operation launched by the Indian Government to evacuate its stranded citizens from conflict-ridden Sudan.
   options:
@@ -114,7 +114,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
   options:
@@ -139,7 +139,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Sustainable Development Goals (SDGs) came into existence when the 193 member nations of the UN adopted a series of goals to be achieved by 2030. How many goals and targets were earmarked?
   options:
@@ -164,7 +164,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the folk theatres with their states: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar — 1. Tamil Nadu, 2. Maharashtra, 3. West Bengal, 4. Kerala, 5. Goa and Konkan region, 6. Assam
   options:
@@ -189,7 +189,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Who amongst the following did not win the Nobel Prize for literature?
   options:
@@ -216,7 +216,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Indian Constitution was adopted on 26th November, 1949 and came into force on 26th January, 1950. How many articles and schedules constituted the original Constitution?
   options:
@@ -243,7 +243,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which famous theoretical physicist, known as the father of the atomic bomb, sought solace in the philosophy of the Bhagavad Gita after Hiroshima and Nagasaki?
   options:
@@ -268,7 +268,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
   options:
@@ -295,7 +295,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following is an mRNA vaccine used against COVID-19 infection?
   options:
@@ -312,17 +312,17 @@
     **Idea:** **Moderna** (and Pfizer-BioNTech) are mRNA vaccines.
 
     **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
-- key: apgcl-gs-2023-88
+- key: apgcl-gs-2023-87
   topic: gs-st-days-awards
   sources:
   - code: APGCLGS-2023
-    q: '88'
+    q: '87'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
   options:
@@ -337,17 +337,17 @@
     md: Both (i) and (ii) are false
   solution: |
     **Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
-- key: apgcl-gs-2023-90
+- key: apgcl-gs-2023-89
   topic: gs-st-days-awards
   sources:
   - code: APGCLGS-2023
-    q: '90'
+    q: '89'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following movies was India's official entry to the Academy Awards, 2023?
   options:
@@ -362,17 +362,17 @@
     md: Sardar Udham
   solution: |
     **Idea:** **Chhello Show** (Gujarati) was India's official entry; RRR's 'Naatu Naatu' and *The Elephant Whisperers* won Oscars in other categories.
-- key: apgcl-gs-2023-91
+- key: apgcl-gs-2023-90
   topic: gs-st-days-awards
   sources:
   - code: APGCLGS-2023
-    q: '91'
+    q: '90'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
   options:
@@ -397,7 +397,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     What does GPT stand for in ChatGPT?
   options:
@@ -422,7 +422,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
   options:
@@ -449,7 +449,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
   options:
@@ -476,7 +476,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the days to their dates: a. International Women's Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
   options:
@@ -501,7 +501,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following statements are true? (i) Children's Day in India is celebrated on November 14. (ii) World Children's Day takes place on November 20. (iii) November 14 marks the birthday of Pandit Jawaharlal Nehru. (iv) November 20 marks the adoption of the Declaration of the Rights of the Child by the UN in 1959.
   options:
@@ -528,7 +528,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following statements is false regarding Vijay Diwas?
   options:

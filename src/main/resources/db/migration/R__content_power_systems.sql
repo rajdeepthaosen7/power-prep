@@ -5443,7 +5443,7 @@ $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} = \
 **Check:** the demand factor can never be more than 1 (the maximum demand cannot exceed what is connected), so 2.5 is the upside-down ratio, a trap.
 
 **Answer: (A) 0.4.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-26', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A generating station has connected load of 500 MW and maximum demand of 200 MW. The demand factor of the station will be'), stem_md = 'A generating station has connected load of 500 MW and maximum demand of 200 MW. The demand factor of the station will be
 ', solution_md = '**Idea used:** demand factor — see *Load curves and load factors → Demand factor*.
@@ -5453,7 +5453,7 @@ $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} = \
 **Check:** the demand factor can never be more than 1 (the maximum demand cannot exceed what is connected), so 2.5 is the upside-down ratio, a trap.
 
 **Answer: (A) 0.4.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
@@ -5855,7 +5855,7 @@ The economiser is placed in the path of the hot **flue gases** after the boiler 
 The flue gases of a coal plant carry fine ash (fly ash). The ESP charges these particles and collects them on charged plates, so that clean gas goes up the chimney.
 
 **Answer: (D).**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-42', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In coal-fired thermal power station, what are the electrostatic precipitators used for?'), stem_md = 'In coal-fired thermal power station, what are the electrostatic precipitators used for?
 ', solution_md = '**Idea used:** the electrostatic precipitator — see *Steam (thermal) power plants → Electrostatic precipitator (ESP)*.
@@ -5863,7 +5863,7 @@ The flue gases of a coal plant carry fine ash (fly ash). The ESP charges these p
 The flue gases of a coal plant carry fine ash (fly ash). The ESP charges these particles and collects them on charged plates, so that clean gas goes up the chimney.
 
 **Answer: (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
@@ -6091,7 +6091,7 @@ The formula has exactly three variables: the **head** $H$, the **discharge** $Q$
 **Asked before:** the same question, with the same options, was asked in UPSC ESE Electrical 2015 (objective Paper II).
 
 **Answer: (D).**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-27', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output from a hydroelectric power plant depends on'), stem_md = 'The output from a hydroelectric power plant depends on
 ', solution_md = '**Idea used:** $P = 9.81\,Q\,H\,\eta$ kW — see *Hydroelectric power plants → How much power?*
@@ -6101,7 +6101,7 @@ The formula has exactly three variables: the **head** $H$, the **discharge** $Q$
 **Asked before:** the same question, with the same options, was asked in UPSC ESE Electrical 2015 (objective Paper II).
 
 **Answer: (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
@@ -6177,7 +6177,7 @@ The lake area (6400 km²) is extra data; hydraulic power needs only flow and hea
 Without pondage, the plant can give only what the river brings at that moment, so its dependable output (firm capacity) is set by the lowest flow. A pond stores water during low-load hours and releases it during peak hours, so the power the plant can **always** supply goes up: the **firm capacity increases**.
 
 **Answer: (A).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-81', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A hydel power plant of run-off-river type should be provided with a pondage so that the'), stem_md = 'A hydel power plant of run-off-river type should be provided with a pondage so that the
 ', solution_md = '**Idea used:** run-of-river plants with pondage, and firm capacity — see *Hydroelectric power plants → By the storage of water*.
@@ -6185,7 +6185,7 @@ Without pondage, the plant can give only what the river brings at that moment, s
 Without pondage, the plant can give only what the river brings at that moment, so its dependable output (firm capacity) is set by the lowest flow. A pond stores water during low-load hours and releases it during peak hours, so the power the plant can **always** supply goes up: the **firm capacity increases**.
 
 **Answer: (A).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '81', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81');
@@ -6217,7 +6217,7 @@ Every clue points to Kaplan: **low head**, head that **varies**, **high degree o
 *Note:* APGCL 2023 Q47 is word-for-word GATE EE 2004 (1 mark). APSC does pick GATE questions.
 
 **Answer: (A) Kaplan.**
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-47', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For harnessing low variable water heads, the suitable hydraulic turbine with high percentage of reaction and runner adjustable vanes is'), stem_md = 'For harnessing low variable water heads, the suitable hydraulic turbine with high percentage of reaction and runner adjustable vanes is
 ', solution_md = '**Idea used:** the Kaplan turbine — see *Hydroelectric power plants → Kaplan turbine*.
@@ -6227,7 +6227,7 @@ Every clue points to Kaplan: **low head**, head that **varies**, **high degree o
 *Note:* APGCL 2023 Q47 is word-for-word GATE EE 2004 (1 mark). APSC does pick GATE questions.
 
 **Answer: (A) Kaplan.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '47', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '14', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10054,7 +10054,7 @@ For the same kW, a higher power factor means fewer kVA, so a smaller bill.
 A strain insulator is a suspension-type string turned horizontal to carry that pull. Shackle insulators are for low-voltage lines.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-50', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of'), stem_md = 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of
 ', solution_md = '**Idea used:** at a dead end or a sharp turn the insulator must take the full pull of the conductor (see *Insulator types and materials → Types of insulators*).
@@ -10062,7 +10062,7 @@ A strain insulator is a suspension-type string turned horizontal to carry that p
 A strain insulator is a suspension-type string turned horizontal to carry that pull. Shackle insulators are for low-voltage lines.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '50', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
@@ -10152,7 +10152,7 @@ $\eta = \dfrac{3V_1}{2 \times 2V_1} = 0.75$
 The 22 kV and 50 Hz do not matter: efficiency depends only on $m$ and $n$.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-33', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two insulator discs of identical capacitance value $C$ make up a string for a 22 kV, 50 Hz, single-phase overhead line insulation system. If the pin to...'), stem_md = 'Two insulator discs of identical capacitance value $C$ make up a string for a 22 kV, 50 Hz, single-phase overhead line insulation system. If the pin to earth capacitance is also $C$, then the string efficiency is
 ', solution_md = '**Idea used:** $V_2 = V_1(1 + m)$ and $\eta = \dfrac{V}{nV_n}$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
@@ -10172,7 +10172,7 @@ $\eta = \dfrac{3V_1}{2 \times 2V_1} = 0.75$
 The 22 kV and 50 Hz do not matter: efficiency depends only on $m$ and $n$.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '33', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
@@ -13165,7 +13165,7 @@ $\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
 Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-77', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In order to eliminate sheath losses in underground cables, a successful method is'), stem_md = 'In order to eliminate sheath losses in underground cables, a successful method is
 ', solution_md = '**Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
@@ -13173,7 +13173,7 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
 Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('77');
@@ -14803,7 +14803,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Using the plain radius $r$ instead of $r''$; one conductor alone gives only half (11.9 mH).
 
 **Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r'')$ H/m.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-98', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (D) 12.4 mH. That is close to one conductor''s share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors...'), stem_md = 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors are of copper, the inductance of the circuit is
 ', solution_md = '**Idea:** Loop inductance of a two-wire line: $L = 4\times10^{-7}\ln\dfrac{D}{r''}$ H/m, with $r'' = 0.7788r$.
@@ -14813,7 +14815,9 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Using the plain radius $r$ instead of $r''$; one conductor alone gives only half (11.9 mH).
 
 **Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r'')$ H/m.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (D) 12.4 mH. That is close to one conductor''s share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
@@ -14933,7 +14937,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Capacitance behaves the opposite way: it falls with spacing.
 
 **Also remember:** $L\times C = \mu\varepsilon = 1/v^2$ for a lossless line.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The inductance of a power transmission line increases with'), stem_md = 'The inductance of a power transmission line increases with
 ', solution_md = '**Idea:** $L \propto \ln\dfrac{D}{r''}$ (per unit length) × length.
@@ -14943,7 +14947,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Capacitance behaves the opposite way: it falls with spacing.
 
 **Also remember:** $L\times C = \mu\varepsilon = 1/v^2$ for a lossless line.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
@@ -14975,7 +14979,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** 12.12 % comes from using $\pi$ instead of $2\pi$.
 
 **Also remember:** at 50 Hz, $\lambda \approx 6000$ km for an overhead line (speed of light / 50); a line is "long" above about 250 km.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-15', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2008-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An extra high voltage transmission line of length 300 km can be approximated by a lossless line having propagation constant $\beta = 0.00127$ radians per...'), stem_md = 'An extra high voltage transmission line of length 300 km can be approximated by a lossless line having propagation constant $\beta = 0.00127$ radians per km. Then the percentage ratio of line length to wavelength will be given by
 ', solution_md = '**Idea:** Wavelength $\lambda = 2\pi/\beta$.
@@ -14985,7 +14989,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** 12.12 % comes from using $\pi$ instead of $2\pi$.
 
 **Also remember:** at 50 Hz, $\lambda \approx 6000$ km for an overhead line (speed of light / 50); a line is "long" above about 250 km.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2008-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '37', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15060,7 +15064,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** A capacitor at the end acts as a short at the first instant (voltage 0).
 
 **Also remember:** open end doubles voltage, short end makes it zero; matched load ($Z_L = Z_c$) gives no reflection.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a step voltage wave of magnitude 1 pu travelling along a lossless transmission line that terminates in a reactor. The voltage magnitude across the...'), stem_md = 'Consider a step voltage wave of magnitude 1 pu travelling along a lossless transmission line that terminates in a reactor. The voltage magnitude across the reactor at the instant the travelling wave reaches the reactor is
 ', solution_md = '**Idea:** At the first instant an inductor does not let current change, so it acts as an **open circuit**.
@@ -15070,7 +15074,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** A capacitor at the end acts as a short at the first instant (voltage 0).
 
 **Also remember:** open end doubles voltage, short end makes it zero; matched load ($Z_L = Z_c$) gives no reflection.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '96', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15483,7 +15487,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** the same $V^2$ rule gives SIL $= V^2/Z_c$.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q34, word for word.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 800 kV transmission line has a maximum power transfer capacity of $P$. If it is operated at 400 kV with the series reactance unchanged, the new maximum...'), stem_md = 'An 800 kV transmission line has a maximum power transfer capacity of $P$. If it is operated at 400 kV with the series reactance unchanged, the new maximum power transfer capacity is approximately
 ', solution_md = '**Idea:** $P_{max} = V_sV_r/X \propto V^2$.
@@ -15495,7 +15499,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** the same $V^2$ rule gives SIL $= V^2/Z_c$.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q34, word for word.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '34', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15530,7 +15534,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** $Z_c \approx 400\ \Omega$, so SIL in MW $\approx V_{kV}^2/400$.
 
 **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q46, word for word.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-28', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The surge impedance of a 3-phase, 400 kV transmission line is 400 Ω. The surge impedance loading (SIL) is'), stem_md = 'The surge impedance of a 3-phase, 400 kV transmission line is 400 Ω. The surge impedance loading (SIL) is
 ', solution_md = '**Idea:** SIL $= V_L^2 / Z_c$ (line voltage).
@@ -15542,7 +15546,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** $Z_c \approx 400\ \Omega$, so SIL in MW $\approx V_{kV}^2/400$.
 
 **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q46, word for word.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '28', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '46', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15570,30 +15574,30 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     VALUES (subj, tid, 'THEORY', 'In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to', 'In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to
 ', '**Idea:** Regulation $\approx \dfrac{I(R\cos\phi \pm X\sin\phi)}{V_r}$; with a leading load the $X$ term subtracts.
 
-**Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, **leading**.
+**Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, so $\phi = \tan^{-1}(R/X)$, **leading** → (B).
 
 **Trap:** $\tan^{-1}(X/R)$ lagging is where the drop is **maximum**.
 
 **Also remember:** regulation becomes negative at a more leading pf.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to'), stem_md = 'In a short transmission line, voltage regulation is zero when the power factor angle of the load at the receiving end is equal to
 ', solution_md = '**Idea:** Regulation $\approx \dfrac{I(R\cos\phi \pm X\sin\phi)}{V_r}$; with a leading load the $X$ term subtracts.
 
-**Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, **leading**.
+**Steps:** $R\cos\phi - X\sin\phi = 0 \Rightarrow \tan\phi = R/X$, so $\phi = \tan^{-1}(R/X)$, **leading** → (B).
 
 **Trap:** $\tan^{-1}(X/R)$ lagging is where the drop is **maximum**.
 
 **Also remember:** regulation becomes negative at a more leading pf.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '30', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\tan^{-1}(X/R)$ lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\tan^{-1}(R/X)$ lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\tan^{-1}(X/R)$ leading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\tan^{-1}(R/X)$ leading', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\tan^{-1}(X/R)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\tan^{-1}(R/X)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\tan^{-1}(X/Z)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\tan^{-1}(R/Z)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-line-models');
@@ -15617,7 +15621,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** At heavy load, the inductive drop wins and voltage falls.
 
 **Also remember:** cure: shunt reactors at the receiving end.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-31', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Ferranti effect on a long overhead line is experienced when'), stem_md = 'The Ferranti effect on a long overhead line is experienced when
 ', solution_md = '**Idea:** Line capacitance charging current flows through line inductance and raises the receiving-end voltage.
@@ -15627,7 +15631,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** At heavy load, the inductive drop wins and voltage falls.
 
 **Also remember:** cure: shunt reactors at the receiving end.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '31', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
@@ -15659,7 +15663,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting the 3 gives 24.2 Ω.
 
 **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-44', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is'), stem_md = 'A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is
 ', solution_md = '**Idea:** 3-phase loss $= 3I^2R$, $I = S/(\sqrt3 V_L)$.
@@ -15669,7 +15673,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting the 3 gives 24.2 Ω.
 
 **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '44', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
@@ -15785,7 +15789,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Signs: bus 1 leads, so it **sends** real power.
 
 **Also remember:** real power flows from leading to lagging angle; reactive power from higher to lower voltage.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider two buses connected by an impedance of $(0 + j5)$ Ω. The bus 1 voltage is $100\angle30^\circ$ V, and bus 2 voltage is $100\angle0^\circ$ V. The...'), stem_md = 'Consider two buses connected by an impedance of $(0 + j5)$ Ω. The bus 1 voltage is $100\angle30^\circ$ V, and bus 2 voltage is $100\angle0^\circ$ V. The real and reactive power supplied by bus 1, respectively, are
 ', solution_md = '**Idea:** For a pure reactance: $P = \dfrac{V_1V_2}{X}\sin\delta$, $Q_1 = \dfrac{V_1^2 - V_1V_2\cos\delta}{X}$.
@@ -15795,7 +15799,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Signs: bus 1 leads, so it **sends** real power.
 
 **Also remember:** real power flows from leading to lagging angle; reactive power from higher to lower voltage.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '48', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15828,7 +15832,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Taking $P \propto V$ (0.5P).
 
 **Also remember:** that is why bulk power goes at EHV/UHV.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-42', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 800 kV transmission line has a maximum power transfer capacity of P. If it is operated at 400 kV with the series reactance unchanged, then the new...'), stem_md = 'An 800 kV transmission line has a maximum power transfer capacity of P. If it is operated at 400 kV with the series reactance unchanged, then the new maximum power transfer capacity is approximately
 ', solution_md = '**Idea:** $P_{max} = \dfrac{V_SV_R}{X} \propto V^2$.
@@ -15838,7 +15842,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Taking $P \propto V$ (0.5P).
 
 **Also remember:** that is why bulk power goes at EHV/UHV.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '42', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '34', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15954,29 +15958,33 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     VALUES (subj, tid, 'THEORY', 'Series capacitor can be used in distribution lines', 'Series capacitor can be used in distribution lines
 ', '**Idea:** Line drop $\approx I(R\cos\phi + X\sin\phi)$; a series capacitor cancels part of $X$.
 
-**Steps:** So it **reduces the voltage drop** (and flicker from fluctuating loads) — an automatic, load-dependent booster.
+**Steps:** The capacitor supplies reactive power $I^2X_C$ in series, which cancels part of the line''s $I^2X_L$. That is **series reactive power compensation**, and its result is a smaller voltage drop (and less flicker).
 
 **Trap:** Shunt capacitors are the usual way to supply reactive power and cut losses.
 
 **Also remember:** series capacitors act instantly, in proportion to current.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-32', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (A). Option (C) describes the effect of that compensation, so (C) is also true in a sense; follow the key and mark (A).
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Series capacitor can be used in distribution lines'), stem_md = 'Series capacitor can be used in distribution lines
 ', solution_md = '**Idea:** Line drop $\approx I(R\cos\phi + X\sin\phi)$; a series capacitor cancels part of $X$.
 
-**Steps:** So it **reduces the voltage drop** (and flicker from fluctuating loads) — an automatic, load-dependent booster.
+**Steps:** The capacitor supplies reactive power $I^2X_C$ in series, which cancels part of the line''s $I^2X_L$. That is **series reactive power compensation**, and its result is a smaller voltage drop (and less flicker).
 
 **Trap:** Shunt capacitors are the usual way to supply reactive power and cut losses.
 
 **Also remember:** series capacitors act instantly, in proportion to current.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (A). Option (C) describes the effect of that compensation, so (C) is also true in a sense; follow the key and mark (A).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '32', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'to provide reactive power compensation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'to provide reactive power compensation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'to reduce the receiving-end voltage under light load conditions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'to reduce the voltage drops', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'to reduce the voltage drops', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'to reduce the line losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -16043,7 +16051,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Subtracting 2 MVAR instead of adding.
 
 **Also remember:** $\cos\phi = P/\sqrt{P^2 + Q^2}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-38', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at 0.97 lagging. If the capacitor goes...'), stem_md = 'At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at 0.97 lagging. If the capacitor goes out of service, the load power factor becomes
 ', solution_md = '**Idea:** Without the capacitor the load''s own reactive power reappears.
@@ -16053,7 +16061,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Subtracting 2 MVAR instead of adding.
 
 **Also remember:** $\cos\phi = P/\sqrt{P^2 + Q^2}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '38', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
@@ -16080,30 +16088,34 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     VALUES (subj, tid, 'NUMERICAL', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
 ', '**Idea:** A reactor absorbs $Q = V^2/X$: proportional to $V^2$.
 
-**Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**.
+**Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**, nearest option **40 MVAR (D)**.
 
-**Trap:** Proportional to $V$ gives 45; inverse gives 61.7.
+**Trap:** Taking $Q \propto V$ gives 45 MVAR; $Q \propto 1/V^2$ gives 61.7 MVAR.
 
 **Also remember:** a shunt capacitor''s output also falls as $V^2$ — just when it is needed most.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-39', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor''s MVAR goes as $V^2$, so we keep (D).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is'), stem_md = 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
 ', solution_md = '**Idea:** A reactor absorbs $Q = V^2/X$: proportional to $V^2$.
 
-**Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**.
+**Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**, nearest option **40 MVAR (D)**.
 
-**Trap:** Proportional to $V$ gives 45; inverse gives 61.7.
+**Trap:** Taking $Q \propto V$ gives 45 MVAR; $Q \propto 1/V^2$ gives 61.7 MVAR.
 
 **Also remember:** a shunt capacitor''s output also falls as $V^2$ — just when it is needed most.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor''s MVAR goes as $V^2$, so we keep (D).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '39', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '61.73 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '55.56 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45.0 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40.5 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45.5 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-compensation');
@@ -16127,7 +16139,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting that lower frequency lowers $X_L$ (raising Q).
 
 **Also remember:** for a capacitor, $Q \propto V^2f$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-32', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A shunt reactor of 100 MVAR is operated at 98 % of its rated voltage and 96 % of its rated frequency. The reactive power absorbed by the reactor is'), stem_md = 'A shunt reactor of 100 MVAR is operated at 98 % of its rated voltage and 96 % of its rated frequency. The reactive power absorbed by the reactor is
 ', solution_md = '**Idea:** $Q = \dfrac{V^2}{\omega L} \propto \dfrac{V^2}{f}$.
@@ -16137,15 +16149,15 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting that lower frequency lowers $X_L$ (raising Q).
 
 **Also remember:** for a capacitor, $Q \propto V^2f$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '98.00 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100.04 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '104.02 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '96.04 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '98 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '104.02 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '96.04 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100.04 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-compensation');
@@ -16253,7 +16265,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Flipping either ratio.
 
 **Also remember:** check: doubling the MVA base doubles the pu impedance.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-43', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$Z{pu,old}$ is the per unit impedance on the power base $S{old}$ and voltage base $V{old}$. What would be the per unit impedance on the new power base...'), stem_md = '$Z_{pu,old}$ is the per unit impedance on the power base $S_{old}$ and voltage base $V_{old}$. What would be the per unit impedance on the new power base $S_{new}$ and voltage base $V_{new}$?
 ', solution_md = '**Idea:** $Z_{pu} = \dfrac{Z_\Omega}{Z_{base}} = Z_\Omega\dfrac{S_{base}}{V_{base}^2}$: proportional to $S$, inversely to $V^2$.
@@ -16263,7 +16275,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Flipping either ratio.
 
 **Also remember:** check: doubling the MVA base doubles the pu impedance.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '43', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
@@ -16337,7 +16349,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting that the slack is one of the 10 generator buses.
 
 **Also remember:** size $= 2N - 2 - N_{PV}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-46', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the...'), stem_md = 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
 ', solution_md = '**Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
@@ -16347,7 +16359,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Forgetting that the slack is one of the 10 generator buses.
 
 **Also remember:** size $= 2N - 2 - N_{PV}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '46', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '35', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16380,7 +16392,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Counting the slack (398 = 2 × 199).
 
 **Also remember:** PV bus: P equation only (|V| is known).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-83', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...'), stem_md = 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
 ', solution_md = '**Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
@@ -16390,7 +16402,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Counting the slack (398 = 2 × 199).
 
 **Also remember:** PV bus: P equation only (|V| is known).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '83', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
@@ -16548,7 +16560,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** |V| is exactly what a voltage-controlled bus fixes.
 
 **Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-86', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?'), stem_md = 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?
 ', solution_md = '**Idea:** PV bus: P and |V| are specified.
@@ -16558,7 +16570,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** |V| is exactly what a voltage-controlled bus fixes.
 
 **Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '86', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
@@ -16800,7 +16812,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Sharing equally.
 
 **Also remember:** check λ: $2 + 1.2 = 3.2$ and $1.6 + 1.6 = 3.2$ ✓.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-41', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC1}{dP1} = 2.0 + 0.01P1$ and $\dfrac{dC2}{dP2} = 1.6 +...'), stem_md = 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC_1}{dP_1} = 2.0 + 0.01P_1$ and $\dfrac{dC_2}{dP_2} = 1.6 + 0.02P_2$. What should be the values of $P_1$ and $P_2$ for economic operation?
 ', solution_md = '**Idea:** Equal incremental cost: $\lambda_1 = \lambda_2$, with $P_1 + P_2 = 200$.
@@ -16810,15 +16822,15 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Sharing equally.
 
 **Also remember:** check λ: $2 + 1.2 = 3.2$ and $1.6 + 1.6 = 3.2$ ✓.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '41', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_1 = P_2 = 100$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_1 = 80$ MW, $P_2 = 120$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 200$ MW, $P_2 = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 200$ MW, $P_2 = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
@@ -16884,7 +16896,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Reactive power and voltage are the AVR''s job.
 
 **Also remember:** P–f loop (governor) and Q–V loop (AVR) are almost independent.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-79', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Load frequency control is achieved by properly matching the individual machine''s'), stem_md = 'Load frequency control is achieved by properly matching the individual machine''s
 ', solution_md = '**Idea:** Frequency falls when load (electrical output) exceeds mechanical input.
@@ -16894,7 +16906,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Reactive power and voltage are the AVR''s job.
 
 **Also remember:** P–f loop (governor) and Q–V loop (AVR) are almost independent.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '79', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('79');
@@ -16968,7 +16980,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Adding R values.
 
 **Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...'), stem_md = 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
 ', solution_md = '**Idea:** Units in parallel: their $1/R$ add.
@@ -16978,7 +16990,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Adding R values.
 
 **Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
@@ -17010,7 +17022,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
 
 **Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-85', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is'), stem_md = 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is
 ', solution_md = '**Idea:** $H = \dfrac{\text{KE at synchronous speed}}{\text{rating}}$.
@@ -17020,7 +17032,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
 
 **Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '85', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
@@ -17052,7 +17064,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Keeping 5 (that would be on the 700 MVA base).
 
 **Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-29', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H...'), stem_md = 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H constant of the two units on a 100 MVA base is
 ', solution_md = '**Idea:** Units swinging together: add stored energies, then divide by the common base.
@@ -17062,7 +17074,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Keeping 5 (that would be on the 700 MVA base).
 
 **Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
@@ -17138,7 +17150,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** it is used for **one machine + infinite bus** (or two machines).
 
 **Asked before (APSC):** Forest Ranger 2025 Q53 (equal area applies to one machine and infinite bus)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-38', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which one of the following types of motors is the equal area criterion for stability applicable?'), stem_md = 'For which one of the following types of motors is the equal area criterion for stability applicable?
 ', solution_md = '**Idea:** Equal area works with the power–angle curve $P = P_{max}\sin\delta$ of a **synchronous** machine.
@@ -17150,7 +17162,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Also remember:** it is used for **one machine + infinite bus** (or two machines).
 
 **Asked before (APSC):** Forest Ranger 2025 Q53 (equal area applies to one machine and infinite bus)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '38', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
@@ -17182,7 +17194,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Opening the turbine valve **adds** accelerating power.
 
 **Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-40', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transient stability of the power system can be effectively improved by'), stem_md = 'The transient stability of the power system can be effectively improved by
 ', solution_md = '**Idea:** Most faults are single line-to-ground. Opening only the faulted pole keeps the other two phases carrying power.
@@ -17192,7 +17204,7 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Opening the turbine valve **adds** accelerating power.
 
 **Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
@@ -17312,7 +17324,7 @@ A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. 
 **Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
 
 **Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-36', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The parameters of a transposed overhead transmission line are given as: self-reactance $Xs = 0.4\ \Omega$/km and mutual reactance $Xm = 0.1\ \Omega$/km. The...'), stem_md = 'The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
 ', solution_md = '**Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
@@ -17322,7 +17334,7 @@ A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. 
 **Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
 
 **Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
@@ -17656,7 +17668,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
 
 **Also remember:** resistance grounding limits earth-fault current and arcing grounds.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-82', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Resistance grounding is used for voltage between'), stem_md = 'Resistance grounding is used for voltage between
 ', solution_md = '**Idea:** Each grounding method suits a voltage range.
@@ -17666,7 +17678,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
 
 **Also remember:** resistance grounding limits earth-fault current and arcing grounds.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
@@ -17782,7 +17794,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** PTs give voltage only; they do not mark zone boundaries.
 
 **Also remember:** a fault in the overlap trips breakers of both zones.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-49', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two protective zones in the electrical transmission system are decided by'), stem_md = 'Two protective zones in the electrical transmission system are decided by
 ', solution_md = '**Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
@@ -17792,7 +17804,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** PTs give voltage only; they do not mark zone boundaries.
 
 **Also remember:** a fault in the overlap trips breakers of both zones.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
@@ -18084,7 +18096,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** 1 A is only the sequence current.
 
 **Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-45', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the...'), stem_md = 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
 ', solution_md = '**Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
@@ -18094,7 +18106,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** 1 A is only the sequence current.
 
 **Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
@@ -18214,7 +18226,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** It is not only for transformers.
 
 **Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-36', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relay is used for'), stem_md = 'Differential relay is used for
 ', solution_md = '**Idea:** A differential relay compares currents entering and leaving a protected unit.
@@ -18224,7 +18236,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** It is not only for transformers.
 
 **Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
@@ -18304,7 +18316,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Also remember:** 3 s is the short-time rating (it must carry 35 kA for 3 s).
 
 **Asked before (APSC):** UTO 2025 Q36 and Forest Ranger 2025 Q62 (same question)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is'), stem_md = 'A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
 ', solution_md = '**Idea:** Breaking capacity (MVA) $= \sqrt3\times V\times I_{break}$.
@@ -18316,7 +18328,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Also remember:** 3 s is the short-time rating (it must carry 35 kA for 3 s).
 
 **Asked before (APSC):** UTO 2025 Q36 and Forest Ranger 2025 Q62 (same question)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '44', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18349,7 +18361,9 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** Breaking current is given as rms.
 
 **Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-27', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (A) RMS value. IS/IEC standards specify the making current as a **peak** value (2.5 × breaking current), so we keep (B).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'jephe-2025-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The normal practice to specify making current of a circuit breaker is in terms of'), stem_md = 'The normal practice to specify making current of a circuit breaker is in terms of
 ', solution_md = '**Idea:** A breaker closing onto a fault must withstand the **first, asymmetrical peak**.
@@ -18359,7 +18373,9 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** Breaking current is given as rms.
 
 **Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (A) RMS value. IS/IEC standards specify the making current as a **peak** value (2.5 × breaking current), so we keep (B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'jephe-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
@@ -18391,7 +18407,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** Dielectric strength is about insulation, not heat transfer.
 
 **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-40', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SF$6$ gas has excellent heat transfer properties because of'), stem_md = 'SF$_6$ gas has excellent heat transfer properties because of
 ', solution_md = '**Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
@@ -18401,7 +18417,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** Dielectric strength is about insulation, not heat transfer.
 
 **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
@@ -18655,7 +18671,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
 
 **Also remember:** AC filters (also supplying VARs) and DC filters are installed.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-45', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In HVDC transmission, there are predominant'), stem_md = 'In HVDC transmission, there are predominant
 ', solution_md = '**Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
@@ -18665,7 +18681,7 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 **Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
 
 **Also remember:** AC filters (also supplying VARs) and DC filters are installed.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');

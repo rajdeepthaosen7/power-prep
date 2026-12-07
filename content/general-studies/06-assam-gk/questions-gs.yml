@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In which year was Assam separated from Bengal and made a Chief Commissioner's province?
   options:
@@ -27,17 +27,17 @@
     **Idea:** In **1874** Assam became a Chief Commissioner's province with Shillong as capital.
 
     **Also remember:** 1905: it joined 'Eastern Bengal and Assam' (Partition of Bengal).
-- key: aegcl-gs-2023-58
+- key: aegcl-gs-2023-59
   topic: gs-as-history
   sources:
   - code: AEGCLGS-2023
-    q: '58'
+    q: '59'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Who among the following from Assam participated in the Round Table Conference in London in 1930?
   options:
@@ -62,7 +62,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?
   options:
@@ -89,7 +89,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f. Pani-Dihing WLS — 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sibsagar, 6. Sonitpur
   options:
@@ -116,7 +116,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the writers with their novels: a. Homen Borgohain, b. Syed Abdul Malik, c. Debendranath Acharya, d. Chandra Prasad Saikia, e. Birendra Kumar Bhattacharya, f. Nirupama Borgohain — 1. Abhijatri, 2. Mrityunjay, 3. Maharathi, 4. Aghari Atmar Kahini, 5. Jangam, 6. Pita Putra
   options:
@@ -143,7 +143,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Kirtan Ghosha composed by Srimanta Sankardev is a collection of spiritual verses meant for community singing. Who was the first person to retrieve and print the Kirtan Ghosha from the original written on the bark of the Sanchi tree?
   options:
@@ -170,7 +170,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the poets with their sobriquets: a. Kamalakanta Bhattacharya, b. Parvati Prasad Baruah, c. Ratnakanta Borkakoti, d. Raghunath Choudhary, e. Rudra Baruah, f. Binanda Chandra Baruah — 1. Sewali Kavi, 2. Bihogi Kavi, 3. Luit Konwar, 4. Geeti Kavi, 5. Dhwani Kavi, 6. Agni Kavi
   options:
@@ -195,7 +195,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Who is the director of the movie 'Anunaad — The Resonance', awarded the best film on social issues at the 69th National Film Awards (for 2021)?
   options:
@@ -212,17 +212,17 @@
     **Idea:** **Reema Borah** directed *Anunaad*.
 
     **Also remember:** Rima Das made *Village Rockstars*.
-- key: apgcl-gs-2023-87
+- key: apgcl-gs-2023-86
   topic: gs-as-culture
   sources:
   - code: APGCLGS-2023
-    q: '87'
+    q: '86'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
   options:
@@ -237,17 +237,17 @@
     md: 4 1 2 3
   solution: |
     **Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
-- key: apgcl-gs-2023-89
+- key: apgcl-gs-2023-88
   topic: gs-as-culture
   sources:
   - code: APGCLGS-2023
-    q: '89'
+    q: '88'
     marks: 1
     primary: true
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv) Birendra Kumar Bhattacharya
   options:

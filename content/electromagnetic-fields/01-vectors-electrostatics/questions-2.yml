@@ -49,7 +49,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     According to Gauss' law of electrostatics
   options:
@@ -126,7 +126,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Maxwell's divergence equation for electric field is
   options:
@@ -292,7 +292,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the electric field intensity, $E$, at a distance $r$ $(0 < r < R)$ inside the sphere?
   options:
@@ -348,7 +348,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Electric field inside a hollow metallic charged sphere is
   options:
@@ -490,7 +490,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is
   options:

@@ -13,7 +13,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The pressure coil of a dynamometer type wattmeter is
   options:
@@ -146,7 +146,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load impedance angle in radians is
   options:
@@ -282,7 +282,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
   options:
@@ -418,7 +418,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is
   options:
@@ -480,7 +480,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The pressure coil of a wattmeter should be connected on the supply side of the current coil when
   options:
@@ -511,7 +511,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because
   options:
@@ -542,7 +542,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Creeping is the phenomenon that occurs in
   options:
@@ -573,7 +573,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
   options:
@@ -666,7 +666,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
   options:
@@ -675,10 +675,10 @@
   - label: B
     md: 230 rev/kWh
   - label: C
+    md: 240 rev/kWh
+  - label: D
     md: 250 rev/kWh
     correct: true
-  - label: D
-    md: 500 rev/kWh
   solution: |
     **Idea:** $K = \text{revs}/\text{kWh}$.
 

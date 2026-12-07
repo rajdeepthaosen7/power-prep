@@ -2739,7 +2739,7 @@ $s = -2 \pm j1$
 **Asked before:** ESE (E&T) 2014 Paper 2, with other numbers.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aegcl-2023-47', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unit feedback control system is $$GH(s) = \frac{5}{s(s + 4)}$$ The closed-loop poles are'), stem_md = 'The open-loop transfer function of a unit feedback control system is
 
@@ -2765,7 +2765,7 @@ $s = -2 \pm j1$
 **Asked before:** ESE (E&T) 2014 Paper 2, with other numbers.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '47', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
@@ -2799,7 +2799,7 @@ $s = -2 \pm j1$
 Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is "All of the above".
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-91', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is most appropriate?'), stem_md = 'Which of the following statements is most appropriate?
 ', solution_md = '**Idea used:** order, type and pole positions (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type* and *Where the poles lie*).
@@ -2811,7 +2811,7 @@ Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is
 Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is "All of the above".
 
 **Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '91', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('91');
@@ -3698,7 +3698,7 @@ $\dfrac{G}{1 - GH} + \dfrac{G}{1 - GH} = \dfrac{2G}{1 - GH}$
 **Asked before:** GATE EE 1992 (traced in our APSC 2023 analysis).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-51', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The overall transfer function of the system shown in the figure below is'), stem_md = 'The overall transfer function of the system shown in the figure below is
 
@@ -3718,7 +3718,7 @@ $\dfrac{G}{1 - GH} + \dfrac{G}{1 - GH} = \dfrac{2G}{1 - GH}$
 **Asked before:** GATE EE 1992 (traced in our APSC 2023 analysis).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '51', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
@@ -4369,7 +4369,7 @@ $0.1 \times 10\% = 1\%$
 **Asked before:** GATE EC 2015 (Set 1).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-46', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Negative feedback in a closed-loop control system does not'), stem_md = 'Negative feedback in a closed-loop control system does not
 ', solution_md = '**Idea used:** effects of negative feedback (see *Effects of feedback → What negative feedback buys*). It reduces gain (A), improves disturbance rejection (C), reduces sensitivity (D) and **increases** bandwidth. So it does **not** reduce bandwidth.
@@ -4377,7 +4377,7 @@ $0.1 \times 10\% = 1\%$
 **Asked before:** GATE EC 2015 (Set 1).
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '46', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
@@ -4497,13 +4497,13 @@ $T \approx 4.86$
 ', '**Idea used:** the analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). Resistance and the viscous damper are both the energy-wasting elements ($v = Ri$, $F = Bv$). The spring corresponds to $1/C$, inertia (mass) to $L$, and fluid capacity (a tank) to a capacitor.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-73', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electrical resistance is analogous to'), stem_md = 'The electrical resistance is analogous to
 ', solution_md = '**Idea used:** the analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). Resistance and the viscous damper are both the energy-wasting elements ($v = Ri$, $F = Bv$). The spring corresponds to $1/C$, inertia (mass) to $L$, and fluid capacity (a tank) to a capacitor.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '73', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
@@ -7008,7 +7008,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
 
 **Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-48', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The...'), stem_md = 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
 ', solution_md = '**Idea:** Overshoot only when $\zeta < 1$.
@@ -7018,7 +7018,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
 
 **Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '48', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
@@ -7176,7 +7176,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Forgetting $K > 0$.
 
 **Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-56', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is'), stem_md = 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
 ', solution_md = '**Idea:** Cubic $s^3 + a s^2 + b s + c$: stable iff all positive and $ab > c$.
@@ -7186,7 +7186,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Forgetting $K > 0$.
 
 **Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '56', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
@@ -7218,7 +7218,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $K = 36$ is marginal, not unstable in the usual sense.
 
 **Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-49', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for'), stem_md = 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
 ', solution_md = '**Idea:** Characteristic equation $s^3 + 6s^2 + 6s + K = 0$.
@@ -7228,7 +7228,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $K = 36$ is marginal, not unstable in the usual sense.
 
 **Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
@@ -7260,7 +7260,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** 8 is just the coefficient of $s$.
 
 **Also remember:** gain margin at $K$ = 48/K.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-53', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is'), stem_md = 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
 ', solution_md = '**Idea:** $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
@@ -7270,7 +7270,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** 8 is just the coefficient of $s$.
 
 **Also remember:** gain margin at $K$ = 48/K.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
@@ -7472,7 +7472,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
 
 **Asked before (APSC):** GATE 2008 (same question)
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-57', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when'), stem_md = 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
 ', solution_md = '**Idea:** Closed loop: $s^3 + as^2 + (2 + K)s + (1 + K) = 0$. Sustained oscillation: the $s^1$ row is zero and $\omega^2 = (2 + K)$ from the $s^3$ and $s^1$ coefficients.
@@ -7484,7 +7484,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
 
 **Asked before (APSC):** GATE 2008 (same question)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '57', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
@@ -7558,7 +7558,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
 
 **Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-50', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at'), stem_md = 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
 ', solution_md = '**Idea:** Crossing = marginal stability from Routh.
@@ -7568,7 +7568,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
 
 **Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
@@ -7600,7 +7600,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $-3$ (the midpoint) is right only for two simple poles.
 
 **Also remember:** a breakaway point must lie on a real-axis part of the locus.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-87', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is'), stem_md = 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
 ', solution_md = '**Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
@@ -7610,7 +7610,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $-3$ (the midpoint) is right only for two simple poles.
 
 **Also remember:** a breakaway point must lie on a real-axis part of the locus.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '87', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
@@ -7642,7 +7642,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $+\sqrt5$ is not on the locus.
 
 **Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-58', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at'), stem_md = 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
 ', solution_md = '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
@@ -7652,7 +7652,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** $+\sqrt5$ is not on the locus.
 
 **Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
@@ -7726,7 +7726,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** A pole gives phase **lag**, not lead.
 
 **Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-59', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of...'), stem_md = 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
 ', solution_md = '**Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
@@ -7736,15 +7736,15 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** A pole gives phase **lag**, not lead.
 
 **Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '59', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{\sqrt2}\cos t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\sqrt2}\sin t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}\sin\left(t + \dfrac{\pi}{4}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
@@ -7894,7 +7894,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Positive slopes come from zeros.
 
 **Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-96', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?'), stem_md = 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
 ', solution_md = '**Idea:** Each pole adds −20 dB/decade after its corner.
@@ -7904,7 +7904,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Positive slopes come from zeros.
 
 **Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '96', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
@@ -8314,7 +8314,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Reading only the numerator.
 
 **Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-53', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a'), stem_md = 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
 ', solution_md = '**Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
@@ -8324,7 +8324,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Reading only the numerator.
 
 **Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
@@ -8356,7 +8356,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
 
 **Also remember:** a lead network is a high-pass; a lag network is a low-pass.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-61', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer functions of two compensators are $C1 = \dfrac{10(s + 1)}{s + 10}$ and $C2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements...'), stem_md = 'The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
 ', solution_md = '**Idea:** Lead: zero closer to origin than the pole.
@@ -8366,7 +8366,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
 
 **Also remember:** a lead network is a high-pass; a lag network is a low-pass.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '61', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '93', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8483,7 +8483,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Derivative action does not change steady-state error (type unchanged).
 
 **Also remember:** D amplifies high-frequency noise.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-94', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A derivative controller in the system'), stem_md = 'A derivative controller in the system
 ', solution_md = '**Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
@@ -8493,7 +8493,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
 **Trap:** Derivative action does not change steady-state error (type unchanged).
 
 **Also remember:** D amplifies high-frequency noise.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');

@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
   options:
@@ -109,7 +109,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What will be the output voltage for a firing angle of 60°, assuming continuous conduction?
   options:
@@ -591,7 +591,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
   options:
@@ -622,7 +622,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
   options:
@@ -653,7 +653,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     In a 3-phase full converter, the output voltage during overlap is equal to
   options:
@@ -674,6 +674,8 @@
     **Trap:** It is not zero (that is single-phase overlap).
 
     **Also remember:** in a single-phase bridge the output is zero during overlap.
+
+    **Official key:** APSC's provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
 - key: aephe-2024-50
   topic: pe3-half-wave
   sources:

@@ -59,7 +59,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Boolean expression $Y = (A + B)(A + C)$ is equivalent to
   options:
@@ -92,7 +92,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as
   options:
@@ -121,7 +121,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as
   options:
@@ -329,6 +329,7 @@
 
     **Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
 
+    **APSC key:** APDCL 2023 Q12 printed the options in a different order; APSC's provisional key (B) is this same expression.
 - key: gate-2017_1-36
   topic: ad1-k-maps
   sources: [{code: GATE-2017_1, q: "36", marks: 2}]

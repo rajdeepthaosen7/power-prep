@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is
   options:
@@ -108,7 +108,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide while drawing rated current from the supply
   options:

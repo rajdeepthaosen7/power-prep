@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A balanced star-connected load of $10\angle36.87^\circ$ Ω per phase is connected to a balanced 3-phase, 400 V supply. The line current of the load is
   options:
@@ -103,7 +103,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is
   options:

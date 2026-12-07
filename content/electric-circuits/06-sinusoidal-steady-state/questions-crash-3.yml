@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A voltage $(3 + j4)$ V is applied across two impedances connected in parallel. If the currents through the impedances are $(1 + j1)$ A and $(0.2 - j0.6)$ A, then the total impedance of the circuit is
   options:
@@ -202,7 +202,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An a.c. source of 200 V r.m.s. supplies active power of 600 W and reactive power of 800 VAR. The r.m.s. current drawn from the source is
   options:

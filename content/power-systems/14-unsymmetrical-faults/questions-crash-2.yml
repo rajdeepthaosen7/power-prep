@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
   options:
@@ -268,7 +268,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Resistance grounding is used for voltage between
   options:

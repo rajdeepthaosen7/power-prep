@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which of the following expressions is not Maxwell's equation for time-varying fields?
   options:
@@ -43,7 +43,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
   options:

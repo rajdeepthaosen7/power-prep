@@ -13,7 +13,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A three-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
   options:
@@ -46,7 +46,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     The normal practice to specify making current of a circuit breaker is in terms of
   options:
@@ -67,6 +67,8 @@
     **Trap:** Breaking current is given as rms.
 
     **Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
+
+    **Official key:** APSC's provisional key gives (A) RMS value. IS/IEC standards specify the making current as a **peak** value (2.5 × breaking current), so we keep (B).
 - key: aegcl-2023-40
   topic: ps16-arc
   sources:
@@ -77,7 +79,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     SF$_6$ gas has excellent heat transfer properties because of
   options:

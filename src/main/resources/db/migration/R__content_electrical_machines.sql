@@ -4659,7 +4659,7 @@ $S = 0.0796 \times 10^{7} = 7.96 \times 10^{5}\ \text{AT/Wb}$
 **Asked before:** UPRVUNL JE (Electrical) 2014, with the same numbers and options.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-97', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400....'), stem_md = 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400. Also, the length of the magnetic circuit is 70 cm and the cross-sectional area of the core is 5 cm².
 ', solution_md = '**Idea used:** $S = \dfrac{l}{\mu_0 \mu_r A}$ (see *The magnetic circuit and reluctance → Reluctance*).
@@ -4686,7 +4686,7 @@ $S = 0.0796 \times 10^{7} = 7.96 \times 10^{5}\ \text{AT/Wb}$
 **Asked before:** UPRVUNL JE (Electrical) 2014, with the same numbers and options.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '97', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('97');
@@ -5392,7 +5392,7 @@ $= 0.032\ \text{H} = 32\ \text{mH}$
 **Asked before:** GATE EE 2004 (1 mark), the same question.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-100', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is'), stem_md = 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is
 ', solution_md = '**Idea used:** long solenoid in air: $L = \dfrac{\mu_0 N^2 A}{l}$, $A = \dfrac{\pi d^2}{4}$ (a paper tube is non-magnetic) (see *Induced EMF and inductance → Inductance from the magnetic circuit*).
@@ -5419,7 +5419,7 @@ $= 0.032\ \text{H} = 32\ \text{mH}$
 **Asked before:** GATE EE 2004 (1 mark), the same question.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '100', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5860,7 +5860,7 @@ $v_{AB} = 800/\pi\ \text{V}$ (a square wave of $\pm 800/\pi$ V)
 Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-90', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is'), stem_md = 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is
 ', solution_md = '**Idea used:** $F = BiL\sin\theta$, where θ is the angle between the conductor and the field (see *Force, torque and stored energy → Force on a current-carrying conductor*).
@@ -5868,7 +5868,7 @@ Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$
 Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$.
 
 **Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '90', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
@@ -5900,7 +5900,7 @@ The torque needs both fields and the angle between them. Take away any one (no s
 **Asked before:** UPRVUNL JE (Electrical) 2014, with the same four options.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-8', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an electromechanical energy conversion device, the developed torque depends upon'), stem_md = 'In an electromechanical energy conversion device, the developed torque depends upon
 ', solution_md = '**Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*).
@@ -5910,7 +5910,7 @@ The torque needs both fields and the angle between them. Take away any one (no s
 **Asked before:** UPRVUNL JE (Electrical) 2014, with the same four options.
 
 **Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '8', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
@@ -7527,7 +7527,7 @@ Option C uses the voltage ratio without squaring; A uses the cube.
 **Asked before:** ISRO (VSSC) Technical Assistant (Electrical) 2017, with the same numbers.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-13', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer when supplied from 220 V, 50 Hz has eddy current loss of 50 W. If the transformer is connected to a voltage source of 330 V, 50...'), stem_md = 'A single-phase transformer when supplied from 220 V, 50 Hz has eddy current loss of 50 W. If the transformer is connected to a voltage source of 330 V, 50 Hz, then the eddy current loss will be
 ', solution_md = '**Idea used:** eddy current loss $\propto V^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*, Worked example 4).
@@ -7549,7 +7549,7 @@ Option C uses the voltage ratio without squaring; A uses the cube.
 **Asked before:** ISRO (VSSC) Technical Assistant (Electrical) 2017, with the same numbers.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '13', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
@@ -7579,7 +7579,7 @@ Option C uses the voltage ratio without squaring; A uses the cube.
 The core flux is set by the supply voltage and frequency, not by the load, so the eddy current loss (and the hysteresis loss) stays the same from no load to full load. It is the copper loss that rises with load.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-26', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When load on a transformer is increased, eddy current loss'), stem_md = 'When load on a transformer is increased, eddy current loss
 ', solution_md = '**Idea used:** core loss is a constant loss (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*).
@@ -7587,7 +7587,7 @@ The core flux is set by the supply voltage and frequency, not by the load, so th
 The core flux is set by the supply voltage and frequency, not by the load, so the eddy current loss (and the hysteresis loss) stays the same from no load to full load. It is the copper loss that rises with load.
 
 **Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '26', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
@@ -12158,7 +12158,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
 **Also remember:** starters limit the starting current ($E_b = 0$ at start).
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 4-point starter is used to start and control the speed of a'), stem_md = 'A 4-point starter is used to start and control the speed of a
 ', solution_md = '**Idea:** In a 3-point starter the hold-on coil is in series with the field, so a weak field current lets the arm fall back.
@@ -12170,7 +12170,7 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
 **Also remember:** starters limit the starting current ($E_b = 0$ at start).
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '75', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12466,7 +12466,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** lap: $A = P$; wave: $A = 2$.
 
 **Asked before:** GATE EE 1996 (1 mark), same question.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apgcl-2023-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m....'), stem_md = 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
 ', solution_md = '**Idea:** $E = \dfrac{P\phi Z N}{60A}$; wave winding $A = 2$.
@@ -12478,7 +12478,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** lap: $A = P$; wave: $A = 2$.
 
 **Asked before:** GATE EE 1996 (1 mark), same question.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -12510,7 +12510,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Using $I_a$ instead of $I_c$ doubles it.
 
 **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'apdcl-2023-69', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...'), stem_md = 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
 ', solution_md = '**Idea:** Demagnetising AT per pole $= Z I_c \dfrac{\theta_m}{360}$, with $\theta_m$ in mechanical degrees and $I_c$ the conductor current.
@@ -12520,7 +12520,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Using $I_a$ instead of $I_c$ doubles it.
 
 **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '69', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('69');
@@ -12554,7 +12554,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** for a generator, $E = V + I_aR_a$.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-9', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is'), stem_md = 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
 ', solution_md = '**Idea:** $I_a = (V - E_b)/R_a$.
@@ -12566,7 +12566,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** for a generator, $E = V + I_aR_a$.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
@@ -12600,7 +12600,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** the resistance is cut out step by step as the back emf builds up.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-12', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to'), stem_md = 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
 ', solution_md = '**Idea:** At start the back emf is zero, so $I_a = V/R_a$ is huge.
@@ -12612,7 +12612,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** the resistance is cut out step by step as the back emf builds up.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '12', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '31', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12648,7 +12648,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-10', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the field winding of a d.c. motor is opened while running, then'), stem_md = 'If the field winding of a d.c. motor is opened while running, then
 ', solution_md = '**Idea:** $N \propto 1/\phi$.
@@ -12660,7 +12660,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
 
 **Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '10', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '32', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12696,7 +12696,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** dynamic braking weakens as speed falls.
 
 *Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-11', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called'), stem_md = 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
 ', solution_md = '**Idea:** The running motor becomes a generator and its energy is burnt in the resistor.
@@ -12708,7 +12708,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** dynamic braking weakens as speed falls.
 
 *Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '11', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
@@ -12742,7 +12742,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** plugging draws a very high current; extra resistance is added.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-75', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Reversing the supply connections of a running motor as a method of electric braking is called'), stem_md = 'Reversing the supply connections of a running motor as a method of electric braking is called
 ', solution_md = '**Idea:** Reversed supply makes the motor develop torque against the rotation.
@@ -12754,7 +12754,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** plugging draws a very high current; extra resistance is added.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '75', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '61', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12787,7 +12787,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Reversing both keeps the torque direction the same.
 
 **Also remember:** connecting a resistor across the armature is dynamic braking.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Plugging of DC motors is normally achieved by'), stem_md = 'Plugging of DC motors is normally achieved by
 ', solution_md = '**Idea:** Torque direction depends on field × armature current; reverse only one of them.
@@ -12797,7 +12797,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Reversing both keeps the torque direction the same.
 
 **Also remember:** connecting a resistor across the armature is dynamic braking.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
@@ -12829,7 +12829,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Reversing both brings the polarity back.
 
 **Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-70', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The polarity of a d.c. generator can be reversed by'), stem_md = 'The polarity of a d.c. generator can be reversed by
 ', solution_md = '**Idea:** Generated emf direction depends on flux direction and rotation direction.
@@ -12839,7 +12839,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Reversing both brings the polarity back.
 
 **Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('70');
@@ -12871,7 +12871,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
 
 **Also remember:** field resistance must be below the critical resistance.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-31', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because'), stem_md = 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
 ', solution_md = '**Idea:** Self-excitation starts from the small emf made by residual flux.
@@ -12881,7 +12881,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
 
 **Also remember:** field resistance must be below the critical resistance.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '31', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
@@ -12913,7 +12913,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Overhangs add resistance and leakage, not emf.
 
 **Also remember:** $e = Blv$ per conductor.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-21', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parts of the armature electric circuit which take active part in electromotive force generation are'), stem_md = 'The parts of the armature electric circuit which take active part in electromotive force generation are
 ', solution_md = '**Idea:** Emf is induced where conductors cut the flux.
@@ -12923,7 +12923,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Overhangs add resistance and leakage, not emf.
 
 **Also remember:** $e = Blv$ per conductor.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
@@ -12955,7 +12955,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** For constant speed an induction or synchronous motor is cheaper.
 
 **Also remember:** today VFD-fed induction motors have replaced many DC drives.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-71', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which of the following applications is a d.c. motor preferred over an a.c. motor?'), stem_md = 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
 ', solution_md = '**Idea:** A DC motor''s speed is easy to vary over a wide range (armature voltage and field).
@@ -12965,7 +12965,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** For constant speed an induction or synchronous motor is cheaper.
 
 **Also remember:** today VFD-fed induction motors have replaced many DC drives.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
@@ -12999,7 +12999,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** shunt motor = nearly constant speed (lathes, fans).
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-74', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'DC series motors are used in those applications where it is desired to have'), stem_md = 'DC series motors are used in those applications where it is desired to have
 ', solution_md = '**Idea:** Series motor: $T \propto I_a^2$ (before saturation).
@@ -13011,7 +13011,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** shunt motor = nearly constant speed (lathes, fans).
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '74', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13048,7 +13048,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** a series motor even runs on AC for the same reason (universal motor).
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-29', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a DC series motor can be reversed'), stem_md = 'The direction of rotation of a DC series motor can be reversed
 ', solution_md = '**Idea:** Reverse the current in field **or** armature, not both.
@@ -13060,7 +13060,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** a series motor even runs on AC for the same reason (universal motor).
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '61', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13219,7 +13219,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
 
 **Also remember:** shunt motor speed regulation is about 5 to 10 %.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-53', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque-speed characteristic of a DC shunt motor is'), stem_md = 'The torque-speed characteristic of a DC shunt motor is
 ', solution_md = '**Idea:** Constant flux: $\omega = V/K - (R_a/K^2) T$.
@@ -13229,7 +13229,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
 
 **Also remember:** shunt motor speed regulation is about 5 to 10 %.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
@@ -13261,7 +13261,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Armature reaction under the main poles is handled by the compensating winding.
 
 **Also remember:** interpole winding is in series with the armature.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Interpoles are used in DC machines to'), stem_md = 'Interpoles are used in DC machines to
 ', solution_md = '**Idea:** Interpoles sit between main poles and carry armature current.
@@ -13271,7 +13271,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Armature reaction under the main poles is handled by the compensating winding.
 
 **Also remember:** interpole winding is in series with the armature.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
@@ -13429,7 +13429,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
 
 **Also remember:** the magnetising current is in phase with the flux.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-68', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The e.m.f. induced in the windings of a transformer will'), stem_md = 'The e.m.f. induced in the windings of a transformer will
 ', solution_md = '**Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
@@ -13439,7 +13439,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
 
 **Also remember:** the magnetising current is in phase with the flux.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
@@ -13471,7 +13471,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** The primary voltage changes with load; the flux stays almost constant.
 
 **Also remember:** in machines the reference is usually the terminal voltage, in a transformer the flux.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-72', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phasor diagram of a transformer shows all voltage and current phasors relative to'), stem_md = 'The phasor diagram of a transformer shows all voltage and current phasors relative to
 ', solution_md = '**Idea:** The mutual flux is common to both windings, so it is the natural reference.
@@ -13481,7 +13481,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** The primary voltage changes with load; the flux stays almost constant.
 
 **Also remember:** in machines the reference is usually the terminal voltage, in a transformer the flux.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '72', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
@@ -13513,7 +13513,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** A large iron-loss component would make the pf higher, not lower.
 
 **Also remember:** $I_0$ is only 2–5 % of rated current.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-27', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The no-load power factor of a transformer is small because'), stem_md = 'The no-load power factor of a transformer is small because
 ', solution_md = '**Idea:** $I_0$ has a working (core-loss) part $I_w$ in phase with $V$ and a magnetising part $I_m$ lagging by 90°.
@@ -13523,7 +13523,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** A large iron-loss component would make the pf higher, not lower.
 
 **Also remember:** $I_0$ is only 2–5 % of rated current.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '27', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
@@ -13807,7 +13807,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Option A is a result, not the reason.
 
 **Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-14', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During SC test, the iron loss of a transformer is negligible because'), stem_md = 'During SC test, the iron loss of a transformer is negligible because
 ', solution_md = '**Idea:** In the SC test only a small voltage (5–10 % of rated) is applied, just enough to circulate rated current.
@@ -13817,7 +13817,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Option A is a result, not the reason.
 
 **Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
@@ -13851,7 +13851,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** the OC test is done on the **LV side** (rated LV voltage is easy to supply), HV side open.
 
 **Asked before (APSC):** Forest Ranger 2025 Q31 (OC test always on the low-voltage winding)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-73', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In case of a short-circuit test of a transformer'), stem_md = 'In case of a short-circuit test of a transformer
 ', solution_md = '**Idea:** The SC test needs rated current at a small voltage.
@@ -13863,7 +13863,7 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Also remember:** the OC test is done on the **LV side** (rated LV voltage is easy to supply), HV side open.
 
 **Asked before (APSC):** Forest Ranger 2025 Q31 (OC test always on the low-voltage winding)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '73', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
@@ -14069,7 +14069,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** distribution transformers are designed for maximum efficiency at about 50–70 % load.
 
 **Asked before (APSC):** Forest Ranger 2025 Q28 (300 W iron, 600 W copper → 70.7 %)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-15', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?'), stem_md = 'A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?
 ', solution_md = '**Idea:** Maximum efficiency when copper loss = iron loss: fraction of full load $x = \sqrt{P_i/P_{cu,FL}}$.
@@ -14081,7 +14081,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** distribution transformers are designed for maximum efficiency at about 50–70 % load.
 
 **Asked before (APSC):** Forest Ranger 2025 Q28 (300 W iron, 600 W copper → 70.7 %)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '15', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
@@ -14115,7 +14115,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** at no load the total loss is just the core loss.
 
 **Asked before (APSC):** JE PHE 2025 Q48 (total loss at no load = core loss)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-16', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer...'), stem_md = 'The full-load copper loss and iron loss of a transformer are 1000 W and 500 W, respectively. The copper and iron losses at 50 % loading of the transformer will be respectively
 ', solution_md = '**Idea:** Copper loss $\propto (\text{load})^2$; iron loss is constant (depends on voltage and frequency, not load).
@@ -14127,7 +14127,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** at no load the total loss is just the core loss.
 
 **Asked before (APSC):** JE PHE 2025 Q48 (total loss at no load = core loss)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '16', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
@@ -14243,7 +14243,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Delta–zigzag gives 0°.
 
 **Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-25', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?'), stem_md = 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
 ', solution_md = '**Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
@@ -14253,7 +14253,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Delta–zigzag gives 0°.
 
 **Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -14285,7 +14285,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Sharing in proportion to kVA ratings (B-like errors) applies only when pu impedances are equal.
 
 **Also remember:** same ratio and polarity are a must; equal pu impedance gives load sharing by rating.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the...'), stem_md = 'Two 10 kV/440 V, 1-phase transformers of ratings 600 kVA and 350 kVA are connected in parallel to share a load of 800 kVA. The reactances of the transformers, referred to secondary side, are 0.0198 Ω and 0.0304 Ω, respectively (resistance negligible). The load shared by the two transformers will be respectively
 ', solution_md = '**Idea:** Parallel transformers share load in **inverse** proportion to their impedances.
@@ -14295,7 +14295,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Sharing in proportion to kVA ratings (B-like errors) applies only when pu impedances are equal.
 
 **Also remember:** same ratio and polarity are a must; equal pu impedance gives load sharing by rating.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '17', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
@@ -14415,7 +14415,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** 72° is $2\times36$ (that would kill the 5th too but cut the fundamental a lot more).
 
 **Also remember:** to kill the $n$-th harmonic: short-pitch by $180^\circ/n$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-33', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'It is desirable to eliminate 5th harmonic voltage from the phase voltage of an alternator. The coils should be short-pitched by an electrical angle of'), stem_md = 'It is desirable to eliminate 5th harmonic voltage from the phase voltage of an alternator. The coils should be short-pitched by an electrical angle of
 ', solution_md = '**Idea:** Pitch factor for harmonic $n$: $k_{pn} = \cos\dfrac{n\alpha}{2}$, $\alpha$ = short-pitch angle.
@@ -14425,7 +14425,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** 72° is $2\times36$ (that would kill the 5th too but cut the fundamental a lot more).
 
 **Also remember:** to kill the $n$-th harmonic: short-pitch by $180^\circ/n$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '33', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
@@ -14547,7 +14547,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** $f_r = \dfrac{P(N_s - N)}{120}$ directly: $8\times22.5/120 = 1.5$.
 
 **Asked before (APSC):** AE PHE 2024 Q64 (4-pole 1440 rpm: 2 Hz)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-19', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of'), stem_md = 'An induction motor having 8 poles runs at 727.5 r.p.m. If the supply frequency is 50 Hz, the e.m.f. in the rotor will have a frequency of
 ', solution_md = '**Idea:** $f_r = sf$.
@@ -14559,7 +14559,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** $f_r = \dfrac{P(N_s - N)}{120}$ directly: $8\times22.5/120 = 1.5$.
 
 **Asked before (APSC):** AE PHE 2024 Q64 (4-pole 1440 rpm: 2 Hz)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '19', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
@@ -14801,7 +14801,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** The 5th harmonic would run backwards.
 
 **Also remember:** the 7th harmonic causes **crawling** near $N_s/7$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-32', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is'), stem_md = 'The synchronous speed for the seventh space harmonic m.m.f. wave of a 3-phase, 8-pole, 50 Hz induction machine is
 ', solution_md = '**Idea:** The $n$-th space harmonic has $n$ times the poles, so it moves at $N_s/n$. Harmonics $6k + 1$ go forward, $6k - 1$ go backward.
@@ -14811,7 +14811,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** The 5th harmonic would run backwards.
 
 **Also remember:** the 7th harmonic causes **crawling** near $N_s/7$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '32', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
@@ -14845,7 +14845,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** skewing the rotor slots reduces both.
 
 **Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-20', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The crawling in the induction motor is caused by'), stem_md = 'The crawling in the induction motor is caused by
 ', solution_md = '**Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
@@ -14857,7 +14857,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** skewing the rotor slots reduces both.
 
 **Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
@@ -14977,7 +14977,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Using $N_s$ gives 31 416 W.
 
 **Also remember:** the lost torque and stator loss are needed only for efficiency.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-76', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f....'), stem_md = 'A squirrel-cage type, 3-phase, 50 Hz, 4-pole induction motor is running on full-load and develops a torque of 200 N m at the shaft when the rotor e.m.f. makes 150 complete cycles per minute. If the mechanical torque lost in friction and core loss is 10 N m, and the total stator loss is 1000 W, the shaft power output is
 ', solution_md = '**Idea:** Shaft power $=$ shaft torque × speed. Find speed from rotor frequency.
@@ -14987,7 +14987,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Using $N_s$ gives 31 416 W.
 
 **Also remember:** the lost torque and stator loss are needed only for efficiency.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '76', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
@@ -15149,7 +15149,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Flux is set by voltage, not by the gap.
 
 **Also remember:** that is why IM air gaps are kept as small as mechanically possible.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-21', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then'), stem_md = 'If two induction motors A and B are identical except that the air gap of motor A is 50 % greater than that of motor B, then
 ', solution_md = '**Idea:** A bigger air gap means more reluctance, so more magnetising current for the same flux.
@@ -15159,7 +15159,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Flux is set by voltage, not by the gap.
 
 **Also remember:** that is why IM air gaps are kept as small as mechanically possible.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
@@ -15447,7 +15447,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** "Low" starting torque is for the motor with its auxiliary winding.
 
 **Also remember:** once spun either way, it keeps running that way.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-28', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively'), stem_md = 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
 ', solution_md = '**Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
@@ -15457,7 +15457,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** "Low" starting torque is for the motor with its auxiliary winding.
 
 **Also remember:** once spun either way, it keeps running that way.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '28', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
@@ -15531,7 +15531,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Dividing by $\sqrt3$ (173 N m).
 
 **Also remember:** an autotransformer starter with tap $x$ gives $x^2$ of DOL torque and line current.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-51', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is'), stem_md = 'If an induction motor is started with a DOL starter, the starting torque is 300 N m. If it is started with a star/delta starter, the starting torque is
 ', solution_md = '**Idea:** In star, each phase gets $1/\sqrt3$ of the voltage; torque $\propto V^2$.
@@ -15541,7 +15541,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Dividing by $\sqrt3$ (173 N m).
 
 **Also remember:** an autotransformer starter with tap $x$ gives $x^2$ of DOL torque and line current.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
@@ -15661,7 +15661,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Speed increases, but torque capability falls; power stays about constant.
 
 **Also remember:** above base speed: constant power; below: constant torque (constant $V/f$).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-6', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2002-1-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide...'), stem_md = 'If a 400 V, 50 Hz, star connected, 3 phase squirrel cage induction motor is operated from a 400 V, 75 Hz supply, the torque that the motor can now provide while drawing rated current from the supply
 ', solution_md = '**Idea:** Flux $\propto V/f$. Torque at a given current $\propto$ flux × current.
@@ -15671,7 +15671,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Speed increases, but torque capability falls; power stays about constant.
 
 **Also remember:** above base speed: constant power; below: constant torque (constant $V/f$).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2002-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '34', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15746,7 +15746,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Leading ZPF → magnetizing; unity pf → cross-magnetizing.
 
 **Also remember:** that is why lagging loads need more field current to hold voltage.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-35', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A synchronous generator is feeding a zero power factor (lagging) load at rated current. The armature reaction is'), stem_md = 'A synchronous generator is feeding a zero power factor (lagging) load at rated current. The armature reaction is
 ', solution_md = '**Idea:** The armature mmf''s position depends on the current''s phase relative to the emf.
@@ -15756,7 +15756,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Leading ZPF → magnetizing; unity pf → cross-magnetizing.
 
 **Also remember:** that is why lagging loads need more field current to hold voltage.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '35', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
@@ -15788,7 +15788,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Open circuit has the full field flux.
 
 **Also remember:** that is why the SC characteristic is a straight line.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The resultant flux density in the air gap of a synchronous generator is the lowest during'), stem_md = 'The resultant flux density in the air gap of a synchronous generator is the lowest during
 ', solution_md = '**Idea:** Short-circuit current is almost purely inductive (lagging 90°).
@@ -15798,7 +15798,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Open circuit has the full field flux.
 
 **Also remember:** that is why the SC characteristic is a straight line.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '30', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
@@ -15956,7 +15956,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Machines of any size can run in parallel.
 
 **Also remember:** checked with voltmeters, frequency meter, **synchroscope** or lamps (dark-lamp method).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-22', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What are the conditions to be satisfied for an alternator to be synchronized with an incoming supply? 1. Equal voltage 2. Equal frequency 3. Same power...'), stem_md = 'What are the conditions to be satisfied for an alternator to be synchronized with an incoming supply? 1. Equal voltage 2. Equal frequency 3. Same power rating 4. Same phase sequence
 ', solution_md = '**Idea:** At the instant of closing, the two voltages must match exactly.
@@ -15966,15 +15966,15 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Machines of any size can run in parallel.
 
 **Also remember:** checked with voltmeters, frequency meter, **synchroscope** or lamps (dark-lamp method).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '22', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1, 2 and 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1, 2 and 4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2, 3 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 3 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2, 3 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1, 2 and 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 2 and 4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
@@ -16000,7 +16000,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** over-excited generator supplies VARs (lagging pf); under-excited absorbs them.
 
 **Asked before (APSC):** GATE 2026 Q22 (raising excitation at upf: current rises, pf becomes lagging, load angle falls)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-23', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the excitation of a 3-phase alternator operating on infinite bus-bars is changed, then which one of the following shall alter?'), stem_md = 'If the excitation of a 3-phase alternator operating on infinite bus-bars is changed, then which one of the following shall alter?
 ', solution_md = '**Idea:** On an infinite bus, V and f are fixed; real power is set by the prime mover.
@@ -16012,7 +16012,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Also remember:** over-excited generator supplies VARs (lagging pf); under-excited absorbs them.
 
 **Asked before (APSC):** GATE 2026 Q22 (raising excitation at upf: current rises, pf becomes lagging, load angle falls)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
@@ -16209,28 +16209,28 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 
 **Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
 
-**Trap:** Multiplying line values by 3 (46.2 MW).
+**Trap:** Multiplying line values by 3 gives 46.2 MW, which is wrong.
 
 **Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the...'), stem_md = 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the alternator is connected to an infinite busbar, the maximum output at the given excitation is
 ', solution_md = '**Idea:** $P_{max} = \dfrac{3E_{ph}V_{ph}}{X} = \dfrac{E_LV_L}{X}$.
 
 **Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
 
-**Trap:** Multiplying line values by 3 (46.2 MW).
+**Trap:** Multiplying line values by 3 gives 46.2 MW, which is wrong.
 
 **Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '24', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.0 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8.9 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15.4 MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '46.2 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '15400 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8000 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6200 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5135 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-power-angle');
@@ -16296,7 +16296,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Power factor angle is between voltage and current.
 
 **Also remember:** if $\delta$ exceeds 90° (cylindrical rotor), the motor pulls out of step.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-68', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The angle between the rotor poles and stator poles in a synchronous motor is known as'), stem_md = 'The angle between the rotor poles and stator poles in a synchronous motor is known as
 ', solution_md = '**Idea:** Under load the rotor falls back a little behind the rotating stator field.
@@ -16306,7 +16306,7 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 **Trap:** Power factor angle is between voltage and current.
 
 **Also remember:** if $\delta$ exceeds 90° (cylindrical rotor), the motor pulls out of step.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '68', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');

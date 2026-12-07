@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors are of copper, the inductance of the circuit is
   options:
@@ -31,6 +31,8 @@
     **Trap:** Using the plain radius $r$ instead of $r'$; one conductor alone gives only half (11.9 mH).
 
     **Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r')$ H/m.
+
+    **Official key:** APSC's provisional key gives (D) 12.4 mH. That is close to one conductor's share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C).
 - key: gate-2022-14
   topic: ps5-gmd
   sources:
@@ -105,7 +107,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The inductance of a power transmission line increases with
   options:

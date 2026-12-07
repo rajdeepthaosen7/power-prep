@@ -2301,7 +2301,7 @@ Option (C) is the trap: it takes 2 % of the **reading** (0.6 V) instead of 2 % o
 **Asked before:** LPSC (ISRO) Technical Assistant (Electronics) 2020, same question (traced in our APSC 2023 analysis).
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-55', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0 to 300 V voltmeter has an error ±2% for full-scale reading. What is the range of reading if true voltage is 30 V?'), stem_md = 'A 0 to 300 V voltmeter has an error ±2% for full-scale reading. What is the range of reading if true voltage is 30 V?
 ', solution_md = '**Idea used:** "% of full scale" is a fixed number of volts (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*, Worked example 2).
@@ -2321,7 +2321,7 @@ Option (C) is the trap: it takes 2 % of the **reading** (0.6 V) instead of 2 % o
 **Asked before:** LPSC (ISRO) Technical Assistant (Electronics) 2020, same question (traced in our APSC 2023 analysis).
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '55', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
@@ -2363,7 +2363,7 @@ $\dfrac{10.5 \times 5.5}{10.5 + 5.5} = \dfrac{57.75}{16} = 3.609\ \Omega$
 No option is exactly this. Only (A) brackets the nominal 3.333 Ω with about the right spread (−8 %, +9 %); (B) is centred too low, (C) and (D) are far too narrow at the bottom. The numbers in (A) come from applying the tolerances to the **conductances** instead: $R_1 = 10/1.05$ and $R_2 = 5/1.10$ give $3.077\ \Omega$; $10/0.95$ and $5/0.90$ give $3.636\ \Omega$. Choose (A) in the exam.
 
 **Answer: (A).** *(Our solution; the GATE 2001 key is not in the dump. APGCL 2023 Q64 copied this question word for word.)*
-', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2001-2-18', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2001-2-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Resistances $R1$ and $R2$ have, respectively, nominal values of 10 Ω and 5 Ω, and tolerances of ±5% and ±10%. The range of values for the parallel...'), stem_md = 'Resistances $R_1$ and $R_2$ have, respectively, nominal values of 10 Ω and 5 Ω, and tolerances of ±5% and ±10%. The range of values for the parallel combination of $R_1$ and $R_2$ is
 ', solution_md = '**Idea used:** the extreme parallel values come from both resistors at their extremes (see *Errors, limiting error and combination of errors → Resistors in parallel: a special case*).
@@ -2383,7 +2383,7 @@ $\dfrac{10.5 \times 5.5}{10.5 + 5.5} = \dfrac{57.75}{16} = 3.609\ \Omega$
 No option is exactly this. Only (A) brackets the nominal 3.333 Ω with about the right spread (−8 %, +9 %); (B) is centred too low, (C) and (D) are far too narrow at the bottom. The numbers in (A) come from applying the tolerances to the **conductances** instead: $R_1 = 10/1.05$ and $R_2 = 5/1.10$ give $3.077\ \Omega$; $10/0.95$ and $5/0.90$ give $3.636\ \Omega$. Choose (A) in the exam.
 
 **Answer: (A).** *(Our solution; the GATE 2001 key is not in the dump. APGCL 2023 Q64 copied this question word for word.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2001-2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.18', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '64', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3164,7 +3164,9 @@ The traps: (A) thinks only of the lost controlling torque (pointer flies to full
 **Asked before (APSC):** APSC JE (PHE) 2025 Q31 asked the same idea for a 0–10 A meter reading 5 A (answer 0 A).
 
 **Answer: (D).** *(Our solution; GATE 1994 and APSC keys not in the dump. APGCL 2023 Q65 copied this question word for word.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1994-1-14', 'PYQ') RETURNING id INTO qid;
+
+**APSC key:** APGCL 2023 Q65 printed the options as 10 mA, 8 mA, zero, 2 mA; APSC''s provisional key (C) zero is the same answer.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-1994-1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 0-10 mA PMMC ammeter reads 4 mA in a circuit. Its bottom control spring snaps suddenly. The meter will now read nearly'), stem_md = 'A 0-10 mA PMMC ammeter reads 4 mA in a circuit. Its bottom control spring snaps suddenly. The meter will now read nearly
 ', solution_md = '**Idea used:** in a PMMC meter the two spiral springs also carry the current into and out of the moving coil (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*).
@@ -3176,7 +3178,9 @@ The traps: (A) thinks only of the lost controlling torque (pointer flies to full
 **Asked before (APSC):** APSC JE (PHE) 2025 Q31 asked the same idea for a 0–10 A meter reading 5 A (answer 0 A).
 
 **Answer: (D).** *(Our solution; GATE 1994 and APSC keys not in the dump. APGCL 2023 Q65 copied this question word for word.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**APSC key:** APGCL 2023 Q65 printed the options as 10 mA, 8 mA, zero, 2 mA; APSC''s provisional key (C) zero is the same answer.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-1994-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '65', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3217,7 +3221,7 @@ $1 \times 2 \times 10^{-4} = 200 \times 10^{-6}$ N m
 ```
 
 **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q67 copied this question; its options are 200, 100, 2 and 1 μN-m.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-79', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2004-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving coil of a meter has 100 turns, and a length and depth of 10 mm and 20 mm respectively. It is positioned in a uniform radial flux density of 200 mT....'), stem_md = 'A moving coil of a meter has 100 turns, and a length and depth of 10 mm and 20 mm respectively. It is positioned in a uniform radial flux density of 200 mT. The coil carries a current of 50 mA. The torque on the coil is
 ', solution_md = '**Idea used:** $T_d = NBIA$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*, Worked example 1, which is this question).
@@ -3235,7 +3239,7 @@ $1 \times 2 \times 10^{-4} = 200 \times 10^{-6}$ N m
 ```
 
 **Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q67 copied this question; its options are 200, 100, 2 and 1 μN-m.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '79', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '67', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3266,7 +3270,7 @@ $1 \times 2 \times 10^{-4} = 200 \times 10^{-6}$ N m
 The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 100 times a second and the pointer stays at **zero** (it may vibrate slightly).
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-57', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading...'), stem_md = 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading of MI type is 230 V, the reading of PMMC type is
 ', solution_md = '**Idea used:** a PMMC meter reads the average; a pure sine wave averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
@@ -3274,7 +3278,7 @@ The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 10
 The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 100 times a second and the pointer stays at **zero** (it may vibrate slightly).
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '57', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
@@ -3809,13 +3813,13 @@ ESE 2026 Q117 repeated this question with options $120 \times 10^3$, $50 \times 
 ', '**Idea used:** $T_d \propto I^2$, so the deflection is the same way for either polarity (see *Moving-iron instruments → Deflecting torque*).
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-97', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A moving-iron instrument can be used for'), stem_md = 'A moving-iron instrument can be used for
 ', solution_md = '**Idea used:** $T_d \propto I^2$, so the deflection is the same way for either polarity (see *Moving-iron instruments → Deflecting torque*).
 
 **Answer: (C).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '97', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('97');
@@ -4477,7 +4481,7 @@ $2 \times 240/100 = 4.8$ μH/rad
 **Asked before:** DSSSB JE 2019 (traced in our APSC 2023 analysis).
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-99', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following types of instrument is used to measure very small currents of high frequency?'), stem_md = 'Which of the following types of instrument is used to measure very small currents of high frequency?
 ', solution_md = '**Idea used:** heating depends only on $I^2R$, not on frequency (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
@@ -4485,7 +4489,7 @@ $2 \times 240/100 = 4.8$ μH/rad
 **Asked before:** DSSSB JE 2019 (traced in our APSC 2023 analysis).
 
 **Answer: (D).** *(Our solution; APSC key not in the dump.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '99', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');
@@ -4835,7 +4839,7 @@ $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
 (C) divides by $m$ instead of $m - 1$. Series resistors (A), (B) would only reduce the current.
 
 **Answer: (D).** *(Our solution; GATE 2010 key not in the dump. AEGCL 2023 Q54 copied this question; its option (B) reads 1.0 Ω.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-9', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ammeter has a current range of 0–5 A, and its internal resistance is 0.2 Ω. In order to change the range to 0–25 A, we need to add a resistance of'), stem_md = 'An ammeter has a current range of 0–5 A, and its internal resistance is 0.2 Ω. In order to change the range to 0–25 A, we need to add a resistance of
 ', solution_md = '**Idea used:** $R_{sh} = R_m/(m - 1)$, a low resistance in parallel (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 1, which is this question).
@@ -4851,7 +4855,7 @@ $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
 (C) divides by $m$ instead of $m - 1$. Series resistors (A), (B) would only reduce the current.
 
 **Answer: (D).** *(Our solution; GATE 2010 key not in the dump. AEGCL 2023 Q54 copied this question; its option (B) reads 1.0 Ω.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '54', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4890,7 +4894,7 @@ $0.1/(5 - 1) = 0.1/4 = 0.025\ \Omega$
 Check: the shunt carries 400 A, $400 \times 0.025 = 10$ V $= 100 \times 0.1$ V. ✓
 
 **Answer: (C).** *(Our solution; GATE 2005 key not in the dump. APGCL 2023 Q70 copied this question word for word.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-65', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC ammeter has a resistance of 0.1 Ω and its current range is 0–100 A. If the range is to be extended to 0–500 A, the meter requires the following shunt...'), stem_md = 'A DC ammeter has a resistance of 0.1 Ω and its current range is 0–100 A. If the range is to be extended to 0–500 A, the meter requires the following shunt resistance:
 ', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
@@ -4906,7 +4910,7 @@ $0.1/(5 - 1) = 0.1/4 = 0.025\ \Omega$
 Check: the shunt carries 400 A, $400 \times 0.025 = 10$ V $= 100 \times 0.1$ V. ✓
 
 **Answer: (C).** *(Our solution; GATE 2005 key not in the dump. APGCL 2023 Q70 copied this question word for word.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '70', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8991,7 +8995,7 @@ $125 - 100 = 25$ V
 **Also remember:** Schering bridge also gives tan δ (dissipation factor) of insulation.
 
 **Asked before (APSC):** APDCL 2023 Q100 (Schering bridge → testing capacitors)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-56', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge used for measurement of capacitance is'), stem_md = 'The bridge used for measurement of capacitance is
 ', solution_md = '**Idea:** Capacitance and its loss angle → Schering.
@@ -9003,7 +9007,7 @@ $125 - 100 = 25$ V
 **Also remember:** Schering bridge also gives tan δ (dissipation factor) of insulation.
 
 **Asked before (APSC):** APDCL 2023 Q100 (Schering bridge → testing capacitors)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '56', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
@@ -9081,7 +9085,7 @@ $125 - 100 = 25$ V
 **Trap:** Standardization errors are removed by re-standardizing against the standard cell.
 
 **Also remember:** potentiometer = null method, draws no current from the unknown at balance.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-1', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and...'), stem_md = 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
 ', solution_md = '**Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
@@ -9091,7 +9095,7 @@ $125 - 100 = 25$ V
 **Trap:** Standardization errors are removed by re-standardizing against the standard cell.
 
 **Also remember:** potentiometer = null method, draws no current from the unknown at balance.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
@@ -9123,7 +9127,7 @@ $125 - 100 = 25$ V
 **Trap:** The 2 V range and wire length do not enter.
 
 **Also remember:** volts per mm $= 1.18/600 = 1.97$ mV/mm.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-24', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2004-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell...'), stem_md = 'A dc potentiometer is designed to measure up to about 2 V with a slide wire of 800 mm. A standard cell of emf 1.18 V obtains balance at 600 mm. A test cell is seen to obtain balance at 680 mm. The emf of the test cell is
 ', solution_md = '**Idea:** At balance, emf ∝ balancing length.
@@ -9133,7 +9137,7 @@ $125 - 100 = 25$ V
 **Trap:** The 2 V range and wire length do not enter.
 
 **Also remember:** volts per mm $= 1.18/600 = 1.97$ mV/mm.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '68', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9292,7 +9296,7 @@ $125 - 100 = 25$ V
 **Trap:** "Purely resistive" is the ideal, not the real coil.
 
 **Also remember:** the leftover inductance causes error at low power factor.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-1', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2009-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a dynamometer type wattmeter is'), stem_md = 'The pressure coil of a dynamometer type wattmeter is
 ', solution_md = '**Idea:** The pressure-coil current must be in phase with the voltage.
@@ -9302,7 +9306,7 @@ $125 - 100 = 25$ V
 **Trap:** "Purely resistive" is the ideal, not the real coil.
 
 **Also remember:** the leftover inductance causes error at low power factor.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2009-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '71', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9474,7 +9478,7 @@ $125 - 100 = 25$ V
 **Trap:** Forgetting the $\sqrt3$ gives $\tan\phi = 1/3$.
 
 **Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-19', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load...'), stem_md = 'Power consumed by a balanced 3-phase, 3-wire load is measured by the two wattmeter method. The first wattmeter reads twice that of the second. Then the load impedance angle in radians is
 ', solution_md = '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1 - W_2}{W_1 + W_2}$.
@@ -9484,7 +9488,7 @@ $125 - 100 = 25$ V
 **Trap:** Forgetting the $\sqrt3$ gives $\tan\phi = 1/3$.
 
 **Also remember:** equal readings: pf 1; one reads zero: pf 0.5; one negative: pf below 0.5.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '69', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9645,7 +9649,7 @@ $125 - 100 = 25$ V
 **Also remember:** ratio 1:0 (one zero) means pf 0.5.
 
 **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-5', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters...'), stem_md = 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
 ', solution_md = '**Idea:** Same as "one reads twice the other".
@@ -9657,7 +9661,7 @@ $125 - 100 = 25$ V
 **Also remember:** ratio 1:0 (one zero) means pf 0.5.
 
 **Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '58', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9826,7 +9830,7 @@ $125 - 100 = 25$ V
 **Trap:** One wattmeter works only for a balanced load.
 
 **Also remember:** 3-phase 4-wire needs 3.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-17', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2001-1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is'), stem_md = 'The minimum number of wattmeter(s) required to measure 3-phase, 3-wire balanced or unbalanced power is
 ', solution_md = '**Idea:** Blondel''s theorem: $n$ wires need $n - 1$ wattmeters.
@@ -9836,7 +9840,7 @@ $125 - 100 = 25$ V
 **Trap:** One wattmeter works only for a balanced load.
 
 **Also remember:** 3-phase 4-wire needs 3.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2001-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '55', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9911,7 +9915,7 @@ $125 - 100 = 25$ V
 **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
 
 **Also remember:** a compensated wattmeter removes the pressure-coil error.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-98', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when'), stem_md = 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when
 ', solution_md = '**Idea:** On the supply side, the meter adds the current-coil loss $I^2R_c$.
@@ -9921,7 +9925,7 @@ $125 - 100 = 25$ V
 **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
 
 **Also remember:** a compensated wattmeter removes the pressure-coil error.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
@@ -9953,7 +9957,7 @@ $125 - 100 = 25$ V
 **Trap:** Accuracy comes from the potentiometer, not from phantom loading.
 
 **Also remember:** also used for testing energy meters.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-2', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because'), stem_md = 'In calibration of a dynamometer type wattmeter by potentiometer, phantom loading is used because
 ', solution_md = '**Idea:** Phantom (fictitious) loading feeds the current coil from a low-voltage, high-current source and the pressure coil from a separate normal-voltage, low-current source.
@@ -9963,7 +9967,7 @@ $125 - 100 = 25$ V
 **Trap:** Accuracy comes from the potentiometer, not from phantom loading.
 
 **Also remember:** also used for testing energy meters.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '2', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
@@ -9995,7 +9999,7 @@ $125 - 100 = 25$ V
 **Trap:** Indicating instruments have springs and cannot creep.
 
 **Also remember:** cure: two holes drilled on opposite sides of the disc.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-30', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Creeping is the phenomenon that occurs in'), stem_md = 'Creeping is the phenomenon that occurs in
 ', solution_md = '**Idea:** Creeping is slow continuous rotation of the disc with no load current.
@@ -10005,7 +10009,7 @@ $125 - 100 = 25$ V
 **Trap:** Indicating instruments have springs and cannot creep.
 
 **Also remember:** cure: two holes drilled on opposite sides of the disc.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
@@ -10037,7 +10041,7 @@ $125 - 100 = 25$ V
 **Trap:** A negative reading is real; do not drop the sign.
 
 **Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-35', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the...'), stem_md = 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
 ', solution_md = '**Idea:** Total power $= W_1 + W_2$.
@@ -10047,7 +10051,7 @@ $125 - 100 = 25$ V
 **Trap:** A negative reading is real; do not drop the sign.
 
 **Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
@@ -10163,7 +10167,7 @@ $125 - 100 = 25$ V
 **Trap:** None; watch kWh.
 
 **Also remember:** the meter constant is printed on the energy meter nameplate.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jephe-2025-28', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the...'), stem_md = 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
 ', solution_md = '**Idea:** $K = \text{revs}/\text{kWh}$.
@@ -10173,15 +10177,15 @@ $125 - 100 = 25$ V
 **Trap:** None; watch kWh.
 
 **Also remember:** the meter constant is printed on the energy meter nameplate.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jephe-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '230 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '250 rev/kWh', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '240 rev/kWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '250 rev/kWh', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
@@ -10335,7 +10339,9 @@ $125 - 100 = 25$ V
 **Trap:** Dividing by the ratio.
 
 **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
+
+**Official key:** APSC''s provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be'), stem_md = 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
 ', solution_md = '**Idea:** Line current = ammeter reading × CT ratio.
@@ -10345,15 +10351,17 @@ $125 - 100 = 25$ V
 **Trap:** Dividing by the ratio.
 
 **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+
+**Official key:** APSC''s provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2.5\times(5/100)^2$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2.5\times(100/5)$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2.5\times(5/100)$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2.5\times(100/5)^2$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
@@ -10756,7 +10764,7 @@ $125 - 100 = 25$ V
 **Trap:** Forgetting $\varepsilon$ (240 Ω).
 
 **Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-66', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in...'), stem_md = 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
 ', solution_md = '**Idea:** Gauge factor $G = \dfrac{\Delta R/R}{\varepsilon}$.
@@ -10766,7 +10774,7 @@ $125 - 100 = 25$ V
 **Trap:** Forgetting $\varepsilon$ (240 Ω).
 
 **Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
@@ -10840,7 +10848,7 @@ $125 - 100 = 25$ V
 **Trap:** PMMC alone reads only DC (average).
 
 **Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-99-thermocouple', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-99-thermocouple', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following types of instrument is used to measure very small currents of high frequency?'), stem_md = 'Which of the following types of instrument is used to measure very small currents of high frequency?
 ', solution_md = '**Idea:** Heating ($I^2R$) depends on rms value at **any** frequency.
@@ -10850,7 +10858,7 @@ $125 - 100 = 25$ V
 **Trap:** PMMC alone reads only DC (average).
 
 **Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-99-thermocouple', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-99-thermocouple', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '99', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');

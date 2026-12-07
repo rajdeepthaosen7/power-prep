@@ -10,7 +10,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
   options:
@@ -41,19 +41,19 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The z-transform of the unit-step sequence $u[n]$ is
   options:
   - label: A
+    md: $\dfrac{1}{z - 1}$
+  - label: B
     md: $\dfrac{z}{z - 1}$
     correct: true
-  - label: B
-    md: $\dfrac{z - 1}{z}$
   - label: C
-    md: $\dfrac{z}{z + 1}$
+    md: $\dfrac{z + 1}{z}$
   - label: D
-    md: $\dfrac{1}{z}$
+    md: $\dfrac{z}{z + 1}$
   solution: |
     **Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
 
@@ -72,7 +72,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
   options:
@@ -103,7 +103,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
   options:

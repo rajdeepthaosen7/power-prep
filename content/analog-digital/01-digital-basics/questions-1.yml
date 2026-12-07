@@ -59,7 +59,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The binary equivalent of hexadecimal number 4FAD is
   options:

@@ -75,7 +75,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
   options:
@@ -106,7 +106,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
   options:
@@ -137,7 +137,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The discrete-time Fourier transform is periodic with period
   options:
@@ -168,7 +168,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system's magnitude response varies with $\omega$ as
   options:

@@ -10,7 +10,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
   options:
@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
   options:
@@ -72,7 +72,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
   options:

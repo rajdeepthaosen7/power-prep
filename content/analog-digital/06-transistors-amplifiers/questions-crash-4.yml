@@ -41,7 +41,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
   options:

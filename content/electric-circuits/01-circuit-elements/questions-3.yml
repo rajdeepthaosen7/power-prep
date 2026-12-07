@@ -326,7 +326,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     In the circuit shown below, the voltage and current sources are ideal. The voltage ($V_{out}$) across the current source, in volts, is
 
@@ -691,7 +691,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The effective value of the inductances across $ab$ of the following circuit is
 
@@ -723,7 +723,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L_1 = 49$ mH and $L_2 = 64$ mH is
   options:

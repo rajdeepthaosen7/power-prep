@@ -10,19 +10,19 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     What are the conditions to be satisfied for an alternator to be synchronized with an incoming supply? 1. Equal voltage 2. Equal frequency 3. Same power rating 4. Same phase sequence
   options:
   - label: A
-    md: 1, 2 and 3
+    md: 2, 3 and 4
   - label: B
+    md: 3 and 4
+  - label: C
+    md: 1, 2 and 3
+  - label: D
     md: 1, 2 and 4
     correct: true
-  - label: C
-    md: 2, 3 and 4
-  - label: D
-    md: 1, 3 and 4
   solution: |
     **Idea:** At the instant of closing, the two voltages must match exactly.
 
@@ -41,7 +41,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     If the excitation of a 3-phase alternator operating on infinite bus-bars is changed, then which one of the following shall alter?
   options:
@@ -204,25 +204,25 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the alternator is connected to an infinite busbar, the maximum output at the given excitation is
   options:
   - label: A
-    md: 5.0 MW
-  - label: B
-    md: 8.9 MW
-  - label: C
-    md: 15.4 MW
+    md: 15400 kW
     correct: true
+  - label: B
+    md: 8000 kW
+  - label: C
+    md: 6200 kW
   - label: D
-    md: 46.2 MW
+    md: 5135 kW
   solution: |
     **Idea:** $P_{max} = \dfrac{3E_{ph}V_{ph}}{X} = \dfrac{E_LV_L}{X}$.
 
     **Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
 
-    **Trap:** Multiplying line values by 3 (46.2 MW).
+    **Trap:** Multiplying line values by 3 gives 46.2 MW, which is wrong.
 
     **Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
 - key: gate-2018-2
@@ -266,7 +266,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The angle between the rotor poles and stator poles in a synchronous motor is known as
   options:
