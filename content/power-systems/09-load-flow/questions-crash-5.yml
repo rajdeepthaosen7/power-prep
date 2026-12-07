@@ -1,0 +1,355 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-46
+  topic: ps9-nr
+  sources:
+  - code: APGCL-2023
+    q: '46'
+    marks: 1.5
+    primary: true
+  - code: AEGCL-2023
+    q: '35'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
+  options:
+  - label: A
+    md: 189 × 189
+    correct: true
+  - label: B
+    md: 100 × 100
+  - label: C
+    md: 90 × 90
+  - label: D
+    md: 180 × 180
+  solution: |
+    **Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
+
+    **Steps:** 1 slack, 9 PV, 90 PQ. Size $= 99 + 90 = $ **189 × 189**.
+
+    **Trap:** Forgetting that the slack is one of the 10 generator buses.
+
+    **Also remember:** size $= 2N - 2 - N_{PV}$.
+- key: apdcl-2023-83
+  topic: ps9-nr
+  sources:
+  - code: APDCL-2023
+    q: '83'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
+  options:
+  - label: A
+    md: '334'
+  - label: B
+    md: '357'
+  - label: C
+    md: '359'
+    correct: true
+  - label: D
+    md: '398'
+  solution: |
+    **Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
+
+    **Steps:** PV buses $= 200 - 160 - 1 = 39$. Equations $= 2\times160 + 39 = $ **359**.
+
+    **Trap:** Counting the slack (398 = 2 × 199).
+
+    **Also remember:** PV bus: P equation only (|V| is known).
+- key: gate-2014-s3-16
+  topic: ps9-nr
+  sources:
+  - code: GATE-2014
+    q: S3-Q16
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 183-bus power system has 150 PQ buses and 32 PV buses. In the general case, to obtain the load flow solution using Newton-Raphson method in polar coordinates, the minimum number of simultaneous equations to be solved is
+  nat:
+    min: 332
+    max: 332
+  options:
+  - label: A
+    md: '332'
+    correct: true
+  - label: B
+    md: '333'
+  - label: C
+    md: '364'
+  - label: D
+    md: '365'
+  solution: |
+    **Idea:** $2N_{PQ} + N_{PV}$.
+
+    **Steps:** $2\times150 + 32 = $ **332**.
+
+    **Trap:** 364 counts two equations per PV bus.
+
+    **Also remember:** slack bus: no equation.
+- key: gate-2017-2-25
+  topic: ps9-nr
+  sources:
+  - code: GATE-2017_2
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition to PQ buses and a slack bus, the total number of buses in the system is
+  options:
+  - label: A
+    md: '41'
+  - label: B
+    md: '61'
+    correct: true
+  - label: C
+    md: '81'
+  - label: D
+    md: '101'
+  solution: |
+    **Idea:** Jacobian size $= 2N_{PQ} + N_{PV}$.
+
+    **Steps:** $2N_{PQ} + 20 = 100$ → $N_{PQ} = 40$. Total $= 40 + 20 + 1 = $ **61**.
+
+    **Trap:** Forgetting the slack (60).
+
+    **Also remember:** work back from the formula, then add the slack.
+- key: gate-2017-1-21
+  topic: ps9-nr
+  sources:
+  - code: GATE-2017_1
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 10-bus power system consists of four generator buses G1–G4 and six load buses L1–L6. G1 is the slack bus, and load buses L3 and L4 are voltage controlled buses. The generator at bus G2 cannot supply the required reactive power demand, and hence it is operating at its maximum reactive power limit. The number of non-linear equations required for solving the load flow problem using Newton-Raphson method in polar form is
+  options:
+  - label: A
+    md: '14'
+    correct: true
+  - label: B
+    md: '15'
+  - label: C
+    md: '16'
+  - label: D
+    md: '18'
+  solution: |
+    **Idea:** A generator at its Q limit becomes a **PQ** bus (Q fixed, |V| free).
+
+    **Steps:** PV: G3, G4, L3, L4 = 4. PQ: G2, L1, L2, L5, L6 = 5. Equations $= 2\times5 + 4 = $ **14**.
+
+    **Trap:** Keeping G2 as PV (13) or treating L3, L4 as PQ.
+
+    **Also remember:** PV ↔ PQ switching happens whenever Q limits are hit.
+- key: apdcl-2023-86
+  topic: ps9-ybus
+  sources:
+  - code: APDCL-2023
+    q: '86'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In power flow analysis for a voltage controlled bus, which one of the following is unknown?
+  options:
+  - label: A
+    md: Real power
+  - label: B
+    md: Reactive power
+    correct: true
+  - label: C
+    md: Absolute value of voltage
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** PV bus: P and |V| are specified.
+
+    **Steps:** Unknowns: **Q** and δ.
+
+    **Trap:** |V| is exactly what a voltage-controlled bus fixes.
+
+    **Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
+- key: gate-2020-9
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2020
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is
+  options:
+  - label: A
+    md: solution of economic load dispatch
+    correct: true
+  - label: B
+    md: rated power output of the generator
+  - label: C
+    md: rated voltage of the generator
+  - label: D
+    md: base power of the generator
+  solution: |
+    **Idea:** How much each generator should produce is decided by economic scheduling.
+
+    **Steps:** P at PV buses comes from the **economic load dispatch** solution.
+
+    **Trap:** Rated output is only the upper limit.
+
+    **Also remember:** the slack bus picks up the losses, which are known only after the load flow.
+- key: gate-2025-24
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2025
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms. As per a Newton-Raphson load-flow formulation, the UPS would be represented as a
+  options:
+  - label: A
+    md: Slack bus
+    correct: true
+  - label: B
+    md: PV bus
+  - label: C
+    md: PQ bus
+  - label: D
+    md: Load bus
+  solution: |
+    **Idea:** The UPS is the **only** source: it fixes voltage magnitude and angle, and supplies whatever the load needs.
+
+    **Steps:** That is exactly the **slack (reference) bus**.
+
+    **Trap:** A PV bus has a fixed P; the UPS's P follows the load.
+
+    **Also remember:** every load flow needs one slack bus.
+- key: gate-2018-22
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2018
+    q: '22'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and transformers) in this system are
+  nat:
+    min: 3500
+    max: 3500
+  options:
+  - label: A
+    md: '3500'
+    correct: true
+  - label: B
+    md: '4000'
+  - label: C
+    md: '7000'
+  - label: D
+    md: '8000'
+  solution: |
+    **Idea:** Non-zeros = diagonal (one per bus) + 2 per branch (symmetric off-diagonals).
+
+    **Steps:** $8000 = 1000 + 2b$ → **b = 3500** (minimum, since parallel branches share entries).
+
+    **Trap:** Forgetting the diagonal (4000).
+
+    **Also remember:** Y-bus is **sparse** and symmetric (without phase shifters).
+- key: gate-2019-21
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2019
+    q: '21'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$. The magnitude of the series reactance of each line in pu (round off up to one decimal place) is
+  nat:
+    min: 0.1
+    max: 0.1
+  options:
+  - label: A
+    md: '0.05'
+  - label: B
+    md: '0.1'
+    correct: true
+  - label: C
+    md: '0.2'
+  - label: D
+    md: '0.4'
+  solution: |
+    **Idea:** $Y_{12} = -(\text{total series admittance})$.
+
+    **Steps:** Two lines, each $y = \dfrac{1}{jX} = -\dfrac jX$. $Y_{12} = -2y = \dfrac{j2}{X} = j20$ → **X = 0.1 pu**.
+
+    **Trap:** Using one line only (0.05).
+
+    **Also remember:** $Y_{11} - (-Y_{12}) = j12$ is the total shunt (line charging).
+- key: gate-2026-18
+  topic: ps9-nr
+  sources:
+  - code: GATE-2026
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a power system with N buses, of which P are generator buses (one of them the slack) and the remaining Q are load buses (where there is no generation). Assume that there are no reactive power-limit violations at the generator buses. What is the size of the Jacobian matrix in the Newton-Raphson load flow method (polar)?
+  options:
+  - label: A
+    md: $2N\times2N$
+  - label: B
+    md: $(2N - P - 1)\times(2N - P - 1)$
+    correct: true
+  - label: C
+    md: $(N - 1)\times(N - 1)$
+  - label: D
+    md: $2Q\times2Q$
+  solution: |
+    **Idea:** Size $= (N - 1) + N_{PQ}$.
+
+    **Steps:** $N - 1 + Q = N - 1 + (N - P) = $ **$2N - P - 1$**.
+
+    **Trap:** $2N\times2N$ counts the slack and both equations at PV buses.
+
+    **Also remember:** PV buses = P − 1.

@@ -39,6 +39,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
@@ -92,7 +93,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Three-core cables', 'ps3-three-core', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Cable losses and current rating', 'ps3-losses-rating', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'cables-grounding'), 'Chapter 3 at a glance', 'ps3-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('distribution-radial-system-losses-214', 'distribution-fed-from-both-ends-253', 'distribution-loss-minimization-reconfiguration-356');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), 'Distribution systems', 'ps4-systems', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), 'Voltage drop and conductor design', 'ps4-design', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'distribution'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('distribution-radial-system-losses-214', 'distribution-fed-from-both-ends-253', 'distribution-loss-minimization-reconfiguration-356');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), 'Resistance and inductance', 'ps5-inductance', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), 'GMD, bundling and capacitance', 'ps5-gmd', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'line-parameters'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('transmission-line-inductance-134', 'transmission-line-capacitance-256');
@@ -107,9 +110,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'power-flow-compensation'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('power-flow-between-two-buses-116', 'power-transfer-capability-113', 'reactive-power-compensation-109', 'voltage-control-shunt-reactor-110');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'per-unit'), 'Per-unit system', 'ps8-per-unit', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'per-unit'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('per-unit-system-153');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-flow'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('bus-admittance-matrix-ybus-151', 'bus-impedance-matrix-zbus-244', 'load-flow-newton-raphson-74', 'load-flow-bus-classification-76', 'load-flow-dc-load-flow-248', 'load-flow-bus-angles-183', 'load-flow-fast-decoupled-273');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'economic-dispatch'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('economic-load-dispatch-114');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-frequency-control'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('load-frequency-control-70');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-flow'), 'Y-bus and bus types', 'ps9-ybus', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-flow'), 'Gauss-Seidel and Newton-Raphson', 'ps9-nr', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-flow'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('bus-admittance-matrix-ybus-151', 'bus-impedance-matrix-zbus-244', 'load-flow-newton-raphson-74', 'load-flow-bus-classification-76', 'load-flow-dc-load-flow-248', 'load-flow-bus-angles-183', 'load-flow-fast-decoupled-273');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'economic-dispatch'), 'Economic load dispatch', 'ps10-eld', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'economic-dispatch'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('economic-load-dispatch-114');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-frequency-control'), 'Load frequency control', 'ps11-lfc', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-frequency-control'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('load-frequency-control-70');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'stability'), 'Inertia constant and swing equation', 'ps12-swing', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'stability'), 'Equal area criterion', 'ps12-equal-area', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'stability'), 'Improving stability', 'ps12-improvement', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -131,7 +138,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), 'Types of breakers, fuses, isolators and arresters', 'ps16-types', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), 'Breaker ratings', 'ps16-ratings', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('circuit-breakers-ratings-sf6-115');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'hvdc-facts'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('hvdc-transmission-155', 'facts-voltage-source-converter-control-182');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'hvdc-facts'), 'HVDC transmission', 'ps17-hvdc', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'hvdc-facts'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('hvdc-transmission-155', 'facts-voltage-source-converter-control-182');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-power-system-structure'), 1, 'The power system and the grid', '## What is a power system?
 
@@ -2293,6 +2301,97 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Longer cable → **less** insulation resistance.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems'), 1, 'Distribution systems', '## Parts of a distribution system
+
+```definition
+- **Feeder:** a conductor from the substation to a distribution area. **No tappings** along it, so the current is the same throughout. Designed for **current-carrying capacity**.
+- **Distributor:** a conductor from which consumers are tapped off along its length. Its current changes along it. Designed for **voltage drop** (statutory limit about ±6 %).
+- **Service mains:** the small cable from the distributor to the consumer.
+```
+
+```remember
+- **Primary distribution:** 11 kV (or 33 kV), 3-phase, 3-wire.
+- **Secondary distribution:** **400/230 V, 3-phase, 4-wire** — 400 V line for motors, 230 V phase-to-neutral for lights and fans.
+```
+
+## Connection schemes
+
+| Scheme | Description | Reliability | Cost |
+|---|---|---|---|
+| **Radial (tree)** | fed from one end only | lowest — a fault cuts off everything beyond it | cheapest |
+| **Ring main** | distributors form a closed loop, fed from one or more points | **high** — each load fed from two sides | moderate |
+| **Interconnected (mesh)** | ring fed from several substations | highest | costly |
+
+```remember
+In a **radial** distributor the consumer farthest from the feeding point sees the lowest voltage and big voltage fluctuations with load.
+```
+
+## AC versus DC distribution
+
+AC is used almost everywhere because voltage can be changed easily with transformers. DC distribution is used for traction, electrolysis, battery charging and now some data centres.
+
+## Distribution transformers
+
+They are energised all day but fully loaded only for a few hours, so they are designed for high **all-day efficiency**: small **core loss** (less than full-load copper loss), maximum efficiency at about half to three-quarter load.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design'), 1, 'Voltage drop and conductor design', '## Voltage drop in a DC distributor fed at one end
+
+Loads $I_1, I_2, \ldots$ tapped at distances from the feeding end. The current in each section is the sum of all loads **beyond** it.
+
+```formula
+Drop $= \sum(\text{section current}\times\text{section resistance})$
+For a **uniformly loaded** distributor ($i$ A per metre, length $\ell$, resistance $r$ Ω per metre of loop):
+$$V_{drop,max} = \frac{ir\ell^2}{2} = \frac{IR}{2}$$
+(half of what it would be if the total load $I = i\ell$ were at the far end).
+```
+
+```example Concentrated loads
+:::given
+DC distributor fed at A; loads 50 A at 100 m and 30 A at 200 m; loop resistance 0.1 Ω per 100 m.
+:::find
+Voltage drop at the far end.
+:::step Section A–1 carries both loads
+$50 + 30 = 80$ A, drop $80\times0.1 = 8$ V
+:::step Section 1–2 carries the far load
+$30$ A, drop $30\times0.1 = 3$ V
+:::step Total
+$8 + 3 = 11$ V
+:::answer
+**11 V drop at the far end.**
+```
+
+## Distributor fed at both ends
+
+Feeding from both ends (equal voltages) cuts the drop and improves reliability. The point of **minimum voltage** is where the current from both ends meets.
+
+```formula
+Uniform loading, fed at both ends at equal voltage: $V_{drop,max} = \dfrac{ir\ell^2}{8}$ at the middle — a quarter of the one-end value.
+```
+
+## Loss minimisation by reconfiguration
+
+In a meshed (ring) network run radially, the open point (tie switch) is chosen to **minimise losses**: open the branch that would naturally carry the **least** current, so the radial currents stay close to the natural (minimum-loss) current split of the closed ring.
+
+```example Which branch to open
+:::given
+A ring fed at one bus with load currents equal at every bus; branch impedances differ.
+:::find
+How to choose the branch to open.
+:::step Solve the closed ring: currents split inversely as the impedances of the two paths
+find the branch with the smallest current
+:::step Open that branch
+its natural current is near zero, so little changes
+:::answer
+**Open the branch that carries the least current in the closed ring** — the losses then stay close to the ring''s minimum.
+```
+
+## Kelvin''s law (economic size of conductor)
+
+```formula
+The most economical conductor size is the one for which the **annual cost of energy lost** equals the **annual interest and depreciation** on the capital cost of the conductor (the part proportional to its cross-section).
+```
+It gives the minimum total cost but ignores voltage drop and current rating, so the answer is then checked against both.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance'), 1, 'Resistance and inductance', '## The four line parameters
 
 A transmission line has **resistance** R, **inductance** L (series), **capacitance** C and **conductance** G (shunt), spread evenly along its length. This chapter finds L and C from the conductor size and spacing.
@@ -3489,6 +3588,256 @@ $0.60$ pu
 - Use the **voltage base of the zone** where the element is. A wrong voltage base is the most common error.
 - If a transformer''s rated voltages do not match the chosen bases (off-nominal), its pu impedance must be converted with the $(V_{old}/V_{new})^2$ factor.
 - Per-unit impedance of a transformer referred to either side is the **same**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-ybus'), 1, 'Y-bus and bus types', '## Why a bus admittance matrix?
+
+Load flow solves the network''s node equations $\mathbf I = \mathbf Y_{bus}\mathbf V$ at every bus. $\mathbf Y_{bus}$ is built directly from the line and transformer data.
+
+## Building Y-bus by inspection
+
+```formula
+For each line between buses i and k with series admittance $y_{ik} = 1/z_{ik}$ and total shunt (charging) admittance $y_{sh}$ (half at each end in the π model):
+- **Diagonal:** $Y_{ii} = \sum_k y_{ik} + \sum(\text{half-shunts at bus } i)$ (sum of everything connected to bus i)
+- **Off-diagonal:** $Y_{ik} = -y_{ik}$
+Shunt elements at a bus (capacitors, reactors) are added to $Y_{ii}$ only.
+```
+
+```example Two parallel lines
+:::given
+$Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$ for two identical parallel lines.
+:::find
+Series reactance of each line.
+:::step $Y_{12} = -(y + y) = -2y$; each $y = 1/(jX) = -j/X$
+$-2(-j/X) = j2/X$
+:::step Set $j2/X = j20$
+$X = 0.1$ pu
+:::step Shunt check: $Y_{11} + Y_{12}$
+$-j8 + j20 = j12$ (total line charging at bus 1)
+:::answer
+**X = 0.1 pu per line.**
+```
+
+```remember
+- $Y_{bus}$ is **symmetric** (unless there are phase-shifting transformers) and **sparse** (most buses connect to few others).
+- Number of non-zero entries $= N + 2b$ ($N$ buses, $b$ branches between different bus pairs).
+- Shunt compensation of lines changes only the **diagonal** entries.
+- $Z_{bus} = Y_{bus}^{-1}$ is full (not sparse); used in fault studies.
+```
+
+```example Sparsity
+:::given
+$1000\times1000$ Y-bus with 8000 non-zero elements.
+:::find
+Minimum number of branches.
+:::step $8000 = 1000 + 2b$
+$2b = 7000$
+:::answer
+**b = 3500.**
+```
+
+## Bus types
+
+| Bus | Specified | Unknown |
+|---|---|---|
+| **Slack (swing, reference)** | $\lvert V\rvert$, δ (= 0) | P, Q |
+| **PV (generator, voltage-controlled)** | P, $\lvert V\rvert$ | Q, δ |
+| **PQ (load)** | P, Q | $\lvert V\rvert$, δ |
+
+```remember
+- Every load flow needs **one slack bus**: it supplies the losses, which are not known in advance. A standalone source (e.g. a UPS feeding a house) is a slack bus.
+- P at PV buses comes from **economic load dispatch**.
+- If a PV generator hits its **Q limit**, Q is fixed at that limit and the bus is treated as **PQ**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-nr'), 1, 'Gauss-Seidel and Newton-Raphson', '## Load flow equations
+
+```formula
+At bus i: $$P_i - jQ_i = V_i^*\sum_kY_{ik}V_k$$
+These are **non-linear** in V, so they are solved by iteration.
+```
+
+## Gauss–Seidel method
+
+Update each bus voltage in turn using the latest values. Simple, little memory, but **slow** (many iterations, more with system size); acceleration factor (about 1.6) speeds it up.
+
+## Newton–Raphson (polar form)
+
+Linearise the equations around the present guess and solve for the corrections:
+
+```formula
+$$\begin{bmatrix}\Delta P\\ \Delta Q\end{bmatrix} = \begin{bmatrix}J_1 & J_2\\ J_3 & J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\ \Delta\lvert V\rvert\end{bmatrix}$$
+**Unknowns:** δ at every bus except the slack ($N - 1$), and $\lvert V\rvert$ at every PQ bus ($N_{PQ}$).
+$$\text{Jacobian size} = (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$$
+```
+
+```example Size of the Jacobian
+:::given
+100 buses including 10 generator buses (one is the slack).
+:::find
+Jacobian size.
+:::step Bus counts
+slack 1, PV 9, PQ 90
+:::step $2N_{PQ} + N_{PV} = 180 + 9$
+$189$
+:::answer
+**189 × 189.**
+```
+
+```example With a generator at its Q limit
+:::given
+10 buses: G1 slack; G2 at its Q limit; G3, G4 generators; L3, L4 voltage-controlled loads; L1, L2, L5, L6 plain loads.
+:::find
+Number of equations.
+:::step PV buses
+G3, G4, L3, L4 → 4
+:::step PQ buses (G2 now PQ)
+G2, L1, L2, L5, L6 → 5
+:::step $2\times5 + 4$
+$14$
+:::answer
+**14 equations.**
+```
+
+```remember
+- NR converges **quadratically**: 3–5 iterations, almost independent of system size. Each iteration costs more (Jacobian), but overall it is the standard method for large systems.
+- **Fast decoupled load flow:** uses $P \leftrightarrow \delta$ and $Q \leftrightarrow \lvert V\rvert$ coupling only ($J_2, J_3 \approx 0$) with constant matrices → very fast, good for repeated studies.
+- **DC load flow:** lossless, flat voltages, small angles → linear $P = B''\delta$; quick estimates.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld'), 1, 'Economic load dispatch', '## The problem
+
+Several generators supply a total load $P_D$. Each has a fuel cost curve $C_i(P_i)$ (Rs/h), usually quadratic: $C_i = a_iP_i^2 + b_iP_i + c_i$. **Economic load dispatch (ELD)** finds the outputs that meet the load at **minimum total cost**.
+
+```definition
+**Incremental cost (IC):** the extra cost per hour of producing one more MW: $\lambda_i = \dfrac{dC_i}{dP_i}$ (Rs/MWh). For a quadratic cost: $\lambda_i = 2a_iP_i + b_i$.
+```
+
+## Equal incremental cost rule (losses neglected)
+
+```formula
+At minimum total cost, all units run at the **same incremental cost**:
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \cdots = \lambda, \qquad \sum P_i = P_D$$
+(within each unit''s limits $P_{i,min} \le P_i \le P_{i,max}$; a unit at a limit is fixed there and the rest share the remainder).
+```
+
+Why? If one unit had a lower IC, shifting 1 MW to it from a higher-IC unit would cut the total cost; this can go on until the ICs are equal.
+
+```example Two units, 200 MW
+:::given
+$\lambda_1 = 2.0 + 0.01P_1$, $\lambda_2 = 1.6 + 0.02P_2$; $P_1 + P_2 = 200$ MW.
+:::find
+$P_1$, $P_2$, λ.
+:::step Put $P_2 = 200 - P_1$ into equal IC
+$2.0 + 0.01P_1 = 1.6 + 0.02(200 - P_1)$
+:::step Right side
+$1.6 + 4 - 0.02P_1 = 5.6 - 0.02P_1$
+:::step Collect
+$0.03P_1 = 3.6$
+:::step Solve
+$P_1 = 120$ MW, $P_2 = 80$ MW
+:::step λ
+$2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
+:::answer
+**$P_1 = 120$ MW, $P_2 = 80$ MW, λ = 3.2 per MWh.**
+```
+
+```example Calculator-free shortcut
+:::given
+$\lambda_1 = 40 + 0.2P_1$, $\lambda_2 = 32 + 0.4P_2$, load 260 MW.
+:::find
+$P_1$, $P_2$.
+:::step Equal λ with $P_2 = 260 - P_1$
+$40 + 0.2P_1 = 32 + 104 - 0.4P_1$
+:::step Collect
+$0.6P_1 = 96$
+:::step Solve
+$P_1 = 160$, $P_2 = 100$ MW
+:::answer
+**160 MW and 100 MW** (λ = 72). Check by option elimination: only one option makes both ICs equal.
+```
+
+```remember
+- The unit with the **flatter** IC curve (smaller slope) picks up more of any load change.
+- Changing a constant term $c_i$ (no-load cost) does not change the dispatch; changing $a_i$ or $b_i$ does.
+```
+
+## Including transmission losses
+
+```formula
+Losses $P_L = \sum\sum P_iB_{ij}P_j$ (B-coefficients). Then
+$$\frac{dC_i}{dP_i}\cdot L_i = \lambda, \qquad L_i = \frac{1}{1 - \partial P_L/\partial P_i}$$
+$L_i$ = **penalty factor**: a unit whose output causes more loss is "penalised" and runs less.
+```
+
+## Unit commitment (brief)
+
+Deciding **which** units to switch on for each hour (start-up costs, minimum up/down times, spinning reserve) comes before ELD, which shares the load among the committed units.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## Frequency and load balance
+
+When load rises, generators slow down (their kinetic energy supplies the difference), and the frequency falls. **Load frequency control (LFC)** adjusts **turbine input** (steam/water) to match load and hold frequency.
+
+```remember
+Two control loops act almost independently:
+- **P–f loop:** governor → turbine input → real power and frequency.
+- **Q–V loop:** automatic voltage regulator (AVR) → excitation → reactive power and voltage.
+```
+
+## Speed governor and droop
+
+```definition
+**Speed regulation (droop) R:** the fall in frequency per unit rise in output:
+$$R = \frac{\Delta f}{\Delta P}\ \ (\text{Hz/MW or pu})$$
+A 4 % droop means the frequency falls 4 % (2 Hz on 50 Hz) when the unit goes from no load to full load.
+Without droop (isochronous), parallel units could not share load stably.
+```
+
+```example Droop line
+:::given
+Generator at 100 MW, 50 Hz. Load rises; output +10 MW and frequency falls to 49.75 Hz. Later the frequency is 49.25 Hz.
+:::find
+Output then.
+:::step Droop slope: 10 MW per 0.25 Hz
+$40$ MW per Hz
+:::step Total fall from 50 Hz
+$0.75$ Hz
+:::step Extra output $= 0.75\times40$
+$30$ MW
+:::answer
+**130 MW.**
+```
+
+## Several units in one area
+
+```formula
+Units in parallel share a load change in inverse proportion to their droops:
+$$\Delta f = -\frac{\Delta P_L}{\frac{1}{R_1} + \frac{1}{R_2} + \cdots + D}$$
+$D$ = load damping (pu MW per pu Hz; load falls with frequency). $\beta = \sum\frac1R + D$ is the **area frequency response characteristic**.
+Each unit''s share: $\Delta P_i = -\Delta f/R_i$.
+```
+
+```example Two units
+:::given
+$R_1 = 0.1$ pu, $R_2 = 0.08$ pu, load change 0.09 pu, $D = 0$.
+:::find
+Frequency change and sharing.
+:::step $\frac1{R_1} + \frac1{R_2} = 10 + 12.5$
+$22.5$
+:::step $\Delta f = -0.09/22.5$
+$-0.004$ pu (−0.2 Hz)
+:::step Shares $0.004\times10$ and $0.004\times12.5$
+$0.04$ and $0.05$ pu
+:::answer
+**Δf = −0.004 pu; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu.**
+```
+
+## Primary and secondary control
+
+```remember
+- **Primary control** (governor droop): acts in seconds; arrests the fall but leaves a **steady-state frequency error**.
+- **Secondary control (supplementary / automatic generation control, AGC):** an **integral** controller resets the governor set points to bring frequency back to 50 Hz (zero steady-state error).
+- **Two-area systems:** each area controls its **area control error** $ACE = \Delta P_{tie} + B\Delta f$, so each area absorbs its own load change and tie-line flow returns to schedule.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## What is stability?
@@ -4833,6 +5182,53 @@ $35$ kA
 :::answer
 Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps17-hvdc'), 1, 'HVDC transmission', '## HVDC link
+
+```definition
+**HVDC transmission:** AC is converted to DC at the sending end (**rectifier**), sent over a DC line or cable, and converted back to AC (**inverter**). Generation and distribution remain **AC**.
+```
+
+## Types of DC links
+
+- **Monopolar:** one conductor, earth/sea return.
+- **Bipolar:** two conductors (+ and −), the most common; each pole can run alone.
+- **Homopolar:** two conductors of the same polarity, earth return.
+- **Back-to-back:** rectifier and inverter in the same station, no line — joins two AC grids of different frequency or ones that are not synchronised.
+
+## Advantages and disadvantages
+
+```remember
+**Advantages:**
+- No reactive power, no skin effect, no charging current → **lower line losses** and cheaper line (fewer conductors, smaller towers) over long distances.
+- **No stability limit** on distance; connects **asynchronous** systems.
+- Fast, accurate control of power flow; does not raise fault levels of the AC systems.
+- Long submarine/underground cables possible (no capacitive charging).
+**Disadvantages:**
+- **Costly converter stations**; converters **absorb reactive power** (50–60 % of the DC power) and create **harmonics** (filters needed).
+- DC circuit breaking is difficult (no current zero).
+- **Break-even distance:** about 500–800 km for overhead lines, 30–50 km for cables.
+```
+
+## Line-commutated converter (LCC)
+
+```formula
+6-pulse bridge with firing delay α (rectifier) or extinction angle γ (inverter):
+$$V_d = 1.35V_L\cos\alpha - \frac{3}{\pi}\omega L_cI_d$$
+- Rectifier: $\alpha$ small (5–20°) → $V_d$ positive.
+- Inverter: $\alpha$ beyond 90° → $V_d$ negative (power flows back to AC).
+```
+
+```remember
+- An LCC is a **current-source** converter: a big smoothing reactor keeps DC current constant. So: **voltage harmonics on the DC side** ($6n$: 300, 600 Hz…), **current harmonics on the AC side** ($6n \pm 1$: 5th, 7th, 11th, 13th…).
+- Thyristors conduct in one direction only, so the **DC current cannot reverse**. To **reverse power flow**, the DC **voltage polarity** at both ends is reversed (rectifier becomes inverter and vice versa).
+- **12-pulse** converters (two bridges fed from Y–Y and Y–Δ transformers) cancel the 5th and 7th harmonics.
+- Control: rectifier usually on constant current, inverter on constant extinction angle.
+```
+
+## FACTS (brief)
+
+Flexible AC transmission systems use power electronics to control AC line power flow and voltage: **SVC** and **STATCOM** (shunt), **TCSC** (series), **UPFC** (both). See the AC controllers and SVC chapter for details.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -14216,6 +14612,178 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps4-systems';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-65';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '65')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following distribution systems is more reliable?', 'Which of the following distribution systems is more reliable?
+', '**Idea:** In a ring main, every load point is fed from **two** directions.
+
+**Steps:** A fault on one section is isolated and supply continues from the other side → **ring main** is most reliable.
+
+**Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
+
+**Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-65', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following distribution systems is more reliable?'), stem_md = 'Which of the following distribution systems is more reliable?
+', solution_md = '**Idea:** In a ring main, every load point is fed from **two** directions.
+
+**Steps:** A fault on one section is isolated and supply continues from the other side → **ring main** is most reliable.
+
+**Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
+
+**Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Radial system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tree system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Ring main system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All are equally reliable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps4-systems');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps4-systems';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A 3-phase, 4-wire system is commonly used for', 'A 3-phase, 4-wire system is commonly used for
+', '**Idea:** Consumers need both 3-phase (motors) and single-phase (lights, fans) supply.
+
+**Steps:** The 4th wire (neutral) gives 230 V single-phase along with 400 V three-phase → **secondary (LV) distribution**.
+
+**Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
+
+**Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 4-wire system is commonly used for'), stem_md = 'A 3-phase, 4-wire system is commonly used for
+', solution_md = '**Idea:** Consumers need both 3-phase (motors) and single-phase (lights, fans) supply.
+
+**Steps:** The 4th wire (neutral) gives 230 V single-phase along with 400 V three-phase → **secondary (LV) distribution**.
+
+**Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
+
+**Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'primary distribution', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'secondary distribution', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'primary transmission', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'secondary transmission', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps4-systems');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps4-design';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The main criterion for selection of the size of a distributor for a radial distribution system is', 'The main criterion for selection of the size of a distributor for a radial distribution system is
+', '**Idea:** A distributor feeds consumers along its length; they must all get voltage within ±6 %.
+
+**Steps:** So a distributor is sized by **voltage drop**. A **feeder** (no tapping) is sized by **current-carrying capacity**.
+
+**Trap:** Corona matters only at high voltage.
+
+**Also remember:** feeder → current; distributor → voltage drop.
+
+**Asked before (APSC):** JM APGCL 2023 Q19 (feeder is designed mainly from current-carrying capacity)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main criterion for selection of the size of a distributor for a radial distribution system is'), stem_md = 'The main criterion for selection of the size of a distributor for a radial distribution system is
+', solution_md = '**Idea:** A distributor feeds consumers along its length; they must all get voltage within ±6 %.
+
+**Steps:** So a distributor is sized by **voltage drop**. A **feeder** (no tapping) is sized by **current-carrying capacity**.
+
+**Trap:** Corona matters only at high voltage.
+
+**Also remember:** feeder → current; distributor → voltage drop.
+
+**Asked before (APSC):** JM APGCL 2023 Q19 (feeder is designed mainly from current-carrying capacity)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltage drop', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'corona loss', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'temperature rise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'capital cost', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps4-design');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps4-design';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Distribution transformers have core losses', 'Distribution transformers have core losses
+', '**Idea:** A distribution transformer stays energised 24 h but is fully loaded only for a few hours.
+
+**Steps:** To keep **all-day efficiency** high, it is designed with small core (iron) loss → core loss **less than** full-load copper loss (maximum efficiency at about half load).
+
+**Trap:** Power transformers (always heavily loaded) are designed for max efficiency near full load.
+
+**Also remember:** max efficiency when copper loss = core loss.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Distribution transformers have core losses'), stem_md = 'Distribution transformers have core losses
+', solution_md = '**Idea:** A distribution transformer stays energised 24 h but is fully loaded only for a few hours.
+
+**Steps:** To keep **all-day efficiency** high, it is designed with small core (iron) loss → core loss **less than** full-load copper loss (maximum efficiency at about half load).
+
+**Trap:** Power transformers (always heavily loaded) are designed for max efficiency near full load.
+
+**Also remember:** max efficiency when copper loss = core loss.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'more than copper losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'less than copper losses', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'equal to copper losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'equal to 5 times copper losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps4-design');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps5-inductance';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-98';
   IF qid IS NULL THEN
@@ -15749,6 +16317,679 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps8-per-unit');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-46';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '46'), ('AEGCL-2023', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the...', 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
+', '**Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
+
+**Steps:** 1 slack, 9 PV, 90 PQ. Size $= 99 + 90 = $ **189 × 189**.
+
+**Trap:** Forgetting that the slack is one of the 10 generator buses.
+
+**Also remember:** size $= 2N - 2 - N_{PV}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-46', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the...'), stem_md = 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
+', solution_md = '**Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
+
+**Steps:** 1 slack, 9 PV, 90 PQ. Size $= 99 + 90 = $ **189 × 189**.
+
+**Trap:** Forgetting that the slack is one of the 10 generator buses.
+
+**Also remember:** size $= 2N - 2 - N_{PV}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '46', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '35', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46', '35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '189 × 189', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 × 100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90 × 90', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '180 × 180', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-83';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '83')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...', 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
+', '**Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
+
+**Steps:** PV buses $= 200 - 160 - 1 = 39$. Equations $= 2\times160 + 39 = $ **359**.
+
+**Trap:** Counting the slack (398 = 2 × 199).
+
+**Also remember:** PV bus: P equation only (|V| is known).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-83', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...'), stem_md = 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
+', solution_md = '**Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
+
+**Steps:** PV buses $= 200 - 160 - 1 = 39$. Equations $= 2\times160 + 39 = $ **359**.
+
+**Trap:** Counting the slack (398 = 2 × 199).
+
+**Also remember:** PV bus: P equation only (|V| is known).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '83', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '334', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '357', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '359', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '398', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 183-bus power system has 150 PQ buses and 32 PV buses. In the general case, to obtain the load flow solution using Newton-Raphson method in polar...', 'A 183-bus power system has 150 PQ buses and 32 PV buses. In the general case, to obtain the load flow solution using Newton-Raphson method in polar coordinates, the minimum number of simultaneous equations to be solved is
+', '**Idea:** $2N_{PQ} + N_{PV}$.
+
+**Steps:** $2\times150 + 32 = $ **332**.
+
+**Trap:** 364 counts two equations per PV bus.
+
+**Also remember:** slack bus: no equation.
+', 'READY', 'NAT', 332, 332, 1, 'UNVERIFIED', 'gate-2014-s3-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 183-bus power system has 150 PQ buses and 32 PV buses. In the general case, to obtain the load flow solution using Newton-Raphson method in polar...'), stem_md = 'A 183-bus power system has 150 PQ buses and 32 PV buses. In the general case, to obtain the load flow solution using Newton-Raphson method in polar coordinates, the minimum number of simultaneous equations to be solved is
+', solution_md = '**Idea:** $2N_{PQ} + N_{PV}$.
+
+**Steps:** $2\times150 + 32 = $ **332**.
+
+**Trap:** 364 counts two equations per PV bus.
+
+**Also remember:** slack bus: no equation.
+', status = 'READY', answer_type = 'NAT', nat_min = 332, nat_max = 332, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '332', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '333', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '364', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '365', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition...', 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition to PQ buses and a slack bus, the total number of buses in the system is
+', '**Idea:** Jacobian size $= 2N_{PQ} + N_{PV}$.
+
+**Steps:** $2N_{PQ} + 20 = 100$ → $N_{PQ} = 40$. Total $= 40 + 20 + 1 = $ **61**.
+
+**Trap:** Forgetting the slack (60).
+
+**Also remember:** work back from the formula, then add the slack.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition...'), stem_md = 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition to PQ buses and a slack bus, the total number of buses in the system is
+', solution_md = '**Idea:** Jacobian size $= 2N_{PQ} + N_{PV}$.
+
+**Steps:** $2N_{PQ} + 20 = 100$ → $N_{PQ} = 40$. Total $= 40 + 20 + 1 = $ **61**.
+
+**Trap:** Forgetting the slack (60).
+
+**Also remember:** work back from the formula, then add the slack.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '41', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '61', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '81', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 10-bus power system consists of four generator buses G1–G4 and six load buses L1–L6. G1 is the slack bus, and load buses L3 and L4 are voltage controlled...', 'A 10-bus power system consists of four generator buses G1–G4 and six load buses L1–L6. G1 is the slack bus, and load buses L3 and L4 are voltage controlled buses. The generator at bus G2 cannot supply the required reactive power demand, and hence it is operating at its maximum reactive power limit. The number of non-linear equations required for solving the load flow problem using Newton-Raphson method in polar form is
+', '**Idea:** A generator at its Q limit becomes a **PQ** bus (Q fixed, |V| free).
+
+**Steps:** PV: G3, G4, L3, L4 = 4. PQ: G2, L1, L2, L5, L6 = 5. Equations $= 2\times5 + 4 = $ **14**.
+
+**Trap:** Keeping G2 as PV (13) or treating L3, L4 as PQ.
+
+**Also remember:** PV ↔ PQ switching happens whenever Q limits are hit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 10-bus power system consists of four generator buses G1–G4 and six load buses L1–L6. G1 is the slack bus, and load buses L3 and L4 are voltage controlled...'), stem_md = 'A 10-bus power system consists of four generator buses G1–G4 and six load buses L1–L6. G1 is the slack bus, and load buses L3 and L4 are voltage controlled buses. The generator at bus G2 cannot supply the required reactive power demand, and hence it is operating at its maximum reactive power limit. The number of non-linear equations required for solving the load flow problem using Newton-Raphson method in polar form is
+', solution_md = '**Idea:** A generator at its Q limit becomes a **PQ** bus (Q fixed, |V| free).
+
+**Steps:** PV: G3, G4, L3, L4 = 4. PQ: G2, L1, L2, L5, L6 = 5. Equations $= 2\times5 + 4 = $ **14**.
+
+**Trap:** Keeping G2 as PV (13) or treating L3, L4 as PQ.
+
+**Also remember:** PV ↔ PQ switching happens whenever Q limits are hit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '14', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-86';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '86')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?', 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?
+', '**Idea:** PV bus: P and |V| are specified.
+
+**Steps:** Unknowns: **Q** and δ.
+
+**Trap:** |V| is exactly what a voltage-controlled bus fixes.
+
+**Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-86', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?'), stem_md = 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?
+', solution_md = '**Idea:** PV bus: P and |V| are specified.
+
+**Steps:** Unknowns: **Q** and δ.
+
+**Trap:** |V| is exactly what a voltage-controlled bus fixes.
+
+**Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '86', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Real power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Reactive power', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Absolute value of voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is', 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is
+', '**Idea:** How much each generator should produce is decided by economic scheduling.
+
+**Steps:** P at PV buses comes from the **economic load dispatch** solution.
+
+**Trap:** Rated output is only the upper limit.
+
+**Also remember:** the slack bus picks up the losses, which are known only after the load flow.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is'), stem_md = 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is
+', solution_md = '**Idea:** How much each generator should produce is decided by economic scheduling.
+
+**Steps:** P at PV buses comes from the **economic load dispatch** solution.
+
+**Trap:** Rated output is only the upper limit.
+
+**Also remember:** the slack bus picks up the losses, which are known only after the load flow.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'solution of economic load dispatch', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'rated power output of the generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'rated voltage of the generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'base power of the generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms....', 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms. As per a Newton-Raphson load-flow formulation, the UPS would be represented as a
+', '**Idea:** The UPS is the **only** source: it fixes voltage magnitude and angle, and supplies whatever the load needs.
+
+**Steps:** That is exactly the **slack (reference) bus**.
+
+**Trap:** A PV bus has a fixed P; the UPS''s P follows the load.
+
+**Also remember:** every load flow needs one slack bus.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms....'), stem_md = 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms. As per a Newton-Raphson load-flow formulation, the UPS would be represented as a
+', solution_md = '**Idea:** The UPS is the **only** source: it fixes voltage magnitude and angle, and supplies whatever the load needs.
+
+**Steps:** That is exactly the **slack (reference) bus**.
+
+**Trap:** A PV bus has a fixed P; the UPS''s P follows the load.
+
+**Also remember:** every load flow needs one slack bus.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Slack bus', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'PV bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'PQ bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Load bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and...', 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and transformers) in this system are
+', '**Idea:** Non-zeros = diagonal (one per bus) + 2 per branch (symmetric off-diagonals).
+
+**Steps:** $8000 = 1000 + 2b$ → **b = 3500** (minimum, since parallel branches share entries).
+
+**Trap:** Forgetting the diagonal (4000).
+
+**Also remember:** Y-bus is **sparse** and symmetric (without phase shifters).
+', 'READY', 'NAT', 3500, 3500, 1, 'UNVERIFIED', 'gate-2018-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and...'), stem_md = 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and transformers) in this system are
+', solution_md = '**Idea:** Non-zeros = diagonal (one per bus) + 2 per branch (symmetric off-diagonals).
+
+**Steps:** $8000 = 1000 + 2b$ → **b = 3500** (minimum, since parallel branches share entries).
+
+**Trap:** Forgetting the diagonal (4000).
+
+**Also remember:** Y-bus is **sparse** and symmetric (without phase shifters).
+', status = 'READY', answer_type = 'NAT', nat_min = 3500, nat_max = 3500, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3500', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y{bus} = \begin{bmatrix}-j8 & j20\\...', 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$. The magnitude of the series reactance of each line in pu (round off up to one decimal place) is
+', '**Idea:** $Y_{12} = -(\text{total series admittance})$.
+
+**Steps:** Two lines, each $y = \dfrac{1}{jX} = -\dfrac jX$. $Y_{12} = -2y = \dfrac{j2}{X} = j20$ → **X = 0.1 pu**.
+
+**Trap:** Using one line only (0.05).
+
+**Also remember:** $Y_{11} - (-Y_{12}) = j12$ is the total shunt (line charging).
+', 'READY', 'NAT', 0.1, 0.1, 1, 'UNVERIFIED', 'gate-2019-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y{bus} = \begin{bmatrix}-j8 & j20\\...'), stem_md = 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$. The magnitude of the series reactance of each line in pu (round off up to one decimal place) is
+', solution_md = '**Idea:** $Y_{12} = -(\text{total series admittance})$.
+
+**Steps:** Two lines, each $y = \dfrac{1}{jX} = -\dfrac jX$. $Y_{12} = -2y = \dfrac{j2}{X} = j20$ → **X = 0.1 pu**.
+
+**Trap:** Using one line only (0.05).
+
+**Also remember:** $Y_{11} - (-Y_{12}) = j12$ is the total shunt (line charging).
+', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.05', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider a power system with N buses, of which P are generator buses (one of them the slack) and the remaining Q are load buses (where there is no...', 'Consider a power system with N buses, of which P are generator buses (one of them the slack) and the remaining Q are load buses (where there is no generation). Assume that there are no reactive power-limit violations at the generator buses. What is the size of the Jacobian matrix in the Newton-Raphson load flow method (polar)?
+', '**Idea:** Size $= (N - 1) + N_{PQ}$.
+
+**Steps:** $N - 1 + Q = N - 1 + (N - P) = $ **$2N - P - 1$**.
+
+**Trap:** $2N\times2N$ counts the slack and both equations at PV buses.
+
+**Also remember:** PV buses = P − 1.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a power system with N buses, of which P are generator buses (one of them the slack) and the remaining Q are load buses (where there is no...'), stem_md = 'Consider a power system with N buses, of which P are generator buses (one of them the slack) and the remaining Q are load buses (where there is no generation). Assume that there are no reactive power-limit violations at the generator buses. What is the size of the Jacobian matrix in the Newton-Raphson load flow method (polar)?
+', solution_md = '**Idea:** Size $= (N - 1) + N_{PQ}$.
+
+**Steps:** $N - 1 + Q = N - 1 + (N - P) = $ **$2N - P - 1$**.
+
+**Trap:** $2N\times2N$ counts the slack and both equations at PV buses.
+
+**Also remember:** PV buses = P − 1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2N\times2N$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(2N - P - 1)\times(2N - P - 1)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(N - 1)\times(N - 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2Q\times2Q$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-41';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC1}{dP1} = 2.0 + 0.01P1$ and $\dfrac{dC2}{dP2} = 1.6 +...', 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC_1}{dP_1} = 2.0 + 0.01P_1$ and $\dfrac{dC_2}{dP_2} = 1.6 + 0.02P_2$. What should be the values of $P_1$ and $P_2$ for economic operation?
+', '**Idea:** Equal incremental cost: $\lambda_1 = \lambda_2$, with $P_1 + P_2 = 200$.
+
+**Steps:** $2 + 0.01P_1 = 1.6 + 0.02(200 - P_1) = 5.6 - 0.02P_1$ → $0.03P_1 = 3.6$ → $P_1 = 120$, $P_2 = 80$ MW. ($\lambda = 3.2$)
+
+**Trap:** Sharing equally.
+
+**Also remember:** check λ: $2 + 1.2 = 3.2$ and $1.6 + 1.6 = 3.2$ ✓.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-41', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC1}{dP1} = 2.0 + 0.01P1$ and $\dfrac{dC2}{dP2} = 1.6 +...'), stem_md = 'The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC_1}{dP_1} = 2.0 + 0.01P_1$ and $\dfrac{dC_2}{dP_2} = 1.6 + 0.02P_2$. What should be the values of $P_1$ and $P_2$ for economic operation?
+', solution_md = '**Idea:** Equal incremental cost: $\lambda_1 = \lambda_2$, with $P_1 + P_2 = 200$.
+
+**Steps:** $2 + 0.01P_1 = 1.6 + 0.02(200 - P_1) = 5.6 - 0.02P_1$ → $0.03P_1 = 3.6$ → $P_1 = 120$, $P_2 = 80$ MW. ($\lambda = 3.2$)
+
+**Trap:** Sharing equally.
+
+**Also remember:** check λ: $2 + 1.2 = 3.2$ and $1.6 + 1.6 = 3.2$ ✓.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '41', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_1 = P_2 = 100$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_1 = 80$ MW, $P_2 = 120$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 200$ MW, $P_2 = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two generators have incremental-cost characteristics $\dfrac{dF1}{dP1} = 40 + 0.2P1$ and $\dfrac{dF2}{dP2} = 32 + 0.4P2$ (P in MW). The total load is 260...', 'Two generators have incremental-cost characteristics $\dfrac{dF_1}{dP_1} = 40 + 0.2P_1$ and $\dfrac{dF_2}{dP_2} = 32 + 0.4P_2$ (P in MW). The total load is 260 MW. Neglecting losses, the optimal generation of each generator is
+', '**Idea:** Equal λ and the power balance.
+
+**Steps:** $40 + 0.2P_1 = 32 + 0.4(260 - P_1) = 136 - 0.4P_1$ → $0.6P_1 = 96$ → **$P_1 = 160$, $P_2 = 100$ MW** (λ = 72).
+
+**Trap:** Swapping the answers.
+
+**Also remember:** the unit with the flatter incremental-cost curve takes more load.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two generators have incremental-cost characteristics $\dfrac{dF1}{dP1} = 40 + 0.2P1$ and $\dfrac{dF2}{dP2} = 32 + 0.4P2$ (P in MW). The total load is 260...'), stem_md = 'Two generators have incremental-cost characteristics $\dfrac{dF_1}{dP_1} = 40 + 0.2P_1$ and $\dfrac{dF_2}{dP_2} = 32 + 0.4P_2$ (P in MW). The total load is 260 MW. Neglecting losses, the optimal generation of each generator is
+', solution_md = '**Idea:** Equal λ and the power balance.
+
+**Steps:** $40 + 0.2P_1 = 32 + 0.4(260 - P_1) = 136 - 0.4P_1$ → $0.6P_1 = 96$ → **$P_1 = 160$, $P_2 = 100$ MW** (λ = 72).
+
+**Trap:** Swapping the answers.
+
+**Also remember:** the unit with the flatter incremental-cost curve takes more load.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_1 = 160$ MW, $P_2 = 100$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_1 = 100$ MW, $P_2 = 160$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 130$ MW, $P_2 = 130$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 180$ MW, $P_2 = 80$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps11-lfc';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-79';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '79')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Load frequency control is achieved by properly matching the individual machine''s', 'Load frequency control is achieved by properly matching the individual machine''s
+', '**Idea:** Frequency falls when load (electrical output) exceeds mechanical input.
+
+**Steps:** The governor adjusts **turbine input** (steam/water) to match load → frequency held.
+
+**Trap:** Reactive power and voltage are the AVR''s job.
+
+**Also remember:** P–f loop (governor) and Q–V loop (AVR) are almost independent.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-79', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Load frequency control is achieved by properly matching the individual machine''s'), stem_md = 'Load frequency control is achieved by properly matching the individual machine''s
+', solution_md = '**Idea:** Frequency falls when load (electrical output) exceeds mechanical input.
+
+**Steps:** The governor adjusts **turbine input** (steam/water) to match load → frequency held.
+
+**Trap:** Reactive power and voltage are the AVR''s job.
+
+**Also remember:** P–f loop (governor) and Q–V loop (AVR) are almost independent.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '79', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('79');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reactive powers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'generated voltages', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'turbine inputs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'turbine and generator ratings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps11-lfc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single 50 Hz synchronous generator on droop control was delivering 100 MW power to a system. Due to increase in load, generator power had to be increased...', 'A single 50 Hz synchronous generator on droop control was delivering 100 MW power to a system. Due to increase in load, generator power had to be increased by 10 MW, as a result of which, system frequency dropped to 49.75 Hz. Further increase in load in the system resulted in a frequency of 49.25 Hz. At this condition, the power in MW supplied by the generator is
+', '**Idea:** Droop is linear: ΔP ∝ Δf.
+
+**Steps:** 10 MW per 0.25 Hz = 40 MW/Hz. From 50 to 49.25: 0.75 Hz → 30 MW. Power $= 100 + 30 = $ **130 MW**.
+
+**Trap:** Counting from 49.75 only (120 MW).
+
+**Also remember:** droop $R = \Delta f/\Delta P$.
+', 'READY', 'NAT', 130, 130, 1, 'UNVERIFIED', 'gate-2020-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single 50 Hz synchronous generator on droop control was delivering 100 MW power to a system. Due to increase in load, generator power had to be increased...'), stem_md = 'A single 50 Hz synchronous generator on droop control was delivering 100 MW power to a system. Due to increase in load, generator power had to be increased by 10 MW, as a result of which, system frequency dropped to 49.75 Hz. Further increase in load in the system resulted in a frequency of 49.25 Hz. At this condition, the power in MW supplied by the generator is
+', solution_md = '**Idea:** Droop is linear: ΔP ∝ Δf.
+
+**Steps:** 10 MW per 0.25 Hz = 40 MW/Hz. From 50 to 49.25: 0.75 Hz → 30 MW. Power $= 100 + 30 = $ **130 MW**.
+
+**Trap:** Counting from 49.75 only (120 MW).
+
+**Also remember:** droop $R = \Delta f/\Delta P$.
+', status = 'READY', answer_type = 'NAT', nat_min = 130, nat_max = 130, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '120.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '125.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '130.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps11-lfc';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-84';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '84')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...', 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
+', '**Idea:** Units in parallel: their $1/R$ add.
+
+**Steps:** $\dfrac1{0.1} + \dfrac1{0.08} = 10 + 12.5 = 22.5$. $\Delta f = -\dfrac{0.09}{22.5} = $ **−0.004 pu** (0.2 Hz on 50 Hz).
+
+**Trap:** Adding R values.
+
+**Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...'), stem_md = 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
+', solution_md = '**Idea:** Units in parallel: their $1/R$ add.
+
+**Steps:** $\dfrac1{0.1} + \dfrac1{0.08} = 10 + 12.5 = 22.5$. $\Delta f = -\dfrac{0.09}{22.5} = $ **−0.004 pu** (0.2 Hz on 50 Hz).
+
+**Trap:** Adding R values.
+
+**Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−0.004 pu', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−0.009 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−0.0072 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−0.04 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps12-swing';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-85';
@@ -17394,6 +18635,136 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps17-hvdc';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In HVDC transmission, there are predominant', 'In HVDC transmission, there are predominant
+', '**Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
+
+**Steps:** DC current is smooth, so DC **voltage** carries the ripple (6n harmonics); AC side gets quasi-square **currents** ($6n \pm 1$). **(A)**.
+
+**Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
+
+**Also remember:** AC filters (also supplying VARs) and DC filters are installed.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In HVDC transmission, there are predominant'), stem_md = 'In HVDC transmission, there are predominant
+', solution_md = '**Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
+
+**Steps:** DC current is smooth, so DC **voltage** carries the ripple (6n harmonics); AC side gets quasi-square **currents** ($6n \pm 1$). **(A)**.
+
+**Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
+
+**Also remember:** AC filters (also supplying VARs) and DC filters are installed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltage harmonics on d.c. side and current harmonics on a.c. side of converters', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'current harmonics on d.c. side and voltage harmonics on a.c. side of converters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'voltage harmonics on both sides of converters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'current harmonics on both sides of converters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps17-hvdc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Bulk power transmission over long HVDC lines is preferred on account of', 'Bulk power transmission over long HVDC lines is preferred on account of
+', '**Idea:** DC lines have no reactive current, no skin effect, two (or one) conductors.
+
+**Steps:** → **lower line losses** (and cheaper line) over long distances.
+
+**Trap:** HVDC terminals are **expensive** and make harmonics; DC breaking is hard.
+
+**Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
+
+**Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bulk power transmission over long HVDC lines is preferred on account of'), stem_md = 'Bulk power transmission over long HVDC lines is preferred on account of
+', solution_md = '**Idea:** DC lines have no reactive current, no skin effect, two (or one) conductors.
+
+**Steps:** → **lower line losses** (and cheaper line) over long distances.
+
+**Trap:** HVDC terminals are **expensive** and make harmonics; DC breaking is hard.
+
+**Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
+
+**Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low cost of HVDC terminals', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'no harmonic problems', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'minimum line power losses', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'simple protection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps17-hvdc';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In an HVDC system', 'In an HVDC system
+', '**Idea:** Only the **transmission** link is DC.
+
+**Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
+
+**Trap:** Thinking HVDC means a DC system end to end.
+
+**Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an HVDC system'), stem_md = 'In an HVDC system
+', solution_md = '**Idea:** Only the **transmission** link is DC.
+
+**Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
+
+**Trap:** Thinking HVDC means a DC system end to end.
+
+**Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'both generation and distribution are DC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'generation is AC and distribution is DC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'generation is DC and distribution is AC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both generation and distribution are AC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

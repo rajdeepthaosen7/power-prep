@@ -1,0 +1,64 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-41
+  topic: ps10-eld
+  sources:
+  - code: AEGCL-2023
+    q: '41'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The incremental cost characteristics of two generators delivering a total load of 200 MW are $\dfrac{dC_1}{dP_1} = 2.0 + 0.01P_1$ and $\dfrac{dC_2}{dP_2} = 1.6 + 0.02P_2$. What should be the values of $P_1$ and $P_2$ for economic operation?
+  options:
+  - label: A
+    md: $P_1 = P_2 = 100$ MW
+  - label: B
+    md: $P_1 = 80$ MW, $P_2 = 120$ MW
+  - label: C
+    md: $P_1 = 120$ MW, $P_2 = 80$ MW
+    correct: true
+  - label: D
+    md: $P_1 = 200$ MW, $P_2 = 0$
+  solution: |
+    **Idea:** Equal incremental cost: $\lambda_1 = \lambda_2$, with $P_1 + P_2 = 200$.
+
+    **Steps:** $2 + 0.01P_1 = 1.6 + 0.02(200 - P_1) = 5.6 - 0.02P_1$ → $0.03P_1 = 3.6$ → $P_1 = 120$, $P_2 = 80$ MW. ($\lambda = 3.2$)
+
+    **Trap:** Sharing equally.
+
+    **Also remember:** check λ: $2 + 1.2 = 3.2$ and $1.6 + 1.6 = 3.2$ ✓.
+- key: gate-2021-10
+  topic: ps10-eld
+  sources:
+  - code: GATE-2021
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two generators have incremental-cost characteristics $\dfrac{dF_1}{dP_1} = 40 + 0.2P_1$ and $\dfrac{dF_2}{dP_2} = 32 + 0.4P_2$ (P in MW). The total load is 260 MW. Neglecting losses, the optimal generation of each generator is
+  options:
+  - label: A
+    md: $P_1 = 160$ MW, $P_2 = 100$ MW
+    correct: true
+  - label: B
+    md: $P_1 = 100$ MW, $P_2 = 160$ MW
+  - label: C
+    md: $P_1 = 130$ MW, $P_2 = 130$ MW
+  - label: D
+    md: $P_1 = 180$ MW, $P_2 = 80$ MW
+  solution: |
+    **Idea:** Equal λ and the power balance.
+
+    **Steps:** $40 + 0.2P_1 = 32 + 0.4(260 - P_1) = 136 - 0.4P_1$ → $0.6P_1 = 96$ → **$P_1 = 160$, $P_2 = 100$ MW** (λ = 72).
+
+    **Trap:** Swapping the answers.
+
+    **Also remember:** the unit with the flatter incremental-cost curve takes more load.

@@ -1,0 +1,128 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: jmaegcl-2023-65
+  topic: ps4-systems
+  sources:
+  - code: JMAEGCL-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following distribution systems is more reliable?
+  options:
+  - label: A
+    md: Radial system
+  - label: B
+    md: Tree system
+  - label: C
+    md: Ring main system
+    correct: true
+  - label: D
+    md: All are equally reliable
+  solution: |
+    **Idea:** In a ring main, every load point is fed from **two** directions.
+
+    **Steps:** A fault on one section is isolated and supply continues from the other side → **ring main** is most reliable.
+
+    **Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
+
+    **Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+- key: jmapgcl-2023-7
+  topic: ps4-systems
+  sources:
+  - code: JMAPGCL-2023
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 4-wire system is commonly used for
+  options:
+  - label: A
+    md: primary distribution
+  - label: B
+    md: secondary distribution
+    correct: true
+  - label: C
+    md: primary transmission
+  - label: D
+    md: secondary transmission
+  solution: |
+    **Idea:** Consumers need both 3-phase (motors) and single-phase (lights, fans) supply.
+
+    **Steps:** The 4th wire (neutral) gives 230 V single-phase along with 400 V three-phase → **secondary (LV) distribution**.
+
+    **Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
+
+    **Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+- key: gate-1995-1-15
+  topic: ps4-design
+  sources:
+  - code: GATE-1995
+    q: '1.15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The main criterion for selection of the size of a distributor for a radial distribution system is
+  options:
+  - label: A
+    md: voltage drop
+    correct: true
+  - label: B
+    md: corona loss
+  - label: C
+    md: temperature rise
+  - label: D
+    md: capital cost
+  solution: |
+    **Idea:** A distributor feeds consumers along its length; they must all get voltage within ±6 %.
+
+    **Steps:** So a distributor is sized by **voltage drop**. A **feeder** (no tapping) is sized by **current-carrying capacity**.
+
+    **Trap:** Corona matters only at high voltage.
+
+    **Also remember:** feeder → current; distributor → voltage drop.
+
+    **Asked before (APSC):** JM APGCL 2023 Q19 (feeder is designed mainly from current-carrying capacity)
+- key: jmapgcl-2023-48
+  topic: ps4-design
+  sources:
+  - code: JMAPGCL-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Distribution transformers have core losses
+  options:
+  - label: A
+    md: more than copper losses
+  - label: B
+    md: less than copper losses
+    correct: true
+  - label: C
+    md: equal to copper losses
+  - label: D
+    md: equal to 5 times copper losses
+  solution: |
+    **Idea:** A distribution transformer stays energised 24 h but is fully loaded only for a few hours.
+
+    **Steps:** To keep **all-day efficiency** high, it is designed with small core (iron) loss → core loss **less than** full-load copper loss (maximum efficiency at about half load).
+
+    **Trap:** Power transformers (always heavily loaded) are designed for max efficiency near full load.
+
+    **Also remember:** max efficiency when copper loss = core loss.

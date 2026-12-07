@@ -57,6 +57,10 @@ chapters:
     retire_legacy_topics: [underground-cables-68]
 
   - slug: distribution
+    dir: 04-distribution
+    topics:
+      - {slug: ps4-systems, name: "Distribution systems", note: 01-distribution-systems.md}
+      - {slug: ps4-design, name: "Voltage drop and conductor design", note: 02-voltage-drop.md}
     name: Distribution systems
     sort: 4
     description: Radial and ring mains, distributors fed at one or both ends, losses in distribution.
@@ -109,6 +113,10 @@ chapters:
     legacy_topics: [per-unit-system-153]
 
   - slug: load-flow
+    dir: 09-load-flow
+    topics:
+      - {slug: ps9-ybus, name: "Y-bus and bus types", note: 01-ybus.md}
+      - {slug: ps9-nr, name: "Gauss-Seidel and Newton-Raphson", note: 02-newton-raphson.md}
     name: Bus matrices and load flow
     sort: 9
     description: Ybus and Zbus, bus types, Gauss-Seidel, Newton-Raphson, fast decoupled and DC load flow.
@@ -116,12 +124,18 @@ chapters:
                     load-flow-dc-load-flow-248, load-flow-bus-angles-183, load-flow-fast-decoupled-273]
 
   - slug: economic-dispatch
+    dir: 10-economic-dispatch
+    topics:
+      - {slug: ps10-eld, name: "Economic load dispatch", note: 01-economic-dispatch.md}
     name: Economic load dispatch
     sort: 10
     description: Incremental cost, equal incremental cost rule, generator limits, transmission losses and penalty factors.
     legacy_topics: [economic-load-dispatch-114]
 
   - slug: load-frequency-control
+    dir: 11-load-frequency-control
+    topics:
+      - {slug: ps11-lfc, name: "Load frequency control", note: 01-lfc.md}
     name: Load frequency control
     sort: 11
     description: Governor droop, load sharing between generators, single and two area systems.
@@ -186,6 +200,9 @@ chapters:
     legacy_topics: [circuit-breakers-ratings-sf6-115]
 
   - slug: hvdc-facts
+    dir: 17-hvdc-facts
+    topics:
+      - {slug: ps17-hvdc, name: "HVDC transmission", note: 01-hvdc.md}
     name: HVDC and FACTS
     sort: 17
     description: HVDC links and their converters, advantages over AC; FACTS devices.

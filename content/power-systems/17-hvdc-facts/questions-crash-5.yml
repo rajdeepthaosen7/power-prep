@@ -1,0 +1,97 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-45
+  topic: ps17-hvdc
+  sources:
+  - code: AEGCL-2023
+    q: '45'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In HVDC transmission, there are predominant
+  options:
+  - label: A
+    md: voltage harmonics on d.c. side and current harmonics on a.c. side of converters
+    correct: true
+  - label: B
+    md: current harmonics on d.c. side and voltage harmonics on a.c. side of converters
+  - label: C
+    md: voltage harmonics on both sides of converters
+  - label: D
+    md: current harmonics on both sides of converters
+  solution: |
+    **Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
+
+    **Steps:** DC current is smooth, so DC **voltage** carries the ripple (6n harmonics); AC side gets quasi-square **currents** ($6n \pm 1$). **(A)**.
+
+    **Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
+
+    **Also remember:** AC filters (also supplying VARs) and DC filters are installed.
+- key: gate-1998-1-11
+  topic: ps17-hvdc
+  sources:
+  - code: GATE-1998
+    q: '1.11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Bulk power transmission over long HVDC lines is preferred on account of
+  options:
+  - label: A
+    md: low cost of HVDC terminals
+  - label: B
+    md: no harmonic problems
+  - label: C
+    md: minimum line power losses
+    correct: true
+  - label: D
+    md: simple protection
+  solution: |
+    **Idea:** DC lines have no reactive current, no skin effect, two (or one) conductors.
+
+    **Steps:** → **lower line losses** (and cheaper line) over long distances.
+
+    **Trap:** HVDC terminals are **expensive** and make harmonics; DC breaking is hard.
+
+    **Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
+
+    **Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
+- key: jmapgcl-2023-44
+  topic: ps17-hvdc
+  sources:
+  - code: JMAPGCL-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an HVDC system
+  options:
+  - label: A
+    md: both generation and distribution are DC
+  - label: B
+    md: generation is AC and distribution is DC
+  - label: C
+    md: generation is DC and distribution is AC
+  - label: D
+    md: both generation and distribution are AC
+    correct: true
+  solution: |
+    **Idea:** Only the **transmission** link is DC.
+
+    **Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
+
+    **Trap:** Thinking HVDC means a DC system end to end.
+
+    **Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).

@@ -1,0 +1,98 @@
+# Crash course Round 5 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apdcl-2023-79
+  topic: ps11-lfc
+  sources:
+  - code: APDCL-2023
+    q: '79'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Load frequency control is achieved by properly matching the individual machine's
+  options:
+  - label: A
+    md: reactive powers
+  - label: B
+    md: generated voltages
+  - label: C
+    md: turbine inputs
+    correct: true
+  - label: D
+    md: turbine and generator ratings
+  solution: |
+    **Idea:** Frequency falls when load (electrical output) exceeds mechanical input.
+
+    **Steps:** The governor adjusts **turbine input** (steam/water) to match load → frequency held.
+
+    **Trap:** Reactive power and voltage are the AVR's job.
+
+    **Also remember:** P–f loop (governor) and Q–V loop (AVR) are almost independent.
+- key: gate-2020-23
+  topic: ps11-lfc
+  sources:
+  - code: GATE-2020
+    q: '23'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single 50 Hz synchronous generator on droop control was delivering 100 MW power to a system. Due to increase in load, generator power had to be increased by 10 MW, as a result of which, system frequency dropped to 49.75 Hz. Further increase in load in the system resulted in a frequency of 49.25 Hz. At this condition, the power in MW supplied by the generator is
+  nat:
+    min: 130
+    max: 130
+  options:
+  - label: A
+    md: '120.00'
+  - label: B
+    md: '125.00'
+  - label: C
+    md: '130.00'
+    correct: true
+  - label: D
+    md: '150.00'
+  solution: |
+    **Idea:** Droop is linear: ΔP ∝ Δf.
+
+    **Steps:** 10 MW per 0.25 Hz = 40 MW/Hz. From 50 to 49.25: 0.75 Hz → 30 MW. Power $= 100 + 30 = $ **130 MW**.
+
+    **Trap:** Counting from 49.75 only (120 MW).
+
+    **Also remember:** droop $R = \Delta f/\Delta P$.
+- key: apdcl-2023-84
+  topic: ps11-lfc
+  sources:
+  - code: APDCL-2023
+    q: '84'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
+  options:
+  - label: A
+    md: −0.004 pu
+    correct: true
+  - label: B
+    md: −0.009 pu
+  - label: C
+    md: −0.0072 pu
+  - label: D
+    md: −0.04 pu
+  solution: |
+    **Idea:** Units in parallel: their $1/R$ add.
+
+    **Steps:** $\dfrac1{0.1} + \dfrac1{0.08} = 10 + 12.5 = 22.5$. $\Delta f = -\dfrac{0.09}{22.5} = $ **−0.004 pu** (0.2 Hz on 50 Hz).
+
+    **Trap:** Adding R values.
+
+    **Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
