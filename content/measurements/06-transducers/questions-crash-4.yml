@@ -62,7 +62,7 @@
     **Trap:** At the null (centre) they are equal, but not in general.
 
     **Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
-- key: apdcl-2023-99
+- key: apdcl-2023-99-thermocouple
   topic: me6-transducers
   sources:
   - code: APDCL-2023

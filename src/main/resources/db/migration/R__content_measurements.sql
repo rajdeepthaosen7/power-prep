@@ -79,7 +79,8 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), 'Cathode ray oscilloscope', 'me5-cro', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), 'Digital instruments', 'me5-digital', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('cro-6', 'digital-meters-timer-counter-306');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'transducers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('transducers-strain-gauge-lvdt-123');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'transducers'), 'Transducers', 'me6-transducers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'transducers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('transducers-strain-gauge-lvdt-123');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me1-basics'), 1, 'Measurement basics: accuracy, precision, sensitivity', '## What "measurement" means
 
@@ -1999,6 +2000,65 @@ $100$
 ## Digital frequency meter
 
 A gate is opened for a known time (e.g. 1 s) and the input pulses are counted: count = frequency. For low frequencies, **period measurement** (counting a fast clock during one input period) is more accurate.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me6-transducers'), 1, 'Transducers', '## What is a transducer?
+
+```definition
+**Transducer:** a device that converts a physical quantity (displacement, force, temperature, pressure …) into an electrical signal.
+- **Active (self-generating):** produces its own voltage — thermocouple, piezoelectric, tachogenerator, photovoltaic cell.
+- **Passive:** needs an external supply; changes R, L or C — strain gauge, RTD, thermistor, LVDT, capacitive transducer.
+- **Primary / secondary:** e.g. a Bourdon tube (primary) moves an LVDT core (secondary).
+```
+
+## Strain gauge
+
+```formula
+**Gauge factor:** $$G = \frac{\Delta R/R}{\Delta l/l} = \frac{\Delta R/R}{\varepsilon} = 1 + 2\nu + \frac{\Delta\rho/\rho}{\varepsilon}$$
+($\nu$ = Poisson''s ratio.) Metal wire/foil gauges: $G \approx 2$; semiconductor gauges: 100–150 (but very temperature-sensitive).
+```
+
+```example Change of resistance
+:::given
+$G = 2$, $R = 120$ Ω, strain $\varepsilon = 10^{-6}$.
+:::find
+$\Delta R$.
+:::step $\Delta R = GR\varepsilon = 2\times120\times10^{-6}$
+$2.4\times10^{-4}$ Ω
+:::answer
+**$\Delta R = 24\times10^{-5}$ Ω** — tiny, so a **Wheatstone bridge** is used, with a dummy gauge for temperature compensation.
+```
+
+## LVDT (linear variable differential transformer)
+
+One primary and two identical secondaries on a former; a soft-iron core moves inside.
+
+```remember
+- Secondaries are connected in **series opposition**: output $= V_{s1} - V_{s2}$.
+- Core at the centre (null): equal secondary voltages → output zero.
+- Core moves one way: one secondary voltage rises, the other falls (they **vary unequally**) → output proportional to displacement; **phase** shows the direction (flips 180° through the null).
+- Linear over a range; frictionless; high resolution; used for displacement (and via springs, force/pressure).
+- Sensitivity in mV per mm (per volt of excitation).
+```
+
+## Temperature transducers
+
+| Sensor | Principle | Notes |
+|---|---|---|
+| **RTD** (platinum) | resistance rises with temperature, $R_T = R_0(1 + \alpha T)$ | very linear, accurate, −200 to 650 °C |
+| **Thermistor** | semiconductor, resistance usually **falls** with temperature (NTC) | very sensitive, non-linear, small range |
+| **Thermocouple** | **Seebeck effect**: two different metals, emf ∝ temperature difference between junctions | wide range (up to ~1800 °C), needs cold-junction compensation, active |
+
+```remember
+**Thermocouple instruments** (heater + thermocouple + PMMC) read the **true rms** of current at **high frequencies** — used for small RF currents.
+```
+
+## Other transducers
+
+- **Piezoelectric** (quartz, Rochelle salt): charge when stressed → **dynamic** force, pressure, acceleration (not static).
+- **Capacitive:** $C = \varepsilon A/d$; change $d$, $A$ or $\varepsilon$ → displacement, level, humidity.
+- **Hall effect:** voltage across a current-carrying strip in a magnetic field → measures **B** and current (clamp meters).
+- **Photo devices:** photoconductive (LDR), photovoltaic (solar cell), photodiode.
+- **Tachogenerator:** speed → voltage.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -10676,6 +10736,132 @@ $125 - 100 = 25$ V
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-digital');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-66';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '66')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in...', 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
+', '**Idea:** Gauge factor $G = \dfrac{\Delta R/R}{\varepsilon}$.
+
+**Steps:** $\Delta R = GR\varepsilon = 2\times120\times10^{-6} = 2.4\times10^{-4} = $ **$24\times10^{-5}$ Ω**.
+
+**Trap:** Forgetting $\varepsilon$ (240 Ω).
+
+**Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-66', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in...'), stem_md = 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
+', solution_md = '**Idea:** Gauge factor $G = \dfrac{\Delta R/R}{\varepsilon}$.
+
+**Steps:** $\Delta R = GR\varepsilon = 2\times120\times10^{-6} = 2.4\times10^{-4} = $ **$24\times10^{-5}$ Ω**.
+
+**Trap:** Forgetting $\varepsilon$ (240 Ω).
+
+**Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '240 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2\times10^{-6}$ Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$24\times10^{-5}$ Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1.2\times10^{-4}$ Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In an LVDT, the two secondary voltages', 'In an LVDT, the two secondary voltages
+', '**Idea:** The secondaries are connected in series opposition; the core position decides how much flux links each.
+
+**Steps:** Moving the core raises one secondary voltage and lowers the other → they **vary unequally**; the difference is the output.
+
+**Trap:** At the null (centre) they are equal, but not in general.
+
+**Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an LVDT, the two secondary voltages'), stem_md = 'In an LVDT, the two secondary voltages
+', solution_md = '**Idea:** The secondaries are connected in series opposition; the core position decides how much flux links each.
+
+**Steps:** Moving the core raises one secondary voltage and lowers the other → they **vary unequally**; the difference is the output.
+
+**Trap:** At the null (centre) they are equal, but not in general.
+
+**Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'are independent of the core position', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'vary unequally depending on the core position', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'vary equally depending on the core position', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'are always in phase quadrature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-99-thermocouple';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '99')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following types of instrument is used to measure very small currents of high frequency?', 'Which of the following types of instrument is used to measure very small currents of high frequency?
+', '**Idea:** Heating ($I^2R$) depends on rms value at **any** frequency.
+
+**Steps:** A **thermocouple instrument** (heater + thermocouple + PMMC meter) reads true rms up to RF.
+
+**Trap:** PMMC alone reads only DC (average).
+
+**Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-99-thermocouple', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following types of instrument is used to measure very small currents of high frequency?'), stem_md = 'Which of the following types of instrument is used to measure very small currents of high frequency?
+', solution_md = '**Idea:** Heating ($I^2R$) depends on rms value at **any** frequency.
+
+**Steps:** A **thermocouple instrument** (heater + thermocouple + PMMC meter) reads true rms up to RF.
+
+**Trap:** PMMC alone reads only DC (average).
+
+**Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-99-thermocouple', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '99', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Induction type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Dynamometer type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Permanent magnet moving-coil type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Thermocouple type instrument', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 124, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1994-2025, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq');
