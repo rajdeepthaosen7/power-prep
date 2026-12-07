@@ -1,0 +1,9 @@
+# Questions written elsewhere (mostly gate-papers) that sat alone in an old topic of a chapter that now has full notes.
+# build_crash.py moves them to the noted topic so the chapter has no question-only leftovers. Key: question content_key.
+gate2016-s2-q50: ct2-specs
+gate2016-s1-q47: em2-generators
+gate2016-s2-q54: me3-energy-meter
+gate2016-s1-q43: pe3-input-pf
+gate2016-s2-q45: pe3-single-phase
+gate2016-s2-q27: ad7-circuits
+gate2016-s2-q40: ps6-long-line

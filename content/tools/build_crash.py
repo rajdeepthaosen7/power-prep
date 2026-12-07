@@ -54,6 +54,10 @@ def main():
             assert k in items, f"retag: unknown question {k}"
             out.append(f"UPDATE question SET topic_id = (SELECT t.id FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id), "
                        f"updated_at = now() WHERE content_key = {q(k)} AND EXISTS (SELECT 1 FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id);")
+    extra = yaml.safe_load(open(os.path.join(ROOT, "content", "crash", "study-retag.yml"))) or {}
+    for k, slug in extra.items():
+        out.append(f"UPDATE question SET topic_id = (SELECT t.id FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id), "
+                   f"updated_at = now() WHERE content_key = {q(k)} AND EXISTS (SELECT 1 FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id);")
     # runs on every deploy (after the subject and gate-paper files), so the retags are never undone
     out.insert(1, "-- run marker: ${flyway:timestamp}")
     path = os.path.join(ROOT, "src", "main", "resources", "db", "migration", "R__content_zzz_crash.sql")

@@ -56,6 +56,9 @@ public class StudyService {
             .map(t -> new ChapterDetail.Topic(t.id(), t.slug(), t.name(),
                 sections.stream().filter(s -> s.topicId() == t.id()).toList(),
                 questions.stream().filter(q -> q.question().topicId() == t.id()).toList()))
+            // a topic with no notes and no ready question would open an empty page (old topics whose questions are
+            // still unwritten GATE skeleton rows), so it is left out of the chapter
+            .filter(t -> !t.sections().isEmpty() || !t.questions().isEmpty())
             .toList();
         return new ChapterDetail(c.id(), c.slug(), c.name(), c.description(), c.sortOrder(), c.subjectName(), topics,
             user.isSignedIn() ? revision.progressOf(user.id(), c.id()) : null,
