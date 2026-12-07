@@ -15,3 +15,21 @@ chapters:
       - {slug: gs-ei-work, name: "EI at work and in relationships", note: 03-ei-at-work.md}
       - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 04-intelligence-personality.md}
       - {slug: gs-ei-disorders, name: "DSM and psychological disorders", note: 05-disorders.md}
+  - slug: english-grammar
+    name: English grammar and sentence skills
+    sort: 2
+    description: Agreement and tenses, conditionals and mood, voice and narration, prepositions and phrasal verbs; sentence completion, improvement, error spotting and rearranging.
+    dir: 02-english-grammar
+    topics:
+      - {slug: gs-en-agreement-tense, name: "Subject-verb agreement and tenses", note: 01-agreement-tense.md}
+      - {slug: gs-en-conditionals, name: "Conditionals, question tags, voice and narration", note: 02-conditionals-mood.md}
+      - {slug: gs-en-prepositions, name: "Prepositions, phrasal verbs and fixed phrases", note: 03-prepositions-phrasal.md}
+      - {slug: gs-en-sentence, name: "Completion, improvement, error spotting, rearranging", note: 04-sentence-skills.md}
+  - slug: english-vocabulary
+    name: English vocabulary
+    sort: 3
+    description: Synonyms and antonyms (APSC word list), idioms, one-word substitutions, collective nouns and spellings.
+    dir: 03-english-vocabulary
+    topics:
+      - {slug: gs-en-words, name: "Synonyms and antonyms", note: 01-synonyms-antonyms.md}
+      - {slug: gs-en-idioms, name: "Idioms, one-word substitution, collective nouns, spellings", note: 02-idioms-one-word.md}

@@ -1,0 +1,708 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-gs-2023-16
+  topic: gs-en-words
+  sources:
+  - code: APGCLGS-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Select the synonym of: Plagiarism
+  options:
+  - label: A
+    md: Theft of funds
+  - label: B
+    md: Theft of ideas
+    correct: true
+  - label: C
+    md: Belief in Gods
+  - label: D
+    md: Arson
+  solution: |
+    **Idea:** Plagiarism = copying another's work or **ideas** as your own.
+
+    **Also remember:** arson = setting fire deliberately.
+- key: apgcl-gs-2023-17
+  topic: gs-en-words
+  sources:
+  - code: APGCLGS-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Select the synonym of: Licentious
+  options:
+  - label: A
+    md: Desire
+  - label: B
+    md: Heal
+  - label: C
+    md: Reluctant
+  - label: D
+    md: Immoral
+    correct: true
+  solution: |
+    **Idea:** Licentious = lacking moral restraint → **immoral**.
+
+    **Also remember:** licence (freedom) taken too far.
+- key: apgcl-gs-2023-18
+  topic: gs-en-words
+  sources:
+  - code: APGCLGS-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Select the synonym of: Reprisal
+  options:
+  - label: A
+    md: Retaliation
+    correct: true
+  - label: B
+    md: Reluctance
+  - label: C
+    md: Unequivocal
+  - label: D
+    md: Denial
+  solution: |
+    **Idea:** Reprisal = an act of **retaliation**.
+
+    **Also remember:** unequivocal = clear, without doubt.
+- key: apgcl-gs-2023-19
+  topic: gs-en-words
+  sources:
+  - code: APGCLGS-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Select the antonym of: Nepotism
+  options:
+  - label: A
+    md: Impartiality
+    correct: true
+  - label: B
+    md: Favouritism
+  - label: C
+    md: Legitimate
+  - label: D
+    md: Clear
+  solution: |
+    **Idea:** Nepotism = favouring relatives; opposite = **impartiality**.
+
+    **Trap:** Favouritism means the same thing.
+
+    **Also remember:** favouritism is a synonym (trap).
+- key: apgcl-gs-2023-20
+  topic: gs-en-words
+  sources:
+  - code: APGCLGS-2023
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Select the antonym of: Illegible
+  options:
+  - label: A
+    md: Contempt
+  - label: B
+    md: Readable
+    correct: true
+  - label: C
+    md: Illegal
+  - label: D
+    md: Clear
+  solution: |
+    **Idea:** Illegible = cannot be read → opposite **readable**.
+
+    **Also remember:** illegible ≠ illegal.
+- key: apgcl-gs-2023-21
+  topic: gs-en-idioms
+  sources:
+  - code: APGCLGS-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Meaning of the idiom: A square peg in a round hole
+  options:
+  - label: A
+    md: A person whose character makes him unsuitable for a job
+    correct: true
+  - label: B
+    md: A man of importance
+  - label: C
+    md: A man who faces stiff competition
+  - label: D
+    md: A good bargain
+  solution: |
+    **Idea:** Something that does not fit → a person **unsuitable** for the job.
+
+    **Also remember:** the opposite: the right man in the right place.
+- key: apgcl-gs-2023-22
+  topic: gs-en-idioms
+  sources:
+  - code: APGCLGS-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Meaning of the idiom: To turn over a new leaf
+  options:
+  - label: A
+    md: To act in a foolish way
+  - label: B
+    md: To waste time in petty things
+  - label: C
+    md: To change one's behaviour in a positive way
+    correct: true
+  - label: D
+    md: To do something funny
+  solution: |
+    **Idea:** Start afresh = **change one's behaviour for the better**.
+
+    **Also remember:** leaf = a page of a book.
+- key: apgcl-gs-2023-24
+  topic: gs-en-idioms
+  sources:
+  - code: APGCLGS-2023
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the blank: A group of fish is called ___.
+  options:
+  - label: A
+    md: collage
+  - label: B
+    md: school
+    correct: true
+  - label: C
+    md: tour
+  - label: D
+    md: army
+  solution: |
+    **Idea:** A **school** (or shoal) of fish.
+
+    **Also remember:** a pride of lions, a pack of wolves.
+- key: apgcl-gs-2023-25
+  topic: gs-en-idioms
+  sources:
+  - code: APGCLGS-2023
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the blank: A group of actors or performers is a ___.
+  options:
+  - label: A
+    md: troupe
+    correct: true
+  - label: B
+    md: troop
+  - label: C
+    md: batch
+  - label: D
+    md: ballet
+  solution: |
+    **Idea:** Performers = a **troupe**; soldiers = a troop.
+
+    **Trap:** Troop is for soldiers.
+
+    **Also remember:** troupe and troop sound alike — a common trap.
+- key: aegcl-gs-2023-76
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word nearest in meaning to: Penitent
+  options:
+  - label: A
+    md: Remorseful
+    correct: true
+  - label: B
+    md: Obedient
+  - label: C
+    md: Innocent
+  - label: D
+    md: Respectful
+  solution: |
+    **Idea:** Penitent = sorry for wrongdoing → **remorseful**.
+
+    **Also remember:** break words into roots when unsure.
+- key: aegcl-gs-2023-77
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '77'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word nearest in meaning to: Monticule
+  options:
+  - label: A
+    md: A small hut
+  - label: B
+    md: A small lake
+  - label: C
+    md: A small hill
+    correct: true
+  - label: D
+    md: A narrow lane
+  solution: |
+    **Idea:** Monticule = a **small hill** (mont = mountain).
+
+    **Also remember:** break words into roots when unsure.
+- key: aegcl-gs-2023-78
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word nearest in meaning to: Primordial
+  options:
+  - label: A
+    md: Elementary
+    correct: true
+  - label: B
+    md: Gloomy
+  - label: C
+    md: Feeling of happiness
+  - label: D
+    md: Important
+  solution: |
+    **Idea:** Primordial = existing from the beginning, basic → **elementary**.
+
+    **Also remember:** break words into roots when unsure.
+- key: aegcl-gs-2023-79
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word nearest in meaning to: Veracity
+  options:
+  - label: A
+    md: Truth
+    correct: true
+  - label: B
+    md: Various
+  - label: C
+    md: Perfection
+  - label: D
+    md: Judgement
+  solution: |
+    **Idea:** Veracity = truthfulness → **truth** (ver = true).
+
+    **Also remember:** break words into roots when unsure.
+- key: aegcl-gs-2023-80
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word opposite in meaning to: Burgeoning
+  options:
+  - label: A
+    md: Minimising
+  - label: B
+    md: Dwindling
+    correct: true
+  - label: C
+    md: Increasing
+  - label: D
+    md: Disappearing
+  solution: |
+    **Idea:** Burgeoning: growing fast; opposite **dwindling** (shrinking).
+
+    **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+- key: aegcl-gs-2023-81
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '81'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word opposite in meaning to: Cessation
+  options:
+  - label: A
+    md: Commencement
+    correct: true
+  - label: B
+    md: Renewal
+  - label: C
+    md: Continuing
+  - label: D
+    md: Interruption
+  solution: |
+    **Idea:** Cessation: stopping; opposite **commencement** (start).
+
+    **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+- key: aegcl-gs-2023-82
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word opposite in meaning to: Consanguinity
+  options:
+  - label: A
+    md: Estrangement
+    correct: true
+  - label: B
+    md: Anarchy
+  - label: C
+    md: Similarity
+  - label: D
+    md: Prodigious
+  solution: |
+    **Idea:** Consanguinity: blood relationship (sang = blood); opposite **estrangement**.
+
+    **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+- key: aegcl-gs-2023-83
+  topic: gs-en-words
+  sources:
+  - code: AEGCLGS-2023
+    q: '83'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the word opposite in meaning to: Rancid
+  options:
+  - label: A
+    md: Delicious
+  - label: B
+    md: Stale
+  - label: C
+    md: Fresh
+    correct: true
+  - label: D
+    md: Rotten
+  solution: |
+    **Idea:** Rancid: stale, rotten; opposite **fresh**.
+
+    **Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+- key: aegcl-gs-2023-84
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '84'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct meaning of the idiom: To read between the lines
+  options:
+  - label: A
+    md: To understand the hidden meaning
+    correct: true
+  - label: B
+    md: To suspect
+  - label: C
+    md: To read carefully
+  - label: D
+    md: To find an alternate meaning
+  solution: |
+    **Idea:** 'To read between the lines' = to understand the hidden meaning.
+
+    **Also remember:** idioms never mean their literal words (trap: the literal option).
+- key: aegcl-gs-2023-85
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct meaning of the idiom: Between the devil and the deep sea
+  options:
+  - label: A
+    md: To be tempted
+  - label: B
+    md: To be in a dilemma
+    correct: true
+  - label: C
+    md: To be depressed
+  - label: D
+    md: To be indifferent
+  solution: |
+    **Idea:** 'Between the devil and the deep sea' = to be in a dilemma.
+
+    **Also remember:** idioms never mean their literal words (trap: the literal option).
+- key: aegcl-gs-2023-86
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct meaning of the idiom: To burn one's fingers
+  options:
+  - label: A
+    md: To suffer from meddling in something
+    correct: true
+  - label: B
+    md: To get burnt on the hands
+  - label: C
+    md: To get injured in an accident
+  - label: D
+    md: To pay a small penalty
+  solution: |
+    **Idea:** 'To burn one's fingers' = to suffer from meddling in something.
+
+    **Also remember:** idioms never mean their literal words (trap: the literal option).
+- key: aegcl-gs-2023-87
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct meaning of the idiom: Hobson's choice
+  options:
+  - label: A
+    md: Excellent choice
+  - label: B
+    md: No choice at all
+    correct: true
+  - label: C
+    md: First choice
+  - label: D
+    md: The lost choice
+  solution: |
+    **Idea:** 'Hobson's choice' = no choice at all.
+
+    **Also remember:** idioms never mean their literal words (trap: the literal option).
+- key: aegcl-gs-2023-88
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct spelling.
+  options:
+  - label: A
+    md: Dansuese
+  - label: B
+    md: Danseus
+  - label: C
+    md: Danseuse
+    correct: true
+  - label: D
+    md: Densuace
+  solution: |
+    **Idea:** Correct: **Danseuse**.
+
+    **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+- key: aegcl-gs-2023-89
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct spelling.
+  options:
+  - label: A
+    md: Rihearsel
+  - label: B
+    md: Riharsel
+  - label: C
+    md: Rehearsel
+  - label: D
+    md: Rehearsal
+    correct: true
+  solution: |
+    **Idea:** Correct: **Rehearsal**.
+
+    **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+- key: aegcl-gs-2023-90
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct spelling.
+  options:
+  - label: A
+    md: Massacar
+  - label: B
+    md: Massacre
+    correct: true
+  - label: C
+    md: Masacre
+  - label: D
+    md: Messacre
+  solution: |
+    **Idea:** Correct: **Massacre**.
+
+    **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+- key: aegcl-gs-2023-91
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Choose the correct spelling.
+  options:
+  - label: A
+    md: Sanctimonous
+  - label: B
+    md: Sanctimonious
+    correct: true
+  - label: C
+    md: Sanctimoneous
+  - label: D
+    md: Sanctiminious
+  solution: |
+    **Idea:** Correct: **Sanctimonious**.
+
+    **Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+- key: aegcl-gs-2023-92
+  topic: gs-en-idioms
+  sources:
+  - code: AEGCLGS-2023
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following collective nouns is not appropriate?
+  options:
+  - label: A
+    md: A flock of wolves
+    correct: true
+  - label: B
+    md: A pride of lions
+  - label: C
+    md: A parliament of owls
+  - label: D
+    md: A dray of squirrels
+  solution: |
+    **Idea:** Wolves come in a **pack**; flock is for sheep and birds.
+
+    **Also remember:** pride – lions; parliament – owls; dray – squirrels.

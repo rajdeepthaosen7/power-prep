@@ -1,0 +1,623 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-gs-2023-1
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the sentence: Neeta failed to qualify in the examination because none of her answers was ___ to the question.
+  options:
+  - label: A
+    md: directive
+  - label: B
+    md: attended
+  - label: C
+    md: pertinent
+    correct: true
+  - label: D
+    md: allusive
+  solution: |
+    **Idea:** An answer must be **pertinent** (relevant) to the question.
+
+    **Also remember:** pertinent to = relevant to.
+- key: apgcl-gs-2023-2
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APGCLGS-2023
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the sentence: A pair of sharp scissors ___ on the table.
+  options:
+  - label: A
+    md: are lying
+  - label: B
+    md: is lying
+    correct: true
+  - label: C
+    md: are laying
+  - label: D
+    md: is laying
+  solution: |
+    **Idea:** Subject = **a pair** (singular) → *is*; *lie* = rest (no object) → **is lying**.
+
+    **Also remember:** lay = put something down (needs an object).
+- key: apgcl-gs-2023-3
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the sentence: The teacher was ___ by her students because she often ___ them for not working hard enough.
+  options:
+  - label: A
+    md: respected, taunted
+  - label: B
+    md: resented, rebuked
+    correct: true
+  - label: C
+    md: disrespected, eulogized
+  - label: D
+    md: cherished, berated
+  solution: |
+    **Idea:** Scolding often (**rebuked**) makes students dislike her (**resented**); both blanks point the same way.
+
+    **Also remember:** eulogize = praise highly.
+- key: apgcl-gs-2023-4
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the sentence: One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.
+  options:
+  - label: A
+    md: feature of, attract
+  - label: B
+    md: problem with, induce
+  - label: C
+    md: highlight of, stimulate
+  - label: D
+    md: drawback of, daunt
+    correct: true
+  solution: |
+    **Idea:** Putting off the very people it should encourage = **daunt**; that is a **drawback**.
+
+    **Also remember:** daunt = discourage.
+- key: apgcl-gs-2023-5
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APGCLGS-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.
+  options:
+  - label: A
+    md: will be owning
+  - label: B
+    md: own
+    correct: true
+  - label: C
+    md: has been owning
+  - label: D
+    md: has owned
+  solution: |
+    **Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
+
+    **Also remember:** know, believe, belong, contain are stative too.
+- key: apgcl-gs-2023-6
+  topic: gs-en-conditionals
+  sources:
+  - code: APGCLGS-2023
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Improve the underlined part: He would surely assist me if I had requested him to do so.
+  options:
+  - label: A
+    md: would have surely assisted me
+    correct: true
+  - label: B
+    md: would surely assisted me
+  - label: C
+    md: will have surely assisted me
+  - label: D
+    md: will be assisting me
+  solution: |
+    **Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
+
+    **Also remember:** second conditional: if + past → would + verb.
+- key: apgcl-gs-2023-7
+  topic: gs-en-prepositions
+  sources:
+  - code: APGCLGS-2023
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.
+  options:
+  - label: A
+    md: arrived by home
+  - label: B
+    md: arrived home
+    correct: true
+  - label: C
+    md: arrive home
+  - label: D
+    md: arrives at home
+  solution: |
+    **Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
+
+    **Also remember:** arrive at a place, arrive in a city.
+- key: apgcl-gs-2023-8
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APGCLGS-2023
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Improve the underlined part: The thief stole the cycle which he bought yesterday.
+  options:
+  - label: A
+    md: that he bought yesterday
+  - label: B
+    md: that he was bought yesterday
+  - label: C
+    md: that he has bought yesterday
+  - label: D
+    md: that he had bought yesterday
+    correct: true
+  solution: |
+    **Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
+
+    **Also remember:** the earlier of two past actions takes had + V3.
+- key: apgcl-gs-2023-9
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food
+  options:
+  - label: A
+    md: PQR
+  - label: B
+    md: RPQ
+    correct: true
+  - label: C
+    md: QPR
+  - label: D
+    md: RQP
+  solution: |
+    **Idea:** from **the atmosphere and the food** (R) **we eat, and we must have** (P) **a process of purging these impurities** (Q).
+
+    **Also remember:** start with the part that fits the opening word.
+- key: apgcl-gs-2023-10
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great audacity
+  options:
+  - label: A
+    md: PRSQ
+  - label: B
+    md: QSPR
+  - label: C
+    md: QPRS
+    correct: true
+  - label: D
+    md: PQSR
+  solution: |
+    **Idea:** The grocer **who was in the habit of weighing less** (Q) **did not listen to protests of the customer** (P) **whom he had cheated** (R) **with great audacity** (S).
+
+    **Also remember:** 'who' goes right after the noun it describes.
+- key: apgcl-gs-2023-11
+  topic: gs-en-sentence
+  sources:
+  - code: APGCLGS-2023
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house / S: where many people had gathered
+  options:
+  - label: A
+    md: QRSP
+    correct: true
+  - label: B
+    md: PSQR
+  - label: C
+    md: PRSQ
+  - label: D
+    md: QRPS
+  solution: |
+    **Idea:** we ran for shelter (Q) to the neighbouring house (R) where many people had gathered (S) to celebrate the new year (P).
+
+    **Also remember:** 'where' follows the place it describes.
+- key: apgcl-gs-2023-12
+  topic: gs-en-conditionals
+  sources:
+  - code: APGCLGS-2023
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).
+  options:
+  - label: A
+    md: Had you not
+  - label: B
+    md: reached in time
+  - label: C
+    md: we will have lost
+    correct: true
+  - label: D
+    md: our lives
+  solution: |
+    **Idea:** 'Had you not…' is the third conditional → **would** have lost.
+
+    **Also remember:** inverted 'Had you…' = 'If you had…'.
+- key: apgcl-gs-2023-13
+  topic: gs-en-conditionals
+  sources:
+  - code: APGCLGS-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).
+  options:
+  - label: A
+    md: Mausumi sings
+  - label: B
+    md: very sweet
+    correct: true
+  - label: C
+    md: when she is
+  - label: D
+    md: in a good mood
+  solution: |
+    **Idea:** *Sings* is a verb → needs an **adverb**: very **sweetly**.
+
+    **Also remember:** after linking verbs (looks, tastes) use an adjective.
+- key: apgcl-gs-2023-14
+  topic: gs-en-prepositions
+  sources:
+  - code: APGCLGS-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).
+  options:
+  - label: A
+    md: The government employees
+  - label: B
+    md: went doors to doors
+    correct: true
+  - label: C
+    md: in a bid to
+  - label: D
+    md: collect some data
+  solution: |
+    **Idea:** The fixed phrase is **door to door**.
+
+    **Also remember:** other fixed phrases: one of the + plural noun; too… to.
+- key: apgcl-gs-2023-15
+  topic: gs-en-conditionals
+  sources:
+  - code: APGCLGS-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).
+  options:
+  - label: A
+    md: If you have loan him a book
+    correct: true
+  - label: B
+    md: he will lend it to someone else
+  - label: C
+    md: and you will
+  - label: D
+    md: never get it back
+  solution: |
+    **Idea:** *Loan* is mainly a noun; the verb is **lend** (If you lend him a book…).
+
+    **Also remember:** lend = give for a time; borrow = take.
+- key: apgcl-gs-2023-23
+  topic: gs-en-conditionals
+  sources:
+  - code: APGCLGS-2023
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the blank: If she ___ a bird, she would fly.
+  options:
+  - label: A
+    md: were
+    correct: true
+  - label: B
+    md: was
+  - label: C
+    md: had been
+  - label: D
+    md: is
+  solution: |
+    **Idea:** Unreal present condition → subjunctive **were** with every subject.
+
+    **Also remember:** I wish I **were**…
+- key: aegcl-gs-2023-93
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the phrasal verb: The custody battle for the child ___ for many months.
+  options:
+  - label: A
+    md: dragged of
+  - label: B
+    md: dragged down
+  - label: C
+    md: dragged on
+    correct: true
+  - label: D
+    md: dragged in
+  solution: |
+    **Idea:** **Drag on** = continue for too long.
+
+    **Also remember:** drag down = make worse or sadder.
+- key: aegcl-gs-2023-94
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the phrasal verb: He started to ___ his life and then decided to embark on another journey.
+  options:
+  - label: A
+    md: look back on
+    correct: true
+  - label: B
+    md: look back in
+  - label: C
+    md: look back from
+  - label: D
+    md: look back down
+  solution: |
+    **Idea:** **Look back on** = think about the past.
+
+    **Also remember:** look forward to = wait eagerly.
+- key: aegcl-gs-2023-96
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the blank: His uncle is too proud to ask for ___.
+  options:
+  - label: A
+    md: hand outs
+    correct: true
+  - label: B
+    md: hand ins
+  - label: C
+    md: hand overs
+  - label: D
+    md: hand downs
+  solution: |
+    **Idea:** **Handouts** = free gifts of money or food.
+
+    **Also remember:** hand-me-downs = used clothes passed on.
+- key: aegcl-gs-2023-97
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the preposition: The watch is a gift ___ my father.
+  options:
+  - label: A
+    md: by
+  - label: B
+    md: of
+  - label: C
+    md: from
+    correct: true
+  - label: D
+    md: in
+  solution: |
+    **Idea:** A gift **from** someone (to/for someone).
+
+    **Also remember:** presented to someone, by someone (passive).
+- key: aegcl-gs-2023-98
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the preposition: They will leave the school ___ 9 PM.
+  options:
+  - label: A
+    md: since
+  - label: B
+    md: 'on'
+  - label: C
+    md: for
+  - label: D
+    md: at
+    correct: true
+  solution: |
+    **Idea:** Clock time → **at**.
+
+    **Also remember:** on Monday, in May.
+- key: aegcl-gs-2023-99
+  topic: gs-en-prepositions
+  sources:
+  - code: AEGCLGS-2023
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fill in the preposition: They have quarrelled ___ a plot of land.
+  options:
+  - label: A
+    md: 'on'
+  - label: B
+    md: at
+  - label: C
+    md: over
+    correct: true
+  - label: D
+    md: for
+  solution: |
+    **Idea:** Quarrel **with** a person **over/about** a thing.
+
+    **Also remember:** angry with a person, at a thing.
+- key: aegcl-gs-2023-100
+  topic: gs-en-conditionals
+  sources:
+  - code: AEGCLGS-2023
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Add the question tag: Pranita sings very well, ___?
+  options:
+  - label: A
+    md: does she
+  - label: B
+    md: doesn't she
+    correct: true
+  - label: C
+    md: isn't she
+  - label: D
+    md: aren't she
+  solution: |
+    **Idea:** Positive sentence, verb 'sings' (does) → **doesn't she**.
+
+    **Also remember:** negative sentence → positive tag.
