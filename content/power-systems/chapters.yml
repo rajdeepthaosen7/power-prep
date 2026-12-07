@@ -123,6 +123,11 @@ chapters:
     legacy_topics: [stability-equal-area-criterion-71, stability-inertia-constant-h-75, stability-transient-stability-111, stability-swing-equation-242]
 
   - slug: symmetrical-faults
+    dir: 13-symmetrical-faults
+    topics:
+      - {slug: ps13-generator, name: "Short circuit of a generator and the DC offset", note: 01-short-circuit-generator.md}
+      - {slug: ps13-fault-mva, name: "Symmetrical fault calculation and fault MVA", note: 02-fault-calculation.md}
+      - {slug: ps13-zbus, name: "Fault calculation with the bus impedance matrix", note: 03-zbus-fault.md}
     name: Symmetrical faults
     sort: 13
     description: Three-phase faults, fault MVA, current-limiting reactors, Zbus method.
@@ -130,6 +135,12 @@ chapters:
                     fault-analysis-symmetrical-fault-215, fault-analysis-zbus-symmetrical-fault-364]
 
   - slug: unsymmetrical-faults
+    dir: 14-unsymmetrical-faults
+    topics:
+      - {slug: ps14-components, name: "Symmetrical components", note: 01-symmetrical-components.md}
+      - {slug: ps14-sequence-impedances, name: "Sequence impedances and networks", note: 02-sequence-impedances.md}
+      - {slug: ps14-faults, name: "Unsymmetrical faults: LG, LL, LLG", note: 03-unsymmetrical-faults.md}
+      - {slug: ps14-grounding, name: "Neutral grounding", note: 04-neutral-grounding.md}
     name: Symmetrical components, unsymmetrical faults and neutral grounding
     sort: 14
     description: Sequence components and impedances, LG, LL and LLG faults; earthing of the neutral.

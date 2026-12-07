@@ -1,0 +1,72 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2019-22
+  topic: ps13-fault-mva
+  sources:
+  - code: GATE-2019
+    q: '22'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Five alternators each rated 5 MVA, 13.2 kV with 25 % of reactance on its own base are connected in parallel to a busbar. The short-circuit level in MVA at the busbar is
+  nat:
+    min: 100
+    max: 100
+  options:
+  - label: A
+    md: '20'
+  - label: B
+    md: '25'
+  - label: C
+    md: '100'
+    correct: true
+  - label: D
+    md: '125'
+  solution: |
+    **Idea:** Short-circuit MVA of one machine $= \dfrac{\text{MVA}}{X_{pu}}$; machines in parallel add their fault MVA.
+
+    **Steps:** One alternator: $5/0.25 = 20$ MVA. Five in parallel: $5\times20 = $ **100 MVA**.
+
+    **Trap:** 25 MVA is just the total rating; 20 MVA is only one machine.
+
+    **Also remember:** fault MVA $= \dfrac{\text{base MVA}}{X_{pu,total}}$ (prefault voltage 1 pu).
+- key: gate-2025-33
+  topic: ps13-zbus
+  sources:
+  - code: GATE-2025
+    q: '33'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The bus impedance matrix of a 3-bus system (in pu) is
+    $$Z_{bus} = \begin{bmatrix} j0.059 & j0.061 & j0.038 \\ j0.061 & j0.093 & j0.066 \\ j0.038 & j0.066 & j0.110 \end{bmatrix}$$
+    A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. Neglecting pre-fault loading conditions, the voltage at bus 1 during the fault is (in pu)
+  nat:
+    min: 0.38
+    max: 0.4
+  options:
+  - label: A
+    md: '0.000'
+  - label: B
+    md: '0.390'
+    correct: true
+  - label: C
+    md: '0.610'
+  - label: D
+    md: '0.993'
+  solution: |
+    **Idea:** With 1 pu prefault voltage, fault current $I_f = \dfrac{1}{Z_{22} + Z_f}$ and $V_1 = 1 - Z_{12}I_f$.
+
+    **Steps:** $Z_{22} + Z_f = j0.093 + j0.007 = j0.1$, so $I_f = 1/j0.1 = -j10$ pu. $V_1 = 1 - (j0.061)(-j10) = 1 - 0.61 = $ **0.390 pu**.
+
+    **Trap:** 0.61 is the drop, not the voltage.
+
+    **Also remember:** $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk} + Z_f}$ for a fault at bus $k$.

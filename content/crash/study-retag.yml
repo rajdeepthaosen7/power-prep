@@ -7,3 +7,5 @@ gate2016-s1-q43: pe3-input-pf
 gate2016-s2-q45: pe3-single-phase
 gate2016-s2-q27: ad7-circuits
 gate2016-s2-q40: ps6-long-line
+gate2016-s1-q20: ps13-fault-mva
+gate2016-s2-q17: ps13-generator

@@ -22,6 +22,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
@@ -33,10 +34,14 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
@@ -94,8 +99,15 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'economic-dispatch'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('economic-load-dispatch-114');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'load-frequency-control'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('load-frequency-control-70');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'stability'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('stability-equal-area-criterion-71', 'stability-inertia-constant-h-75', 'stability-transient-stability-111', 'stability-swing-equation-242');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'symmetrical-faults'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('fault-analysis-symmetrical-sc-mva-318', 'symmetrical-fault-fault-mva-235', 'fault-analysis-symmetrical-faults-289', 'fault-analysis-symmetrical-fault-215', 'fault-analysis-zbus-symmetrical-fault-364');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('neutral-grounding-73', 'symmetrical-components-sequence-impedance-107', 'fault-analysis-unsymmetrical-faults-311', 'fault-analysis-unsymmetrical-slg-216', 'fault-analysis-fault-location-from-phasors-274');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'symmetrical-faults'), 'Short circuit of a generator and the DC offset', 'ps13-generator', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'symmetrical-faults'), 'Symmetrical fault calculation and fault MVA', 'ps13-fault-mva', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'symmetrical-faults'), 'Fault calculation with the bus impedance matrix', 'ps13-zbus', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'symmetrical-faults'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('fault-analysis-symmetrical-sc-mva-318', 'symmetrical-fault-fault-mva-235', 'fault-analysis-symmetrical-faults-289', 'fault-analysis-symmetrical-fault-215', 'fault-analysis-zbus-symmetrical-fault-364');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Symmetrical components', 'ps14-components', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Sequence impedances and networks', 'ps14-sequence-impedances', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Unsymmetrical faults: LG, LL, LLG', 'ps14-faults', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), 'Neutral grounding', 'ps14-grounding', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'unsymmetrical-faults'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('neutral-grounding-73', 'symmetrical-components-sequence-impedance-107', 'fault-analysis-unsymmetrical-faults-311', 'fault-analysis-unsymmetrical-slg-216', 'fault-analysis-fault-location-from-phasors-274');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'protection'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('protection-relays-and-zones-69', 'protection-transformer-differential-ct-currents-282');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'circuit-breakers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('circuit-breakers-ratings-sf6-115');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'hvdc-facts'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug IN ('hvdc-transmission-155', 'facts-voltage-source-converter-control-182');
@@ -3077,6 +3089,634 @@ $-0.6\times50 = -30$ kV
 - $Z_1$ is the side the wave comes **from**.
 - The reflected wave at a line-to-cable joint is **negative**.
 - In the lightning case use $Z_c/2$, not $Z_c$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator'), 1, 'Short circuit of a generator and the DC offset', '## What a fault is
+
+```definition
+A **fault** is any abnormal condition that makes current leave its normal path, usually a **short circuit**: a conductor touches another conductor or the earth (a tree branch, a broken insulator, lightning flashover, a bird).
+```
+
+Fault currents are many times the normal current. They overheat conductors, create huge mechanical forces in windings and busbars, cause dips in voltage for everyone nearby, and can make generators fall out of step. We calculate them for two reasons:
+1. to choose **circuit breakers** that can break the current (breaking capacity);
+2. to set **relays** that detect the fault (Round 3).
+
+```formula
+| Fault | Short name | How often (approx.) | Severity |
+|---|---|---|---|
+| Single line to ground | LG | 70–80 % | least severe in general |
+| Line to line | LL | 10–15 % | |
+| Double line to ground | LLG | ~10 % | |
+| Three phase (with or without ground) | LLL / LLLG | ~5 % | most severe in general |
+```
+
+A **three-phase fault** is the only **symmetrical (balanced)** fault: all three phases stay balanced, so we can solve it **per phase**, like a normal balanced circuit. The other three are **unsymmetrical** and need symmetrical components (next chapter).
+
+## A short circuit on an RL circuit: the DC offset
+
+Before looking at a generator, look at the simplest case. A sinusoidal source $v = V_m\sin(\omega t + \alpha)$ is suddenly connected (at $t = 0$) to a series $R$–$L$ circuit (this is how a line looks when a fault closes on it).
+
+```formula
+$$i(t) = \underbrace{\frac{V_m}{Z}\sin(\omega t + \alpha - \theta)}_{\text{steady-state AC}} \;-\; \underbrace{\frac{V_m}{Z}\sin(\alpha - \theta)\,e^{-Rt/L}}_{\text{DC offset (decays)}}$$
+$Z = \sqrt{R^2 + \omega^2L^2}$, $\theta = \tan^{-1}(\omega L/R)$, $\alpha$ = point on the voltage wave where the fault occurs.
+```
+
+Why the DC part: an inductor''s current cannot jump. At $t = 0$ the current is 0, but the AC part would want to start at $\frac{V_m}{Z}\sin(\alpha - \theta)$. The DC term is exactly the opposite of that, so the total starts at zero; it then decays with time constant $L/R$.
+
+```remember
+- **No DC offset** when $\alpha = \theta$ (the fault occurs at the instant the steady current would pass through zero).
+- **Maximum DC offset** when $\alpha - \theta = \pm90^\circ$. For a mostly inductive circuit ($\theta \approx 90^\circ$) this means the fault happens near a **voltage zero** ($\alpha \approx 0$). Then the first current peak can reach nearly **twice** the AC peak (the **doubling effect**).
+- Circuit breakers must be rated for this asymmetric first peak (**making capacity** ≈ 2.55 × rms symmetrical breaking current).
+```
+
+```example Angle for zero or maximum DC offset
+:::given
+$R = 3.77\ \Omega$, $L = 10$ mH, $v = 150\sin(377t + \alpha)$.
+:::find
+$\alpha$ for zero DC offset and for maximum DC offset.
+:::step $\omega L = 377\times0.01$
+$3.77\ \Omega$
+:::step $\theta = \tan^{-1}(3.77/3.77)$
+$45^\circ$
+:::step Zero offset: $\alpha = \theta$
+$45^\circ$
+:::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
+$\alpha = -45^\circ$ (or $135^\circ$)
+:::answer
+No DC offset at $\alpha = 45^\circ$; maximum offset at $\alpha = -45^\circ$ (equivalently $135^\circ$).
+```
+
+## Short circuit at the terminals of an unloaded generator
+
+When a generator''s terminals are suddenly shorted, the armature current does not settle at once. Look at the AC envelope of the current (ignoring the DC offset): it starts very high and falls in **two stages** to a steady value.
+
+Why: the sudden armature current tries to change the flux in the rotor. The **damper (amortisseur) windings** and the **field winding** on the rotor oppose this change (Lenz''s law), keeping the flux trapped for a while. While they oppose, the machine behaves as if it had a **small** reactance.
+
+```definition
+- **Subtransient reactance $X_d''''$** — the first few cycles, while the damper windings oppose (smallest; gives the largest current).
+- **Transient reactance $X_d''$** — next, while only the field winding opposes (lasts up to a second or so).
+- **Synchronous reactance $X_d$** — steady state, after all rotor currents have died (largest).
+$$X_d'''' < X_d'' < X_d$$
+```
+
+```formula
+$$I'''' = \frac{E}{X_d''''}, \qquad I'' = \frac{E}{X_d''}, \qquad I_{ss} = \frac{E}{X_d}$$
+Typical values (pu): $X_d'''' \approx 0.1$–0.25, $X_d'' \approx 0.2$–0.35, $X_d \approx 1$–2.
+```
+
+```example Initial vs final fault current
+:::given
+50 MVA alternator, $X_s = 1.0$ pu, $X_d'''' = 0.2$ pu; unloaded at rated voltage; 3-phase short at the terminals.
+:::find
+Ratio of initial symmetrical (rms) fault current to final steady-state fault current.
+:::step Initial: $I'''' = 1/0.2$
+$5$ pu
+:::step Final: $I_{ss} = 1/1.0$
+$1$ pu
+:::step Ratio
+$5/1 = 5$
+:::answer
+5. (The generator size does not matter: both are on the same base.)
+```
+
+```remember
+- Breaker **breaking** current is found with $X_d''''$ (or $X_d''$ for slower breakers); relay settings with $X_d''$; steady-state with $X_d$.
+- The DC offset adds on top of the subtransient AC current in the first cycles.
+```
+
+## Quick revision
+
+```remember
+- 3-phase fault: rare but usually the most severe; the only balanced fault, solved per phase.
+- RL short circuit: AC part + decaying DC part; no DC offset at $\alpha = \theta$; maximum at $\alpha - \theta = \pm90^\circ$; peak up to 2×.
+- Generator: $X_d'''' < X_d'' < X_d$; current falls from $E/X_d''''$ to $E/X_d$.
+```
+
+```watchout
+- The largest current uses the **smallest** reactance ($X_d''''$).
+- $\theta$ is the impedance angle, $\alpha$ is the voltage angle at the fault instant.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-fault-mva'), 1, 'Symmetrical fault calculation and fault MVA', '## The method in one line
+
+For a three-phase fault, draw the **positive-sequence (normal per-phase) reactance diagram** in per unit, take the prefault voltage at the fault point as **1 pu** (if no load data are given), reduce the network to one Thevenin reactance $X_{th}$ seen from the fault, and:
+
+```formula
+$$I_f = \frac{V_{pre}}{X_{th} + X_f} \ \text{(pu)}, \qquad I_f\text{ (A)} = I_f\text{ (pu)}\times I_{base}, \qquad I_{base} = \frac{\text{MVA}_{base}}{\sqrt3\,\text{kV}_{base}}\ \text{kA}$$
+$X_f$ = fault impedance (0 for a bolted fault).
+```
+
+(Per-unit basics — base MVA, base kV, change of base — are in the Per-unit chapter. Here we use only: $X_{pu,new} = X_{pu,old}\times\dfrac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\dfrac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$.)
+
+## Fault level (short-circuit MVA)
+
+```definition
+**Fault level** or **short-circuit MVA** at a point $= \sqrt3\,V_{L,pre}\,I_f$. With 1 pu prefault voltage:
+$$\text{SC MVA} = \frac{\text{MVA}_{base}}{X_{th,pu}}$$
+```
+
+It is the "strength" of the system at that point: high fault level = stiff bus (voltage hardly dips with load), but also big fault currents and costly breakers.
+
+```example Five alternators in parallel
+:::given
+Five alternators, each 5 MVA, 13.2 kV, reactance 25 % on its own base, all on one busbar.
+:::find
+Short-circuit MVA at the busbar.
+:::step SC MVA of one machine $= 5/0.25$
+$20$ MVA
+:::step In parallel, fault MVAs add
+$5\times20 = 100$ MVA
+:::answer
+100 MVA. Check by per unit on a common 25 MVA base: each machine is $0.25\times\dfrac{25}{5} = 1.25$ pu; five in parallel give $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA ✓.
+```
+
+```example Fault current in kA
+:::given
+A 33 kV bus has a Thevenin reactance of 0.2 pu on a 100 MVA base.
+:::find
+3-phase fault current.
+:::step $I_f = 1/0.2$
+$5$ pu
+:::step $I_{base} = 100/(\sqrt3\times33)$
+$1.75$ kA
+:::step Multiply
+$5\times1.75 = 8.75$ kA
+:::answer
+8.75 kA (fault MVA $= 100/0.2 = 500$ MVA ✓: $\sqrt3\times33\times8.75 = 500$).
+```
+
+## Current-limiting reactors
+
+If the fault level of a bus is too high for the available breakers, a **reactor** (an air-cored inductor) is put in series to add reactance.
+
+```remember
+- **Generator reactors** — in series with each generator.
+- **Feeder reactors** — in series with each outgoing feeder; a fault on one feeder hardly disturbs the bus.
+- **Bus-bar reactors** — between bus sections (ring or tie-bar system); the best compromise: little loss in normal operation, good limiting in faults.
+- Reactors are air-cored so that their reactance stays constant even at huge fault currents (iron would saturate).
+```
+
+## Using the "fault current at another bus"
+
+Because the network is linear, the voltage at any bus during a fault is $1 - (\text{drop})$, and the drop is proportional to the fault current.
+
+```example Voltage at A for a fault at B
+:::given
+3-phase fault current is 10 pu for a fault at bus A and 8 pu for a fault at bus B. When the fault is at A, the voltage at B is 0.8 pu.
+:::find
+Voltage at A when the fault is at B.
+:::step Fault at A: drop at B $= 1 - 0.8 = 0.2 = Z_{BA}\times10$
+$Z_{BA} = 0.02$ pu
+:::step Reciprocity: $Z_{AB} = Z_{BA}$
+$0.02$
+:::step Fault at B: drop at A $= Z_{AB}\times8$
+$0.16$
+:::step $V_A = 1 - 0.16$
+$0.84$ pu
+:::answer
+0.84 pu. (This is the bus-impedance idea of the next topic.)
+```
+
+## Quick revision
+
+```remember
+- $I_f = V_{pre}/X_{th}$; take $V_{pre} = 1$ pu if not given.
+- $I_{base} = \text{MVA}/(\sqrt3\,\text{kV})$ kA.
+- SC MVA $= \text{MVA}_{base}/X_{th,pu}$; machines in parallel add fault MVA.
+- Reactors (air-cored) limit fault current: generator, feeder, bus-bar types.
+```
+
+```watchout
+- Put all reactances on one common base before combining.
+- Fault MVA is $\sqrt3V_LI_f$, not $3V_LI_f$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-zbus'), 1, 'Fault calculation with the bus impedance matrix', '## Why use the bus impedance matrix
+
+In a large network, reducing the circuit to a Thevenin reactance for every possible fault bus is slow. The **bus impedance matrix** $Z_{bus}$ (the inverse of $Y_{bus}$, see Load flow) already contains the answer for every bus:
+
+```definition
+- The **diagonal** element $Z_{kk}$ is the **Thevenin impedance** seen from bus $k$ (all sources shorted).
+- The **off-diagonal** element $Z_{ik}$ is the **transfer impedance**: the voltage at bus $i$ per unit current injected at bus $k$.
+- $Z_{bus}$ is **symmetric** ($Z_{ik} = Z_{ki}$) for a normal network.
+```
+
+## The formulas
+
+Assume all prefault voltages are 1 pu (no load). A fault at bus $k$ through impedance $Z_f$:
+
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f}$$
+$$V_i = 1 - Z_{ik}I_f = 1 - \frac{Z_{ik}}{Z_{kk} + Z_f} \qquad\text{(voltage at any bus } i\text{ during the fault)}$$
+$$V_k = \frac{Z_f}{Z_{kk} + Z_f} \qquad\text{(at the faulted bus itself)}$$
+```
+
+Why: the fault draws a current $I_f$ out of bus $k$. By superposition, the change in voltage at bus $i$ is $-Z_{ik}I_f$, added to the prefault 1 pu.
+
+```example Fault through an impedance
+:::given
+$Z_{bus}$ (pu, all $j$): row 1: 0.059, 0.061, 0.038; row 2: 0.061, 0.093, 0.066; row 3: 0.038, 0.066, 0.110. Fault at bus 2 through $j0.007$ pu.
+:::find
+Fault current and voltage at bus 1.
+:::step $Z_{22} + Z_f = j0.093 + j0.007$
+$j0.100$
+:::step $I_f = 1/j0.1$
+$-j10$ pu (10 pu)
+:::step Drop at bus 1: $Z_{12}I_f = j0.061\times(-j10)$
+$0.61$
+:::step $V_1 = 1 - 0.61$
+$0.39$ pu
+:::answer
+$I_f = 10$ pu, $V_1 = 0.39$ pu. (Bus 2 itself: $0.007/0.1 = 0.07$ pu.)
+```
+
+```example Which bus is the strongest?
+:::given
+The same $Z_{bus}$.
+:::find
+Which bus has the highest fault level?
+:::step Fault MVA $\propto 1/Z_{kk}$; diagonals
+0.059, 0.093, 0.110
+:::answer
+Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
+```
+
+## Quick revision
+
+```remember
+- $Z_{kk}$ = Thevenin impedance of bus $k$; $Z_{ik}$ = transfer impedance.
+- $I_f = 1/(Z_{kk} + Z_f)$; $V_i = 1 - Z_{ik}I_f$.
+- Smallest $Z_{kk}$ = highest fault level.
+```
+
+```watchout
+- Use the **column of the faulted bus** ($Z_{ik}$ with $k$ = faulted bus).
+- With $j$''s: $j\times(-j) = +1$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components'), 1, 'Symmetrical components', '## The problem with unbalanced systems
+
+In a balanced system we solve one phase and know the other two (same size, 120° apart). An LG, LL or LLG fault makes the three phases **unbalanced**, so the per-phase trick fails. **Fortescue''s theorem (1918)** rescues us.
+
+```definition
+**Fortescue''s theorem:** any set of three unbalanced phasors can be written as the sum of three **balanced** sets, called **symmetrical components**:
+- **Positive sequence** ($_1$): three equal phasors, 120° apart, in the **normal** phase order a-b-c.
+- **Negative sequence** ($_2$): three equal phasors, 120° apart, in the **reverse** order a-c-b.
+- **Zero sequence** ($_0$): three equal phasors, **all in phase**.
+```
+
+Each set is balanced, so each can be solved per phase. Solve the three, then add them back.
+
+## The operator $a$
+
+To rotate a phasor by 120° we use the operator
+
+```formula
+$$a = 1\angle120^\circ = -0.5 + j0.866, \qquad a^2 = 1\angle240^\circ = -0.5 - j0.866, \qquad a^3 = 1$$
+$$1 + a + a^2 = 0$$
+```
+
+The last line is the most useful: three equal phasors 120° apart add to zero.
+
+## The transformation
+
+```formula
+Phase from sequence ($V_a$ as reference):
+$$V_a = V_0 + V_1 + V_2, \quad V_b = V_0 + a^2V_1 + aV_2, \quad V_c = V_0 + aV_1 + a^2V_2$$
+Sequence from phase:
+$$V_0 = \tfrac13(V_a + V_b + V_c), \quad V_1 = \tfrac13(V_a + aV_b + a^2V_c), \quad V_2 = \tfrac13(V_a + a^2V_b + aV_c)$$
+The same holds for currents.
+```
+
+```remember
+- The **zero-sequence** component is just the **average** of the three phasors: $V_0 = \frac13(V_a + V_b + V_c)$.
+- A **balanced** set has $V_0 = V_2 = 0$; only $V_1$.
+- In a **3-wire** system (no neutral, no earth path), $I_a + I_b + I_c = 0$, so $I_0 = 0$. Zero-sequence current needs a **neutral or earth return**; the neutral carries $I_n = 3I_0$.
+- Line-to-line voltages never contain a zero-sequence component (they always add to zero).
+```
+
+```example Sequence currents of a single-phase load
+:::given
+$I_a = 30\angle0^\circ$ A, $I_b = 0$, $I_c = 0$ (only phase a loaded, with a neutral).
+:::find
+$I_0$, $I_1$, $I_2$.
+:::step $I_0 = \frac13(30 + 0 + 0)$
+$10$ A
+:::step $I_1 = \frac13(30 + a\cdot0 + a^2\cdot0)$
+$10$ A
+:::step $I_2$ the same way
+$10$ A
+:::answer
+$I_0 = I_1 = I_2 = 10\angle0^\circ$ A. Equal sequence currents is the fingerprint of a **single line-to-ground** fault (topic 3). Neutral current $3I_0 = 30$ A ✓.
+```
+
+```example Zero sequence of a rotated balanced set
+:::given
+A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged.
+:::find
+Zero-sequence component before and after.
+:::step Before: balanced → $V_a + V_b + V_c = 0$
+$V_0 = 0$
+:::step After: still three equal phasors 120° apart (all turned by the same angle)
+$V_0 = 0$
+:::answer
+Zero both times: rotating a balanced set keeps it balanced. Only unequal magnitudes or unequal angle gaps create $V_0$ and $V_2$.
+```
+
+## Power in terms of sequence components
+
+```formula
+$$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\right)$$
+```
+
+## Quick revision
+
+```remember
+- Unbalanced = positive + negative + zero sequence sets.
+- $a = 1\angle120^\circ$, $1 + a + a^2 = 0$.
+- $V_0 = \frac13(V_a + V_b + V_c)$; balanced set → only positive sequence.
+- Zero-sequence current needs a neutral/earth path; $I_n = 3I_0$.
+```
+
+```watchout
+- In $V_b$ the positive-sequence part is $a^2V_1$ (lags 120°), not $aV_1$.
+- Don''t forget the $\frac13$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-sequence-impedances'), 1, 'Sequence impedances and networks', '## Each sequence sees its own impedance
+
+```definition
+- **Positive-sequence impedance $Z_1$**: the impedance an element shows when only positive-sequence currents flow (this is the normal per-phase impedance).
+- **Negative-sequence impedance $Z_2$**: impedance to negative-sequence currents.
+- **Zero-sequence impedance $Z_0$**: impedance to zero-sequence currents (all three phases in phase, returning by neutral/earth).
+```
+
+For a balanced (symmetrical) element the three sequences do not mix, so we can draw three separate per-phase circuits: the **positive, negative and zero sequence networks**.
+
+## Transmission lines
+
+A transposed line has self-impedance $Z_s$ per phase and mutual impedance $Z_m$ between phases.
+
+- **Positive sequence:** the other two phase currents add up to $-I_a$, so the mutual effect subtracts: $Z_1 = Z_s - Z_m$.
+- **Negative sequence:** the same: $Z_2 = Z_s - Z_m$.
+- **Zero sequence:** all three currents are equal and in phase, so the mutual effects add: $Z_0 = Z_s + 2Z_m$.
+
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m$$
+$$Z_s = \frac{Z_0 + 2Z_1}{3}, \qquad Z_m = \frac{Z_0 - Z_1}{3}$$
+```
+
+```remember
+- Any **static** symmetrical element (line, cable, transformer): $Z_1 = Z_2$.
+- For an overhead line $Z_0 \approx 2$ to 3.5 × $Z_1$ (zero-sequence current returns through earth and ground wires, with large mutual coupling).
+```
+
+```example Line from self and mutual reactance
+:::given
+Transposed line: $X_s = 0.4\ \Omega$/km, $X_m = 0.1\ \Omega$/km.
+:::find
+$X_1$ and $X_0$.
+:::step $X_1 = 0.4 - 0.1$
+$0.3\ \Omega$/km
+:::step $X_0 = 0.4 + 2\times0.1$
+$0.6\ \Omega$/km
+:::answer
+$X_1 = 0.3$, $X_0 = 0.6\ \Omega$/km.
+```
+
+```example Back from sequence to phase values
+:::given
+$Z_1 = 15\ \Omega$, $Z_0 = 48\ \Omega$.
+:::find
+$Z_s$ and $Z_m$.
+:::step $Z_m = (48 - 15)/3$
+$11\ \Omega$
+:::step $Z_s = Z_1 + Z_m = 15 + 11$
+$26\ \Omega$
+:::answer
+$Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$.
+```
+
+## Synchronous machines
+
+```remember
+- $Z_1$ = the usual reactance ($X_d''''$, $X_d''$ or $X_d$ depending on time).
+- $Z_2$: negative-sequence currents make a field rotating **backwards**, at twice synchronous speed relative to the rotor; the rotor circuits react strongly, so $X_2 \approx X_d''''$ (small), and $X_1 \ne X_2$ for a rotating machine.
+- $Z_0$: very small (only leakage), because the three zero-sequence mmfs cancel in the air gap.
+- Only the **positive-sequence** network contains the generator emf; negative and zero networks have no source.
+- If the neutral is grounded through $Z_n$, the zero-sequence network has $3Z_n$ in series (the neutral carries $3I_0$, so the drop per phase is $3I_0Z_n$).
+```
+
+## Transformers: zero-sequence connections
+
+For positive and negative sequence a transformer is just its leakage impedance. For **zero sequence**, it depends on the winding connections, because zero-sequence current can flow in a winding only if it has a path back:
+
+```formula
+| Connection (side P – side S) | Zero-sequence path |
+|---|---|
+| Y grounded – Y grounded | passes through: line P – $Z_0$ – line S |
+| Y grounded – Δ | P side connects to the reference through $Z_0$ (current circulates inside the Δ); S side is **open** |
+| Δ – Δ | open on both sides (current only circulates inside the Δs) |
+| Y ungrounded – anything | open on the Y side (no return path) |
+| Y grounded through $Z_n$ | adds $3Z_n$ in series on that side |
+```
+
+```remember
+- A **delta** winding traps zero-sequence current: it circulates inside the delta but cannot pass to the lines.
+- An **ungrounded star** blocks zero-sequence current completely.
+```
+
+## Quick revision
+
+```remember
+- Line: $Z_1 = Z_2 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$; $Z_0 > Z_1$.
+- Machine: $Z_1 \ne Z_2$; $Z_0$ smallest; emf only in positive network; $3Z_n$ in zero network.
+- Transformer zero sequence depends on Y-grounded/Y/Δ connection.
+```
+
+```watchout
+- $Z_0 = Z_s + 2Z_m$ (two mutuals), not $Z_s + Z_m$.
+- A valid line set has $Z_1 = Z_2 < Z_0$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-faults'), 1, 'Unsymmetrical faults: LG, LL, LLG', '## The idea
+
+At the fault point, write the conditions the fault forces on the phase voltages and currents, change them into sequence quantities, and see how the three sequence networks must be **connected** to satisfy them. Then the sequence currents come from one simple circuit.
+
+Notation: $E$ = prefault voltage (1 pu if not given); $Z_1, Z_2, Z_0$ = Thevenin sequence impedances seen from the fault; $Z_f$ = fault impedance.
+
+## Single line-to-ground (LG) fault on phase a
+
+Conditions: $V_a = Z_fI_a$; $I_b = I_c = 0$.
+
+From $I_b = I_c = 0$: $I_0 = I_1 = I_2 = I_a/3$. The three networks are in **series**:
+
+```formula
+$$I_1 = I_2 = I_0 = \frac{E}{Z_1 + Z_2 + Z_0 + 3Z_f}, \qquad I_f = I_a = 3I_1 = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_f}$$
+(A grounding impedance $Z_n$ of a generator neutral adds $3Z_n$ inside $Z_0$.)
+```
+
+```example LG fault on a generator
+:::given
+Generator 125 MVA, 15.5 kV; $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$ pu; neutral grounded through $X_n = 0.01$ pu; unloaded at rated voltage.
+:::find
+LG fault current.
+:::step Zero-sequence path includes $3X_n$: $0.01 + 0.03$
+$0.04$
+:::step Total: $0.1 + 0.05 + 0.04$
+$0.19$
+:::step $I_f = 3/0.19$
+$15.79$ pu
+:::step $I_{base} = 125/(\sqrt3\times15.5)$
+$4.656$ kA
+:::step Multiply
+$15.79\times4.656 = 73.5$ kA
+:::answer
+About 73.5 kA.
+```
+
+## Line-to-line (LL) fault between phases b and c
+
+Conditions: $I_a = 0$, $I_b = -I_c$, $V_b - V_c = Z_fI_b$. No path to ground → $I_0 = 0$. Positive and negative networks in **parallel opposition**:
+
+```formula
+$$I_1 = -I_2 = \frac{E}{Z_1 + Z_2 + Z_f}, \quad I_0 = 0, \qquad |I_f| = |I_b| = \sqrt3\,|I_1| = \frac{\sqrt3E}{|Z_1 + Z_2 + Z_f|}$$
+```
+
+## Double line-to-ground (LLG) fault, phases b and c to ground
+
+Conditions: $I_a = 0$, $V_b = V_c = 0$ (bolted). All three networks in **parallel**:
+
+```formula
+$$I_1 = \frac{E}{Z_1 + \dfrac{Z_2Z_0}{Z_2 + Z_0}}, \quad I_2 = -I_1\frac{Z_0}{Z_2 + Z_0}, \quad I_0 = -I_1\frac{Z_2}{Z_2 + Z_0}$$
+$$I_1 + I_2 + I_0 = 0 \quad(\text{since } I_a = 0), \qquad \text{ground current } I_n = 3I_0$$
+```
+
+## Recognising the fault from sequence currents
+
+```formula
+| Fault | Sequence currents |
+|---|---|
+| 3-phase (LLL) | only $I_1$; $I_2 = I_0 = 0$ |
+| LG | $I_1 = I_2 = I_0$ |
+| LL | $I_1 = -I_2$, $I_0 = 0$ |
+| LLG | all three present, $I_1 + I_2 + I_0 = 0$ |
+```
+
+```example Which fault?
+:::given
+$I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu.
+:::find
+Type of fault.
+:::step Sum
+$j1.5 - j0.5 - j1 = 0$
+:::step All three non-zero
+not LG (unequal), not LL ($I_0 \ne 0$)
+:::answer
+LLG.
+```
+
+## Comparing fault currents at a generator terminal
+
+```example 3-phase vs LG vs LL
+:::given
+Solidly grounded generator: $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu; $E = 1$.
+:::find
+The three fault currents.
+:::step 3-phase: $1/0.2$
+$5$ pu
+:::step LG: $3/(0.2 + 0.2 + 0.05)$
+$3/0.45 = 6.67$ pu
+:::step LL: $\sqrt3/(0.2 + 0.2)$
+$1.732/0.4 = 4.33$ pu
+:::answer
+LG (6.67) > 3-phase (5) > LL (4.33). At generator terminals, the **LG fault** gives the largest current because $X_0$ is small; that is why neutrals are grounded through a reactance or resistance.
+```
+
+```remember
+LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓).
+```
+
+## Quick revision
+
+```remember
+- LG: networks in series, $I_f = 3E/(Z_1 + Z_2 + Z_0 + 3Z_f)$.
+- LL: positive ∥ negative, $I_0 = 0$, $I_f = \sqrt3E/(Z_1 + Z_2)$.
+- LLG: all three in parallel, $I_1 + I_2 + I_0 = 0$.
+- Generator terminal: LG > 3-phase > LL (solidly grounded).
+```
+
+```watchout
+- In the LG formula the factor is 3 in the numerator **and** $3Z_f$ (or $3Z_n$) in the denominator.
+- LL fault has no zero sequence.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-grounding'), 1, 'Neutral grounding', '## Grounded and ungrounded systems
+
+```definition
+**Neutral grounding (earthing)** means connecting the neutral point of a star-connected system (generator or transformer) to earth, either directly or through an impedance.
+```
+
+### What goes wrong in an ungrounded system
+
+1. **Overvoltage on healthy phases.** When one phase touches earth, that phase is at earth potential, so the other two phases rise to **line voltage** ($\sqrt3$ times normal) above earth. Insulation must be designed for this.
+2. **Arcing ground.** The earth-fault current is only the capacitive charging current. It can strike and go out repeatedly; each restrike builds up charge and voltage, producing transient overvoltages up to 5–6 times normal.
+3. Earth faults are hard to detect, and relays are hard to set.
+
+Grounding the neutral fixes the neutral at earth potential, so phase voltages stay at normal value, arcing grounds disappear, and an earth fault produces a clear fault current that relays can detect.
+
+## Methods of grounding
+
+```formula
+| Method | How | Fault current | Used for |
+|---|---|---|---|
+| **Solid (effective) grounding** | neutral joined directly to earth | very large | low voltage (below 660 V) and EHV (above 33 kV), where insulation saving matters |
+| **Resistance grounding** | resistor in neutral | limited | medium voltage, **3.3 kV to 11 kV** (some books up to 22 kV) |
+| **Reactance grounding** | reactor in neutral | limited | between solid and resistance; generators |
+| **Resonant (Peterson coil / arc-suppression coil) grounding** | reactor tuned to the line capacitance | almost zero (cancels the capacitive current) | 33 kV lines with frequent transient faults |
+| **Grounding transformer** | zig-zag or Y-Δ transformer gives an artificial neutral | | systems with delta windings (no neutral) |
+```
+
+### The Peterson coil
+
+When phase c touches earth in a system grounded through a reactor $L$, two currents flow in the fault: the **capacitive** current of the healthy phases (leading) and the **inductive** current of the reactor (lagging). Choose $L$ so they cancel:
+
+```formula
+$$I_L = I_C \quad\Rightarrow\quad \frac{V_{ph}}{\omega L} = 3\omega CV_{ph} \quad\Rightarrow\quad L = \frac{1}{3\omega^2C}$$
+$C$ = capacitance of each line to earth.
+```
+
+```example Peterson coil inductance
+:::given
+50 Hz line, capacitance to earth 1 µF per phase.
+:::find
+Inductance of the Peterson coil.
+:::step $\omega^2 = (314)^2$
+$98\,596$
+:::step $3\omega^2C = 3\times98\,596\times10^{-6}$
+$0.2958$
+:::step $L = 1/0.2958$
+$3.38$ H
+:::answer
+About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
+```
+
+```remember
+- Grounding is done at **every voltage level**, normally at the **source** (generator or transformer neutral).
+- An ungrounded system: phase-to-earth voltage of healthy phases rises to $\sqrt3$ times on an earth fault.
+- Equipment grounding (earthing the metal body) is for safety; system/neutral grounding is for the system''s behaviour.
+```
+
+## Quick revision
+
+```remember
+- Ungrounded: healthy phases rise to line voltage; arcing grounds.
+- Solid: LV and EHV. Resistance: 3.3–11 kV. Resonant (Peterson coil): ~33 kV.
+- Peterson coil $L = 1/(3\omega^2C)$.
+```
+
+```watchout
+- The 3 in the Peterson coil formula: each healthy phase now sees line voltage ($\sqrt3$ times normal), and their two charging currents are 60° apart, so together they give $\sqrt3\times\sqrt3 = 3$ times one normal charging current.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -13270,6 +13910,480 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps13-fault-mva';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Five alternators each rated 5 MVA, 13.2 kV with 25 % of reactance on its own base are connected in parallel to a busbar. The short-circuit level in MVA at...', 'Five alternators each rated 5 MVA, 13.2 kV with 25 % of reactance on its own base are connected in parallel to a busbar. The short-circuit level in MVA at the busbar is
+', '**Idea:** Short-circuit MVA of one machine $= \dfrac{\text{MVA}}{X_{pu}}$; machines in parallel add their fault MVA.
+
+**Steps:** One alternator: $5/0.25 = 20$ MVA. Five in parallel: $5\times20 = $ **100 MVA**.
+
+**Trap:** 25 MVA is just the total rating; 20 MVA is only one machine.
+
+**Also remember:** fault MVA $= \dfrac{\text{base MVA}}{X_{pu,total}}$ (prefault voltage 1 pu).
+', 'READY', 'NAT', 100, 100, 1, 'UNVERIFIED', 'gate-2019-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Five alternators each rated 5 MVA, 13.2 kV with 25 % of reactance on its own base are connected in parallel to a busbar. The short-circuit level in MVA at...'), stem_md = 'Five alternators each rated 5 MVA, 13.2 kV with 25 % of reactance on its own base are connected in parallel to a busbar. The short-circuit level in MVA at the busbar is
+', solution_md = '**Idea:** Short-circuit MVA of one machine $= \dfrac{\text{MVA}}{X_{pu}}$; machines in parallel add their fault MVA.
+
+**Steps:** One alternator: $5/0.25 = 20$ MVA. Five in parallel: $5\times20 = $ **100 MVA**.
+
+**Trap:** 25 MVA is just the total rating; 20 MVA is only one machine.
+
+**Also remember:** fault MVA $= \dfrac{\text{base MVA}}{X_{pu,total}}$ (prefault voltage 1 pu).
+', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '125', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps13-fault-mva');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps13-zbus';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The bus impedance matrix of a 3-bus system (in pu) is $$Z{bus} = \begin{bmatrix} j0.059 & j0.061 & j0.038 \\ j0.061 & j0.093 & j0.066 \\ j0.038 & j0.066 &...', 'The bus impedance matrix of a 3-bus system (in pu) is
+$$Z_{bus} = \begin{bmatrix} j0.059 & j0.061 & j0.038 \\ j0.061 & j0.093 & j0.066 \\ j0.038 & j0.066 & j0.110 \end{bmatrix}$$
+A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. Neglecting pre-fault loading conditions, the voltage at bus 1 during the fault is (in pu)
+', '**Idea:** With 1 pu prefault voltage, fault current $I_f = \dfrac{1}{Z_{22} + Z_f}$ and $V_1 = 1 - Z_{12}I_f$.
+
+**Steps:** $Z_{22} + Z_f = j0.093 + j0.007 = j0.1$, so $I_f = 1/j0.1 = -j10$ pu. $V_1 = 1 - (j0.061)(-j10) = 1 - 0.61 = $ **0.390 pu**.
+
+**Trap:** 0.61 is the drop, not the voltage.
+
+**Also remember:** $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk} + Z_f}$ for a fault at bus $k$.
+', 'READY', 'NAT', 0.38, 0.4, 2, 'UNVERIFIED', 'gate-2025-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The bus impedance matrix of a 3-bus system (in pu) is $$Z{bus} = \begin{bmatrix} j0.059 & j0.061 & j0.038 \\ j0.061 & j0.093 & j0.066 \\ j0.038 & j0.066 &...'), stem_md = 'The bus impedance matrix of a 3-bus system (in pu) is
+$$Z_{bus} = \begin{bmatrix} j0.059 & j0.061 & j0.038 \\ j0.061 & j0.093 & j0.066 \\ j0.038 & j0.066 & j0.110 \end{bmatrix}$$
+A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. Neglecting pre-fault loading conditions, the voltage at bus 1 during the fault is (in pu)
+', solution_md = '**Idea:** With 1 pu prefault voltage, fault current $I_f = \dfrac{1}{Z_{22} + Z_f}$ and $V_1 = 1 - Z_{12}I_f$.
+
+**Steps:** $Z_{22} + Z_f = j0.093 + j0.007 = j0.1$, so $I_f = 1/j0.1 = -j10$ pu. $V_1 = 1 - (j0.061)(-j10) = 1 - 0.61 = $ **0.390 pu**.
+
+**Trap:** 0.61 is the drop, not the voltage.
+
+**Also remember:** $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk} + Z_f}$ for a fault at bus $k$.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.38, nat_max = 0.4, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.390', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.610', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.993', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps13-zbus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The parameters of a transposed overhead transmission line are given as: self-reactance $Xs = 0.4\ \Omega$/km and mutual reactance $Xm = 0.1\ \Omega$/km. The...', 'The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
+', '**Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
+
+**Steps:** $X_1 = 0.4 - 0.1 = 0.3$; $X_0 = 0.4 + 0.2 = 0.6$. **(0.3, 0.6)**.
+
+**Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
+
+**Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The parameters of a transposed overhead transmission line are given as: self-reactance $Xs = 0.4\ \Omega$/km and mutual reactance $Xm = 0.1\ \Omega$/km. The...'), stem_md = 'The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
+', solution_md = '**Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
+
+**Steps:** $X_1 = 0.4 - 0.1 = 0.3$; $X_0 = 0.4 + 0.2 = 0.6$. **(0.3, 0.6)**.
+
+**Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
+
+**Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.3, 0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5, 0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5, 0.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.3, 0.6', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A transposed 3-phase transmission line has the voltage-drop equation $$\begin{bmatrix}\Delta Va\\ \Delta Vb\\ \Delta Vc\end{bmatrix} = \begin{bmatrix}Zs &...', 'A transposed 3-phase transmission line has the voltage-drop equation
+$$\begin{bmatrix}\Delta V_a\\ \Delta V_b\\ \Delta V_c\end{bmatrix} = \begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}\begin{bmatrix}I_a\\ I_b\\ I_c\end{bmatrix}$$
+Shunt capacitance is neglected. If the line has positive sequence impedance 15 Ω and zero sequence impedance 48 Ω, then $Z_s$ and $Z_m$ are
+', '**Idea:** $Z_1 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$.
+
+**Steps:** Subtract: $Z_0 - Z_1 = 3Z_m = 33$, so $Z_m = 11$. Then $Z_s = 15 + 11 = 26$. **26 Ω and 11 Ω**.
+
+**Trap:** Swapping $Z_s$ and $Z_m$ (option D).
+
+**Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3}$, $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transposed 3-phase transmission line has the voltage-drop equation $$\begin{bmatrix}\Delta Va\\ \Delta Vb\\ \Delta Vc\end{bmatrix} = \begin{bmatrix}Zs &...'), stem_md = 'A transposed 3-phase transmission line has the voltage-drop equation
+$$\begin{bmatrix}\Delta V_a\\ \Delta V_b\\ \Delta V_c\end{bmatrix} = \begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}\begin{bmatrix}I_a\\ I_b\\ I_c\end{bmatrix}$$
+Shunt capacitance is neglected. If the line has positive sequence impedance 15 Ω and zero sequence impedance 48 Ω, then $Z_s$ and $Z_m$ are
+', solution_md = '**Idea:** $Z_1 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$.
+
+**Steps:** Subtract: $Z_0 - Z_1 = 3Z_m = 33$, so $Z_m = 11$. Then $Z_s = 15 + 11 = 26$. **26 Ω and 11 Ω**.
+
+**Trap:** Swapping $Z_s$ and $Z_m$ (option D).
+
+**Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3}$, $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$Z_s = 31.5\ \Omega$, $Z_m = 16.5\ \Omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$Z_s = 16.5\ \Omega$, $Z_m = 31.5\ \Omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$Z_s = 11\ \Omega$, $Z_m = 26\ \Omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The series impedance matrix of a short three-phase transmission line in phase coordinates is $\begin{bmatrix}Zs & Zm & Zm\\ Zm & Zs & Zm\\ Zm & Zm &...', 'The series impedance matrix of a short three-phase transmission line in phase coordinates is $\begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}$. If the positive sequence impedance is $(1 + j10)\ \Omega$ and the zero sequence impedance is $(4 + j31)\ \Omega$, then the imaginary part of $Z_m$ (in Ω) is
+', '**Idea:** $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+
+**Steps:** $Z_0 - Z_1 = 3 + j21$; divide by 3: $Z_m = 1 + j7$. Imaginary part **7.00 Ω**.
+
+**Trap:** 21 forgets to divide by 3.
+
+**Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3} = 2 + j17$ here.
+', 'READY', 'NAT', 7, 7, 1, 'UNVERIFIED', 'gate-2018-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The series impedance matrix of a short three-phase transmission line in phase coordinates is $\begin{bmatrix}Zs & Zm & Zm\\ Zm & Zs & Zm\\ Zm & Zm &...'), stem_md = 'The series impedance matrix of a short three-phase transmission line in phase coordinates is $\begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}$. If the positive sequence impedance is $(1 + j10)\ \Omega$ and the zero sequence impedance is $(4 + j31)\ \Omega$, then the imaginary part of $Z_m$ (in Ω) is
+', solution_md = '**Idea:** $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+
+**Steps:** $Z_0 - Z_1 = 3 + j21$; divide by 3: $Z_m = 1 + j7$. Imaginary part **7.00 Ω**.
+
+**Trap:** 21 forgets to divide by 3.
+
+**Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3} = 2 + j17$ here.
+', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For a fully transposed transmission line', 'For a fully transposed transmission line
+', '**Idea:** A static, symmetrical (transposed) element looks the same to phase order abc and acb.
+
+**Steps:** So $Z_1 = Z_2 = Z_s - Z_m$, while $Z_0 = Z_s + 2Z_m$ is larger. **Positive and negative are equal.**
+
+**Trap:** Thinking all three are equal; zero sequence sees the earth return.
+
+**Also remember:** for a rotating machine $Z_1 \ne Z_2$ (negative sequence field rotates against the rotor).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a fully transposed transmission line'), stem_md = 'For a fully transposed transmission line
+', solution_md = '**Idea:** A static, symmetrical (transposed) element looks the same to phase order abc and acb.
+
+**Steps:** So $Z_1 = Z_2 = Z_s - Z_m$, while $Z_0 = Z_s + 2Z_m$ is larger. **Positive and negative are equal.**
+
+**Trap:** Thinking all three are equal; zero sequence sees the earth return.
+
+**Also remember:** for a rotating machine $Z_1 \ne Z_2$ (negative sequence field rotates against the rotor).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'positive, negative and zero sequence impedances are equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'positive and negative sequence impedances are equal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero and positive sequence impedances are equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'negative and zero sequence impedances are equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the...', 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the given choices are
+', '**Idea:** Transposed line: $Z_1 = Z_2$, and $Z_0 > Z_1$ (about 2–3.5 times).
+
+**Steps:** Only **0.15, 0.15, 0.35** has $Z_1 = Z_2$ with a larger $Z_0$.
+
+**Trap:** (C) has $Z_0 = Z_1$, which would need zero mutual coupling.
+
+**Also remember:** $Z_0 = Z_1 + 3Z_m$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the...'), stem_md = 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the given choices are
+', solution_md = '**Idea:** Transposed line: $Z_1 = Z_2$, and $Z_0 > Z_1$ (about 2–3.5 times).
+
+**Steps:** Only **0.15, 0.15, 0.35** has $Z_1 = Z_2$ with a larger $Z_0$.
+
+**Trap:** (C) has $Z_0 = Z_1$, which would need zero mutual coupling.
+
+**Also remember:** $Z_0 = Z_1 + 3Z_m$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.1, 0.15 and 0.08', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.15, 0.15 and 0.35', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.2, 0.2 and 0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1, 0.3 and 0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-faults';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The sequence components of the fault current are as follows: $I{positive} = j1.5$ pu, $I{negative} = -j0.5$ pu, $I{zero} = -j1$ pu. The type of fault in the...', 'The sequence components of the fault current are as follows: $I_{positive} = j1.5$ pu, $I_{negative} = -j0.5$ pu, $I_{zero} = -j1$ pu. The type of fault in the system is
+', '**Idea:** Look at how the sequence currents are related.
+
+**Steps:** $I_1 + I_2 + I_0 = j1.5 - j0.5 - j1 = 0$: the three sequence currents add to zero and all three exist. That is the signature of a **double line-to-ground (LLG)** fault (the three networks are in parallel).
+
+**Trap:** LG needs $I_1 = I_2 = I_0$; LL needs $I_2 = -I_1$ and $I_0 = 0$.
+
+**Also remember:** 3-phase fault: only $I_1$ exists.
+
+**Asked before (APSC):** Forest Ranger 2025 Q59 (same numbers)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The sequence components of the fault current are as follows: $I{positive} = j1.5$ pu, $I{negative} = -j0.5$ pu, $I{zero} = -j1$ pu. The type of fault in the...'), stem_md = 'The sequence components of the fault current are as follows: $I_{positive} = j1.5$ pu, $I_{negative} = -j0.5$ pu, $I_{zero} = -j1$ pu. The type of fault in the system is
+', solution_md = '**Idea:** Look at how the sequence currents are related.
+
+**Steps:** $I_1 + I_2 + I_0 = j1.5 - j0.5 - j1 = 0$: the three sequence currents add to zero and all three exist. That is the signature of a **double line-to-ground (LLG)** fault (the three networks are in parallel).
+
+**Trap:** LG needs $I_1 = I_2 = I_0$; LL needs $I_2 = -I_1$ and $I_0 = 0$.
+
+**Also remember:** 3-phase fault: only $I_1$ exists.
+
+**Asked before (APSC):** Forest Ranger 2025 Q59 (same numbers)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'LG', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'LL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'LLG', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'LLLG', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-faults';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The positive, negative and zero sequence impedances of a 125 MVA, three-phase, 15.5 kV, star-grounded, 50 Hz generator are $j0.1$ pu, $j0.05$ pu and $j0.01$...', 'The positive, negative and zero sequence impedances of a 125 MVA, three-phase, 15.5 kV, star-grounded, 50 Hz generator are $j0.1$ pu, $j0.05$ pu and $j0.01$ pu respectively on the machine rating base. The machine is unloaded and working at the rated terminal voltage. If the grounding impedance of the generator is $j0.01$ pu, then the magnitude of fault current for a b-phase to ground fault (in kA) is
+', '**Idea:** SLG fault: $I_f = \dfrac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$.
+
+**Steps:** Denominator $= 0.1 + 0.05 + 0.01 + 0.03 = 0.19$; $I_f = 3/0.19 = 15.79$ pu. Base current $= \dfrac{125\times10^6}{\sqrt3\times15.5\times10^3} = 4656$ A. $I_f = 15.79\times4.656 \approx $ **73.5 kA**.
+
+**Trap:** Leaving out $3Z_n$ gives about 82 kA; leaving out the 3 in the numerator gives 24.5 kA.
+
+**Also remember:** the phase that faults (a or b) does not change the magnitude.
+', 'READY', 'NAT', 73.0, 74.0, 2, 'UNVERIFIED', 'gate-2018-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The positive, negative and zero sequence impedances of a 125 MVA, three-phase, 15.5 kV, star-grounded, 50 Hz generator are $j0.1$ pu, $j0.05$ pu and $j0.01$...'), stem_md = 'The positive, negative and zero sequence impedances of a 125 MVA, three-phase, 15.5 kV, star-grounded, 50 Hz generator are $j0.1$ pu, $j0.05$ pu and $j0.01$ pu respectively on the machine rating base. The machine is unloaded and working at the rated terminal voltage. If the grounding impedance of the generator is $j0.01$ pu, then the magnitude of fault current for a b-phase to ground fault (in kA) is
+', solution_md = '**Idea:** SLG fault: $I_f = \dfrac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$.
+
+**Steps:** Denominator $= 0.1 + 0.05 + 0.01 + 0.03 = 0.19$; $I_f = 3/0.19 = 15.79$ pu. Base current $= \dfrac{125\times10^6}{\sqrt3\times15.5\times10^3} = 4656$ A. $I_f = 15.79\times4.656 \approx $ **73.5 kA**.
+
+**Trap:** Leaving out $3Z_n$ gives about 82 kA; leaving out the 3 in the numerator gives 24.5 kA.
+
+**Also remember:** the phase that faults (a or b) does not change the magnitude.
+', status = 'READY', answer_type = 'NAT', nat_min = 73.0, nat_max = 74.0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '24.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '52.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '73.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '93.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-faults';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a', 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a
+', '**Idea:** Compare $I_{3\phi} = \dfrac{E}{X_1}$ with $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+
+**Steps:** For a solidly grounded generator $X_2 \approx X_1$ and $X_0$ is much smaller, so $X_1 + X_2 + X_0 < 3X_1$ and $I_{LG} > I_{3\phi}$. **Line-to-ground fault.**
+
+**Trap:** For a fault far out on a line (large $X_0$ of the line), the 3-phase fault is usually the largest.
+
+**Also remember:** this is why generator neutrals are grounded through a reactance or resistance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a'), stem_md = 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a
+', solution_md = '**Idea:** Compare $I_{3\phi} = \dfrac{E}{X_1}$ with $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+
+**Steps:** For a solidly grounded generator $X_2 \approx X_1$ and $X_0$ is much smaller, so $X_1 + X_2 + X_0 < 3X_1$ and $I_{LG} > I_{3\phi}$. **Line-to-ground fault.**
+
+**Trap:** For a fault far out on a line (large $X_0$ of the line), the 3-phase fault is usually the largest.
+
+**Also remember:** this is why generator neutrals are grounded through a reactance or resistance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3-phase fault', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3-phase to ground fault', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'line-to-ground fault', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'line-to-line fault', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-grounding';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-82';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '82')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Resistance grounding is used for voltage between', 'Resistance grounding is used for voltage between
+', '**Idea:** Each grounding method suits a voltage range.
+
+**Steps:** Solid grounding: below 660 V and above 33 kV. Resistance grounding: medium voltages, about **3.3 kV to 11 kV** (some books 3.3–22 kV). Resonant (Peterson coil) grounding: about 33 kV overhead lines.
+
+**Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
+
+**Also remember:** resistance grounding limits earth-fault current and arcing grounds.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-82', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Resistance grounding is used for voltage between'), stem_md = 'Resistance grounding is used for voltage between
+', solution_md = '**Idea:** Each grounding method suits a voltage range.
+
+**Steps:** Solid grounding: below 660 V and above 33 kV. Resistance grounding: medium voltages, about **3.3 kV to 11 kV** (some books 3.3–22 kV). Resonant (Peterson coil) grounding: about 33 kV overhead lines.
+
+**Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
+
+**Also remember:** resistance grounding limits earth-fault current and arcing grounds.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '33 kV to 66 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11 kV to 33 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.3 kV to 11 kV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-grounding');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ps-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'generation-economics'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ps-ch1-mock-pyq');

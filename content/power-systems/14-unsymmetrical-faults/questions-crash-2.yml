@@ -1,0 +1,291 @@
+# Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-36
+  topic: ps14-sequence-impedances
+  sources:
+  - code: APGCL-2023
+    q: '36'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
+  options:
+  - label: A
+    md: 0.3, 0.2
+  - label: B
+    md: 0.5, 0.2
+  - label: C
+    md: 0.5, 0.6
+  - label: D
+    md: 0.3, 0.6
+    correct: true
+  solution: |
+    **Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
+
+    **Steps:** $X_1 = 0.4 - 0.1 = 0.3$; $X_0 = 0.4 + 0.2 = 0.6$. **(0.3, 0.6)**.
+
+    **Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
+
+    **Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
+- key: gate-2008-16
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2008
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transposed 3-phase transmission line has the voltage-drop equation
+    $$\begin{bmatrix}\Delta V_a\\ \Delta V_b\\ \Delta V_c\end{bmatrix} = \begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}\begin{bmatrix}I_a\\ I_b\\ I_c\end{bmatrix}$$
+    Shunt capacitance is neglected. If the line has positive sequence impedance 15 Ω and zero sequence impedance 48 Ω, then $Z_s$ and $Z_m$ are
+  options:
+  - label: A
+    md: $Z_s = 31.5\ \Omega$, $Z_m = 16.5\ \Omega$
+  - label: B
+    md: $Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$
+    correct: true
+  - label: C
+    md: $Z_s = 16.5\ \Omega$, $Z_m = 31.5\ \Omega$
+  - label: D
+    md: $Z_s = 11\ \Omega$, $Z_m = 26\ \Omega$
+  solution: |
+    **Idea:** $Z_1 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$.
+
+    **Steps:** Subtract: $Z_0 - Z_1 = 3Z_m = 33$, so $Z_m = 11$. Then $Z_s = 15 + 11 = 26$. **26 Ω and 11 Ω**.
+
+    **Trap:** Swapping $Z_s$ and $Z_m$ (option D).
+
+    **Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3}$, $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+- key: gate-2018-20
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2018
+    q: '20'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The series impedance matrix of a short three-phase transmission line in phase coordinates is $\begin{bmatrix}Z_s & Z_m & Z_m\\ Z_m & Z_s & Z_m\\ Z_m & Z_m & Z_s\end{bmatrix}$. If the positive sequence impedance is $(1 + j10)\ \Omega$ and the zero sequence impedance is $(4 + j31)\ \Omega$, then the imaginary part of $Z_m$ (in Ω) is
+  nat:
+    min: 7
+    max: 7
+  options:
+  - label: A
+    md: '3.00'
+  - label: B
+    md: '7.00'
+    correct: true
+  - label: C
+    md: '10.33'
+  - label: D
+    md: '21.00'
+  solution: |
+    **Idea:** $Z_m = \dfrac{Z_0 - Z_1}{3}$.
+
+    **Steps:** $Z_0 - Z_1 = 3 + j21$; divide by 3: $Z_m = 1 + j7$. Imaginary part **7.00 Ω**.
+
+    **Trap:** 21 forgets to divide by 3.
+
+    **Also remember:** $Z_s = \dfrac{Z_0 + 2Z_1}{3} = 2 + j17$ here.
+- key: gate-2014-s3-15
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2014
+    q: S3-Q15
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a fully transposed transmission line
+  options:
+  - label: A
+    md: positive, negative and zero sequence impedances are equal
+  - label: B
+    md: positive and negative sequence impedances are equal
+    correct: true
+  - label: C
+    md: zero and positive sequence impedances are equal
+  - label: D
+    md: negative and zero sequence impedances are equal
+  solution: |
+    **Idea:** A static, symmetrical (transposed) element looks the same to phase order abc and acb.
+
+    **Steps:** So $Z_1 = Z_2 = Z_s - Z_m$, while $Z_0 = Z_s + 2Z_m$ is larger. **Positive and negative are equal.**
+
+    **Trap:** Thinking all three are equal; zero sequence sees the earth return.
+
+    **Also remember:** for a rotating machine $Z_1 \ne Z_2$ (negative sequence field rotates against the rotor).
+- key: gate-2022-15
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2022
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the given choices are
+  options:
+  - label: A
+    md: 1.1, 0.15 and 0.08
+  - label: B
+    md: 0.15, 0.15 and 0.35
+    correct: true
+  - label: C
+    md: 0.2, 0.2 and 0.2
+  - label: D
+    md: 0.1, 0.3 and 0.1
+  solution: |
+    **Idea:** Transposed line: $Z_1 = Z_2$, and $Z_0 > Z_1$ (about 2–3.5 times).
+
+    **Steps:** Only **0.15, 0.15, 0.35** has $Z_1 = Z_2$ with a larger $Z_0$.
+
+    **Trap:** (C) has $Z_0 = Z_1$, which would need zero mutual coupling.
+
+    **Also remember:** $Z_0 = Z_1 + 3Z_m$.
+- key: gate-2012-22
+  topic: ps14-faults
+  sources:
+  - code: GATE-2012
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The sequence components of the fault current are as follows: $I_{positive} = j1.5$ pu, $I_{negative} = -j0.5$ pu, $I_{zero} = -j1$ pu. The type of fault in the system is
+  options:
+  - label: A
+    md: LG
+  - label: B
+    md: LL
+  - label: C
+    md: LLG
+    correct: true
+  - label: D
+    md: LLLG
+  solution: |
+    **Idea:** Look at how the sequence currents are related.
+
+    **Steps:** $I_1 + I_2 + I_0 = j1.5 - j0.5 - j1 = 0$: the three sequence currents add to zero and all three exist. That is the signature of a **double line-to-ground (LLG)** fault (the three networks are in parallel).
+
+    **Trap:** LG needs $I_1 = I_2 = I_0$; LL needs $I_2 = -I_1$ and $I_0 = 0$.
+
+    **Also remember:** 3-phase fault: only $I_1$ exists.
+
+    **Asked before (APSC):** Forest Ranger 2025 Q59 (same numbers)
+- key: gate-2018-21
+  topic: ps14-faults
+  sources:
+  - code: GATE-2018
+    q: '21'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The positive, negative and zero sequence impedances of a 125 MVA, three-phase, 15.5 kV, star-grounded, 50 Hz generator are $j0.1$ pu, $j0.05$ pu and $j0.01$ pu respectively on the machine rating base. The machine is unloaded and working at the rated terminal voltage. If the grounding impedance of the generator is $j0.01$ pu, then the magnitude of fault current for a b-phase to ground fault (in kA) is
+  nat:
+    min: 73.0
+    max: 74.0
+  options:
+  - label: A
+    md: '24.5'
+  - label: B
+    md: '52.1'
+  - label: C
+    md: '73.5'
+    correct: true
+  - label: D
+    md: '93.4'
+  solution: |
+    **Idea:** SLG fault: $I_f = \dfrac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$.
+
+    **Steps:** Denominator $= 0.1 + 0.05 + 0.01 + 0.03 = 0.19$; $I_f = 3/0.19 = 15.79$ pu. Base current $= \dfrac{125\times10^6}{\sqrt3\times15.5\times10^3} = 4656$ A. $I_f = 15.79\times4.656 \approx $ **73.5 kA**.
+
+    **Trap:** Leaving out $3Z_n$ gives about 82 kA; leaving out the 3 in the numerator gives 24.5 kA.
+
+    **Also remember:** the phase that faults (a or b) does not change the magnitude.
+- key: gate-1997-1-21
+  topic: ps14-faults
+  sources:
+  - code: GATE-1997
+    q: '1.21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a fault at the terminals of a synchronous generator, the fault current is maximum for a
+  options:
+  - label: A
+    md: 3-phase fault
+  - label: B
+    md: 3-phase to ground fault
+  - label: C
+    md: line-to-ground fault
+    correct: true
+  - label: D
+    md: line-to-line fault
+  solution: |
+    **Idea:** Compare $I_{3\phi} = \dfrac{E}{X_1}$ with $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+
+    **Steps:** For a solidly grounded generator $X_2 \approx X_1$ and $X_0$ is much smaller, so $X_1 + X_2 + X_0 < 3X_1$ and $I_{LG} > I_{3\phi}$. **Line-to-ground fault.**
+
+    **Trap:** For a fault far out on a line (large $X_0$ of the line), the 3-phase fault is usually the largest.
+
+    **Also remember:** this is why generator neutrals are grounded through a reactance or resistance.
+- key: apdcl-2023-82
+  topic: ps14-grounding
+  sources:
+  - code: APDCL-2023
+    q: '82'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Resistance grounding is used for voltage between
+  options:
+  - label: A
+    md: 33 kV to 66 kV
+  - label: B
+    md: 11 kV to 33 kV
+  - label: C
+    md: 3.3 kV to 11 kV
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** Each grounding method suits a voltage range.
+
+    **Steps:** Solid grounding: below 660 V and above 33 kV. Resistance grounding: medium voltages, about **3.3 kV to 11 kV** (some books 3.3–22 kV). Resonant (Peterson coil) grounding: about 33 kV overhead lines.
+
+    **Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
+
+    **Also remember:** resistance grounding limits earth-fault current and arcing grounds.
