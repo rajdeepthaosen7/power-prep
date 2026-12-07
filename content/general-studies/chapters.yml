@@ -33,3 +33,19 @@ chapters:
     topics:
       - {slug: gs-en-words, name: "Synonyms and antonyms", note: 01-synonyms-antonyms.md}
       - {slug: gs-en-idioms, name: "Idioms, one-word substitution, collective nouns, spellings", note: 02-idioms-one-word.md}
+  - slug: aptitude-arithmetic
+    name: Numerical aptitude
+    sort: 4
+    description: Speed, distance and time (relative speed, races, late/early); percentages, ratio, averages, time and work, interest, clocks and calendars.
+    dir: 04-aptitude-arithmetic
+    topics:
+      - {slug: gs-apt-speed, name: "Speed, distance and time", note: 01-speed-distance.md}
+      - {slug: gs-apt-basics, name: "Arithmetic basics", note: 02-arithmetic-basics.md}
+  - slug: reasoning
+    name: Reasoning
+    sort: 5
+    description: Number and letter series, analogies, coding, meaningful order; directions, shadows, blood relations, seating; cubes, dice and counting figures.
+    dir: 05-reasoning
+    topics:
+      - {slug: gs-re-series, name: "Series, analogies and coding", note: 01-series-analogy-coding.md}
+      - {slug: gs-re-directions, name: "Directions, relations, cubes and dice", note: 02-directions-relations-cubes.md}

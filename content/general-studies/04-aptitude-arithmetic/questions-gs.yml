@@ -1,0 +1,289 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-gs-2023-1
+  topic: gs-apt-speed
+  sources:
+  - code: AEGCLGS-2023
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A monkey climbs a slippery pole 12 metres high. It rises 1 metre in every 1 minute and slips half a metre in every next minute. Find the time (in minutes) taken to reach the top of the pole.
+  options:
+  - label: A
+    md: '45'
+    correct: true
+  - label: B
+    md: '48'
+  - label: C
+    md: '44'
+  - label: D
+    md: '38'
+  solution: |
+    **Steps:** Net 0.5 m per 2 min. The last 1 m climb starts from 11 m: 11 ÷ 0.5 = 22 cycles = 44 min; +1 min climb = **45 min**.
+
+    **Also remember:** the final climb has no slip — 48 forgets this.
+- key: aegcl-gs-2023-2
+  topic: gs-apt-speed
+  sources:
+  - code: AEGCLGS-2023
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In A hours and B minutes, a man travels C miles. The man's speed in miles per hour is
+  options:
+  - label: A
+    md: C/(60 + B)
+  - label: B
+    md: C/(A + B)
+  - label: C
+    md: 60C/(60A + B)
+    correct: true
+  - label: D
+    md: 60/(60 + B)
+  solution: |
+    **Steps:** Time $= A + \frac{B}{60} = \frac{60A + B}{60}$ h. Speed $= C\div$ time $= \dfrac{60C}{60A + B}$.
+
+    **Also remember:** convert minutes to hours before dividing.
+- key: aegcl-gs-2023-3
+  topic: gs-apt-speed
+  sources:
+  - code: AEGCLGS-2023
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two trains start at the same point and travel in opposite directions. If one train travels at 30 miles per hour and the other at 50 miles per hour, then the time lapsed before they are 240 miles apart is
+  options:
+  - label: A
+    md: 1 hour
+  - label: B
+    md: 1.5 hours
+  - label: C
+    md: 0.5 hour
+  - label: D
+    md: 3 hours
+    correct: true
+  solution: |
+    **Steps:** Opposite directions → speeds add: 80 mph. 240 ÷ 80 = **3 h**.
+
+    **Also remember:** same direction → subtract.
+- key: aegcl-gs-2023-4
+  topic: gs-apt-speed
+  sources:
+  - code: AEGCLGS-2023
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A car covers a distance in 50 minutes at an average speed of 48 kmph. The speed at which the car should run to reduce the time of journey to 40 minutes will be
+  options:
+  - label: A
+    md: 50 kmph
+  - label: B
+    md: 55 kmph
+  - label: C
+    md: 60 kmph
+    correct: true
+  - label: D
+    md: 70 kmph
+  solution: |
+    **Steps:** Distance $= 48\times\frac{50}{60} = 40$ km. 40 km in 40 min = **60 kmph**.
+
+    **Also remember:** speed × time = constant → 48 × 50 = v × 40.
+- key: aegcl-gs-2023-5
+  topic: gs-apt-speed
+  sources:
+  - code: AEGCLGS-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A cyclist travels 30 miles at a speed of 15 miles per hour. If he returns along the same path and the entire trip takes 5/2 hours, then the speed at which he has to return will be
+  options:
+  - label: A
+    md: 15 mph
+  - label: B
+    md: 25 mph
+  - label: C
+    md: 40 mph
+  - label: D
+    md: 60 mph
+    correct: true
+  solution: |
+    **Steps:** Going: 30 ÷ 15 = 2 h. Return time = 2.5 − 2 = 0.5 h → 30 ÷ 0.5 = **60 mph**.
+- key: apgcl-gs-2023-26
+  topic: gs-apt-speed
+  sources:
+  - code: APGCLGS-2023
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
+  options:
+  - label: A
+    md: 40 km/hr
+    correct: true
+  - label: B
+    md: 50 km/hr
+  - label: C
+    md: 60 km/hr
+  - label: D
+    md: 20 km/hr
+  solution: |
+    **Steps:** 180 km in 3 h; 200 km in 4 h → 380 km in 7 h. Left: 120 km in 3 h → **40 km/h**.
+- key: apgcl-gs-2023-27
+  topic: gs-apt-speed
+  sources:
+  - code: APGCLGS-2023
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
+  options:
+  - label: A
+    md: 300 m
+  - label: B
+    md: 1500 m
+  - label: C
+    md: 2250 m
+    correct: true
+  - label: D
+    md: 3000 m
+  solution: |
+    **Steps:** R: 100 m/min; Q: 300; P: 600. P finishes in 7.5 min; Q has done 2250 m → **2250 m** from the finish.
+- key: apgcl-gs-2023-28
+  topic: gs-apt-speed
+  sources:
+  - code: APGCLGS-2023
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
+  options:
+  - label: A
+    md: 17.5 km/hr
+  - label: B
+    md: 35 km/hr
+    correct: true
+  - label: C
+    md: 25 km/hr
+  - label: D
+    md: 30 km/hr
+  solution: |
+    **Steps:** Time = 1 + 40/60 + 48/3600 = 1.68 h. Speed = 42/1.68 = 25 km/h = 5/7 of actual → actual = **35 km/h**.
+- key: apgcl-gs-2023-29
+  topic: gs-apt-speed
+  sources:
+  - code: APGCLGS-2023
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours and 289 hours, respectively. Find out the ratio of the speed of A to that of B.
+  options:
+  - label: A
+    md: '17 : 19'
+    correct: true
+  - label: B
+    md: '289 : 361'
+  - label: C
+    md: '361 : 289'
+  - label: D
+    md: '19 : 17'
+  solution: |
+    **Steps:** $v_A : v_B = \sqrt{t_B} : \sqrt{t_A} = 17 : 19$.
+
+    **Also remember:** the one who takes longer after meeting is slower.
+- key: apgcl-gs-2023-30
+  topic: gs-apt-speed
+  sources:
+  - code: APGCLGS-2023
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
+  options:
+  - label: A
+    md: 18 km
+    correct: true
+  - label: B
+    md: 35 km
+  - label: C
+    md: 20 km
+  - label: D
+    md: 27 km
+  solution: |
+    **Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
+- key: apgcl-gs-2023-46
+  topic: gs-apt-basics
+  sources:
+  - code: APGCLGS-2023
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?
+  options:
+  - label: A
+    md: '76'
+  - label: B
+    md: '35'
+  - label: C
+    md: '49'
+  - label: D
+    md: '38.5'
+    correct: true
+  solution: |
+    **Steps:** (8.5 − 3) × (10 − 3) = 5.5 × 7 = **38.5**.
+
+    **Also remember:** subtract the margin from both sides.

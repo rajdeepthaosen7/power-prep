@@ -739,3 +739,50 @@
     - aegcl-gs-2023-90
     - aegcl-gs-2023-91
     - aegcl-gs-2023-92
+  - code: crash-gs-aptitude
+    title: 'Paper II: Aptitude and reasoning (APSC 2023 PYQs)'
+    description: All 2023 APGCL and AEGCL Paper II aptitude and reasoning questions (except figure-based ones), each with worked steps.
+    questions:
+    - aegcl-gs-2023-1
+    - aegcl-gs-2023-2
+    - aegcl-gs-2023-3
+    - aegcl-gs-2023-4
+    - aegcl-gs-2023-5
+    - apgcl-gs-2023-26
+    - apgcl-gs-2023-27
+    - apgcl-gs-2023-28
+    - apgcl-gs-2023-29
+    - apgcl-gs-2023-30
+    - apgcl-gs-2023-46
+    - aegcl-gs-2023-6
+    - aegcl-gs-2023-8
+    - aegcl-gs-2023-9
+    - aegcl-gs-2023-10
+    - aegcl-gs-2023-11
+    - aegcl-gs-2023-12
+    - aegcl-gs-2023-13
+    - aegcl-gs-2023-14
+    - aegcl-gs-2023-16
+    - aegcl-gs-2023-17
+    - aegcl-gs-2023-19
+    - aegcl-gs-2023-20
+    - aegcl-gs-2023-21
+    - aegcl-gs-2023-22
+    - aegcl-gs-2023-23
+    - aegcl-gs-2023-24
+    - aegcl-gs-2023-25
+    - apgcl-gs-2023-31
+    - apgcl-gs-2023-33
+    - apgcl-gs-2023-34
+    - apgcl-gs-2023-35
+    - apgcl-gs-2023-36
+    - apgcl-gs-2023-37
+    - apgcl-gs-2023-38
+    - apgcl-gs-2023-39
+    - apgcl-gs-2023-40
+    - apgcl-gs-2023-41
+    - apgcl-gs-2023-42
+    - apgcl-gs-2023-44
+    - apgcl-gs-2023-45
+    - apgcl-gs-2023-47
+    - apgcl-gs-2023-48

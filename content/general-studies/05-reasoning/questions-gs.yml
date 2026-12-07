@@ -1,0 +1,850 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-gs-2023-6
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 17, 44, 62, 53, ?
+  options:
+  - label: A
+    md: '66'
+  - label: B
+    md: '26'
+    correct: true
+  - label: C
+    md: '29'
+  - label: D
+    md: '63'
+  solution: |
+    **Steps:** Digit sums: 1+7 = 4+4 = 6+2 = 5+3 = 8. Option with digit sum 8: **26**.
+
+    **Also remember:** try differences first; when they look random, try digit sums.
+- key: aegcl-gs-2023-8
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 5, 3, 8, 11, ?, 30
+  options:
+  - label: A
+    md: '13'
+  - label: B
+    md: '17'
+  - label: C
+    md: '19'
+    correct: true
+  - label: D
+    md: '38'
+  solution: |
+    **Steps:** Each term = sum of the previous two: 3 + 8 = 11, 8 + 11 = **19**, 11 + 19 = 30 ✓.
+
+    **Also remember:** Fibonacci-type series.
+- key: aegcl-gs-2023-9
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: ?, 19, 37, 61, 91, 127, 169
+  options:
+  - label: A
+    md: '17'
+  - label: B
+    md: '13'
+  - label: C
+    md: '11'
+  - label: D
+    md: '7'
+    correct: true
+  solution: |
+    **Steps:** Differences 18, 24, 30, 36, 42 (+6). Before 18 comes 12: 19 − 12 = **7**.
+
+    **Also remember:** second differences constant → quadratic pattern.
+- key: aegcl-gs-2023-10
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 12, 32, 72, 152, ?, 632
+  options:
+  - label: A
+    md: '815'
+  - label: B
+    md: '613'
+  - label: C
+    md: '515'
+  - label: D
+    md: '312'
+    correct: true
+  solution: |
+    **Steps:** ×2 + 8: 152 × 2 + 8 = **312**; 312 × 2 + 8 = 632 ✓.
+
+    **Also remember:** check the next term too.
+- key: aegcl-gs-2023-11
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Bacteria : Microscope :: Moon : ?
+  options:
+  - label: A
+    md: Night
+  - label: B
+    md: Earth
+  - label: C
+    md: Satellite
+  - label: D
+    md: Telescope
+    correct: true
+  solution: |
+    **Steps:** We see bacteria with a microscope; the moon with a **telescope**.
+
+    **Also remember:** make a sentence for the first pair.
+- key: aegcl-gs-2023-12
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    LNPR : TVXZ :: NPRT : ?
+  options:
+  - label: A
+    md: FHJL
+  - label: B
+    md: FLJH
+  - label: C
+    md: VXZB
+    correct: true
+  - label: D
+    md: JLHF
+  solution: |
+    **Steps:** Each letter +8: L→T, N→V, P→X, R→Z. N→V, P→X, R→Z, T→B (wraps) → **VXZB**.
+
+    **Also remember:** after Z, start again at A.
+- key: aegcl-gs-2023-13
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    27 : 125 :: 64 : ?
+  options:
+  - label: A
+    md: '517'
+  - label: B
+    md: '162'
+  - label: C
+    md: '216'
+    correct: true
+  - label: D
+    md: '273'
+  solution: |
+    **Steps:** 3³ : 5³ :: 4³ : 6³ = **216**.
+
+    **Also remember:** know cubes up to 12³ = 1728.
+- key: aegcl-gs-2023-14
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    EGIK : FILO :: FHJL : ?
+  options:
+  - label: A
+    md: JGMP
+  - label: B
+    md: JGPM
+  - label: C
+    md: GJMP
+    correct: true
+  - label: D
+    md: GMJP
+  solution: |
+    **Steps:** Shifts +1, +2, +3, +4: F→G, H→J, J→M, L→P → **GJMP**.
+- key: aegcl-gs-2023-16
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    PLUMBER : REBMULP :: ? : LABREV
+  options:
+  - label: A
+    md: JVERAL
+  - label: B
+    md: VERBLE
+  - label: C
+    md: VERBAL
+    correct: true
+  - label: D
+    md: VABREL
+  solution: |
+    **Steps:** The second word is the first written backwards; LABREV backwards = **VERBAL**.
+- key: aegcl-gs-2023-17
+  topic: gs-re-directions
+  sources:
+  - code: AEGCLGS-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    S walks towards South for 20 m and from there she goes towards right-hand side for 10 m and again turns right-hand side for 15 m. She is in which direction now from the starting point?
+  options:
+  - label: A
+    md: South-West
+    correct: true
+  - label: B
+    md: North-East
+  - label: C
+    md: East
+  - label: D
+    md: South-East
+  solution: |
+    **Steps:** South 20; right (west) 10; right (north) 15 → 5 m south and 10 m west of start → **South-West**.
+
+    **Also remember:** facing south, right = west.
+- key: aegcl-gs-2023-19
+  topic: gs-re-directions
+  sources:
+  - code: AEGCLGS-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If North is replaced by South-East, then which of the following directions will replace North-West?
+  options:
+  - label: A
+    md: North-West
+  - label: B
+    md: South-West
+  - label: C
+    md: East
+    correct: true
+  - label: D
+    md: South
+  solution: |
+    **Steps:** N → SE is 135° clockwise. NW + 135° clockwise = **East**.
+
+    **Also remember:** rotate every direction by the same angle.
+- key: aegcl-gs-2023-20
+  topic: gs-re-directions
+  sources:
+  - code: AEGCLGS-2023
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A man is facing West. He turns 45 degree in the clockwise direction and then another 180 degree in the same direction and then 270 degree in the anticlockwise direction. Find which direction he is facing now.
+  options:
+  - label: A
+    md: South-West
+    correct: true
+  - label: B
+    md: West
+  - label: C
+    md: South
+  - label: D
+    md: East-South
+  solution: |
+    **Steps:** Net = 45 + 180 − 270 = −45° (anticlockwise). West turned 45° anticlockwise = **South-West**.
+
+    **Also remember:** add clockwise, subtract anticlockwise.
+- key: aegcl-gs-2023-21
+  topic: gs-re-directions
+  sources:
+  - code: AEGCLGS-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A child went 90 metres East, turned right and went 20 metres, turned right again and went 30 metres, then went 100 metres North and met his father. How far did the son meet his father from the starting point?
+  options:
+  - label: A
+    md: 80 metres
+  - label: B
+    md: 90 metres
+  - label: C
+    md: 100 metres
+    correct: true
+  - label: D
+    md: 110 metres
+  solution: |
+    **Steps:** East 90 − west 30 = 60 m east; south 20, north 100 → 80 m north. Distance $= \sqrt{60^2 + 80^2} = $ **100 m**.
+
+    **Also remember:** 6-8-10 triangle.
+- key: aegcl-gs-2023-22
+  topic: gs-re-directions
+  sources:
+  - code: AEGCLGS-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Pointing to a photograph, a man said, "I have no brother or sister but that man's father is my father's son." Whose photograph was it?
+  options:
+  - label: A
+    md: His own
+  - label: B
+    md: His son
+    correct: true
+  - label: C
+    md: His father
+  - label: D
+    md: His grandfather
+  solution: |
+    **Steps:** No siblings → 'my father's son' = me. So that man's father is me → **my son**.
+
+    **Also remember:** replace phrases from the end.
+- key: aegcl-gs-2023-23
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If 'air' is called 'green', 'green' is called 'red', 'red' is called 'sea', 'sea' is called 'blue', 'blue' is called 'water' and 'water' is called 'pink', then what is the colour of grass?
+  options:
+  - label: A
+    md: Green
+  - label: B
+    md: Air
+  - label: C
+    md: Red
+    correct: true
+  - label: D
+    md: Pink
+  solution: |
+    **Steps:** Grass is green, and green is called **red**.
+
+    **Also remember:** answer in the new names.
+- key: aegcl-gs-2023-24
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Arrange in a meaningful sequence: 1. Infection 2. Consultation 3. Doctor 4. Treatment 5. Recovery
+  options:
+  - label: A
+    md: 1, 3, 4, 5, 2
+  - label: B
+    md: 1, 3, 2, 4, 5
+    correct: true
+  - label: C
+    md: 1, 2, 3, 4, 5
+  - label: D
+    md: 2, 3, 5, 1, 4
+  solution: |
+    **Steps:** Infection → Doctor → Consultation → Treatment → Recovery: **1, 3, 2, 4, 5**.
+- key: aegcl-gs-2023-25
+  topic: gs-re-series
+  sources:
+  - code: AEGCLGS-2023
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If in a certain language, NOIDA is coded as OPJEB, how is DELHI coded in that language?
+  options:
+  - label: A
+    md: CDKGH
+  - label: B
+    md: EFMIJ
+    correct: true
+  - label: C
+    md: FGNJK
+  - label: D
+    md: IHLED
+  solution: |
+    **Steps:** Each letter +1: D→E, E→F, L→M, H→I, I→J → **EFMIJ**.
+- key: apgcl-gs-2023-31
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 17, 13, 11, 7, 5, ?
+  options:
+  - label: A
+    md: −1
+  - label: B
+    md: '1'
+    correct: true
+  - label: C
+    md: '0'
+  - label: D
+    md: '2'
+  solution: |
+    **Steps:** Differences −4, −2, −4, −2 → next −4: 5 − 4 = **1**.
+
+    **Also remember:** alternating differences.
+- key: apgcl-gs-2023-33
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 4, 9, 19, 39, ?
+  options:
+  - label: A
+    md: '49'
+  - label: B
+    md: '79'
+    correct: true
+  - label: C
+    md: '89'
+  - label: D
+    md: '59'
+  solution: |
+    **Steps:** ×2 + 1: 39 × 2 + 1 = **79**.
+- key: apgcl-gs-2023-34
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: 7, 11, 13, 17, 19, ?
+  options:
+  - label: A
+    md: '21'
+  - label: B
+    md: '23'
+    correct: true
+  - label: C
+    md: '25'
+  - label: D
+    md: '27'
+  solution: |
+    **Steps:** Prime numbers → **23**.
+
+    **Also remember:** 21 = 3 × 7 is not prime.
+- key: apgcl-gs-2023-35
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the series: KUZ, MOX, OIV, QET, ?
+  options:
+  - label: A
+    md: SAR
+    correct: true
+  - label: B
+    md: SBR
+  - label: C
+    md: SZR
+  - label: D
+    md: SMR
+  solution: |
+    **Steps:** 1st letters +2 (K M O Q **S**); 2nd −6 (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+
+    **Also remember:** treat each letter position as its own series.
+- key: apgcl-gs-2023-36
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the analogy: Light : Sun :: Heat : ?
+  options:
+  - label: A
+    md: Smoke
+  - label: B
+    md: Moon
+  - label: C
+    md: Fire
+    correct: true
+  - label: D
+    md: Star
+  solution: |
+    **Steps:** Light comes from the sun; heat from **fire**.
+
+    **Also remember:** say the first pair as a sentence.
+- key: apgcl-gs-2023-37
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the analogy: Odometer : Mileage :: Compass : ?
+  options:
+  - label: A
+    md: Speed
+  - label: B
+    md: Hiking
+  - label: C
+    md: Needle
+  - label: D
+    md: Direction
+    correct: true
+  solution: |
+    **Steps:** An odometer measures mileage; a compass shows **direction**.
+
+    **Also remember:** say the first pair as a sentence.
+- key: apgcl-gs-2023-38
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the analogy: Optimist : Cheerful :: Pessimist : ?
+  options:
+  - label: A
+    md: Gloomy
+    correct: true
+  - label: B
+    md: Mean
+  - label: C
+    md: Petty
+  - label: D
+    md: Helpful
+  solution: |
+    **Steps:** An optimist is cheerful; a pessimist is **gloomy**.
+
+    **Also remember:** say the first pair as a sentence.
+- key: apgcl-gs-2023-39
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the analogy: Pen : Poet :: Needle : ?
+  options:
+  - label: A
+    md: Thread
+  - label: B
+    md: Button
+  - label: C
+    md: Sewing
+  - label: D
+    md: Tailor
+    correct: true
+  solution: |
+    **Steps:** The tool and its user: needle – **tailor**.
+
+    **Also remember:** say the first pair as a sentence.
+- key: apgcl-gs-2023-40
+  topic: gs-re-series
+  sources:
+  - code: APGCLGS-2023
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Complete the analogy: Exercise : Gym :: Eating : ?
+  options:
+  - label: A
+    md: Food
+  - label: B
+    md: Dieting
+  - label: C
+    md: Fitness
+  - label: D
+    md: Restaurant
+    correct: true
+  solution: |
+    **Steps:** The activity and its place: eating – **restaurant**.
+
+    **Also remember:** say the first pair as a sentence.
+- key: apgcl-gs-2023-41
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    One morning U and V were talking to each other face-to-face at a crossing. If V's shadow was exactly to the left of U, which direction was U facing?
+  options:
+  - label: A
+    md: East
+  - label: B
+    md: West
+  - label: C
+    md: North
+    correct: true
+  - label: D
+    md: South
+  solution: |
+    **Steps:** Morning sun in the east → shadows point **west**. So U's left = west → U faces **North**.
+
+    **Also remember:** evening shadows point east.
+- key: apgcl-gs-2023-42
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
+  options:
+  - label: A
+    md: West
+  - label: B
+    md: South
+  - label: C
+    md: North-West
+  - label: D
+    md: South-West
+    correct: true
+  solution: |
+    **Steps:** South 5, west 3, south 5 → 10 km south, 3 km west → **South-West**.
+- key: apgcl-gs-2023-44
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
+  options:
+  - label: A
+    md: 1 km
+  - label: B
+    md: 2 km
+    correct: true
+  - label: C
+    md: 3 km
+  - label: D
+    md: 5 km
+  solution: |
+    **Steps:** North $x$, west 1, south 2 → ends $(x - 2)$ north and 1 west. It is exactly 1 km west → $x - 2 = 0$ → **2 km**.
+- key: apgcl-gs-2023-45
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
+  options:
+  - label: A
+    md: South
+  - label: B
+    md: South-West
+  - label: C
+    md: North-West
+  - label: D
+    md: South-East
+    correct: true
+  solution: |
+    **Steps:** Facing north, right = east: P east of A; Q south of P; R north of A → Q is **South-East** of R.
+- key: apgcl-gs-2023-47
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is cut into 216 smaller cubes of equal sizes. Find the number of cubes with no surface painted.
+  options:
+  - label: A
+    md: '56'
+  - label: B
+    md: '48'
+  - label: C
+    md: '32'
+  - label: D
+    md: '64'
+    correct: true
+  solution: |
+    **Steps:** All six faces painted; $n = 6$ → unpainted $= (n - 2)^3 = 4^3 = $ **64**.
+
+    **Also remember:** colours do not matter here.
+- key: apgcl-gs-2023-48
+  topic: gs-re-directions
+  sources:
+  - code: APGCLGS-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?
+  options:
+  - label: A
+    md: 2 is opposite to 6.
+  - label: B
+    md: 1 is adjacent to 3.
+  - label: C
+    md: 3 is adjacent to 5.
+    correct: true
+  - label: D
+    md: 3 is opposite to 5.
+  solution: |
+    **Steps:** 1 touches four faces: 2, 4, 6 and one of 3/5; the other is opposite 1. The face opposite 1 touches all four of 1's neighbours, which include the other of 3/5 → **3 and 5 are adjacent**.
+
+    **Also remember:** each face has 4 neighbours and 1 opposite.
