@@ -1,0 +1,98 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s2-15
+  topic: ps8-per-unit
+  sources:
+  - code: GATE-2014
+    q: S2-Q15
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three phase star-connected load is drawing power at a voltage of 0.9 pu and 0.8 power factor lagging. The three phase base power and base current are 100 MVA and 437.38 A respectively. The line-to-line load voltage in kV is
+  nat:
+    min: 118
+    max: 119.5
+  options:
+  - label: A
+    md: '106.9'
+  - label: B
+    md: '118.8'
+    correct: true
+  - label: C
+    md: '132.0'
+  - label: D
+    md: '146.7'
+  solution: |
+    **Idea:** $V_{base,LL} = \dfrac{S_{base}}{\sqrt3I_{base}}$.
+
+    **Steps:** $\dfrac{100\times10^6}{\sqrt3\times437.38} = 132$ kV. Load: $0.9\times132 = $ **118.8 kV**.
+
+    **Trap:** The power factor is not needed.
+
+    **Also remember:** pu voltage is the same for line and phase values.
+- key: aegcl-2023-43
+  topic: ps8-per-unit
+  sources:
+  - code: AEGCL-2023
+    q: '43'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $Z_{pu,old}$ is the per unit impedance on the power base $S_{old}$ and voltage base $V_{old}$. What would be the per unit impedance on the new power base $S_{new}$ and voltage base $V_{new}$?
+  options:
+  - label: A
+    md: $Z_{pu,old}\left(\dfrac{S_{old}}{S_{new}}\right)\left(\dfrac{V_{new}}{V_{old}}\right)^2$
+  - label: B
+    md: $Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)\left(\dfrac{V_{old}}{V_{new}}\right)^2$
+    correct: true
+  - label: C
+    md: $Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)^2\left(\dfrac{V_{old}}{V_{new}}\right)$
+  - label: D
+    md: $Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)\left(\dfrac{V_{new}}{V_{old}}\right)^2$
+  solution: |
+    **Idea:** $Z_{pu} = \dfrac{Z_\Omega}{Z_{base}} = Z_\Omega\dfrac{S_{base}}{V_{base}^2}$: proportional to $S$, inversely to $V^2$.
+
+    **Steps:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$ **(B)**.
+
+    **Trap:** Flipping either ratio.
+
+    **Also remember:** check: doubling the MVA base doubles the pu impedance.
+- key: aephe-2024-81
+  topic: ps8-per-unit
+  sources:
+  - code: AEPHE-2024
+    q: '81'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The per unit impedance of a circuit element is 0.30. If the base kV and the base MVA are halved, then the new value of the per unit impedance will be
+  options:
+  - label: A
+    md: '0.075'
+  - label: B
+    md: '0.15'
+  - label: C
+    md: '0.30'
+  - label: D
+    md: '0.60'
+    correct: true
+  solution: |
+    **Idea:** $Z_{pu} \propto \dfrac{S_{base}}{V_{base}^2}$.
+
+    **Steps:** $\dfrac{1/2}{(1/2)^2} = 2$ → $0.30\times2 = $ **0.60**.
+
+    **Trap:** Halving both and thinking they cancel.
+
+    **Also remember:** pu impedance of a transformer is the same on both sides.

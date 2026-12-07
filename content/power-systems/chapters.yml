@@ -63,6 +63,10 @@ chapters:
     legacy_topics: [distribution-radial-system-losses-214, distribution-fed-from-both-ends-253, distribution-loss-minimization-reconfiguration-356]
 
   - slug: line-parameters
+    dir: 05-line-parameters
+    topics:
+      - {slug: ps5-inductance, name: "Resistance and inductance", note: 01-inductance.md}
+      - {slug: ps5-gmd, name: "GMD, bundling and capacitance", note: 02-gmd-capacitance.md}
     name: Line parameters (R, L and C)
     sort: 5
     description: Resistance, inductance and capacitance of lines; GMD and GMR; transposition and bundled conductors.
@@ -86,12 +90,19 @@ chapters:
                     transmission-line-transmission-configuration-228]
 
   - slug: power-flow-compensation
+    dir: 07-power-flow-compensation
+    topics:
+      - {slug: ps7-power-flow, name: "Power flow and transfer limit", note: 01-power-flow.md}
+      - {slug: ps7-compensation, name: "Reactive power compensation", note: 02-compensation.md}
     name: Power flow, compensation and power factor correction
     sort: 7
     description: Power transfer between two buses, maximum power, voltage control, series and shunt compensation, power factor correction.
     legacy_topics: [power-flow-between-two-buses-116, power-transfer-capability-113, reactive-power-compensation-109, voltage-control-shunt-reactor-110]
 
   - slug: per-unit
+    dir: 08-per-unit
+    topics:
+      - {slug: ps8-per-unit, name: "Per-unit system", note: 01-per-unit-system.md}
     name: Per-unit system
     sort: 8
     description: Base values, change of base, per-unit impedance of transformers and machines.
@@ -117,6 +128,11 @@ chapters:
     legacy_topics: [load-frequency-control-70]
 
   - slug: stability
+    dir: 12-stability
+    topics:
+      - {slug: ps12-swing, name: "Inertia constant and swing equation", note: 01-swing-equation.md}
+      - {slug: ps12-equal-area, name: "Equal area criterion", note: 02-equal-area-criterion.md}
+      - {slug: ps12-improvement, name: "Improving stability", note: 03-improving-stability.md}
     name: Power system stability
     sort: 12
     description: Inertia constant, swing equation, steady-state and transient stability, equal area criterion.

@@ -1,0 +1,128 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-98
+  topic: ps5-inductance
+  sources:
+  - code: APGCL-2023
+    q: '98'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors are of copper, the inductance of the circuit is
+  options:
+  - label: A
+    md: 50.0 mH
+  - label: B
+    md: 45.3 mH
+  - label: C
+    md: 23.8 mH
+    correct: true
+  - label: D
+    md: 12.4 mH
+  solution: |
+    **Idea:** Loop inductance of a two-wire line: $L = 4\times10^{-7}\ln\dfrac{D}{r'}$ H/m, with $r' = 0.7788r$.
+
+    **Steps:** $r = 0.5$ cm → $r' = 0.389$ cm. $\ln(150/0.389) = \ln385.6 = 5.955$. $L = 4\times10^{-7}\times5.955\times10^4 = $ **23.8 mH**.
+
+    **Trap:** Using the plain radius $r$ instead of $r'$; one conductor alone gives only half (11.9 mH).
+
+    **Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r')$ H/m.
+- key: gate-2022-14
+  topic: ps5-gmd
+  sources:
+  - code: GATE-2022
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The geometric mean radius of a conductor, having four equal strands with each strand of radius $r$ (strands touching, centres on the corners of a square), is
+  options:
+  - label: A
+    md: $4r$
+  - label: B
+    md: $1.414r$
+  - label: C
+    md: $2r$
+  - label: D
+    md: $1.723r$
+    correct: true
+  solution: |
+    **Idea:** GMR $= \sqrt[16]{\prod D_{ij}}$ over all 16 pairs (including each strand with itself, $r' = 0.7788r$).
+
+    **Steps:** For each strand: $r'$, two neighbours at $2r$, one diagonal at $2\sqrt2r$. GMR $= (0.7788r\times2r\times2r\times2\sqrt2r)^{1/4} = (8.81r^4)^{1/4} = $ **1.723r**.
+
+    **Trap:** Using $r$ instead of $0.7788r$ for the self term.
+
+    **Also remember:** seven-strand conductor: GMR $= 2.177r$.
+
+    **Asked before (APSC):** Forest Ranger 2025 Q52 (seven identical strands: self-GMD 2.177r)
+- key: aephe-2024-97
+  topic: ps5-gmd
+  sources:
+  - code: AEPHE-2024
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The term 'self-GMD' is used to calculate
+  options:
+  - label: A
+    md: capacitance
+  - label: B
+    md: inductance
+    correct: true
+  - label: C
+    md: both capacitance and inductance
+  - label: D
+    md: resistance
+  solution: |
+    **Idea:** Self-GMD (GMR) includes the **internal flux** linkage of the conductor ($r' = 0.7788r$).
+
+    **Steps:** Internal flux matters only for **inductance**. For capacitance the electric field is outside the conductor, so the actual radius $r$ is used.
+
+    **Trap:** Mutual GMD is used for both.
+
+    **Also remember:** bundled conductors reduce inductance and raise capacitance.
+- key: uto-2025-30
+  topic: ps5-inductance
+  sources:
+  - code: UTO-2025
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The inductance of a power transmission line increases with
+  options:
+  - label: A
+    md: decrease in line length
+  - label: B
+    md: increase in diameter of the conductor
+  - label: C
+    md: increase in spacing between the conductors
+    correct: true
+  - label: D
+    md: increase in load current
+  solution: |
+    **Idea:** $L \propto \ln\dfrac{D}{r'}$ (per unit length) × length.
+
+    **Steps:** Larger spacing $D$ → larger $L$ **(C)**. Larger diameter → smaller $L$; shorter line → smaller $L$; current does not change $L$.
+
+    **Trap:** Capacitance behaves the opposite way: it falls with spacing.
+
+    **Also remember:** $L\times C = \mu\varepsilon = 1/v^2$ for a lossless line.

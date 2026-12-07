@@ -1,0 +1,323 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2010-17
+  topic: ps7-power-flow
+  sources:
+  - code: GATE-2010
+    q: '17'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '48'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider two buses connected by an impedance of $(0 + j5)$ Ω. The bus 1 voltage is $100\angle30^\circ$ V, and bus 2 voltage is $100\angle0^\circ$ V. The real and reactive power supplied by bus 1, respectively, are
+  options:
+  - label: A
+    md: 1000 W, 268 VAr
+    correct: true
+  - label: B
+    md: −1000 W, −134 VAr
+  - label: C
+    md: 276.9 W, −56.7 VAr
+  - label: D
+    md: −276.9 W, 56.7 VAr
+  solution: |
+    **Idea:** For a pure reactance: $P = \dfrac{V_1V_2}{X}\sin\delta$, $Q_1 = \dfrac{V_1^2 - V_1V_2\cos\delta}{X}$.
+
+    **Steps:** $P = \dfrac{10^4\times0.5}{5} = 1000$ W. $Q_1 = \dfrac{10^4 - 10^4\times0.866}{5} = 268$ VAr. **(A)**.
+
+    **Trap:** Signs: bus 1 leads, so it **sends** real power.
+
+    **Also remember:** real power flows from leading to lagging angle; reactive power from higher to lower voltage.
+- key: apgcl-2023-42
+  topic: ps7-power-flow
+  sources:
+  - code: APGCL-2023
+    q: '42'
+    marks: 1.5
+    primary: true
+  - code: UTO-2025
+    q: '34'
+    marks: 1
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An 800 kV transmission line has a maximum power transfer capacity of P. If it is operated at 400 kV with the series reactance unchanged, then the new maximum power transfer capacity is approximately
+  options:
+  - label: A
+    md: P
+  - label: B
+    md: 2P
+  - label: C
+    md: 0.5P
+  - label: D
+    md: 0.25P
+    correct: true
+  solution: |
+    **Idea:** $P_{max} = \dfrac{V_SV_R}{X} \propto V^2$.
+
+    **Steps:** Half the voltage → $(1/2)^2 = $ **0.25P**.
+
+    **Trap:** Taking $P \propto V$ (0.5P).
+
+    **Also remember:** that is why bulk power goes at EHV/UHV.
+- key: gate-2011-20
+  topic: ps7-compensation
+  sources:
+  - code: GATE-2011
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For enhancing the power transmission in a long EHV transmission line, the most preferred method is to connect a
+  options:
+  - label: A
+    md: series inductive compensator in the line
+  - label: B
+    md: shunt inductive compensator at the receiving end
+  - label: C
+    md: series capacitive compensator in the line
+    correct: true
+  - label: D
+    md: shunt capacitive compensator at the sending end
+  solution: |
+    **Idea:** $P_{max} = V_SV_R/X$: reduce $X$.
+
+    **Steps:** A **series capacitor** cancels part of the line reactance → more power transfer and better stability.
+
+    **Trap:** Shunt reactors control voltage at light load; they do not raise $P_{max}$.
+
+    **Also remember:** series compensation can cause sub-synchronous resonance with turbine shafts.
+
+    **Asked before (APSC):** EI/PED 2024 Q95 (series capacitive compensation improves stability)
+- key: gate-2014-s2-16
+  topic: ps7-compensation
+  sources:
+  - code: GATE-2014
+    q: S2-Q16
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Shunt reactors are sometimes used in high voltage transmission systems to
+  options:
+  - label: A
+    md: limit the short circuit current through the line
+  - label: B
+    md: compensate for the series reactance of the line under heavily loaded condition
+  - label: C
+    md: limit over-voltages at the load side under lightly loaded condition
+    correct: true
+  - label: D
+    md: compensate for the voltage drop in the line under heavily loaded condition
+  solution: |
+    **Idea:** At light load the line's charging (capacitive) current raises the receiving-end voltage (Ferranti effect).
+
+    **Steps:** A shunt reactor absorbs this reactive power → **limits over-voltage at light load**.
+
+    **Trap:** Series reactors limit short-circuit current.
+
+    **Also remember:** reactors are switched out at heavy load.
+- key: aegcl-2023-32
+  topic: ps7-compensation
+  sources:
+  - code: AEGCL-2023
+    q: '32'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Series capacitor can be used in distribution lines
+  options:
+  - label: A
+    md: to provide reactive power compensation
+  - label: B
+    md: to reduce the receiving-end voltage under light load conditions
+  - label: C
+    md: to reduce the voltage drops
+    correct: true
+  - label: D
+    md: to reduce the line losses
+  solution: |
+    **Idea:** Line drop $\approx I(R\cos\phi + X\sin\phi)$; a series capacitor cancels part of $X$.
+
+    **Steps:** So it **reduces the voltage drop** (and flicker from fluctuating loads) — an automatic, load-dependent booster.
+
+    **Trap:** Shunt capacitors are the usual way to supply reactive power and cut losses.
+
+    **Also remember:** series capacitors act instantly, in proportion to current.
+- key: gate-2014-s2-14
+  topic: ps7-compensation
+  sources:
+  - code: GATE-2014
+    q: S2-Q14
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single phase induction motor draws 12 MW power at 0.6 lagging power factor. A capacitor is connected in parallel to the motor to improve the power factor of the combination of motor and capacitor to 0.8 lagging. Assuming that the real and reactive power drawn by the motor remains same as before, the reactive power delivered by the capacitor in MVAR is
+  nat:
+    min: 7
+    max: 7
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '7'
+    correct: true
+  - label: C
+    md: '9'
+  - label: D
+    md: '16'
+  solution: |
+    **Idea:** $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+
+    **Steps:** $\tan\phi_1 = 0.8/0.6 = 1.333$ → $Q_1 = 16$ MVAR. $\tan\phi_2 = 0.75$ → $Q_2 = 9$. $Q_C = $ **7 MVAR**.
+
+    **Trap:** 9 is what remains, not what the capacitor gives.
+
+    **Also remember:** going to unity pf would need the full 16 MVAR.
+- key: apgcl-2023-38
+  topic: ps7-compensation
+  sources:
+  - code: APGCL-2023
+    q: '38'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at 0.97 lagging. If the capacitor goes out of service, the load power factor becomes
+  options:
+  - label: A
+    md: 0.85 lagging
+  - label: B
+    md: '1.00'
+  - label: C
+    md: 0.90 lagging
+  - label: D
+    md: 0.80 lagging
+    correct: true
+  solution: |
+    **Idea:** Without the capacitor the load's own reactive power reappears.
+
+    **Steps:** At 0.97: $Q = 4\tan(14.07^\circ) = 1.0$ MVAR. Without capacitor: $Q = 3$ MVAR. pf $= \dfrac{4}{\sqrt{16 + 9}} = $ **0.80 lagging**.
+
+    **Trap:** Subtracting 2 MVAR instead of adding.
+
+    **Also remember:** $\cos\phi = P/\sqrt{P^2 + Q^2}$.
+- key: apgcl-2023-39
+  topic: ps7-compensation
+  sources:
+  - code: APGCL-2023
+    q: '39'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
+  options:
+  - label: A
+    md: 61.73 MVAR
+  - label: B
+    md: 55.56 MVAR
+  - label: C
+    md: 45.0 MVAR
+  - label: D
+    md: 40.5 MVAR
+    correct: true
+  solution: |
+    **Idea:** A reactor absorbs $Q = V^2/X$: proportional to $V^2$.
+
+    **Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**.
+
+    **Trap:** Proportional to $V$ gives 45; inverse gives 61.7.
+
+    **Also remember:** a shunt capacitor's output also falls as $V^2$ — just when it is needed most.
+- key: uto-2025-32
+  topic: ps7-compensation
+  sources:
+  - code: UTO-2025
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A shunt reactor of 100 MVAR is operated at 98 % of its rated voltage and 96 % of its rated frequency. The reactive power absorbed by the reactor is
+  options:
+  - label: A
+    md: 98.00 MVAR
+  - label: B
+    md: 100.04 MVAR
+    correct: true
+  - label: C
+    md: 104.02 MVAR
+  - label: D
+    md: 96.04 MVAR
+  solution: |
+    **Idea:** $Q = \dfrac{V^2}{\omega L} \propto \dfrac{V^2}{f}$.
+
+    **Steps:** $100\times\dfrac{0.98^2}{0.96} = 100\times\dfrac{0.9604}{0.96} = $ **100.04 MVAR**.
+
+    **Trap:** Forgetting that lower frequency lowers $X_L$ (raising Q).
+
+    **Also remember:** for a capacitor, $Q \propto V^2f$.
+- key: gate-2018-6
+  topic: ps7-power-flow
+  sources:
+  - code: GATE-2018
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a lossy transmission line with $V_1$ and $V_2$ as the sending and receiving end voltages, respectively. Z and X are the series impedance and reactance of the line, respectively. The steady-state stability limit for the transmission line will be
+  options:
+  - label: A
+    md: greater than $\dfrac{V_1V_2}{X}$
+  - label: B
+    md: less than $\dfrac{V_1V_2}{X}$
+    correct: true
+  - label: C
+    md: equal to $\dfrac{V_1V_2}{X}$
+  - label: D
+    md: equal to $\dfrac{V_1V_2}{Z}$
+  solution: |
+    **Idea:** With resistance, $P_{R,max} = \dfrac{V_1V_2}{|Z|} - \dfrac{V_2^2R}{|Z|^2}$.
+
+    **Steps:** $|Z| > X$ makes the first term smaller, and the loss term reduces it further → **less than $V_1V_2/X$**.
+
+    **Trap:** (D) ignores the loss term.
+
+    **Also remember:** for a lossless line the limit is exactly $V_1V_2/X$ at $\delta = 90^\circ$.
