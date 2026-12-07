@@ -34,8 +34,10 @@ chapters:
 
     dir: 03-magnetostatics
     topics:
-      - {slug: ef3-biot-ampere, name: "Biot-Savart and Ampere's law (quick notes)", note: 01-biot-ampere.md}
-      - {slug: ef3-b-field-boundaries, name: "Div B, boundaries and Lorentz force (quick notes)", note: 02-b-field-boundaries-force.md}
+      - {slug: ef3-biot-savart, name: "Magnetic field of currents: Biot-Savart law", note: 01-biot-savart.md}
+      - {slug: ef3-biot-ampere, name: "Ampere's circuital law", note: 02-ampere.md}
+      - {slug: ef3-b-field-boundaries, name: "Magnetic flux, div B and boundary conditions", note: 03-div-b-boundaries.md}
+      - {slug: ef3-lorentz, name: "Magnetic force and the Lorentz force", note: 04-magnetic-force.md}
     name: Magnetostatics
     sort: 3
     description: Biot-Savart and Ampere's laws, curl of H and current density, divergence of B, magnetic vector potential, Lorentz force, magnetic boundary conditions, self and mutual inductance.

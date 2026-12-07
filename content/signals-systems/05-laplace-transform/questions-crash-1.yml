@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2012-15
-  topic: sg5-laplace
+  topic: sg5-properties
   sources:
   - code: GATE-2012
     q: '15'
@@ -128,7 +128,7 @@
 
     **Also remember:** a moving average is a linear-phase low-pass filter.
 - key: gate-2015-s2-14
-  topic: sg5-laplace
+  topic: sg5-properties
   sources:
   - code: GATE-2015
     q: S2-Q14
@@ -159,7 +159,7 @@
 
     **Also remember:** integration in time divides by $s$.
 - key: gate-2019-1
-  topic: sg5-laplace
+  topic: sg5-inverse
   sources:
   - code: GATE-2019
     q: '1'
@@ -381,7 +381,7 @@
 
     **Also remember:** GATE EC 2007 asked this exact question.
 - key: aegcl-2023-100
-  topic: sg5-laplace
+  topic: sg5-definition
   sources:
   - code: AEGCL-2023
     q: '100'

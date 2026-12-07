@@ -60,8 +60,11 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-series-symmetry-periodicity-55');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('fourier-transform-properties-51', 'distortionless-transmission-linear-phase-201', 'filters-type-from-transfer-function-333', 'transfer-function-filter-type-313');
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Laplace transform, properties and value theorems (quick notes)', 'sg5-laplace', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'LTI system response with Laplace (quick notes)', 'sg5-lti-response', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Laplace transform: definition and standard pairs', 'sg5-definition', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Properties of the Laplace transform', 'sg5-properties', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Inverse Laplace transform by partial fractions', 'sg5-inverse', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Initial and final value theorems', 'sg5-laplace', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'System response: transfer, impulse and step', 'sg5-lti-response', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('laplace-transform-incl-final-value-theorem-58', 'lti-system-response-laplace-52');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('sampling-theorem-nyquist-rate-56', 'frequency-response-dtft-93');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('z-transform-53', 'region-of-convergence-roc-95');
@@ -1460,147 +1463,461 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - One counter-example is enough to show "non-linear", "time-varying", "non-causal" or "unstable".
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace'), 1, 'Laplace transform, properties and value theorems (quick notes)', '## What the Laplace transform does
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition'), 1, 'Laplace transform: definition and standard pairs', '## Why another transform?
 
-The Laplace transform turns a function of time $f(t)$ into a function of a complex variable $s$:
+Many signals in electrical engineering (a step switched on, a growing exponential, the current in an RLC circuit after closing a switch) start at some instant and then change in complicated ways. The equations that describe them are **differential equations**. The **Laplace transform** turns such a signal into a function of a new variable $s$, in which
 
-```formula
-$$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt \qquad (s = \sigma + j\omega)$$
+- **differentiation becomes multiplication by $s$**, and
+- **convolution becomes ordinary multiplication**.
+
+So calculus becomes algebra. Solve the algebra in $s$, then come back to time.
+
+## The definition
+
+```definition
+The (unilateral, or one-sided) **Laplace transform** of $f(t)$ is
+$$F(s) = \mathcal L\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt, \qquad s = \sigma + j\omega$$
+- $s$ is a **complex frequency**: $\sigma$ (neper/s) controls growth or decay, $\omega$ (rad/s) controls oscillation.
+- "Unilateral" means we only look at $t \ge 0$; that is what we need for systems switched on at $t = 0$.
 ```
 
-Why we use it: **differentiation becomes multiplication by $s$** and **convolution becomes multiplication**, so differential equations become algebra.
+The factor $e^{-st} = e^{-\sigma t}e^{-j\omega t}$ is a decaying exponential (for $\sigma > 0$) that makes the integral finite even for signals that the Fourier transform cannot handle, like a step or a ramp.
 
-## Pairs to know by heart
+```definition
+**Region of convergence (ROC):** the values of $s$ for which the integral is finite. For a right-sided signal (zero before $t = 0$) the ROC is everything to the **right** of the right-most pole: $\text{Re}(s) > \sigma_0$.
+```
+
+## Working out the basic pairs
+
+```example Transform of the unit step
+:::given
+$f(t) = u(t)$ (1 for $t \ge 0$).
+:::find
+$F(s)$.
+:::step Definition
+$\int_0^\infty e^{-st}\,dt$
+:::step Integrate
+$\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
+:::step At $\infty$ the term is 0 (for Re $s > 0$); at 0 it is $-1/s$
+$0 - \left(-\dfrac1s\right)$
+:::answer
+$\dfrac1s$, ROC: Re $s > 0$.
+```
+
+```example Transform of an exponential
+:::given
+$f(t) = e^{-at}u(t)$.
+:::find
+$F(s)$.
+:::step Definition: combine the exponents
+$\int_0^\infty e^{-(s+a)t}\,dt$
+:::step Same as the step with $s$ replaced by $s + a$
+$\dfrac{1}{s+a}$
+:::answer
+$\dfrac{1}{s+a}$, ROC: Re $s > -a$. (So $e^{+2t}$ gives $1/(s-2)$.)
+```
+
+From these two, and Euler''s formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^{-j\omega t})$, all the standard pairs follow:
 
 ```formula
-| $f(t)$ (for $t \ge 0$) | $F(s)$ |
+| $f(t)$, $t \ge 0$ | $F(s)$ |
 |---|---|
-| $\delta(t)$ | 1 |
-| $u(t)$ | $1/s$ |
-| $t\,u(t)$ | $1/s^2$ |
-| $t^n$ | $n!/s^{n+1}$ |
-| $e^{-at}$ | $1/(s+a)$ |
-| $t\,e^{-at}$ | $1/(s+a)^2$ |
-| $\sin\omega t$ | $\omega/(s^2+\omega^2)$ |
-| $\cos\omega t$ | $s/(s^2+\omega^2)$ |
-| $e^{-at}\sin\omega t$ | $\omega/((s+a)^2+\omega^2)$ |
-| $e^{-at}\cos\omega t$ | $(s+a)/((s+a)^2+\omega^2)$ |
-```
-
-## Properties
-
-```formula
-| Property | Time | $s$-domain |
-|---|---|---|
-| Time shift | $f(t-a)\,u(t-a)$ | $e^{-as}F(s)$ |
-| Shift in $s$ | $e^{-at}f(t)$ | $F(s+a)$ (so $e^{+2t}$ gives $F(s-2)$) |
-| Differentiation | $f''(t)$ | $sF(s) - f(0^-)$ |
-| Integration | $\int_0^t f\,d\tau$ | $F(s)/s$ |
-| Multiply by $t$ | $t\,f(t)$ | $-\dfrac{dF}{ds}$ |
-| Convolution | $f*g$ | $F(s)G(s)$ |
-```
-
-```example Multiply by t
-:::given
-$\mathcal{L}\{f\} = \dfrac{1}{s^2+s+1}$.
-:::find
-$\mathcal{L}\{t\,f(t)\}$.
-:::step Rule
-$\mathcal{L}\{tf\} = -\dfrac{dF}{ds}$
-:::step Derivative of $(s^2+s+1)^{-1}$
-$-\dfrac{2s+1}{(s^2+s+1)^2}$
-:::step Put the minus sign in front
-$-\left(-\dfrac{2s+1}{(s^2+s+1)^2}\right) = \dfrac{2s+1}{(s^2+s+1)^2}$
-:::answer
-$\dfrac{2s+1}{(s^2+s+1)^2}$
-```
-
-```example Differentiation rule
-:::given
-$\mathcal{L}\{2\sqrt{t/\pi}\} = s^{-3/2}$.
-:::find
-$\mathcal{L}\{1/\sqrt{\pi t}\}$.
-:::step Notice the second is the derivative of the first
-$\dfrac{d}{dt}\left(2\sqrt{t/\pi}\right) = \dfrac{1}{\sqrt{\pi t}}$
-:::step Use $sF(s) - f(0)$ with $f(0) = 0$
-$s\cdot s^{-3/2}$
-:::answer
-$s^{-1/2}$
-```
-
-## Inverse transform by partial fractions
-
-Split $F(s)$ into simple pieces, then read each piece from the table.
-
-```example Repeated pole
-:::given
-$H(s) = \dfrac{s+3}{s^2+2s+1}$
-:::find
-$h(t)$.
-:::step Factor the denominator
-$s^2+2s+1 = (s+1)^2$
-:::step Write $s+3$ as $(s+1) + 2$
-$\dfrac{(s+1)+2}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
-:::step Read from the table
-$e^{-t} + 2te^{-t}$
-:::answer
-$h(t) = (2t+1)e^{-t}$. Check: $h(0) = 1$ = ratio of leading terms of $sH(s)$ as $s\to\infty$ ✓.
-```
-
-## Initial and final value theorems
-
-```formula
-$$f(0^+) = \lim_{s\to\infty} sF(s) \qquad\qquad f(\infty) = \lim_{s\to0} sF(s)$$
+| $\delta(t)$ (impulse) | $1$ |
+| $u(t)$ (step) | $\dfrac1s$ |
+| $t\,u(t)$ (ramp) | $\dfrac{1}{s^2}$ |
+| $t^n$ | $\dfrac{n!}{s^{n+1}}$ |
+| $e^{-at}$ | $\dfrac{1}{s+a}$ |
+| $t\,e^{-at}$ | $\dfrac{1}{(s+a)^2}$ |
+| $\sin\omega t$ | $\dfrac{\omega}{s^2+\omega^2}$ |
+| $\cos\omega t$ | $\dfrac{s}{s^2+\omega^2}$ |
+| $e^{-at}\sin\omega t$ | $\dfrac{\omega}{(s+a)^2+\omega^2}$ |
+| $e^{-at}\cos\omega t$ | $\dfrac{s+a}{(s+a)^2+\omega^2}$ |
 ```
 
 ```remember
-- **Initial value**: always usable (for a proper $F(s)$). If the denominator is two or more degrees higher than the numerator, $f(0^+) = 0$; if one degree higher, $f(0^+)$ = ratio of leading coefficients.
-- **Final value**: usable **only if all poles of $sF(s)$ are in the left half plane**. A pole on the $j\omega$ axis (like $\sin\omega t$) → the signal keeps oscillating, no final value. A pole in the right half (like $1/(s-1)$) → the signal grows, unbounded.
-- Quick final value of a step response: $T(0)$ (the DC gain).
+- Each **pole** of $F(s)$ tells you a term in $f(t)$: pole at $-a$ → $e^{-at}$; double pole → $te^{-at}$; poles at $\pm j\omega$ → sine/cosine; complex poles $-a \pm j\omega$ → decaying sinusoid.
+- A **delayed step** $u(t-1)$ is $\dfrac{e^{-s}}{s}$; $e^{-s}$ alone would be a delayed impulse $\delta(t-1)$.
+```
+
+## Quick revision
+
+```remember
+- $F(s) = \int_0^\infty f(t)e^{-st}dt$; $s = \sigma + j\omega$.
+- Step $1/s$, ramp $1/s^2$, $e^{-at} \to 1/(s+a)$, $\sin \to \omega/(s^2+\omega^2)$, $\cos \to s/(s^2+\omega^2)$.
+- $u(t - T) \to e^{-sT}/s$.
+- ROC of a right-sided signal: to the right of the right-most pole.
 ```
 
 ```watchout
-- $\dfrac{\omega}{s^2+\omega^2}$: blindly using $sF(s)\to0$ gives "0", but $\sin\omega t$ has **no** final value.
-- $\dfrac{1}{s(s-1)}$: the formula gives −1, but $f(t) = e^t - 1$ is **unbounded**.
-- $e^{2t}\sin5t$ is a **growing** signal: shift to $s - 2$, not $s + 2$.
-- $e^{-s}$ alone is a delayed **impulse**; a delayed **step** is $e^{-s}/s$.
+- $e^{+at}$ has its pole at $s = +a$ (right half plane): a **growing** signal.
+- $\sin$ has $\omega$ in the numerator; $\cos$ has $s$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response'), 1, 'LTI system response with Laplace (quick notes)', '## Transfer function
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties'), 1, 'Properties of the Laplace transform', '## Why properties matter
 
-For an LTI system that starts at rest, the **transfer function** is
+Nobody integrates $\int f(t)e^{-st}dt$ for every new signal. Instead we build new transforms from the table of topic 1 using a handful of **properties**. Learn each by what it means in words.
 
 ```formula
-$$H(s) = \frac{Y(s)}{X(s)} = \mathcal{L}\{h(t)\}$$
-$h(t)$ = impulse response (output when the input is $\delta(t)$).
+| Property | Time domain | $s$ domain | In words |
+|---|---|---|---|
+| Linearity | $af(t) + bg(t)$ | $aF(s) + bG(s)$ | transform each part |
+| **Time shift** | $f(t - T)\,u(t - T)$ | $e^{-sT}F(s)$ | delay by $T$ → multiply by $e^{-sT}$ |
+| **Frequency shift** | $e^{-at}f(t)$ | $F(s + a)$ | multiply by $e^{-at}$ → replace $s$ by $s + a$ |
+| Time scaling | $f(at)$ | $\dfrac1aF\left(\dfrac sa\right)$ | |
+| **Differentiation** | $f''(t)$ | $sF(s) - f(0^-)$ | differentiate → multiply by $s$ |
+| Second derivative | $f''''(t)$ | $s^2F(s) - sf(0^-) - f''(0^-)$ | |
+| **Integration** | $\int_0^t f(\tau)d\tau$ | $\dfrac{F(s)}{s}$ | integrate → divide by $s$ |
+| **Multiply by $t$** | $t\,f(t)$ | $-\dfrac{dF(s)}{ds}$ | |
+| **Convolution** | $f(t) * g(t)$ | $F(s)\,G(s)$ | the key to system analysis |
 ```
 
-So: output $Y = H\cdot X$; input $X = Y/H$; impulse response $h = \mathcal{L}^{-1}\{H\}$.
+## Frequency shift
+
+```example A growing sinusoid
+:::given
+$f(t) = e^{2t}\sin5t\,u(t)$.
+:::find
+$F(s)$.
+:::step Start from $\sin5t$
+$\dfrac{5}{s^2 + 25}$
+:::step Multiplying by $e^{+2t}$ means $a = -2$: replace $s$ by $s - 2$
+$\dfrac{5}{(s-2)^2 + 25}$
+:::answer
+$\dfrac{5}{(s-2)^2 + 25}$. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+```
+
+## Time shift
+
+```example A delayed ramp
+:::given
+$f(t) = (t - 2)\,u(t - 2)$.
+:::find
+$F(s)$.
+:::step The ramp $t\,u(t)$
+$\dfrac{1}{s^2}$
+:::step Delay by 2
+$\dfrac{e^{-2s}}{s^2}$
+:::answer
+$\dfrac{e^{-2s}}{s^2}$.
+```
+
+## Differentiation
+
+```example Use the derivative instead of integrating
+:::given
+$\mathcal L\{2\sqrt{t/\pi}\} = s^{-3/2}$.
+:::find
+$\mathcal L\{1/\sqrt{\pi t}\}$.
+:::step Notice: $\dfrac{d}{dt}\left(2\sqrt{t/\pi}\right) = 2\cdot\dfrac{1}{2\sqrt{\pi t}}$
+$\dfrac{1}{\sqrt{\pi t}}$
+:::step Differentiation rule with $f(0) = 0$
+$s\cdot s^{-3/2}$
+:::answer
+$s^{-1/2}$.
+```
+
+## Multiplication by $t$
+
+```example t times a function
+:::given
+$\mathcal L\{f\} = \dfrac{1}{s^2 + s + 1}$.
+:::find
+$\mathcal L\{t\,f(t)\}$.
+:::step Rule: $-\dfrac{dF}{ds}$
+derivative of $(s^2+s+1)^{-1}$
+:::step Chain rule
+$-(s^2+s+1)^{-2}(2s+1)$
+:::step Minus sign in front
+$\dfrac{2s+1}{(s^2+s+1)^2}$
+:::answer
+$\dfrac{2s+1}{(s^2+s+1)^2}$.
+```
+
+Check the table with this rule: $\mathcal L\{te^{-at}\} = -\dfrac{d}{ds}\dfrac{1}{s+a} = \dfrac{1}{(s+a)^2}$ ✓.
+
+## Convolution
+
+The output of an LTI system is the **convolution** of the input with the impulse response: $y = x * h$. In the $s$ domain this becomes a product:
+
+```formula
+$$Y(s) = X(s)\,H(s)$$
+```
+
+This one line is why the Laplace transform is the main tool of system analysis (topic 5).
+
+## Quick revision
+
+```remember
+- Delay $T$ → $e^{-sT}$. Multiply by $e^{-at}$ → $F(s+a)$.
+- $d/dt$ → $s$ (minus initial value). $\int$ → $1/s$.
+- $t\,f(t)$ → $-dF/ds$.
+- Convolution → product.
+```
+
+```watchout
+- Time shift needs the **whole** function shifted: $f(t-T)u(t-T)$, not $f(t)u(t-T)$.
+- Frequency shift sign: $e^{-at}$ → $s + a$; $e^{+at}$ → $s - a$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse'), 1, 'Inverse Laplace transform by partial fractions', '## Coming back to time
+
+After solving a problem in $s$, we need $f(t)$ again: the **inverse Laplace transform**. In practice we never use the inverse integral. Instead:
+
+1. Break $F(s)$ into simple fractions (**partial fractions**).
+2. Read each fraction from the table of topic 1.
+
+This works when $F(s)$ is a ratio of polynomials $N(s)/D(s)$ with the degree of $N$ **less** than that of $D$ (a **proper** fraction). If not, divide first.
+
+## Case 1: distinct real poles
+
+$$F(s) = \frac{N(s)}{(s - p_1)(s - p_2)\cdots} = \frac{A_1}{s - p_1} + \frac{A_2}{s - p_2} + \cdots$$
+
+```definition
+**Cover-up rule:** $A_k = \left[(s - p_k)F(s)\right]_{s = p_k}$. In words: cover the factor $(s - p_k)$ in $F(s)$ and put $s = p_k$ in what is left.
+```
+
+```example Two real poles
+:::given
+$F(s) = \dfrac{2}{(s+1)(s+3)}$.
+:::find
+$f(t)$.
+:::step Cover $(s+1)$, put $s = -1$
+$\dfrac{2}{-1+3} = 1$
+:::step Cover $(s+3)$, put $s = -3$
+$\dfrac{2}{-3+1} = -1$
+:::step Fractions
+$\dfrac{1}{s+1} - \dfrac{1}{s+3}$
+:::answer
+$f(t) = e^{-t} - e^{-3t}$. Check: $f(0) = 0$ ✓ (denominator 2 degrees above numerator).
+```
+
+## Case 2: a repeated pole
+
+For $(s - p)^2$ we need two fractions: $\dfrac{A}{s - p} + \dfrac{B}{(s - p)^2}$. A neat trick is to rewrite the numerator in powers of $(s - p)$.
+
+```example Double pole
+:::given
+$H(s) = \dfrac{s+3}{s^2+2s+1}$.
+:::find
+$h(t)$ for $t \ge 0$.
+:::step Factor the denominator
+$(s+1)^2$
+:::step Write $s + 3$ as $(s+1) + 2$
+$\dfrac{(s+1) + 2}{(s+1)^2}$
+:::step Split
+$\dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
+:::step Table: $\dfrac{1}{s+1} \to e^{-t}$, $\dfrac{1}{(s+1)^2} \to te^{-t}$
+$e^{-t} + 2te^{-t}$
+:::answer
+$h(t) = (1 + 2t)e^{-t}$. Check: $h(0) = 1$ = ratio of the leading coefficients ✓.
+```
+
+## Case 3: complex poles
+
+Complete the square in the denominator to match $(s + a)^2 + \omega^2$, then split the numerator into a $(s + a)$ part (→ cosine) and a constant part (→ sine).
+
+```example Complex poles
+:::given
+$F(s) = \dfrac{s + 3}{s^2 + 2s + 5}$.
+:::find
+$f(t)$.
+:::step Complete the square: $s^2 + 2s + 5$
+$(s+1)^2 + 4$, so $a = 1$, $\omega = 2$
+:::step Numerator in terms of $(s+1)$
+$(s + 1) + 2$
+:::step Split
+$\dfrac{s+1}{(s+1)^2 + 4} + \dfrac{2}{(s+1)^2 + 4}$
+:::step Table
+$e^{-t}\cos2t + e^{-t}\sin2t$
+:::answer
+$f(t) = e^{-t}(\cos2t + \sin2t)$.
+```
+
+## Case 4: with a delay factor
+
+Take the $e^{-sT}$ aside, invert the rest, then delay the answer by $T$.
+
+```example Delayed exponential
+:::given
+$F(s) = \dfrac{e^{-2s}}{s+1}$.
+:::find
+$f(t)$.
+:::step Without the delay
+$e^{-t}u(t)$
+:::step Delay by 2
+$e^{-(t-2)}u(t-2)$
+:::answer
+$f(t) = e^{-(t-2)}u(t-2)$.
+```
+
+## Quick revision
+
+```remember
+- Partial fractions, then the table.
+- Cover-up rule for simple poles.
+- Double pole: rewrite the numerator in powers of $(s - p)$.
+- Complex poles: complete the square; $(s+a)$ part → $\cos$, constant part → $\sin$.
+- Delay: invert without $e^{-sT}$, then shift.
+- Check with $f(0^+)$ and $f(\infty)$ (topic 4).
+```
+
+```watchout
+- $\dfrac{1}{(s+a)^2}$ is $te^{-at}$, not $e^{-2at}$.
+- Do the cover-up only for **simple** poles.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace'), 1, 'Initial and final value theorems', '## Getting the start and the end without inverting
+
+Often we only want to know where a signal **starts** ($t = 0^+$) or where it **ends up** ($t \to \infty$). Two theorems give these straight from $F(s)$, without any partial fractions.
+
+```formula
+$$\textbf{Initial value theorem:}\quad f(0^+) = \lim_{s\to\infty} sF(s)$$
+$$\textbf{Final value theorem:}\quad f(\infty) = \lim_{s\to0} sF(s)$$
+```
+
+Where they come from: in the differentiation property $\mathcal L\{f''\} = sF(s) - f(0)$, let $s \to \infty$ (the integral dies, leaving the start value) or $s \to 0$ (the integral of $f''$ becomes $f(\infty) - f(0)$).
+
+## The initial value theorem
+
+```remember
+- Works for any proper $F(s)$; the poles do **not** matter (the signal may even be unstable).
+- Shortcut: if the denominator''s degree is **two or more** above the numerator''s, $f(0^+) = 0$. If it is **one** above, $f(0^+)$ = (leading coefficient of numerator) ÷ (leading coefficient of denominator).
+```
+
+```example Degree one apart
+:::given
+$X(s) = \dfrac{3s + 5}{s^2 + 10s + 21}$.
+:::find
+$x(0^+)$.
+:::step $sX(s) = \dfrac{3s^2 + 5s}{s^2 + 10s + 21}$
+divide top and bottom by $s^2$
+:::step As $s \to \infty$
+$\dfrac{3}{1} = 3$
+:::answer
+$x(0^+) = 3$.
+```
+
+```example Degree two apart
+:::given
+$F(s) = \dfrac{5}{s(s^2 + 3s + 2)}$.
+:::find
+$f(0^+)$.
+:::step Numerator degree 0, denominator degree 3
+$sF(s) = \dfrac{5}{s^2 + 3s + 2} \to 0$
+:::answer
+$f(0^+) = 0$.
+```
+
+```example A system with a right-half pole
+:::given
+$X(s) = \dfrac{s + 2}{s^2 + 2s - 2}$ (one root of the denominator is positive).
+:::find
+$x(0^+)$.
+:::step $sX = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$
+$\to 1$
+:::answer
+$x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
+```
+
+## The final value theorem
+
+```remember
+The final value theorem is valid **only if $sF(s)$ has all its poles in the left half plane** (a single pole of $F(s)$ at the origin is fine, because the $s$ cancels it). Otherwise $f(t)$ has no final value:
+- a pole on the $j\omega$ axis (other than one at the origin of $F$) → $f(t)$ keeps oscillating;
+- a pole in the right half plane → $f(t)$ grows without limit (unbounded).
+Always check the poles **first**.
+```
+
+```example A valid case
+:::given
+$Y(s) = \dfrac{10}{s(s^2 + s + 100\sqrt2)}$.
+:::find
+$y(\infty)$.
+:::step Poles of $sY$: roots of $s^2 + s + 100\sqrt2$ — all coefficients positive (2nd order)
+left half → valid
+:::step $sY = \dfrac{10}{s^2 + s + 100\sqrt2}$ at $s = 0$
+$\dfrac{10}{100\sqrt2}$
+:::answer
+$\dfrac{1}{10\sqrt2}$.
+```
+
+```example A sine has no final value
+:::given
+$F(s) = \dfrac{\omega}{s^2 + \omega^2}$.
+:::find
+$f(\infty)$.
+:::step Poles at $\pm j\omega$: on the axis
+theorem not valid
+:::answer
+No final value ($f = \sin\omega t$ keeps oscillating). Blindly using the formula gives 0 — wrong. Answer "none of the above".
+```
+
+```example An unbounded signal
+:::given
+$Y(s) = \dfrac{1}{s(s - 1)}$.
+:::find
+Final value.
+:::step Pole at $s = +1$: right half
+theorem not valid
+:::step Actual signal: $\dfrac{1}{s(s-1)} = \dfrac{1}{s-1} - \dfrac1s$
+$y = e^t - 1$
+:::answer
+Unbounded. (The formula would wrongly give −1.)
+```
+
+## Quick revision
+
+```remember
+- $f(0^+) = \lim_{s\to\infty}sF(s)$: always valid; degree gap ≥ 2 → 0; gap 1 → ratio of leading coefficients.
+- $f(\infty) = \lim_{s\to0}sF(s)$: only if all poles of $sF(s)$ are in the left half.
+- $j\omega$-axis poles → oscillates; RHP poles → unbounded.
+```
+
+```watchout
+- Check stability before the final value theorem, never after.
+- The initial value is a limit at $s \to \infty$, not the value at $s = 0$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response'), 1, 'System response: transfer, impulse and step', '## The transfer function
+
+For an LTI system that starts **at rest** (zero initial conditions), the output is the convolution of the input with the impulse response, $y = x * h$. In the $s$ domain:
+
+```definition
+$$Y(s) = H(s)\,X(s), \qquad H(s) = \frac{Y(s)}{X(s)} = \mathcal L\{h(t)\}$$
+$H(s)$ is the **transfer function**; $h(t)$, the output when the input is $\delta(t)$, is the **impulse response**.
+```
+
+Three kinds of questions, three operations:
+- output from input: $Y = HX$;
+- input from output: $X = Y/H$;
+- system from input and output: $H = Y/X$.
 
 ## From a differential equation
 
-Replace $\dfrac{d}{dt}$ by $s$ (zero initial conditions).
+With zero initial conditions, $\dfrac{d}{dt} \to s$:
 
-```example First-order system
+```example Impulse response from a differential equation
 :::given
-$\dfrac{dy}{dt} + 3y = 2x$
+$\dfrac{dy}{dt} + 3y = 2x$.
 :::find
-Impulse response.
-:::step Transform both sides
+$h(t)$.
+:::step Transform
 $sY + 3Y = 2X$
 :::step Factor
-$Y(s+3) = 2X$
-:::step Transfer function
-$H = \dfrac{2}{s+3}$
+$(s + 3)Y = 2X$
+:::step $H = Y/X$
+$\dfrac{2}{s+3}$
 :::step Inverse
-$h(t) = 2e^{-3t}u(t)$
+$2e^{-3t}u(t)$
 :::answer
-$2e^{-3t}u(t)$. Time constant $1/3$ s.
+$h(t) = 2e^{-3t}u(t)$.
 ```
 
-```example Response to an exponential input
+## Output for a given input
+
+```example Exponential input
 :::given
-$\dfrac{dy}{dt} + \dfrac{y}{6} = 3x$, input $x = 3e^{-t/3}u(t)$.
+$\dfrac{dy}{dt} + \dfrac16y = 3x$, input $x = 3e^{-t/3}u(t)$, system at rest.
 :::find
 $y(t)$.
 :::step Transfer function
@@ -1608,47 +1925,104 @@ $H = \dfrac{3}{s + 1/6}$
 :::step Input transform
 $X = \dfrac{3}{s + 1/3}$
 :::step Output
-$Y = \dfrac{9}{(s+1/6)(s+1/3)}$
-:::step Partial fractions: the gap between poles
-$\dfrac13 - \dfrac16 = \dfrac16$
-:::step Coefficient
-$9 \div \dfrac16 = 54$
-:::step Split
-$Y = 54\left(\dfrac{1}{s+1/6} - \dfrac{1}{s+1/3}\right)$
+$Y = HX = \dfrac{9}{(s + 1/6)(s + 1/3)}$
+:::step Cover-up at $s = -1/6$: $\dfrac{9}{-1/6 + 1/3} = \dfrac{9}{1/6}$
+$54$
+:::step Cover-up at $s = -1/3$: $\dfrac{9}{-1/3 + 1/6} = \dfrac{9}{-1/6}$
+$-54$
 :::answer
-$y = 54e^{-t/6} - 54e^{-t/3}$. Check: $y(0) = 0$ ✓ (system at rest, no impulse in the input).
+$y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓.
 ```
 
-## Finding the input from the output
+## Input from output
 
 ```example Divide in s
 :::given
-$h = e^{-5t}u(t)$, output $y = e^{-3t} - e^{-5t}$ (for $t \ge 0$).
+$h = e^{-5t}u(t)$; output $y = (e^{-3t} - e^{-5t})u(t)$.
 :::find
 Input $x(t)$.
-:::step Output transform
-$Y = \dfrac{1}{s+3} - \dfrac{1}{s+5} = \dfrac{2}{(s+3)(s+5)}$
+:::step $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5}$
+$\dfrac{2}{(s+3)(s+5)}$
 :::step System
 $H = \dfrac{1}{s+5}$
-:::step Divide
-$X = Y/H = \dfrac{2}{s+3}$
+:::step $X = Y/H$
+$\dfrac{2}{s+3}$
 :::answer
-$x(t) = 2e^{-3t}u(t)$
+$x(t) = 2e^{-3t}u(t)$.
 ```
 
-## Step and impulse responses
+```example Feeding a system its own impulse response
+:::given
+$h = e^{-2t}u(t)$; wanted output $te^{-2t}u(t)$.
+:::find
+Input.
+:::step Transforms
+$Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
+:::step $X = Y/H$
+$\dfrac{1}{s+2}$
+:::answer
+$x = e^{-2t}u(t)$.
+```
+
+## Step response and impulse response
+
+The unit step is the integral of the impulse, so:
+
+```formula
+$$y_{step}(t) = \int_0^t h(\tau)\,d\tau, \qquad h(t) = \frac{d}{dt}y_{step}(t), \qquad Y_{step}(s) = \frac{H(s)}{s}$$
+```
+
+```example Impulse response from a step response
+:::given
+The step response has transform $\dfrac{1}{s^2 + 4s}$.
+:::find
+Impulse response.
+:::step $H = s\times Y_{step}$
+$\dfrac{s}{s(s+4)}$
+:::step Cancel $s$
+$\dfrac{1}{s+4}$
+:::answer
+$h(t) = e^{-4t}u(t)$.
+```
+
+## Time invariance and delay
+
+Passing the input through $e^{-sT}$ (a delay of $T$) gives an output $e^{-sT}Y(s)$: the same output, delayed by $T$.
+
+## The moving average: a linear-phase filter
+
+A moving average $y(t) = \dfrac1T\int_{t-T}^t u(\tau)\,d\tau$ has
+
+$$H(s) = \frac{1 - e^{-sT}}{sT}$$
+
+On the $j\omega$ axis its phase is $-\omega T/2$: it acts as a low-pass filter with a **pure delay of $T/2$**.
+
+```example Phase lag of a moving average
+:::given
+Window $T$; sine input of frequency $\dfrac{1}{2T}$ Hz.
+:::find
+Phase lag.
+:::step $\omega = 2\pi\times\dfrac{1}{2T}$
+$\dfrac{\pi}{T}$
+:::step Lag $= \omega T/2$
+$\dfrac{\pi}{2}$
+:::answer
+90°.
+```
+
+## Quick revision
 
 ```remember
-- Step response = integral of impulse response; impulse response = **derivative** of step response.
-- In $s$: $Y_{step} = H(s)/s$, so $H(s) = s\,Y_{step}(s)$.
-- If the step response is $te^{-t}$ (it rises and falls back to 0), then $H(s) = s\cdot\dfrac{1}{(s+1)^2} = \dfrac{s}{(s+1)^2}$: a zero at the origin, DC gain 0.
-- **Time invariance**: delaying the input delays the output by the same amount. Input through $e^{-s}$ (1 s delay) gives $c(t-1)u(t-1)$.
-- A **moving average** over a window $T$ delays a sine by $T/2$ (linear phase): phase lag $= \omega T/2$.
+- $H = Y/X = \mathcal L\{h\}$ (zero initial conditions).
+- Differential equation: $d/dt \to s$.
+- $Y_{step} = H/s$; $h = dy_{step}/dt$.
+- Delay $T$ → output delayed by $T$.
+- Moving average over $T$: delay $T/2$, phase $-\omega T/2$.
 ```
 
 ```watchout
-- $H(s)$ and the step response transform differ by a factor $s$: do not pick $Y(s)$ when the question asks for $H(s)$.
-- Always check $y(0)$ and $y(\infty)$ against the options; it often removes three of the four.
+- Do not confuse $H(s)$ with $Y_{step}(s)$; they differ by a factor $s$.
+- Initial conditions must be zero for $H = Y/X$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -7060,7 +7434,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7100,7 +7474,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2s+1}{(s^2+s+1)^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-4';
@@ -7228,7 +7602,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-14';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7268,9 +7642,9 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s^{3/2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-inverse';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7310,7 +7684,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4te^{-t} + e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-inverse');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-13';
@@ -7569,7 +7943,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-laplace';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-definition';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-100';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -7609,7 +7983,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-20';

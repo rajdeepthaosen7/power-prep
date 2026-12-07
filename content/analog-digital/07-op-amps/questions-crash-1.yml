@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2009-12
-  topic: ad7-basics
+  topic: ad7-feedback
   sources:
   - code: GATE-2009
     q: '12'
@@ -177,7 +177,7 @@
 
     **Also remember:** for equal $R$ and $C$: $\omega = 1/RC$ and gain needed $= 3$.
 - key: gate-2014-s3-22
-  topic: ad7-circuits
+  topic: ad7-feedback
   sources:
   - code: GATE-2014
     q: S3-Q22
@@ -210,7 +210,7 @@
 
     **Also remember:** count sign inversions around the loop to tell positive from negative feedback.
 - key: gate-2015-s1-17
-  topic: ad7-basics
+  topic: ad7-circuits
   sources:
   - code: GATE-2015
     q: S1-Q17
@@ -288,7 +288,7 @@
 
     **Also remember:** cut-off $f_c = 1/(2\pi RC) = 1.59$ kHz; 2 kHz is just above it, so the gain (0.62) is a little below 0.707.
 - key: gate-2018-15
-  topic: ad7-basics
+  topic: ad7-circuits
   sources:
   - code: GATE-2018
     q: '15'
@@ -354,7 +354,7 @@
 
     **Also remember:** practical integrators put a large resistor across $C$ to limit DC gain.
 - key: gate-2025-17
-  topic: ad7-basics
+  topic: ad7-feedback
   sources:
   - code: GATE-2025
     q: '17'
@@ -418,7 +418,7 @@
 
     **Also remember:** active filters can also give gain and buffering.
 - key: gate-1997-1-14
-  topic: ad7-circuits
+  topic: ad7-integrator
   sources:
   - code: GATE-1997
     q: '1.14'
@@ -449,7 +449,7 @@
 
     **Also remember:** that is why differentiators amplify noise; an integrator does the opposite.
 - key: gate-2003-18
-  topic: ad7-circuits
+  topic: ad7-integrator
   sources:
   - code: GATE-2003
     q: '18'

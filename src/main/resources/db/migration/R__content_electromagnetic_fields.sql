@@ -51,8 +51,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Electric potential', 'ef1-potential', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'Chapter 1 at a glance', 'ef1-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Biot-Savart and Ampere''s law (quick notes)', 'ef3-biot-ampere', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Div B, boundaries and Lorentz force (quick notes)', 'ef3-b-field-boundaries', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic field of currents: Biot-Savart law', 'ef3-biot-savart', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Ampere''s circuital law', 'ef3-biot-ampere', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic flux, div B and boundary conditions', 'ef3-b-field-boundaries', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic force and the Lorentz force', 'ef3-lorentz', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 -- notes
@@ -595,87 +597,243 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Field inside a charged **insulating** sphere is not zero; inside a **conductor** it is.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Biot-Savart and Ampere''s law (quick notes)', '## Magnetic field of a current
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## Currents make magnetic fields
+
+In Chapter 1 we studied **static charges** and their electric field. Now the charges move steadily: a **steady (DC) current**. A steady current produces a **magnetic field** that does not change with time. The study of such fields is **magnetostatics**.
 
 ```definition
-- $\mathbf H$ = **magnetic field intensity**, unit A/m. It depends only on the currents.
-- $\mathbf B$ = **magnetic flux density**, unit tesla (T = Wb/m²). In a material $\mathbf B = \mu\mathbf H = \mu_0\mu_r\mathbf H$, with $\mu_0 = 4\pi\times10^{-7}$ H/m.
-- $\mathbf J$ = **current density**, current per unit area (A/m²); $I = \int \mathbf J\cdot d\mathbf S$.
+- $\mathbf H$ = **magnetic field intensity**. Unit: ampere per metre (A/m). It depends only on the currents that make it.
+- $\mathbf B$ = **magnetic flux density**. Unit: tesla (T) = weber per square metre (Wb/m²). It is what exerts force on moving charges.
+- In a material: $\mathbf B = \mu\mathbf H = \mu_0\mu_r\mathbf H$, with $\mu_0 = 4\pi\times10^{-7}$ H/m (free space) and $\mu_r$ the **relative permeability** (1 for air, hundreds or thousands for iron).
+- **Current density** $\mathbf J$ (A/m²): current per unit cross-section area; $I = \int\mathbf J\cdot d\mathbf S$.
 ```
 
-## Biot–Savart law
+Compare with electrostatics: $\mathbf E$ (from charges) ↔ $\mathbf H$ (from currents); $\mathbf D = \varepsilon\mathbf E$ ↔ $\mathbf B = \mu\mathbf H$.
+
+## The Biot–Savart law
+
+The Biot–Savart law gives the field of a **small piece** of current; the field of a whole wire is the sum (integral) of all pieces.
 
 ```formula
-$$d\mathbf H = \frac{I\,d\mathbf l\times\hat{\mathbf R}}{4\pi R^2}$$
-A small piece of wire $d\mathbf l$ carrying $I$ makes a field at distance $R$; direction by the **right-hand rule** (thumb along current, fingers curl along $\mathbf H$).
+$$d\mathbf H = \frac{I\,d\mathbf l\times\hat{\mathbf a}_R}{4\pi R^2}$$
+$I\,d\mathbf l$ = a small current element; $R$ = distance from it to the point; $\hat{\mathbf a}_R$ = unit vector from the element to the point.
 ```
 
+What it says in words:
+- the field falls as $1/R^2$ (like Coulomb''s law);
+- it is **perpendicular** to both the current and the line to the point (the cross product), so the field lines **circle** round the current;
+- a point straight along the line of the current ($d\mathbf l$ parallel to $\hat{\mathbf a}_R$) gets **no** field from that element.
+
+```remember
+**Right-hand rule:** hold the wire with the right thumb along the current; the curled fingers show the direction of $\mathbf H$ (and $\mathbf B$).
+```
+
+## Standard results
+
 ```formula
-| Current shape | $H$ |
+| Current | $H$ at the point |
 |---|---|
-| Infinite straight wire, distance $r$ | $\dfrac{I}{2\pi r}$ (circles around the wire) |
-| Finite wire, angles $\alpha_1, \alpha_2$ at the ends | $\dfrac{I}{4\pi r}(\sin\alpha_2 - \sin\alpha_1)$ |
-| Centre of a circular loop, radius $a$ | $\dfrac{I}{2a}$ |
-| Axis of a loop, height $h$ | $\dfrac{Ia^2}{2(a^2+h^2)^{3/2}}$ |
-| Long solenoid, $n$ turns per metre | $nI$ inside, ≈ 0 outside |
-| Infinite sheet, $\mathbf K$ A/m | $\dfrac{K}{2}$ on each side |
+| Infinite straight wire, distance $\rho$ | $\dfrac{I}{2\pi\rho}$ (circles round the wire) |
+| Finite straight wire, end angles $\alpha_1$, $\alpha_2$ | $\dfrac{I}{4\pi\rho}(\sin\alpha_2 - \sin\alpha_1)$ |
+| Centre of a circular loop, radius $a$ | $\dfrac{I}{2a}$ (along the axis) |
+| On the axis of a loop, height $h$ | $\dfrac{Ia^2}{2(a^2 + h^2)^{3/2}}$ |
+| Long solenoid, $n$ turns per metre | $nI$ inside (uniform), ≈ 0 outside |
+| Infinite current sheet, $K$ A/m | $\dfrac K2$ on each side, parallel to the sheet |
 ```
 
-## Ampère''s circuital law
+The infinite-wire result follows from the finite-wire formula: an infinite wire has $\alpha_2 = 90^\circ$, $\alpha_1 = -90^\circ$, so $\sin\alpha_2 - \sin\alpha_1 = 2$ and $H = \dfrac{2I}{4\pi\rho} = \dfrac{I}{2\pi\rho}$.
+
+```example Field near a long wire
+:::given
+Long straight wire, 10 A; point 5 cm away; air.
+:::find
+$H$ and $B$.
+:::step $2\pi\rho = 2\times3.1416\times0.05$
+$0.314$ m
+:::step $H = 10/0.314$
+$31.8$ A/m
+:::step $B = \mu_0H = 4\pi\times10^{-7}\times31.8$
+$4\times10^{-5}$ T $= 40\ \mu$T
+:::answer
+$H = 31.8$ A/m, $B = 40\ \mu$T (comparable to the Earth''s field). Shortcut: $B = \dfrac{\mu_0I}{2\pi\rho} = \dfrac{2\times10^{-7}I}{\rho}$.
+```
+
+## Two parallel wires
+
+Each wire''s field circles round it. Midway between two wires:
+
+```remember
+- **Same direction** currents: the two fields point **opposite** ways at the midpoint and **cancel** → $H = 0$ all along the midline. The wires **attract**.
+- **Opposite** currents: the fields **add** at the midpoint → $H = 2\times\dfrac{I}{2\pi(d/2)} = \dfrac{2I}{\pi d}$. The wires **repel**.
+- Force per metre between them: $\dfrac{F}{l} = \dfrac{\mu_0I_1I_2}{2\pi d}$ (this defines the ampere: 1 A in each, 1 m apart → $2\times10^{-7}$ N/m).
+```
+
+```example Midway between opposite currents
+:::given
+Two long wires 10 cm apart, 5 A in opposite directions.
+:::find
+$H$ midway.
+:::step Distance from each wire
+$0.05$ m
+:::step One wire: $5/(2\pi\times0.05)$
+$15.9$ A/m
+:::step Both add
+$31.8$ A/m
+:::answer
+31.8 A/m. (Same direction → 0.)
+```
+
+## Quick revision
+
+```remember
+- $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m.
+- Biot–Savart: $d\mathbf H = I\,d\mathbf l\times\hat{\mathbf a}_R/4\pi R^2$; right-hand rule.
+- Long wire $I/2\pi\rho$; loop centre $I/2a$; solenoid $nI$; sheet $K/2$.
+- Parallel same-direction currents: zero field midway, attract.
+```
+
+```watchout
+- $I/2\pi\rho$ is only for an **infinite** wire.
+- Loop centre is $I/2a$ (radius $a$), not $I/2\pi a$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Ampere''s circuital law', '## Ampère''s circuital law
+
+Biot–Savart always works but needs integration. When the current has **symmetry** (a long wire, a cylinder, a coaxial cable, a solenoid, a toroid) there is a much quicker law, just as Gauss''s law was quicker than Coulomb''s law in electrostatics.
+
+```definition
+**Ampère''s circuital law:** the line integral of $\mathbf H$ around any **closed path** equals the **current enclosed** by that path:
+$$\oint\mathbf H\cdot d\mathbf l = I_{enc}$$
+```
+
+The closed path is called an **Amperian path**. We choose it so that $\mathbf H$ is **constant** in size and **along** the path everywhere on it. Then the integral is just $H\times(\text{length of path})$.
+
+### Point form
+
+Applying Stokes'' theorem to Ampère''s law gives its form at a single point:
 
 ```formula
-$$\oint \mathbf H\cdot d\mathbf l = I_{enc} \qquad\text{(point form: } \nabla\times\mathbf H = \mathbf J\text{)}$$
-The line integral of $\mathbf H$ around any closed path = the current passing through that path.
+$$\nabla\times\mathbf H = \mathbf J$$
+The **curl** of $\mathbf H$ at a point equals the current density there. Where there is no current, $\nabla\times\mathbf H = 0$.
 ```
 
-Use it when the current has symmetry (long wire, cylinder, coaxial cable, solenoid, toroid): choose a path on which $H$ is constant.
+## Field of a long straight wire again
 
-```example Field inside a cylinder with non-uniform current
+```example Ampère for a wire
 :::given
-Long cylinder of radius $b$ along $z$; $\mathbf J = J_a r^3\hat z$ for $r < b$.
+Long straight wire, current $I$.
 :::find
-$H$ at radius $r < b$.
-:::step Current inside radius $r$: ring area $2\pi r''\,dr''$
-$I_{enc} = \int_0^r J_a r''^3\cdot2\pi r''\,dr''$
-:::step Integrate $r''^4$
-$2\pi J_a\dfrac{r^5}{5}$
+$H$ at distance $\rho$.
+:::step By symmetry $H$ circles the wire and is the same all round a circle of radius $\rho$
+choose that circle as the path
+:::step $\oint H\,dl = H\times2\pi\rho$
+$H\cdot2\pi\rho$
+:::step Enclosed current
+$I$
+:::answer
+$H = \dfrac{I}{2\pi\rho}$, the same result as Biot–Savart in one line.
+```
+
+## Inside a conductor
+
+Now the path is inside the conductor, so it encloses **only part** of the current.
+
+```example Uniform current inside a wire
+:::given
+Long wire of radius $a$, current $I$ spread uniformly.
+:::find
+$H$ at $\rho < a$.
+:::step Enclosed fraction = area ratio
+$I_{enc} = I\dfrac{\pi\rho^2}{\pi a^2} = I\dfrac{\rho^2}{a^2}$
+:::step $H\cdot2\pi\rho = I\rho^2/a^2$
+$H = \dfrac{I\rho}{2\pi a^2}$
+:::answer
+$H$ grows **linearly** from 0 at the centre to $I/2\pi a$ at the surface, then falls as $1/\rho$ outside.
+```
+
+```example Non-uniform current density
+:::given
+Long cylinder of radius $b$ along $z$; $\mathbf J = J_ar^3\,\hat z$ for $r < b$.
+:::find
+$H$ at $r < b$.
+:::step Current in a thin ring of radius $r''$, width $dr''$: $J\times$ ring area
+$J_ar''^3\times2\pi r''\,dr''$
+:::step Add up from 0 to $r$
+$I_{enc} = 2\pi J_a\int_0^r r''^4\,dr'' = 2\pi J_a\dfrac{r^5}{5}$
 :::step Ampère: $H\cdot2\pi r = I_{enc}$
 $H = \dfrac{2\pi J_ar^5/5}{2\pi r}$
 :::step Simplify
 $H = \dfrac{J_ar^4}{5}$
 :::answer
-$\mathbf H = \dfrac{J_ar^4}{5}\hat\phi$. Check: at $r = 0$ it is 0 ✓ (no enclosed current).
+$\mathbf H = \dfrac{J_a}{5}r^4\,\hat\phi$. Check: 0 at the centre ✓; check by curl: $\dfrac1r\dfrac{d}{dr}(rH) = \dfrac1r\cdot\dfrac{5J_ar^4}{5} = J_ar^3$ ✓.
 ```
 
-## Two parallel currents
+## Coaxial cable, solenoid and toroid
+
+```formula
+| Shape | Path | $H$ |
+|---|---|---|
+| Coaxial cable, between conductors | circle of radius $\rho$ | $\dfrac{I}{2\pi\rho}$; outside the outer conductor: 0 (net current 0) |
+| Long solenoid, $n$ turns/m | rectangle, one side inside | $nI$ inside, 0 outside |
+| Toroid, $N$ turns, radius $\rho$ inside the core | circle inside the core | $\dfrac{NI}{2\pi\rho}$ inside, 0 outside |
+```
+
+## Parallel strips: inductance per metre
+
+Two wide strips of width $w$, a distance $d$ apart, carrying $+I$ and $-I$ (a parallel-plate line). Each strip is a current sheet with $K = I/w$. Between them the two fields add ($H = K$); outside they cancel ($H \approx 0$).
+
+```formula
+$$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I}{w}d, \qquad L = \frac{\mu_0d}{w}\ \text{H/m}$$
+```
 
 ```remember
-- **Same** direction: the fields of the two wires **cancel** on the line midway between them ($H = 0$ there) and the wires **attract**.
-- **Opposite** directions: fields **add** midway; the wires **repel**.
-- Force per metre between two wires: $F/l = \dfrac{\mu_0I_1I_2}{2\pi d}$.
-- Two wide strips carrying $+I$ and $-I$ (like a parallel-plate line): the field is $K = I/w$ between them and nearly **zero outside**; inductance per metre $= \mu_0 d/w$.
+- Inductance per metre $\propto$ separation $d$: halve the separation → **$L/2$**.
+- Capacitance per metre $= \varepsilon w/d$ goes the other way (doubles). Always $LC = \mu\varepsilon$.
+```
+
+## Quick revision
+
+```remember
+- $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.
+- Choose a path where $H$ is constant along it.
+- Inside a uniform wire $H \propto \rho$; outside $\propto 1/\rho$.
+- Non-uniform $J$: integrate over rings to get $I_{enc}$.
+- Coax outside, solenoid outside, toroid outside: $H = 0$.
+- Strip line $L = \mu_0d/w$.
 ```
 
 ```watchout
-- $H = I/2\pi r$ is for an **infinite** wire; for a finite one use the angle formula.
-- With non-uniform $\mathbf J$, integrate to get $I_{enc}$; do not multiply $J$ by area.
+- With non-uniform $J$, do not multiply $J$ by the area; integrate.
+- Only the **enclosed** current counts.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Div B, boundaries and Lorentz force (quick notes)', '## B has no sources: $\nabla\cdot\mathbf B = 0$
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Magnetic flux, div B and boundary conditions', '## Magnetic flux
 
 ```definition
-Magnetic flux lines always close on themselves; there are no magnetic "charges" (monopoles). So the net flux out of any closed surface is zero:
-$$\oint \mathbf B\cdot d\mathbf S = 0 \quad\Leftrightarrow\quad \nabla\cdot\mathbf B = 0$$
-A field with zero divergence is called **solenoidal**.
+**Magnetic flux** through a surface is the total $\mathbf B$ passing through it:
+$$\Phi = \int\mathbf B\cdot d\mathbf S \quad\text{(weber, Wb)}$$
 ```
+
+## No magnetic charges: $\nabla\cdot\mathbf B = 0$
+
+Electric field lines start on positive charges and end on negative charges. **Magnetic field lines have no start or end**: they always form **closed loops**. Cut a bar magnet in half and you get two smaller magnets, never a lone N or S pole. There are no **magnetic monopoles**.
+
+So whatever flux goes into any closed surface also comes out of it:
+
+```formula
+$$\oint\mathbf B\cdot d\mathbf S = 0 \quad\Longleftrightarrow\quad \nabla\cdot\mathbf B = 0$$
+This is **Gauss''s law for magnetism** (one of Maxwell''s equations). A field with zero divergence everywhere is called **solenoidal**.
+```
+
+In Cartesian coordinates:
 
 ```formula
 $$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
 ```
 
-```example Find k
+```example Find the unknown constant
 :::given
-$\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$.
+$\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$ Wb/m².
 :::find
 $k$.
 :::step $\partial(4x)/\partial x$
@@ -684,70 +842,168 @@ $4$
 $2k$
 :::step $\partial(8)/\partial z$
 $0$
-:::step Sum must be zero
+:::step Divergence must be zero
 $4 + 2k = 0$
 :::answer
 $k = -2$.
 ```
 
+```example Which one can be a magnetic field?
+:::given
+A: $10x\hat x + 20y\hat y - 30z\hat z$; B: $10y\hat x + 20x\hat y - 10z\hat z$; C: $10z\hat x + 20y\hat y - 30x\hat z$; D: $10x\hat x - 30z\hat y + 20y\hat z$.
+:::find
+The valid $\mathbf B$.
+:::step A: $10 + 20 - 30$
+$0$ ✓
+:::step B: $0 + 0 - 10$
+$-10$
+:::step C: $0 + 20 + 0$
+$20$
+:::step D: $10 + 0 + 0$
+$10$
+:::answer
+Only **A** has zero divergence.
+```
+
 ```remember
-To test "which of these can be a magnetic field": compute the divergence of each option; only the one with **zero** divergence everywhere is a valid $\mathbf B$.
+- To test "can this be a magnetic field?" → check **divergence = 0**.
+- To test "can this be a static electric field?" → check **curl = 0**.
 ```
 
 ## Boundary conditions
 
-At the surface between two materials ($\mu_1$, $\mu_2$):
+At the surface between two magnetic materials (permeabilities $\mu_1$ and $\mu_2$), split each field into a **normal** part (across the surface) and a **tangential** part (along the surface).
+
+1. **Normal $B$ is continuous.** Take a very flat closed box across the surface: $\oint\mathbf B\cdot d\mathbf S = 0$ leaves only the top and bottom faces, so $B_{1n} = B_{2n}$. (This comes from $\nabla\cdot\mathbf B = 0$.)
+2. **Tangential $H$ is continuous** (when no surface current flows). Take a very thin rectangle across the surface: $\oint\mathbf H\cdot d\mathbf l = 0$ leaves only the two long sides, so $H_{1t} = H_{2t}$.
 
 ```formula
-| Component | Rule |
-|---|---|
-| Normal $B$ | **continuous**: $B_{1n} = B_{2n}$ |
-| Tangential $H$ | continuous: $H_{1t} = H_{2t}$ (no surface current) |
-| So tangential $B$ | $B_{1t}/\mu_1 = B_{2t}/\mu_2$ |
+| Component | Rule | Consequence |
+|---|---|---|
+| Normal | $B_{1n} = B_{2n}$ | $\mu_1H_{1n} = \mu_2H_{2n}$ |
+| Tangential | $H_{1t} = H_{2t}$ | $\dfrac{B_{1t}}{\mu_1} = \dfrac{B_{2t}}{\mu_2}$ |
+| Refraction | $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$ | angles from the normal |
 ```
 
-```example Iron cylinder in a uniform field
+```example Iron cylinder along a field
 :::given
-Iron cylinder ($\mu_r$ large) with its axis **parallel** to a uniform field $H_0$ in air.
+A long solid iron cylinder is placed with its axis **parallel** to a uniform field $H_0$ in air.
 :::find
-$H$ and $B$ inside.
-:::step Along the side surface the field is tangential
-$H_{inside} = H_0$ (tangential $H$ continuous)
+The field inside.
+:::step On the side surface the field is tangential
+$H_{inside} = H_0$
 :::step $B$ inside
-$B = \mu_0\mu_rH_0$
+$\mu_0\mu_rH_0$, uniform
 :::answer
-Same $H$ as outside, $B$ is $\mu_r$ times larger. (If the axis were across the field, normal $B$ would be continuous and $H$ inside would be smaller.)
+The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
 ```
 
-## Force on a moving charge (Lorentz force)
-
-```formula
-$$\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$$
-- The electric part $q\mathbf E$ acts even on a charge at rest.
-- The magnetic part $q\mathbf v\times\mathbf B$ is **perpendicular** to the velocity, so it changes the **direction** of motion but does **no work** (speed unchanged).
-```
-
-```example Cross product
+```example Toroid round a wire
 :::given
-$q > 0$, $\mathbf v = 5\hat x$, $\mathbf E = 4\hat y$, $\mathbf B = -6\hat z$.
+A soft-iron toroid ($\mu_r = 100$) is concentric with a long straight wire carrying $I$.
 :::find
-Net force direction.
-:::step $\hat x\times\hat z = -\hat y$, so $\mathbf v\times\mathbf B = 5\times(-6)(-\hat y)$
-$+30\hat y$
-:::step Add $\mathbf E$
-$4\hat y + 30\hat y = 34\hat y$
+Ratio of $B$ just inside and just outside the toroid surface.
+:::step The wire''s $H = I/2\pi\rho$ circles the wire, i.e. along the toroid surface (tangential)
+$H_{in} = H_{out}$
+:::step $B = \mu H$
+$\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 :::answer
-$\mathbf F = 34q\,\hat y$: the charge is pushed along $+y$.
+100.
 ```
+
+## Quick revision
 
 ```remember
-- For an **electron**, $q = -e$: $\mathbf F = -e(\mathbf E + \mathbf u\times\mathbf B)$.
-- Cyclic order for cross products: $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$; reverse the order → minus sign.
+- $\Phi = \int\mathbf B\cdot d\mathbf S$; $\oint\mathbf B\cdot d\mathbf S = 0$; $\nabla\cdot\mathbf B = 0$ (no monopoles, solenoidal).
+- Normal $B$ continuous; tangential $H$ continuous.
+- A field along a surface: same $H$ both sides, $B$ ratio $= \mu$ ratio.
 ```
 
 ```watchout
-- Normal $B$ is continuous, normal $H$ is not.
-- Keep the sign of $q$ (electron!) and the order $\mathbf v\times\mathbf B$.
+- Normal **B** is continuous, not normal **H**.
+- "Divergence zero" tests a magnetic field; "curl zero" tests an electrostatic field.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz'), 1, 'Magnetic force and the Lorentz force', '## Force on a moving charge
+
+A magnetic field pushes on a charge **only when the charge moves**. The force is
+
+```formula
+$$\mathbf F_m = q\,\mathbf v\times\mathbf B$$
+- size: $qvB\sin\theta$ ($\theta$ = angle between $\mathbf v$ and $\mathbf B$);
+- direction: perpendicular to **both** $\mathbf v$ and $\mathbf B$ (right-hand rule for the cross product; reverse it for a negative charge).
+```
+
+```remember
+- A charge at rest, or moving **along** $\mathbf B$, feels **no** magnetic force.
+- The force is always **perpendicular to the velocity**, so it changes the **direction** of motion but not the speed: the magnetic force does **no work**. A charge moving across a uniform $\mathbf B$ goes round in a circle.
+```
+
+## The Lorentz force
+
+With both an electric and a magnetic field present, the total force is the **Lorentz force**:
+
+```formula
+$$\mathbf F = q\left(\mathbf E + \mathbf v\times\mathbf B\right)$$
+For an **electron**, $q = -e$: $\mathbf F = -e\left(\mathbf E + \mathbf u\times\mathbf B\right)$.
+```
+
+### Cross products of unit vectors
+
+```remember
+Cyclic order $x \to y \to z \to x$:
+$\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.
+Against the order the sign flips: $\hat y\times\hat x = -\hat z$, $\hat x\times\hat z = -\hat y$, $\hat z\times\hat y = -\hat x$.
+Any vector crossed with itself is 0.
+```
+
+```example Total force on a moving charge
+:::given
+Positive charge $q$; $\mathbf v = 5\hat x$; $\mathbf E = 4\hat y$; $\mathbf B = -6\hat z$.
+:::find
+Direction of the force.
+:::step $\mathbf v\times\mathbf B = 5\hat x\times(-6\hat z)$
+$-30(\hat x\times\hat z)$
+:::step $\hat x\times\hat z = -\hat y$
+$-30(-\hat y) = +30\hat y$
+:::step Add $\mathbf E$
+$4\hat y + 30\hat y = 34\hat y$
+:::answer
+$\mathbf F = 34q\,\hat y$: along $+y$, the same direction as the electric field (both parts push the same way).
+```
+
+## Force on a current-carrying wire
+
+A current is many moving charges, so a wire in a magnetic field feels a force:
+
+```formula
+$$\mathbf F = I\,\mathbf l\times\mathbf B \qquad |F| = BIl\sin\theta$$
+```
+
+This is the force that turns every electric motor (Fleming''s left-hand rule in Machines).
+
+```example Force on a wire
+:::given
+A 0.5 m wire carries 4 A at right angles to a 0.2 T field.
+:::find
+Force.
+:::step $BIl$
+$0.2\times4\times0.5$
+:::answer
+0.4 N.
+```
+
+## Quick revision
+
+```remember
+- $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; electron: $-e(\mathbf E + \mathbf u\times\mathbf B)$.
+- Magnetic force ⟂ velocity → no work, only turning.
+- Wire: $\mathbf F = I\mathbf l\times\mathbf B$.
+```
+
+```watchout
+- Keep the order $\mathbf v\times\mathbf B$ (not $\mathbf B\times\mathbf v$).
+- Don''t drop the minus sign for an electron.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -5073,7 +5329,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-lorentz';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5113,9 +5369,9 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The magnetic field does not exert any force on the charge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-lorentz');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-savart';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5155,7 +5411,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'depends upon the permeability of the medium between the wires', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-5';
@@ -5199,7 +5455,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-lorentz';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5239,7 +5495,7 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-e(\vec E + \vec u\times\vec B)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-lorentz');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ef-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 72, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'vectors-electrostatics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1995-2026, ESE 2017-2025, APSC 2023), asked the APSC way (NAT and MSQ as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ef-ch1-mock-pyq');

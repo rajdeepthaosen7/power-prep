@@ -125,7 +125,7 @@
 
     **Also remember:** uniform $J$ gives $H = Jr/2$ inside.
 - key: gate-2026-16
-  topic: ef3-b-field-boundaries
+  topic: ef3-lorentz
   sources:
   - code: GATE-2026
     q: '16'
@@ -156,7 +156,7 @@
 
     **Also remember:** the magnetic force never does work (it is perpendicular to $\vec v$).
 - key: gate-1999-1-2
-  topic: ef3-biot-ampere
+  topic: ef3-biot-savart
   sources:
   - code: GATE-1999
     q: '1.2'
@@ -218,7 +218,7 @@
 
     **Also remember:** $L\cdot C = \mu\varepsilon$ for any lossless line.
 - key: gate-2000-1-1
-  topic: ef3-b-field-boundaries
+  topic: ef3-lorentz
   sources:
   - code: GATE-2000
     q: '1.1'

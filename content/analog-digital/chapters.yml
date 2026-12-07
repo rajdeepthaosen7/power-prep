@@ -59,9 +59,11 @@ chapters:
 
     dir: 07-op-amps
     topics:
-      - {slug: ad7-basics, name: "Ideal op-amp and feedback (quick notes)", note: 01-ideal-feedback.md}
-      - {slug: ad7-circuits, name: "Op-amp circuits (quick notes)", note: 02-circuits.md}
-      - {slug: ad7-filters-oscillators, name: "Active filters and oscillators (quick notes)", note: 03-filters-oscillators.md}
+      - {slug: ad7-basics, name: "The op-amp and its ideal model", note: 01-ideal-opamp.md}
+      - {slug: ad7-feedback, name: "Feedback: negative or positive, and its four types", note: 02-feedback.md}
+      - {slug: ad7-circuits, name: "Linear op-amp circuits", note: 03-linear-circuits.md}
+      - {slug: ad7-integrator, name: "Integrator, differentiator and all-pass", note: 04-integrator-differentiator.md}
+      - {slug: ad7-filters-oscillators, name: "Active filters and oscillators", note: 05-filters-oscillators.md}
     name: Operational amplifiers and oscillators
     sort: 7
     description: Ideal op-amp, inverting and non-inverting circuits, difference and instrumentation amplifiers, active filters, comparators and Schmitt triggers, precision rectifiers, waveform generators and oscillators.
