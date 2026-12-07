@@ -34,6 +34,10 @@ chapters:
     legacy_topics: [combinational-logic-adders-13, combinational-logic-comparator-127, combinational-logic-decoder-211, multiplexer-14]
 
   - slug: sequential-circuits
+    dir: 03-sequential-circuits
+    topics:
+      - {slug: ad3-flip-flops, name: "Latches and flip-flops", note: 01-latches-flip-flops.md}
+      - {slug: ad3-counters, name: "Counters, registers and sequence detectors", note: 02-counters-registers.md}
     name: Flip-flops, counters and timers
     sort: 3
     description: Latches and flip-flops, registers, counters and state diagrams, multivibrators and the 555 timer.

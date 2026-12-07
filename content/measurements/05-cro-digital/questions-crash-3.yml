@@ -1,0 +1,253 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s1-20
+  topic: me5-cro
+  sources:
+  - code: GATE-2014
+    q: S1-Q20
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an oscilloscope screen, linear sweep is applied at the
+  options:
+  - label: A
+    md: vertical axis
+  - label: B
+    md: horizontal axis
+    correct: true
+  - label: C
+    md: origin
+  - label: D
+    md: both horizontal and vertical axis
+  solution: |
+    **Idea:** The time base moves the spot left to right at a constant speed.
+
+    **Steps:** A **sawtooth** (linear ramp) on the **horizontal (X) plates** → $x \propto t$, so the screen shows $v(t)$ against time.
+
+    **Trap:** The signal goes on the vertical plates.
+
+    **Also remember:** the fast flyback of the sawtooth is blanked.
+- key: gate-2017-2-9
+  topic: me5-cro
+  sources:
+  - code: GATE-2017_2
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz. The frequency of the vertical input is
+  options:
+  - label: A
+    md: 1.5 kHz
+  - label: B
+    md: 2 kHz
+  - label: C
+    md: 3 kHz
+  - label: D
+    md: 4.5 kHz
+    correct: true
+  solution: |
+    **Idea:** $\dfrac{f_y}{f_x} = \dfrac{\text{horizontal tangencies}}{\text{vertical tangencies}}$.
+
+    **Steps:** $f_y = 3\times\dfrac32 = $ **4.5 kHz**.
+
+    **Trap:** Inverting the ratio gives 2 kHz.
+
+    **Also remember:** a horizontal line touches the pattern at the peaks of the **vertical** signal, so more horizontal tangencies → higher $f_y$.
+- key: gate-2009-4
+  topic: me5-cro
+  sources:
+  - code: GATE-2009
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and back to ellipse with its major axis changing orientation slowly and repeatedly. The following inference can be made from this.
+  options:
+  - label: A
+    md: The signals are not sinusoidal
+  - label: B
+    md: The amplitudes of the signals are very close but not equal
+  - label: C
+    md: The signals are sinusoidal with their frequencies very close but not equal
+    correct: true
+  - label: D
+    md: There is a constant but small phase difference between the signals
+  solution: |
+    **Idea:** Two sines of equal frequency give a **fixed** ellipse whose shape depends on the phase difference.
+
+    **Steps:** A shape that keeps changing means the phase difference keeps drifting → frequencies **very close but not equal** (sinusoidal, since it is an ellipse/circle).
+
+    **Trap:** A constant phase difference gives a still figure.
+
+    **Also remember:** the pattern cycles once per $1/|f_1 - f_2|$ seconds.
+- key: gate-2002-1-4
+  topic: me5-cro
+  sources:
+  - code: GATE-2002
+    q: '1.4'
+    marks: 1
+    primary: true
+  - code: AEPHE-2024
+    q: '42'
+    marks: 1
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage scale, time scale and other settings are exactly the same for both the channels, what would be observed if the oscilloscope is operated in X-Y mode?
+  options:
+  - label: A
+    md: A circle of unit radius
+  - label: B
+    md: An ellipse
+  - label: C
+    md: A parabola
+  - label: D
+    md: A straight line inclined at 45° with respect to the x-axis
+    correct: true
+  solution: |
+    **Idea:** In X-Y mode, $x = \sin\omega t$ and $y = \sin\omega t$.
+
+    **Steps:** $y = x$ → a **straight line at 45°**.
+
+    **Trap:** A circle needs 90° phase difference.
+
+    **Also remember:** phase angle from an ellipse: $\sin\phi = \dfrac{y_0}{y_{max}}$ (intercept ÷ peak).
+- key: gate-2017-1-12
+  topic: me5-cro
+  sources:
+  - code: GATE-2017_1
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display correctly, a delay line of
+  options:
+  - label: A
+    md: 150 ns has to be inserted into the y-channel
+    correct: true
+  - label: B
+    md: 150 ns has to be inserted into the x-channel
+  - label: C
+    md: 150 ns has to be inserted into both x and y channels
+  - label: D
+    md: 100 ns has to be inserted into both x and y channels
+  solution: |
+    **Idea:** The sweep starts only $100 + 50 = 150$ ns after the trigger event.
+
+    **Steps:** Delay the **signal (y-channel)** by **150 ns** so its leading edge reaches the screen after the sweep has started.
+
+    **Trap:** Delaying x makes it worse.
+
+    **Also remember:** this delay line lets you see the edge that triggered the sweep.
+- key: gate-1999-1-7
+  topic: me5-digital
+  sources:
+  - code: GATE-1999
+    q: '1.7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the number of samples taken per cycle of the input will be
+  options:
+  - label: A
+    md: $10^7$
+  - label: B
+    md: $10^4$
+  - label: C
+    md: $10^3$
+  - label: D
+    md: $10^2$
+    correct: true
+  solution: |
+    **Idea:** Samples per cycle = sampling rate ÷ signal frequency.
+
+    **Steps:** $10^7/10^5 = $ **$10^2$**. (The 10 bits give vertical resolution, not samples.)
+
+    **Trap:** Using $2^{10}$.
+
+    **Also remember:** Nyquist needs more than 2 samples per cycle; DSOs use ~10 or more.
+- key: forest-2025-20
+  topic: me5-digital
+  sources:
+  - code: FOREST-2025
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a $3\frac12$-digit voltmeter, the largest number that can be read is
+  options:
+  - label: A
+    md: '9999'
+  - label: B
+    md: 0999
+  - label: C
+    md: '1999'
+    correct: true
+  - label: D
+    md: '5999'
+  solution: |
+    **Idea:** "Half digit" = the leading digit can show only 0 or 1.
+
+    **Steps:** Three full digits (0–9) plus a leading 1 → **1999**.
+
+    **Trap:** 9999 is a 4-digit display.
+
+    **Also remember:** resolution $= 1/10^n$ of the range, $n$ = number of full digits (0.001 on a 1 V range for $3\frac12$ digits).
+- key: gate-1995-1-17
+  topic: me5-digital
+  sources:
+  - code: GATE-1995
+    q: '1.17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be
+  options:
+  - label: A
+    md: '1.000'
+    correct: true
+  - label: B
+    md: '1.999'
+  - label: C
+    md: '1.414'
+  - label: D
+    md: '1.500'
+  solution: |
+    **Idea:** A dual-slope ADC measures the **average** over the integration time.
+
+    **Steps:** 314 rad/s = 50 Hz; 300 ms = 15 full cycles → the sine averages to zero. Output **1.000**.
+
+    **Trap:** Adding the peak (2) or rms of the sine.
+
+    **Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).

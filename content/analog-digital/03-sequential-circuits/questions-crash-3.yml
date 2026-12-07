@@ -1,0 +1,292 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2002-1-10
+  topic: ad3-flip-flops
+  sources:
+  - code: GATE-2002
+    q: '1.10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the signal available at Q is
+  options:
+  - label: A
+    md: 10 kHz
+  - label: B
+    md: 2.5 kHz
+  - label: C
+    md: 20 kHz
+  - label: D
+    md: 5 kHz
+    correct: true
+  solution: |
+    **Idea:** $D = \bar Q$ → the flip-flop toggles on every rising edge (a T flip-flop with T = 1).
+
+    **Steps:** Two clock edges give one full output cycle → $10/2 = $ **5 kHz**.
+
+    **Trap:** 2.5 kHz needs two stages.
+
+    **Also remember:** each toggling stage divides frequency by 2.
+- key: gate-2005-26
+  topic: ad3-flip-flops
+  sources:
+  - code: GATE-2005
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a
+  options:
+  - label: A
+    md: JK flip-flop
+  - label: B
+    md: Clocked RS flip-flop
+  - label: C
+    md: T flip-flop
+    correct: true
+  - label: D
+    md: Ring counter
+  solution: |
+    **Idea:** $Q^+ = D = X \oplus Q$.
+
+    **Steps:** X = 0 → $Q^+ = Q$ (hold); X = 1 → $Q^+ = \bar Q$ (toggle): a **T flip-flop**.
+
+    **Trap:** A JK needs two inputs.
+
+    **Also remember:** JK with J = K = T is also a T flip-flop.
+- key: gate-2004-19
+  topic: ad3-flip-flops
+  sources:
+  - code: GATE-2004
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as
+  options:
+  - label: A
+    md: a bistable multi-vibrator
+    correct: true
+  - label: B
+    md: an astable multi-vibrator
+  - label: C
+    md: a monostable multi-vibrator
+  - label: D
+    md: an oscillator
+  solution: |
+    **Idea:** Two inversions around the loop = positive feedback with no net inversion.
+
+    **Steps:** Either state (0-1 or 1-0) holds itself forever: two stable states → **bistable** (a basic latch / memory cell).
+
+    **Trap:** An odd number of inverters (ring) would oscillate.
+
+    **Also remember:** SRAM cells are exactly this pair of inverters.
+- key: gate-2024-25
+  topic: ad3-flip-flops
+  sources:
+  - code: GATE-2024
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the delay in the combinational circuit, the values of S and Z, respectively, after the application of the clock will be
+  options:
+  - label: A
+    md: 0 and 0
+  - label: B
+    md: 0 and 1
+  - label: C
+    md: 1 and 0
+    correct: true
+  - label: D
+    md: 1 and 1
+  solution: |
+    **Idea:** At the clock edge, Q takes the present value of D.
+
+    **Steps:** Now $S = 1\oplus0\oplus1 = 0$ → after the clock $Z = 0$. Then $S = 1\oplus0\oplus0 = $ **1**. **S = 1, Z = 0.**
+
+    **Trap:** Reporting S before the clock (0).
+
+    **Also remember:** with X⊕Y = 1 this is a toggle circuit.
+- key: gate-2014-s1-21
+  topic: ad3-counters
+  sources:
+  - code: GATE-2014
+    q: S1-Q21
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A cascade of three identical modulo-5 counters has an overall modulus of
+  options:
+  - label: A
+    md: '5'
+  - label: B
+    md: '25'
+  - label: C
+    md: '125'
+    correct: true
+  - label: D
+    md: '625'
+  solution: |
+    **Idea:** Cascaded counters **multiply** their moduli.
+
+    **Steps:** $5\times5\times5 = $ **125**.
+
+    **Trap:** Adding gives 15.
+
+    **Also remember:** the last stage's output frequency is $f_{clk}/125$.
+
+    **Asked before (APSC):** AE PHE 2024 Q44 (same question)
+- key: gate-2022-26
+  topic: ad3-counters
+  sources:
+  - code: GATE-2022
+    q: '26'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A MOD 2 and a MOD 5 up-counter when cascaded together results in a MOD ______ counter. (in integer)
+  nat:
+    min: 10
+    max: 10
+  options:
+  - label: A
+    md: '7'
+  - label: B
+    md: '10'
+    correct: true
+  - label: C
+    md: '25'
+  - label: D
+    md: '32'
+  solution: |
+    **Idea:** Cascaded moduli multiply.
+
+    **Steps:** $2\times5 = $ **10** (a decade counter, like the 7490).
+
+    **Trap:** 7 adds them.
+
+    **Also remember:** MOD-$N$ needs at least $\lceil\log_2N\rceil$ flip-flops.
+- key: gate-2022-29
+  topic: ad3-counters
+  sources:
+  - code: GATE-2022
+    q: '29'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The maximum clock frequency in MHz of a 4-stage ripple counter, utilizing flip-flops, with each flip-flop having a propagation delay of 20 ns, is ______ (round off to one decimal place)
+  nat:
+    min: 12.5
+    max: 12.5
+  options:
+  - label: A
+    md: '6.3'
+  - label: B
+    md: '12.5'
+    correct: true
+  - label: C
+    md: '25.0'
+  - label: D
+    md: '50.0'
+  solution: |
+    **Idea:** In a ripple counter the delays **add up** from stage to stage.
+
+    **Steps:** Total delay $= 4\times20 = 80$ ns. $f_{max} = 1/80\text{ ns} = $ **12.5 MHz**.
+
+    **Trap:** 50 MHz uses one flip-flop's delay (that is the synchronous counter's limit).
+
+    **Also remember:** synchronous counters are faster because all flip-flops switch together.
+- key: gate-2021-22
+  topic: ad3-counters
+  sources:
+  - code: GATE-2021
+    q: '22'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 16-bit synchronous binary up-counter is clocked with a frequency $f_{CLK}$. The two most significant bits are OR-ed together to form an output Y. Measurements show that Y is periodic, and the duration for which Y remains high in each period is 24 ms. The clock frequency $f_{CLK}$ is ______ MHz. (Round off to 2 decimal places.)
+  nat:
+    min: 2.04
+    max: 2.06
+  options:
+  - label: A
+    md: '1.37'
+  - label: B
+    md: '2.05'
+    correct: true
+  - label: C
+    md: '2.73'
+  - label: D
+    md: '4.10'
+  solution: |
+    **Idea:** Y = 0 only when both MSBs are 0: the first quarter of the count.
+
+    **Steps:** Y high for $\frac34$ of $2^{16}$ states $= 49\,152$ clocks $= 24$ ms → $f = 49152/0.024 = $ **2.05 MHz** (2.048).
+
+    **Trap:** Taking half the states (OR is high for 3 of the 4 MSB combinations).
+
+    **Also remember:** period of Y $= 2^{16}/f_{CLK}$.
+- key: gate-2020-15
+  topic: ad3-counters
+  sources:
+  - code: GATE-2020
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data (1,1,0,1,0,0,1,1,0,1,0,1,1,0), what is the output of this detector?
+  options:
+  - label: A
+    md: 1,1,0,0,0,0,1,1,0,1,0,0
+  - label: B
+    md: 0,1,0,0,0,0,0,1,0,1,0,0
+    correct: true
+  - label: C
+    md: 0,1,0,0,0,0,0,1,0,1,1,0
+  - label: D
+    md: 0,1,0,0,0,0,0,0,1,0,0,0
+  solution: |
+    **Idea:** Slide a 3-bit window one step at a time; output 1 when the window is 101.
+
+    **Steps:** Windows: 110, **101**, 010, 100, 001, 011, 110, **101**, 010, **101**, 011, 110 → **0,1,0,0,0,0,0,1,0,1,0,0**.
+
+    **Trap:** Missing the overlapping 101 starting at the 10th bit.
+
+    **Also remember:** a 101 detector needs a 3-state Mealy machine.

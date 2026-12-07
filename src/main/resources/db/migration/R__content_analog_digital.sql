@@ -12,8 +12,10 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
@@ -27,6 +29,8 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
@@ -50,7 +54,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Multiplexers, demultiplexers and decoders', 'ad2-mux', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Comparators and parity', 'ad2-comparator', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('combinational-logic-adders-13', 'combinational-logic-comparator-127', 'combinational-logic-decoder-211', 'multiplexer-14');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Latches and flip-flops', 'ad3-flip-flops', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Counters, registers and sequence detectors', 'ad3-counters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('bjt-biasing-region-of-operation-8', 'bjt-current-mirror-210', 'bjt-small-signal-amplifier-11', 'mosfet-region-of-operation-317', 'mosfet-small-signal-amplifier-325', 'mosfet-amplifiers-small-signal-334', 'amplifier-gain-in-db-158', 'feedback-amplifiers-impedance-240', 'power-amplifiers-push-pull-efficiency-178');
@@ -660,6 +666,219 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 
 ```watchout
 - "A greater than B" for 2 bits is 6, not 10 (10 would be $A \ge B$).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', '## Combinational versus sequential
+
+```definition
+- **Combinational circuit:** output depends only on the **present** inputs (adders, MUX).
+- **Sequential circuit:** output depends on present inputs **and past history** (stored state). It needs **memory** elements: latches and flip-flops.
+```
+
+## The basic memory: two inverters
+
+Two inverters in a loop (output of each feeding the other) have **two stable states**: (Q = 1, Q̄ = 0) or (Q = 0, Q̄ = 1). This is a **bistable multivibrator** — it stores one bit. Adding inputs to set or reset it gives a latch.
+
+## SR latch (with NOR gates)
+
+| S | R | $Q^+$ | |
+|---|---|---|---|
+| 0 | 0 | $Q$ | hold |
+| 0 | 1 | 0 | reset |
+| 1 | 0 | 1 | set |
+| 1 | 1 | — | **forbidden** (both outputs 0; final state unpredictable) |
+
+With NAND gates the inputs are active-low ($\bar S$, $\bar R$): 00 is forbidden.
+
+## Latch versus flip-flop
+
+```definition
+- **Latch:** level-sensitive — output follows the inputs whenever the enable (clock) is **high**.
+- **Flip-flop:** **edge-triggered** — output changes only at the rising (or falling) **edge** of the clock.
+```
+
+## The four flip-flops
+
+```formula
+| Flip-flop | Characteristic equation | Behaviour |
+|---|---|---|
+| **SR** | $Q^+ = S + \bar RQ$ ($SR = 0$) | set / reset / hold |
+| **D** | $Q^+ = D$ | copies D at the edge (delay) |
+| **JK** | $Q^+ = J\bar Q + \bar KQ$ | like SR, but J = K = 1 **toggles** |
+| **T** | $Q^+ = T\oplus Q$ | T = 1 toggles, T = 0 holds |
+```
+
+```remember
+**Excitation tables** (inputs needed for a transition $Q \to Q^+$):
+| $Q \to Q^+$ | D | T | J K |
+|---|---|---|---|
+| 0 → 0 | 0 | 0 | 0 × |
+| 0 → 1 | 1 | 1 | 1 × |
+| 1 → 0 | 0 | 1 | × 1 |
+| 1 → 1 | 1 | 0 | × 0 |
+```
+
+## Converting flip-flops
+
+```example D flip-flop as a T flip-flop
+:::given
+A D flip-flop with $D = X\oplus Q$.
+:::find
+What it acts as.
+:::step X = 0: $D = Q$
+$Q^+ = Q$ (hold)
+:::step X = 1: $D = \bar Q$
+$Q^+ = \bar Q$ (toggle)
+:::answer
+**A T flip-flop** with input X.
+```
+
+```example Frequency divider
+:::given
+Rising-edge D flip-flop with $\bar Q$ fed back to D; clock 10 kHz.
+:::find
+Frequency at Q.
+:::step Each rising edge: $Q^+ = \bar Q$
+toggles once per clock cycle
+:::step Two clock cycles make one Q cycle
+$10/2$
+:::answer
+**5 kHz** (divide by 2).
+```
+
+```example Clocking a D flip-flop with feedback logic
+:::given
+$D = X\oplus Y\oplus Q$ with $X = 1$, $Y = 0$; present $Q = 1$.
+:::find
+$D$ and $Q$ after one clock.
+:::step Before the clock: $D = 1\oplus0\oplus1$
+$0$
+:::step At the edge Q takes D
+$Q = 0$
+:::step New $D = 1\oplus0\oplus0$
+$1$
+:::answer
+**After the clock: D (= S) = 1, Q = 0.**
+```
+
+## Race-around condition
+
+```watchout
+In a **level-triggered JK** flip-flop with J = K = 1, the output toggles; if the clock stays high longer than the propagation delay, the new output goes back to the input and toggles it **again and again** while the clock is high. The final state is unpredictable — the **race-around** condition.
+Cures: make the clock pulse width shorter than the propagation delay, use **edge triggering**, or use a **master–slave** JK flip-flop.
+```
+
+## Timing terms
+
+- **Setup time:** D must be stable for this time **before** the clock edge.
+- **Hold time:** D must stay stable for this time **after** the edge.
+- **Propagation delay:** clock edge to output change.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters'), 1, 'Counters, registers and sequence detectors', '## Counters
+
+A counter is a group of flip-flops that steps through a fixed sequence of states, one step per clock pulse.
+
+```definition
+**Modulus (MOD):** the number of different states a counter goes through before repeating. $n$ flip-flops give at most $2^n$ states.
+A MOD-$N$ counter divides the clock frequency by $N$: $f_{out} = f_{clk}/N$.
+```
+
+```remember
+- **Cascading** counters **multiplies** their moduli: MOD-2 followed by MOD-5 = MOD-10 (decade counter, e.g. IC 7490).
+- Flip-flops needed for MOD-$N$: smallest $n$ with $2^n \ge N$.
+```
+
+```example Cascaded counters
+:::given
+Three identical MOD-5 counters in cascade.
+:::find
+Overall modulus.
+:::step Moduli multiply
+$5\times5\times5$
+:::answer
+**MOD-125.**
+```
+
+## Asynchronous (ripple) counter
+
+Only the first flip-flop gets the clock; each later flip-flop is clocked by the output of the previous one. The change "ripples" through.
+
+```formula
+Worst-case settling time $= n\,t_{pd}$ ($n$ stages).
+$$f_{max} = \frac{1}{n\,t_{pd}}$$
+```
+
+```example Maximum clock of a ripple counter
+:::given
+4-stage ripple counter; each flip-flop delay 20 ns.
+:::find
+Maximum clock frequency.
+:::step Total delay $= 4\times20$
+$80$ ns
+:::step $f_{max} = 1/80$ ns
+$12.5$ MHz
+:::answer
+**12.5 MHz.**
+```
+
+## Synchronous counter
+
+All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ set by one flip-flop delay plus the gate delay), but needs more logic. Designed with excitation tables.
+
+## Reading counter outputs
+
+```example 16-bit counter with ORed MSBs
+:::given
+16-bit synchronous up-counter; the two MSBs are ORed to give Y; Y is high for 24 ms in each period.
+:::find
+Clock frequency.
+:::step Y = 0 only when both MSBs are 0: first quarter of the count. Y high for
+$\tfrac34\times2^{16} = 49\,152$ clock periods
+:::step $49152\,T = 24$ ms → $f = 49152/0.024$
+$2.048\times10^6$ Hz
+:::answer
+**$f_{CLK} \approx 2.05$ MHz.**
+```
+
+## Shift registers
+
+A chain of D flip-flops, each passing its bit to the next on every clock.
+
+| Type | In | Out |
+|---|---|---|
+| SISO | serial | serial (delay line) |
+| SIPO | serial | parallel (serial-to-parallel) |
+| PISO | parallel | serial |
+| PIPO | parallel | parallel (storage) |
+
+An $n$-bit SISO register delays data by $n$ clock periods.
+
+```definition
+**Shift-register counters:**
+- **Ring counter:** last output fed back to the first input; one 1 circulates. $n$ flip-flops → **MOD-$n$**.
+- **Johnson (twisted ring) counter:** **inverted** last output fed back. $n$ flip-flops → **MOD-$2n$**.
+```
+
+## Sequence detectors (state machines)
+
+A sequence detector watches a serial input and outputs 1 when a given pattern appears. With **overlapping** allowed, the end of one match can be the start of the next.
+
+```example Detecting 101 with overlap
+:::given
+Input bits 1,1,0,1,0,0,1,1,0,1,0,1,1,0; output after each group of 3 bits (12 outputs).
+:::find
+Output sequence.
+:::step 3-bit windows
+110, 101, 010, 100, 001, 011, 110, 101, 010, 101, 011, 110
+:::step Output 1 for each 101
+0,1,0,0,0,0,0,1,0,1,0,0
+:::answer
+**0,1,0,0,0,0,0,1,0,1,0,0** (three detections; the last two overlap).
+```
+
+```remember
+- **Moore machine:** output depends only on the present state.
+- **Mealy machine:** output depends on state **and** input (usually needs fewer states).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
@@ -4087,6 +4306,388 @@ bit 1
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-comparator');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-flip-flops';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2002-1-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the...', 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the signal available at Q is
+', '**Idea:** $D = \bar Q$ → the flip-flop toggles on every rising edge (a T flip-flop with T = 1).
+
+**Steps:** Two clock edges give one full output cycle → $10/2 = $ **5 kHz**.
+
+**Trap:** 2.5 kHz needs two stages.
+
+**Also remember:** each toggling stage divides frequency by 2.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the...'), stem_md = 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the signal available at Q is
+', solution_md = '**Idea:** $D = \bar Q$ → the flip-flop toggles on every rising edge (a T flip-flop with T = 1).
+
+**Steps:** Two clock edges give one full output cycle → $10/2 = $ **5 kHz**.
+
+**Trap:** 2.5 kHz needs two stages.
+
+**Also remember:** each toggling stage divides frequency by 2.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-flip-flops';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a', 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a
+', '**Idea:** $Q^+ = D = X \oplus Q$.
+
+**Steps:** X = 0 → $Q^+ = Q$ (hold); X = 1 → $Q^+ = \bar Q$ (toggle): a **T flip-flop**.
+
+**Trap:** A JK needs two inputs.
+
+**Also remember:** JK with J = K = T is also a T flip-flop.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a'), stem_md = 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a
+', solution_md = '**Idea:** $Q^+ = D = X \oplus Q$.
+
+**Steps:** X = 0 → $Q^+ = Q$ (hold); X = 1 → $Q^+ = \bar Q$ (toggle): a **T flip-flop**.
+
+**Trap:** A JK needs two inputs.
+
+**Also remember:** JK with J = K = T is also a T flip-flop.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'JK flip-flop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Clocked RS flip-flop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'T flip-flop', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ring counter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-flip-flops';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as', 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as
+', '**Idea:** Two inversions around the loop = positive feedback with no net inversion.
+
+**Steps:** Either state (0-1 or 1-0) holds itself forever: two stable states → **bistable** (a basic latch / memory cell).
+
+**Trap:** An odd number of inverters (ring) would oscillate.
+
+**Also remember:** SRAM cells are exactly this pair of inverters.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as'), stem_md = 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as
+', solution_md = '**Idea:** Two inversions around the loop = positive feedback with no net inversion.
+
+**Steps:** Either state (0-1 or 1-0) holds itself forever: two stable states → **bistable** (a basic latch / memory cell).
+
+**Trap:** An odd number of inverters (ring) would oscillate.
+
+**Also remember:** SRAM cells are exactly this pair of inverters.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a bistable multi-vibrator', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an astable multi-vibrator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a monostable multi-vibrator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an oscillator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-flip-flops';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the...', 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the delay in the combinational circuit, the values of S and Z, respectively, after the application of the clock will be
+', '**Idea:** At the clock edge, Q takes the present value of D.
+
+**Steps:** Now $S = 1\oplus0\oplus1 = 0$ → after the clock $Z = 0$. Then $S = 1\oplus0\oplus0 = $ **1**. **S = 1, Z = 0.**
+
+**Trap:** Reporting S before the clock (0).
+
+**Also remember:** with X⊕Y = 1 this is a toggle circuit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the...'), stem_md = 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the delay in the combinational circuit, the values of S and Z, respectively, after the application of the clock will be
+', solution_md = '**Idea:** At the clock edge, Q takes the present value of D.
+
+**Steps:** Now $S = 1\oplus0\oplus1 = 0$ → after the clock $Z = 0$. Then $S = 1\oplus0\oplus0 = $ **1**. **S = 1, Z = 0.**
+
+**Trap:** Reporting S before the clock (0).
+
+**Also remember:** with X⊕Y = 1 this is a toggle circuit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 and 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0 and 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 and 0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 and 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-counters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A cascade of three identical modulo-5 counters has an overall modulus of', 'A cascade of three identical modulo-5 counters has an overall modulus of
+', '**Idea:** Cascaded counters **multiply** their moduli.
+
+**Steps:** $5\times5\times5 = $ **125**.
+
+**Trap:** Adding gives 15.
+
+**Also remember:** the last stage''s output frequency is $f_{clk}/125$.
+
+**Asked before (APSC):** AE PHE 2024 Q44 (same question)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cascade of three identical modulo-5 counters has an overall modulus of'), stem_md = 'A cascade of three identical modulo-5 counters has an overall modulus of
+', solution_md = '**Idea:** Cascaded counters **multiply** their moduli.
+
+**Steps:** $5\times5\times5 = $ **125**.
+
+**Trap:** Adding gives 15.
+
+**Also remember:** the last stage''s output frequency is $f_{clk}/125$.
+
+**Asked before (APSC):** AE PHE 2024 Q44 (same question)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '125', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '625', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-counters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A MOD 2 and a MOD 5 up-counter when cascaded together results in a MOD counter. (in integer)', 'A MOD 2 and a MOD 5 up-counter when cascaded together results in a MOD ______ counter. (in integer)
+', '**Idea:** Cascaded moduli multiply.
+
+**Steps:** $2\times5 = $ **10** (a decade counter, like the 7490).
+
+**Trap:** 7 adds them.
+
+**Also remember:** MOD-$N$ needs at least $\lceil\log_2N\rceil$ flip-flops.
+', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2022-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A MOD 2 and a MOD 5 up-counter when cascaded together results in a MOD counter. (in integer)'), stem_md = 'A MOD 2 and a MOD 5 up-counter when cascaded together results in a MOD ______ counter. (in integer)
+', solution_md = '**Idea:** Cascaded moduli multiply.
+
+**Steps:** $2\times5 = $ **10** (a decade counter, like the 7490).
+
+**Trap:** 7 adds them.
+
+**Also remember:** MOD-$N$ needs at least $\lceil\log_2N\rceil$ flip-flops.
+', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-counters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The maximum clock frequency in MHz of a 4-stage ripple counter, utilizing flip-flops, with each flip-flop having a propagation delay of 20 ns, is (round off...', 'The maximum clock frequency in MHz of a 4-stage ripple counter, utilizing flip-flops, with each flip-flop having a propagation delay of 20 ns, is ______ (round off to one decimal place)
+', '**Idea:** In a ripple counter the delays **add up** from stage to stage.
+
+**Steps:** Total delay $= 4\times20 = 80$ ns. $f_{max} = 1/80\text{ ns} = $ **12.5 MHz**.
+
+**Trap:** 50 MHz uses one flip-flop''s delay (that is the synchronous counter''s limit).
+
+**Also remember:** synchronous counters are faster because all flip-flops switch together.
+', 'READY', 'NAT', 12.5, 12.5, 1, 'UNVERIFIED', 'gate-2022-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum clock frequency in MHz of a 4-stage ripple counter, utilizing flip-flops, with each flip-flop having a propagation delay of 20 ns, is (round off...'), stem_md = 'The maximum clock frequency in MHz of a 4-stage ripple counter, utilizing flip-flops, with each flip-flop having a propagation delay of 20 ns, is ______ (round off to one decimal place)
+', solution_md = '**Idea:** In a ripple counter the delays **add up** from stage to stage.
+
+**Steps:** Total delay $= 4\times20 = 80$ ns. $f_{max} = 1/80\text{ ns} = $ **12.5 MHz**.
+
+**Trap:** 50 MHz uses one flip-flop''s delay (that is the synchronous counter''s limit).
+
+**Also remember:** synchronous counters are faster because all flip-flops switch together.
+', status = 'READY', answer_type = 'NAT', nat_min = 12.5, nat_max = 12.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6.3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-counters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 16-bit synchronous binary up-counter is clocked with a frequency $f{CLK}$. The two most significant bits are OR-ed together to form an output Y....', 'A 16-bit synchronous binary up-counter is clocked with a frequency $f_{CLK}$. The two most significant bits are OR-ed together to form an output Y. Measurements show that Y is periodic, and the duration for which Y remains high in each period is 24 ms. The clock frequency $f_{CLK}$ is ______ MHz. (Round off to 2 decimal places.)
+', '**Idea:** Y = 0 only when both MSBs are 0: the first quarter of the count.
+
+**Steps:** Y high for $\frac34$ of $2^{16}$ states $= 49\,152$ clocks $= 24$ ms → $f = 49152/0.024 = $ **2.05 MHz** (2.048).
+
+**Trap:** Taking half the states (OR is high for 3 of the 4 MSB combinations).
+
+**Also remember:** period of Y $= 2^{16}/f_{CLK}$.
+', 'READY', 'NAT', 2.04, 2.06, 1, 'UNVERIFIED', 'gate-2021-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 16-bit synchronous binary up-counter is clocked with a frequency $f{CLK}$. The two most significant bits are OR-ed together to form an output Y....'), stem_md = 'A 16-bit synchronous binary up-counter is clocked with a frequency $f_{CLK}$. The two most significant bits are OR-ed together to form an output Y. Measurements show that Y is periodic, and the duration for which Y remains high in each period is 24 ms. The clock frequency $f_{CLK}$ is ______ MHz. (Round off to 2 decimal places.)
+', solution_md = '**Idea:** Y = 0 only when both MSBs are 0: the first quarter of the count.
+
+**Steps:** Y high for $\frac34$ of $2^{16}$ states $= 49\,152$ clocks $= 24$ ms → $f = 49152/0.024 = $ **2.05 MHz** (2.048).
+
+**Trap:** Taking half the states (OR is high for 3 of the 4 MSB combinations).
+
+**Also remember:** period of Y $= 2^{16}/f_{CLK}$.
+', status = 'READY', answer_type = 'NAT', nat_min = 2.04, nat_max = 2.06, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.37', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.05', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.73', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad3-counters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data...', 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data (1,1,0,1,0,0,1,1,0,1,0,1,1,0), what is the output of this detector?
+', '**Idea:** Slide a 3-bit window one step at a time; output 1 when the window is 101.
+
+**Steps:** Windows: 110, **101**, 010, 100, 001, 011, 110, **101**, 010, **101**, 011, 110 → **0,1,0,0,0,0,0,1,0,1,0,0**.
+
+**Trap:** Missing the overlapping 101 starting at the 10th bit.
+
+**Also remember:** a 101 detector needs a 3-state Mealy machine.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data...'), stem_md = 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data (1,1,0,1,0,0,1,1,0,1,0,1,1,0), what is the output of this detector?
+', solution_md = '**Idea:** Slide a 3-bit window one step at a time; output 1 when the window is 101.
+
+**Steps:** Windows: 110, **101**, 010, 100, 001, 011, 110, **101**, 010, **101**, 011, 110 → **0,1,0,0,0,0,0,1,0,1,0,0**.
+
+**Trap:** Missing the overlapping 101 starting at the 10th bit.
+
+**Also remember:** a 101 detector needs a 3-state Mealy machine.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1,1,0,0,0,0,1,1,0,1,0,0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0,1,0,0,0,0,0,1,0,1,0,0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0,1,0,0,0,0,0,1,0,1,1,0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0,1,0,0,0,0,0,0,1,0,0,0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-feedback';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-12';

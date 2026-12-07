@@ -25,6 +25,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
@@ -42,9 +43,11 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement basics, errors and indicating instruments', 'measurement-basics', 1, 'Accuracy, precision, resolution, sensitivity and standards; types of error, limiting error and how errors combine; the three torques of an indicating instrument; PMMC, rectifier-type, moving-iron, dynamometer, thermocouple and electrostatic instruments; ammeter shunts, voltmeter multipliers, ohms per volt and loading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Bridges and potentiometers', 'bridges-potentiometers', 2, 'Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -70,8 +73,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: Blondel and the two-wattmeter method', 'me3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Induction energy meter', 'me3-energy-meter', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('power-measurement-blondel-two-wattmeter-120', 'wattmeter-connections-errors-86', 'wattmeter-calibration-phantom-loading-2', 'three-voltmeter-method-238', 'energy-meter-constant-rev-kwh-3');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('instrument-transformers-ct-pt-271', 'instrument-transformers-ct-burden-319');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('cro-6', 'digital-meters-timer-counter-306');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), 'Current transformer', 'me4-ct', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), 'Potential transformer', 'me4-pt', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('instrument-transformers-ct-pt-271', 'instrument-transformers-ct-burden-319');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), 'Cathode ray oscilloscope', 'me5-cro', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), 'Digital instruments', 'me5-digital', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('cro-6', 'digital-meters-timer-counter-306');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'transducers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('transducers-strain-gauge-lvdt-123');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me1-basics'), 1, 'Measurement basics: accuracy, precision, sensitivity', '## What "measurement" means
@@ -1681,6 +1688,317 @@ $250$
 - Convert seconds to hours before using kWh.
 - Watts to kW: divide by 1000.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me4-ct'), 1, 'Current transformer', '## Why instrument transformers?
+
+Ordinary meters and relays cannot be connected directly to a 132 kV line carrying 1000 A. **Instrument transformers** scale the current and voltage down to standard, safe values and **isolate** the meters from the high voltage.
+
+```definition
+- **Current transformer (CT):** steps a large current down to **5 A or 1 A**. Primary in **series** with the line.
+- **Potential (voltage) transformer (PT/VT):** steps a high voltage down to **110 V** (line). Primary in **parallel** (across the line).
+```
+
+Advantages: one standard meter range serves all systems; meters and operators are isolated from HV; meters can be placed far away (low-current leads).
+
+## Construction and working of a CT
+
+The primary has very few turns (often a single bar or the line conductor itself passing through a ring core — a **bar-type** CT). The secondary has many turns and feeds a low-impedance **burden** (ammeter coils, relay coils, wattmeter current coils).
+
+```formula
+Ideal relation: $$N_1I_1 = N_2I_2 \ \Rightarrow\ \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+**Nominal ratio** $K_n = \dfrac{\text{rated } I_1}{\text{rated } I_2}$ (e.g. 100/5 = 20).
+Line current = meter reading × $K_n$.
+```
+
+```example Reading a CT-connected ammeter
+:::given
+100 : 5 A CT with a 5 A ammeter; ammeter reads 2.5 A.
+:::find
+Line current.
+:::step $K_n = 100/5$
+$20$
+:::step $I_1 = 2.5\times20$
+$50$ A
+:::answer
+**50 A.**
+```
+
+## A CT is different from a power transformer
+
+```remember
+- In a power transformer, the **secondary load** decides the primary current.
+- In a CT, the **primary current is fixed by the line load**, whatever is connected to the secondary. So the primary mmf is (almost) not affected by the secondary terminal conditions.
+- The secondary mmf normally **opposes and cancels** almost all of the primary mmf, so the core flux is small.
+```
+
+## Never open the secondary of a CT
+
+```watchout
+If the secondary is opened while primary current flows, there is no secondary mmf to cancel the primary mmf. The whole primary ampere-turns now magnetise the core:
+- the flux rises enormously and the core **saturates** → large core loss and overheating;
+- a **dangerously high voltage** is induced in the many-turn secondary → shock hazard and insulation failure;
+- the core may be left with residual magnetism, spoiling its accuracy.
+So the secondary must always be **short-circuited** (shorting link) before removing a meter.
+```
+
+## Burden
+
+```definition
+**Burden:** the load on the secondary, given in **VA** at rated secondary current (or as an impedance in ohms).
+$$\text{VA} = I_2^2Z_{burden}$$
+```
+
+```example CT output during a fault
+:::given
+5 A CT; total impedance of secondary winding, leads and burden $= 0.01$ Ω; fault current = 20 × rated.
+:::find
+VA output during the fault.
+:::step Secondary current $= 20\times5$
+$100$ A
+:::step $VA = I^2Z = 100^2\times0.01$
+$100$ VA
+:::answer
+**100 VA.**
+```
+
+## Errors of a CT
+
+Part of the primary mmf is used to magnetise the core and supply core loss (the exciting current $I_0$). So the actual ratio differs from the turns ratio, and $I_2$ is not exactly 180° from $I_1$.
+
+```formula
+- **Ratio error** $= \dfrac{K_n - R}{R}\times100\%$, where $R$ = actual ratio $I_1/I_2$.
+- **Phase angle error** $\theta$: angle between the primary current and the **reversed** secondary current.
+Approximately (with $\delta$ = secondary power-factor angle, $\alpha$ = angle of $I_0$ components):
+$$R \approx n + \frac{I_e\sin(\delta + \alpha)}{I_2}, \qquad \theta \approx \frac{180}{\pi}\cdot\frac{I_e\cos(\delta + \alpha)}{nI_2}$$
+```
+
+```remember
+To reduce CT errors: high-permeability, low-loss core (to cut exciting current), small burden, short leads, and slight **turns compensation** (one or two turns fewer on the secondary).
+```
+
+Measuring CTs must be accurate at normal currents; **protection CTs** must not saturate at many times rated current (they have a high accuracy-limit factor).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me4-pt'), 1, 'Potential transformer', '## Potential transformer (PT)
+
+A PT is basically a small, very accurate step-down transformer. Its primary is connected **across** (in parallel with) the line, and the secondary (110 V) feeds voltmeters, wattmeter pressure coils and relay voltage coils, which are all **high-impedance** loads.
+
+```formula
+$$\frac{V_1}{V_2} \approx \frac{N_1}{N_2}, \qquad \text{line voltage} = \text{meter reading}\times K_n$$
+```
+
+```remember
+- A PT works almost at **no load** (high-impedance burden), so the secondary is nearly an open circuit.
+- Like an ordinary transformer, its **primary current depends on the secondary burden**.
+- The secondary must **never be short-circuited**: that would draw a very large current and burn the winding. (Opposite to a CT.)
+- One end of the secondary is earthed for safety.
+- Above about 66 kV, **capacitive voltage transformers (CVT)** are used (a capacitor divider + small transformer) — cheaper, and the capacitors also serve for carrier communication.
+```
+
+## Errors of a PT
+
+Because of the winding resistance and leakage reactance, the secondary voltage is not exactly $V_1/n$ and not exactly in phase.
+
+```formula
+- **Ratio error** $= \dfrac{K_n - R}{R}\times100\%$
+- **Phase angle error:** angle between $V_1$ and the reversed $V_2$.
+Errors grow with burden, so a PT is rated for a maximum VA burden for its accuracy class.
+```
+
+## CT versus PT
+
+| Point | CT | PT |
+|---|---|---|
+| Connection of primary | **series** with line | **parallel** (across line) |
+| Primary current set by | line load | secondary burden |
+| Secondary rating | 5 A or 1 A | 110 V |
+| Normal condition of secondary | nearly **short-circuited** (low-impedance burden) | nearly **open-circuited** (high-impedance burden) |
+| Dangerous condition | **open** secondary | **short-circuited** secondary |
+| Core flux | small in normal use | almost constant (like a power transformer) |
+
+```example Using both with a wattmeter
+:::given
+A wattmeter is connected through a 100/5 A CT and an 11000/110 V PT. It reads 400 W.
+:::find
+Power in the line (ignoring errors).
+:::step CT ratio
+$20$
+:::step PT ratio
+$100$
+:::step Multiplier $= 20\times100$
+$2000$
+:::step Power $= 400\times2000$
+$800\,000$ W
+:::answer
+**800 kW.**
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me5-cro'), 1, 'Cathode ray oscilloscope', '## What a CRO does
+
+```definition
+**Cathode ray oscilloscope (CRO):** an instrument that **draws a voltage waveform** on a screen. It shows amplitude, period (frequency), phase and shape at a glance.
+```
+
+## Main parts
+
+- **Cathode ray tube (CRT):** an electron gun shoots a fine beam at a phosphor screen; the spot glows where the beam lands.
+- **Vertical (Y) deflection plates:** fed by the **signal** (through the vertical amplifier and attenuator) → beam moves up and down.
+- **Horizontal (X) deflection plates:** fed by the **time base** (sweep generator) → beam moves left to right.
+- **Time base:** produces a **sawtooth (linear ramp)** voltage. The spot moves across the screen at constant speed, then flies back quickly (flyback is blanked).
+- **Trigger circuit:** starts each sweep at the same point of the signal, so the picture stands still.
+- **Delay line** in the Y channel.
+
+```remember
+- Signal → **vertical** plates. Linear sweep (sawtooth) → **horizontal** plates.
+- **Deflection sensitivity** $S = \dfrac{D}{V}$ (m/V); **deflection factor** $G = 1/S$.
+$$D = \frac{LlV_d}{2dV_a}$$
+($L$ = plate-to-screen distance, $l$ = plate length, $d$ = plate spacing, $V_a$ = accelerating voltage). More $V_a$ → brighter but **less sensitive**.
+```
+
+## Delay line
+
+The trigger circuit and sweep generator take time to start the sweep. Without help, the start of the signal (the edge that triggered the sweep) would already be gone.
+
+```example Delay line needed
+:::given
+Trigger (slope and level detector) delay 100 ns; sweep generator response time 50 ns.
+:::find
+Delay line needed and where.
+:::step Total time before the sweep starts
+$100 + 50 = 150$ ns
+:::step Delay the signal by the same amount
+$150$ ns in the **Y channel**
+:::answer
+**Insert a 150 ns delay line in the vertical (y) channel.**
+```
+
+## Measuring with a CRO
+
+```formula
+- Peak-to-peak voltage $=$ (vertical divisions) × (V/div).
+- Period $T =$ (horizontal divisions for one cycle) × (time/div); $f = 1/T$.
+- Probe ×10: actual voltage = 10 × displayed (and 10 times the input impedance).
+```
+
+## X-Y mode and Lissajous figures
+
+With the time base switched off, signal 1 drives X and signal 2 drives Y. The picture is a **Lissajous figure**.
+
+```remember
+**Phase:** two sines of the **same frequency**:
+- in phase → a straight line at 45° (equal amplitudes and settings);
+- 180° → a line at 135°;
+- 90° with equal amplitudes → a **circle**; otherwise an ellipse.
+$$\sin\phi = \frac{y_{\text{intercept}}}{y_{\text{max}}}$$
+**Frequency ratio** (stationary pattern):
+$$\frac{f_y}{f_x} = \frac{\text{number of horizontal tangencies}}{\text{number of vertical tangencies}}$$
+If the frequencies are very close but not equal, the figure slowly rolls: line → ellipse → circle → ellipse … because the phase difference keeps drifting.
+```
+
+```example Lissajous frequency
+:::given
+Stationary pattern with 3 horizontal and 2 vertical tangencies; horizontal input 3 kHz.
+:::find
+Vertical input frequency.
+:::step $f_y = f_x\times\dfrac{3}{2}$
+$3\times1.5$
+:::answer
+**4.5 kHz.**
+```
+
+## Dual-trace CRO
+
+One electron beam shows two signals by switching between them:
+- **Alternate mode:** channel A on one complete sweep, channel B on the next. Good for **high** frequencies.
+- **Chopped mode:** the beam switches between A and B many times during each sweep. Good for **low** frequencies (alternate mode would flicker).
+
+```watchout
+On a **non-isolated** (earthed) oscilloscope, the probe ground clips of both channels are connected to earth. Clipping a ground lead to a non-earth point of the circuit short-circuits that part of the circuit.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me5-digital'), 1, 'Digital instruments', '## Digital voltmeter (DVM)
+
+A DVM converts the analog voltage into a number with an **analog-to-digital converter (ADC)** and displays it on digits.
+
+```remember
+Advantages over analog meters: no reading (parallax) error, high accuracy, very high input impedance (about 10 MΩ), automatic polarity and ranging, output can go to a computer.
+```
+
+## Number of digits and resolution
+
+```definition
+- A **full digit** can show 0 to 9.
+- A **half digit** is a leading digit that can show only **0 or 1**.
+- An **$n\frac12$-digit** display has $n$ full digits plus one half digit. A $3\frac12$-digit meter reads up to **1999**.
+- **Resolution** $= \dfrac{1}{10^n}$ (as a fraction of full-scale), $n$ = number of **full** digits.
+```
+
+```example Resolution of a 3½-digit DVM
+:::given
+$3\frac12$-digit DVM on its 1 V range.
+:::find
+Resolution and smallest step it can show.
+:::step Full digits
+$n = 3$
+:::step Resolution $= 1/10^3$
+$0.001$
+:::step On 1 V range: $1\times0.001$
+$0.001$ V = 1 mV
+:::answer
+**Resolution 0.001 (1 mV on the 1 V range).** It can show 0.000 to 1.999 V.
+```
+
+## Types of DVM (by ADC)
+
+| Type | How it works | Notes |
+|---|---|---|
+| **Ramp** | counts clock pulses while a ramp rises to the input | simple, noise sensitive |
+| **Dual-slope (integrating)** | integrates the input for a fixed time, then de-integrates with a reference; time ∝ average input | **accurate, rejects noise and hum**, slow |
+| **Successive approximation** | binary search with a DAC | fast, medium accuracy |
+| **Flash (parallel)** | $2^n - 1$ comparators at once | **fastest**, expensive |
+
+```remember
+- **Fastest ADC:** flash. **Slowest:** dual-slope / ramp (counting) types.
+- A dual-slope ADC reads the **average** of the input over its integration time. If the integration time is a whole number of mains cycles (20 ms at 50 Hz), 50 Hz noise averages to **zero** (normal-mode rejection).
+```
+
+```example Dual-slope ADC with ripple
+:::given
+3-digit, 2 V full-scale dual-slope ADC; integration time 300 ms; input $(1 + \sin314t)$ V.
+:::find
+ADC output.
+:::step Frequency of the sine
+$314/2\pi = 50$ Hz (period 20 ms)
+:::step Cycles in 300 ms
+$300/20 = 15$ whole cycles → sine averages to 0
+:::step Average input
+$1$ V
+:::answer
+**1.000.**
+```
+
+## Digital storage oscilloscope (DSO)
+
+A DSO samples the signal with an ADC and stores the samples in memory, then displays them. It can freeze single events and show what happened **before** the trigger.
+
+```formula
+$$\text{Samples per cycle} = \frac{\text{sampling rate}}{\text{signal frequency}}$$
+The ADC bit count sets the **vertical resolution** ($2^n$ levels), not the number of samples.
+```
+
+```example Samples per cycle
+:::given
+DSO with a 10-bit, $10^7$ samples/s ADC; input 100 kHz sine.
+:::find
+Samples per cycle.
+:::step $10^7/10^5$
+$100$
+:::answer
+**$10^2$ samples per cycle.**
+```
+
+## Digital frequency meter
+
+A gate is opened for a known time (e.g. 1 s) and the input pulses are counted: count = frequency. For low frequencies, **period measurement** (counting a fast clock during one input period) is more accurate.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -9849,6 +10167,515 @@ $125 - 100 = 25$ V
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-ct';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The primary mmf is least affected by the secondary terminal conditions in a', 'The primary mmf is least affected by the secondary terminal conditions in a
+', '**Idea:** A CT primary is in **series** with the line; its current is fixed by the line load, not by the CT secondary.
+
+**Steps:** So the primary mmf ($N_1I_1$) is set by the line → **current transformer**. In the others, secondary load changes the primary current.
+
+**Trap:** In a PT (like a power transformer) the primary current follows the secondary burden.
+
+**Also remember:** that is why a CT secondary must never be opened.
+
+**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The primary mmf is least affected by the secondary terminal conditions in a'), stem_md = 'The primary mmf is least affected by the secondary terminal conditions in a
+', solution_md = '**Idea:** A CT primary is in **series** with the line; its current is fixed by the line load, not by the CT secondary.
+
+**Steps:** So the primary mmf ($N_1I_1$) is set by the line → **current transformer**. In the others, secondary load changes the primary current.
+
+**Trap:** In a PT (like a power transformer) the primary current follows the secondary burden.
+
+**Also remember:** that is why a CT secondary must never be opened.
+
+**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'power transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'potential transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'current transformer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'distribution transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-ct';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT,...', 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT, the VA output of the CT is
+', '**Idea:** VA $= I_s^2Z$.
+
+**Steps:** Secondary current $= 20\times5 = 100$ A. VA $= 100^2\times0.01 = $ **100 VA**.
+
+**Trap:** Using 5 A gives 0.25 VA (the normal burden).
+
+**Also remember:** heavy fault currents can saturate the CT.
+', 'READY', 'NAT', 100, 100, 1, 'UNVERIFIED', 'gate-2019-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT,...'), stem_md = 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT, the VA output of the CT is
+', solution_md = '**Idea:** VA $= I_s^2Z$.
+
+**Steps:** Secondary current $= 20\times5 = 100$ A. VA $= 100^2\times0.01 = $ **100 VA**.
+
+**Trap:** Using 5 A gives 0.25 VA (the normal burden).
+
+**Also remember:** heavy fault currents can saturate the CT.
+', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-ct';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be', 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
+', '**Idea:** Line current = ammeter reading × CT ratio.
+
+**Steps:** $2.5\times\dfrac{100}{5} = $ **50 A**.
+
+**Trap:** Dividing by the ratio.
+
+**Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be'), stem_md = 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
+', solution_md = '**Idea:** Line current = ammeter reading × CT ratio.
+
+**Steps:** $2.5\times\dfrac{100}{5} = $ **50 A**.
+
+**Trap:** Dividing by the ratio.
+
+**Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-pt';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the...', 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the grid, Q) Open circuited secondary is not desirable, R) Primary current is the line current, S) Secondary burden affects the primary current.
+', '**Idea:** CT in series, PT in parallel.
+
+**Steps:** CT: primary current is the line current (R); open secondary is dangerous (Q). PT: primary across the grid (P); its primary current changes with burden (S). **X–Q, R; Y–P, S.**
+
+**Trap:** A PT secondary must not be **shorted**; a CT secondary must not be **opened**.
+
+**Also remember:** CT secondary rated 5 A or 1 A; PT secondary 110 V.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the...'), stem_md = 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the grid, Q) Open circuited secondary is not desirable, R) Primary current is the line current, S) Secondary burden affects the primary current.
+', solution_md = '**Idea:** CT in series, PT in parallel.
+
+**Steps:** CT: primary current is the line current (R); open secondary is dangerous (Q). PT: primary across the grid (P); its primary current changes with burden (S). **X–Q, R; Y–P, S.**
+
+**Trap:** A PT secondary must not be **shorted**; a CT secondary must not be **opened**.
+
+**Also remember:** CT secondary rated 5 A or 1 A; PT secondary 110 V.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'X matches with P and Q; Y matches with R and S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'X matches with P and R; Y matches with Q and S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'X matches with Q and R; Y matches with P and S', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'X matches with R and S; Y matches with P and Q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-pt');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In an oscilloscope screen, linear sweep is applied at the', 'In an oscilloscope screen, linear sweep is applied at the
+', '**Idea:** The time base moves the spot left to right at a constant speed.
+
+**Steps:** A **sawtooth** (linear ramp) on the **horizontal (X) plates** → $x \propto t$, so the screen shows $v(t)$ against time.
+
+**Trap:** The signal goes on the vertical plates.
+
+**Also remember:** the fast flyback of the sawtooth is blanked.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an oscilloscope screen, linear sweep is applied at the'), stem_md = 'In an oscilloscope screen, linear sweep is applied at the
+', solution_md = '**Idea:** The time base moves the spot left to right at a constant speed.
+
+**Steps:** A **sawtooth** (linear ramp) on the **horizontal (X) plates** → $x \propto t$, so the screen shows $v(t)$ against time.
+
+**Trap:** The signal goes on the vertical plates.
+
+**Also remember:** the fast flyback of the sawtooth is blanked.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'vertical axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'horizontal axis', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'origin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both horizontal and vertical axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz....', 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz. The frequency of the vertical input is
+', '**Idea:** $\dfrac{f_y}{f_x} = \dfrac{\text{horizontal tangencies}}{\text{vertical tangencies}}$.
+
+**Steps:** $f_y = 3\times\dfrac32 = $ **4.5 kHz**.
+
+**Trap:** Inverting the ratio gives 2 kHz.
+
+**Also remember:** a horizontal line touches the pattern at the peaks of the **vertical** signal, so more horizontal tangencies → higher $f_y$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz....'), stem_md = 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz. The frequency of the vertical input is
+', solution_md = '**Idea:** $\dfrac{f_y}{f_x} = \dfrac{\text{horizontal tangencies}}{\text{vertical tangencies}}$.
+
+**Steps:** $f_y = 3\times\dfrac32 = $ **4.5 kHz**.
+
+**Trap:** Inverting the ratio gives 2 kHz.
+
+**Also remember:** a horizontal line touches the pattern at the peaks of the **vertical** signal, so more horizontal tangencies → higher $f_y$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.5 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.5 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and...', 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and back to ellipse with its major axis changing orientation slowly and repeatedly. The following inference can be made from this.
+', '**Idea:** Two sines of equal frequency give a **fixed** ellipse whose shape depends on the phase difference.
+
+**Steps:** A shape that keeps changing means the phase difference keeps drifting → frequencies **very close but not equal** (sinusoidal, since it is an ellipse/circle).
+
+**Trap:** A constant phase difference gives a still figure.
+
+**Also remember:** the pattern cycles once per $1/|f_1 - f_2|$ seconds.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and...'), stem_md = 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and back to ellipse with its major axis changing orientation slowly and repeatedly. The following inference can be made from this.
+', solution_md = '**Idea:** Two sines of equal frequency give a **fixed** ellipse whose shape depends on the phase difference.
+
+**Steps:** A shape that keeps changing means the phase difference keeps drifting → frequencies **very close but not equal** (sinusoidal, since it is an ellipse/circle).
+
+**Trap:** A constant phase difference gives a still figure.
+
+**Also remember:** the pattern cycles once per $1/|f_1 - f_2|$ seconds.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The signals are not sinusoidal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The amplitudes of the signals are very close but not equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The signals are sinusoidal with their frequencies very close but not equal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'There is a constant but small phase difference between the signals', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2002-1-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.4'), ('AEPHE-2024', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage...', 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage scale, time scale and other settings are exactly the same for both the channels, what would be observed if the oscilloscope is operated in X-Y mode?
+', '**Idea:** In X-Y mode, $x = \sin\omega t$ and $y = \sin\omega t$.
+
+**Steps:** $y = x$ → a **straight line at 45°**.
+
+**Trap:** A circle needs 90° phase difference.
+
+**Also remember:** phase angle from an ellipse: $\sin\phi = \dfrac{y_0}{y_{max}}$ (intercept ÷ peak).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage...'), stem_md = 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage scale, time scale and other settings are exactly the same for both the channels, what would be observed if the oscilloscope is operated in X-Y mode?
+', solution_md = '**Idea:** In X-Y mode, $x = \sin\omega t$ and $y = \sin\omega t$.
+
+**Steps:** $y = x$ → a **straight line at 45°**.
+
+**Trap:** A circle needs 90° phase difference.
+
+**Also remember:** phase angle from an ellipse: $\sin\phi = \dfrac{y_0}{y_{max}}$ (intercept ÷ peak).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '42', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4', '42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A circle of unit radius', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'An ellipse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A parabola', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A straight line inclined at 45° with respect to the x-axis', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display...', 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display correctly, a delay line of
+', '**Idea:** The sweep starts only $100 + 50 = 150$ ns after the trigger event.
+
+**Steps:** Delay the **signal (y-channel)** by **150 ns** so its leading edge reaches the screen after the sweep has started.
+
+**Trap:** Delaying x makes it worse.
+
+**Also remember:** this delay line lets you see the edge that triggered the sweep.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display...'), stem_md = 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display correctly, a delay line of
+', solution_md = '**Idea:** The sweep starts only $100 + 50 = 150$ ns after the trigger event.
+
+**Steps:** Delay the **signal (y-channel)** by **150 ns** so its leading edge reaches the screen after the sweep has started.
+
+**Trap:** Delaying x makes it worse.
+
+**Also remember:** this delay line lets you see the edge that triggered the sweep.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '150 ns has to be inserted into the y-channel', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '150 ns has to be inserted into the x-channel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 ns has to be inserted into both x and y channels', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 ns has to be inserted into both x and y channels', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-digital';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the...', 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the number of samples taken per cycle of the input will be
+', '**Idea:** Samples per cycle = sampling rate ÷ signal frequency.
+
+**Steps:** $10^7/10^5 = $ **$10^2$**. (The 10 bits give vertical resolution, not samples.)
+
+**Trap:** Using $2^{10}$.
+
+**Also remember:** Nyquist needs more than 2 samples per cycle; DSOs use ~10 or more.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the...'), stem_md = 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the number of samples taken per cycle of the input will be
+', solution_md = '**Idea:** Samples per cycle = sampling rate ÷ signal frequency.
+
+**Steps:** $10^7/10^5 = $ **$10^2$**. (The 10 bits give vertical resolution, not samples.)
+
+**Trap:** Using $2^{10}$.
+
+**Also remember:** Nyquist needs more than 2 samples per cycle; DSOs use ~10 or more.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$10^7$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$10^4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10^3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$10^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-digital');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-digital';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a $3\frac12$-digit voltmeter, the largest number that can be read is', 'In a $3\frac12$-digit voltmeter, the largest number that can be read is
+', '**Idea:** "Half digit" = the leading digit can show only 0 or 1.
+
+**Steps:** Three full digits (0–9) plus a leading 1 → **1999**.
+
+**Trap:** 9999 is a 4-digit display.
+
+**Also remember:** resolution $= 1/10^n$ of the range, $n$ = number of full digits (0.001 on a 1 V range for $3\frac12$ digits).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a $3\frac12$-digit voltmeter, the largest number that can be read is'), stem_md = 'In a $3\frac12$-digit voltmeter, the largest number that can be read is
+', solution_md = '**Idea:** "Half digit" = the leading digit can show only 0 or 1.
+
+**Steps:** Three full digits (0–9) plus a leading 1 → **1999**.
+
+**Trap:** 9999 is a 4-digit display.
+
+**Also remember:** resolution $= 1/10^n$ of the range, $n$ = number of full digits (0.001 on a 1 V range for $3\frac12$ digits).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '9999', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0999', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1999', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5999', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-digital');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-digital';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be', 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be
+', '**Idea:** A dual-slope ADC measures the **average** over the integration time.
+
+**Steps:** 314 rad/s = 50 Hz; 300 ms = 15 full cycles → the sine averages to zero. Output **1.000**.
+
+**Trap:** Adding the peak (2) or rms of the sine.
+
+**Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be'), stem_md = 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be
+', solution_md = '**Idea:** A dual-slope ADC measures the **average** over the integration time.
+
+**Steps:** 314 rad/s = 50 Hz; 300 ms = 15 full cycles → the sine averages to zero. Output **1.000**.
+
+**Trap:** Adding the peak (2) or rms of the sine.
+
+**Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.000', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.999', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.414', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-digital');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 124, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1994-2025, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq');

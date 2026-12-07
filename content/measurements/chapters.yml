@@ -50,12 +50,20 @@ chapters:
                     three-voltmeter-method-238, energy-meter-constant-rev-kwh-3]
 
   - slug: instrument-transformers
+    dir: 04-instrument-transformers
+    topics:
+      - {slug: me4-ct, name: "Current transformer", note: 01-current-transformer.md}
+      - {slug: me4-pt, name: "Potential transformer", note: 02-potential-transformer.md}
     name: Instrument transformers
     sort: 4
     description: Current and potential transformers, ratio and phase angle errors, burden, why a CT secondary must never be opened.
     legacy_topics: [instrument-transformers-ct-pt-271, instrument-transformers-ct-burden-319]
 
   - slug: cro-digital
+    dir: 05-cro-digital
+    topics:
+      - {slug: me5-cro, name: "Cathode ray oscilloscope", note: 01-cro.md}
+      - {slug: me5-digital, name: "Digital instruments", note: 02-digital-instruments.md}
     name: CRO and digital instruments
     sort: 5
     description: Cathode ray oscilloscope, time base and triggering, Lissajous figures, probes; digital voltmeters, resolution and counts, frequency and period counters.

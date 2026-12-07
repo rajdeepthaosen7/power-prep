@@ -1,0 +1,131 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2015-s1-33
+  topic: me4-ct
+  sources:
+  - code: GATE-2015
+    q: S1-Q33
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The primary mmf is least affected by the secondary terminal conditions in a
+  options:
+  - label: A
+    md: power transformer
+  - label: B
+    md: potential transformer
+  - label: C
+    md: current transformer
+    correct: true
+  - label: D
+    md: distribution transformer
+  solution: |
+    **Idea:** A CT primary is in **series** with the line; its current is fixed by the line load, not by the CT secondary.
+
+    **Steps:** So the primary mmf ($N_1I_1$) is set by the line → **current transformer**. In the others, secondary load changes the primary current.
+
+    **Trap:** In a PT (like a power transformer) the primary current follows the secondary burden.
+
+    **Also remember:** that is why a CT secondary must never be opened.
+
+    **Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
+- key: gate-2019-23
+  topic: me4-ct
+  sources:
+  - code: GATE-2019
+    q: '23'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT, the VA output of the CT is
+  nat:
+    min: 100
+    max: 100
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '5'
+  - label: C
+    md: '20'
+  - label: D
+    md: '100'
+    correct: true
+  solution: |
+    **Idea:** VA $= I_s^2Z$.
+
+    **Steps:** Secondary current $= 20\times5 = 100$ A. VA $= 100^2\times0.01 = $ **100 VA**.
+
+    **Trap:** Using 5 A gives 0.25 VA (the normal burden).
+
+    **Also remember:** heavy fault currents can saturate the CT.
+- key: uto-2025-54
+  topic: me4-ct
+  sources:
+  - code: UTO-2025
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
+  options:
+  - label: A
+    md: 25 A
+  - label: B
+    md: 50 A
+    correct: true
+  - label: C
+    md: 100 A
+  - label: D
+    md: 200 A
+  solution: |
+    **Idea:** Line current = ammeter reading × CT ratio.
+
+    **Steps:** $2.5\times\dfrac{100}{5} = $ **50 A**.
+
+    **Trap:** Dividing by the ratio.
+
+    **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+- key: gate-2024-23
+  topic: me4-pt
+  sources:
+  - code: GATE-2024
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the grid, Q) Open circuited secondary is not desirable, R) Primary current is the line current, S) Secondary burden affects the primary current.
+  options:
+  - label: A
+    md: X matches with P and Q; Y matches with R and S
+  - label: B
+    md: X matches with P and R; Y matches with Q and S
+  - label: C
+    md: X matches with Q and R; Y matches with P and S
+    correct: true
+  - label: D
+    md: X matches with R and S; Y matches with P and Q
+  solution: |
+    **Idea:** CT in series, PT in parallel.
+
+    **Steps:** CT: primary current is the line current (R); open secondary is dangerous (Q). PT: primary across the grid (P); its primary current changes with burden (S). **X–Q, R; Y–P, S.**
+
+    **Trap:** A PT secondary must not be **shorted**; a CT secondary must not be **opened**.
+
+    **Also remember:** CT secondary rated 5 A or 1 A; PT secondary 110 V.
