@@ -37,9 +37,10 @@ def main():
                 it = items[k]
                 assert it["type"] == "MCQ" or it.get("options") or it.get("mcq_options"), f"{k} has no MCQ form"
             minutes = max(1, math.ceil(sum(PACE["APSC"][question_kind(items[k])] for k in keys) - 1e-9))
+            mc, mw = r.get("marks", [1.5, 0.375])   # Paper I marking by default; Paper II rounds use [1, 0.25]
             out.append(
                 f"INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) "
-                f"VALUES ({q(m['code'])}, {q(m['title'])}, 'MOCK', {minutes}, 1.5, 0.375, 'PUBLISHED', NULL, NULL, 'MIX', {q(m.get('description'))}, "
+                f"VALUES ({q(m['code'])}, {q(m['title'])}, 'MOCK', {minutes}, {mc}, {mw}, 'PUBLISHED', NULL, NULL, 'MIX', {q(m.get('description'))}, "
                 f"{r['round'] * 100 + n}) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, "
                 f"marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = NULL, chapter_id = NULL, "
                 f"variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();")

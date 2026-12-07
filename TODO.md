@@ -2,6 +2,12 @@
 
 Open items the owner has asked to keep. Newest first. Tick when done.
 
+- [ ] **Crash course: revision mocks for 31 Dec - 2 Jan** (added 7 Dec 2026): full APSC-style Paper I papers (100 Q, 2 h)
+  mixing all five crash rounds plus the basics chapters (generation, cables, magnetic basics, digital basics...).
+- [ ] **Crash course: skipped figure questions** (added 7 Dec 2026): about 60-70 GATE 1-mark questions across Rounds 1-5 were
+  skipped because they need a circuit diagram or plot (lists in content/crash/README.md). Crop or redraw the figures and add them.
+- [ ] **Paper II (GS) crash course** (started 7 Dec 2026, owner's focus now): new subject `general-studies`; EI, English,
+  aptitude, static GK (Assam first), current affairs 2026; 2023 GS PYQs + our questions; full 100-Q Paper II mocks.
 - [ ] **GATE PYQ plan** (added 27 Nov 2026): practise every GATE EE paper 1992-2026 (prepare and test mode, retest list).
   Plan and progress: `docs/pyq-plan.md`. Next: phase 1 (backend), then a UI mockup for the owner.
 - [ ] **Dump GATE EC papers** (added 27 Nov 2026, optional): second source after GATE EE (10 APSC 2023 questions, GATE EC 2002-2017,

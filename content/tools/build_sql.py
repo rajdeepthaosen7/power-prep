@@ -54,7 +54,10 @@ def source_meta(code):
              "AEGCL": f"APSC AEGCL Assistant Manager (Electrical) {year}", "UTO": f"APSC Urban Tech Officer (Electrical) {year}",
              "FOREST": f"APSC Forest Ranger (Electrical) {year}", "JEPHE": f"APSC Junior Engineer PHE (Electrical) {year}",
              "AEPHE": f"APSC Assistant Engineer PHE (Electrical) {year}", "EIPED": f"APSC Electrical Inspector, PED {year}",
-             "JMAPGCL": f"APSC APGCL Junior Manager (Electrical) {year}", "JMAEGCL": f"APSC AEGCL Junior Manager (Electrical) {year}"}.get(exam)
+             "JMAPGCL": f"APSC APGCL Junior Manager (Electrical) {year}", "JMAEGCL": f"APSC AEGCL Junior Manager (Electrical) {year}",
+             "APGCLGS": f"APSC APGCL Assistant Manager {year}, Paper II (General Studies)", "APDCLGS": f"APSC APDCL Assistant Manager {year}, Paper II (General Studies)",
+             "AEGCLGS": f"APSC AEGCL Assistant Manager {year}, Paper II (General Studies)", "APDCLHRGS": f"APSC APDCL Assistant Manager (HR) {year}, Paper II (General Studies)",
+             "EIPEDGS": f"APSC Electrical Inspector, PED {year}, General Studies part"}.get(exam)
     return kind, exam, year, title
 
 

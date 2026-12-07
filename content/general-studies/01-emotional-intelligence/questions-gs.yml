@@ -1,0 +1,1140 @@
+# Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-gs-2023-51
+  topic: gs-ei-brain
+  sources:
+  - code: APGCLGS-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In refining Cannon's work, which of the following are people's reaction to threat?
+  options:
+  - label: A
+    md: Fight, flight, fumble, fix
+  - label: B
+    md: Fight, flight, forget, fix
+  - label: C
+    md: Fight, flight, freeze, fawn
+    correct: true
+  - label: D
+    md: Fight, flight, freeze, fumble
+  solution: |
+    **Idea:** Walter Cannon's fight-or-flight was later widened to **fight, flight, freeze, fawn** (fawn = trying to please the threat).
+
+    **Also remember:** freeze = going still; fawn = appeasing.
+- key: apgcl-gs-2023-52
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Mixed models of emotional intelligence combine mental capacity with
+  options:
+  - label: A
+    md: intelligence quotient
+  - label: B
+    md: personality traits
+    correct: true
+  - label: C
+    md: intrinsic motivation
+  - label: D
+    md: learned behaviour
+  solution: |
+    **Idea:** Mixed models (Goleman, Bar-On) mix emotional **abilities** with **personality traits**.
+
+    **Also remember:** ability model = pure abilities (MSCEIT); trait model = self-perceived traits (Petrides).
+- key: apgcl-gs-2023-53
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following models of emotional intelligence is specifically designed for the workspace?
+  options:
+  - label: A
+    md: The Gregor model of EI
+  - label: B
+    md: The Jensen model of EI
+  - label: C
+    md: The Genos model of EI
+    correct: true
+  - label: D
+    md: The Graham model of EI
+  solution: |
+    **Idea:** The **Genos** model (Palmer and Stough) was built for the workplace.
+
+    **Also remember:** the other three names are made up.
+- key: apgcl-gs-2023-54
+  topic: gs-ei-brain
+  sources:
+  - code: APGCLGS-2023
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The emotional flavour of dry facts is retained by
+  options:
+  - label: A
+    md: thalamus
+  - label: B
+    md: hippocampus
+  - label: C
+    md: amygdala
+    correct: true
+  - label: D
+    md: hypothalamus
+  solution: |
+    **Idea:** Goleman: the hippocampus keeps the dry facts; the **amygdala** keeps their emotional flavour.
+
+    **Trap:** Hippocampus stores the facts themselves.
+
+    **Also remember:** amygdala hijack = emotion takes over before thinking.
+- key: apgcl-gs-2023-55
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Bar-On model comprises which of the following domains?
+  options:
+  - label: A
+    md: Self-awareness, assertiveness, independence, self-regard and self-actualization
+  - label: B
+    md: Stress tolerance, impulse control, optimism and happiness
+  - label: C
+    md: Stress management, intra-personal, inter-personal, adaptability and general mood
+    correct: true
+  - label: D
+    md: Intra-personal, stress tolerance, assertiveness, optimism and empathy
+  solution: |
+    **Idea:** Bar-On's EQ-i has five composite scales: **intrapersonal, interpersonal, stress management, adaptability, general mood**.
+
+    **Also remember:** options A, B, D list sub-scales mixed up.
+- key: apgcl-gs-2023-56
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The MSCEIT is a unique tool, because
+  options:
+  - label: A
+    md: it has no right or wrong answers
+  - label: B
+    md: it is not a self-report measure, yet it has no right or wrong answers
+  - label: C
+    md: it has right or wrong answers
+    correct: true
+  - label: D
+    md: it has no right or wrong answers but it is a self-report measure
+  solution: |
+    **Idea:** MSCEIT (Mayer–Salovey–Caruso) is an **ability (performance) test**: answers are scored as right or wrong, unlike self-report EI tools.
+
+    **Also remember:** MSCEIT measures the four branches: perceive, use, understand, manage.
+- key: apgcl-gs-2023-57
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The latest edition of DSM is
+  options:
+  - label: A
+    md: DSM-5-TR
+    correct: true
+  - label: B
+    md: DSM-5-NR
+  - label: C
+    md: DSM-5-XB
+  - label: D
+    md: DSM-5-BR
+  solution: |
+    **Idea:** **DSM-5-TR** (text revision), published by the American Psychiatric Association in 2022.
+
+    **Also remember:** WHO's classification is ICD-11.
+- key: apgcl-gs-2023-58
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A disorder is a medical condition that may or may not give rise to a disability depending on its severity. This statement is
+  options:
+  - label: A
+    md: 'false'
+  - label: B
+    md: 'true'
+    correct: true
+  - label: C
+    md: partially true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** A disorder becomes a disability only when it limits daily functioning, which depends on severity → **true**.
+
+    **Also remember:** disorder = condition; disability = resulting limitation.
+- key: apgcl-gs-2023-59
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Identify which is not a personality disorder.
+  options:
+  - label: A
+    md: Dependent personality disorder
+  - label: B
+    md: Schizophrenic disorder
+    correct: true
+  - label: C
+    md: Avoidant personality disorder
+  - label: D
+    md: Histrionic personality disorder
+  solution: |
+    **Idea:** **Schizophrenia** is a psychotic disorder, not a personality disorder.
+
+    **Also remember:** schizoid and schizotypal ARE personality disorders (Cluster A).
+- key: apgcl-gs-2023-60
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The word 'spectrum' in autism spectrum disorder signifies
+  options:
+  - label: A
+    md: heterogeneity in the presentation and severity of symptoms
+    correct: true
+  - label: B
+    md: childhood related fixed symptoms
+  - label: C
+    md: uniform symptoms detected in early childhood
+  - label: D
+    md: homogeneity in the severity of the symptoms
+  solution: |
+    **Idea:** Symptoms and severity vary widely from person to person → **heterogeneity**.
+
+    **Also remember:** ASD is a neurodevelopmental disorder (DSM-5).
+- key: apgcl-gs-2023-61
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Emotional intelligence
+  options:
+  - label: A
+    md: is unifactorial
+  - label: B
+    md: is bi-factorial
+  - label: C
+    md: is multifactorial
+    correct: true
+  - label: D
+    md: has no factor
+  solution: |
+    **Idea:** EI is made of many abilities (perceiving, using, understanding, managing…) → **multifactorial**.
+
+    **Also remember:** Bar-On's model alone has five composites and fifteen sub-scales.
+- key: apgcl-gs-2023-62
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Emotional intelligence is the 'sine qua non' of leadership. This view was put forward by
+  options:
+  - label: A
+    md: David Caruso
+  - label: B
+    md: Daniel Goleman
+    correct: true
+  - label: C
+    md: Peter Salovey
+  - label: D
+    md: John Mayer
+  solution: |
+    **Idea:** **Goleman** (HBR, 'What Makes a Leader', 1998) called EI the sine qua non (essential condition) of leadership.
+
+    **Also remember:** Salovey and Mayer coined EI (1990); Caruso co-authored the MSCEIT.
+- key: apgcl-gs-2023-63
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Cluster C of the personality disorders is best described as
+  options:
+  - label: A
+    md: odd and eccentric
+  - label: B
+    md: dramatic and emotional
+  - label: C
+    md: anxious and fearful
+    correct: true
+  - label: D
+    md: erratic and volatile
+  solution: |
+    **Idea:** Cluster C (avoidant, dependent, obsessive-compulsive) = **anxious and fearful**.
+
+    **Also remember:** A = odd/eccentric; B = dramatic/emotional/erratic.
+- key: apgcl-gs-2023-64
+  topic: gs-ei-intelligence
+  sources:
+  - code: APGCLGS-2023
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    According to Gardner's influential book, Frames of Mind, the kind of intelligence that will be displayed by Mallika Sarabhai is
+  options:
+  - label: A
+    md: fluid
+  - label: B
+    md: kinesthetic
+    correct: true
+  - label: C
+    md: crystal
+  - label: D
+    md: spacial
+  solution: |
+    **Idea:** Mallika Sarabhai is a classical **dancer** → bodily-**kinesthetic** intelligence.
+
+    **Also remember:** fluid/crystallised are Cattell's terms, not Gardner's.
+- key: apgcl-gs-2023-65
+  topic: gs-ei-intelligence
+  sources:
+  - code: APGCLGS-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Hot intelligence processes information pertaining to
+  options:
+  - label: A
+    md: verbal-propositional intelligence
+  - label: B
+    md: visual-spatial intelligence
+  - label: C
+    md: emotional well-being
+    correct: true
+  - label: D
+    md: math intelligence
+  solution: |
+    **Idea:** Hot intelligences (Mayer) deal with information of personal and **emotional** significance.
+
+    **Also remember:** verbal, spatial and maths are 'cool' intelligences.
+- key: apgcl-gs-2023-66
+  topic: gs-ei-intelligence
+  sources:
+  - code: APGCLGS-2023
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Big Five personality traits are
+  options:
+  - label: A
+    md: aggression, extraversion, agreeableness, openness, neuroticism
+  - label: B
+    md: conscientiousness, openness, aggression, neuroticism, humility
+  - label: C
+    md: extraversion, openness, neuroticism, agreeableness, conscientiousness
+    correct: true
+  - label: D
+    md: conscientiousness, humility, openness, passive aggression, neuroticism
+  solution: |
+    **Idea:** OCEAN: **O**penness, **C**onscientiousness, **E**xtraversion, **A**greeableness, **N**euroticism.
+
+    **Also remember:** aggression and humility are not Big Five traits (humility is in the HEXACO model).
+- key: apgcl-gs-2023-67
+  topic: gs-ei-models
+  sources:
+  - code: APGCLGS-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The mixed model of emotional intelligence comprises of two models. They are
+  options:
+  - label: A
+    md: Bar-On's model and Trait model
+  - label: B
+    md: Trait model and Goleman's performance model
+  - label: C
+    md: Bar-On's model and Goleman's performance model
+    correct: true
+  - label: D
+    md: All of the above are incorrect
+  solution: |
+    **Idea:** The two classic mixed models: **Bar-On's** and **Goleman's** performance model.
+
+    **Also remember:** the trait model (Petrides) is a separate type.
+- key: apgcl-gs-2023-68
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Autism spectrum disorder and intellectual disability are the terms used interchangeably by a psychologist. This statement is
+  options:
+  - label: A
+    md: correct
+  - label: B
+    md: incorrect
+    correct: true
+  - label: C
+    md: partially correct
+  - label: D
+    md: dependent on the context of use
+  solution: |
+    **Idea:** They are **different** neurodevelopmental conditions (they can occur together, but are not the same).
+
+    **Also remember:** ID = low intellectual and adaptive functioning; ASD = social-communication difficulty + repetitive behaviour.
+- key: apgcl-gs-2023-70
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Multiple personality disorder is now known as
+  options:
+  - label: A
+    md: dissociative identity disorder
+    correct: true
+  - label: B
+    md: dissociative personality disorder
+  - label: C
+    md: multiple identity disorder
+  - label: D
+    md: dissociative fugue
+  solution: |
+    **Idea:** Renamed **dissociative identity disorder (DID)** in DSM-IV (1994).
+
+    **Also remember:** dissociative fugue = sudden travel with memory loss (now part of dissociative amnesia).
+- key: apgcl-gs-2023-71
+  topic: gs-ei-intelligence
+  sources:
+  - code: APGCLGS-2023
+    q: '71'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A standardized test may be reliable but may not be valid. This statement is
+  options:
+  - label: A
+    md: correct
+    correct: true
+  - label: B
+    md: incorrect
+  - label: C
+    md: partially correct
+  - label: D
+    md: dependent on the variable
+  solution: |
+    **Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
+
+    **Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
+- key: apgcl-gs-2023-72
+  topic: gs-ei-work
+  sources:
+  - code: APGCLGS-2023
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as
+  options:
+  - label: A
+    md: hard skills
+  - label: B
+    md: soft skills
+    correct: true
+  - label: C
+    md: both hard and soft skills
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** People skills (communication, teamwork) = **soft skills**.
+
+    **Also remember:** hard skills = technical, teachable skills.
+- key: apgcl-gs-2023-75
+  topic: gs-ei-disorders
+  sources:
+  - code: APGCLGS-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of
+  options:
+  - label: A
+    md: obsessive compulsive disorder
+  - label: B
+    md: autism spectrum disorder
+    correct: true
+  - label: C
+    md: associative disorder
+  - label: D
+    md: Broca's aphasia
+  solution: |
+    **Idea:** Classic restricted, repetitive behaviours of **autism spectrum disorder**.
+
+    **Also remember:** echolalia = repeating others' words.
+- key: aegcl-gs-2023-26
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an emotional upheaval, the 'homeostasis' is disturbed. The word 'homeostasis' implies
+  options:
+  - label: A
+    md: ability to think
+  - label: B
+    md: internal body environment
+    correct: true
+  - label: C
+    md: reaction capacity
+  - label: D
+    md: external appearance
+  solution: |
+    **Idea:** Homeostasis = the steady **internal environment** of the body (temperature, heart rate…).
+
+    **Also remember:** strong emotion upsets it (stress response).
+- key: aegcl-gs-2023-27
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    According to Paul D. MacLean's Triune brain model, the limbic system is considered as the emotional brain. It consists of
+  options:
+  - label: A
+    md: amygdala and pineal gland
+  - label: B
+    md: hippocampus and pituitary gland
+  - label: C
+    md: amygdala and hippocampus
+    correct: true
+  - label: D
+    md: pineal gland and pituitary gland
+  solution: |
+    **Idea:** The limbic system's key parts: **amygdala and hippocampus**.
+
+    **Also remember:** Triune brain = reptilian + limbic + neocortex.
+- key: aegcl-gs-2023-30
+  topic: gs-ei-work
+  sources:
+  - code: AEGCLGS-2023
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The most powerful form of non-defensive listening is
+  options:
+  - label: A
+    md: empathy
+    correct: true
+  - label: B
+    md: appreciation
+  - label: C
+    md: encouragement
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** Listening to understand the other's feelings from their side = **empathy**.
+
+    **Also remember:** empathy = feeling with; sympathy = feeling for.
+- key: aegcl-gs-2023-31
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes
+  options:
+  - label: A
+    md: emotion
+  - label: B
+    md: feeling
+  - label: C
+    md: mood
+    correct: true
+  - label: D
+    md: affect
+  solution: |
+    **Idea:** Low intensity + long lasting + no clear cause → **mood**.
+
+    **Also remember:** emotion = short, strong, clear cause.
+- key: aegcl-gs-2023-32
+  topic: gs-ei-models
+  sources:
+  - code: AEGCLGS-2023
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the
+  options:
+  - label: A
+    md: trait model
+  - label: B
+    md: ability model
+    correct: true
+  - label: C
+    md: Both (A) and (B)
+  - label: D
+    md: Neither (A) nor (B)
+  solution: |
+    **Idea:** Performance tests with right/wrong answers (MSCEIT) belong to the **ability model**.
+
+    **Also remember:** trait model uses self-report.
+- key: aegcl-gs-2023-33
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The term 'quotient' in emotional quotient (EQ) refers to
+  options:
+  - label: A
+    md: a trait
+  - label: B
+    md: an ability
+  - label: C
+    md: an amount
+    correct: true
+  - label: D
+    md: a feeling
+  solution: |
+    **Idea:** A quotient is a **measured amount** (a score).
+
+    **Also remember:** IQ was originally mental age ÷ age × 100.
+- key: aegcl-gs-2023-34
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he saw the loss differently. This is an example of
+  options:
+  - label: A
+    md: cognitive dissonance
+  - label: B
+    md: cognitive confluence
+  - label: C
+    md: cognitive pacification
+  - label: D
+    md: cognitive reframing
+    correct: true
+  solution: |
+    **Idea:** Seeing the same event from a new angle = **cognitive reframing**.
+
+    **Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
+- key: aegcl-gs-2023-35
+  topic: gs-ei-models
+  sources:
+  - code: AEGCLGS-2023
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.
+  options:
+  - label: A
+    md: Positive influence, authenticity and self-management
+    correct: true
+  - label: B
+    md: Empathy, optimism and resilience
+  - label: C
+    md: Self-awareness, time management and hope
+  - label: D
+    md: Effective listening, open mindedness and wisdom
+  solution: |
+    **Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
+
+    **Also remember:** Genos = the workplace EI model.
+- key: aegcl-gs-2023-36
+  topic: gs-ei-intelligence
+  sources:
+  - code: AEGCLGS-2023
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques." The above statement is
+  options:
+  - label: A
+    md: correct
+  - label: B
+    md: incorrect
+    correct: true
+  - label: C
+    md: partially correct
+  - label: D
+    md: Depends on the assessor
+  solution: |
+    **Idea:** EI is measured by **self-report, ability tests (MSCEIT) or 360° ratings**, not projective tests → **incorrect**.
+
+    **Also remember:** projective tests: Rorschach, TAT.
+- key: aegcl-gs-2023-37
+  topic: gs-ei-disorders
+  sources:
+  - code: AEGCLGS-2023
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by
+  options:
+  - label: A
+    md: American Psychological Association
+  - label: B
+    md: American Psychiatric Association
+    correct: true
+  - label: C
+    md: World Health Organisation
+  - label: D
+    md: Rehabilitation Council of India
+  solution: |
+    **Idea:** DSM is published by the **American Psychiatric Association**.
+
+    **Trap:** The American Psychological Association (APA too!) publishes the APA style guide, not the DSM.
+
+    **Also remember:** WHO publishes the ICD.
+- key: aegcl-gs-2023-38
+  topic: gs-ei-disorders
+  sources:
+  - code: AEGCLGS-2023
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears rejection and has engaged in dangerous, risky and potentially self-damaging activities. These symptoms along with chronic emptiness have been present for over 1 year. These symptoms match
+  options:
+  - label: A
+    md: dependent personality disorder
+  - label: B
+    md: avoidant personality disorder
+  - label: C
+    md: borderline personality disorder
+    correct: true
+  - label: D
+    md: histrionic personality disorder
+  solution: |
+    **Idea:** Unstable mood, fear of rejection, risky self-damaging acts, chronic emptiness → **borderline** (Cluster B).
+
+    **Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
+- key: aegcl-gs-2023-39
+  topic: gs-ei-models
+  sources:
+  - code: AEGCLGS-2023
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Bradberry and Greaves (2009) consider emotional intelligence and intelligence as compositions of a complete whole individual. Which among the following is the third missing piece?
+  options:
+  - label: A
+    md: Personality
+    correct: true
+  - label: B
+    md: Emotion
+  - label: C
+    md: Motivation
+  - label: D
+    md: Problem solving
+  solution: |
+    **Idea:** *Emotional Intelligence 2.0*: a whole person = **IQ + EQ + personality**.
+
+    **Also remember:** IQ and personality are fairly fixed; EQ can be developed.
+- key: aegcl-gs-2023-40
+  topic: gs-ei-work
+  sources:
+  - code: AEGCLGS-2023
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is
+  options:
+  - label: A
+    md: 'true'
+    correct: true
+  - label: B
+    md: 'false'
+  - label: C
+    md: partially true
+  - label: D
+    md: unrelated
+  solution: |
+    **Idea:** This is Goleman's own line about social skill → **true**.
+
+    **Also remember:** social skill = managing emotions in relationships.
+- key: aegcl-gs-2023-41
+  topic: gs-ei-models
+  sources:
+  - code: AEGCLGS-2023
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced." This idea was put forward by
+  options:
+  - label: A
+    md: Ivan P. Pavlov
+  - label: B
+    md: James and Lange
+  - label: C
+    md: Glossop and Mitchell
+  - label: D
+    md: Reuven Bar-On
+    correct: true
+  solution: |
+    **Idea:** Of the options, only **Reuven Bar-On** is an EI theorist; he stressed that EQ can be developed.
+
+    **Also remember:** Pavlov = classical conditioning; James–Lange = a theory of emotion.
+- key: aegcl-gs-2023-42
+  topic: gs-ei-disorders
+  sources:
+  - code: AEGCLGS-2023
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as
+  options:
+  - label: A
+    md: neuro-anatomical disorder
+  - label: B
+    md: neuro-developmental disorder
+    correct: true
+  - label: C
+    md: neuro-social disorder
+  - label: D
+    md: neuro-motor disorder
+  solution: |
+    **Idea:** They begin in the developmental period → **neurodevelopmental disorders**.
+
+    **Also remember:** learning and communication disorders are in the same group.
+- key: aegcl-gs-2023-43
+  topic: gs-ei-work
+  sources:
+  - code: AEGCLGS-2023
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Most assessments of emotional intelligence use 360 degree ratings. A 360 degree rating implies
+  options:
+  - label: A
+    md: a rating tool used every day of the year
+  - label: B
+    md: a rating tool with 360 components
+  - label: C
+    md: a rating tool with arithmetic progression to assess behaviour
+  - label: D
+    md: a rating tool with feedback from all staff members around the person in the organisation
+    correct: true
+  solution: |
+    **Idea:** Feedback from everyone around the person — boss, peers, juniors → **360°**.
+
+    **Also remember:** used in mixed-model EI tools (Goleman's ESCI).
+- key: aegcl-gs-2023-44
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The emotional mind is childlike; it thinks everything in black and white with no shades of grey. This kind of thinking is also called
+  options:
+  - label: A
+    md: sectional thinking
+  - label: B
+    md: compartmental thinking
+  - label: C
+    md: biased thinking
+  - label: D
+    md: categorical thinking
+    correct: true
+  solution: |
+    **Idea:** Goleman calls it **categorical thinking**.
+
+    **Also remember:** the rational mind sees shades of grey.
+- key: aegcl-gs-2023-46
+  topic: gs-ei-brain
+  sources:
+  - code: AEGCLGS-2023
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Resilience is the ability to overcome a difficult situation and bounce back to life again. It is sometimes assessed through
+  options:
+  - label: A
+    md: vulnerability quotient
+  - label: B
+    md: adversity quotient
+    correct: true
+  - label: C
+    md: emotional quotient
+  - label: D
+    md: intelligence quotient
+  solution: |
+    **Idea:** **Adversity quotient (AQ)** (Paul Stoltz) measures how well a person handles adversity.
+
+    **Also remember:** EQ = emotions; IQ = reasoning.
+- key: aegcl-gs-2023-48
+  topic: gs-ei-work
+  sources:
+  - code: AEGCLGS-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include
+  options:
+  - label: A
+    md: narcissism, psychopathy and Machiavellianism
+    correct: true
+  - label: B
+    md: mistrust, masochism and depression
+  - label: C
+    md: gaslighting, manipulation and aggression
+  - label: D
+    md: pathological lying, secretive and apathy
+  solution: |
+    **Idea:** Dark Triad = **narcissism, Machiavellianism, psychopathy**.
+
+    **Also remember:** adding sadism gives the 'Dark Tetrad'.
+- key: aegcl-gs-2023-49
+  topic: gs-ei-models
+  sources:
+  - code: AEGCLGS-2023
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Cooper and Sawaf put forth the four cornerstones of emotional intelligence at the executive level. It comprises of
+  options:
+  - label: A
+    md: emotional literacy, emotional fitness, emotional depth and emotional alchemy
+    correct: true
+  - label: B
+    md: emotional fitness, emotional depth, emotional alchemy and emotional hardiness
+  - label: C
+    md: emotional depth, emotional alchemy, emotional hardiness and emotional flexibility
+  - label: D
+    md: emotional alchemy, emotional hardiness, emotional fitness and emotional depth
+  solution: |
+    **Idea:** *Executive EQ* (1997): **literacy, fitness, depth, alchemy**.
+
+    **Also remember:** 'hardiness' and 'flexibility' are not cornerstones.

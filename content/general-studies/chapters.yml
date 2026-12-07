@@ -1,0 +1,17 @@
+# Paper II: General Studies & General English (subject slug: general-studies) - crash-course plan (Dec 2026).
+# Syllabus: APSC No.25PSC/CON/Exam-13/2026-2027 (100 MCQ, 2 h). APGCL 2023 split: English 25, Aptitude 25, EI 25, GK 25.
+# PYQs: APSC AM Paper II (GS) 2023 papers of APGCL, APDCL, AEGCL, APDCL-HR (source codes APGCLGS-2023 etc.).
+
+subject: general-studies
+chapters:
+  - slug: emotional-intelligence
+    name: Emotional intelligence and psychology
+    sort: 1
+    description: Emotion, mood and the emotional brain; EI models (ability, trait, mixed, Bar-On, Goleman, Genos); EI at work; intelligence and personality; DSM and disorders.
+    dir: 01-emotional-intelligence
+    topics:
+      - {slug: gs-ei-brain, name: "Emotions and the emotional brain", note: 01-emotions-brain.md}
+      - {slug: gs-ei-models, name: "Models of emotional intelligence", note: 02-ei-models.md}
+      - {slug: gs-ei-work, name: "EI at work and in relationships", note: 03-ei-at-work.md}
+      - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 04-intelligence-personality.md}
+      - {slug: gs-ei-disorders, name: "DSM and psychological disorders", note: 05-disorders.md}

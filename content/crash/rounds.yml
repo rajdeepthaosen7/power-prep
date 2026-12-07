@@ -635,3 +635,54 @@
     - gate-2018-22
     - gate-2019-21
     - gate-2026-18
+# Paper II (General Studies) crash course: round 50 (shown first on the Crash page, codes crash-gs-*). Marking +1 / -0.25.
+- round: 50
+  name: Paper II
+  marks: [1, 0.25]
+  mocks:
+  - code: crash-gs-ei
+    title: 'Paper II: Emotional intelligence (APSC 2023 PYQs)'
+    description: All 2023 APGCL and AEGCL Paper II questions on emotional intelligence and psychology, each with a short explanation.
+    questions:
+    - apgcl-gs-2023-51
+    - apgcl-gs-2023-52
+    - apgcl-gs-2023-53
+    - apgcl-gs-2023-54
+    - apgcl-gs-2023-55
+    - apgcl-gs-2023-56
+    - apgcl-gs-2023-57
+    - apgcl-gs-2023-58
+    - apgcl-gs-2023-59
+    - apgcl-gs-2023-60
+    - apgcl-gs-2023-61
+    - apgcl-gs-2023-62
+    - apgcl-gs-2023-63
+    - apgcl-gs-2023-64
+    - apgcl-gs-2023-65
+    - apgcl-gs-2023-66
+    - apgcl-gs-2023-67
+    - apgcl-gs-2023-68
+    - apgcl-gs-2023-70
+    - apgcl-gs-2023-71
+    - apgcl-gs-2023-72
+    - apgcl-gs-2023-75
+    - aegcl-gs-2023-26
+    - aegcl-gs-2023-27
+    - aegcl-gs-2023-30
+    - aegcl-gs-2023-31
+    - aegcl-gs-2023-32
+    - aegcl-gs-2023-33
+    - aegcl-gs-2023-34
+    - aegcl-gs-2023-35
+    - aegcl-gs-2023-36
+    - aegcl-gs-2023-37
+    - aegcl-gs-2023-38
+    - aegcl-gs-2023-39
+    - aegcl-gs-2023-40
+    - aegcl-gs-2023-41
+    - aegcl-gs-2023-42
+    - aegcl-gs-2023-43
+    - aegcl-gs-2023-44
+    - aegcl-gs-2023-46
+    - aegcl-gs-2023-48
+    - aegcl-gs-2023-49
