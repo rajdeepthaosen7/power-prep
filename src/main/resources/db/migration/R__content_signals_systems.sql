@@ -59,7 +59,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'Average and RMS values of waveforms', 'sg1-average-rms', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'Properties of systems', 'sg1-system-properties', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'Chapter 1 at a glance', 'sg1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Impulse and step response', 'sg2-impulse-step', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Convolution', 'sg2-convolution', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Causality and stability', 'sg2-causality-stability', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'Periodic signals and harmonics', 'sg3-periodicity', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'The Fourier series', 'sg3-series', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'Symmetry: which terms appear', 'sg3-symmetry', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -1470,6 +1473,235 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - A signal cannot be both an energy and a power signal.
 - One counter-example is enough to show "non-linear", "time-varying", "non-causal" or "unstable".
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step'), 1, 'Impulse and step response', '## What is an LTI system?
+
+```definition
+- **Linear:** obeys superposition — if $x_1 \to y_1$ and $x_2 \to y_2$, then $ax_1 + bx_2 \to ay_1 + by_2$.
+- **Time-invariant:** a delayed input gives an equally delayed output — if $x(t) \to y(t)$, then $x(t - t_0) \to y(t - t_0)$.
+A system that is both is an **LTI system**. It is completely described by one signal: its **impulse response** $h(t)$ (or $h[n]$).
+```
+
+## Impulse response
+
+```definition
+**Impulse response** $h(t)$: the output when the input is the unit impulse $\delta(t)$ and the system starts at rest (zero initial conditions).
+```
+
+Why is it enough? Any input can be written as a sum of shifted, scaled impulses. By linearity and time invariance, the output is the same sum of shifted, scaled impulse responses. That sum is the **convolution** (topic 2).
+
+```formula
+Discrete time: $$y[n] = \sum_{k} h[k]\,x[n - k]$$
+So if $h[0] = h[1] = h[2] = 1$ (zero elsewhere): $y[n] = x[n] + x[n - 1] + x[n - 2]$ (a moving sum).
+```
+
+## Step response
+
+```formula
+Step response $s(t)$ = output for input $u(t)$:
+$$s(t) = \int_{-\infty}^{t}h(\tau)\,d\tau, \qquad h(t) = \frac{ds(t)}{dt}$$
+Discrete time: $s[n] = \sum_{k=-\infty}^{n}h[k]$, $h[n] = s[n] - s[n - 1]$.
+```
+
+```example Step response from impulses
+:::given
+$h(t) = \delta(t - 1) + \delta(t - 3)$.
+:::find
+Step response at $t = 2$.
+:::step Integrate $h$: each impulse becomes a step
+$s(t) = u(t - 1) + u(t - 3)$
+:::step At $t = 2$
+$1 + 0 = 1$
+:::answer
+**$s(2) = 1$.**
+```
+
+## Impulse response from a differential equation
+
+Take the Laplace transform with zero initial conditions and put $X(s) = 1$.
+
+```example First-order system
+:::given
+$\dfrac{dy}{dt} + y = \delta(t)$, zero initial condition.
+:::find
+$y(t)$.
+:::step Laplace transform
+$sY + Y = 1$
+:::step Solve
+$Y = \dfrac{1}{s + 1}$
+:::step Inverse transform
+$y(t) = e^{-t}u(t)$
+:::answer
+**$e^{-t}u(t)$** — this is the impulse response of $H(s) = \dfrac{1}{s+1}$.
+```
+
+## Eigenfunctions: exponentials pass through unchanged
+
+```definition
+A signal is an **eigenfunction** of a system if the output is the **same signal times a constant**: $x(t) \to kx(t)$. The constant $k$ is the eigenvalue.
+For every LTI system, $e^{st}$ (with complex $s$) is an eigenfunction:
+$$e^{st} \to H(s)\,e^{st}$$
+```
+
+```remember
+- An LTI system **never creates new frequencies**. A sinusoid in gives a sinusoid of the **same frequency** out; only amplitude and phase change.
+- $e^{-\alpha t}\sin\omega t$ (a complex exponential pair) comes out as $Ke^{-\alpha t}\sin(\omega t + \phi)$ — same $\alpha$, same $\omega$.
+- $\sin\omega t \to |H(j\omega)|\sin(\omega t + \angle H(j\omega))$ in steady state.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution'), 1, 'Convolution', '## The convolution integral
+
+```formula
+$$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty}x(\tau)\,h(t - \tau)\,d\tau$$
+Discrete: $$y[n] = \sum_{k=-\infty}^{\infty}x[k]\,h[n - k]$$
+```
+
+**Graphical method ("flip and slide"):**
+1. Draw $x(\tau)$.
+2. Flip $h$ to get $h(-\tau)$, then shift it by $t$: $h(t - \tau)$.
+3. Multiply the two and find the area under the product. That area is $y(t)$.
+4. Repeat for every $t$ (slide).
+
+## Properties
+
+```remember
+- **Commutative:** $x * h = h * x$.
+- **Associative:** $(x * h_1) * h_2 = x * (h_1 * h_2)$ → **cascade** of systems: overall $h = h_1 * h_2$ (in $s$: $H_1H_2$).
+- **Distributive:** $x * (h_1 + h_2) = x * h_1 + x * h_2$ → **parallel** systems: $h = h_1 + h_2$.
+- **Impulse:** $x(t) * \delta(t - t_0) = x(t - t_0)$ (convolving with a delayed impulse just shifts).
+- **Width:** if $x$ lasts from $a_1$ to $b_1$ and $h$ from $a_2$ to $b_2$, then $y$ lasts from $a_1 + a_2$ to $b_1 + b_2$. Length (discrete): $N_1 + N_2 - 1$.
+- **Area:** area of $y$ = (area of $x$) × (area of $h$).
+- **Scaling:** if $z = x * y$, then $z(ct) = c\,[x(ct) * y(ct)]$ for $c > 0$.
+- $x(t) * x(-t)$ is the **autocorrelation** of $x$: always **even**.
+```
+
+## Using Laplace (the easy way)
+
+Convolution in time = multiplication in $s$:
+
+```formula
+$$x(t) * h(t) \ \leftrightarrow\ X(s)H(s)$$
+```
+
+```example Convolution of two exponentials
+:::given
+$x(t) = e^{-t}u(t)$, $y(t) = e^{-2t}u(t)$.
+:::find
+$z = x * y$.
+:::step Transform and multiply
+$\dfrac{1}{(s+1)(s+2)}$
+:::step Partial fractions
+$\dfrac{1}{s+1} - \dfrac{1}{s+2}$
+:::step Inverse transform
+$e^{-t} - e^{-2t}$, for $t > 0$
+:::answer
+**$z(t) = (e^{-t} - e^{-2t})u(t)$.**
+```
+
+```example Ramp impulse response with a delayed step
+:::given
+$h(t) = t\,u(t)$, input $u(t - 1)$.
+:::find
+Output.
+:::step Step response (input $u(t)$): $\int_0^t\tau\,d\tau$
+$\dfrac{t^2}{2}u(t)$
+:::step Input is delayed by 1, so delay the whole output
+$\dfrac{(t - 1)^2}{2}u(t - 1)$
+:::answer
+**$y(t) = \dfrac{(t-1)^2}{2}u(t - 1)$.**
+```
+
+```example Two rectangles in cascade
+:::given
+$g(t) = 1$ for $0 < t < 1$ (zero elsewhere). Two such blocks in cascade.
+:::find
+Peak of the overall impulse response.
+:::step Overall $h = g * g$: two equal rectangles give a triangle from 0 to 2
+peak at $t = 1$
+:::step Peak = full overlap area $= 1\times1$
+$1$
+:::answer
+**Peak = 1** (a triangle of base 2, height 1).
+```
+
+## Discrete convolution by hand
+
+```example Cascade of two discrete systems
+:::given
+$h_1[n] = \delta[n - 1] + \delta[n + 1]$, $h_2[n] = \delta[n] + \delta[n - 1]$.
+:::find
+Overall impulse response.
+:::step $\delta[n - 1] * (\delta[n] + \delta[n - 1])$ (shifts add)
+$\delta[n - 1] + \delta[n - 2]$
+:::step $\delta[n + 1] * (\delta[n] + \delta[n - 1])$
+$\delta[n + 1] + \delta[n]$
+:::answer
+**$h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]$.**
+```
+
+```watchout
+- Never **multiply** impulse responses for a cascade; multiply **transfer functions**.
+- $\delta[n]\cdot\delta[n - 1] = 0$ (product), but $\delta[n] * \delta[n - 1] = \delta[n - 1]$ (convolution).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability'), 1, 'Causality and stability', '## Causality
+
+```definition
+**Causal system:** the output at any time depends only on the **present and past** inputs, never on future inputs.
+For an LTI system: **causal ⇔ $h(t) = 0$ for $t < 0$** (or $h[n] = 0$ for $n < 0$).
+```
+
+```remember
+- $e^{-at}u(t)$, $e^{at}u(t)$, $e^{-a(t-T)}u(t)$: all zero for $t < 0$ → causal (the second is unstable, but still causal).
+- $1 + e^{-at}u(t)$: the "1" exists for $t < 0$ → **non-causal**.
+- $y[n] = x[n + 1]$ uses a future input → non-causal.
+- For a discrete LTI system, causal ⇔ its **step response** is 0 for $n < 0$ (because $h[n] = s[n] - s[n-1]$).
+```
+
+## BIBO stability
+
+```definition
+**BIBO stable:** every **b**ounded **i**nput gives a **b**ounded **o**utput.
+For an LTI system: **stable ⇔ the impulse response is absolutely integrable (summable)**:
+$$\int_{-\infty}^{\infty}|h(t)|\,dt < \infty, \qquad \sum_{n=-\infty}^{\infty}|h[n]| < \infty$$
+```
+
+```example Is it stable?
+:::given
+(a) $h(t) = e^{-2t}u(t)$; (b) $h(t) = u(t)$; (c) $h[n] = (0.5)^nu[n]$.
+:::find
+Stability of each.
+:::step (a) $\int_0^\infty e^{-2t}dt$
+$= 0.5$ (finite) → stable
+:::step (b) $\int_0^\infty1\,dt$
+$= \infty$ → unstable (an integrator)
+:::step (c) $\sum(0.5)^n$
+$= 2$ (finite) → stable
+:::answer
+**(a) stable, (b) unstable, (c) stable.**
+```
+
+## Poles and stability
+
+```remember
+| | Continuous time ($s$-plane) | Discrete time ($z$-plane) |
+|---|---|---|
+| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($|z| < 1$) |
+| Marginal | simple poles **on the $j\omega$ axis** | simple poles **on** the unit circle |
+| Zeros | can be **anywhere**; do not affect stability | anywhere |
+```
+
+```watchout
+- "All poles within $|s| = 1$" is **wrong** for continuous time; a pole at $s = -10$ is outside that circle but stable. The unit circle rule belongs to the $z$-plane.
+- Causal does **not** mean stable, and stable does not mean causal.
+- An **FIR** system (finite-length $h[n]$ with finite values) is **always stable**.
+- $0 < |h[n]| < 1$ for all $n$ does **not** guarantee stability ($h[n] = 0.9$ for all $n \ge 0$ sums to infinity).
+```
+
+## Memory and invertibility (quick)
+
+- **Memoryless:** output depends only on the present input ($h(t) = k\delta(t)$).
+- **Invertible:** a second system can recover the input ($h * h_{inv} = \delta$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-periodicity'), 1, 'Periodic signals and harmonics', '## Periodic signals
 
@@ -7943,6 +8175,636 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two systems with impulse responses $h1(t)$ and $h2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by', 'Two systems with impulse responses $h_1(t)$ and $h_2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by
+', '**Idea:** The output of the first block is the input of the second.
+
+**Steps:** $y = (x * h_1) * h_2 = x * (h_1 * h_2)$ → overall $h = $ **$h_1 * h_2$** (convolution). In $s$: $H = H_1H_2$ (product of transfer functions).
+
+**Trap:** Product is true for **transfer functions**, not impulse responses.
+
+**Also remember:** parallel blocks → impulse responses **add**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two systems with impulse responses $h1(t)$ and $h2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by'), stem_md = 'Two systems with impulse responses $h_1(t)$ and $h_2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by
+', solution_md = '**Idea:** The output of the first block is the input of the second.
+
+**Steps:** $y = (x * h_1) * h_2 = x * (h_1 * h_2)$ → overall $h = $ **$h_1 * h_2$** (convolution). In $s$: $H = H_1H_2$ (product of transfer functions).
+
+**Trap:** Product is true for **transfer functions**, not impulse responses.
+
+**Also remember:** parallel blocks → impulse responses **add**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'product of $h_1(t)$ and $h_2(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'sum of $h_1(t)$ and $h_2(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'convolution of $h_1(t)$ and $h_2(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'subtraction of $h_2(t)$ from $h_1(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is', 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
+', '**Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
+
+**Steps:** $s(t) = u(t - 1) + u(t - 3)$. At $t = 2$: $1 + 0 = $ **1**.
+
+**Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
+
+**Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is'), stem_md = 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
+', solution_md = '**Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
+
+**Steps:** $s(t) = u(t - 1) + u(t - 3)$. At $t = 2$: $1 + 0 = $ **1**.
+
+**Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
+
+**Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '4', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is', 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is
+', '**Idea:** Find the step response, then use time invariance (delay by 1).
+
+**Steps:** Step response $= \int_0^t\tau\,d\tau = \dfrac{t^2}{2}u(t)$. Delay by 1: **$\dfrac{(t-1)^2}{2}u(t-1)$**.
+
+**Trap:** (D) delays only the step, not the whole response.
+
+**Also remember:** a delayed input gives an equally delayed output.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is'), stem_md = 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is
+', solution_md = '**Idea:** Find the step response, then use time invariance (delay by 1).
+
+**Steps:** Step response $= \int_0^t\tau\,d\tau = \dfrac{t^2}{2}u(t)$. Delay by 1: **$\dfrac{(t-1)^2}{2}u(t-1)$**.
+
+**Trap:** (D) delays only the step, not the whole response.
+
+**Also remember:** a delayed input gives an equally delayed output.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{t^2}{2}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{t(t - 1)}{2}u(t - 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{(t - 1)^2}{2}u(t - 1)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{t^2 - 1}{2}u(t - 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t 0$, the convolution $z(t) = x(t) y(t)$ is', 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t > 0$, the convolution $z(t) = x(t) * y(t)$ is
+', '**Idea:** Use Laplace: convolution → product.
+
+**Steps:** $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$ → **$e^{-t} - e^{-2t}$** ($t > 0$).
+
+**Trap:** $e^{-3t}$ multiplies the signals instead of convolving.
+
+**Also remember:** check $t = 0$: convolution of two finite signals starts at 0 ✓.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t 0$, the convolution $z(t) = x(t) y(t)$ is'), stem_md = 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t > 0$, the convolution $z(t) = x(t) * y(t)$ is
+', solution_md = '**Idea:** Use Laplace: convolution → product.
+
+**Steps:** $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$ → **$e^{-t} - e^{-2t}$** ($t > 0$).
+
+**Trap:** $e^{-3t}$ multiplies the signals instead of convolving.
+
+**Also remember:** check $t = 0$: convolution of two finite signals starts at 0 ✓.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{-t} - e^{-2t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{-3t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{+t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t} + e^{-2t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two discrete-time linear time-invariant systems with impulse responses $h1[n] = \delta[n - 1] + \delta[n + 1]$ and $h2[n] = \delta[n] + \delta[n - 1]$ are...', 'Two discrete-time linear time-invariant systems with impulse responses $h_1[n] = \delta[n - 1] + \delta[n + 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$ are connected in cascade, where $\delta[n]$ is the Kronecker delta. The impulse response of the cascaded system is
+', '**Idea:** $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$ (shifts add).
+
+**Steps:** Multiply out: $(\delta_{n-1} + \delta_{n+1}) * (\delta_n + \delta_{n-1}) = \delta[n-1] + \delta[n-2] + \delta[n+1] + \delta[n]$ → **(C)**.
+
+**Trap:** (B), (D) multiply deltas instead of convolving.
+
+**Also remember:** convolving with $\delta[n - k]$ just shifts by $k$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two discrete-time linear time-invariant systems with impulse responses $h1[n] = \delta[n - 1] + \delta[n + 1]$ and $h2[n] = \delta[n] + \delta[n - 1]$ are...'), stem_md = 'Two discrete-time linear time-invariant systems with impulse responses $h_1[n] = \delta[n - 1] + \delta[n + 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$ are connected in cascade, where $\delta[n]$ is the Kronecker delta. The impulse response of the cascaded system is
+', solution_md = '**Idea:** $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$ (shifts add).
+
+**Steps:** Multiply out: $(\delta_{n-1} + \delta_{n+1}) * (\delta_n + \delta_{n-1}) = \delta[n-1] + \delta[n-2] + \delta[n+1] + \delta[n]$ → **(C)**.
+
+**Trap:** (B), (D) multiply deltas instead of convolving.
+
+**Also remember:** convolving with $\delta[n - k]$ just shifts by $k$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\delta[n - 2] + \delta[n + 1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\delta[n - 1]\delta[n] + \delta[n + 1]\delta[n - 1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\delta[n]\delta[n - 1] + \delta[n - 2]\delta[n + 1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is', 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is
+', '**Idea:** $y[n] = \sum_k h[k]x[n - k]$.
+
+**Steps:** $h[0] = h[1] = h[2] = 1$ → $y[n] = x[n] + x[n-1] + x[n-2]$ **(A)**: a 3-point moving sum.
+
+**Trap:** (C) uses future inputs — it would need $h$ at negative $n$.
+
+**Also remember:** an FIR system like this is always BIBO stable.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is'), stem_md = 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is
+', solution_md = '**Idea:** $y[n] = \sum_k h[k]x[n - k]$.
+
+**Steps:** $h[0] = h[1] = h[2] = 1$ → $y[n] = x[n] + x[n-1] + x[n-2]$ **(A)**: a 3-point moving sum.
+
+**Trap:** (C) uses future inputs — it would need $h$ at negative $n$.
+
+**Also remember:** an FIR system like this is always BIBO stable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x[n] + x[n - 1] + x[n - 2]$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x[n - 1] + x[n] + x[n + 1]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x[n] + x[n + 1] + x[n + 2]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x[n] + 2x[n - 1] + x[n - 2]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial...', 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial condition, and denoting the unit step function by $u(t)$, $y(t)$ can be of the form
+', '**Idea:** Take the Laplace transform.
+
+**Steps:** $(s + 1)Y = 1$ → $Y = \dfrac{1}{s+1}$ → **$e^{-t}u(t)$**.
+
+**Trap:** (A) without $u(t)$ is non-zero for $t < 0$, which a zero-initial-condition response cannot be.
+
+**Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial...'), stem_md = 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial condition, and denoting the unit step function by $u(t)$, $y(t)$ can be of the form
+', solution_md = '**Idea:** Take the Laplace transform.
+
+**Steps:** $(s + 1)Y = 1$ → $Y = \dfrac{1}{s+1}$ → **$e^{-t}u(t)$**.
+
+**Trap:** (A) without $u(t)$ is non-zero for $t < 0$, which a zero-initial-condition response cannot be.
+
+**Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system...', 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system will be of the form $Ke^{-\beta t}\sin(vt + \phi)$ where
+', '**Idea:** $e^{st}$ with complex $s = -\alpha \pm j\omega$ is an **eigenfunction** of an LTI system.
+
+**Steps:** Output $= H(s)e^{st}$: only magnitude and phase change. So **$\beta = \alpha$ and $v = \omega$**.
+
+**Trap:** An LTI system never creates new frequencies.
+
+**Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system...'), stem_md = 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system will be of the form $Ke^{-\beta t}\sin(vt + \phi)$ where
+', solution_md = '**Idea:** $e^{st}$ with complex $s = -\alpha \pm j\omega$ is an **eigenfunction** of an LTI system.
+
+**Steps:** Output $= H(s)e^{st}$: only magnitude and phase change. So **$\beta = \alpha$ and $v = \omega$**.
+
+**Trap:** An LTI system never creates new frequencies.
+
+**Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\beta$ need not be equal to $\alpha$ but $v$ equal to $\omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$v$ need not be equal to $\omega$ but $\beta$ equal to $\alpha$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\beta$ equal to $\alpha$ and $v$ equal to $\omega$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\beta$ need not be equal to $\alpha$ and $v$ need not be equal to $\omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is', 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is
+', '**Idea:** Definition: the output is the **same signal scaled** by a constant.
+
+**Steps:** Output $= kx(t)$ **(A)**. For LTI systems $e^{st}$ is such a signal with $k = H(s)$.
+
+**Trap:** Multiplying by $e^{j\omega t}$ changes the signal''s shape.
+
+**Also remember:** $\cos\omega t$ alone is **not** an eigenfunction unless $H$ is real (it gets a phase shift).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is'), stem_md = 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is
+', solution_md = '**Idea:** Definition: the output is the **same signal scaled** by a constant.
+
+**Steps:** Output $= kx(t)$ **(A)**. For LTI systems $e^{st}$ is such a signal with $k = H(s)$.
+
+**Trap:** Multiplying by $e^{j\omega t}$ changes the signal''s shape.
+
+**Also remember:** $\cos\omega t$ alone is **not** an eigenfunction unless $H$ is real (it gets a phase shift).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$kx(t)$, where $k$ is an eigenvalue', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$ke^{j\omega t}x(t)$, where $k$ is an eigenvalue and $e^{j\omega t}$ is a complex exponential signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x(t)e^{j\omega t}$, where $e^{j\omega t}$ is a complex exponential signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$kH(\omega)$, where $k$ is an eigenvalue and $H(\omega)$ is a frequency response of the system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of...', 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of superposition holds. Statement (II): $h(t) = 0$ for $t < 0$. Which one of the following statements is correct?
+', '**Idea:** "Linear" gives superposition; "causal LTI" gives $h(t) = 0$ for $t < 0$.
+
+**Steps:** Both follow from the given words → **both correct**.
+
+**Trap:** None — just read "linear" and "causal".
+
+**Also remember:** causal means the output never depends on future inputs.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of...'), stem_md = 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of superposition holds. Statement (II): $h(t) = 0$ for $t < 0$. Which one of the following statements is correct?
+', solution_md = '**Idea:** "Linear" gives superposition; "causal LTI" gives $h(t) = 0$ for $t < 0$.
+
+**Steps:** Both follow from the given words → **both correct**.
+
+**Trap:** None — just read "linear" and "causal".
+
+**Also remember:** causal means the output never depends on future inputs.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Statement (I) is correct and Statement (II) is wrong', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Statement (II) is correct and Statement (I) is wrong', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both Statement (I) and Statement (II) are wrong', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both Statement (I) and Statement (II) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is', 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
+', '**Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
+
+**Steps:** **$\sum|h[k]| < \infty$**.
+
+**Trap:** Finite energy ($\sum|h|^2$) is not enough.
+
+**Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is'), stem_md = 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
+', solution_md = '**Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
+
+**Steps:** **$\sum|h[k]| < \infty$**.
+
+**Trap:** Finite energy ($\sum|h|^2$) is not enough.
+
+**Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\sum_{k=-\infty}^{\infty}h[k] = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sum_{k=-\infty}^{\infty}|h[k]|^2 < \infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\sum_{k=-\infty}^{\infty}|h[k]| < \infty$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sum_{k=-\infty}^{\infty}h[k] < \infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?', 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?
+', '**Idea:** For continuous time, the stability boundary is the **$j\omega$ axis**, not the unit circle.
+
+**Steps:** A pole at $s = -10$ is outside $|s| = 1$ yet stable → (C) is **not true**.
+
+**Trap:** The unit circle rule belongs to **discrete** time ($z$-plane).
+
+**Also remember:** zeros do not affect stability.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?'), stem_md = 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?
+', solution_md = '**Idea:** For continuous time, the stability boundary is the **$j\omega$ axis**, not the unit circle.
+
+**Steps:** A pole at $s = -10$ is outside $|s| = 1$ yet stable → (C) is **not true**.
+
+**Trap:** The unit circle rule belongs to **discrete** time ($z$-plane).
+
+**Also remember:** zeros do not affect stability.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'All the poles of the system must lie on the left side of the $j\omega$ axis.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Zeros of the system can lie anywhere in the s-plane.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'All the poles must lie within $|s| = 1$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All the roots of the characteristic equation must be located on the left side of the $j\omega$ axis.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output...', 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output of a causal linear time-invariant system?
+', '**Idea:** Causal ⇔ $h(t) = 0$ for $t < 0$.
+
+**Steps:** In (C), the "1" has no $u(t)$, so $h(t) = 1$ for $t < 0$ → **not causal**. The others are all multiplied by $u(t)$.
+
+**Trap:** (A) grows (unstable) but is still causal.
+
+**Also remember:** causality and stability are separate properties.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output...'), stem_md = 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output of a causal linear time-invariant system?
+', solution_md = '**Idea:** Causal ⇔ $h(t) = 0$ for $t < 0$.
+
+**Steps:** In (C), the "1" has no $u(t)$, so $h(t) = 1$ for $t < 0$ → **not causal**. The others are all multiplied by $u(t)$.
+
+**Trap:** (A) grows (unstable) but is still causal.
+
+**Also remember:** causality and stability are separate properties.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{+at}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{-a(t-T)}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1 + e^{-at}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-a(t+T)}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $z(t) = x(t) y(t)$, where $$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.', 'Let $z(t) = x(t) * y(t)$, where $*$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.
+', '**Idea:** Substitute in the convolution integral.
+
+**Steps:** $x(ct) * y(ct) = \int x(c\tau)y(ct - c\tau)d\tau$; put $\lambda = c\tau$: $= \dfrac1c\int x(\lambda)y(ct - \lambda)d\lambda = \dfrac1cz(ct)$. So $z(ct) = $ **$c\,x(ct) * y(ct)$**.
+
+**Trap:** Forgetting the $1/c$ from $d\tau$.
+
+**Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $z(t) = x(t) y(t)$, where $$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.'), stem_md = 'Let $z(t) = x(t) * y(t)$, where $*$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.
+', solution_md = '**Idea:** Substitute in the convolution integral.
+
+**Steps:** $x(ct) * y(ct) = \int x(c\tau)y(ct - c\tau)d\tau$; put $\lambda = c\tau$: $= \dfrac1c\int x(\lambda)y(ct - \lambda)d\lambda = \dfrac1cz(ct)$. So $z(ct) = $ **$c\,x(ct) * y(ct)$**.
+
+**Trap:** Forgetting the $1/c$ from $d\tau$.
+
+**Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$c\cdot x(ct) * y(ct)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x(ct) * y(ct)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$c\cdot x(t) * y(ct)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$c\cdot x(ct) * y(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
+', '**Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
+
+**Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
+
+**Trap:** Causality depends on where $x$ lives; evenness is always true.
+
+**Also remember:** autocorrelation peaks at $t = 0$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...'), stem_md = 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
+', solution_md = '**Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
+
+**Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
+
+**Trap:** Causality depends on where $x$ lives; evenness is always true.
+
+**Also remember:** autocorrelation peaks at $t = 0$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is an even signal.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is an odd signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is a causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is an anti-causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-symmetry';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-3';
   IF qid IS NULL THEN
@@ -9087,11 +9949,11 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-22';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q22')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q20')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -9105,7 +9967,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Multiplying instead of convolving.
 
 **Also remember:** in $s$: $H = G^2$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-22', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse...'), stem_md = 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse response of two cascaded blocks of G?
 ', solution_md = '**Idea:** Cascade → impulse responses convolve: $h = g * g$.
@@ -9115,10 +9977,10 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 **Trap:** Multiplying instead of convolving.
 
 **Also remember:** in $s$: $H = G^2$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q22');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q20');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac23$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac34$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

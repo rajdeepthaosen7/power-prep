@@ -25,6 +25,11 @@ chapters:
                            rms-average-of-periodic-waveform-57]
 
   - slug: lti-convolution
+    dir: 02-lti-convolution
+    topics:
+      - {slug: sg2-impulse-step, name: "Impulse and step response", note: 01-impulse-step-response.md}
+      - {slug: sg2-convolution, name: "Convolution", note: 02-convolution.md}
+      - {slug: sg2-causality-stability, name: "Causality and stability", note: 03-causality-stability.md}
     name: LTI systems and convolution
     sort: 2
     description: Impulse response, convolution (continuous and discrete), properties of convolution, step response, causality and stability from h(t), eigen-signals and the response to sinusoids.

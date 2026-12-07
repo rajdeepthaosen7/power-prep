@@ -62,6 +62,12 @@ chapters:
     legacy_topics: [root-locus-77]
 
   - slug: frequency-response
+    dir: 05-frequency-response
+    topics:
+      - {slug: ct5-basics, name: "Frequency response and specifications", note: 01-frequency-response-basics.md}
+      - {slug: ct5-bode, name: "Bode plot", note: 02-bode-plot.md}
+      - {slug: ct5-nyquist, name: "Polar plot and Nyquist criterion", note: 03-polar-nyquist.md}
+      - {slug: ct5-margins, name: "Gain margin and phase margin", note: 04-gain-phase-margin.md}
     name: Frequency response, Bode and Nyquist
     sort: 5
     description: Sinusoidal steady state, Bode plots, gain and phase margins, polar and Nyquist plots, Nyquist stability criterion.

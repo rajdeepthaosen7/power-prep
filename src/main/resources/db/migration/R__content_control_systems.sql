@@ -24,8 +24,10 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2015', 'GATE', 'GATE', 2015, 'GATE EE 2015') ON CONFLICT (code) DO NOTHING;
@@ -69,7 +71,11 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), 'The root locus: angle and magnitude conditions', 'ct4-concept', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), 'Rules for sketching the root locus', 'ct4-rules', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('root-locus-77');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('frequency-response-sinusoidal-steady-state-121', 'bode-plot-slopes-margins-78', 'polar-nyquist-plot-184', 'nyquist-plot-280', 'nyquist-plot-stability-316', 'nyquist-criterion-340');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Frequency response and specifications', 'ct5-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Bode plot', 'ct5-bode', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Polar plot and Nyquist criterion', 'ct5-nyquist', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Gain margin and phase margin', 'ct5-margins', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('frequency-response-sinusoidal-steady-state-121', 'bode-plot-slopes-margins-78', 'polar-nyquist-plot-184', 'nyquist-plot-280', 'nyquist-plot-stability-316', 'nyquist-criterion-340');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('lead-lag-compensators-83', 'p-pi-pd-pid-controllers-84');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('state-space-82', 'discrete-time-system-stability-185', 'stability-of-discrete-time-system-286');
 -- notes
@@ -1881,6 +1887,346 @@ $s = -\sqrt5$. The complex branches move on a circle of radius $\sqrt5$ round th
 ```watchout
 - Count only **real** poles and zeros for the real-axis rule (complex pairs cancel out).
 - A $dK/ds = 0$ root is valid only if it lies on the locus.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct5-basics'), 1, 'Frequency response and specifications', '## What is frequency response?
+
+```definition
+**Frequency response:** the steady-state output of a stable system when the input is a sinusoid, as the frequency is varied. For an input $A\sin\omega t$, the steady-state output is
+$$A\,|G(j\omega)|\,\sin\big(\omega t + \angle G(j\omega)\big)$$
+Get $G(j\omega)$ by putting $s = j\omega$ in the transfer function.
+```
+
+Only the **amplitude** and **phase** change; the frequency stays the same.
+
+```example Output of a first-order system
+:::given
+$\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$, input $r(t) = \sin t$.
+:::find
+Steady-state output.
+:::step Put $s = j1$
+$T(j1) = \dfrac{1}{1 + j}$
+:::step Magnitude
+$\dfrac{1}{\sqrt2} = 0.707$
+:::step Phase
+$-\tan^{-1}1 = -45^\circ$
+:::answer
+**$c(t) = 0.707\sin(t - 45^\circ)$.**
+```
+
+## Zeros on the jω axis block a frequency
+
+```example Notch at 3 rad/s
+:::given
+$G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$, input $\sin\omega t$.
+:::find
+Frequency at which the steady-state output is zero.
+:::step At $s = j\omega$: $s^2 + 9$
+$9 - \omega^2$
+:::step Zero when
+$\omega = 3$ rad/s
+:::answer
+**3 rad/s** — the zeros $\pm j3$ sit on the $j\omega$ axis.
+```
+
+## Frequency-domain specifications
+
+```definition
+- **Resonant peak $M_r$:** the maximum value of $|T(j\omega)|$ (closed loop).
+- **Resonant frequency $\omega_r$:** where the peak occurs.
+- **Bandwidth $\omega_b$:** the frequency where $|T|$ falls to $0.707$ (−3 dB) of its low-frequency value.
+```
+
+```formula
+For a standard second-order system $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$:
+$$M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}}, \qquad \omega_r = \omega_n\sqrt{1 - 2\zeta^2}\quad(\zeta < 0.707)$$
+$$\omega_b = \omega_n\sqrt{1 - 2\zeta^2 + \sqrt{4\zeta^4 - 4\zeta^2 + 2}}$$
+- For $\zeta \ge 0.707$: no resonant peak.
+- At $\omega = \omega_n$: $|T| = \dfrac{1}{2\zeta}$, phase $= -90^\circ$.
+```
+
+```remember
+- Larger **bandwidth** → faster response (smaller rise time), but more noise.
+- Larger **$M_r$** → smaller $\zeta$ → more overshoot.
+- First-order $\dfrac{1}{1 + sT}$: bandwidth $= 1/T$.
+```
+
+```example Resonant peak
+:::given
+$\zeta = 0.4$, $\omega_n = 10$ rad/s.
+:::find
+$M_r$ and $\omega_r$.
+:::step $\sqrt{1 - 0.16}$
+$0.9165$
+:::step $M_r = 1/(2\times0.4\times0.9165)$
+$1.364$
+:::step $\omega_r = 10\sqrt{1 - 2\times0.16}$
+$10\sqrt{0.68} = 8.25$ rad/s
+:::answer
+**$M_r = 1.36$ (2.7 dB) at $\omega_r = 8.25$ rad/s.**
+```
+
+## Minimum-phase and all-pass systems
+
+```definition
+- **Minimum-phase:** all poles and zeros in the left half-plane. For a given magnitude plot it has the least phase lag, and the phase can be found from the magnitude.
+- **Non-minimum phase:** at least one zero (or pole) in the right half-plane.
+- **All-pass:** $\dfrac{1 - s/a}{1 + s/a}$: magnitude **1 at all frequencies**, phase $= -2\tan^{-1}(\omega/a)$, going from $0$ to $-180^\circ$.
+- **Time delay** $e^{-sT}$: magnitude 1, phase $= -\omega T$ radians (grows without limit).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct5-bode'), 1, 'Bode plot', '## Why Bode plots?
+
+A Bode plot is two graphs against $\log\omega$:
+- **magnitude** in decibels: $20\log_{10}|G(j\omega)|$;
+- **phase** in degrees.
+
+Because logs turn products into sums, the plot of $G = G_1G_2G_3\ldots$ is just the **sum** of simple straight-line pieces.
+
+```remember
+- Decade = factor of 10 in frequency; octave = factor of 2.
+- $-20$ dB/decade $= -6$ dB/octave.
+- $20\log2 = 6$ dB, $20\log10 = 20$ dB, $20\log\sqrt2 = 3$ dB.
+```
+
+## The building blocks
+
+| Factor | Magnitude (asymptote) | Phase |
+|---|---|---|
+| Constant $K$ | flat at $20\log K$ | 0° (or −180° if $K < 0$) |
+| Pole at origin $1/s$ | line of **−20 dB/dec**, 0 dB at $\omega = 1$ | **−90°** |
+| Zero at origin $s$ | **+20 dB/dec** | +90° |
+| Simple pole $\dfrac{1}{1 + s/a}$ | 0 dB up to $a$, then **−20 dB/dec** | 0 → −90°, −45° at $\omega = a$ |
+| Simple zero $1 + s/a$ | 0 dB up to $a$, then **+20 dB/dec** | 0 → +90° |
+| Quadratic pole (ω$_n$, ζ) | 0 dB up to $\omega_n$, then **−40 dB/dec**; a peak if ζ is small | 0 → −180°, −90° at $\omega_n$ |
+
+```formula
+Error of the asymptote for a simple pole: **−3 dB at the corner**, −1 dB one octave either side.
+High-frequency slope $= -20(n - m)$ dB/decade for $n$ poles and $m$ zeros.
+High-frequency phase (minimum phase) $= -90^\circ(n - m)$.
+```
+
+```example Slope of a 4th-order system
+:::given
+A 4th-order all-pole system.
+:::find
+High-frequency slope.
+:::step Each pole adds −20 dB/dec
+$4\times(-20)$
+:::answer
+**−80 dB/decade.**
+```
+
+## Drawing an asymptotic Bode plot
+
+1. Write $G(j\omega)$ in **time-constant form**: $K\dfrac{(1 + s/z_1)\ldots}{s^N(1 + s/p_1)\ldots}$.
+2. Start at low frequency: the line $\dfrac{K}{\omega^N}$ (slope $-20N$ dB/dec, passing through $20\log K$ at $\omega = 1$).
+3. At each corner frequency change the slope: −20 for a pole, +20 for a zero (−40/+40 for quadratics).
+4. Add the phases of all factors.
+
+```example Plot from two points
+:::given
+A straight-line Bode magnitude with $32$ dB at 1 rad/s and $-8$ dB at 10 rad/s; phase always negative.
+:::find
+$G(s)$.
+:::step Slope over one decade
+$-8 - 32 = -40$ dB/dec → two poles at the origin
+:::step At $\omega = 1$: $20\log K = 32$
+$K = 10^{1.6} = 39.8$
+:::answer
+**$G(s) = \dfrac{39.8}{s^2}$.**
+```
+
+```example Reading a type-1 plot
+:::given
+$G(s) = \dfrac{100}{s(1 + s/10)}$.
+:::find
+Magnitude at $\omega = 1$, slopes, gain crossover (asymptotic).
+:::step At $\omega = 1$ (below the corner): $20\log100$
+$40$ dB, slope −20 dB/dec
+:::step At $\omega = 10$ (corner): fall of 20 dB per decade
+$20$ dB, slope becomes −40 dB/dec
+:::step From 20 dB at 10 rad/s, falling 40 dB/dec, reaching 0 dB after half a decade
+$\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
+:::answer
+**40 dB at 1 rad/s; −20 then −40 dB/dec; gain crossover ≈ 31.6 rad/s.**
+```
+
+## Resonance peak in an RLC circuit
+
+For a series RLC circuit with output across $C$, the transfer function is second-order. At $\omega_0 = 1/\sqrt{LC}$ the capacitor voltage is $Q$ times the input, so the Bode peak is about $20\log Q$.
+
+```example Finding R from the peak
+:::given
+$L = 1$ mH, $C = 250$ µF, peak 26 dB at 2000 rad/s.
+:::find
+$R$.
+:::step $26$ dB as a ratio
+$Q = 10^{26/20} \approx 20$
+:::step $Q = \omega_0L/R$ → $R = 2000\times10^{-3}/20$
+$0.1$ Ω
+:::answer
+**R = 0.10 Ω.**
+```
+
+```watchout
+A Bode magnitude plot that is **flat** with phase going to −180° is an **all-pass** with a RHP zero (non-minimum phase). The magnitude alone cannot tell you the phase for such systems.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct5-nyquist'), 1, 'Polar plot and Nyquist criterion', '## Polar plot
+
+```definition
+**Polar plot:** the curve traced by the tip of the phasor $G(j\omega)$ in the complex plane as $\omega$ goes from 0 to $\infty$. Each point has magnitude $|G(j\omega)|$ and angle $\angle G(j\omega)$.
+```
+
+```remember
+Where the polar plot starts and ends (for $G = \dfrac{K(\ldots)}{s^N(\ldots)}$, $n$ poles, $m$ zeros):
+- **Start ($\omega \to 0$):** type 0 → finite point $K$ on the positive real axis; type 1 → infinite, along −90°; type 2 → infinite, along −180°.
+- **End ($\omega \to \infty$):** at the origin, approaching along the angle $-90^\circ(n - m)$ (strictly proper).
+- **Crossing the negative real axis:** where $\angle G = -180^\circ$ (phase crossover frequency $\omega_{pc}$).
+```
+
+```example Crossing point with a time delay
+:::given
+$G(s) = \dfrac{\pi e^{-0.25s}}{s}$.
+:::find
+Where the plot crosses the negative real axis.
+:::step Phase $= -\dfrac{\pi}{2} - 0.25\omega$; set equal to $-\pi$
+$0.25\omega = \dfrac{\pi}{2}$
+:::step Solve
+$\omega_{pc} = 2\pi$ rad/s
+:::step Magnitude there $= \pi/\omega$
+$\dfrac{\pi}{2\pi} = 0.5$
+:::answer
+**At $(-0.5, j0)$.**
+```
+
+## The Nyquist criterion
+
+The Nyquist plot is the polar plot for $\omega$ from $-\infty$ to $+\infty$ (the mirror image is added) plus the image of the infinite semicircle. It maps the **Nyquist contour** (the whole right half-plane, traversed clockwise) through $G(s)H(s)$.
+
+```formula
+$$Z = N + P$$
+- $P$ = number of **open-loop** poles ($GH$) in the right half-plane;
+- $N$ = number of **clockwise** encirclements of the point $(-1, j0)$ by the Nyquist plot of $GH$ (anticlockwise counts as negative);
+- $Z$ = number of **closed-loop** poles in the right half-plane.
+The closed loop is **stable only if $Z = 0$**, i.e. $N = -P$ (the plot must encircle −1 **anticlockwise** $P$ times).
+```
+
+The same count can be done for $1 + GH$ around the **origin** (it is just the $GH$ plot shifted right by 1).
+
+```example Counting RHP closed-loop poles
+:::given
+$G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$ (all constants positive). The plot of $1 + G$ encircles the origin once clockwise.
+:::find
+RHP poles of the closed loop.
+:::step Open-loop RHP poles (from $s - b$)
+$P = 1$
+:::step Clockwise encirclements
+$N = 1$
+:::step $Z = N + P$
+$2$
+:::answer
+**2 closed-loop poles in the RHP** — unstable.
+```
+
+```remember
+- **Open-loop stable** ($P = 0$): the closed loop is stable iff the plot does **not** encircle −1. In practice: the polar plot must cross the negative real axis **to the right of −1**.
+- If $|G(s)H(s)| < 1$ everywhere, the plot can never reach −1, so $N = 0$ and $Z = P$: stable iff **all open-loop poles are in the LHP**.
+- The infinite semicircle maps to $\lim_{s\to\infty}GH$: the origin for strictly proper $GH$, a constant (ratio of leading coefficients) for proper $GH$.
+- Poles of $GH$ on the $j\omega$ axis are avoided by small semicircles; each pole at the origin gives a large arc of $180^\circ$ in the plot.
+```
+
+```example Image of the infinite arc
+:::given
+$G(s)H(s) = \dfrac{3s + 5}{s - 1}$.
+:::find
+Where the infinite semicircle of the Nyquist contour maps.
+:::step Let $s \to \infty$
+$\dfrac{3s}{s}$
+:::answer
+**To the single point $GH = 3$.**
+```
+
+```watchout
+- Count encirclements of **−1** for $GH$ (or of the origin for $1 + GH$) — not of the origin for $GH$.
+- Always check $P$: forgetting an open-loop RHP pole gives the wrong answer.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct5-margins'), 1, 'Gain margin and phase margin', '## Relative stability
+
+The Nyquist criterion says whether the closed loop is stable. **Gain margin** and **phase margin** say **how far** it is from instability (how close the plot comes to −1).
+
+```definition
+- **Phase crossover frequency $\omega_{pc}$:** where $\angle G(j\omega)H(j\omega) = -180^\circ$.
+- **Gain crossover frequency $\omega_{gc}$:** where $|G(j\omega)H(j\omega)| = 1$ (0 dB).
+- **Gain margin (GM):** how much the gain can be multiplied before the system becomes unstable:
+$$GM = \frac{1}{|GH(j\omega_{pc})|}, \qquad GM_{dB} = -20\log|GH(j\omega_{pc})|$$
+- **Phase margin (PM):** how much extra phase lag can be added at $\omega_{gc}$ before instability:
+$$PM = 180^\circ + \angle GH(j\omega_{gc})$$
+```
+
+```remember
+For a minimum-phase system:
+- **GM > 0 dB and PM > 0°** → stable closed loop.
+- GM = 0 dB, PM = 0° → marginally stable (the plot passes through −1).
+- Either negative → unstable.
+- Good design: GM about 6–10 dB, PM about 30–60°.
+- If $\omega_{gc} < \omega_{pc}$ → stable; if $\omega_{gc} > \omega_{pc}$ → unstable.
+```
+
+```example Margins from a table
+:::given
+Magnitude $1.3, 1.2, 1.0, 0.8, 0.5, 0.3$ at phase $-130^\circ, -140^\circ, -150^\circ, -160^\circ, -180^\circ, -200^\circ$ respectively.
+:::find
+GM and PM.
+:::step At $-180^\circ$, $|G| = 0.5$: $GM = 20\log(1/0.5)$
+$6$ dB
+:::step At $|G| = 1$, phase $-150^\circ$: $PM = 180 - 150$
+$30^\circ$
+:::answer
+**GM = 6 dB, PM = 30°** — stable.
+```
+
+## Reading the margins on a Bode plot
+
+- **GM:** go to the frequency where the phase curve crosses −180°; GM is how far the magnitude curve is **below** 0 dB there.
+- **PM:** go to the frequency where the magnitude curve crosses 0 dB; PM is how far the phase curve is **above** −180° there.
+
+## Special cases
+
+```formula
+- A **second-order** system $\dfrac{K}{s(s + a)}$: phase never reaches −180° → $GM = \infty$.
+- Phase margin and damping (2nd order, approx.): $\zeta \approx \dfrac{PM^\circ}{100}$ for $PM < 70^\circ$.
+- A **time delay** $e^{-sT}$ adds phase $-\omega T$ (radians) but no magnitude, so it **reduces PM** directly.
+```
+
+```example K for a 30° phase margin with delay
+:::given
+$G(s) = \dfrac{Ke^{-s}}{s}$, unity feedback.
+:::find
+$K$ for $PM = 30^\circ$.
+:::step $|G| = K/\omega = 1$
+$\omega_{gc} = K$
+:::step Phase at $\omega_{gc}$: $-\dfrac{\pi}{2} - K$ (radians)
+$PM = \pi - \dfrac{\pi}{2} - K$
+:::step Set $PM = \dfrac{\pi}{6}$
+$K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
+:::answer
+**K = 1.05.**
+```
+
+```example Open-loop stable plot crossing beyond −1
+:::given
+An open-loop stable system whose polar plot crosses the negative real axis at −1.42.
+:::find
+Closed-loop stability.
+:::step GM $= 1/1.42$
+$0.70$ ($-3$ dB, negative)
+:::step The point −1 is enclosed by the full Nyquist plot
+$N = 2$, $Z = N + P = 2$
+:::answer
+**Closed loop unstable** (two RHP poles).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -7125,6 +7471,594 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-concept');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-59';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '59')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of...', 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
+', '**Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
+
+**Steps:** $\omega = 1$: $T(j1) = \dfrac{1}{1 + j} = \dfrac{1}{\sqrt2}\angle-45^\circ$ → **$\dfrac{1}{\sqrt2}\sin(t - \pi/4)$**.
+
+**Trap:** A pole gives phase **lag**, not lead.
+
+**Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-59', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of...'), stem_md = 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
+', solution_md = '**Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
+
+**Steps:** $\omega = 1$: $T(j1) = \dfrac{1}{1 + j} = \dfrac{1}{\sqrt2}\angle-45^\circ$ → **$\dfrac{1}{\sqrt2}\sin(t - \pi/4)$**.
+
+**Trap:** A pole gives phase **lag**, not lead.
+
+**Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '59', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\sqrt2}\sin t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}\sin\left(t + \dfrac{\pi}{4}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the...', 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the system is zero at
+', '**Idea:** Output amplitude $= |G(j\omega)|$.
+
+**Steps:** $s^2 + 9 = 9 - \omega^2$ at $s = j\omega$ → zero at **$\omega = 3$ rad/s**. Zeros on the $j\omega$ axis block that frequency (a notch).
+
+**Trap:** $s = -2$ is a real zero; it never makes $|G(j\omega)| = 0$.
+
+**Also remember:** poles on the $j\omega$ axis would make the output unbounded at that frequency.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the...'), stem_md = 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the system is zero at
+', solution_md = '**Idea:** Output amplitude $= |G(j\omega)|$.
+
+**Steps:** $s^2 + 9 = 9 - \omega^2$ at $s = j\omega$ → zero at **$\omega = 3$ rad/s**. Zeros on the $j\omega$ axis block that frequency (a notch).
+
+**Trap:** $s = -2$ is a real zero; it never makes $|G(j\omega)| = 0$.
+
+**Also remember:** poles on the $j\omega$ axis would make the output unbounded at that frequency.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\omega = 1$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\omega = 2$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\omega = 3$ rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\omega = 4$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The transfer function of a system is $\dfrac{Vo(s)}{Vi(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $vo(t) = Vm\sin(\omega t + \phi)$ for the input $vi(t)...', 'The transfer function of a system is $\dfrac{V_o(s)}{V_i(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $v_o(t) = V_m\sin(\omega t + \phi)$ for the input $v_i(t) = V_m\sin(\omega t)$. Then the minimum and maximum values of $\phi$ (in radians) are respectively
+', '**Idea:** All-pass: magnitude 1; phase $= -2\tan^{-1}\omega$.
+
+**Steps:** $\omega = 0$: $\phi = 0$ (max). $\omega \to \infty$: $\phi \to -\pi$ (min). **$-\pi$ and 0.**
+
+**Trap:** Counting only the pole''s −90°; the RHP zero adds another −90°.
+
+**Also remember:** a RHP zero makes a system **non-minimum phase**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is $\dfrac{Vo(s)}{Vi(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $vo(t) = Vm\sin(\omega t + \phi)$ for the input $vi(t)...'), stem_md = 'The transfer function of a system is $\dfrac{V_o(s)}{V_i(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $v_o(t) = V_m\sin(\omega t + \phi)$ for the input $v_i(t) = V_m\sin(\omega t)$. Then the minimum and maximum values of $\phi$ (in radians) are respectively
+', solution_md = '**Idea:** All-pass: magnitude 1; phase $= -2\tan^{-1}\omega$.
+
+**Steps:** $\omega = 0$: $\phi = 0$ (max). $\omega \to \infty$: $\phi \to -\pi$ (min). **$-\pi$ and 0.**
+
+**Trap:** Counting only the pole''s −90°; the RHP zero adds another −90°.
+
+**Also remember:** a RHP zero makes a system **non-minimum phase**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\dfrac{\pi}{2}$ and $\dfrac{\pi}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-\dfrac{\pi}{2}$ and 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0 and $\dfrac{\pi}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-\pi$ and 0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-bode';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is...', 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is −180°. This system has
+', '**Idea:** Flat magnitude ⇒ a pole and a zero at the same corner (they cancel in magnitude).
+
+**Steps:** Phase −180° at high frequency: the LHP pole gives −90° and the zero must also give −90° → it is a **RHP** zero: $\dfrac{1 - s/a}{1 + s/a}$ **(A)**.
+
+**Trap:** (B) gives 0° phase (perfect cancellation).
+
+**Also remember:** first-order means one pole; stable means LHP.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is...'), stem_md = 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is −180°. This system has
+', solution_md = '**Idea:** Flat magnitude ⇒ a pole and a zero at the same corner (they cancel in magnitude).
+
+**Steps:** Phase −180° at high frequency: the LHP pole gives −90° and the zero must also give −90° → it is a **RHP** zero: $\dfrac{1 - s/a}{1 + s/a}$ **(A)**.
+
+**Trap:** (B) gives 0° phase (perfect cancellation).
+
+**Also remember:** first-order means one pole; stable means LHP.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'one LHP pole and one RHP zero at the same frequency.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'one LHP pole and one LHP zero at the same frequency.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two LHP poles and one RHP zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two RHP poles and one LHP zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-bode';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-96';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '96')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?', 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
+', '**Idea:** Each pole adds −20 dB/decade after its corner.
+
+**Steps:** $4\times(-20) = $ **−80 dB/decade**.
+
+**Trap:** Positive slopes come from zeros.
+
+**Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-96', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?'), stem_md = 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
+', solution_md = '**Idea:** Each pole adds −20 dB/decade after its corner.
+
+**Steps:** $4\times(-20) = $ **−80 dB/decade**.
+
+**Trap:** Positive slopes come from zeros.
+
+**Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '96', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−40 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '40 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−80 dB/decade', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '80 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-bode';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
+', '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+
+**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+
+**Trap:** Using 32 directly as $K$.
+
+**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...'), stem_md = 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
+', solution_md = '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+
+**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+
+**Trap:** Using 32 directly as $K$.
+
+**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{39.8}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{39.8}{s^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{32}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{32}{s^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-bode';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $Vo(s)/Vi(s)$ has a peak of...', 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $V_o(s)/V_i(s)$ has a peak of 26 dB at $\omega = 2000$ rad/s. The value of $R$ in Ω is (round off to 2 decimal places)
+', '**Idea:** At resonance the capacitor voltage is $Q$ times the input.
+
+**Steps:** $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{2.5\times10^{-7}} = 2000$ rad/s ✓. $26$ dB → $Q = 10^{1.3} \approx 20$. $Q = \omega_0L/R = 2/R = 20$ → **$R = 0.10$ Ω**.
+
+**Trap:** Treating 26 as the ratio itself.
+
+**Also remember:** for high $Q$ the peak is (very nearly) at $\omega_0$.
+', 'READY', 'NAT', 0.09, 0.11, 1, 'UNVERIFIED', 'gate-2021-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $Vo(s)/Vi(s)$ has a peak of...'), stem_md = 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $V_o(s)/V_i(s)$ has a peak of 26 dB at $\omega = 2000$ rad/s. The value of $R$ in Ω is (round off to 2 decimal places)
+', solution_md = '**Idea:** At resonance the capacitor voltage is $Q$ times the input.
+
+**Steps:** $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{2.5\times10^{-7}} = 2000$ rad/s ✓. $26$ dB → $Q = 10^{1.3} \approx 20$. $Q = \omega_0L/R = 2/R = 20$ → **$R = 0.10$ Ω**.
+
+**Trap:** Treating 26 as the ratio itself.
+
+**Also remember:** for high $Q$ the peak is (very nearly) at $\omega_0$.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.11, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.05', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-margins';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°,...', 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°, −150°, −160°, −180°, −200° respectively. The gain margin and phase margin of the system are
+', '**Idea:** GM at the phase crossover (−180°); PM at the gain crossover ($|G| = 1$).
+
+**Steps:** At −180°, $|G| = 0.5$ → GM $= 20\log(1/0.5) = $ **6 dB**. At $|G| = 1$, phase −150° → PM $= 180 - 150 = $ **30°**.
+
+**Trap:** Sign: GM is positive when $|G| < 1$ at −180°.
+
+**Also remember:** both positive → stable closed loop (minimum-phase system).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°,...'), stem_md = 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°, −150°, −160°, −180°, −200° respectively. The gain margin and phase margin of the system are
+', solution_md = '**Idea:** GM at the phase crossover (−180°); PM at the gain crossover ($|G| = 1$).
+
+**Steps:** At −180°, $|G| = 0.5$ → GM $= 20\log(1/0.5) = $ **6 dB**. At $|G| = 1$, phase −150° → PM $= 180 - 150 = $ **30°**.
+
+**Trap:** Sign: GM is positive when $|G| < 1$ at −180°.
+
+**Also remember:** both positive → stable closed loop (minimum-phase system).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6 dB and 30°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 dB and −30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−6 dB and 30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−6 dB and −30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-margins');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-margins';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of...', 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of the system to be 30° is (give the answer up to two decimal places)
+', '**Idea:** Delay $e^{-s}$ adds phase $-\omega$ rad but no magnitude.
+
+**Steps:** $|G| = K/\omega = 1$ → $\omega_{gc} = K$. Phase $= -\dfrac{\pi}{2} - \omega$. PM $= \pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{6}$ → $K = \dfrac{\pi}{3} = $ **1.05**.
+
+**Trap:** Converting the delay phase in degrees wrongly ($\omega$ is in **radians**).
+
+**Also remember:** time delay always reduces phase margin.
+', 'READY', 'NAT', 1.04, 1.06, 1, 'UNVERIFIED', 'gate-2017-1-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of...'), stem_md = 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of the system to be 30° is (give the answer up to two decimal places)
+', solution_md = '**Idea:** Delay $e^{-s}$ adds phase $-\omega$ rad but no magnitude.
+
+**Steps:** $|G| = K/\omega = 1$ → $\omega_{gc} = K$. Phase $= -\dfrac{\pi}{2} - \omega$. PM $= \pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{6}$ → $K = \dfrac{\pi}{3} = $ **1.05**.
+
+**Trap:** Converting the delay phase in degrees wrongly ($\omega$ is in **radians**).
+
+**Also remember:** time delay always reduces phase margin.
+', status = 'READY', answer_type = 'NAT', nat_min = 1.04, nat_max = 1.06, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.52', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.79', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.05', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.57', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-margins');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-nyquist';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$...', 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$ passes through the negative real axis at the point
+', '**Idea:** Negative real axis = phase −180°.
+
+**Steps:** $-\dfrac{\pi}{2} - 0.25\omega = -\pi$ → $\omega = 2\pi$. $|G| = \pi/2\pi = 0.5$ → **$(-0.5, j0)$**.
+
+**Trap:** Forgetting the integrator''s −90°.
+
+**Also remember:** GM $= 1/0.5 = 2$ (6 dB).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$...'), stem_md = 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$ passes through the negative real axis at the point
+', solution_md = '**Idea:** Negative real axis = phase −180°.
+
+**Steps:** $-\dfrac{\pi}{2} - 0.25\omega = -\pi$ → $\omega = 2\pi$. $|G| = \pi/2\pi = 0.5$ → **$(-0.5, j0)$**.
+
+**Trap:** Forgetting the integrator''s −90°.
+
+**Also remember:** GM $= 1/0.5 = 2$ (6 dB).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$(-0.5, j0)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(-0.75, j0)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(-1.25, j0)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(-1.5, j0)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-nyquist';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive...', 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive real numbers. For a Nyquist path enclosing the entire imaginary axis and right half of the s-plane in the clockwise direction, the Nyquist plot of $(1 + G(s))$ encircles the origin of the $(1 + G(s))$-plane once in the clockwise direction and never passes through this origin for a certain value of $K$. Then, the number of poles of $\dfrac{G(s)}{1 + G(s)}$ lying in the open right half of the s-plane is
+', '**Idea:** Nyquist: $Z = N + P$ (clockwise encirclements counted positive).
+
+**Steps:** $P$ = open-loop RHP poles = 1 (at $s = b$). $N = 1$. $Z = 1 + 1 = $ **2**.
+
+**Trap:** Forgetting the open-loop RHP pole.
+
+**Also remember:** for stability with $P$ RHP poles you need $P$ **anticlockwise** encirclements.
+', 'READY', 'NAT', 2, 2, 1, 'UNVERIFIED', 'gate-2020-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive...'), stem_md = 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive real numbers. For a Nyquist path enclosing the entire imaginary axis and right half of the s-plane in the clockwise direction, the Nyquist plot of $(1 + G(s))$ encircles the origin of the $(1 + G(s))$-plane once in the clockwise direction and never passes through this origin for a certain value of $K$. Then, the number of poles of $\dfrac{G(s)}{1 + G(s)}$ lying in the open right half of the s-plane is
+', solution_md = '**Idea:** Nyquist: $Z = N + P$ (clockwise encirclements counted positive).
+
+**Steps:** $P$ = open-loop RHP poles = 1 (at $s = b$). $N = 1$. $Z = 1 + 1 = $ **2**.
+
+**Trap:** Forgetting the open-loop RHP pole.
+
+**Also remember:** for stability with $P$ RHP poles you need $P$ **anticlockwise** encirclements.
+', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-nyquist';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$....', 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$. Which of the following is true about the stability of the system?
+', '**Idea:** With $|GH| < 1$ the Nyquist plot stays inside the unit circle, so it can **never** encircle −1: $N = 0$.
+
+**Steps:** $Z = N + P = P$. Closed loop stable iff $P = 0$, i.e. **all poles of $GH$ in the LHP**.
+
+**Trap:** (A) ignores open-loop unstable poles.
+
+**Also remember:** this is the "small gain" idea.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$....'), stem_md = 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$. Which of the following is true about the stability of the system?
+', solution_md = '**Idea:** With $|GH| < 1$ the Nyquist plot stays inside the unit circle, so it can **never** encircle −1: $N = 0$.
+
+**Steps:** $Z = N + P = P$. Closed loop stable iff $P = 0$, i.e. **all poles of $GH$ in the LHP**.
+
+**Trap:** (A) ignores open-loop unstable poles.
+
+**Also remember:** this is the "small gain" idea.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The system is always stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The system is stable if all zeros of $G(s)H(s)$ are in left half of the s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The system is stable if all poles of $G(s)H(s)$ are in left half of the s-plane', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is not possible to say whether or not the system is stable from the information given', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-nyquist';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the...', 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the Nyquist contour in the s-plane is mapped into a point at
+', '**Idea:** On the infinite arc, $s \to \infty$.
+
+**Steps:** $\lim_{s\to\infty}\dfrac{3s + 5}{s - 1} = $ **3**.
+
+**Trap:** −5 is the value at $s = 0$.
+
+**Also remember:** strictly proper $GH$ maps the arc to the origin; a proper one (equal degrees) to a constant.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the...'), stem_md = 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the Nyquist contour in the s-plane is mapped into a point at
+', solution_md = '**Idea:** On the infinite arc, $s \to \infty$.
+
+**Steps:** $\lim_{s\to\infty}\dfrac{3s + 5}{s - 1} = $ **3**.
+
+**Trap:** −5 is the value at $s = 0$.
+
+**Also remember:** strictly proper $GH$ maps the arc to the origin; a proper one (equal degrees) to a constant.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$G(s)H(s) = \infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$G(s)H(s) = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$G(s)H(s) = 3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$G(s)H(s) = -5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-nyquist';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it...', 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it passes to the left of the point −1). The closed loop system is
+', '**Idea:** Open-loop stable: $P = 0$. Crossing to the **left** of −1 means the full Nyquist plot encircles −1.
+
+**Steps:** $N \ne 0$ → $Z = N + P > 0$ → **unstable**. (Gain margin $= 1/1.42 < 1$, negative in dB.)
+
+**Trap:** (D): the encirclement is double (the mirror half adds another), giving **two** RHP poles.
+
+**Also remember:** marginal stability is when the plot passes exactly through −1.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it...'), stem_md = 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it passes to the left of the point −1). The closed loop system is
+', solution_md = '**Idea:** Open-loop stable: $P = 0$. Crossing to the **left** of −1 means the full Nyquist plot encircles −1.
+
+**Steps:** $N \ne 0$ → $Z = N + P > 0$ → **unstable**. (Gain margin $= 1/1.42 < 1$, negative in dB.)
+
+**Trap:** (D): the encirclement is double (the mirror half adds another), giving **two** RHP poles.
+
+**Also remember:** marginal stability is when the plot passes exactly through −1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'always stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'marginally stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unstable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unstable with one pole on the RH s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ct-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 52, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1992-2024, ESE 2021-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ct-ch1-mock-pyq');

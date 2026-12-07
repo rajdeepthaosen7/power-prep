@@ -1,0 +1,467 @@
+# Crash course Round 3 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2013-6
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2013
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two systems with impulse responses $h_1(t)$ and $h_2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by
+  options:
+  - label: A
+    md: product of $h_1(t)$ and $h_2(t)$
+  - label: B
+    md: sum of $h_1(t)$ and $h_2(t)$
+  - label: C
+    md: convolution of $h_1(t)$ and $h_2(t)$
+    correct: true
+  - label: D
+    md: subtraction of $h_2(t)$ from $h_1(t)$
+  solution: |
+    **Idea:** The output of the first block is the input of the second.
+
+    **Steps:** $y = (x * h_1) * h_2 = x * (h_1 * h_2)$ → overall $h = $ **$h_1 * h_2$** (convolution). In $s$: $H = H_1H_2$ (product of transfer functions).
+
+    **Trap:** Product is true for **transfer functions**, not impulse responses.
+
+    **Also remember:** parallel blocks → impulse responses **add**.
+- key: aegcl-2023-4
+  topic: sg2-impulse-step
+  sources:
+  - code: AEGCL-2023
+    q: '4'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
+  options:
+  - label: A
+    md: zero
+  - label: B
+    md: '1'
+    correct: true
+  - label: C
+    md: '2'
+  - label: D
+    md: '3'
+  solution: |
+    **Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
+
+    **Steps:** $s(t) = u(t - 1) + u(t - 3)$. At $t = 2$: $1 + 0 = $ **1**.
+
+    **Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
+
+    **Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
+- key: gate-2013-4
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2013
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is
+  options:
+  - label: A
+    md: $\dfrac{t^2}{2}u(t)$
+  - label: B
+    md: $\dfrac{t(t - 1)}{2}u(t - 1)$
+  - label: C
+    md: $\dfrac{(t - 1)^2}{2}u(t - 1)$
+    correct: true
+  - label: D
+    md: $\dfrac{t^2 - 1}{2}u(t - 1)$
+  solution: |
+    **Idea:** Find the step response, then use time invariance (delay by 1).
+
+    **Steps:** Step response $= \int_0^t\tau\,d\tau = \dfrac{t^2}{2}u(t)$. Delay by 1: **$\dfrac{(t-1)^2}{2}u(t-1)$**.
+
+    **Trap:** (D) delays only the step, not the whole response.
+
+    **Also remember:** a delayed input gives an equally delayed output.
+- key: gate-2011-17
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2011
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t > 0$, the convolution $z(t) = x(t) * y(t)$ is
+  options:
+  - label: A
+    md: $e^{-t} - e^{-2t}$
+    correct: true
+  - label: B
+    md: $e^{-3t}$
+  - label: C
+    md: $e^{+t}$
+  - label: D
+    md: $e^{-t} + e^{-2t}$
+  solution: |
+    **Idea:** Use Laplace: convolution → product.
+
+    **Steps:** $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$ → **$e^{-t} - e^{-2t}$** ($t > 0$).
+
+    **Trap:** $e^{-3t}$ multiplies the signals instead of convolving.
+
+    **Also remember:** check $t = 0$: convolution of two finite signals starts at 0 ✓.
+- key: gate-2021-7
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2021
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two discrete-time linear time-invariant systems with impulse responses $h_1[n] = \delta[n - 1] + \delta[n + 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$ are connected in cascade, where $\delta[n]$ is the Kronecker delta. The impulse response of the cascaded system is
+  options:
+  - label: A
+    md: $\delta[n - 2] + \delta[n + 1]$
+  - label: B
+    md: $\delta[n - 1]\delta[n] + \delta[n + 1]\delta[n - 1]$
+  - label: C
+    md: $\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$
+    correct: true
+  - label: D
+    md: $\delta[n]\delta[n - 1] + \delta[n - 2]\delta[n + 1]$
+  solution: |
+    **Idea:** $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$ (shifts add).
+
+    **Steps:** Multiply out: $(\delta_{n-1} + \delta_{n+1}) * (\delta_n + \delta_{n-1}) = \delta[n-1] + \delta[n-2] + \delta[n+1] + \delta[n]$ → **(C)**.
+
+    **Trap:** (B), (D) multiply deltas instead of convolving.
+
+    **Also remember:** convolving with $\delta[n - k]$ just shifts by $k$.
+- key: gate-2025-20
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2025
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is
+  options:
+  - label: A
+    md: $x[n] + x[n - 1] + x[n - 2]$
+    correct: true
+  - label: B
+    md: $x[n - 1] + x[n] + x[n + 1]$
+  - label: C
+    md: $x[n] + x[n + 1] + x[n + 2]$
+  - label: D
+    md: $x[n] + 2x[n - 1] + x[n - 2]$
+  solution: |
+    **Idea:** $y[n] = \sum_k h[k]x[n - k]$.
+
+    **Steps:** $h[0] = h[1] = h[2] = 1$ → $y[n] = x[n] + x[n-1] + x[n-2]$ **(A)**: a 3-point moving sum.
+
+    **Trap:** (C) uses future inputs — it would need $h$ at negative $n$.
+
+    **Also remember:** an FIR system like this is always BIBO stable.
+- key: gate-2008-7
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2008
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial condition, and denoting the unit step function by $u(t)$, $y(t)$ can be of the form
+  options:
+  - label: A
+    md: $e^{-t}$
+  - label: B
+    md: $e^{t}$
+  - label: C
+    md: $e^{t}u(t)$
+  - label: D
+    md: $e^{-t}u(t)$
+    correct: true
+  solution: |
+    **Idea:** Take the Laplace transform.
+
+    **Steps:** $(s + 1)Y = 1$ → $Y = \dfrac{1}{s+1}$ → **$e^{-t}u(t)$**.
+
+    **Trap:** (A) without $u(t)$ is non-zero for $t < 0$, which a zero-initial-condition response cannot be.
+
+    **Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
+- key: gate-2008-3
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2008
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system will be of the form $Ke^{-\beta t}\sin(vt + \phi)$ where
+  options:
+  - label: A
+    md: $\beta$ need not be equal to $\alpha$ but $v$ equal to $\omega$
+  - label: B
+    md: $v$ need not be equal to $\omega$ but $\beta$ equal to $\alpha$
+  - label: C
+    md: $\beta$ equal to $\alpha$ and $v$ equal to $\omega$
+    correct: true
+  - label: D
+    md: $\beta$ need not be equal to $\alpha$ and $v$ need not be equal to $\omega$
+  solution: |
+    **Idea:** $e^{st}$ with complex $s = -\alpha \pm j\omega$ is an **eigenfunction** of an LTI system.
+
+    **Steps:** Output $= H(s)e^{st}$: only magnitude and phase change. So **$\beta = \alpha$ and $v = \omega$**.
+
+    **Trap:** An LTI system never creates new frequencies.
+
+    **Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
+- key: gate-2018-16
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2018
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is
+  options:
+  - label: A
+    md: $kx(t)$, where $k$ is an eigenvalue
+    correct: true
+  - label: B
+    md: $ke^{j\omega t}x(t)$, where $k$ is an eigenvalue and $e^{j\omega t}$ is a complex exponential signal
+  - label: C
+    md: $x(t)e^{j\omega t}$, where $e^{j\omega t}$ is a complex exponential signal
+  - label: D
+    md: $kH(\omega)$, where $k$ is an eigenvalue and $H(\omega)$ is a frequency response of the system
+  solution: |
+    **Idea:** Definition: the output is the **same signal scaled** by a constant.
+
+    **Steps:** Output $= kx(t)$ **(A)**. For LTI systems $e^{st}$ is such a signal with $k = H(s)$.
+
+    **Trap:** Multiplying by $e^{j\omega t}$ changes the signal's shape.
+
+    **Also remember:** $\cos\omega t$ alone is **not** an eigenfunction unless $H$ is real (it gets a phase shift).
+- key: gate-2008-19
+  topic: sg2-causality-stability
+  sources:
+  - code: GATE-2008
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of superposition holds. Statement (II): $h(t) = 0$ for $t < 0$. Which one of the following statements is correct?
+  options:
+  - label: A
+    md: Statement (I) is correct and Statement (II) is wrong
+  - label: B
+    md: Statement (II) is correct and Statement (I) is wrong
+  - label: C
+    md: Both Statement (I) and Statement (II) are wrong
+  - label: D
+    md: Both Statement (I) and Statement (II) are correct
+    correct: true
+  solution: |
+    **Idea:** "Linear" gives superposition; "causal LTI" gives $h(t) = 0$ for $t < 0$.
+
+    **Steps:** Both follow from the given words → **both correct**.
+
+    **Trap:** None — just read "linear" and "causal".
+
+    **Also remember:** causal means the output never depends on future inputs.
+- key: aegcl-2023-1
+  topic: sg2-causality-stability
+  sources:
+  - code: AEGCL-2023
+    q: '1'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
+  options:
+  - label: A
+    md: $\sum_{k=-\infty}^{\infty}h[k] = 0$
+  - label: B
+    md: $\sum_{k=-\infty}^{\infty}|h[k]|^2 < \infty$
+  - label: C
+    md: $\sum_{k=-\infty}^{\infty}|h[k]| < \infty$
+    correct: true
+  - label: D
+    md: $\sum_{k=-\infty}^{\infty}h[k] < \infty$
+  solution: |
+    **Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
+
+    **Steps:** **$\sum|h[k]| < \infty$**.
+
+    **Trap:** Finite energy ($\sum|h|^2$) is not enough.
+
+    **Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
+- key: gate-2013-5
+  topic: sg2-causality-stability
+  sources:
+  - code: GATE-2013
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?
+  options:
+  - label: A
+    md: All the poles of the system must lie on the left side of the $j\omega$ axis.
+  - label: B
+    md: Zeros of the system can lie anywhere in the s-plane.
+  - label: C
+    md: All the poles must lie within $|s| = 1$.
+    correct: true
+  - label: D
+    md: All the roots of the characteristic equation must be located on the left side of the $j\omega$ axis.
+  solution: |
+    **Idea:** For continuous time, the stability boundary is the **$j\omega$ axis**, not the unit circle.
+
+    **Steps:** A pole at $s = -10$ is outside $|s| = 1$ yet stable → (C) is **not true**.
+
+    **Trap:** The unit circle rule belongs to **discrete** time ($z$-plane).
+
+    **Also remember:** zeros do not affect stability.
+- key: gate-2019-7
+  topic: sg2-causality-stability
+  sources:
+  - code: GATE-2019
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output of a causal linear time-invariant system?
+  options:
+  - label: A
+    md: $e^{+at}u(t)$
+  - label: B
+    md: $e^{-a(t-T)}u(t)$
+  - label: C
+    md: $1 + e^{-at}u(t)$
+    correct: true
+  - label: D
+    md: $e^{-a(t+T)}u(t)$
+  solution: |
+    **Idea:** Causal ⇔ $h(t) = 0$ for $t < 0$.
+
+    **Steps:** In (C), the "1" has no $u(t)$, so $h(t) = 1$ for $t < 0$ → **not causal**. The others are all multiplied by $u(t)$.
+
+    **Trap:** (A) grows (unstable) but is still causal.
+
+    **Also remember:** causality and stability are separate properties.
+- key: gate-2017-1-3
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2017_1
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $z(t) = x(t) * y(t)$, where $*$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.
+  options:
+  - label: A
+    md: $c\cdot x(ct) * y(ct)$
+    correct: true
+  - label: B
+    md: $x(ct) * y(ct)$
+  - label: C
+    md: $c\cdot x(t) * y(ct)$
+  - label: D
+    md: $c\cdot x(ct) * y(t)$
+  solution: |
+    **Idea:** Substitute in the convolution integral.
+
+    **Steps:** $x(ct) * y(ct) = \int x(c\tau)y(ct - c\tau)d\tau$; put $\lambda = c\tau$: $= \dfrac1c\int x(\lambda)y(ct - \lambda)d\lambda = \dfrac1cz(ct)$. So $z(ct) = $ **$c\,x(ct) * y(ct)$**.
+
+    **Trap:** Forgetting the $1/c$ from $d\tau$.
+
+    **Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
+- key: gate-2024-15
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2024
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
+  options:
+  - label: A
+    md: It is an even signal.
+    correct: true
+  - label: B
+    md: It is an odd signal.
+  - label: C
+    md: It is a causal signal.
+  - label: D
+    md: It is an anti-causal signal.
+  solution: |
+    **Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
+
+    **Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
+
+    **Trap:** Causality depends on where $x$ lives; evenness is always true.
+
+    **Also remember:** autocorrelation peaks at $t = 0$.
