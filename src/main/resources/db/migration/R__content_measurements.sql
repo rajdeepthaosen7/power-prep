@@ -60,9 +60,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Shunts, multipliers, ohms per volt and loading', 'me1-range-extension', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'Chapter 1 at a glance', 'me1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'bridges-potentiometers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('dc-bridges-wheatstone-sensitivity-272', 'wheatstone-bridge-balance-sensitivity-365', 'ac-bridge-balance-condition-5', 'ac-bridges-which-bridge-measures-what-4', 'capacitor-loss-tan-delta-230', 'dc-potentiometer-1');
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'The wattmeter (quick notes)', 'me3-wattmeter', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: two-wattmeter method (quick notes)', 'me3-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Energy meter (quick notes)', 'me3-energy-meter', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'AC power and the dynamometer wattmeter', 'me3-wattmeter', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Wattmeter connections, errors, LPF wattmeter, calibration', 'me3-wattmeter-errors', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: Blondel and the two-wattmeter method', 'me3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Induction energy meter', 'me3-energy-meter', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('power-measurement-blondel-two-wattmeter-120', 'wattmeter-connections-errors-86', 'wattmeter-calibration-phantom-loading-2', 'three-voltmeter-method-238', 'energy-meter-constant-rev-kwh-3');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('instrument-transformers-ct-pt-271', 'instrument-transformers-ct-burden-319');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'cro-digital'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('cro-6', 'digital-meters-timer-counter-306');
@@ -949,67 +950,200 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - An "average-reading" meter scaled for sine waves gives a form-factor error on other waveforms.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'The wattmeter (quick notes)', '## The dynamometer (electrodynamic) wattmeter
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'AC power and the dynamometer wattmeter', '## What power is in an AC circuit
+
+In a DC circuit, power is simply $P = VI$. In an AC circuit the voltage and current change every instant, so the **instantaneous power** $p = v\,i$ also changes every instant. What we pay for, and what heats a resistor or turns a motor, is its **average** value.
+
+For $v = V_m\sin\omega t$ and $i = I_m\sin(\omega t - \phi)$:
+
+```formula
+$$p = vi = \frac{V_mI_m}{2}\left[\cos\phi - \cos(2\omega t - \phi)\right]$$
+$$P_{avg} = \frac{V_mI_m}{2}\cos\phi = VI\cos\phi \quad(V, I \text{ rms})$$
+```
+
+The second term pulses at **twice** the supply frequency (100 Hz on 50 Hz mains) and averages to zero. So a wattmeter must measure the **average of $v\times i$**, and ignore the 100 Hz pulsation.
+
+## The dynamometer (electrodynamic) wattmeter
 
 ```definition
-It has two coils:
-- **Current coil (CC)**: fixed, few turns of thick wire, **in series** with the load; carries load current $I$.
-- **Pressure (voltage) coil (PC)**: moving, many turns of fine wire with a **large series resistance**, connected **across** the load; carries a current proportional to $V$.
+A **dynamometer wattmeter** has two coils:
+- **Current coil (CC)** — two **fixed** coils, a few turns of thick wire, connected **in series with the load**. It carries the load current $i$ and makes a magnetic field $\propto i$.
+- **Pressure coil (PC)** or voltage coil — a **moving** coil of many turns of fine wire, with a **large non-inductive resistance** in series, connected **across** the load (in parallel). Its current $i_p = v/R_p \propto v$.
 ```
 
-The deflecting torque at each instant $\propto v\,i$. The moving system is too heavy to follow the 100 Hz pulsations, so it settles at the **average**:
+The moving coil sits in the field of the fixed coils. The force between them gives a torque proportional to (fixed-coil current) × (moving-coil current):
 
 ```formula
-$$\text{Reading} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi = \text{average active power}$$
+$$T_{inst} \propto i \times i_p \propto v\,i = p$$
+```
+
+The moving system (coil, spindle, pointer) is heavy compared with a 100 Hz pulsation, so it cannot follow it. It settles where the control spring''s torque balances the **average** deflecting torque:
+
+```formula
+$$\text{Deflection} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi \quad\text{(average active power)}$$
 ```
 
 ```remember
-- Works on both **AC and DC**; spring control, **air-friction damping**; scale roughly uniform.
-- The pressure coil is made **highly resistive** (big series resistance) so its current is nearly in phase with $V$. It cannot be purely resistive: the coil''s small inductance remains.
-- Only **same-frequency** voltage and current give average power. With $v = E_1\sin\omega t + E_3\sin3\omega t$ and current having 1st, 3rd and 5th: power $= \frac12E_1I_1\cos\phi_1 + \frac12E_3I_3\cos\phi_3$; the 5th harmonic current adds nothing.
-- **Down-scale reading** in one wattmeter (e.g. two-wattmeter at low pf): reverse the **current coil** connections and take the reading as negative.
+- The dynamometer wattmeter reads the **average active (real) power**, not the peak and not reactive power.
+- It works on **both AC and DC** (both coils reverse together on AC, like the universal motor).
+- **Spring control**; **air-friction damping** (eddy-current damping is avoided because a permanent magnet would disturb the weak working field).
+- Air-cored, so the working field is weak; stray fields can cause errors and the meter is shielded.
+- The scale is nearly **uniform** (deflection ∝ power).
 ```
 
-## What the meter reads: follow the coils
+## Why the pressure coil is highly resistive
+
+For the reading to be $VI\cos\phi$, the PC current must be **exactly in phase** with $V$. So the PC circuit should be a pure resistance. A large non-inductive resistance (several kΩ) is put in series with the moving coil. Its small inductance cannot be removed fully, so the PC circuit is **highly resistive, but not purely resistive**. That leftover inductance causes an error at low power factor (topic 2).
+
+## What exactly the wattmeter reads
+
+A wattmeter does not "know" which load you mean. It multiplies:
 
 ```remember
-- The meter multiplies **the voltage across its PC** by **the current in its CC** (and the cos of the angle between them).
-- If the CC carries the current of $Z_1$ and $Z_2$ in series but the PC is across $Z_2$ only, it reads the **power in $Z_2$**.
+**the voltage across its pressure coil** × **the current through its current coil** × cos (angle between them).
 ```
 
-## Errors and the two connections
-
-```formula
-| Connection | Meter also reads | Use when |
-|---|---|---|
-| PC on **supply side** of CC | loss in CC: $I^2R_{CC}$ | load current **small** (high-impedance load) |
-| PC on **load side** of CC | loss in PC: $V^2/R_{PC}$ | load current **large** (low-impedance load) |
-```
-
-```example Connection error
+```example Follow the coils
 :::given
-200 V, 20 A, unity-pf load; CC 0.02 Ω; PC 1000 Ω connected on the supply side.
+Two loads $Z_1$ and $Z_2$ are in series. The current coil carries the series current $I$. The pressure coil is connected across $Z_2$ only.
 :::find
-Error of the reading.
-:::step True load power
+What does the meter read?
+:::step Current in CC
+$I$ (same through $Z_1$ and $Z_2$)
+:::step Voltage on PC
+$V_2$, the voltage across $Z_2$
+:::step Reading
+$V_2I\cos(\text{angle of } Z_2)$
+:::answer
+The power consumed by $Z_2$.
+```
+
+## Power with harmonics
+
+If voltage and current both contain harmonics, the meter still reads the average of $v\,i$. Products of **different** frequencies average to zero over a cycle; only **same-frequency** pairs give average power.
+
+```formula
+$$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms values, same harmonic order } n \text{ only})$$
+With peak values: $P = \frac12\sum E_nI_n\cos\phi_n$.
+```
+
+```example Harmonics in v and i
+:::given
+$v = E_1\sin\omega t + E_3\sin3\omega t$; $i = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin5\omega t$.
+:::find
+Average power.
+:::step 1st harmonic pair
+$\tfrac12E_1I_1\cos\phi_1$
+:::step 3rd harmonic pair
+$\tfrac12E_3I_3\cos\phi_3$
+:::step 5th harmonic current has no 5th harmonic voltage
+contributes 0
+:::answer
+$P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
+```
+
+## Quick revision
+
+```remember
+- AC power = average of $vi$ = $VI\cos\phi$; the 100 Hz part averages out.
+- CC fixed, series, thick; PC moving, parallel, fine wire + big series resistance.
+- Reads **average active power**; works on AC and DC; spring control, air damping.
+- PC is highly resistive (not purely resistive).
+- Reading = PC voltage × CC current × cos(angle).
+- Harmonics: only same-order $V$ and $I$ give power.
+```
+
+```watchout
+- "Highly inductive" pressure coil is wrong; it is highly **resistive**.
+- Don''t add a power term for a current harmonic that has no matching voltage harmonic.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter-errors'), 1, 'Wattmeter connections, errors, LPF wattmeter, calibration', '## Two ways to connect a wattmeter
+
+The current coil must be in series with the load and the pressure coil across it. But the PC can be joined on either side of the CC, and each way adds the power loss of one coil to the reading.
+
+```formula
+| Connection | The meter also reads | Use when |
+|---|---|---|
+| PC on the **supply side** of the CC (PC across CC + load) | the loss in the **current coil**, $I^2R_{CC}$ | load current is **small** (high-impedance load) |
+| PC on the **load side** of the CC (PC across load only) | the loss in the **pressure coil**, $V^2/R_{PC}$ | load current is **large** (low-impedance load) |
+```
+
+Why: in the supply-side connection, the PC voltage includes the small drop across the CC, so the meter reads load power + CC loss. In the load-side connection, the CC current includes the PC current, so the meter reads load power + PC loss. Choose the connection whose extra loss is smaller.
+
+```remember
+- High load impedance (small current) → $I^2R_{CC}$ is tiny → PC on the **supply side**.
+- Low load impedance (large current) → $V^2/R_{PC}$ is smaller → PC on the **load side**.
+```
+
+```example Size of the connection error
+:::given
+200 V, 20 A, unity-pf load; CC resistance 0.02 Ω; PC resistance 1000 Ω connected on the supply side.
+:::find
+Error in the reading.
+:::step True power
 $200\times20 = 4000$ W
-:::step Extra power the meter sees (CC loss)
-$20^2\times0.02 = 400\times0.02 = 8$ W
-:::step Fraction
+:::step Extra: CC loss $I^2R_{CC} = 20^2\times0.02$
+$400\times0.02 = 8$ W
+:::step As a fraction
 $8/4000 = 0.002$
 :::answer
-Reads 0.2 % **more**. (On the load side it would read the PC loss $200^2/1000 = 40$ W, 1 % more.)
+The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1 % more; so the supply-side connection is the better one here.)
+```
+
+### Compensated wattmeter
+
+To remove the PC-current error of the load-side connection, a **compensating coil** is wound together with the current coil, carrying the **pressure-coil current** in the **opposite** direction. Its field cancels the field of the PC current that flows through the CC, so the meter reads the load power alone.
+
+```remember
+The compensating coil of a (low power factor) wattmeter compensates the effect of the **pressure-coil current**, not the impedance of the current coil.
+```
+
+## The pressure-coil inductance error
+
+The PC circuit has resistance $R_p$ and a small inductance $L_p$, so its current lags the voltage by a small angle
+
+$$\beta = \tan^{-1}\frac{\omega L_p}{R_p}$$
+
+The meter then reads $VI\cos(\phi - \beta)\cos\beta$ instead of $VI\cos\phi$ (lagging load).
+
+```formula
+$$\text{Error fraction} \approx \tan\phi\,\tan\beta$$
 ```
 
 ```remember
-- **Compensated wattmeter:** a compensating coil carrying the PC current, wound with the CC but opposing it, cancels the PC-current error (the "voltage-coil circuit" effect).
-- **PC inductance error:** PC current lags $V$ by a small angle $\beta$; reading $\propto \cos(\phi-\beta)$. Error $\approx \tan\phi\tan\beta$, **large at low power factor**. Cure: a capacitor across part of the series resistance.
-- **LPF (low power factor) wattmeter:** for no-load tests; low-resistance PC, compensated, full scale at a low pf such as 0.2.
+- $\tan\phi$ is small at unity pf but **very large at low pf** ($\phi$ near 90°). So the error is serious at **low power factor**.
+- The cause: the voltage across and current through the **pressure coil are not in phase**.
+- Cure: a small **capacitor across part of the series resistance** makes the PC circuit purely resistive.
 ```
 
-```example Multiplying factor of an LPF wattmeter
+```example Why low pf is bad
 :::given
-Rated pf 0.2; set on 150 V and 10 A; scale has 150 divisions.
+$\beta = 0.5^\circ$ ($\tan\beta = 0.0087$).
+:::find
+Error at pf 1 and pf 0.1.
+:::step pf 1: $\tan0^\circ = 0$
+error $0$
+:::step pf 0.1: $\phi = 84.3^\circ$, $\tan\phi = 10$
+$10\times0.0087 = 0.087$
+:::answer
+No error at unity pf, but **8.7 %** at pf 0.1.
+```
+
+## Low power factor (LPF) wattmeter
+
+In no-load tests of transformers and motors, the power factor is very low (0.1–0.3). An ordinary wattmeter would deflect only a little (current and voltage at rated value but power small) and with large errors. An **LPF wattmeter** is made for this:
+- the PC has **low resistance**, so it takes more current and gives full-scale deflection at low pf;
+- it is **compensated** for PC current and for PC inductance;
+- it is marked with a **rated pf** (e.g. 0.2): full scale = $V\times I\times\text{rated pf}$.
+
+```formula
+$$\text{Multiplying factor} = \frac{V_{range}\times I_{range}\times\text{rated pf}}{\text{full-scale divisions}}$$
+```
+
+```example Multiplying factor
+:::given
+LPF wattmeter, rated pf 0.2; used on 150 V and 10 A; scale has 150 divisions.
 :::find
 Multiplying factor.
 :::step Full-scale power
@@ -1017,74 +1151,135 @@ $150\times10\times0.2 = 300$ W
 :::step Watts per division
 $300/150 = 2$
 :::answer
-Multiply the reading by 2.
+2: multiply each reading by 2.
 ```
 
-## Calibration and accuracy
+## Calibration and phantom loading
+
+A wattmeter is calibrated against a **DC potentiometer** (very accurate). Feeding a real load at rated current and voltage would waste a lot of power. **Phantom (fictitious) loading** avoids this:
+- the **current coil** is fed from a separate **low-voltage, high-current** source;
+- the **pressure coil** is fed from a separate **normal-voltage, low-current** source.
+
+The meter "sees" rated $V$ and rated $I$, but the total power drawn from the sources is small (only the coil losses).
 
 ```remember
-- Wattmeters are calibrated against a **DC potentiometer** using **phantom (fictitious) loading**: a low-voltage high-current source feeds the CC and a separate normal-voltage source feeds the PC, so very little real power is used.
-- "±1 % of true value" on 1250 W → 1237.5 W to 1262.5 W. "±1 % of full scale" is a fixed number of watts.
+Phantom loading is used because **the power consumed during calibration is very small**.
+```
+
+## Accuracy
+
+```remember
+- "±1 % of **true value**" → the band scales with the reading. True 1250 W → ±12.5 W → **1237.5 W to 1262.5 W**.
+- "±1 % of **full scale**" → a fixed number of watts at every reading, so the **percentage** error grows at low readings. Always use a meter near full scale.
+```
+
+## Quick revision
+
+```remember
+- PC on supply side → reads + CC loss; for small current (high-Z load).
+- PC on load side → reads + PC loss; for large current (low-Z load).
+- Compensating coil cancels the PC-current error.
+- PC inductance error ≈ $\tan\phi\tan\beta$: large at low pf.
+- LPF wattmeter: low-R PC, compensated; MF $= VI\cdot pf_{rated}/\text{divisions}$.
+- Phantom loading: separate sources for CC and PC; very little power used.
 ```
 
 ```watchout
-- The PC is highly resistive, **not** highly inductive.
-- PC-inductance error grows at **low** pf (not at unity pf).
+- High load impedance → supply side (not load side).
+- "% of true value" vs "% of full scale" give different bands.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase'), 1, 'Three-phase power: two-wattmeter method (quick notes)', '## Blondel''s theorem
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase'), 1, 'Three-phase power: Blondel and the two-wattmeter method', '## How many wattmeters?
+
+A three-phase load could be measured with three wattmeters, one per phase. But fewer will do.
 
 ```definition
-In an $n$-wire system, total power can be measured with **$n - 1$ wattmeters**, each current coil in one line and each pressure coil between that line and the common (last) line.
+**Blondel''s theorem:** In an $n$-wire system, the total power can be measured with **$n - 1$ wattmeters**. Each current coil is in one line; each pressure coil is connected from that line to a **common** line (the line that has no current coil).
 ```
 
-So a 3-phase **3-wire** system (balanced or unbalanced) needs **2** wattmeters; a 3-phase **4-wire** system needs **3**. One wattmeter is enough only for a balanced load.
+```formula
+| System | Wattmeters needed (balanced or unbalanced) |
+|---|---|
+| 1-phase, 2-wire | 1 |
+| 3-phase, **3-wire** | **2** |
+| 3-phase, 4-wire | 3 |
+```
 
-## Two-wattmeter method (balanced load)
+Only for a **balanced** load can a single wattmeter give the total (reading × 3, with an artificial star point).
 
-With line voltage $V_L$, line current $I_L$ and load angle $\phi$:
+Why $n - 1$ works: we can take any point as the common reference for the pressure coils. If we choose one of the lines, the wattmeter on that line would have zero voltage on its PC and read zero, so it can be removed.
+
+## Two-wattmeter method: why the sum is the total power
+
+Let the lines be R, Y, B. $W_1$ has its CC in line R and its PC between R and B; $W_2$ has its CC in Y and its PC between Y and B (B is the common line).
+
+In terms of instantaneous values:
+$$W_1 + W_2 = i_R(v_R - v_B) + i_Y(v_Y - v_B) = i_Rv_R + i_Yv_Y - v_B(i_R + i_Y)$$
+In a 3-wire system $i_R + i_Y + i_B = 0$, so $-(i_R + i_Y) = i_B$:
+$$W_1 + W_2 = v_Ri_R + v_Yi_Y + v_Bi_B = \text{total power}$$
+
+This works for **any** load, balanced or not, star or delta.
+
+## Readings for a balanced load
+
+For a balanced load with line voltage $V_L$, line current $I_L$ and load angle $\phi$ (lagging), work out the angle between each PC voltage and CC current. It comes out as $30^\circ - \phi$ for one meter and $30^\circ + \phi$ for the other:
 
 ```formula
 $$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
-
-$$P = W_1 + W_2, \qquad \tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+$$W_1 + W_2 = \sqrt3V_LI_L\cos\phi = P \qquad W_1 - W_2 = V_LI_L\sin\phi$$
+$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
 ```
 
+(The sum uses $\cos(A - B) + \cos(A + B) = 2\cos A\cos B$ with $A = 30^\circ$: $2\cos30^\circ = \sqrt3$. The difference uses $2\sin A\sin B$ with $2\sin30^\circ = 1$.)
+
+Also, $\sqrt3(W_1 - W_2) = \sqrt3V_LI_L\sin\phi$ = total **reactive** power $Q$.
+
+## How the readings change with power factor
+
+Put values of $\phi$ into the two formulas:
+
 ```formula
-| Power factor | Readings |
-|---|---|
-| 1 ($\phi = 0$) | $W_1 = W_2$ |
-| 0.866 ($\phi = 30^\circ$) | one reads **twice** the other |
-| 0.5 ($\phi = 60^\circ$) | one reads **zero** |
-| below 0.5 | one reads **negative** (reverse its CC and subtract) |
-| 0 ($\phi = 90^\circ$) | equal and opposite; total 0 |
+| pf | $\phi$ | $W_1$ ∝ cos(30° − φ) | $W_2$ ∝ cos(30° + φ) | So |
+|---|---|---|---|---|
+| 1 | 0° | cos 30° | cos 30° | $W_1 = W_2$ |
+| 0.866 | 30° | cos 0° = 1 | cos 60° = 0.5 | $W_1 = 2W_2$ |
+| 0.5 | 60° | cos(−30°) | cos 90° = 0 | $W_2 = 0$ |
+| below 0.5 | > 60° | positive | **negative** | one reads backwards |
+| 0 | 90° | cos(−60°) = 0.5 | cos 120° = −0.5 | equal and opposite, total 0 |
+```
+
+```remember
+- Equal readings → pf 1. One twice the other → pf 0.866 ($\phi = 30^\circ = \pi/6$). One zero → pf 0.5. Equal and opposite → pf 0.
+- A wattmeter that tries to read **backwards** (down-scale): reverse its **current-coil** connections, read it, and take that reading as **negative** when adding.
 ```
 
 ```example Readings 100 W and 250 W
 :::given
-$W_1 = 250$ W, $W_2 = 100$ W.
+$W_1 = 250$ W, $W_2 = 100$ W (balanced load).
 :::find
 Power factor.
-:::step Difference over sum
-$\dfrac{250-100}{250+100} = \dfrac{150}{350} = 0.4286$
-:::step Times $\sqrt3$
-$1.732\times0.4286 = 0.742 = \tan\phi$
-:::step Angle
-$\phi = 36.6^\circ$
+:::step Difference and sum
+$\dfrac{250 - 100}{250 + 100} = \dfrac{150}{350} = 0.4286$
+:::step Multiply by $\sqrt3$
+$1.732\times0.4286 = 0.742$
+:::step $\phi = \tan^{-1}0.742$
+$36.6^\circ$
+:::step $\cos36.6^\circ$
+$0.803$
 :::answer
-pf $= \cos36.6^\circ = 0.803$. Total power $= 350$ W.
+pf = 0.803. (Total power 350 W.)
 ```
 
 ```example Readings from power and pf
 :::given
-5 kW balanced load, pf 0.707 ($\phi = 45^\circ$).
+Balanced load: 5 kW at pf 0.707 ($\phi = 45^\circ$, $\tan\phi = 1$).
 :::find
 Each reading.
 :::step Sum
 $W_1 + W_2 = 5$ kW
-:::step Difference ($\tan45^\circ = 1$)
-$W_1 - W_2 = 5\times1/\sqrt3 = 2.887$ kW
-:::step Add the two lines and halve
+:::step From $\tan\phi$: $W_1 - W_2 = (W_1 + W_2)\tan\phi/\sqrt3$
+$5\times1/1.732 = 2.887$ kW
+:::step Add the two equations and halve
 $W_1 = (5 + 2.887)/2 = 3.94$ kW
 :::step Subtract
 $W_2 = 5 - 3.94 = 1.06$ kW
@@ -1092,51 +1287,86 @@ $W_2 = 5 - 3.94 = 1.06$ kW
 3.94 kW and 1.06 kW.
 ```
 
-```example Readings from $V$, $I$ and $\phi$
+```example One reads half the other
 :::given
-415 V, 20 A, $\phi = 30^\circ$ lagging.
+Both positive; one is half the other.
 :::find
-$W_1$, $W_2$.
-:::step $V_LI_L$
-$415\times20 = 8300$
-:::step $W_1 = 8300\cos0^\circ$
-$8300$ W
-:::step $W_2 = 8300\cos60^\circ$
-$4150$ W
+pf.
+:::step Let $W_2 = 1$, $W_1 = 2$: ratio of difference to sum
+$\dfrac{2-1}{2+1} = \dfrac13$
+:::step Times $\sqrt3$
+$\tan\phi = \dfrac{\sqrt3}{3} = \dfrac{1}{\sqrt3}$
 :::answer
-8.3 kW and 4.15 kW (ratio 2:1 ✓ for pf 0.866).
+$\phi = 30^\circ$, pf = 0.866.
+```
+
+## Quick revision
+
+```remember
+- Blondel: $n - 1$ wattmeters; 3-phase 3-wire → 2 (balanced or unbalanced).
+- $P = W_1 + W_2$; $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$; $Q = \sqrt3(W_1 - W_2)$.
+- pf 1: equal; 0.866: 2:1; 0.5: one zero; below 0.5: one negative; 0: equal and opposite.
 ```
 
 ```watchout
-- Forgetting $\sqrt3$ in $\tan\phi$ is the most common slip.
-- A negative reading is real power flowing "backwards" in that meter; keep its sign when you add.
+- Don''t forget $\sqrt3$ in $\tan\phi$.
+- Keep the minus sign of a reversed reading when adding.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter'), 1, 'Energy meter (quick notes)', '## Induction-type energy meter
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter'), 1, 'Induction energy meter', '## Power vs energy
 
-```definition
-A single-phase energy meter has an aluminium **disc** turned by eddy currents from two magnets: the **shunt magnet** (pressure coil, across the supply) and the **series magnet** (current coil, in the line). A **brake magnet** (permanent magnet) gives a braking torque proportional to speed. The disc speed is proportional to **power**, so the number of revolutions is proportional to **energy**, counted by the **register**.
-```
+A wattmeter shows **power** at this moment (watts). The electricity bill is for **energy**: power × time. The unit used is the **kilowatt-hour (kWh)**, also called one "unit":
 
 ```formula
-$$\text{Meter constant } K = \frac{\text{revolutions}}{\text{energy in kWh}}, \qquad \text{revolutions} = K \times P(\text{kW}) \times t(\text{h})$$
+$$\text{Energy (kWh)} = P\text{ (kW)}\times t\text{ (h)}, \qquad 1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J}$$
 ```
+
+An **energy meter** is an **integrating** instrument: it adds up power over time. The classic one is the **single-phase induction-type energy meter**.
+
+## Construction
+
+```definition
+- **Shunt magnet** (pressure coil): many turns of fine wire, connected **across** the supply. Its flux $\phi_p$ is proportional to $V$ and lags $V$ by almost 90° (the coil is highly inductive).
+- **Series magnet** (current coil): a few turns of thick wire, in **series** with the load. Its flux $\phi_c$ is proportional to $I$ and in phase with $I$.
+- **Aluminium disc**: mounted on a spindle between the two magnets. It is non-magnetic but conducting.
+- **Brake magnet**: a permanent magnet near the edge of the disc.
+- **Register** (counting mechanism): gears from the spindle that count revolutions and show kWh.
+```
+
+## How it works
+
+1. The two alternating fluxes $\phi_p$ and $\phi_c$ cut the disc and induce **eddy currents** in it.
+2. Each flux reacts with the eddy currents of the other, producing a **driving torque**. Because the two fluxes are displaced in phase (by $90^\circ - \phi$) and in space, the torque is
+$$T_d \propto \phi_p\phi_c\sin(90^\circ - \phi) \propto VI\cos\phi = P$$
+So the driving torque is proportional to **power**. This needs the shunt flux to lag $V$ by **exactly 90°** (adjusted by the "lag adjustment").
+3. As the disc turns through the field of the **brake magnet**, eddy currents are induced that oppose the motion. This **braking torque is proportional to the speed** $N$.
+4. The disc settles at the speed where the two torques balance:
+$$N \propto P$$
+5. So the number of revolutions in a time $t$ is $\int N\,dt \propto \int P\,dt$ = **energy**. The register counts revolutions.
+
+```formula
+$$\text{Meter constant } K = \frac{\text{revolutions}}{\text{energy in kWh}}\ \ (\text{rev/kWh}), \qquad \text{revolutions} = K\times P(\text{kW})\times t(\text{h})$$
+```
+
+## Meter constant problems
+
+The recipe is always the same: **convert to kW and hours**, then use rev = $K \times$ kWh.
 
 ```example Meter constant
 :::given
 10 revolutions in 100 s with a 450 W load.
 :::find
-$K$ in rev/kWh.
-:::step Power in kW
-$450\ \text{W} = 0.45$ kW
-:::step Time in hours
-$100/3600 = 0.02778$ h
-:::step Energy
-$0.45\times0.02778 = 0.0125$ kWh
-:::step Revs per kWh
-$10/0.0125 = 800$
+$K$ (rev/kWh).
+:::step kW
+$0.45$
+:::step Hours: $100/3600$
+$0.02778$ h
+:::step Energy: $0.45\times0.02778$
+$0.0125$ kWh
+:::step $K = 10/0.0125$
+$800$
 :::answer
-$K = 800$ rev/kWh
+800 rev/kWh. Without a calculator: in 1 hour (36 × 100 s) it would make 360 rev for 0.45 kWh; $360/0.45 = 800$ ✓.
 ```
 
 ```example Load power from disc speed
@@ -1144,42 +1374,60 @@ $K = 800$ rev/kWh
 $K = 1200$ rev/kWh; 5 revolutions in 75 s.
 :::find
 Load power.
-:::step Energy for 5 revs
-$5/1200 = 0.004167$ kWh
-:::step Time in hours
-$75/3600 = 0.02083$ h
-:::step Power
+:::step Energy for 5 revs: $5/1200$
+$0.004167$ kWh
+:::step Hours: $75/3600$
+$0.02083$ h
+:::step Power = energy ÷ time
 $0.004167/0.02083 = 0.2$ kW
 :::answer
-200 W.
+200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
 ```
 
-```example Energy over an hour
+```example Meter constant from current and time
 :::given
-$K = 600$ rev/kWh; 500 revolutions in 30 s.
+230 V, 20 A, unity pf; 2300 revolutions in 2 hours.
 :::find
-Energy used in one hour at that rate.
-:::step Revs in one hour
-$500\times(3600/30) = 500\times120 = 60000$
-:::step Divide by $K$
-$60000/600 = 100$
+$K$.
+:::step Power: $230\times20$
+$4600$ W $= 4.6$ kW
+:::step Energy in 2 h
+$4.6\times2 = 9.2$ kWh
+:::step $K = 2300/9.2$
+$250$
 :::answer
-100 kWh (units).
+250 rev/kWh.
 ```
 
 ## Errors and adjustments
 
+```formula
+| Problem / adjustment | What it is | Cure / how |
+|---|---|---|
+| **Creeping** | the disc keeps turning slowly with **no load** (only the pressure coil energised), due to over-compensated friction, overvoltage or vibration | two small **holes** drilled on opposite sides of the disc (the disc stops when a hole comes under the shunt magnet), or a small iron piece on the spindle |
+| **Lag (pf) adjustment** | the shunt flux must lag $V$ by exactly 90° | **shading band / copper loop** on the shunt magnet |
+| **Light-load (friction) adjustment** | friction makes the meter slow at light loads | a small extra driving torque (shading vane) |
+| **Full-load (speed) adjustment** | sets the correct speed at full load | move the **brake magnet** (in/out from the disc centre) |
+```
+
 ```remember
-- **Creeping**: the disc turns slowly with **no load** (pressure coil energised only), from over-compensation of friction or overvoltage. Cure: two small **holes** drilled on opposite sides of the disc (or a small iron piece on the spindle).
-- **Lag adjustment** (shading band / copper loop on the shunt magnet): makes the shunt flux lag $V$ by exactly 90° so the meter reads correctly at all pf.
-- **Friction (light-load) adjustment**: a small extra torque to overcome friction at light load.
-- **Speed (full-load) adjustment**: move the **brake magnet**.
-- Energy meters are tested with **phantom loading** too.
+- **Creeping** happens only in **energy meters**; indicating instruments (ammeters, voltmeters, wattmeters) have control springs, so they cannot keep turning.
+- Energy meters are tested at many loads using **phantom loading** (as for wattmeters).
+- Today, most consumer meters are **electronic (static)** meters, but the induction meter is still asked in exams.
+```
+
+## Quick revision
+
+```remember
+- Energy meter = integrating instrument; driving torque ∝ $P$, braking torque ∝ $N$ → $N \propto P$ → revolutions ∝ energy.
+- $K$ = rev/kWh; rev $= K\times\text{kW}\times\text{h}$.
+- Creeping: no-load rotation; holes in the disc.
+- Brake magnet → speed (full-load) adjustment; shading band → lag adjustment.
 ```
 
 ```watchout
-- Change seconds to hours before working with kWh.
-- Creeping happens only in **energy meters** (indicating instruments have control springs).
+- Convert seconds to hours before using kWh.
+- Watts to kW: divide by 1000.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -8098,7 +8346,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8146,7 +8394,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-25';
@@ -8275,7 +8523,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-19';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8315,7 +8563,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-16';
@@ -8454,7 +8702,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1999-1-11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8498,7 +8746,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'pressure coil are not in quadrature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-16';
@@ -8585,7 +8833,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2004-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8625,9 +8873,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 % more', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-98';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8667,9 +8915,9 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8709,7 +8957,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'on-site calibration is possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-30';
@@ -8921,7 +9169,7 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8961,7 +9209,7 @@ $125 - 100 = 25$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1240 W to 1260 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 124, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1994-2025, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq');

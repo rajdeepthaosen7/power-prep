@@ -68,7 +68,7 @@
 
     **Also remember:** always find which voltage the pressure coil sees.
 - key: gate-2011-10
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: GATE-2011
     q: '10'
@@ -202,7 +202,7 @@
 
     **Also remember:** total power $= W_1 + W_2 = 350$ W.
 - key: gate-2014-s3-19
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: GATE-2014
     q: S3-Q19
@@ -342,7 +342,7 @@
 
     **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
 - key: gate-1999-1-11
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: GATE-1999
     q: '1.11'
@@ -440,7 +440,7 @@
 
     **Also remember:** 3-phase 4-wire needs 3.
 - key: gate-2004-25
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: GATE-2004
     q: '25'
@@ -471,7 +471,7 @@
 
     **Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
 - key: apdcl-2023-98
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: APDCL-2023
     q: '98'
@@ -502,7 +502,7 @@
 
     **Also remember:** a compensated wattmeter removes the pressure-coil error.
 - key: apdcl-2023-2
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: APDCL-2023
     q: '2'
@@ -688,7 +688,7 @@
 
     **Also remember:** the meter constant is printed on the energy meter nameplate.
 - key: forest-2025-25
-  topic: me3-wattmeter
+  topic: me3-wattmeter-errors
   sources:
   - code: FOREST-2025
     q: '25'

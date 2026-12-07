@@ -34,9 +34,10 @@ chapters:
 
     dir: 03-power-energy
     topics:
-      - {slug: me3-wattmeter, name: "The wattmeter (quick notes)", note: 01-wattmeter.md}
-      - {slug: me3-three-phase, name: "Three-phase power: two-wattmeter method (quick notes)", note: 02-three-phase.md}
-      - {slug: me3-energy-meter, name: "Energy meter (quick notes)", note: 03-energy-meter.md}
+      - {slug: me3-wattmeter, name: "AC power and the dynamometer wattmeter", note: 01-wattmeter.md}
+      - {slug: me3-wattmeter-errors, name: "Wattmeter connections, errors, LPF wattmeter, calibration", note: 02-wattmeter-errors.md}
+      - {slug: me3-three-phase, name: "Three-phase power: Blondel and the two-wattmeter method", note: 03-three-phase.md}
+      - {slug: me3-energy-meter, name: "Induction energy meter", note: 04-energy-meter.md}
     name: Measurement of power and energy
     sort: 3
     description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.
