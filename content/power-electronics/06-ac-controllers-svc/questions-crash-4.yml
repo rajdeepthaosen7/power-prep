@@ -1,0 +1,126 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2008-17
+  topic: pe6-ac-controllers
+  sources:
+  - code: GATE-2008
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output voltage not controllable?
+  options:
+  - label: A
+    md: 0° < α < 45°
+    correct: true
+  - label: B
+    md: 45° < α < 135°
+  - label: C
+    md: 90° < α < 180°
+  - label: D
+    md: 135° < α < 180°
+  solution: |
+    **Idea:** With an R–L load, current lags by $\phi$; firing before $\phi$ just gives full sine-wave conduction.
+
+    **Steps:** $\phi = \tan^{-1}(50/50) = 45^\circ$. For **α < 45°** the output stays the full sine: no control.
+
+    **Trap:** Thinking control starts at α = 0 as with a resistive load.
+
+    **Also remember:** control range for R–L load: $\phi \le \alpha \le 180^\circ$.
+- key: gate-2024-28
+  topic: pe6-ac-controllers
+  sources:
+  - code: GATE-2024
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
+  options:
+  - label: A
+    md: 15°
+  - label: B
+    md: 30°
+    correct: true
+  - label: C
+    md: 45°
+  - label: D
+    md: 60°
+  solution: |
+    **Idea:** Minimum controllable α = load angle $\phi$.
+
+    **Steps:** $X_L = 314.16\times0.01837 = 5.77$ Ω. $\phi = \tan^{-1}(5.77/10) = $ **30°**.
+
+    **Trap:** Using $\cos^{-1}$ of something.
+
+    **Also remember:** $\tan30^\circ = 0.577$.
+- key: apdcl-2023-26
+  topic: pe6-svc
+  sources:
+  - code: APDCL-2023
+    q: '26'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
+  options:
+  - label: A
+    md: thyristor-controlled reactor (TCR) and a fixed capacitor
+  - label: B
+    md: TCR and a capacitor bank
+  - label: C
+    md: TCR bank and a thyristor-switched capacitor (TSC) bank
+    correct: true
+  - label: D
+    md: fixed reactor and fixed capacitor
+  solution: |
+    **Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
+
+    **Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+
+    **Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
+
+    **Also remember:** STATCOM (VSC based) is the modern alternative.
+- key: jmapgcl-2023-76
+  topic: pe6-ac-controllers
+  sources:
+  - code: JMAPGCL-2023
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which semiconductor device behaves like two SCRs?
+  options:
+  - label: A
+    md: TRIAC
+    correct: true
+  - label: B
+    md: MOSFET
+  - label: C
+    md: JFET
+  - label: D
+    md: UJT
+  solution: |
+    **Idea:** A TRIAC conducts in **both** directions and can be triggered in either half-cycle.
+
+    **Steps:** Equivalent to **two SCRs in anti-parallel** with one gate: **TRIAC**.
+
+    **Trap:** UJT is a trigger device, not a power switch.
+
+    **Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).

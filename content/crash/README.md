@@ -37,7 +37,7 @@ Read this file first in a new session; it is the progress file (saves quota).
 | 1 | PS line performance, DC machines, Laplace, time response, power & energy meas., op-amps, controlled rectifiers, network theorems, magnetostatics | 173 in 4 mocks | Done 5 Dec 2026; notes (24 topics) done 5 Dec |
 | 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | 98 in 3 mocks (91 new + 7 GATE 2016 reused); full notes, 33 topics | Done 7 Dec 2026 |
 | 3 | PS protection & breakers, 3-phase transformers, induction motor + control, LTI/convolution, frequency response, instrument transformers & CRO/digital, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | 127 in 4 mocks; full notes, 34 topics | Done 7 Dec 2026 |
-| 4 | PS stability & power flow, synchronous machines, sampling & Z-transform, compensators & state space, transducers, diodes & transistors, AC controllers & drives, AC power & 3-phase, (EMF done) | | |
+| 4 | PS line parameters, power flow & compensation, per-unit, stability; AC windings, synchronous generator & grid; sampling/DTFT, z-transform; compensators, state space; transducers; diodes, transistors; AC controllers & SVC, drives; AC power, three-phase | 94 in 3 mocks; full notes, 35 topics | Done 7 Dec 2026 |
 | 5+ | Remaining chapters, then full mixed papers | | |
 
 Skipped in Round 1 (figure unclear or answer not sure; add later): GATE 2011 Q12, GATE 2012 Q5, GATE 2015 S1-Q22,
@@ -54,3 +54,6 @@ Still skipped after the gap fill: GATE 2010 Q20, 2014 S1-Q16 (transformer symbol
 
 Round 3 (7 Dec 2026): generators `r3_ps_em.py`, `r3_sig_ct.py`, `r3_me_ad.py`, `r3_rest.py` (lib `r3_lib.py`, writes questions-crash-3.yml).
 Skipped in Round 3 (figure needed or answer unclear): GATE 2010 Q15, 2011 Q23, 2012 Q20, 2013 Q3, 2014 S1-Q7, S1-Q9, S2-Q9, S3-Q12, S3-Q20, 2015 S1-Q30, S1-Q34, S2-Q35, 2017-2 Q12, 2023 Q20, Q27 (MSQ), Q31, 2025 Q23, 2026 Q29, Q34; GATE 2007 Q3, Q9, Q17, 2008 Q12, 2009 Q19; APSC AEGCL Q18, Q51, APGCL Q12, Q95, APDCL Q15.
+
+Round 4 (7 Dec 2026): generators `r4_ps.py`, `r4_em.py`, `r4_sc.py`, `r4_ad.py`, `r4_pe_ec.py` (lib `r4_lib.py`). Many Round 4 GATE questions need figures (rectifier/BJT circuits, torque-speed plots) and were skipped.
+Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.

@@ -98,6 +98,9 @@ chapters:
                     resonance-parallel-lc-impedance-vs-frequency-269]
 
   - slug: ac-power
+    dir: 08-ac-power
+    topics:
+      - {slug: ec8-power, name: "Complex power and power factor", note: 01-complex-power.md}
     name: AC power, RMS and power factor
     sort: 8
     description: Average and RMS values of any periodic wave, active, reactive and complex power, power factor.
@@ -116,6 +119,10 @@ chapters:
     legacy_topics: [two-port-parameters-37]
 
   - slug: three-phase
+    dir: 11-three-phase
+    topics:
+      - {slug: ec11-balanced, name: "Balanced three-phase and two-wattmeter method", note: 01-balanced-three-phase.md}
+      - {slug: ec11-unbalanced, name: "Unbalanced and polyphase systems", note: 02-unbalanced-two-phase.md}
     name: Three-phase circuits
     sort: 11
     description: Balanced star and delta, line and phase values, power, unbalanced loads.

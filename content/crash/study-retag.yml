@@ -47,3 +47,16 @@ gate2016-s2-q16: ef2-dielectrics
 gate2016-s1-q52: ec6-phasors
 gate2016-s2-q11: ec6-phasors
 gate2016-s1-q54: ec6-phasors
+gate2016-s2-q28: sg6-sampling
+gate2016-s1-q31: ct7-solution
+gate2016-s2-q49: ct7-solution
+gate2016-s1-q12: ad6-bjt
+gate2016-s2-q21: ct6-lead-lag
+gate2016-s1-q51: ps5-inductance
+gate2016-s2-q12: ec8-power
+gate2016-s2-q36: ec11-balanced
+gate2016-s1-q48: em8-regulation
+gate2016-s2-q38: ps7-power-flow
+gate2016-s1-q21: ps7-compensation
+gate2016-s1-q40: ps7-compensation
+gate2016-s2-q41: ps7-compensation

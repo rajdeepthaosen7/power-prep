@@ -75,8 +75,12 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Single-phase inverters and pulse-width control', 'pe5-single-phase', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Three-phase inverters', 'pe5-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('inverters-21');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('drives-motor-load-dynamics-132', 'drives-converter-fed-dc-motor-135');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'AC voltage controllers', 'pe6-ac-controllers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Static VAR compensators', 'pe6-svc', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), 'Drive dynamics and quadrants', 'pe7-dynamics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), 'Braking and converter-fed drives', 'pe7-dc-drives', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('drives-motor-load-dynamics-132', 'drives-converter-fed-dc-motor-135');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices'), 1, 'Power electronics and power switches', '## What power electronics does
 
@@ -1613,6 +1617,205 @@ With sinusoidal PWM (triangular carrier compared with sine references):
 ```watchout
 - The phase fundamental ($2V_{dc}/\pi$) is the same as the pole fundamental; the line fundamental is $\sqrt3$ times larger.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers'), 1, 'AC voltage controllers', '## AC voltage controller
+
+```definition
+**AC voltage controller (AC regulator):** changes the rms value of AC voltage at the **same frequency**, using two thyristors in **anti-parallel** (or one **TRIAC**, which behaves like two anti-parallel SCRs).
+Uses: fan regulators, light dimmers, soft starters for induction motors, heating control.
+```
+
+Two methods:
+- **Phase control:** each thyristor is fired at angle α in its half-cycle; the output is a "chopped" sine.
+- **Integral-cycle (on–off) control:** whole cycles are passed or blocked; used for heaters (slow thermal loads).
+
+## Resistive load
+
+```formula
+$$V_{o,rms} = V_s\sqrt{\frac1\pi\left[(\pi - \alpha) + \frac{\sin2\alpha}{2}\right]}$$
+α = 0 → full voltage; α = 180° → zero. Power $P = V_{o,rms}^2/R$.
+Integral cycle control (n cycles ON out of N): $V_{o,rms} = V_s\sqrt{n/N}$.
+```
+
+```example Phase control at 90°
+:::given
+230 V supply, resistive load 10 Ω, α = 90°.
+:::find
+Output rms voltage and power.
+:::step $(\pi - \pi/2) + \sin180^\circ/2$
+$\pi/2$
+:::step $V_o = 230\sqrt{\frac1\pi\cdot\frac\pi2}$
+$230/\sqrt2 = 162.6$ V
+:::step $P = 162.6^2/10$
+$2645$ W
+:::answer
+**162.6 V, 2.65 kW** (half the full power of 5.29 kW).
+```
+
+## R–L load
+
+The current lags by the load angle $\phi = \tan^{-1}(\omega L/R)$. A thyristor keeps conducting after the voltage zero until its current falls to zero.
+
+```remember
+- If **α ≤ φ**, the current is a continuous full sine wave: the output voltage is **not controllable**.
+- Control range: **φ ≤ α ≤ 180°**.
+- With gate pulses (not continuous gate signal) and α < φ, one thyristor may not fire at all → DC current, unwanted; so a **pulse train** or wide pulse is used.
+```
+
+```example Minimum firing angle
+:::given
+R = 10 Ω, L = 18.37 mH, 50 Hz.
+:::find
+Minimum α for control.
+:::step $X_L = 2\pi\times50\times0.01837$
+$5.77$ Ω
+:::step $\phi = \tan^{-1}(5.77/10)$
+$30^\circ$
+:::answer
+**α must be at least 30°.**
+```
+
+## Cycloconverter
+
+Converts AC at one frequency directly to AC at a **lower** (usually) frequency, without a DC link. Used in large, slow drives (cement mills, ship propulsion). Output frequency typically below one-third of the input.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc'), 1, 'Static VAR compensators', '## Static VAR compensator (SVC)
+
+```definition
+**SVC:** a shunt-connected device made of thyristor-switched or thyristor-controlled reactors and capacitors that supplies or absorbs reactive power quickly, to hold the bus voltage and improve power factor and stability.
+```
+
+## Building blocks
+
+```remember
+- **TCR (thyristor-controlled reactor):** a reactor with anti-parallel thyristors. Firing angle α from 90° (full conduction) to 180° (off) varies the current smoothly → **continuously variable inductive** VARs. Produces harmonics (3rd, 5th, 7th…); delta connection traps triplens; filters needed.
+- **TSC (thyristor-switched capacitor):** capacitors switched in steps by thyristors, switched at the instant when the capacitor voltage equals the supply voltage (no transient). Gives **capacitive** VARs in steps, no harmonics.
+- **FC–TCR:** fixed capacitor + TCR: smooth control from capacitive to inductive, but the reactor must cancel the capacitor at light output → higher losses.
+- **TSC–TCR:** the **most versatile**: TSC gives coarse capacitive steps, TCR fine-tunes; low losses.
+```
+
+```formula
+TCR effective susceptance (α from 90° to 180°, measured from voltage zero):
+$$B_{TCR}(\alpha) = \frac{2(\pi - \alpha) + \sin2\alpha}{\pi\omega L}$$
+At α = 90° full $1/\omega L$; at α = 180° zero.
+```
+
+## Other FACTS devices (brief)
+
+| Device | Connection | Does |
+|---|---|---|
+| **STATCOM** | shunt, voltage-source converter | reactive power like a synchronous condenser; full current even at low voltage |
+| **TCSC** | series | controllable series capacitance → power flow control, damping |
+| **UPFC** | series + shunt | controls voltage, impedance and angle together |
+
+```watchout
+An SVC''s capacitive output falls with $V^2$ (it is still made of passive elements); a STATCOM''s falls only with $V$, so it supports voltage better during faults.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-dynamics'), 1, 'Drive dynamics and quadrants', '## What is an electric drive?
+
+```definition
+**Electric drive:** a system that controls the motion of a machine using an electric motor, a power converter, a controller and sensors.
+```
+
+## Fundamental torque equation
+
+```formula
+$$T_m - T_L = J\frac{d\omega}{dt}$$
+$T_m$ = motor torque, $T_L$ = load torque (including friction), $J$ = total moment of inertia (kg-m²).
+- $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates; $T_m = T_L$ → steady speed.
+Referring a load through gears of ratio $n$ ($\omega_L = \omega_m/n$): $J_{eq} = J_m + \dfrac{J_L}{n^2}$, $T_{L,eq} = \dfrac{T_L}{n\eta}$.
+```
+
+```example Inertia from acceleration
+:::given
+Motor starting torque 15 N m, load torque 7 N m, initial acceleration 2 rad/s².
+:::find
+Moment of inertia.
+:::step $J = (T_m - T_L)/\alpha = (15 - 7)/2$
+$4$ kg-m²
+:::answer
+**J = 4 kg-m².**
+```
+
+## Steady-state stability of an operating point
+
+```remember
+An equilibrium point (where $T_m = T_L$) is **stable** if, for a small increase in speed, the load torque becomes larger than the motor torque:
+$$\frac{dT_L}{d\omega} > \frac{dT_m}{d\omega}$$
+For an induction motor driving a constant-torque load, the operating point on the **low-slip (falling) part** of the torque–speed curve is stable; the one on the rising part (between start and breakdown torque) is unstable.
+```
+
+## Load types
+
+| Load | Torque vs speed |
+|---|---|
+| Hoists, cranes (constant torque) | $T$ constant |
+| Fans, pumps, blowers | $T \propto \omega^2$ (power $\propto\omega^3$) |
+| Winders, machine tools (constant power) | $T \propto 1/\omega$ |
+| Friction (viscous) | $T \propto \omega$ |
+
+## Four quadrants
+
+```remember
+| Quadrant | Speed | Torque | Mode |
+|---|---|---|---|
+| I | + | + | forward **motoring** |
+| II | + | − | forward **braking** |
+| III | − | − | reverse motoring |
+| IV | − | + | reverse braking (e.g. hoist lowering a load) |
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-dc-drives'), 1, 'Braking and converter-fed drives', '## Braking of motors
+
+```definition
+- **Regenerative braking:** the motor runs as a generator and **returns energy to the supply** (back emf > supply voltage, e.g. a train going downhill). Most efficient.
+- **Dynamic (rheostatic) braking:** the armature is disconnected from the supply and connected across a **resistor**; kinetic energy is burnt as heat.
+- **Plugging (counter-current braking):** the supply connections are **reversed** while running; the motor produces reverse torque. Fast, but very wasteful; supply must be cut at zero speed or the motor reverses.
+```
+
+## Converter-fed DC drives
+
+```formula
+Separately excited motor: $V_a = E_b + I_aR_a$, $E_b = K\phi\omega$, $T = K\phi I_a$.
+Single-phase full converter: $V_a = \dfrac{2V_m}{\pi}\cos\alpha$; three-phase full converter: $V_a = \dfrac{3V_{ml}}{\pi}\cos\alpha$.
+Speed below base: control armature voltage (constant torque). Above base: weaken the field (constant power).
+```
+
+```remember
+| Converter | Quadrants |
+|---|---|
+| Semi-converter | I only (no inversion) |
+| Full converter | I and IV (voltage reverses, current one way) |
+| **Dual converter** (two full converters back-to-back) | **all four** |
+| Chopper: class A / B / C (two-quadrant) / E (four-quadrant) | I / II / I+II / all |
+```
+
+```example Speed with a full converter
+:::given
+Separately excited motor: $K\phi = 1.5$ V-s/rad, $R_a = 1$ Ω, load current 10 A; single-phase full converter on 230 V at α = 30°.
+:::find
+Speed.
+:::step $V_a = 0.9\times230\cos30^\circ$
+$179.3$ V
+:::step $E_b = V_a - I_aR_a = 179.3 - 10$
+$169.3$ V
+:::step $\omega = E_b/K\phi = 169.3/1.5$
+$112.9$ rad/s
+:::answer
+**112.9 rad/s ≈ 1078 rpm.**
+```
+
+```watchout
+At light load the armature current of a single-phase (or semi-converter) drive can become **discontinuous** — it drops to zero for part of each cycle. The motor speed then rises sharply (poor regulation).
+```
+
+## Induction motor drives (summary)
+
+- **Stator voltage control** (AC voltage controller): fans and pumps.
+- **V/f control** (VSI inverter): constant flux, wide speed range — the standard industrial drive.
+- **Rotor resistance control** (chopper in the rotor circuit) and **slip-power recovery** (static Kramer/Scherbius) for wound-rotor motors.
+- **Vector (field-oriented) control:** controls flux and torque separately like a DC motor; fast response.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -7449,6 +7652,300 @@ $20$ mJ
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output...', 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output voltage not controllable?
+', '**Idea:** With an R–L load, current lags by $\phi$; firing before $\phi$ just gives full sine-wave conduction.
+
+**Steps:** $\phi = \tan^{-1}(50/50) = 45^\circ$. For **α < 45°** the output stays the full sine: no control.
+
+**Trap:** Thinking control starts at α = 0 as with a resistive load.
+
+**Also remember:** control range for R–L load: $\phi \le \alpha \le 180^\circ$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output...'), stem_md = 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output voltage not controllable?
+', solution_md = '**Idea:** With an R–L load, current lags by $\phi$; firing before $\phi$ just gives full sine-wave conduction.
+
+**Steps:** $\phi = \tan^{-1}(50/50) = 45^\circ$. For **α < 45°** the output stays the full sine: no control.
+
+**Trap:** Thinking control starts at α = 0 as with a resistive load.
+
+**Also remember:** control range for R–L load: $\phi \le \alpha \le 180^\circ$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0° < α < 45°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '45° < α < 135°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90° < α < 180°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '135° < α < 180°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH,...', 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
+', '**Idea:** Minimum controllable α = load angle $\phi$.
+
+**Steps:** $X_L = 314.16\times0.01837 = 5.77$ Ω. $\phi = \tan^{-1}(5.77/10) = $ **30°**.
+
+**Trap:** Using $\cos^{-1}$ of something.
+
+**Also remember:** $\tan30^\circ = 0.577$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH,...'), stem_md = 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
+', solution_md = '**Idea:** Minimum controllable α = load angle $\phi$.
+
+**Steps:** $X_L = 314.16\times0.01837 = 5.77$ Ω. $\phi = \tan^{-1}(5.77/10) = $ **30°**.
+
+**Trap:** Using $\cos^{-1}$ of something.
+
+**Also remember:** $\tan30^\circ = 0.577$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '15°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '30°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-svc';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
+', '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
+
+**Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+
+**Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
+
+**Also remember:** STATCOM (VSC based) is the modern alternative.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,'), stem_md = 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
+', solution_md = '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
+
+**Steps:** **TCR + TSC** covers the whole range, smoothly, with low losses at light compensation → most versatile.
+
+**Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
+
+**Also remember:** STATCOM (VSC based) is the modern alternative.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '26', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'thyristor-controlled reactor (TCR) and a fixed capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'TCR and a capacitor bank', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'TCR bank and a thyristor-switched capacitor (TSC) bank', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'fixed reactor and fixed capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-svc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-76';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '76')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
+', '**Idea:** A TRIAC conducts in **both** directions and can be triggered in either half-cycle.
+
+**Steps:** Equivalent to **two SCRs in anti-parallel** with one gate: **TRIAC**.
+
+**Trap:** UJT is a trigger device, not a power switch.
+
+**Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
+', solution_md = '**Idea:** A TRIAC conducts in **both** directions and can be triggered in either half-cycle.
+
+**Steps:** Equivalent to **two SCRs in anti-parallel** with one gate: **TRIAC**.
+
+**Trap:** UJT is a trigger device, not a power switch.
+
+**Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRIAC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-dynamics';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-94';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '94')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the...', 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
+', '**Idea:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
+
+**Steps:** $J = \dfrac{15 - 7}{2} = $ **4 kg-m²**.
+
+**Trap:** Using motor torque alone (7.5).
+
+**Also remember:** $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-94', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the...'), stem_md = 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
+', solution_md = '**Idea:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
+
+**Steps:** $J = \dfrac{15 - 7}{2} = $ **4 kg-m²**.
+
+**Trap:** Using motor torque alone (7.5).
+
+**Also remember:** $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 kg-m²', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.5 kg-m²', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 kg-m²', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.5 kg-m²', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-dynamics');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-dc-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A four-quadrant operation (of a DC drive fed from AC) requires', 'A four-quadrant operation (of a DC drive fed from AC) requires
+', '**Idea:** One full converter gives both voltage polarities but only one current direction (quadrants I and IV).
+
+**Steps:** Two full converters **back-to-back** (a **dual converter**) give both current directions too → all four quadrants.
+
+**Trap:** Half-controlled (semi) converters cannot invert at all.
+
+**Also remember:** quadrants: I forward motoring, II forward braking (regenerative), III reverse motoring, IV reverse braking.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A four-quadrant operation (of a DC drive fed from AC) requires'), stem_md = 'A four-quadrant operation (of a DC drive fed from AC) requires
+', solution_md = '**Idea:** One full converter gives both voltage polarities but only one current direction (quadrants I and IV).
+
+**Steps:** Two full converters **back-to-back** (a **dual converter**) give both current directions too → all four quadrants.
+
+**Trap:** Half-controlled (semi) converters cannot invert at all.
+
+**Also remember:** quadrants: I forward motoring, II forward braking (regenerative), III reverse motoring, IV reverse braking.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'two fully controlled converters in series', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'two fully controlled converters connected back-to-back', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two fully controlled converters connected in parallel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two half-controlled converters connected back-to-back', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-dc-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-dc-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-75';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '75')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The reversal of supply to a running motor (so that it tries to run in the reverse direction) used as a method of electric braking is called', 'The reversal of supply to a running motor (so that it tries to run in the reverse direction) used as a method of electric braking is called
+', '**Idea:** Reverse the supply connections while the motor is running.
+
+**Steps:** The motor now produces torque against its rotation → **plugging (counter-current braking)**. Must cut supply at zero speed.
+
+**Trap:** Dynamic braking disconnects the supply and dissipates energy in a resistor.
+
+**Also remember:** regenerative braking returns energy to the supply (needs back emf > supply voltage).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-75', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The reversal of supply to a running motor (so that it tries to run in the reverse direction) used as a method of electric braking is called'), stem_md = 'The reversal of supply to a running motor (so that it tries to run in the reverse direction) used as a method of electric braking is called
+', solution_md = '**Idea:** Reverse the supply connections while the motor is running.
+
+**Steps:** The motor now produces torque against its rotation → **plugging (counter-current braking)**. Must cut supply at zero speed.
+
+**Trap:** Dynamic braking disconnects the supply and dissipates energy in a resistor.
+
+**Also remember:** regenerative braking returns energy to the supply (needs back emf > supply voltage).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '75', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'regenerative braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'dynamic or rheostatic braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'plugging or counter-current braking', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'inductive braking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-dc-drives');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('pe-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 51, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1997-2026, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'pe-ch1-mock-pyq');

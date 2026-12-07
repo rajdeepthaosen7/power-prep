@@ -1,0 +1,160 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2012-16
+  topic: ec8-power
+  sources:
+  - code: GATE-2012
+    q: '16'
+    marks: 1
+    primary: true
+  - code: APGCL-2023
+    q: '7'
+    marks: 1.5
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is
+  options:
+  - label: A
+    md: 44.2 W
+  - label: B
+    md: 50 W
+    correct: true
+  - label: C
+    md: 62.5 W
+  - label: D
+    md: 125 W
+  solution: |
+    **Idea:** Only the resistance absorbs average power: $P = I_{rms}^2R$.
+
+    **Steps:** $I_{rms} = 5/\sqrt2$ → $P = \dfrac{25}{2}\times4 = $ **50 W**.
+
+    **Trap:** Using $|Z| = 5$ Ω (62.5 W) or the peak current (100 W).
+
+    **Also remember:** the phase 100 of the current does not matter.
+- key: aegcl-2023-86
+  topic: ec8-power
+  sources:
+  - code: AEGCL-2023
+    q: '86'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a single-phase circuit, $v(t) = 120\sin(314t + 45^\circ)$ V and $i(t) = 10\sin(314t - 10^\circ)$ A. The average power absorbed by the circuit is
+  options:
+  - label: A
+    md: 1200 W
+  - label: B
+    md: 983 W
+  - label: C
+    md: 688 W
+  - label: D
+    md: 344 W
+    correct: true
+  solution: |
+    **Idea:** $P = \dfrac{V_mI_m}{2}\cos\phi$.
+
+    **Steps:** $\phi = 45 - (-10) = 55^\circ$. $P = 600\times\cos55^\circ = 600\times0.574 = $ **344 W**.
+
+    **Trap:** Forgetting the ½ (688 W).
+
+    **Also remember:** reactive power $= 600\sin55^\circ = 491$ VAR (lagging).
+- key: apdcl-2023-38
+  topic: ec8-power
+  sources:
+  - code: APDCL-2023
+    q: '38'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A circuit delivers energy at the rate of 30 W and 30 VAR (lag) at 230 V, 50 Hz. The power factor of the circuit is
+  options:
+  - label: A
+    md: unity
+  - label: B
+    md: zero
+  - label: C
+    md: 0.707 (leading)
+  - label: D
+    md: 0.707 (lagging)
+    correct: true
+  solution: |
+    **Idea:** $\cos\phi = \dfrac{P}{\sqrt{P^2 + Q^2}}$.
+
+    **Steps:** $\dfrac{30}{\sqrt{1800}} = 0.707$, and VAR lag → **0.707 lagging**.
+
+    **Trap:** The 230 V is not needed.
+
+    **Also remember:** P = Q ↔ 45°.
+- key: gate-2013-8
+  topic: ec8-power
+  sources:
+  - code: GATE-2013
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase load is supplied by a single-phase voltage source. If the current flowing from the load to the source is $10\angle-150^\circ$ A and if the voltage at the load terminals is $100\angle60^\circ$ V, then the
+  options:
+  - label: A
+    md: load absorbs real power and delivers reactive power
+  - label: B
+    md: load absorbs real power and absorbs reactive power
+    correct: true
+  - label: C
+    md: load delivers real power and delivers reactive power
+  - label: D
+    md: load delivers real power and absorbs reactive power
+  solution: |
+    **Idea:** Use the current **into** the load: $S = VI^*$.
+
+    **Steps:** Into the load: $10\angle(-150 + 180) = 10\angle30^\circ$. $S = 100\angle60\times10\angle-30 = 1000\angle30^\circ$ → $P > 0$, $Q > 0$: **absorbs both**.
+
+    **Trap:** Using the given current direction without reversing it.
+
+    **Also remember:** absorbed $Q > 0$ means an inductive load.
+- key: aegcl-2023-85
+  topic: ec8-power
+  sources:
+  - code: AEGCL-2023
+    q: '85'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading power factor and the second load draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is
+  options:
+  - label: A
+    md: 18 − j1.5 kVA
+    correct: true
+  - label: B
+    md: 18 + j1.5 kVA
+  - label: C
+    md: 20 + j0 kVA
+  - label: D
+    md: 18 − j13.5 kVA
+  solution: |
+    **Idea:** Add P's and Q's separately (leading Q negative).
+
+    **Steps:** Load 1: 10 kW, $Q = -10\tan36.87^\circ = -7.5$ kVAR. Load 2: $8 + j6$. Total **18 − j1.5 kVA** (net leading).
+
+    **Trap:** Treating 10 kW and 10 kVA alike.
+
+    **Also remember:** apparent powers do not add arithmetically.

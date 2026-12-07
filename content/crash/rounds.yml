@@ -483,3 +483,114 @@
     - gate-2013-21
     - gate-2019-10
     - gate-2023-16
+# Round 4 chapters: line parameters, power flow & compensation, per-unit, stability, AC windings, synchronous machines,
+# sampling/DTFT, z-transform, compensators, state space, transducers, diodes, transistors, AC controllers, drives, AC power, three-phase.
+- round: 4
+  name: Round 4
+  mocks:
+  - code: crash-r4-m1
+    title: 'Round 4: Mock 1'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - gate-2012-18
+    - gate-2014-s2-18
+    - apgcl-2023-33
+    - apgcl-2023-66
+    - apgcl-2023-98
+    - apdcl-2023-85
+    - aegcl-2023-68
+    - gate-2001-1-15
+    - gate-2021-8
+    - gate-1997-1-7
+    - gate-2022-14
+    - aegcl-2023-29
+    - aegcl-2023-70
+    - apdcl-2023-38
+    - gate-2009-6
+    - apdcl-2023-26
+    - gate-2011-20
+    - apdcl-2023-64
+    - gate-2019-16
+    - aegcl-2023-58
+    - jmapgcl-2023-76
+    - aegcl-2023-38
+    - gate-2020-14
+    - eiped-2024-38
+    - aegcl-2023-32
+    - gate-2026-11
+    - gate-2025-35
+    - gate-2023-19
+    - apgcl-2023-38
+    - gate-2018-2
+    - apdcl-2023-68
+    - gate-2018-6
+  - code: crash-r4-m2
+    title: 'Round 4: Mock 2'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - gate-2015-s2-25
+    - gate-2012-16
+    - apgcl-2023-35
+    - gate-2008-17
+    - gate-2010-17
+    - gate-2013-18
+    - aegcl-2023-63
+    - aegcl-2023-86
+    - apgcl-2023-30
+    - gate-2024-28
+    - apgcl-2023-42
+    - gate-2014-s3-10
+    - gate-2022-30
+    - gate-2017-1-9
+    - gate-2017-2-5
+    - apdcl-2023-75
+    - aephe-2024-81
+    - apgcl-2023-17
+    - gate-1998-1-14
+    - gate-2014-s1-13
+    - uto-2025-30
+    - aegcl-2023-6
+    - apdcl-2023-94
+    - gate-2020-7
+    - apgcl-2023-40
+    - gate-2025-16
+    - gate-2014-s2-14
+    - gate-2022-12
+    - gate-2024-16
+    - apgcl-2023-39
+    - uto-2025-32
+  - code: crash-r4-m3
+    title: 'Round 4: Mock 3'
+    description: All 9 subjects mixed. GATE EE 1-mark questions and APSC one-liners, each with a short explanation.
+    questions:
+    - aegcl-2023-53
+    - gate-2014-s3-6
+    - aegcl-2023-22
+    - apgcl-2023-94
+    - gate-2014-s2-15
+    - aegcl-2023-5
+    - apgcl-2023-61
+    - apdcl-2023-45
+    - aegcl-2023-23
+    - apdcl-2023-21
+    - aegcl-2023-43
+    - apdcl-2023-62
+    - gate-2003-22
+    - gate-2026-20
+    - apdcl-2023-99-thermocouple
+    - aephe-2024-97
+    - gate-2013-20
+    - gate-2021-25
+    - gate-2013-8
+    - gate-2019-11
+    - gate-2014-s2-16
+    - apgcl-2023-18
+    - aegcl-2023-85
+    - gate-2017-1-20
+    - aegcl-2023-2
+    - gate-2023-14
+    - apgcl-2023-13
+    - aegcl-2023-24
+    - gate-2019-17
+    - gate-2013-13
+    - gate-2014-s3-11

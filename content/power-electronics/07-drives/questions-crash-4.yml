@@ -1,0 +1,95 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: apgcl-2023-94
+  topic: pe7-dynamics
+  sources:
+  - code: APGCL-2023
+    q: '94'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
+  options:
+  - label: A
+    md: 2 kg-m²
+  - label: B
+    md: 3.5 kg-m²
+  - label: C
+    md: 4 kg-m²
+    correct: true
+  - label: D
+    md: 7.5 kg-m²
+  solution: |
+    **Idea:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
+
+    **Steps:** $J = \dfrac{15 - 7}{2} = $ **4 kg-m²**.
+
+    **Trap:** Using motor torque alone (7.5).
+
+    **Also remember:** $T_m > T_L$ → accelerates; $T_m < T_L$ → decelerates.
+- key: apdcl-2023-21
+  topic: pe7-dc-drives
+  sources:
+  - code: APDCL-2023
+    q: '21'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A four-quadrant operation (of a DC drive fed from AC) requires
+  options:
+  - label: A
+    md: two fully controlled converters in series
+  - label: B
+    md: two fully controlled converters connected back-to-back
+    correct: true
+  - label: C
+    md: two fully controlled converters connected in parallel
+  - label: D
+    md: two half-controlled converters connected back-to-back
+  solution: |
+    **Idea:** One full converter gives both voltage polarities but only one current direction (quadrants I and IV).
+
+    **Steps:** Two full converters **back-to-back** (a **dual converter**) give both current directions too → all four quadrants.
+
+    **Trap:** Half-controlled (semi) converters cannot invert at all.
+
+    **Also remember:** quadrants: I forward motoring, II forward braking (regenerative), III reverse motoring, IV reverse braking.
+- key: apdcl-2023-75
+  topic: pe7-dc-drives
+  sources:
+  - code: APDCL-2023
+    q: '75'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The reversal of supply to a running motor (so that it tries to run in the reverse direction) used as a method of electric braking is called
+  options:
+  - label: A
+    md: regenerative braking
+  - label: B
+    md: dynamic or rheostatic braking
+  - label: C
+    md: plugging or counter-current braking
+    correct: true
+  - label: D
+    md: inductive braking
+  solution: |
+    **Idea:** Reverse the supply connections while the motor is running.
+
+    **Steps:** The motor now produces torque against its rotation → **plugging (counter-current braking)**. Must cut supply at zero speed.
+
+    **Trap:** Dynamic braking disconnects the supply and dissipates energy in a resistor.
+
+    **Also remember:** regenerative braking returns energy to the supply (needs back emf > supply voltage).

@@ -71,12 +71,20 @@ chapters:
     legacy_topics: [inverters-21]
 
   - slug: ac-controllers-svc
+    dir: 06-ac-controllers-svc
+    topics:
+      - {slug: pe6-ac-controllers, name: "AC voltage controllers", note: 01-ac-voltage-controllers.md}
+      - {slug: pe6-svc, name: "Static VAR compensators", note: 02-static-var-compensator.md}
     name: AC voltage controllers and static VAR compensation
     sort: 6
     description: Single-phase and three-phase ac voltage controllers, integral cycle control, TCR and TSC.
     legacy_topics: [ac-voltage-controllers-202, static-var-compensation-tcr-tsc-22]
 
   - slug: drives
+    dir: 07-drives
+    topics:
+      - {slug: pe7-dynamics, name: "Drive dynamics and quadrants", note: 01-drive-dynamics.md}
+      - {slug: pe7-dc-drives, name: "Braking and converter-fed drives", note: 02-dc-ac-drives.md}
     name: Electric drives
     sort: 7
     description: Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.

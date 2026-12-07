@@ -1,0 +1,159 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s3-6
+  topic: ec11-balanced
+  sources:
+  - code: GATE-2014
+    q: S3-Q6
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The line A to neutral voltage is $10\angle15^\circ$ V for a balanced three phase star-connected load with phase sequence ABC. The voltage of line B with respect to line C is given by
+  options:
+  - label: A
+    md: $10\sqrt3\angle105^\circ$ V
+  - label: B
+    md: $10\angle105^\circ$ V
+  - label: C
+    md: $10\sqrt3\angle-75^\circ$ V
+    correct: true
+  - label: D
+    md: $-10\sqrt3\angle90^\circ$ V
+  solution: |
+    **Idea:** $V_{AB} = \sqrt3V_{AN}\angle+30^\circ$; $V_{BC}$ lags $V_{AB}$ by 120°.
+
+    **Steps:** $V_{AB} = 10\sqrt3\angle45^\circ$. $V_{BC} = 10\sqrt3\angle(45 - 120) = $ **$10\sqrt3\angle-75^\circ$**.
+
+    **Trap:** Forgetting $\sqrt3$ or the 30° shift.
+
+    **Also remember:** for ACB sequence, line voltages lag phase voltages by 30°.
+- key: apdcl-2023-45
+  topic: ec11-balanced
+  sources:
+  - code: APDCL-2023
+    q: '45'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A balanced star-connected load of $10\angle36.87^\circ$ Ω per phase is connected to a balanced 3-phase, 400 V supply. The line current of the load is
+  options:
+  - label: A
+    md: 20 A
+  - label: B
+    md: 23.1 A
+    correct: true
+  - label: C
+    md: 40 A
+  - label: D
+    md: 69.3 A
+  solution: |
+    **Idea:** Star: phase voltage $= V_L/\sqrt3$, line current = phase current.
+
+    **Steps:** $V_{ph} = 230.9$ V. $I = 230.9/10 = $ **23.1 A**.
+
+    **Trap:** Using 400 V across each phase (40 A, the delta case).
+
+    **Also remember:** in delta, $I_L = \sqrt3I_{ph}$.
+- key: gate-2017-1-9
+  topic: ec11-unbalanced
+  sources:
+  - code: GATE-2017_1
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A source is supplying a load through a 2-phase, 3-wire transmission system. Phase a: $v_a = 220\sin(100\pi t)$ V, $i_a = 10\sin(100\pi t)$ A. Phase b: $v_b = 220\cos(100\pi t)$ V, $i_b = 10\cos(100\pi t)$ A. The total instantaneous power flowing from the source to the load is
+  options:
+  - label: A
+    md: 2200 W
+    correct: true
+  - label: B
+    md: $2200\sin^2(100\pi t)$ W
+  - label: C
+    md: 4400 W
+  - label: D
+    md: $2200\sin(100\pi t)\cos(100\pi t)$ W
+  solution: |
+    **Idea:** $p = v_ai_a + v_bi_b$.
+
+    **Steps:** $2200\sin^2 + 2200\cos^2 = $ **2200 W** (constant).
+
+    **Trap:** Looking at one phase only — it pulsates.
+
+    **Also remember:** balanced polyphase systems deliver **constant** instantaneous power (smooth torque for motors).
+- key: aegcl-2023-58
+  topic: ec11-balanced
+  sources:
+  - code: AEGCL-2023
+    q: '58'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is
+  options:
+  - label: A
+    md: unity
+  - label: B
+    md: 0.866 lagging
+    correct: true
+  - label: C
+    md: 0.707 lagging
+  - label: D
+    md: 0.5 lagging
+  solution: |
+    **Idea:** $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
+
+    **Steps:** $\sqrt3\times\dfrac{1}{3} = 0.577$ → $\phi = 30^\circ$ → pf **0.866**.
+
+    **Trap:** Ratio 2:1 is not 0.5 pf (that is when one reads zero).
+
+    **Also remember:** equal readings → upf; one zero → 0.5 pf; one negative → pf < 0.5.
+
+    **Asked before (APSC):** Forest Ranger 2025 Q18 (one wattmeter reads half the other)
+- key: eiped-2024-38
+  topic: ec11-balanced
+  sources:
+  - code: EIPED-2024
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An alternator is delivering power to a balanced star-connected load at unity power factor. The phase angle between the line voltage and the line current is
+  options:
+  - label: A
+    md: 90°
+  - label: B
+    md: 60°
+  - label: C
+    md: 0°
+  - label: D
+    md: 30°
+    correct: true
+  solution: |
+    **Idea:** At upf the line (= phase) current is in phase with the **phase** voltage.
+
+    **Steps:** Line voltage is 30° away from phase voltage → **30°** from the line current.
+
+    **Trap:** Thinking upf makes every voltage in phase with the current.
+
+    **Also remember:** that is why each wattmeter in the two-wattmeter method sees $\cos(30^\circ \pm \phi)$.
