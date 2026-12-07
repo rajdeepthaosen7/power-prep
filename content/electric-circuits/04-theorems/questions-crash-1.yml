@@ -1,7 +1,7 @@
 # Crash course Round 1 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: gate-2007-7
-  topic: ec4-thevenin-norton
+  topic: ec4-dependent
   sources:
   - code: GATE-2007
     q: '7'
@@ -166,7 +166,7 @@
 
     **Also remember:** efficiency at maximum power (DC) is 50 %.
 - key: gate-2020-19
-  topic: ec4-thevenin-norton
+  topic: ec4-source-transformation
   sources:
   - code: GATE-2020
     q: '19'
@@ -202,7 +202,7 @@
 
     **Also remember:** an element in parallel with an ideal voltage source is redundant.
 - key: gate-2021-4
-  topic: ec4-thevenin-norton
+  topic: ec4-dependent
   sources:
   - code: GATE-2021
     q: '4'
@@ -235,7 +235,7 @@
 
     **Also remember:** never switch off a dependent source.
 - key: gate-2026-24
-  topic: ec4-thevenin-norton
+  topic: ec4-source-transformation
   sources:
   - code: GATE-2026
     q: '24'

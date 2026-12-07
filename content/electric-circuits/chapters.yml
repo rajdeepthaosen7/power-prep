@@ -52,9 +52,11 @@ chapters:
 
     dir: 04-theorems
     topics:
-      - {slug: ec4-superposition, name: "Superposition (quick notes)", note: 01-superposition.md}
-      - {slug: ec4-thevenin-norton, name: "Thevenin and Norton (quick notes)", note: 02-thevenin-norton.md}
-      - {slug: ec4-max-power, name: "Maximum power transfer (quick notes)", note: 03-max-power.md}
+      - {slug: ec4-superposition, name: "Linearity and superposition", note: 01-linearity-superposition.md}
+      - {slug: ec4-source-transformation, name: "Source transformation and ideal sources", note: 02-source-transformation.md}
+      - {slug: ec4-thevenin-norton, name: "Thevenin and Norton", note: 03-thevenin-norton.md}
+      - {slug: ec4-dependent, name: "Thevenin with dependent sources", note: 04-dependent-sources.md}
+      - {slug: ec4-max-power, name: "Maximum power transfer", note: 05-max-power.md}
     name: Network theorems
     sort: 4
     description: Superposition, Thevenin, Norton, maximum power transfer; circuits with dependent sources.
