@@ -29,9 +29,11 @@ chapters:
 
     dir: 02-time-response
     topics:
-      - {slug: ct2-first-order, name: "Order, type and first-order response (quick notes)", note: 01-first-order.md}
-      - {slug: ct2-second-order, name: "Second-order response (quick notes)", note: 02-second-order.md}
-      - {slug: ct2-steady-state-error, name: "Steady-state error (quick notes)", note: 03-steady-state-error.md}
+      - {slug: ct2-poles-response, name: "Test inputs, poles, order and type", note: 01-poles-and-response.md}
+      - {slug: ct2-first-order, name: "First-order systems", note: 02-first-order.md}
+      - {slug: ct2-second-order, name: "Second-order systems and damping", note: 03-second-order.md}
+      - {slug: ct2-specs, name: "Time-domain specifications", note: 04-specifications.md}
+      - {slug: ct2-steady-state-error, name: "Steady-state error", note: 05-steady-state-error.md}
     name: Time response and steady-state error
     sort: 2
     description: First- and second-order systems, time constant, damping, overshoot and settling time, dominant poles, steady-state error and error constants, derivative and tacho feedback.

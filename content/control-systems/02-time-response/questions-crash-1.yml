@@ -197,7 +197,7 @@
 
     **Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
 - key: gate-2024-21
-  topic: ct2-second-order
+  topic: ct2-specs
   sources:
   - code: GATE-2024
     q: '21'
@@ -321,7 +321,7 @@
 
     **Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
 - key: gate-1995-1-2
-  topic: ct2-first-order
+  topic: ct2-poles-response
   sources:
   - code: GATE-1995
     q: '1.2'
@@ -383,7 +383,7 @@
 
     **Also remember:** type 2: zero error for step and ramp, finite for parabola.
 - key: gate-2003-21
-  topic: ct2-first-order
+  topic: ct2-poles-response
   sources:
   - code: GATE-2003
     q: '21'
@@ -445,7 +445,7 @@
 
     **Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
 - key: gate-1998-1-12
-  topic: ct2-first-order
+  topic: ct2-poles-response
   sources:
   - code: GATE-1998
     q: '1.12'
@@ -538,7 +538,7 @@
 
     **Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
 - key: forest-2025-65
-  topic: ct2-second-order
+  topic: ct2-specs
   sources:
   - code: FOREST-2025
     q: '65'

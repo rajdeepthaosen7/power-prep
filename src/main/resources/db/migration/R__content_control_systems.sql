@@ -53,9 +53,11 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Effects of feedback', 'ct1-feedback-effects', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Mechanical systems and electrical analogies', 'ct1-analogous-systems', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'Chapter 1 at a glance', 'ct1-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Order, type and first-order response (quick notes)', 'ct2-first-order', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Second-order response (quick notes)', 'ct2-second-order', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Steady-state error (quick notes)', 'ct2-steady-state-error', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Test inputs, poles, order and type', 'ct2-poles-response', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'First-order systems', 'ct2-first-order', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Second-order systems and damping', 'ct2-second-order', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Time-domain specifications', 'ct2-specs', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), 'Steady-state error', 'ct2-steady-state-error', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'time-response'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('first-order-system-time-constant-80', 'second-order-system-damping-overshoot-79', 'steady-state-error-196', 'steady-state-error-error-constants-312', 'transfer-function-basics-type-order-81', 'dominant-pole-approximation-357', 'feedback-tacho-derivative-feedback-233');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'stability-routh'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('routh-hurwitz-stability-119', 'stability-pole-zero-cancellation-173', 'all-pass-system-poles-and-zeros-275');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'root-locus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('root-locus-77');
@@ -839,210 +841,663 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-first-order'), 1, 'Order, type and first-order response (quick notes)', '## Order and type
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-poles-response'), 1, 'Test inputs, poles, order and type', '## What "time response" means
+
+When we give an input to a control system, the output does not jump to its new value at once. It moves in some way over time and then settles. The **time response** $c(t)$ is this output as a function of time. It has two parts:
 
 ```definition
-For $G(s) = \dfrac{K(s+z_1)\cdots}{s^N(s+p_1)\cdots}$:
-- **Order** = highest power of $s$ in the denominator (number of poles).
-- **Type** = $N$, the number of poles **at the origin** (integrators) in the **open-loop** transfer function.
+- **Transient response:** the part that dies out with time (the "getting there" part: rise, overshoot, oscillation).
+- **Steady-state response:** what remains as $t \to \infty$ (the "where it ends up" part).
+$$c(t) = c_{transient}(t) + c_{ss}(t)$$
 ```
 
-## First-order system
+A good system has a transient that is **fast** and **not too oscillatory**, and a steady state that is **close to what we asked for** (small steady-state error).
+
+## Standard test inputs
+
+Real inputs are unknown in advance, so we test a system with a few simple inputs:
 
 ```formula
-$$\frac{C(s)}{R(s)} = \frac{K}{\tau s + 1} \qquad\Rightarrow\qquad c(t) = K\left(1 - e^{-t/\tau}\right)\ \text{for a unit step}$$
-$\tau$ = **time constant** = 1 / (pole magnitude). For $\dfrac{a}{s+a}$, $\tau = 1/a$.
-```
-
-```formula
-| Time | Fraction of final value |
-|---|---|
-| $\tau$ | 63.2 % |
-| $2\tau$ | 86.5 % |
-| $3\tau$ | 95 % (5 % settling time) |
-| $4\tau$ | 98 % (2 % settling time) |
-| Rise time 10 % → 90 % | $2.2\tau$ |
+| Input | $r(t)$ | $R(s)$ | Tests… |
+|---|---|---|---|
+| Impulse | $\delta(t)$ | 1 | the system''s natural behaviour (impulse response $= \mathcal L^{-1}\{T(s)\}$) |
+| **Step** | $A\,u(t)$ | $A/s$ | sudden change (most used) |
+| Ramp | $A\,t$ | $A/s^2$ | following a steadily changing input |
+| Parabola | $At^2/2$ | $A/s^3$ | following an accelerating input |
+| Sinusoid | $A\sin\omega t$ | $A\omega/(s^2+\omega^2)$ | frequency response |
 ```
 
 ```remember
-- The gain $K$ changes **how high** the output goes, not **how fast**. $\dfrac{2}{s+1}$ still has $\tau = 1$ s, 98 % at 4 s.
-- $Y(s) = \dfrac{100}{s(s+100)}$ → $\tau = 0.01$ s, $T_r = 0.022$ s, $T_s = 0.04$ s.
+Each input is the integral of the one above it (step → ramp → parabola), so each response is the integral of the one before. The impulse response is the **derivative** of the step response.
 ```
 
-```example Time constant from data
+## Poles decide the shape of the response
+
+For a closed-loop transfer function $T(s) = C(s)/R(s)$, the **poles** are the roots of the denominator (the characteristic equation). Each pole puts one term into the response:
+
+```formula
+| Pole at | Term in $c(t)$ | Behaviour |
+|---|---|---|
+| $s = -a$ (real, left half) | $e^{-at}$ | dies out; faster for larger $a$ |
+| $s = 0$ | constant | stays (this is how a step input produces the steady state) |
+| $s = +a$ (right half) | $e^{at}$ | grows → **unstable** |
+| $s = -\sigma \pm j\omega$ (complex, left half) | $e^{-\sigma t}\sin(\omega t + \phi)$ | decaying oscillation |
+| $s = \pm j\omega$ (on the axis) | $\sin\omega t$ | oscillates for ever |
+```
+
+So the real part of a pole decides **how fast** its term dies, and the imaginary part decides **how fast it oscillates**. All poles in the left half → the transient dies out → the system is **stable**.
+
+```definition
+- **Order** of a system = the highest power of $s$ in the denominator of its transfer function = the number of poles.
+- **Type** of a system = the number of poles at the origin ($1/s^N$ factors) in the **open-loop** transfer function $G(s)H(s)$. Type decides the steady-state error (topic 5).
+```
+
+```example Order and type
 :::given
-Step response: final value 3; at 1.6 s the output is 1.65.
+$G(s) = \dfrac{10(s+2)}{s^2(s+5)(s+10)}$ (unity feedback).
 :::find
-$\tau$ (try 2 s).
-:::step Fraction reached at 1.6 s
-$1.65/3 = 0.55$
-:::step With $\tau = 2$: $e^{-1.6/2}$
-$e^{-0.8} = 0.449$
-:::step Fraction predicted
-$1 - 0.449 = 0.551$ ✓
+Order and type.
+:::step Count all powers of $s$ in the denominator: $s^2\times s\times s$
+order 4
+:::step Count only $s$ factors at the origin
+$s^2$ → type 2
 :::answer
-$\tau = 2$ s. (Rule of thumb: find where the output is $0.632\times3 = 1.9$.)
+Order 4, type 2.
 ```
 
-## Dominant poles
+## The final value: let all derivatives go to zero
 
-```remember
-- A pole far to the left (fast) dies out quickly. If the other poles are about 5× or more farther from the $j\omega$ axis, the slowest pole (**dominant pole**) decides the response.
-- When you drop the fast part, **keep the DC gain** the same. $\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}$ has DC gain $40/20 = 2$ → approximation $\dfrac{2}{s+1}$.
+In steady state nothing is changing, so every derivative is zero. This gives a quick way to find the final value straight from a differential equation.
+
+```example Steady state of a differential equation
+:::given
+$\ddot x + 6\dot x + 5x = 12(1 - e^{-2t})$.
+:::find
+$x(\infty)$.
+:::step As $t \to \infty$ the right side becomes
+$12(1 - 0) = 12$
+:::step Derivatives are zero in steady state
+$5x = 12$
+:::step Divide
+$x = 2.4$
+:::answer
+2.4. (The roots of $s^2 + 6s + 5$ are −1 and −5, both in the left half, so a steady state does exist.)
 ```
 
-## Non-minimum phase and quick checks
+For a transfer function the same idea is the **final value theorem** with a unit step: $c(\infty) = \lim_{s\to0} s\cdot T(s)\cdot\dfrac1s = T(0)$, the **DC gain**. Use it only when all poles are in the left half.
+
+## Solving a step response by partial fractions
+
+```example Output of a system with a zero in the right half
+:::given
+$T(s) = \dfrac{2(s-1)}{(s+2)(s+1)}$, unit step input.
+:::find
+$c(t)$.
+:::step Output transform
+$C(s) = \dfrac{2(s-1)}{s(s+1)(s+2)}$
+:::step Coefficient at $s = 0$: put $s = 0$ in the rest
+$\dfrac{2(-1)}{(1)(2)} = -1$
+:::step Coefficient at $s = -1$
+$\dfrac{2(-2)}{(-1)(1)} = 4$
+:::step Coefficient at $s = -2$
+$\dfrac{2(-3)}{(-2)(-1)} = -3$
+:::step Read from the table
+$c(t) = -1 + 4e^{-t} - 3e^{-2t}$
+:::answer
+$c(t) = -3e^{-2t} + 4e^{-t} - 1$. Checks: $c(0) = -3 + 4 - 1 = 0$ ✓ (starts at rest); $c(\infty) = -1 = T(0) = 2(-1)/2$ ✓.
+```
 
 ```remember
-- A zero in the **right half plane** (e.g. $s - 1$) makes the step response start in the **wrong direction**. Such systems are non-minimum phase.
-- Steady state of a differential equation: put all derivatives = 0. $\ddot x + 6\dot x + 5x = 12(1 - e^{-2t})$ → $5x = 12$ → $x = 2.4$.
-- Final value of a step response = $T(0)$; check it against the options first.
+- A **zero in the right half plane** (like $s - 1$) makes the response first move the **wrong way** (here it starts upward but ends at −1). Such a system is called **non-minimum phase**.
+- Always check $c(0)$ and $c(\infty)$ against the options; it usually leaves only one.
+```
+
+## Time invariance: a delayed input gives a delayed output
+
+```definition
+A system is **time-invariant** when delaying the input by $T$ simply delays the output by $T$, nothing else changes.
+```
+
+A block $e^{-sT}$ is a pure delay of $T$ seconds (time-shift property of the Laplace transform). So if input $r(t)$ gives output $c(t)$, then $r(t)$ passed through $e^{-s}$ gives $c(t - 1)\,u(t-1)$: the same output, starting 1 s later.
+
+## Quick revision
+
+```remember
+- Response = transient (dies) + steady state (stays).
+- Test inputs: impulse 1, step $1/s$, ramp $1/s^2$, parabola $1/s^3$.
+- Left-half poles die out; right-half poles grow; $j\omega$-axis poles oscillate.
+- Order = number of poles; type = poles at origin in **open-loop** $GH$.
+- Final value of a step response = $T(0)$; in a differential equation put derivatives = 0.
+- RHP zero → response starts the wrong way.
+- Input through $e^{-s}$ → output $c(t-1)u(t-1)$.
 ```
 
 ```watchout
-- 98 % needs $4\tau$, not $2\tau$.
-- Rise time is $2.2\tau$, not $\tau$.
+- Type is counted in the **open-loop** transfer function, not the closed-loop one.
+- Use the final value theorem only if the system is stable.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-second-order'), 1, 'Second-order response (quick notes)', '## The standard second-order system
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-first-order'), 1, 'First-order systems', '## The simplest dynamic system
+
+A **first-order system** has one pole. Examples: an RC circuit charging, a tank filling, a motor''s speed rising against friction, a thermometer warming up. Its standard form is
 
 ```formula
-$$\frac{C(s)}{R(s)} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$\omega_n$ = natural frequency (rad/s), $\zeta$ = damping ratio (no unit).
+$$T(s) = \frac{C(s)}{R(s)} = \frac{K}{\tau s + 1} \quad\text{or}\quad \frac{K/\tau}{s + 1/\tau}$$
+- $K$ = **DC gain** (the final output for a unit step).
+- $\tau$ = **time constant** (seconds). The pole is at $s = -1/\tau$.
 ```
 
-To read $\omega_n$ and $\zeta$ from $s^2 + bs + c$: $\omega_n = \sqrt{c}$ and $\zeta = \dfrac{b}{2\sqrt{c}}$.
+So to read $\tau$ from any first-order transfer function, find the pole and take 1 ÷ its distance from the origin: $\dfrac{a}{s + a}$ has $\tau = 1/a$.
+
+## Unit step response
+
+```example Derive the step response
+:::given
+$T(s) = \dfrac{1}{\tau s + 1}$, unit step $R(s) = 1/s$.
+:::find
+$c(t)$.
+:::step Output
+$C(s) = \dfrac{1}{s(\tau s + 1)}$
+:::step Partial fractions
+$C(s) = \dfrac1s - \dfrac{\tau}{\tau s + 1} = \dfrac1s - \dfrac{1}{s + 1/\tau}$
+:::step Inverse transform
+$c(t) = 1 - e^{-t/\tau}$
+:::answer
+$c(t) = 1 - e^{-t/\tau}$ (with gain $K$: $c(t) = K(1 - e^{-t/\tau})$). It starts at 0 with slope $1/\tau$ and rises smoothly to 1, never overshooting.
+```
+
+Now put $t = \tau, 2\tau, \dots$ into $1 - e^{-t/\tau}$:
+
+```formula
+| Time | $e^{-t/\tau}$ | Output (fraction of final value) |
+|---|---|---|
+| $\tau$ | 0.368 | **63.2 %** |
+| $2\tau$ | 0.135 | 86.5 % |
+| $3\tau$ | 0.050 | **95 %** |
+| $4\tau$ | 0.018 | **98 %** |
+| $5\tau$ | 0.007 | 99.3 % |
+```
+
+```definition
+- **Time constant $\tau$**: time to reach 63.2 % of the final value. Also: if the output kept its starting slope, it would reach the final value in exactly $\tau$.
+- **Settling time** $t_s$: time to come and stay within a band of the final value. 2 % band → $t_s = 4\tau$; 5 % band → $t_s = 3\tau$.
+- **Rise time** $t_r$ (10 % to 90 %): $t_r = 2.2\tau$.
+```
+
+Why $2.2\tau$: 10 % is reached at $t_1 = \tau\ln(1/0.9) = 0.105\tau$; 90 % at $t_2 = \tau\ln(1/0.1) = 2.303\tau$; the difference is $2.2\tau$.
+
+```remember
+The gain $K$ changes **how high** the output goes, not **how fast**. Speed depends only on the pole (on $\tau$).
+```
+
+```example 98 % time
+:::given
+$T(s) = \dfrac{2}{s+1}$.
+:::find
+Approximate time to reach 98 % of the final value.
+:::step Pole at $-1$
+$\tau = 1$ s
+:::step 98 % needs
+$4\tau$
+:::answer
+4 s. (The 2 in the numerator only makes the final value 2.)
+```
+
+```example Rise and settling time
+:::given
+$Y(s) = \dfrac{100}{s(s+100)}$ is a step response.
+:::find
+Rise time (10–90 %) and 2 % settling time.
+:::step The system part is $\dfrac{100}{s+100}$, pole at $-100$
+$\tau = 1/100 = 0.01$ s
+:::step Rise time $2.2\tau$
+$2.2\times0.01 = 0.022$ s
+:::step Settling time $4\tau$
+$4\times0.01 = 0.04$ s
+:::answer
+$t_r = 0.022$ s, $t_s = 0.04$ s.
+```
+
+## Finding τ from measured data
+
+```example Fit a time constant
+:::given
+Step response data: 0.6 s → 0.78; 1.6 s → 1.65; 2.6 s → 2.18; final value 3.
+:::find
+$\tau$.
+:::step 63.2 % of the final value
+$0.632\times3 = 1.90$
+:::step The output passes 1.90 between 1.6 s (1.65) and 2.6 s (2.18), close to 2 s
+guess $\tau = 2$ s
+:::step Test at 1.6 s: $e^{-1.6/2} = e^{-0.8}$
+$0.449$
+:::step Predicted output $3(1 - 0.449)$
+$3\times0.551 = 1.65$ ✓
+:::answer
+$\tau = 2$ s, so $T(s) = \dfrac{3}{2s + 1}$.
+```
+
+## Ramp response of a first-order system
+
+For a unit ramp input, $c(t) = t - \tau + \tau e^{-t/\tau}$. After the transient, the output follows the ramp but **lags behind by $\tau$**: the steady-state error is $\tau$ (a constant).
+
+## Dominant pole approximation
+
+A system with more than one pole often behaves almost like a first-order system. The reason: the term of a pole far to the left ($e^{-20t}$, say) dies very quickly, while the pole nearest the $j\omega$ axis ($e^{-t}$) lasts much longer. The slowest pole **dominates**.
+
+```remember
+- A pole (or zero) about **5 times or more** farther from the $j\omega$ axis than the dominant pole can be dropped.
+- When you drop it, **keep the DC gain the same**: replace the fast factor $\dfrac{s+a}{s+b}$ by its value at $s = 0$, i.e. $a/b$.
+```
+
+```example Drop the fast part
+:::given
+$\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}$.
+:::find
+First-order approximation.
+:::step Slow pole at −1; the pair −20, −40 is far left
+drop $\dfrac{s+40}{s+20}$
+:::step Its DC value
+$40/20 = 2$
+:::answer
+$\dfrac{2}{s+1}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓.
+```
+
+## Quick revision
+
+```remember
+- $T = K/(\tau s + 1)$; $\tau = 1/|\text{pole}|$.
+- Step: $c = K(1 - e^{-t/\tau})$; 63.2 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; $t_r = 2.2\tau$.
+- No overshoot ever.
+- Ramp: lags by $\tau$.
+- Dominant pole: drop fast poles, keep DC gain.
+```
+
+```watchout
+- 98 % is $4\tau$, not $2\tau$; 2 % settling is $4\tau$, 5 % is $3\tau$.
+- Do not let the numerator gain change your $\tau$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-second-order'), 1, 'Second-order systems and damping', '## Why second-order systems matter
+
+A system with two energy stores (a mass and a spring, an inductor and a capacitor, a motor''s inertia with a feedback loop) is second order. Most practical control systems behave like one, at least through their two dominant poles. Unlike a first-order system, a second-order system **can overshoot and oscillate**.
+
+## The standard form
+
+```formula
+$$T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
+- $\omega_n$ = **undamped natural frequency** (rad/s): how fast it would oscillate with no damping.
+- $\zeta$ (zeta) = **damping ratio** (no unit): how strongly the oscillation is damped.
+```
+
+Think of a car''s suspension: $\omega_n$ is how fast it bounces, $\zeta$ is how good the shock absorbers are.
+
+### Reading $\omega_n$ and $\zeta$ from a given denominator
+
+Compare $s^2 + bs + c$ with $s^2 + 2\zeta\omega_n s + \omega_n^2$:
+
+```formula
+$$\omega_n = \sqrt{c}, \qquad 2\zeta\omega_n = b \ \Rightarrow\ \zeta = \frac{b}{2\sqrt c}$$
+```
+
+```example Read ζ and ωn
+:::given
+$\dfrac{121}{s^2 + 13.2s + 121}$
+:::find
+$\omega_n$ and $\zeta$.
+:::step $\omega_n = \sqrt{121}$
+$11$ rad/s
+:::step $2\zeta\omega_n = 13.2$, so $\zeta\omega_n$
+$6.6$
+:::step $\zeta = 6.6/11$
+$0.6$
+:::answer
+$\omega_n = 11$ rad/s, $\zeta = 0.6$.
+```
+
+## Where the poles are
+
+The poles are the roots of $s^2 + 2\zeta\omega_ns + \omega_n^2 = 0$:
+
+```formula
+$$s = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}$$
+```
+
+The value of $\zeta$ decides whether the square root is real, zero or imaginary. That gives four cases.
 
 ```formula
 | $\zeta$ | Poles | Step response | Name |
 |---|---|---|---|
-| 0 | on the $j\omega$ axis | keeps oscillating | undamped |
-| between 0 and 1 | complex, left half | oscillates, settles; **overshoot** | underdamped |
-| 1 | two equal real | fastest with no overshoot | critically damped |
-| above 1 | two different real | slow, no overshoot | overdamped |
+| $\zeta = 0$ | $\pm j\omega_n$ (on the $j\omega$ axis) | oscillates for ever at $\omega_n$ | **undamped** |
+| $0 < \zeta < 1$ | complex: $-\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}$ | oscillates, overshoots, settles | **underdamped** |
+| $\zeta = 1$ | two equal real: $-\omega_n, -\omega_n$ | fastest response **without** overshoot | **critically damped** |
+| $\zeta > 1$ | two different real negative | slow, no overshoot (like two first-order lags) | **overdamped** |
+| $\zeta < 0$ | right half plane | grows | unstable |
 ```
+
+### A fast test without square roots
+
+For $s^2 + bs + c$, the nature depends on the sign of $b^2 - 4c$ (the discriminant of the quadratic):
 
 ```remember
-Fast test without square roots: compare $b^2$ with $4c$.
-- $b^2 < 4c$ → underdamped; $b^2 = 4c$ → critical; $b^2 > 4c$ → overdamped.
-- $s^2 + 5s + 15$: $25 < 60$ → under. $s^2 + 10s + 25$: $100 = 100$ → critical. $s^2 + 18s + 35$: $324 > 140$ → over.
+- $b^2 < 4c$ → complex poles → **underdamped**
+- $b^2 = 4c$ → equal poles → **critically damped**
+- $b^2 > 4c$ → real unequal poles → **overdamped**
 ```
 
-## Time-domain specifications (underdamped)
+```example Classify three systems
+:::given
+P: $s^2 + 5s + 15$; Q: $s^2 + 10s + 25$; R: $s^2 + 18s + 35$.
+:::find
+Nature of each.
+:::step P: $b^2 = 25$, $4c = 60$
+$25 < 60$ → underdamped
+:::step Q: $b^2 = 100$, $4c = 100$
+equal → critically damped
+:::step R: $b^2 = 324$, $4c = 140$
+$324 > 140$ → overdamped
+:::answer
+P under, Q critical, R over.
+```
+
+```example Overshoot of an overdamped system
+:::given
+Characteristic equation $s^2 + 16s + 49 = 0$, step input.
+:::find
+Nature of the response.
+:::step $\omega_n = \sqrt{49}$
+$7$
+:::step $\zeta = 16/(2\times7)$
+$16/14 = 1.14$
+:::answer
+$\zeta > 1$: overdamped, **no overshoot**, no oscillation. (Never use the overshoot formula before checking $\zeta < 1$.)
+```
+
+## The underdamped response
+
+For $0 < \zeta < 1$ and a unit step:
+
+```formula
+$$c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \theta), \qquad \omega_d = \omega_n\sqrt{1-\zeta^2}, \quad \cos\theta = \zeta$$
+- $\omega_d$ = **damped frequency**: the actual frequency of the ringing.
+- $e^{-\zeta\omega_nt}$ = the **envelope** that squeezes the oscillation; its "time constant" is $1/(\zeta\omega_n)$.
+```
+
+## The pole picture on the $s$-plane
+
+Plot one complex pole $-\zeta\omega_n + j\omega_d$:
+- its distance from the origin is $\sqrt{(\zeta\omega_n)^2 + \omega_d^2} = \omega_n$;
+- its real part is $-\zeta\omega_n$ (the decay rate);
+- its imaginary part is $\omega_d$ (the ringing frequency);
+- the angle $\theta$ it makes with the **negative real axis** has $\cos\theta = \zeta$.
+
+```remember
+- Poles on a **circle** of radius $\omega_n$ have the same natural frequency.
+- Poles on a **ray** from the origin (same angle $\theta$) have the same $\zeta$, hence the same % overshoot.
+- Poles on a **vertical line** (same real part) have the same settling time.
+```
+
+## Quick revision
+
+```remember
+- $T = \omega_n^2/(s^2 + 2\zeta\omega_ns + \omega_n^2)$; $\omega_n = \sqrt{c}$, $\zeta = b/(2\sqrt c)$.
+- $\zeta = 0$ undamped, $<1$ underdamped, $=1$ critical, $>1$ overdamped.
+- Quick test: $b^2$ vs $4c$.
+- $\omega_d = \omega_n\sqrt{1-\zeta^2}$; $\cos\theta = \zeta$; real part $= \zeta\omega_n$.
+```
+
+```watchout
+- $\zeta\omega_n$ is **half** the coefficient of $s$, not the whole of it.
+- Check $\zeta < 1$ before talking about overshoot.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-specs'), 1, 'Time-domain specifications', '## Describing a step response with numbers
+
+To say how good an underdamped response is, we use a few standard numbers read off the unit step response:
+
+```definition
+- **Delay time** $t_d$: time to reach 50 % of the final value.
+- **Rise time** $t_r$: time to rise from 0 to 100 % (underdamped systems) or 10 % to 90 % (overdamped).
+- **Peak time** $t_p$: time to reach the first (highest) peak.
+- **Peak overshoot** $M_p$: how far the first peak goes above the final value, as a fraction or % of the final value.
+- **Settling time** $t_s$: time after which the response stays within a band (2 % or 5 %) of the final value.
+```
+
+## The formulas and where they come from
+
+Start from the underdamped response of topic 3:
+$$c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \theta)$$
+
+**Peak time.** The peaks are where $dc/dt = 0$, which happens when $\sin\omega_dt = 0$: $\omega_dt = \pi, 2\pi, \dots$. The first peak is at $\omega_dt = \pi$.
+
+**Overshoot.** Put $t_p = \pi/\omega_d$ into $c(t)$. The sine term becomes $\sin(\pi + \theta) = -\sin\theta = -\sqrt{1-\zeta^2}$, which cancels the $\sqrt{1-\zeta^2}$ below. What is left is $c(t_p) = 1 + e^{-\zeta\omega_n\pi/\omega_d}$.
+
+**Settling time.** The envelope $e^{-\zeta\omega_nt}$ falls to 2 % when $\zeta\omega_nt \approx 4$ (since $e^{-4} \approx 0.018$), and to 5 % when $\zeta\omega_nt \approx 3$.
 
 ```formula
 | Quantity | Formula |
 |---|---|
 | Damped frequency | $\omega_d = \omega_n\sqrt{1-\zeta^2}$ |
-| Peak time | $t_p = \pi/\omega_d$ |
+| Rise time (0–100 %) | $t_r = \dfrac{\pi - \theta}{\omega_d}$, $\theta = \cos^{-1}\zeta$ (rad) |
+| Peak time | $t_p = \dfrac{\pi}{\omega_d}$ |
 | Peak overshoot | $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ |
-| Settling time (2 %) | $t_s = 4/(\zeta\omega_n)$ |
-| Settling time (5 %) | $t_s = 3/(\zeta\omega_n)$ |
+| Settling time, 2 % | $t_s = \dfrac{4}{\zeta\omega_n}$ |
+| Settling time, 5 % | $t_s = \dfrac{3}{\zeta\omega_n}$ |
 ```
 
 ```remember
-- On the $s$-plane, a pole at angle $\theta$ from the negative real axis has $\zeta = \cos\theta$ and real part $\zeta\omega_n = \omega_n\cos\theta$.
-- **Angle** sets the **overshoot**; the **real part** sets the **settling time**. A pole farther left settles faster.
-- Overshoot values to remember: $\zeta = 0.5$ → 16.3 %; $\zeta = 0.6$ → 9.5 %; $\zeta = 0.707$ → 4.3 %.
+- **Overshoot depends only on $\zeta$.** Values to remember: $\zeta = 0.4$ → 25.4 %; 0.5 → 16.3 %; 0.6 → 9.5 %; 0.707 → 4.3 %; 0.8 → 1.5 %.
+- **Settling time depends only on $\zeta\omega_n$** (the real part of the poles).
+- **Peak time depends only on $\omega_d$** (the imaginary part of the poles).
+- More damping → less overshoot but a slower rise. $\zeta \approx 0.4$–0.8 is the usual design range; $\zeta = 0.707$ is a common choice.
 ```
 
-```example Settling time
+```example All specs for one system
 :::given
-$\dfrac{121}{s^2 + 13.2s + 121}$
+$\dfrac{121}{s^2 + 13.2s + 121}$ ($\omega_n = 11$, $\zeta = 0.6$ from topic 3).
 :::find
-Nature and 2 % settling time.
-:::step Natural frequency
-$\omega_n = \sqrt{121} = 11$ rad/s
-:::step $2\zeta\omega_n = 13.2$, so
-$\zeta\omega_n = 6.6$
-:::step Damping ratio
-$\zeta = 6.6/11 = 0.6$ → underdamped
-:::step Settling time
-$t_s = 4/6.6 = 0.61$ s
+$\omega_d$, $t_p$, $M_p$, $t_s$ (2 %).
+:::step $\sqrt{1 - 0.36} = \sqrt{0.64}$
+$0.8$
+:::step $\omega_d = 11\times0.8$
+$8.8$ rad/s
+:::step $t_p = \pi/8.8$
+$0.357$ s
+:::step Overshoot exponent: $\pi\times0.6/0.8$
+$2.356$
+:::step $M_p = e^{-2.356}$
+$0.095$ (9.5 %)
+:::step $\zeta\omega_n = 6.6$; $t_s = 4/6.6$
+$0.61$ s
 :::answer
-Underdamped, about 0.6 s.
+$\omega_d = 8.8$ rad/s, $t_p = 0.36$ s, $M_p = 9.5\%$, $t_s \approx 0.6$ s.
+```
+
+## Using the pole angle
+
+From topic 3: a pole at angle $\theta$ from the negative real axis has $\zeta = \cos\theta$ and real part $\zeta\omega_n = \omega_n\cos\theta$.
+
+```example Compare settling times
+:::given
+System 1: $\omega_n = 3$ rad/s, $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s, $\theta = 70^\circ$.
+:::find
+Which settles slower?
+:::step Real part, system 1: $3\cos60^\circ$
+$3\times0.5 = 1.5$
+:::step Real part, system 2: $1\times\cos70^\circ$
+$\approx 0.34$
+:::step $t_s = 4/(\zeta\omega_n)$
+$t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
+:::answer
+System 2 has the longer settling time: its poles are closer to the $j\omega$ axis.
+```
+
+## Designing from a specification
+
+```example ζ from overshoot
+:::given
+A design needs overshoot about 16 % and 2 % settling time 2 s.
+:::find
+$\zeta$ and $\omega_n$.
+:::step 16.3 % ↔ known value
+$\zeta = 0.5$
+:::step $t_s = 4/(\zeta\omega_n) = 2$
+$\zeta\omega_n = 2$
+:::step $\omega_n = 2/0.5$
+$4$ rad/s
+:::answer
+$\zeta = 0.5$, $\omega_n = 4$ rad/s → $T(s) = \dfrac{16}{s^2 + 4s + 16}$.
+```
+
+## Quick revision
+
+```remember
+- $t_p = \pi/\omega_d$; $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$; $t_s = 4/(\zeta\omega_n)$ (2 %), $3/(\zeta\omega_n)$ (5 %).
+- Overshoot ↔ $\zeta$ (pole angle); settling ↔ real part; peak time ↔ imaginary part.
+- $\zeta = 0.5$ → 16.3 %, 0.6 → 9.5 %, 0.707 → 4.3 %.
 ```
 
 ```watchout
-- Check $\zeta$ **before** using the overshoot formula. $s^2 + 16s + 49$: $\zeta = 16/14 = 1.14$ → overdamped → overshoot **zero**.
-- $\zeta\omega_n$ is **half** the coefficient of $s$.
+- Use $\omega_d$ (not $\omega_n$) in $t_p$.
+- In $t_s$ use $\zeta\omega_n$, the real part, not $\omega_n$ alone.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-steady-state-error'), 1, 'Steady-state error (quick notes)', '## What steady-state error is
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-steady-state-error'), 1, 'Steady-state error', '## What steady-state error is
 
-For a **unity feedback** system with open-loop $G(s)$, the error $e = r - c$. Its value after the transient dies out is the **steady-state error**:
+A control system is built to make the output follow the input. After the transient has died out, any difference left between what we asked for and what we got is the **steady-state error**.
 
-```formula
-$$E(s) = \frac{R(s)}{1 + G(s)}, \qquad e_{ss} = \lim_{s\to0} s\,E(s)$$
-(valid only if the closed loop is stable)
+```definition
+For a **unity feedback** system with forward (open-loop) transfer function $G(s)$:
+- error $e(t) = r(t) - c(t)$
+- steady-state error $e_{ss} = \lim_{t\to\infty} e(t)$
 ```
 
-## Error constants
+## The error formula
+
+In a unity feedback loop, $E(s) = R(s) - C(s)$ and $C(s) = G(s)E(s)$. So $E(s) = R(s) - G(s)E(s)$, which gives
+
+```formula
+$$E(s) = \frac{R(s)}{1 + G(s)}, \qquad e_{ss} = \lim_{s\to0} s\,E(s) = \lim_{s\to0}\frac{s\,R(s)}{1 + G(s)}$$
+(final value theorem: valid only if the closed loop is stable)
+```
+
+## Error constants: one input at a time
+
+**Unit step** ($R = 1/s$): $e_{ss} = \dfrac{1}{1 + \lim_{s\to0}G(s)}$. Call that limit $K_p$.
+
+**Unit ramp** ($R = 1/s^2$): $e_{ss} = \lim\dfrac{1}{s + sG(s)} = \dfrac{1}{\lim_{s\to0} sG(s)}$. Call that limit $K_v$.
+
+**Unit parabola** ($R = 1/s^3$): $e_{ss} = \dfrac{1}{\lim_{s\to0} s^2G(s)}$. Call that limit $K_a$.
 
 ```formula
 | Constant | Definition | Input | $e_{ss}$ |
 |---|---|---|---|
-| Position $K_p$ | $\lim_{s\to0} G(s)$ | unit step $1/s$ | $\dfrac{1}{1+K_p}$ |
-| Velocity $K_v$ | $\lim_{s\to0} sG(s)$ | unit ramp $1/s^2$ | $\dfrac{1}{K_v}$ |
-| Acceleration $K_a$ | $\lim_{s\to0} s^2G(s)$ | unit parabola $1/s^3$ | $\dfrac{1}{K_a}$ |
+| Position $K_p$ | $\lim_{s\to0} G(s)$ | unit step | $\dfrac{1}{1 + K_p}$ |
+| Velocity $K_v$ | $\lim_{s\to0} sG(s)$ | unit ramp | $\dfrac{1}{K_v}$ |
+| Acceleration $K_a$ | $\lim_{s\to0} s^2G(s)$ | unit parabola | $\dfrac{1}{K_a}$ |
 ```
 
+For an input of size $A$ (e.g. $A/s$), multiply the error by $A$.
+
+## The role of type
+
+Write $G(s) = \dfrac{K(\ldots)}{s^N(\ldots)}$, where $N$ is the **type**. As $s \to 0$, each $1/s$ factor makes the limit blow up, so:
+
 ```formula
-| Type | Step | Ramp | Parabola |
-|---|---|---|---|
-| 0 | $\dfrac{1}{1+K_p}$ (finite) | $\infty$ | $\infty$ |
-| 1 | **0** | $1/K_v$ (finite) | $\infty$ |
-| 2 | 0 | **0** | $1/K_a$ (finite) |
+| Type | $K_p$ | $K_v$ | $K_a$ | Step error | Ramp error | Parabola error |
+|---|---|---|---|---|---|---|
+| 0 | $K$ | 0 | 0 | $\dfrac{1}{1+K}$ | $\infty$ | $\infty$ |
+| 1 | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ | $\infty$ |
+| 2 | $\infty$ | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ |
 ```
+
+(Here $K$ means the "Bode gain": $G(s)$ written with factors like $(1 + s/a)$, so that $s^NG(s) \to K$ as $s\to0$.)
 
 ```remember
-- Each integrator (pole at origin) in $G(s)$ removes the error for one more input order.
-- A **finite, non-zero** $K_v$ means exactly **Type 1**.
-- Adding **integral action** raises the type: zero step error, but **less** stability margin.
+- Each integrator ($1/s$) in $G(s)$ wipes out the error for one more kind of input.
+- Type 1: zero step error, finite ramp error. Type 2: zero ramp error, finite parabola error.
+- "$K_v$ is finite and non-zero" ⇔ the system is exactly **type 1**.
+- Adding **integral action** (a controller with $1/s$) raises the type by one: the steady-state error goes down, but the extra pole at the origin makes the system **less stable** (more phase lag, more overshoot).
 ```
 
-```example Type 0
+```example Type 0 system
 :::given
-$G = \dfrac{1}{(s+1)(s+2)}$, unit step.
+$G(s) = \dfrac{1}{(s+1)(s+2)}$, unit step.
 :::find
 $e_{ss}$.
-:::step Position constant
-$K_p = G(0) = \dfrac{1}{1\times2} = 0.5$
-:::step Error
-$e_{ss} = \dfrac{1}{1 + 0.5} = \dfrac{1}{1.5}$
+:::step $K_p = G(0) = \dfrac{1}{1\times2}$
+$0.5$
+:::step $e_{ss} = \dfrac{1}{1 + 0.5}$
+$\dfrac{1}{1.5}$
 :::answer
-$e_{ss} = 0.67$
+$e_{ss} = 0.67$ (the output settles at 1/3 of the input; check: $T(0) = 0.5/1.5 = 1/3$, error $1 - 1/3 = 2/3$ ✓).
 ```
 
-## When only the closed-loop $T(s)$ is given
+```example Type 2 with a ramp
+:::given
+A type-2 unity feedback system, unit ramp input.
+:::find
+$e_{ss}$.
+:::step Type 2 has $K_v = \infty$
+$e_{ss} = 1/\infty$
+:::answer
+Zero.
+```
+
+## When only the closed-loop transfer function is given
+
+If you are given $T(s) = C(s)/R(s)$ instead of $G(s)$, use
 
 ```formula
-$$E(s) = R(s)\,[1 - T(s)]$$
+$$E(s) = R(s) - C(s) = R(s)\,[1 - T(s)] \quad\Rightarrow\quad e_{ss} = \lim_{s\to0} s\,R(s)\,[1 - T(s)]$$
 For a unit step: $e_{ss} = 1 - T(0)$.
 ```
 
-```example Ramp with a zero
+```example Step error from T(s)
 :::given
-$T = \dfrac{Ks + b}{s^2 + as + b}$, unit ramp.
+$T(s) = \dfrac{4}{s^2 + 0.4s + 4}$, unit step.
 :::find
 $e_{ss}$.
-:::step $1 - T$
-$\dfrac{s^2 + as + b - Ks - b}{s^2+as+b} = \dfrac{s(s + a - K)}{s^2+as+b}$
-:::step Multiply by $s\cdot\dfrac{1}{s^2}$
-$\dfrac{s + a - K}{s^2+as+b}$
-:::step Let $s\to0$
-$\dfrac{a - K}{b}$
+:::step DC gain $T(0) = 4/4$
+$1$
+:::step $e_{ss} = 1 - 1$
+$0$
 :::answer
-$e_{ss} = \dfrac{a-K}{b}$
+Zero. (Its $G(s) = 4/(s(s + 0.4))$ is type 1.)
 ```
 
+```example Ramp error with a zero in T(s)
+:::given
+$T(s) = \dfrac{Ks + b}{s^2 + as + b}$, unit ramp.
+:::find
+$e_{ss}$.
+:::step $1 - T$: subtract the numerators over the common denominator
+$\dfrac{s^2 + as + b - Ks - b}{s^2 + as + b} = \dfrac{s(s + a - K)}{s^2 + as + b}$
+:::step Multiply by $sR(s) = s\cdot\dfrac{1}{s^2}$
+$\dfrac{s + a - K}{s^2 + as + b}$
+:::step Let $s \to 0$
+$\dfrac{a - K}{b}$
+:::answer
+$e_{ss} = \dfrac{a - K}{b}$. (If $K = a$ it becomes zero.)
+```
+
+## A pulse input
+
+Steady state is about $t \to \infty$. A **pulse** (a step that switches off after a while) is zero for large $t$, so a **stable** system''s output also returns to zero and the steady-state error is **0**, whatever its step error was.
+
+## Quick revision
+
 ```remember
-- Steady state is about $t\to\infty$: a **pulse** input ends, so its steady-state error is **0** for a stable system.
-- $T(0) = 1$ → zero step error.
+- $e_{ss} = \lim_{s\to0} sR(s)/(1 + G(s))$.
+- $K_p = G(0)$, $K_v = \lim sG$, $K_a = \lim s^2G$.
+- Step: $1/(1+K_p)$; ramp: $1/K_v$; parabola: $1/K_a$.
+- Type N gives zero error for inputs up to order N−1, finite for order N, infinite above.
+- From $T(s)$: $E = R(1 - T)$; step error $= 1 - T(0)$.
+- Integral action: better accuracy, worse stability.
 ```
 
 ```watchout
-- Use the formulas with the **open-loop** $G(s)$; with a closed-loop $T(s)$ use $1 - T$.
+- The error-constant formulas need the **open-loop** $G(s)$ of a **unity** feedback system.
 - Check stability first; an unstable system has no steady state.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
@@ -5193,7 +5648,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-specs';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5233,7 +5688,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Settling time cannot be computed from the given information.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-specs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-22';
@@ -5361,7 +5816,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-poles-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-1-2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5401,7 +5856,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-poles-response');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-24';
@@ -5445,7 +5900,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-poles-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5485,7 +5940,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = -2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-poles-response');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-15';
@@ -5529,7 +5984,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-poles-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5569,7 +6024,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$c(t)\,u(t-1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-poles-response');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-48';
@@ -5655,7 +6110,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-specs';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-65';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5695,7 +6150,7 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Undamped, settling time infinite', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-specs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-100';
