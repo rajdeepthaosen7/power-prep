@@ -35,8 +35,8 @@ chapters:
 
     dir: 03-controlled-rectifiers
     topics:
-      - {slug: pe3-converters, name: "Controlled rectifiers: output, overlap, inverter mode", note: 01-converters.md}
-      - {slug: pe3-input-pf, name: "Input current, harmonics and power factor", note: 02-input-pf-harmonics.md}
+      - {slug: pe3-converters, name: "Controlled rectifiers: output, overlap, inverter mode (quick notes)", note: 01-converters.md}
+      - {slug: pe3-input-pf, name: "Input current, harmonics and power factor (quick notes)", note: 02-input-pf-harmonics.md}
     name: Controlled rectifiers
     sort: 3
     description: Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.

@@ -14,6 +14,11 @@ Read this file first in a new session; it is the progress file (saves quota).
 ## Where it lives
 - Questions: `content/<subject>/<NN-chapter>/questions-crash-<round>.yml` (chapter gets `dir:` in chapters.yml; questions
   use the chapter's legacy topic slugs). When the chapter is written properly later, keep the same keys.
+- **Full notes (owner, 7 Dec 2026):** the short crash notes were too compressed to learn from. Every crash chapter now
+  gets FULL Lakhmir Singh notes (same standard as CLAUDE.md "Writing concept notes"), with the quick-revision boxes kept
+  inside. Round 1 chapters are rewritten first (Power Systems and Machines first); later rounds write full notes with the
+  questions. Until a chapter is rewritten, its topics are named "(quick notes)". The Study page has a "Revision only"
+  switch that shows just the definition / formula / remember / watch-out boxes.
 - **Concept notes (owner chose this, 5 Dec 2026):** every round also writes chapter notes in `<chapter>/notes/` covering
   every concept its questions use (Lakhmir Singh style, note blocks, worked examples one step per line). Each chapter gets
   new `topics:` in chapters.yml (slug prefix like `ps6-`, `em2-`), and the crash questions are tagged to them, so the

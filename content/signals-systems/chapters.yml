@@ -48,8 +48,8 @@ chapters:
 
     dir: 05-laplace-transform
     topics:
-      - {slug: sg5-laplace, name: "Laplace transform, properties and value theorems", note: 01-laplace.md}
-      - {slug: sg5-lti-response, name: "LTI system response with Laplace", note: 02-lti-response.md}
+      - {slug: sg5-laplace, name: "Laplace transform, properties and value theorems (quick notes)", note: 01-laplace.md}
+      - {slug: sg5-lti-response, name: "LTI system response with Laplace (quick notes)", note: 02-lti-response.md}
     name: Laplace transform of signals and systems
     sort: 5
     description: Laplace transform, region of convergence, inverse transform, initial and final value theorems, transfer function and system response.
