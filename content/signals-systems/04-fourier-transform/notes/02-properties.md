@@ -9,13 +9,13 @@ As with Laplace, we use properties instead of integrating every time.
 | Time shift | $x(t - t_0)$ | $e^{-j\omega t_0}X(\omega)$ (only the phase changes) |
 | Frequency shift | $e^{j\omega_0t}x(t)$ | $X(\omega - \omega_0)$ |
 | **Modulation** | $x(t)\cos\omega_0t$ | $\tfrac12[X(\omega - \omega_0) + X(\omega + \omega_0)]$ |
-| **Time scaling** | $x(at)$ | $\dfrac{1}{|a|}X\left(\dfrac\omega a\right)$ |
+| **Time scaling** | $x(at)$ | $\dfrac{1}{\vert a\vert }X\left(\dfrac\omega a\right)$ |
 | Time reversal | $x(-t)$ | $X(-\omega)$ |
 | Differentiation | $\dfrac{dx}{dt}$ | $j\omega X(\omega)$ |
 | Multiply by $t$ | $t\,x(t)$ | $j\dfrac{dX}{d\omega}$ |
 | **Convolution** | $x_1 * x_2$ | $X_1X_2$ |
 | Multiplication | $x_1x_2$ | $\dfrac{1}{2\pi}X_1 * X_2$ |
-| Parseval | $\int|x|^2dt$ | $\dfrac{1}{2\pi}\int|X|^2d\omega$ |
+| Parseval | $\int\vert x\vert ^2dt$ | $\dfrac{1}{2\pi}\int\vert X\vert ^2d\omega$ |
 ```
 
 ## Symmetry of the spectrum
@@ -23,7 +23,7 @@ As with Laplace, we use properties instead of integrating every time.
 ```formula
 | $x(t)$ | $X(\omega)$ |
 |---|---|
-| real | $X(-\omega) = X^*(\omega)$: $|X|$ even, phase odd |
+| real | $X(-\omega) = X^*(\omega)$: $\vert X\vert $ even, phase odd |
 | real and **even** | **real and even** |
 | real and **odd** | **imaginary and odd** |
 ```

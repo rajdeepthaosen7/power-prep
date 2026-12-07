@@ -77,8 +77,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'Initial and final value theorems', 'sg5-laplace', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), 'System response: transfer, impulse and step', 'sg5-lti-response', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'laplace-transform'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('laplace-transform-incl-final-value-theorem-58', 'lti-system-response-laplace-52');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('sampling-theorem-nyquist-rate-56', 'frequency-response-dtft-93');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('z-transform-53', 'region-of-convergence-roc-95');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), 'Sampling theorem and aliasing', 'sg6-sampling', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), 'Discrete-time Fourier transform', 'sg6-dtft', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-dtft'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('sampling-theorem-nyquist-rate-56', 'frequency-response-dtft-93');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), 'Z-transform, pairs and inverse', 'sg7-transform', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), 'Region of convergence and stability', 'sg7-roc', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'z-transform'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('z-transform-53', 'region-of-convergence-roc-95');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-what-are-signals'), 1, 'Signals and systems: the words', '## Why this subject
 
@@ -1686,7 +1690,7 @@ $= 2$ (finite) → stable
 ```remember
 | | Continuous time ($s$-plane) | Discrete time ($z$-plane) |
 |---|---|---|
-| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($|z| < 1$) |
+| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($\vert z\vert  < 1$) |
 | Marginal | simple poles **on the $j\omega$ axis** | simple poles **on** the unit circle |
 | Zeros | can be **anywhere**; do not affect stability | anywhere |
 ```
@@ -1976,9 +1980,9 @@ It exists (in the ordinary sense) when $x(t)$ is absolutely integrable. Signals 
 | $\delta(t)$ | 1 (flat: all frequencies equally) |
 | 1 (constant) | $2\pi\delta(\omega)$ |
 | $e^{-at}u(t)$, $a > 0$ | $\dfrac{1}{a + j\omega}$ |
-| $e^{-a|t|}$ | $\dfrac{2a}{a^2 + \omega^2}$ |
-| rectangular pulse, height 1, $|t| < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
-| $\dfrac{\sin W t}{\pi t}$ | 1 for $|\omega| < W$, 0 otherwise (ideal low-pass) |
+| $e^{-a\vert t\vert }$ | $\dfrac{2a}{a^2 + \omega^2}$ |
+| rectangular pulse, height 1, $\vert t\vert  < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
+| $\dfrac{\sin W t}{\pi t}$ | 1 for $\vert \omega\vert  < W$, 0 otherwise (ideal low-pass) |
 | $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ |
 | $e^{j\omega_0t}$ | $2\pi\delta(\omega - \omega_0)$ |
 | $u(t)$ | $\pi\delta(\omega) + \dfrac{1}{j\omega}$ |
@@ -2052,13 +2056,13 @@ As with Laplace, we use properties instead of integrating every time.
 | Time shift | $x(t - t_0)$ | $e^{-j\omega t_0}X(\omega)$ (only the phase changes) |
 | Frequency shift | $e^{j\omega_0t}x(t)$ | $X(\omega - \omega_0)$ |
 | **Modulation** | $x(t)\cos\omega_0t$ | $\tfrac12[X(\omega - \omega_0) + X(\omega + \omega_0)]$ |
-| **Time scaling** | $x(at)$ | $\dfrac{1}{|a|}X\left(\dfrac\omega a\right)$ |
+| **Time scaling** | $x(at)$ | $\dfrac{1}{\vert a\vert }X\left(\dfrac\omega a\right)$ |
 | Time reversal | $x(-t)$ | $X(-\omega)$ |
 | Differentiation | $\dfrac{dx}{dt}$ | $j\omega X(\omega)$ |
 | Multiply by $t$ | $t\,x(t)$ | $j\dfrac{dX}{d\omega}$ |
 | **Convolution** | $x_1 * x_2$ | $X_1X_2$ |
 | Multiplication | $x_1x_2$ | $\dfrac{1}{2\pi}X_1 * X_2$ |
-| Parseval | $\int|x|^2dt$ | $\dfrac{1}{2\pi}\int|X|^2d\omega$ |
+| Parseval | $\int\vert x\vert ^2dt$ | $\dfrac{1}{2\pi}\int\vert X\vert ^2d\omega$ |
 ```
 
 ## Symmetry of the spectrum
@@ -2066,7 +2070,7 @@ As with Laplace, we use properties instead of integrating every time.
 ```formula
 | $x(t)$ | $X(\omega)$ |
 |---|---|
-| real | $X(-\omega) = X^*(\omega)$: $|X|$ even, phase odd |
+| real | $X(-\omega) = X^*(\omega)$: $\vert X\vert $ even, phase odd |
 | real and **even** | **real and even** |
 | real and **odd** | **imaginary and odd** |
 ```
@@ -2764,6 +2768,285 @@ $\dfrac{\pi}{2}$
 ```watchout
 - Do not confuse $H(s)$ with $Y_{step}(s)$; they differ by a factor $s$.
 - Initial conditions must be zero for $H = Y/X$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-sampling'), 1, 'Sampling theorem and aliasing', '## Sampling
+
+```definition
+**Sampling:** taking the values of a continuous signal $x(t)$ at equal intervals $T_s$: $x[n] = x(nT_s)$. **Sampling frequency** $f_s = 1/T_s$.
+```
+
+Ideal sampling = multiplying $x(t)$ by an impulse train. In frequency, this **repeats the spectrum** of $x(t)$ at every multiple of $f_s$:
+
+```formula
+$$X_s(f) = f_s\sum_{k=-\infty}^{\infty}X(f - kf_s)$$
+```
+
+## Sampling theorem
+
+```definition
+**Sampling (Nyquist) theorem:** a signal band-limited to $f_{max}$ can be recovered exactly from its samples if
+$$f_s \ge 2f_{max}$$
+- **Nyquist rate** $= 2f_{max}$ (minimum sampling rate).
+- **Nyquist interval** $= \dfrac{1}{2f_{max}}$.
+Recovery: pass the samples through an ideal low-pass filter with cutoff between $f_{max}$ and $f_s - f_{max}$.
+```
+
+```example Nyquist rate of a sum
+:::given
+$x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$.
+:::find
+Nyquist rate.
+:::step Frequencies: $\omega/2\pi$
+25 Hz, 150 Hz, 50 Hz
+:::step $f_{max}$
+150 Hz
+:::step Nyquist rate $= 2f_{max}$
+300 Hz
+:::answer
+**300 Hz.**
+```
+
+```example Nyquist rate of a product
+:::given
+$s(t) = \sin(500\pi t)\sin(700\pi t)$.
+:::find
+Nyquist rate.
+:::step Individual frequencies
+250 Hz and 350 Hz
+:::step Product gives difference and sum
+100 Hz and 600 Hz
+:::step $2\times600$
+1200 Hz
+:::answer
+**1200 Hz.**
+```
+
+```remember
+- **Sum** of signals: $f_{max}$ = largest component.
+- **Product:** $f_{max}$ = sum of the highest frequencies.
+- **Squaring** a signal doubles its bandwidth.
+- **Time compression** by $a$ multiplies the bandwidth by $a$.
+```
+
+## Aliasing
+
+```definition
+**Aliasing:** if $f_s < 2f_{max}$, the repeated spectra overlap. High frequencies then "fold" and appear as false low frequencies; the signal cannot be recovered.
+A frequency $f$ sampled at $f_s$ appears at $|f - kf_s|$ (the nearest image in $0$ to $f_s/2$).
+```
+
+```example Aliased frequency
+:::given
+A 70 Hz tone sampled at 100 Hz.
+:::find
+Frequency seen after reconstruction (LPF at 50 Hz).
+:::step Images at $|70 - 100|$
+30 Hz
+:::answer
+**It appears as 30 Hz.**
+```
+
+Prevent aliasing with an **anti-aliasing (low-pass) filter** before the sampler, and by sampling above the Nyquist rate (with a **guard band**).
+
+## Practical sampling
+
+- **Natural sampling:** pulses of finite width follow the signal shape.
+- **Flat-top sampling (sample-and-hold):** each pulse holds the sampled value; causes **aperture effect** (high-frequency droop as a $\text{sinc}$), corrected by an equalizer.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-dtft'), 1, 'Discrete-time Fourier transform', '## Discrete-time Fourier transform
+
+```formula
+$$X(e^{j\omega}) = \sum_{n=-\infty}^{\infty}x[n]e^{-j\omega n}, \qquad x[n] = \frac{1}{2\pi}\int_{-\pi}^{\pi}X(e^{j\omega})e^{j\omega n}d\omega$$
+It exists if $\sum|x[n]| < \infty$ (or the ROC of $X(z)$ includes the unit circle): $X(e^{j\omega}) = X(z)|_{z = e^{j\omega}}$.
+```
+
+```remember
+- The DTFT is **periodic with period $2\pi$** (because $e^{-j(\omega + 2\pi)n} = e^{-j\omega n}$).
+- $\omega = 0$ is the lowest frequency; $\omega = \pi$ is the **highest** frequency a discrete signal can have.
+- Digital frequency and analog frequency: $\omega = 2\pi f/f_s$.
+```
+
+## Frequency response of simple systems
+
+```example Two-point averager
+:::given
+$h[n] = \{1, 1\}$ at $n = 0, 1$.
+:::find
+Magnitude response.
+:::step $H(e^{j\omega}) = 1 + e^{-j\omega}$; take $e^{-j\omega/2}$ out
+$e^{-j\omega/2}(e^{j\omega/2} + e^{-j\omega/2})$
+:::step
+$2\cos(\omega/2)\,e^{-j\omega/2}$
+:::step $|H|$
+$2|\cos(\omega/2)|$: 2 at $\omega = 0$, 0 at $\omega = \pi$
+:::answer
+**Cosine-shaped low-pass**, with linear phase $-\omega/2$.
+```
+
+```remember
+- $\{1, -1\}$ (difference) → $2|\sin(\omega/2)|$: **high-pass**.
+- Poles near $z = 1$ (and zeros near $z = -1$) → **low-pass**; poles near $z = -1$ → **high-pass**; poles near $e^{\pm j\omega_0}$ → **band-pass** around $\omega_0$.
+```
+
+## Key DTFT pairs and properties
+
+```formula
+- $\delta[n] \leftrightarrow 1$; $\delta[n - k] \leftrightarrow e^{-j\omega k}$
+- $a^nu[n] \leftrightarrow \dfrac{1}{1 - ae^{-j\omega}}$, $|a| < 1$
+- Convolution ↔ product; time shift ↔ linear phase; $x[-n] \leftrightarrow X(e^{-j\omega})$
+- Parseval: $\sum|x[n]|^2 = \dfrac{1}{2\pi}\int_{-\pi}^{\pi}|X(e^{j\omega})|^2d\omega$
+```
+
+## DFT in brief
+
+The **DFT** takes $N$ samples of one period of the DTFT: $X[k] = \sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}$. The **FFT** computes it in $\frac N2\log_2N$ complex multiplications instead of $N^2$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform'), 1, 'Z-transform, pairs and inverse', '## Definition
+
+```formula
+$$X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n}$$
+On the unit circle ($z = e^{j\omega}$) it becomes the DTFT. It plays the same role for discrete systems as the Laplace transform for continuous ones.
+```
+
+## Common pairs
+
+```formula
+| $x[n]$ | $X(z)$ | ROC |
+|---|---|---|
+| $\delta[n]$ | $1$ | all $z$ |
+| $\delta[n - k]$ | $z^{-k}$ | $z \ne 0$ ($k > 0$) |
+| $u[n]$ | $\dfrac{z}{z - 1}$ | $\vert z\vert  > 1$ |
+| $a^nu[n]$ | $\dfrac{z}{z - a}$ | $\vert z\vert  > \vert a\vert $ |
+| $-a^nu[-n - 1]$ | $\dfrac{z}{z - a}$ | $\vert z\vert  < \vert a\vert $ |
+| $na^nu[n]$ | $\dfrac{az}{(z - a)^2}$ | $\vert z\vert  > \vert a\vert $ |
+```
+
+## Properties
+
+```remember
+- **Time shift:** $x[n - k] \leftrightarrow z^{-k}X(z)$ (delay by $k$).
+- **Convolution:** $x * h \leftrightarrow X(z)H(z)$.
+- **Scaling by $a^n$:** $a^nx[n] \leftrightarrow X(z/a)$.
+- **Differentiation:** $nx[n] \leftrightarrow -z\dfrac{dX}{dz}$.
+- **Initial value:** $x[0] = \lim_{z\to\infty}X(z)$ (causal).
+- **Final value:** $x[\infty] = \lim_{z\to1}(z - 1)X(z)$ (if poles of $(z-1)X(z)$ are inside the unit circle).
+```
+
+```example Delay through a system
+:::given
+$X(z) = 1 + 2z^{-1} + z^{-2}$; system $h[n] = \delta[n - 4]$.
+:::find
+$y[3]$.
+:::step Read $x$ from the powers of $z^{-1}$
+$x = \{1, 2, 1\}$ at $n = 0, 1, 2$
+:::step $H = z^{-4}$: delay by 4
+$y = \{1, 2, 1\}$ at $n = 4, 5, 6$
+:::answer
+**$y[3] = 0$.**
+```
+
+## Inverse z-transform
+
+Use **partial fractions of $X(z)/z$**, then match each term to $\dfrac{z}{z - a}$; or long division (power series) for a few samples.
+
+```example Partial fractions
+:::given
+$X(z) = \dfrac{z}{(z - 1)(z - 0.5)}$, causal.
+:::find
+$x[n]$.
+:::step $\dfrac{X(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)} = \dfrac{A}{z - 1} + \dfrac{B}{z - 0.5}$
+$A = 2$, $B = -2$
+:::step $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
+two standard terms
+:::step Inverse
+$x[n] = 2[1 - (0.5)^n]u[n]$
+:::answer
+**$x[n] = 2(1 - 0.5^n)u[n]$** (rises to 2).
+```
+
+## Difference equations and transfer functions
+
+```formula
+$y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{b_0}{1 + a_1z^{-1}} = \dfrac{b_0z}{z + a_1}$
+Pole at $z = -a_1$: stable if $|a_1| < 1$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc'), 1, 'Region of convergence and stability', '## Region of convergence (ROC)
+
+```definition
+**ROC:** the set of $z$ for which the sum $\sum x[n]z^{-n}$ converges. The same $X(z)$ can belong to different signals; the ROC tells which one.
+```
+
+```remember
+**Rules:**
+- The ROC is a ring (annulus) centred at the origin; it **never contains a pole**.
+- **Right-sided** (causal) signal → ROC **outside** the outermost pole: $|z| > r_{max}$.
+- **Left-sided** (anti-causal) → ROC **inside** the innermost pole: $|z| < r_{min}$.
+- **Two-sided** → a ring between two poles.
+- **Finite-length** → whole $z$-plane (except perhaps $z = 0$ and/or $\infty$).
+- The **DTFT exists** iff the ROC contains the **unit circle** $|z| = 1$.
+```
+
+```example Two-sided exponential
+:::given
+$x[n] = 0.9^{|n|}$.
+:::find
+ROC.
+:::step Right part $0.9^nu[n]$
+$|z| > 0.9$
+:::step Left part $0.9^{-n}$ for $n < 0$
+$|z| < 1/0.9 = 1.11$
+:::step Overlap
+$0.9 < |z| < 1.11$
+:::answer
+**$0.9 < |z| < 1/0.9$** — a ring containing the unit circle, so the DTFT exists.
+```
+
+## Causality and stability from the ROC
+
+```remember
+| System | ROC must be |
+|---|---|
+| Causal | outside the outermost pole ($\vert z\vert  > r$) |
+| Stable | includes the unit circle |
+| **Causal and stable** | all poles **inside** the unit circle |
+| Anti-causal and stable | inside the innermost pole, which must be **outside** the unit circle: $\vert z\vert  < r$, $r > 1$ |
+```
+
+```example Which ROC gives a DTFT?
+:::given
+$X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$.
+:::find
+ROC for which the DTFT converges.
+:::step Pole radii
+$0.2$, $0.667$, $3$
+:::step Possible rings: $|z| < 0.2$, $0.2$–$0.667$, $0.667$–$3$, $|z| > 3$; which contains $|z| = 1$?
+$\frac23 < |z| < 3$
+:::answer
+**$\frac23 < |z| < 3$** (a two-sided signal).
+```
+
+```example Anti-causal and stable
+:::given
+Choices: $2 < |z| < 3$, $|z| < 3$, $|z| > 1$, $|z| < 0.5$.
+:::find
+Which can be anti-causal and stable.
+:::step Anti-causal → inside a circle
+$|z| < 3$ or $|z| < 0.5$
+:::step Must contain $|z| = 1$
+only $|z| < 3$
+:::answer
+**$|z| < 3$.**
+```
+
+## Mapping between s and z
+
+```formula
+$$z = e^{sT}$$
+- Left half s-plane → **inside** the unit circle.
+- $j\omega$ axis → the unit circle.
+- Right half → outside.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -9989,6 +10272,552 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-sampling';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is', 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is
+', '**Idea:** Sampling theorem: $f_s \ge 2f_{max}$.
+
+**Steps:** $2\times5 = 10$ kHz minimum. **5 kHz** is too low (aliasing).
+
+**Trap:** Thinking $f_s = f_{max}$ is enough.
+
+**Also remember:** in practice sample a bit above Nyquist (guard band) because real filters are not ideal.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is'), stem_md = 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is
+', solution_md = '**Idea:** Sampling theorem: $f_s \ge 2f_{max}$.
+
+**Steps:** $2\times5 = 10$ kHz minimum. **5 kHz** is too low (aliasing).
+
+**Trap:** Thinking $f_s = f_{max}$ is enough.
+
+**Also remember:** in practice sample a bit above Nyquist (guard band) because real filters are not ideal.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-sampling';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is', 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is
+', '**Idea:** Highest frequency decides the Nyquist rate.
+
+**Steps:** $14\pi t$ → $f = 7$ Hz. $f_s = 2\times7 = $ **14 Hz**.
+
+**Trap:** Using $\omega = 14$ directly (28).
+
+**Also remember:** $\omega = 2\pi f$.
+', 'READY', 'NAT', 14, 14, 1, 'UNVERIFIED', 'gate-2014-s3-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is'), stem_md = 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is
+', solution_md = '**Idea:** Highest frequency decides the Nyquist rate.
+
+**Steps:** $14\pi t$ → $f = 7$ Hz. $f_s = 2\times7 = $ **14 Hz**.
+
+**Trap:** Using $\omega = 14$ directly (28).
+
+**Also remember:** $\omega = 2\pi f$.
+', status = 'READY', answer_type = 'NAT', nat_min = 14, nat_max = 14, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '14', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '28', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-sampling';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-64';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '64')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is', 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
+', '**Idea:** Nyquist rate $= 2f_{max}$.
+
+**Steps:** Frequencies 25, 150, 50 Hz. $f_{max} = 150$ → **300 Hz**.
+
+**Trap:** 150 Hz is $f_{max}$ itself.
+
+**Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-64', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is'), stem_md = 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
+', solution_md = '**Idea:** Nyquist rate $= 2f_{max}$.
+
+**Steps:** Frequencies 25, 150, 50 Hz. $f_{max} = 150$ → **300 Hz**.
+
+**Trap:** 150 Hz is $f_{max}$ itself.
+
+**Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '64', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-sampling';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by', 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
+', '**Idea:** A product of sines makes sum and difference frequencies.
+
+**Steps:** 250 Hz × 350 Hz → components at 100 Hz and **600 Hz**. Nyquist rate $= 2\times600 = $ **1200 Hz**.
+
+**Trap:** Taking the larger input frequency (700 Hz).
+
+**Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by'), stem_md = 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
+', solution_md = '**Idea:** A product of sines makes sum and difference frequencies.
+
+**Steps:** 250 Hz × 350 Hz → components at 100 Hz and **600 Hz**. Nyquist rate $= 2\times600 = $ **1200 Hz**.
+
+**Trap:** Taking the larger input frequency (700 Hz).
+
+**Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '6', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '600 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1200 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1400 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-dtft';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The discrete-time Fourier transform is periodic with period', 'The discrete-time Fourier transform is periodic with period
+', '**Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
+
+**Steps:** So $X(e^{j\omega})$ repeats every **$2\pi$**.
+
+**Trap:** The continuous-time Fourier transform is not periodic.
+
+**Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete-time Fourier transform is periodic with period'), stem_md = 'The discrete-time Fourier transform is periodic with period
+', solution_md = '**Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
+
+**Steps:** So $X(e^{j\omega})$ repeats every **$2\pi$**.
+
+**Trap:** The continuous-time Fourier transform is not periodic.
+
+**Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '2', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\pi/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-dtft');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg6-dtft';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as', 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as
+', '**Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
+
+**Steps:** $= e^{-j\omega/2}\cdot2\cos(\omega/2)$ → $|H| = 2|\cos(\omega/2)|$: a **cosine** shape (low-pass).
+
+**Trap:** The phase is linear; the magnitude is the cosine.
+
+**Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as'), stem_md = 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as
+', solution_md = '**Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
+
+**Steps:** $= e^{-j\omega/2}\cdot2\cos(\omega/2)$ → $|H| = 2|\cos(\omega/2)|$: a **cosine** shape (low-pass).
+
+**Trap:** The phase is linear; the magnitude is the cosine.
+
+**Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '13', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'cosine', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'sine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'exponential', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ramp', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-dtft');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be', 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
+', '**Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
+
+**Steps:** $a = 2$ → **$|z| > 2$**. (Unit circle excluded → this signal has no DTFT; it grows.)
+
+**Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
+
+**Also remember:** ROC never contains a pole.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be'), stem_md = 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
+', solution_md = '**Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
+
+**Steps:** $a = 2$ → **$|z| > 2$**. (Unit circle excluded → this signal has no DTFT; it grows.)
+
+**Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
+
+**Also remember:** ROC never contains a pole.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '5', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$|z| > 2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$|z| < 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$|z| > 1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$|z| < 1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-transform';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-62';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '62')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The z-transform of the unit-step sequence $u[n]$ is', 'The z-transform of the unit-step sequence $u[n]$ is
+', '**Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
+
+**Steps:** $= \dfrac{1}{1 - z^{-1}} = $ **$\dfrac{z}{z - 1}$**, ROC $|z| > 1$.
+
+**Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
+
+**Also remember:** $Z\{\delta[n]\} = 1$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-62', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The z-transform of the unit-step sequence $u[n]$ is'), stem_md = 'The z-transform of the unit-step sequence $u[n]$ is
+', solution_md = '**Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
+
+**Steps:** $= \dfrac{1}{1 - z^{-1}} = $ **$\dfrac{z}{z - 1}$**, ROC $|z| > 1$.
+
+**Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
+
+**Also remember:** $Z\{\delta[n]\} = 1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{z}{z - 1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{z - 1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{z}{z + 1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-transform');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-transform';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is', 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
+', '**Idea:** $\delta[n - 4]$ simply delays the signal by 4.
+
+**Steps:** $x = \{1, 2, 1\}$ at $n = 0, 1, 2$ → $y = \{1, 2, 1\}$ at $n = 4, 5, 6$. At $n = 3$: **0**.
+
+**Trap:** Delaying by 3 instead of 4.
+
+**Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is'), stem_md = 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
+', solution_md = '**Idea:** $\delta[n - 4]$ simply delays the signal by 4.
+
+**Steps:** $x = \{1, 2, 1\}$ at $n = 0, 1, 2$ → $y = \{1, 2, 1\}$ at $n = 4, 5, 6$. At $n = 3$: **0**.
+
+**Trap:** Delaying by 3 instead of 4.
+
+**Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '17', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-transform');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?', 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
+', '**Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
+
+**Steps:** Only **$|z| < 3$** is an inside region that includes $|z| = 1$.
+
+**Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
+
+**Also remember:** causal + stable → all poles inside the unit circle.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?'), stem_md = 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
+', solution_md = '**Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
+
+**Steps:** Only **$|z| < 3$** is an inside region that includes $|z| = 1$.
+
+**Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
+
+**Also remember:** causal + stable → all poles inside the unit circle.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '18', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2 < |z| < 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$|z| < 3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$|z| > 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$|z| < 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
+', '**Idea:** Two-sided signal = right-sided part + left-sided part; ROC is the overlap.
+
+**Steps:** $0.9^nu[n]$ → $|z| > 0.9$. $0.9^{-n}$ for $n < 0$ → $|z| < 1/0.9$. Overlap: **$0.9 < |z| < 1.11$**.
+
+**Trap:** Taking only one side.
+
+**Also remember:** a two-sided ROC is a ring (annulus).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...'), stem_md = 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
+', solution_md = '**Idea:** Two-sided signal = right-sided part + left-sided part; ROC is the overlap.
+
+**Steps:** $0.9^nu[n]$ → $|z| > 0.9$. $0.9^{-n}$ for $n < 0$ → $|z| < 1/0.9$. Overlap: **$0.9 < |z| < 1.11$**.
+
+**Trap:** Taking only one side.
+
+**Also remember:** a two-sided ROC is a ring (annulus).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$|z| > 0.9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$|z| < 0.9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.9 < |z| < 1/0.9$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$|z| < 1/0.9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
+', '**Idea:** DTFT exists iff the ROC contains the **unit circle**.
+
+**Steps:** Only the ring **$\frac23 < |z| < 3$** contains $|z| = 1$.
+
+**Trap:** $|z| > 3$ (causal) is outside the unit circle.
+
+**Also remember:** possible ROCs are the regions between consecutive pole radii.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...'), stem_md = 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
+', solution_md = '**Idea:** DTFT exists iff the ROC contains the **unit circle**.
+
+**Steps:** Only the ring **$\frac23 < |z| < 3$** contains $|z| = 1$.
+
+**Trap:** $|z| > 3$ (causal) is outside the unit circle.
+
+**Also remember:** possible ROCs are the regions between consecutive pole radii.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The DTFT of $x[n]$ converges if R is $|z| > 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The DTFT of $x[n]$ converges if R is $\frac15 < |z| < \frac23$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The DTFT of $x[n]$ does not converge for any ROC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is', 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is
+', '**Idea:** A **finite-duration**, bounded signal has a transform that converges everywhere.
+
+**Steps:** $x(t)$ is non-zero only for $1 < t < 10$ (bounded there) → ROC = **entire s-plane**.
+
+**Trap:** $e^{t^2}$ grows fast, but only over a finite window.
+
+**Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is'), stem_md = 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is
+', solution_md = '**Idea:** A **finite-duration**, bounded signal has a transform that converges everywhere.
+
+**Steps:** $x(t)$ is non-zero only for $1 < t < 10$ (bounded there) → ROC = **entire s-plane**.
+
+**Trap:** $e^{t^2}$ grows fast, but only over a finite window.
+
+**Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\infty < \text{Re}(s) < \infty$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\text{Re}(s) > 10$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\text{Re}(s) < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1 < \text{Re}(s) < 10$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('sg-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 88, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'signals-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1995-2025, ESE 2019-2025, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'sg-ch1-mock-pyq');

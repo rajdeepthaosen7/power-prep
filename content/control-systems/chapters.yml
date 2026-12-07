@@ -75,12 +75,20 @@ chapters:
                     nyquist-plot-stability-316, nyquist-criterion-340]
 
   - slug: compensators-controllers
+    dir: 06-compensators-controllers
+    topics:
+      - {slug: ct6-lead-lag, name: "Lead and lag compensators", note: 01-lead-lag.md}
+      - {slug: ct6-pid, name: "P, I, D and PID controllers", note: 02-pid.md}
     name: Compensators and controllers
     sort: 6
     description: Lead, lag and lead-lag compensators; P, PI, PD and PID controllers.
     legacy_topics: [lead-lag-compensators-83, p-pi-pd-pid-controllers-84]
 
   - slug: state-space
+    dir: 07-state-space
+    topics:
+      - {slug: ct7-model, name: "State model, controllability, observability", note: 01-state-model.md}
+      - {slug: ct7-solution, name: "State transition matrix and solution", note: 02-solution-stm.md}
     name: State-space analysis and discrete-time systems
     sort: 7
     description: State variables, state equations, transfer function from a state model, state transition matrix, controllability and observability; stability of discrete-time systems.

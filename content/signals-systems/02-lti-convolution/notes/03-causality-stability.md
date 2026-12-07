@@ -40,7 +40,7 @@ $= 2$ (finite) → stable
 ```remember
 | | Continuous time ($s$-plane) | Discrete time ($z$-plane) |
 |---|---|---|
-| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($|z| < 1$) |
+| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($\vert z\vert  < 1$) |
 | Marginal | simple poles **on the $j\omega$ axis** | simple poles **on** the unit circle |
 | Zeros | can be **anywhere**; do not affect stability | anywhere |
 ```

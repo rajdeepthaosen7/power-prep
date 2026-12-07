@@ -1,0 +1,64 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2014-s2-18
+  topic: ct7-solution
+  sources:
+  - code: GATE-2014
+    q: S2-Q18
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
+  options:
+  - label: A
+    md: $\begin{bmatrix}e^t & 0\\ e^t & e^t\end{bmatrix}$
+  - label: B
+    md: $\begin{bmatrix}e^t & 0\\ t^2e^t & e^t\end{bmatrix}$
+  - label: C
+    md: $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
+    correct: true
+  - label: D
+    md: $\begin{bmatrix}e^t & te^t\\ 0 & e^t\end{bmatrix}$
+  solution: |
+    **Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+
+    **Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+
+    **Trap:** (D) is the transpose (for $A^T$).
+
+    **Also remember:** check $\Phi(0) = I$.
+- key: gate-2001-1-15
+  topic: ct7-solution
+  sources:
+  - code: GATE-2001
+    q: '1.15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x_{ss} = \lim_{t\to\infty}x(t)$, given the initial state $x(0) = [10\ \ -10]^T$, is
+  options:
+  - label: A
+    md: $\begin{bmatrix}0\\0\end{bmatrix}$
+    correct: true
+  - label: B
+    md: $\begin{bmatrix}-3\\-2\end{bmatrix}$
+  - label: C
+    md: $\begin{bmatrix}-10\\10\end{bmatrix}$
+  - label: D
+    md: $\begin{bmatrix}\infty\\\infty\end{bmatrix}$
+  solution: |
+    **Idea:** Eigenvalues of a triangular A are its diagonal entries.
+
+    **Steps:** $-3$ and $-2$: both negative → every mode decays → **$x \to 0$**.
+
+    **Trap:** The initial value does not matter for a stable free system.
+
+    **Also remember:** eigenvalues of A = poles of the system.

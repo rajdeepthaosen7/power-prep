@@ -19,9 +19,9 @@ It exists (in the ordinary sense) when $x(t)$ is absolutely integrable. Signals 
 | $\delta(t)$ | 1 (flat: all frequencies equally) |
 | 1 (constant) | $2\pi\delta(\omega)$ |
 | $e^{-at}u(t)$, $a > 0$ | $\dfrac{1}{a + j\omega}$ |
-| $e^{-a|t|}$ | $\dfrac{2a}{a^2 + \omega^2}$ |
-| rectangular pulse, height 1, $|t| < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
-| $\dfrac{\sin W t}{\pi t}$ | 1 for $|\omega| < W$, 0 otherwise (ideal low-pass) |
+| $e^{-a\vert t\vert }$ | $\dfrac{2a}{a^2 + \omega^2}$ |
+| rectangular pulse, height 1, $\vert t\vert  < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
+| $\dfrac{\sin W t}{\pi t}$ | 1 for $\vert \omega\vert  < W$, 0 otherwise (ideal low-pass) |
 | $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ |
 | $e^{j\omega_0t}$ | $2\pi\delta(\omega - \omega_0)$ |
 | $u(t)$ | $\pi\delta(\omega) + \dfrac{1}{j\omega}$ |

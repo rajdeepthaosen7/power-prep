@@ -1,0 +1,191 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-53
+  topic: ct6-lead-lag
+  sources:
+  - code: AEGCL-2023
+    q: '53'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
+  options:
+  - label: A
+    md: lag network
+    correct: true
+  - label: B
+    md: lead network
+  - label: C
+    md: proportional controller
+  - label: D
+    md: lead-lag controller
+  solution: |
+    **Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
+
+    **Steps:** Zero at $-2$, pole at $-1$ → **pole nearer the origin** → phase lag → **lag network**.
+
+    **Trap:** Reading only the numerator.
+
+    **Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+- key: apgcl-2023-61
+  topic: ct6-lead-lag
+  sources:
+  - code: APGCL-2023
+    q: '61'
+    marks: 1.5
+    primary: true
+  - code: APDCL-2023
+    q: '93'
+    marks: 1.5
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
+  options:
+  - label: A
+    md: $C_1$ is a lead compensator and $C_2$ is a lag compensator
+    correct: true
+  - label: B
+    md: $C_1$ is a lag compensator and $C_2$ is a lead compensator
+  - label: C
+    md: Both $C_1$ and $C_2$ are lead compensators
+  - label: D
+    md: Both $C_1$ and $C_2$ are lag compensators
+  solution: |
+    **Idea:** Lead: zero closer to origin than the pole.
+
+    **Steps:** $C_1$: zero $-1$, pole $-10$ → **lead**. $C_2$: pole $-1$, zero $-10$ → **lag**.
+
+    **Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
+
+    **Also remember:** a lead network is a high-pass; a lag network is a low-pass.
+- key: gate-2003-22
+  topic: ct6-lead-lag
+  sources:
+  - code: GATE-2003
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator
+  options:
+  - label: A
+    md: $a < b$
+    correct: true
+  - label: B
+    md: $b < a$
+  - label: C
+    md: $a > Kb$
+  - label: D
+    md: $a < Kb$
+  solution: |
+    **Idea:** Zero at $-a$, pole at $-b$; lead needs the zero nearer the origin.
+
+    **Steps:** **$a < b$**.
+
+    **Trap:** The gain K does not enter the lead/lag test.
+
+    **Also remember:** maximum lead $\phi_m = \sin^{-1}\dfrac{b - a}{b + a}$ at $\omega_m = \sqrt{ab}$.
+- key: gate-1998-1-14
+  topic: ct6-lead-lag
+  sources:
+  - code: GATE-1998
+    q: '1.14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The phase lead compensation is used to
+  options:
+  - label: A
+    md: increase rise time and decrease overshoot
+  - label: B
+    md: decrease both rise time and overshoot
+    correct: true
+  - label: C
+    md: increase both rise time and overshoot
+  - label: D
+    md: decrease rise time and increase overshoot
+  solution: |
+    **Idea:** Lead adds phase near crossover (more PM) and raises bandwidth.
+
+    **Steps:** More bandwidth → **faster** (smaller rise time); more phase margin → **less overshoot**. **(B)**.
+
+    **Trap:** Lag compensation is the one that slows the response.
+
+    **Also remember:** lead improves transient response; lag improves steady-state error.
+- key: apdcl-2023-94
+  topic: ct6-pid
+  sources:
+  - code: APDCL-2023
+    q: '94'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A derivative controller in the system
+  options:
+  - label: A
+    md: decreases the damping as well as the settling time
+  - label: B
+    md: decreases the damping but increases the settling time
+  - label: C
+    md: increases the damping but decreases the settling time
+    correct: true
+  - label: D
+    md: increases the damping as well as the settling time
+  solution: |
+    **Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
+
+    **Steps:** **More damping** (less overshoot) and **shorter settling time**.
+
+    **Trap:** Derivative action does not change steady-state error (type unchanged).
+
+    **Also remember:** D amplifies high-frequency noise.
+- key: gate-2023-14
+  topic: ct6-pid
+  sources:
+  - code: GATE-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the proportional gain and integral gain be 3 and 1, respectively. For a unit step reference input, the final values of the controller output and the plant output, respectively, are
+  options:
+  - label: A
+    md: 1, 1
+  - label: B
+    md: −1, 1
+    correct: true
+  - label: C
+    md: 1, 0
+  - label: D
+    md: 0, 1
+  solution: |
+    **Idea:** Closed loop: $s^2 + 2s + 1 = 0$ → stable; the integrator forces zero error.
+
+    **Steps:** Plant output → **1** (zero steady-state error). Plant at DC: $y = u/(0 - 1) = -u$ → $u = $ **−1**.
+
+    **Trap:** Assuming the controller output equals the reference.
+
+    **Also remember:** an integral term removes step error for any stable loop.

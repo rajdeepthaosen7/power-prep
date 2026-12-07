@@ -1,0 +1,191 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: gate-2013-18
+  topic: sg6-sampling
+  sources:
+  - code: GATE-2013
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is
+  options:
+  - label: A
+    md: '5'
+    correct: true
+  - label: B
+    md: '12'
+  - label: C
+    md: '15'
+  - label: D
+    md: '20'
+  solution: |
+    **Idea:** Sampling theorem: $f_s \ge 2f_{max}$.
+
+    **Steps:** $2\times5 = 10$ kHz minimum. **5 kHz** is too low (aliasing).
+
+    **Trap:** Thinking $f_s = f_{max}$ is enough.
+
+    **Also remember:** in practice sample a bit above Nyquist (guard band) because real filters are not ideal.
+- key: gate-2014-s3-10
+  topic: sg6-sampling
+  sources:
+  - code: GATE-2014
+    q: S3-Q10
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is
+  nat:
+    min: 14
+    max: 14
+  options:
+  - label: A
+    md: '7'
+  - label: B
+    md: '12'
+  - label: C
+    md: '14'
+    correct: true
+  - label: D
+    md: '28'
+  solution: |
+    **Idea:** Highest frequency decides the Nyquist rate.
+
+    **Steps:** $14\pi t$ → $f = 7$ Hz. $f_s = 2\times7 = $ **14 Hz**.
+
+    **Trap:** Using $\omega = 14$ directly (28).
+
+    **Also remember:** $\omega = 2\pi f$.
+- key: apdcl-2023-64
+  topic: sg6-sampling
+  sources:
+  - code: APDCL-2023
+    q: '64'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
+  options:
+  - label: A
+    md: 50 Hz
+  - label: B
+    md: 100 Hz
+  - label: C
+    md: 150 Hz
+  - label: D
+    md: 300 Hz
+    correct: true
+  solution: |
+    **Idea:** Nyquist rate $= 2f_{max}$.
+
+    **Steps:** Frequencies 25, 150, 50 Hz. $f_{max} = 150$ → **300 Hz**.
+
+    **Trap:** 150 Hz is $f_{max}$ itself.
+
+    **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+- key: aegcl-2023-6
+  topic: sg6-sampling
+  sources:
+  - code: AEGCL-2023
+    q: '6'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
+  options:
+  - label: A
+    md: 400 Hz
+  - label: B
+    md: 600 Hz
+  - label: C
+    md: 1200 Hz
+    correct: true
+  - label: D
+    md: 1400 Hz
+  solution: |
+    **Idea:** A product of sines makes sum and difference frequencies.
+
+    **Steps:** 250 Hz × 350 Hz → components at 100 Hz and **600 Hz**. Nyquist rate $= 2\times600 = $ **1200 Hz**.
+
+    **Trap:** Taking the larger input frequency (700 Hz).
+
+    **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+- key: aegcl-2023-2
+  topic: sg6-dtft
+  sources:
+  - code: AEGCL-2023
+    q: '2'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The discrete-time Fourier transform is periodic with period
+  options:
+  - label: A
+    md: '2'
+  - label: B
+    md: $2\pi$
+    correct: true
+  - label: C
+    md: $\pi/2$
+  - label: D
+    md: $\pi$
+  solution: |
+    **Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
+
+    **Steps:** So $X(e^{j\omega})$ repeats every **$2\pi$**.
+
+    **Trap:** The continuous-time Fourier transform is not periodic.
+
+    **Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
+- key: apgcl-2023-13
+  topic: sg6-dtft
+  sources:
+  - code: APGCL-2023
+    q: '13'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system's magnitude response varies with $\omega$ as
+  options:
+  - label: A
+    md: cosine
+    correct: true
+  - label: B
+    md: sine
+  - label: C
+    md: exponential
+  - label: D
+    md: ramp
+  solution: |
+    **Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
+
+    **Steps:** $= e^{-j\omega/2}\cdot2\cos(\omega/2)$ → $|H| = 2|\cos(\omega/2)|$: a **cosine** shape (low-pass).
+
+    **Trap:** The phase is linear; the magnitude is the cosine.
+
+    **Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).

@@ -74,12 +74,20 @@ chapters:
     legacy_topics: [laplace-transform-incl-final-value-theorem-58, lti-system-response-laplace-52]
 
   - slug: sampling-dtft
+    dir: 06-sampling-dtft
+    topics:
+      - {slug: sg6-sampling, name: "Sampling theorem and aliasing", note: 01-sampling.md}
+      - {slug: sg6-dtft, name: "Discrete-time Fourier transform", note: 02-dtft.md}
     name: Sampling and discrete-time Fourier analysis
     sort: 6
     description: Sampling theorem, Nyquist rate, aliasing, reconstruction; DTFT and DFT basics; frequency response of discrete systems.
     legacy_topics: [sampling-theorem-nyquist-rate-56, frequency-response-dtft-93]
 
   - slug: z-transform
+    dir: 07-z-transform
+    topics:
+      - {slug: sg7-transform, name: "Z-transform, pairs and inverse", note: 01-z-transform.md}
+      - {slug: sg7-roc, name: "Region of convergence and stability", note: 02-roc-stability.md}
     name: Z-transform
     sort: 7
     description: Z-transform, region of convergence, properties, inverse z-transform, system function, stability and causality of discrete systems.

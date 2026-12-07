@@ -21,6 +21,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', 'GATE', 2001, 'GATE EE 2001') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
@@ -76,8 +77,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Polar plot and Nyquist criterion', 'ct5-nyquist', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), 'Gain margin and phase margin', 'ct5-margins', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'frequency-response'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('frequency-response-sinusoidal-steady-state-121', 'bode-plot-slopes-margins-78', 'polar-nyquist-plot-184', 'nyquist-plot-280', 'nyquist-plot-stability-316', 'nyquist-criterion-340');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('lead-lag-compensators-83', 'p-pi-pd-pid-controllers-84');
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('state-space-82', 'discrete-time-system-stability-185', 'stability-of-discrete-time-system-286');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), 'Lead and lag compensators', 'ct6-lead-lag', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), 'P, I, D and PID controllers', 'ct6-pid', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'compensators-controllers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('lead-lag-compensators-83', 'p-pi-pd-pid-controllers-84');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), 'State model, controllability, observability', 'ct7-model', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), 'State transition matrix and solution', 'ct7-solution', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'state-space'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug IN ('state-space-82', 'discrete-time-system-stability-185', 'stability-of-discrete-time-system-286');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics'), 1, 'Control systems: open loop and closed loop', '## What a control system does
 
@@ -2227,6 +2232,236 @@ $0.70$ ($-3$ dB, negative)
 $N = 2$, $Z = N + P = 2$
 :::answer
 **Closed loop unstable** (two RHP poles).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct6-lead-lag'), 1, 'Lead and lag compensators', '## Why compensate?
+
+When gain adjustment alone cannot meet both the transient specs (overshoot, speed) and the steady-state spec (error), we add a **compensator** — a small network or controller in the loop that reshapes the frequency response.
+
+## Lead compensator
+
+```formula
+$$G_c(s) = \frac{1 + aTs}{1 + Ts},\ a > 1 \quad\text{or}\quad \frac{s + z}{s + p},\ z < p$$
+The **zero is nearer the origin** than the pole → positive phase (lead).
+Maximum phase lead: $$\sin\phi_m = \frac{a - 1}{a + 1}, \qquad \omega_m = \frac{1}{T\sqrt a} = \sqrt{zp}$$
+At $\omega_m$ the gain added is $10\log a$ dB.
+```
+
+```remember
+Effects of **lead**: increases phase margin and **bandwidth** → **faster response** (smaller rise time) and **less overshoot**; it is a **high-pass** filter, so it passes more noise. Steady-state error is not improved much.
+```
+
+```example Maximum lead
+:::given
+$G_c(s) = \dfrac{1 + 0.4s}{1 + 0.1s}$.
+:::find
+Maximum phase lead and where it occurs.
+:::step $a = 0.4/0.1$, $T = 0.1$
+$a = 4$
+:::step $\sin\phi_m = (4 - 1)/(4 + 1)$
+$0.6$ → $\phi_m = 36.9^\circ$
+:::step $\omega_m = 1/(T\sqrt a) = 1/(0.1\times2)$
+$5$ rad/s
+:::answer
+**36.9° at 5 rad/s.**
+```
+
+## Lag compensator
+
+```formula
+$$G_c(s) = \frac{1 + Ts}{1 + bTs},\ b > 1 \quad\text{or}\quad \frac{s + z}{s + p},\ p < z$$
+The **pole is nearer the origin** → phase lag; a **low-pass** filter.
+```
+
+```remember
+Effects of **lag**: raises low-frequency gain → **smaller steady-state error**; lowers bandwidth → **slower response**; little change in PM if placed well below crossover. Reduces noise.
+```
+
+```example Lead or lag?
+:::given
+$C_1 = \dfrac{10(s + 1)}{s + 10}$, $C_2 = \dfrac{s + 10}{10(s + 1)}$, $C_3 = \dfrac{1 + 0.5s}{1 + s}$.
+:::find
+Type of each.
+:::step $C_1$: zero $-1$, pole $-10$ (zero nearer origin)
+lead
+:::step $C_2$: zero $-10$, pole $-1$
+lag
+:::step $C_3$: zero $-2$, pole $-1$ (pole nearer origin)
+lag
+:::answer
+**$C_1$ lead; $C_2$ and $C_3$ lag.**
+```
+
+## Lag–lead compensator
+
+Combines both: lag part for steady-state accuracy, lead part for speed and stability margin. Like a **PID** controller.
+
+## Realising compensators
+
+An RC network with $R_1 \parallel C$ in series and $R_2$ to ground gives a lead network:
+$$\frac{V_o}{V_i} = \frac{R_2}{R_1 + R_2}\cdot\frac{1 + R_1Cs}{1 + \frac{R_1R_2}{R_1 + R_2}Cs}$$
+Swapping the positions gives a lag network. Op-amp circuits are used when gain is also needed.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct6-pid'), 1, 'P, I, D and PID controllers', '## Controller actions
+
+```formula
+$$u(t) = K_pe(t) + K_i\int e\,dt + K_d\frac{de}{dt}, \qquad G_c(s) = K_p + \frac{K_i}{s} + K_ds$$
+```
+
+| Action | Adds | Effect |
+|---|---|---|
+| **P** | gain | faster, smaller error, but more overshoot; cannot remove error for type-0 step |
+| **I** | pole at origin (type +1) | **removes steady-state error** for a step; slower and less stable (more overshoot) |
+| **D** | zero | **more damping**, less overshoot, **shorter settling time**; anticipates error; no effect on steady-state error; amplifies noise |
+| **PI** | pole at 0 + zero | like a lag compensator |
+| **PD** | zero | like a lead compensator |
+| **PID** | both | best of both (lag-lead) |
+
+```remember
+- Integral action raises the **type** of the system by 1.
+- Derivative action alone is never used (it ignores a constant error).
+- On/off (two-position) control is the simplest (home thermostats).
+```
+
+```example PI control of an unstable plant
+:::given
+Plant $G(s) = \dfrac{1}{s - 1}$, PI controller $3 + \dfrac1s$, unity feedback, unit step reference.
+:::find
+Final plant output and final controller output.
+:::step Open loop $\dfrac{3s + 1}{s(s - 1)}$; characteristic equation $s(s - 1) + 3s + 1$
+$s^2 + 2s + 1 = 0$ → stable (double pole at −1)
+:::step Integral action → zero steady-state error
+$y(\infty) = 1$
+:::step Plant at DC: $y = G(0)u = -u$
+$u(\infty) = -1$
+:::answer
+**Plant output 1, controller output −1.**
+```
+
+```example Effect of D on a second-order loop
+:::given
+$G(s) = \dfrac{4}{s(s + 1)}$ with unity feedback; then a PD controller $1 + 0.5s$ is added.
+:::find
+Damping ratio before and after.
+:::step Before: $s^2 + s + 4$
+$\omega_n = 2$, $2\zeta\omega_n = 1$ → $\zeta = 0.25$
+:::step After: $s(s + 1) + 4(1 + 0.5s) = s^2 + 3s + 4$
+$2\zeta\omega_n = 3$ → $\zeta = 0.75$
+:::answer
+**ζ rises from 0.25 to 0.75** ($\omega_n$ unchanged): much less overshoot.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct7-model'), 1, 'State model, controllability, observability', '## State variables
+
+```definition
+**State variables:** the smallest set of variables which, with the inputs, fully decide the future behaviour of a system. In circuits: capacitor voltages and inductor currents. Their number = order of the system.
+```
+
+```formula
+State model: $$\dot x = Ax + Bu, \qquad y = Cx + Du$$
+$A$ ($n\times n$) system matrix, $B$ input matrix, $C$ output matrix, $D$ feed-through.
+Transfer function: $$G(s) = C(sI - A)^{-1}B + D$$
+Poles of $G(s)$ = **eigenvalues of A** = roots of $|sI - A| = 0$.
+```
+
+```example State model from a differential equation
+:::given
+$\ddot y + 3\dot y + 2y = u$.
+:::find
+A state model.
+:::step Choose $x_1 = y$, $x_2 = \dot y$
+$\dot x_1 = x_2$
+:::step From the equation
+$\dot x_2 = -2x_1 - 3x_2 + u$
+:::step Matrices
+$A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$, $C = [1\ \ 0]$
+:::answer
+**Phase-variable (companion) form;** eigenvalues −1, −2.
+```
+
+```remember
+- A state model is **not unique** (many choices of state), but the eigenvalues and transfer function are.
+- Eigenvalues of a **triangular or diagonal** matrix are its diagonal entries.
+- Sum of eigenvalues = trace of A; product = det A.
+```
+
+## Controllability and observability
+
+```definition
+- **Controllable:** the input can move the state from any value to any other in finite time.
+**Kalman test:** $Q_c = [B\ \ AB\ \ A^2B\ \ldots\ A^{n-1}B]$ must have rank $n$.
+- **Observable:** the initial state can be found from the output over a finite time.
+$Q_o = [C^T\ \ A^TC^T\ \ldots\ (A^T)^{n-1}C^T]$ must have rank $n$.
+```
+
+```example Controllability check
+:::given
+$A = \begin{bmatrix}-1 & 0\\ 0 & -2\end{bmatrix}$, $B = \begin{bmatrix}1\\0\end{bmatrix}$.
+:::find
+Is it controllable?
+:::step $AB$
+$\begin{bmatrix}-1\\0\end{bmatrix}$
+:::step $Q_c = \begin{bmatrix}1 & -1\\ 0 & 0\end{bmatrix}$, determinant
+$0$ → rank 1
+:::answer
+**Not controllable** — the input never reaches $x_2$.
+```
+
+```remember
+- In diagonal form, a mode is uncontrollable if its row of B is zero, unobservable if its column of C is zero.
+- A pole–zero **cancellation** in the transfer function means the state model is uncontrollable or unobservable (the transfer function hides that mode).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct7-solution'), 1, 'State transition matrix and solution', '## Solution of the state equation
+
+```formula
+$$x(t) = \Phi(t)x(0) + \int_0^t\Phi(t - \tau)Bu(\tau)\,d\tau$$
+**State transition matrix:** $$\Phi(t) = e^{At} = \mathcal L^{-1}\left[(sI - A)^{-1}\right]$$
+```
+
+```remember
+Properties of $\Phi(t)$:
+- $\Phi(0) = I$
+- $\Phi^{-1}(t) = \Phi(-t)$
+- $\Phi(t_1 + t_2) = \Phi(t_1)\Phi(t_2)$
+- $\dot\Phi = A\Phi$
+For a diagonal $A = \text{diag}(\lambda_1, \lambda_2)$: $\Phi = \text{diag}(e^{\lambda_1t}, e^{\lambda_2t})$.
+```
+
+```example STM of a triangular matrix
+:::given
+$A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$.
+:::find
+$\Phi(t)$.
+:::step $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$, determinant
+$(s - 1)^2$
+:::step Inverse $= \dfrac{1}{(s-1)^2}\begin{bmatrix}s - 1 & 0\\ 1 & s - 1\end{bmatrix}$
+$\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
+:::step Inverse Laplace each entry
+$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
+:::answer
+**$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$).
+```
+
+```example Free response of a stable system
+:::given
+$\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, $x(0) = [10\ \ -10]^T$.
+:::find
+$x(\infty)$.
+:::step Triangular: eigenvalues are the diagonal
+$-3$, $-2$
+:::step Both negative → every term of $\Phi(t)$ decays
+$\Phi(\infty) = 0$
+:::answer
+**$x(\infty) = [0\ \ 0]^T$.**
+```
+
+## Stability in state space
+
+```remember
+- The system is (asymptotically) stable if **all eigenvalues of A have negative real parts**.
+- Response to $x(0)$ along an eigenvector $v_i$ stays along that eigenvector: $x(t) = e^{\lambda_it}v_i$.
+- A general initial state is split into eigenvector parts: $x(0) = c_1v_1 + c_2v_2$ → $x(t) = c_1e^{\lambda_1t}v_1 + c_2e^{\lambda_2t}v_2$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
@@ -8059,6 +8294,343 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a', 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
+', '**Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
+
+**Steps:** Zero at $-2$, pole at $-1$ → **pole nearer the origin** → phase lag → **lag network**.
+
+**Trap:** Reading only the numerator.
+
+**Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aegcl-2023-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a'), stem_md = 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
+', solution_md = '**Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
+
+**Steps:** Zero at $-2$, pole at $-1$ → **pole nearer the origin** → phase lag → **lag network**.
+
+**Trap:** Reading only the numerator.
+
+**Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aegcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'lag network', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'lead network', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'proportional controller', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'lead-lag controller', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-61';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '61'), ('APDCL-2023', '93')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The transfer functions of two compensators are $C1 = \dfrac{10(s + 1)}{s + 10}$ and $C2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements...', 'The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
+', '**Idea:** Lead: zero closer to origin than the pole.
+
+**Steps:** $C_1$: zero $-1$, pole $-10$ → **lead**. $C_2$: pole $-1$, zero $-10$ → **lag**.
+
+**Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
+
+**Also remember:** a lead network is a high-pass; a lag network is a low-pass.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apgcl-2023-61', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer functions of two compensators are $C1 = \dfrac{10(s + 1)}{s + 10}$ and $C2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements...'), stem_md = 'The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
+', solution_md = '**Idea:** Lead: zero closer to origin than the pole.
+
+**Steps:** $C_1$: zero $-1$, pole $-10$ → **lead**. $C_2$: pole $-1$, zero $-10$ → **lag**.
+
+**Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
+
+**Also remember:** a lead network is a high-pass; a lag network is a low-pass.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apgcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '61', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '93', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61', '93');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$C_1$ is a lead compensator and $C_2$ is a lag compensator', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$C_1$ is a lag compensator and $C_2$ is a lead compensator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both $C_1$ and $C_2$ are lead compensators', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both $C_1$ and $C_2$ are lag compensators', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator', 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator
+', '**Idea:** Zero at $-a$, pole at $-b$; lead needs the zero nearer the origin.
+
+**Steps:** **$a < b$**.
+
+**Trap:** The gain K does not enter the lead/lag test.
+
+**Also remember:** maximum lead $\phi_m = \sin^{-1}\dfrac{b - a}{b + a}$ at $\omega_m = \sqrt{ab}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator'), stem_md = 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator
+', solution_md = '**Idea:** Zero at $-a$, pole at $-b$; lead needs the zero nearer the origin.
+
+**Steps:** **$a < b$**.
+
+**Trap:** The gain K does not enter the lead/lag test.
+
+**Also remember:** maximum lead $\phi_m = \sin^{-1}\dfrac{b - a}{b + a}$ at $\omega_m = \sqrt{ab}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$a < b$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$b < a$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$a > Kb$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$a < Kb$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The phase lead compensation is used to', 'The phase lead compensation is used to
+', '**Idea:** Lead adds phase near crossover (more PM) and raises bandwidth.
+
+**Steps:** More bandwidth → **faster** (smaller rise time); more phase margin → **less overshoot**. **(B)**.
+
+**Trap:** Lag compensation is the one that slows the response.
+
+**Also remember:** lead improves transient response; lag improves steady-state error.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phase lead compensation is used to'), stem_md = 'The phase lead compensation is used to
+', solution_md = '**Idea:** Lead adds phase near crossover (more PM) and raises bandwidth.
+
+**Steps:** More bandwidth → **faster** (smaller rise time); more phase margin → **less overshoot**. **(B)**.
+
+**Trap:** Lag compensation is the one that slows the response.
+
+**Also remember:** lead improves transient response; lag improves steady-state error.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increase rise time and decrease overshoot', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'decrease both rise time and overshoot', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increase both rise time and overshoot', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decrease rise time and increase overshoot', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-pid';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-94';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '94')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A derivative controller in the system', 'A derivative controller in the system
+', '**Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
+
+**Steps:** **More damping** (less overshoot) and **shorter settling time**.
+
+**Trap:** Derivative action does not change steady-state error (type unchanged).
+
+**Also remember:** D amplifies high-frequency noise.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'apdcl-2023-94', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A derivative controller in the system'), stem_md = 'A derivative controller in the system
+', solution_md = '**Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
+
+**Steps:** **More damping** (less overshoot) and **shorter settling time**.
+
+**Trap:** Derivative action does not change steady-state error (type unchanged).
+
+**Also remember:** D amplifies high-frequency noise.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'apdcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'decreases the damping as well as the settling time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'decreases the damping but increases the settling time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increases the damping but decreases the settling time', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increases the damping as well as the settling time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-pid');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-pid';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the...', 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the proportional gain and integral gain be 3 and 1, respectively. For a unit step reference input, the final values of the controller output and the plant output, respectively, are
+', '**Idea:** Closed loop: $s^2 + 2s + 1 = 0$ → stable; the integrator forces zero error.
+
+**Steps:** Plant output → **1** (zero steady-state error). Plant at DC: $y = u/(0 - 1) = -u$ → $u = $ **−1**.
+
+**Trap:** Assuming the controller output equals the reference.
+
+**Also remember:** an integral term removes step error for any stable loop.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the...'), stem_md = 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the proportional gain and integral gain be 3 and 1, respectively. For a unit step reference input, the final values of the controller output and the plant output, respectively, are
+', solution_md = '**Idea:** Closed loop: $s^2 + 2s + 1 = 0$ → stable; the integrator forces zero error.
+
+**Steps:** Plant output → **1** (zero steady-state error). Plant at DC: $y = u/(0 - 1) = -u$ → $u = $ **−1**.
+
+**Trap:** Assuming the controller output equals the reference.
+
+**Also remember:** an integral term removes step error for any stable loop.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−1, 1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1, 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-pid');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-solution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
+', '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+
+**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+
+**Trap:** (D) is the transpose (for $A^T$).
+
+**Also remember:** check $\Phi(0) = I$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is'), stem_md = 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
+', solution_md = '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+
+**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+
+**Trap:** (D) is the transpose (for $A^T$).
+
+**Also remember:** check $\Phi(0) = I$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\begin{bmatrix}e^t & 0\\ e^t & e^t\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\begin{bmatrix}e^t & 0\\ t^2e^t & e^t\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix}e^t & te^t\\ 0 & e^t\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-solution');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-solution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x{ss} = \lim{t\to\infty}x(t)$,...', 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x_{ss} = \lim_{t\to\infty}x(t)$, given the initial state $x(0) = [10\ \ -10]^T$, is
+', '**Idea:** Eigenvalues of a triangular A are its diagonal entries.
+
+**Steps:** $-3$ and $-2$: both negative → every mode decays → **$x \to 0$**.
+
+**Trap:** The initial value does not matter for a stable free system.
+
+**Also remember:** eigenvalues of A = poles of the system.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x{ss} = \lim{t\to\infty}x(t)$,...'), stem_md = 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x_{ss} = \lim_{t\to\infty}x(t)$, given the initial state $x(0) = [10\ \ -10]^T$, is
+', solution_md = '**Idea:** Eigenvalues of a triangular A are its diagonal entries.
+
+**Steps:** $-3$ and $-2$: both negative → every mode decays → **$x \to 0$**.
+
+**Trap:** The initial value does not matter for a stable free system.
+
+**Also remember:** eigenvalues of A = poles of the system.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\begin{bmatrix}0\\0\end{bmatrix}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\begin{bmatrix}-3\\-2\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix}-10\\10\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix}\infty\\\infty\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-solution');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ct-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 52, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'control-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'control-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1992-2024, ESE 2021-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ct-ch1-mock-pyq');

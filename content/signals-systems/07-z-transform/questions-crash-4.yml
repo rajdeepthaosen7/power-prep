@@ -1,0 +1,219 @@
+# Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+- key: aegcl-2023-5
+  topic: sg7-roc
+  sources:
+  - code: AEGCL-2023
+    q: '5'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
+  options:
+  - label: A
+    md: $|z| > 2$
+    correct: true
+  - label: B
+    md: $|z| < 2$
+  - label: C
+    md: $|z| > 1/2$
+  - label: D
+    md: $|z| < 1/2$
+  solution: |
+    **Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
+
+    **Steps:** $a = 2$ → **$|z| > 2$**. (Unit circle excluded → this signal has no DTFT; it grows.)
+
+    **Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
+
+    **Also remember:** ROC never contains a pole.
+- key: apdcl-2023-62
+  topic: sg7-transform
+  sources:
+  - code: APDCL-2023
+    q: '62'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The z-transform of the unit-step sequence $u[n]$ is
+  options:
+  - label: A
+    md: $\dfrac{z}{z - 1}$
+    correct: true
+  - label: B
+    md: $\dfrac{z - 1}{z}$
+  - label: C
+    md: $\dfrac{z}{z + 1}$
+  - label: D
+    md: $\dfrac{1}{z}$
+  solution: |
+    **Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
+
+    **Steps:** $= \dfrac{1}{1 - z^{-1}} = $ **$\dfrac{z}{z - 1}$**, ROC $|z| > 1$.
+
+    **Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
+
+    **Also remember:** $Z\{\delta[n]\} = 1$.
+- key: apgcl-2023-17
+  topic: sg7-transform
+  sources:
+  - code: APGCL-2023
+    q: '17'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
+  options:
+  - label: A
+    md: '2'
+  - label: B
+    md: '0'
+    correct: true
+  - label: C
+    md: '1'
+  - label: D
+    md: −1
+  solution: |
+    **Idea:** $\delta[n - 4]$ simply delays the signal by 4.
+
+    **Steps:** $x = \{1, 2, 1\}$ at $n = 0, 1, 2$ → $y = \{1, 2, 1\}$ at $n = 4, 5, 6$. At $n = 3$: **0**.
+
+    **Trap:** Delaying by 3 instead of 4.
+
+    **Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
+- key: apgcl-2023-18
+  topic: sg7-roc
+  sources:
+  - code: APGCL-2023
+    q: '18'
+    marks: 1.5
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
+  options:
+  - label: A
+    md: $2 < |z| < 3$
+  - label: B
+    md: $|z| < 3$
+    correct: true
+  - label: C
+    md: $|z| > 1$
+  - label: D
+    md: $|z| < 0.5$
+  solution: |
+    **Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
+
+    **Steps:** Only **$|z| < 3$** is an inside region that includes $|z| = 1$.
+
+    **Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
+
+    **Also remember:** causal + stable → all poles inside the unit circle.
+- key: gate-2026-11
+  topic: sg7-roc
+  sources:
+  - code: GATE-2026
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
+  options:
+  - label: A
+    md: $|z| > 0.9$
+  - label: B
+    md: $|z| < 0.9$
+  - label: C
+    md: $0.9 < |z| < 1/0.9$
+    correct: true
+  - label: D
+    md: $|z| < 1/0.9$
+  solution: |
+    **Idea:** Two-sided signal = right-sided part + left-sided part; ROC is the overlap.
+
+    **Steps:** $0.9^nu[n]$ → $|z| > 0.9$. $0.9^{-n}$ for $n < 0$ → $|z| < 1/0.9$. Overlap: **$0.9 < |z| < 1.11$**.
+
+    **Trap:** Taking only one side.
+
+    **Also remember:** a two-sided ROC is a ring (annulus).
+- key: gate-2023-19
+  topic: sg7-roc
+  sources:
+  - code: GATE-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
+  options:
+  - label: A
+    md: The DTFT of $x[n]$ converges if R is $|z| > 3$
+  - label: B
+    md: The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$
+    correct: true
+  - label: C
+    md: The DTFT of $x[n]$ converges if R is $\frac15 < |z| < \frac23$
+  - label: D
+    md: The DTFT of $x[n]$ does not converge for any ROC
+  solution: |
+    **Idea:** DTFT exists iff the ROC contains the **unit circle**.
+
+    **Steps:** Only the ring **$\frac23 < |z| < 3$** contains $|z| = 1$.
+
+    **Trap:** $|z| > 3$ (causal) is outside the unit circle.
+
+    **Also remember:** possible ROCs are the regions between consecutive pole radii.
+- key: gate-2024-16
+  topic: sg7-roc
+  sources:
+  - code: GATE-2024
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is
+  options:
+  - label: A
+    md: $-\infty < \text{Re}(s) < \infty$
+    correct: true
+  - label: B
+    md: $\text{Re}(s) > 10$
+  - label: C
+    md: $\text{Re}(s) < 1$
+  - label: D
+    md: $1 < \text{Re}(s) < 10$
+  solution: |
+    **Idea:** A **finite-duration**, bounded signal has a transform that converges everywhere.
+
+    **Steps:** $x(t)$ is non-zero only for $1 < t < 10$ (bounded there) → ROC = **entire s-plane**.
+
+    **Trap:** $e^{t^2}$ grows fast, but only over a finite window.
+
+    **Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
