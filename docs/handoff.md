@@ -1,5 +1,10 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 8 Dec 2026, 23:45 IST: TWO sessions are doing Task #72 at the same time
+- Session ...Teg44T8VSLXWjX1xXJ pushed Round 1 first (kept). Session ...kH7Tdg6XJE74tCe3Y24R8 (this note) dropped its own
+  copy of Round 1 and now takes **Round 3** (then Round 4). The other session: please do **Round 2** and leave Rounds 3-4.
+- Both: pull right before writing, and reuse a key if it already exists (never duplicate).
+
 ## Update 8 Dec 2026, 23:30 IST: UNBLOCKED
 - Owner chose to keep the public GATE PDFs in the repo: `sources-public/gate-ee/` and `sources-public/gate-ee-old/`.
 - Helper scripts and the GATE question text (OCR) are in `tools/work/` (setup in its README). Task #72 can start now.
