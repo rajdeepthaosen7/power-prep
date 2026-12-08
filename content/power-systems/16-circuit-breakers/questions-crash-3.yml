@@ -168,7 +168,7 @@
   topic: ps16-types
   sources:
   - code: GATE-2006
-    q: '14'
+    q: '10'
     marks: 1
     primary: true
   type: MCQ
