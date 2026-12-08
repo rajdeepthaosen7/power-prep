@@ -41,8 +41,9 @@ Read this file first in a new session; it is the progress file (saves quota).
 | 5+ | Remaining chapters, then full mixed papers | | |
 
 Skipped in Round 1 (figure unclear or answer not sure; add later): GATE 2011 Q12, GATE 2012 Q5, GATE 2015 S1-Q22,
-GATE 2015 S2-Q24, GATE 2020 Q3, GATE 2000 Q1.3, GATE 2002 Q1.7, GATE 2003 Q4, GATE 2005 Q1, GATE 2006 (OCR unreadable),
-GATE 1992–94 and 1996 (scans not split yet).
+GATE 2015 S2-Q24, GATE 2020 Q3, GATE 2000 Q1.3, GATE 2002 Q1.7, GATE 2003 Q4, GATE 2005 Q1.
+(8 Dec 2026: GATE 1992-2006 are now all in `content/gate-papers/<year>.yml`, scans included. Their 1-mark questions are
+not in any crash mock yet: add them to the revision mocks, reusing the keys `gate<year>-q<n>`.)
 
 Round 2 (7 Dec 2026): generators `/home/claude/work/crash/r2_ps.py`, `r2_em.py`, `r2_rest.py` (lib `r2_lib.py`, chapter wiring
 `add_ch.py`), source finder `/home/claude/work/r2/kw.py` + `g.py`. Leftover old-topic questions are moved by
