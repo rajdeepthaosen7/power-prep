@@ -1,0 +1,625 @@
+# GATE EE 1995. Source: EE-1995.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
+# IIT did not publish an answer key for GATE 1995, so every answer here was solved by us (status REVIEWED).
+# Only Section A is here: Q1 (one-mark MCQ), Q2 (one-mark fill in the blanks) and one Q3 matching set; Section B was
+# descriptive.
+# Q2 had blanks and no options. Number answers are NAT (with four options we added, for APSC-style practice); word answers
+# are MCQ with four options we added. Q3.3 is a matching set; the four options are ours too.
+# Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 1.12, 1.14, 1.15, 1.16, 1.17, 1.18, 2.17.
+# Left out: 1.10 (the angle symbols are garbled in our copy); 1.20 (8085: no topic yet); 1.25 (mathematics); 2.5, 2.16,
+#   2.21, 2.25 (need the figure); 2.6 (C printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.12
+#   (wording garbled); 2.20 (complement bars lost, so J and K connections are unclear); 3.1, 3.2, 3.5 (matching with
+#   drawings); 3.4 (two items can be argued for "Anderson bridge").
+paper: {source: GATE-1995, q_prefix: "", key_prefix: gate1995, title: "GATE EE 1995"}
+questions:
+  - n: "1.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      A system is described by the state equation $\dot X = AX + BU$. The output is given by $Y = CX$, where
+      $A = \begin{bmatrix} -4 & -1 \\ 3 & -1 \end{bmatrix}$, $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $C = [1 \;\; 0]$.
+      Transfer function G(s) of the system is
+    options:
+      - {label: A, md: '$\dfrac{s}{s^2 + 5s + 7}$', correct: true}
+      - {label: B, md: '$\dfrac{1}{s^2 + 5s + 7}$'}
+      - {label: C, md: '$\dfrac{s}{s^2 + 3s + 2}$'}
+      - {label: D, md: '$\dfrac{1}{s^2 + 3s + 2}$'}
+    solution: |
+      **Idea used:** $G(s) = C(sI - A)^{-1}B = \dfrac{C\,\text{adj}(sI - A)\,B}{|sI - A|}$.
+
+      1. $sI - A = \begin{bmatrix} s+4 & 1 \\ -3 & s+1 \end{bmatrix}$; $|sI - A| = (s+4)(s+1) + 3 = s^2 + 5s + 7$ (rules out C, D).
+      2. adj $= \begin{bmatrix} s+1 & -1 \\ 3 & s+4 \end{bmatrix}$. With $C = [1\;0]$ we need only the first row: $(s+1)(1) + (-1)(1) = s$.
+      3. $G(s) = \dfrac{s}{s^2 + 5s + 7}$.
+
+      **Answer: (A).**
+  - n: "1.7"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef4-waves
+    status: REVIEWED
+    stem: |
+      A monochromatic plane electromagnetic wave travels in vacuum in the positive x direction (x, y, z system of
+      coordinates). The electric and magnetic fields can be expressed as
+    options:
+      - {label: A, md: '$\vec E = E_0\cos(kx - \omega t)\,\hat a_y$, $\vec H = H_0\cos(kx - \omega t)\,\hat a_z$', correct: true}
+      - {label: B, md: '$\vec E = E_0\cos(kx - \omega t)\,\hat a_y$, $\vec H = H_0\cos(kx - \omega t - \pi/2)\,\hat a_z$'}
+      - {label: C, md: '$\vec E = E_0\cos(kx - \omega t)\,\hat a_y$, $\vec H = -H_0\cos(kx - \omega t)\,\hat a_z$'}
+      - {label: D, md: '$\vec E = E_0\cos(kx - \omega t)\,\hat a_y$, $\vec H = -H_0\cos(kx - \omega t - \pi/2)\,\hat a_z$'}
+    solution: |
+      **Idea used:** in a lossless medium E and H are **in phase**, and $\vec E \times \vec H$ points along the direction of travel.
+
+      1. In phase: rules out (B) and (D).
+      2. $\hat a_y \times \hat a_z = \hat a_x$ (+x travel) ✓. With the minus sign (C), the power would flow in −x.
+
+      **Answer: (A).**
+  - n: "1.8"
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      Supply to one terminal of a delta-wye connected three-phase core type transformer which is on no-load, fails.
+      Assuming magnetic circuit symmetry, voltages on the secondary side (phase windings, normally 230 V each) will be
+    options:
+      - {label: A, md: '230, 230, 115'}
+      - {label: B, md: '230, 115, 115', correct: true}
+      - {label: C, md: '345, 115, 115'}
+      - {label: D, md: '345, 0, 345'}
+    solution: |
+      **Idea used:** with one line open, the delta primary still has one winding directly across the two healthy lines; the other two windings are in series across the same voltage.
+
+      1. The winding across the healthy lines gets full voltage: its secondary gives **230 V**.
+      2. The other two windings, in series across that same voltage, share it equally (symmetry): half each, so their secondaries give **115 V** each.
+
+      **Answer: (B).**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      An induction motor is fed from a balanced three phase supply at rated voltage and frequency through a bank of three
+      single phase transformers connected in delta-delta. One unit of the bank develops fault and is removed. Then,
+    options:
+      - {label: A, md: 'single phasing will occur and the machine fails to start'}
+      - {label: B, md: 'single phasing will not occur but the motor terminal voltages will become unbalanced and the machine can be loaded to the extent of 57.7% of its rating'}
+      - {label: C, md: 'the machine can be loaded to the extent of 57.7% of its rating with balanced supply at its terminals', correct: true}
+      - {label: D, md: 'the machine can be loaded to the extent of 66⅔% with balanced supply at its terminals'}
+    solution: |
+      **Idea used:** delta-delta with one unit removed becomes **open delta (V-V)**.
+
+      1. Open delta still gives balanced three-phase voltages.
+      2. Its capacity is $\dfrac{1}{\sqrt3} = 57.7\%$ of the full delta bank (the remaining two units carry line current).
+
+      **Trap:** 66.7% (D) is two out of three units, but the V-V bank is less than that.
+
+      **Answer: (C).**
+  - n: "1.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps2-insulators
+    status: REVIEWED
+    stem: |
+      The insulation level of a 400 kV EHV overhead transmission line is decided on the basis of
+    options:
+      - {label: A, md: 'lightning over voltage'}
+      - {label: B, md: 'switching over voltage', correct: true}
+      - {label: C, md: 'corona inception voltage'}
+      - {label: D, md: 'radio and TV interference'}
+    solution: |
+      **Idea used:** switching surges are a few times the system voltage, so they grow with the voltage level; lightning surges do not.
+
+      1. Up to about 220 kV, lightning decides the insulation.
+      2. At 400 kV and above, **switching overvoltages** are larger and decide it.
+
+      **Answer: (B).**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me2-dc-bridges
+    status: REVIEWED
+    stem: |
+      A Kelvin double bridge is best suited for the measurement of
+    options:
+      - {label: A, md: 'inductance'}
+      - {label: B, md: 'capacitance'}
+      - {label: C, md: 'low resistance', correct: true}
+      - {label: D, md: 'high resistance'}
+    solution: |
+      **Idea used:** the second set of ratio arms removes the effect of lead and contact resistance.
+
+      1. That matters only when the unknown is very small: Kelvin double bridge is for **low resistance** (below about 1 Ω).
+
+      **Answer: (C).**
+  - n: "1.21"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me5-cro
+    status: REVIEWED
+    stem: |
+      A certain oscilloscope with 4 cm by 4 cm screen has its own sweep output fed to its input. If the x and y
+      sensitivities are same, the oscilloscope will display a
+    options:
+      - {label: A, md: 'triangular wave'}
+      - {label: B, md: 'diagonal line', correct: true}
+      - {label: C, md: 'sine wave'}
+      - {label: D, md: 'circle'}
+    solution: |
+      **Idea used:** the spot's x position is the sweep (a ramp); its y position is now the same ramp.
+
+      1. y = x at every instant (same sensitivities), so the spot moves along a straight **diagonal line**.
+
+      **Answer: (B).**
+  - n: "1.22"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe3-single-phase
+    status: REVIEWED
+    stem: |
+      A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple
+      free. The ac supply side current waveform will be
+    options:
+      - {label: A, md: 'sinusoidal'}
+      - {label: B, md: 'constant dc'}
+      - {label: C, md: 'square', correct: true}
+      - {label: D, md: 'triangular'}
+    solution: |
+      **Idea used:** the bridge passes the constant load current $I_d$ to the supply with its sign flipped every half cycle.
+
+      1. Supply current $= +I_d$ in the positive half, $-I_d$ in the negative half: a **square wave**.
+
+      **Answer: (C).**
+  - n: "1.23"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe4-buck-boost
+    status: REVIEWED
+    stem: |
+      A dc to dc transistor chopper supplied from a fixed voltage dc source feeds a fixed resistive-inductive load and a
+      free-wheeling diode. The chopper operates at 1 kHz and 50% duty cycle. Without changing the value of the average dc
+      current through the load, if it is desired to reduce the ripple content of load current, the control action needed
+      will be
+    options:
+      - {label: A, md: 'increase the chopper frequency keeping its duty cycle constant', correct: true}
+      - {label: B, md: 'increase the chopper frequency and duty cycle in equal ratio'}
+      - {label: C, md: 'decrease only the chopper frequency'}
+      - {label: D, md: 'decrease only the duty cycle'}
+    solution: |
+      **Idea used:** average current depends on the duty cycle only; ripple falls as the frequency rises (the current has less time to change each cycle).
+
+      1. Keep D = 0.5 (same average), raise f (less ripple).
+
+      **Answer: (A).**
+  - n: "1.24"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em7-speed-control
+    status: REVIEWED
+    stem: |
+      An inverter capable of supplying a balanced three-phase variable voltage variable frequency output is feeding a
+      three-phase induction motor rated for 50 Hz and 440 V. The stator winding resistances of the motor are negligibly
+      small. During starting, the current inrush can be avoided without sacrificing the starting torque by suitably applying
+    options:
+      - {label: A, md: 'low voltage at rated frequency'}
+      - {label: B, md: 'low voltage keeping the V/f ratio constant', correct: true}
+      - {label: C, md: 'rated voltage at low frequency'}
+      - {label: D, md: 'rated voltage at rated frequency'}
+    solution: |
+      **Idea used:** with V/f constant the flux stays at its rated value, and at a low frequency the motor starts at a small slip speed.
+
+      1. Low frequency: the synchronous speed is low, so the rotor runs near it and the current is small (no inrush).
+      2. Rated flux: full torque is still available (constant torque region).
+      3. (A) lowers the flux, so torque falls; (C) over-fluxes the core (saturation, big current); (D) is direct-on-line starting.
+
+      **Answer: (B).**
+  - n: "2.1"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      Given the matrix $A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{bmatrix}$. Its eigenvalues are
+      ______ (the paper gave no options; these four are ours)
+    options:
+      - {label: A, md: '1, 2, 3'}
+      - {label: B, md: '−1, −2, −3', correct: true}
+      - {label: C, md: '−1, −1, −6'}
+      - {label: D, md: '−6, −11, −6'}
+    solution: |
+      **Idea used:** this is a companion (phase-variable) matrix: the last row gives the characteristic equation directly.
+
+      1. $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = 0$.
+      2. $= (\lambda + 1)(\lambda + 2)(\lambda + 3)$: eigenvalues $-1, -2, -3$.
+
+      **Quick check:** sum $= -6$ = trace of A (0 + 0 − 6) ✓.
+
+      **Answer: (B).**
+  - n: "2.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct2-steady-state-error
+    status: REVIEWED
+    stem: |
+      The steady state error due to a step input for a type 1 system is ______ (the paper gave no options; these four are
+      ours)
+    options:
+      - {label: A, md: 'zero', correct: true}
+      - {label: B, md: '$\dfrac{1}{1 + K_p}$'}
+      - {label: C, md: '$\dfrac{1}{K_v}$'}
+      - {label: D, md: 'infinite'}
+    solution: |
+      **Idea used:** $e_{ss} = \dfrac{1}{1 + K_p}$ for a step, and a type 1 system has one integrator, so $K_p = \infty$.
+
+      1. $e_{ss} = 0$.
+
+      **Answer: (A).**
+  - n: "2.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct3-stability
+    status: REVIEWED
+    stem: |
+      Closed loop stability implies that $1 + G(s)H(s)$ has only ______ in the left half of the s-plane. (The paper gave
+      no options; these four are ours.)
+    options:
+      - {label: A, md: 'poles'}
+      - {label: B, md: 'zeros', correct: true}
+      - {label: C, md: 'poles and zeros'}
+      - {label: D, md: 'zeros on the imaginary axis'}
+    solution: |
+      **Idea used:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, i.e. the **zeros** of $1 + GH$.
+
+      1. Stable means all closed-loop poles in the left half plane, so all zeros of $1 + GH$ there.
+      2. (The poles of $1 + GH$ are the open-loop poles; they may be anywhere. This is the basis of the Nyquist criterion.)
+
+      **Answer: (B).**
+  - n: "2.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    status: REVIEWED
+    stem: |
+      The convolution of the functions $f_1(t) = e^{-2t}u(t)$ and $f_2(t) = e^{t}u(t)$ is equal to ______ (the paper gave no
+      options; these four are ours)
+    options:
+      - {label: A, md: '$\dfrac13\left(e^{t} - e^{-2t}\right)u(t)$', correct: true}
+      - {label: B, md: '$\left(e^{t} - e^{-2t}\right)u(t)$'}
+      - {label: C, md: '$\dfrac13\left(e^{-2t} - e^{t}\right)u(t)$'}
+      - {label: D, md: '$te^{-t}u(t)$'}
+    solution: |
+      **Idea used:** $f_1 * f_2 = \int_0^t f_1(\tau)f_2(t - \tau)\,d\tau$ for causal signals.
+
+      1. $\int_0^t e^{-2\tau}e^{t - \tau}\,d\tau = e^{t}\int_0^t e^{-3\tau}d\tau = e^{t}\cdot\dfrac{1 - e^{-3t}}{3}$.
+      2. $= \dfrac13\left(e^{t} - e^{-2t}\right)$ for $t \ge 0$.
+
+      **Check by Laplace:** $\dfrac{1}{(s+2)(s-1)} = \dfrac13\left[\dfrac{1}{s-1} - \dfrac{1}{s+2}\right]$ ✓.
+
+      **Trap:** (C) has the wrong sign; the integral of two positive functions must be positive.
+
+      **Answer: (A).**
+  - n: "2.7"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: em6-rotating-field
+    status: REVIEWED
+    stem: |
+      An induction motor runs stably under constant torque load at 1250 rpm off a 50 Hz supply. Its number of poles is
+      ______
+    nat: {min: 4, max: 4}
+    options:
+      - {label: A, md: '2'}
+      - {label: B, md: '4', correct: true}
+      - {label: C, md: '6'}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** in stable running the speed is a little **below** synchronous speed $N_s = 120f/P$.
+
+      1. 50 Hz synchronous speeds: 3000 (2 poles), 1500 (4), 1000 (6).
+      2. 1250 rpm is below 1500 and above 1000, so $N_s = 1500$: **4 poles** (slip 16.7%).
+
+      **Answer: 4.**
+  - n: "2.8"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: em5-windings
+    status: REVIEWED
+    stem: |
+      The distribution factor for a 36 slot stator with three-phase, 8-pole winding, having 120° phase spread, is ______
+    nat: {min: 0.83, max: 0.85}
+    options:
+      - {label: A, md: '0.955'}
+      - {label: B, md: '0.844', correct: true}
+      - {label: C, md: '0.866'}
+      - {label: D, md: '0.960'}
+    solution: |
+      **Idea used:** $k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$, with γ the slot angle and $q\gamma$ the phase spread.
+
+      1. Slot angle $\gamma = \dfrac{180° \times 8}{36} = 40°$.
+      2. Phase spread 120°, so $q = 120/40 = 3$ slots.
+      3. $k_d = \dfrac{\sin60°}{3\sin20°} = \dfrac{0.866}{3 \times 0.342} = \dfrac{0.866}{1.026} = 0.844$.
+
+      **Answer: 0.844.**
+  - n: "2.9"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: em7-starting
+    status: REVIEWED
+    stem: |
+      When started by means of an auto transformer with 50% tapping, supply current at start of an induction motor is
+      reduced to ______ (as a fraction) of that when started by means of a star-delta starter.
+    nat: {min: 0.75, max: 0.75}
+    options:
+      - {label: A, md: '0.5'}
+      - {label: B, md: '0.25'}
+      - {label: C, md: '0.75', correct: true}
+      - {label: D, md: '1.33'}
+    solution: |
+      **Idea used:** compare both with direct-on-line (DOL) starting current $I_{DOL}$.
+
+      1. Autotransformer at tapping x: supply current $= x^2 I_{DOL} = 0.25\,I_{DOL}$.
+      2. Star-delta: supply current $= \tfrac13 I_{DOL}$.
+      3. Ratio $= \dfrac{0.25}{1/3} = 0.75$.
+
+      **Answer: 0.75.**
+  - n: "2.10"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: em3-tests
+    status: REVIEWED
+    stem: |
+      The percentage impedance of a 100 kVA, 11 kV/400 V, delta/wye, 50 Hz transformer is 4.5%. For the circulation of
+      half the full load current during short circuit test, with low voltage terminals shorted, the applied voltage (in V)
+      on the high voltage side will be ______
+    nat: {min: 247, max: 248}
+    options:
+      - {label: A, md: '495'}
+      - {label: B, md: '247.5', correct: true}
+      - {label: C, md: '143'}
+      - {label: D, md: '9'}
+    solution: |
+      **Idea used:** % impedance = the % of rated voltage that drives full-load current with the other side shorted.
+
+      1. Full current needs $4.5\%$ of 11 kV $= 495$ V.
+      2. Half the current needs half: **247.5 V**.
+
+      **Answer: 247.5 V.**
+  - n: "2.11"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps6-sil-ferranti
+    status: REVIEWED
+    stem: |
+      The rated load of an underground cable is always ______ its natural load. (The paper gave no options; these four
+      are ours.)
+    options:
+      - {label: A, md: 'more than'}
+      - {label: B, md: 'equal to'}
+      - {label: C, md: 'less than', correct: true}
+      - {label: D, md: 'unrelated to (can be either side of)'}
+    solution: |
+      **Idea used:** natural load (SIL) $= V^2/Z_c$, and a cable's surge impedance is very small (about 30–60 Ω, against about 400 Ω for an overhead line).
+
+      1. So a cable's SIL is very large, far above what its conductor can carry thermally.
+      2. A cable therefore always runs **below** its natural load: it generates reactive power (charging) at all loads.
+
+      **Answer: (C).**
+  - n: "2.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps14-faults
+    status: REVIEWED
+    stem: |
+      The positive sequence component of the voltage at the point of fault in a power system is zero for a ______ fault.
+      (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'single line to ground'}
+      - {label: B, md: 'line to line'}
+      - {label: C, md: 'double line to ground'}
+      - {label: D, md: 'three phase (symmetrical)', correct: true}
+    solution: |
+      **Idea used:** in a solid three-phase fault all three phase voltages at the fault are zero.
+
+      1. Then every sequence component is zero, including the positive one.
+      2. In the unsymmetrical faults, $V_1 \ne 0$ (for example, $V_1 = V_2$ for a line to line fault).
+
+      **Answer: (D).**
+  - n: "2.14"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: ps16-arc
+    status: REVIEWED
+    stem: |
+      If the inductance and capacitance of a power system network up to a circuit breaker location are 1 H and 0.01 μF
+      respectively, the value of the shunt resistor (in Ω) across the circuit breaker, required for critical damping of
+      the re-striking voltage is ______
+    nat: {min: 5000, max: 5000}
+    options:
+      - {label: A, md: '10000'}
+      - {label: B, md: '5000', correct: true}
+      - {label: C, md: '2500'}
+      - {label: D, md: '100'}
+    solution: |
+      **Idea used:** critical damping with a parallel resistor: $R = \dfrac12\sqrt{\dfrac LC}$.
+
+      1. $\sqrt{\dfrac{1}{0.01\times10^{-6}}} = \sqrt{10^8} = 10^4$ Ω.
+      2. $R = 5000$ Ω.
+
+      **Answer: 5000 Ω.**
+  - n: "2.15"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-distance
+    status: REVIEWED
+    stem: |
+      The distance relay with inherent directional property is known as ______ relay. (The paper gave no options; these
+      four are ours.)
+    options:
+      - {label: A, md: 'impedance'}
+      - {label: B, md: 'reactance'}
+      - {label: C, md: 'mho (admittance)', correct: true}
+      - {label: D, md: 'over current'}
+    solution: |
+      **Idea used:** on the R-X diagram, the mho characteristic is a circle **through the origin**.
+
+      1. So it trips only for faults in the forward direction: it is directional by itself.
+      2. A plain impedance relay (circle centred on the origin) needs a separate directional unit.
+
+      **Answer: (C).**
+  - n: "2.18"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me6-transducers
+    status: REVIEWED
+    stem: |
+      Fringing in a capacitance type transducer can be minimized by providing a ______ (the paper gave no options; these
+      four are ours)
+    options:
+      - {label: A, md: 'guard ring', correct: true}
+      - {label: B, md: 'larger plate gap'}
+      - {label: C, md: 'dielectric of lower permittivity'}
+      - {label: D, md: 'shunt resistor'}
+    solution: |
+      **Idea used:** fringing is the bending of field lines at the plate edges.
+
+      1. A **guard ring** at the same potential surrounds the plate, so the field over the measuring plate stays uniform; the bent lines end on the ring.
+      2. A larger gap makes fringing worse.
+
+      **Answer: (A).**
+  - n: "2.19"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      The common mode voltage of a unity gain (voltage follower) op-amp buffer in terms of its output voltage $V_0$ is
+      ______ (the paper gave no options; these four are ours)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '$V_0/2$'}
+      - {label: C, md: '$V_0$', correct: true}
+      - {label: D, md: '$2V_0$'}
+    solution: |
+      **Idea used:** common mode voltage $= \dfrac{v_+ + v_-}{2}$.
+
+      1. In a follower, $v_- = V_0$ (direct feedback) and $v_+ = V_{in} \approx V_0$.
+      2. Common mode voltage $= V_0$. (This is why a follower needs an op-amp with a good input common-mode range.)
+
+      **Answer: (C).**
+  - n: "2.22"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: pe3-three-phase
+    status: REVIEWED
+    stem: |
+      A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a
+      purely resistive load. The average dc voltage across the load will be ______ V.
+    nat: {min: 590, max: 596}
+    options:
+      - {label: A, md: '297'}
+      - {label: B, md: '396'}
+      - {label: C, md: '594', correct: true}
+      - {label: D, md: '622'}
+    solution: |
+      **Idea used:** $V_{dc} = \dfrac{3\sqrt2}{\pi}V_L = 1.35V_L$.
+
+      1. $V_{dc} = 1.35 \times 440 = 594$ V.
+
+      **Answer: 594 V.**
+  - n: "2.23"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: pe5-single-phase
+    status: REVIEWED
+    stem: |
+      A single phase inverter with square wave output voltage will have in its output waveform a fifth harmonic component
+      equal to ______ percentage of the fundamental.
+    nat: {min: 20, max: 20}
+    options:
+      - {label: A, md: '5'}
+      - {label: B, md: '20', correct: true}
+      - {label: C, md: '25'}
+      - {label: D, md: '33.3'}
+    solution: |
+      **Idea used:** a square wave has odd harmonics of size $1/n$ of the fundamental.
+
+      1. 5th harmonic $= 1/5 = 20\%$.
+
+      **Answer: 20%.**
+  - n: "2.24"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: pe4-commutation
+    status: REVIEWED
+    stem: |
+      A voltage-commutated thyristor chopper (main thyristor ThM, commutating capacitor 2 μF with a 1 mH ringing inductor,
+      freewheeling diode FD across the load) operates at 400 Hz and 50% duty cycle. The load current remains almost
+      ripple free at 10 A. Assuming the input voltage to be 200 V and the devices to be ideal, the turn-off time available
+      to the thyristor ThM is ______ μs.
+    nat: {min: 40, max: 40}
+    options:
+      - {label: A, md: '20'}
+      - {label: B, md: '40', correct: true}
+      - {label: C, md: '80'}
+      - {label: D, md: '140'}
+    solution: |
+      **Idea used:** during commutation the capacitor (charged to the supply voltage) carries the constant load current, so it discharges linearly; ThM stays reverse biased until the capacitor voltage reaches zero.
+
+      1. $t_c = \dfrac{CV}{I} = \dfrac{2\times10^{-6} \times 200}{10} = 40$ μs.
+
+      **Answer: 40 μs.**
+  - n: "3.3"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ps15-equipment
+    status: REVIEWED
+    stem: |
+      Match each type of relay with what it is most suited for.
+      Relays: (A) Buchholz relay, (B) Translay relay, (C) Carrier current, phase comparison relay, (D) Directional over
+      current relay, (E) Negative sequence relay.
+      Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Generator, (T) Ring main distributor,
+      (U) Long overhead transmission line.
+      (The paper asked for matched pairs; these four options are ours.)
+    options:
+      - {label: A, md: 'A-Q, B-P, C-U, D-T, E-S', correct: true}
+      - {label: B, md: 'A-Q, B-P, C-U, D-R, E-S'}
+      - {label: C, md: 'A-S, B-P, C-U, D-T, E-Q'}
+      - {label: D, md: 'A-Q, B-U, C-P, D-T, E-S'}
+    solution: |
+      **Idea used:** one line each.
+
+      1. Buchholz: gas-operated relay in oil-filled **transformers** (A-Q).
+      2. Translay: a pilot-wire (voltage balance) scheme for **feeders** (B-P).
+      3. Carrier phase comparison: needs a communication link, used on **long transmission lines** (C-U).
+      4. Directional overcurrent: needed where power can flow either way, as in a **ring main** (D-T); a radial feeder needs only plain time-graded overcurrent.
+      5. Negative sequence: protects **generators** from unbalanced loading (rotor heating) (E-S).
+
+      **Answer: (A).**
