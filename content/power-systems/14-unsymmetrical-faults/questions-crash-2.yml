@@ -351,3 +351,81 @@
     **Trap:** (A) would need no rotation.
 
     **Also remember:** a common rotation changes no sequence magnitude at all.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2010-20
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2010
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The zero-sequence circuit of the three phase transformer shown in the figure is
+
+    The figure: the primary (R, Y, B) is connected in **star with the star point not earthed**; the secondary (r, y, b) is connected in **delta**. In the options, $Z_0$ is the transformer's zero-sequence impedance and G is the reference (ground) bus.
+  options:
+  - label: A
+    md: R is joined to r through $Z_0$; nothing is joined to G
+  - label: B
+    md: R is joined to one end of $Z_0$, whose other end is open; r is open; nothing is joined to G
+    correct: true
+  - label: C
+    md: R is joined to G through $Z_0$; r is open
+  - label: D
+    md: R is open; r is joined to G through $Z_0$
+  solution: |
+    **Idea:** Zero-sequence current needs a return path: an earthed star gives one; an unearthed star does not; a delta lets it circulate inside but not enter its lines.
+
+    **Steps:**
+    1. Star side not earthed: no zero-sequence current can enter from R, Y, B. So R side is **open**.
+    2. Delta side: zero-sequence current cannot flow in the lines r, y, b either. So r is **open**.
+    3. Nothing connects to G either, because no zero-sequence current flows in the primary at all.
+    4. Answer **(B)**: $Z_0$ hangs from R with an open end.
+
+    **Trap:** (C) is the earthed-star/delta transformer ($Z_0$ to ground on the star side). Check the star point: here it is **not** earthed.
+
+    **Also remember:** Yg–Yg: series path; Yg–Δ: $Z_0$ to ground from the Yg side; Y–Δ or Δ–Δ: open both sides.
+- key: gate-2014-s1-16
+  topic: ps14-sequence-impedances
+  sources:
+  - code: GATE-2014
+    q: S1-Q16
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 2-bus system and corresponding zero sequence network are shown in the figure.
+
+    ![Figure](fig:q-gate2014-s1-16)
+
+    In words: (a) generator G (neutral earthed through $X_{Gn}$) – Bus 1 – transformer $T_1$ – line – transformer $T_2$ – Bus 2 – motor M (neutral earthed through $X_{Mn}$). (b) zero-sequence network, left to right: $3X_{Gn}$ and $X_{0G}$ and $X_{0T1}$ in series from the reference bus; then a **break**; then $X_{0L}$ and $X_{0T2}$ in series, and the end of $X_{0T2}$ is joined **straight down to the reference bus**; then another **break**; then $X_{0M}$ and $3X_{Mn}$ in series down to the reference bus.
+
+    The transformers $T_1$ and $T_2$ are connected as (each written left winding first, as in the figure)
+  options:
+  - label: A
+    md: '$T_1$: star–star; $T_2$: star–delta (no star point earthed)'
+  - label: B
+    md: '$T_1$: earthed star–star; $T_2$: earthed star–delta'
+    correct: true
+  - label: C
+    md: '$T_1$: earthed star–delta; $T_2$: delta–earthed star'
+  - label: D
+    md: '$T_1$: delta–earthed star; $T_2$: star–earthed star'
+  solution: |
+    **Idea:** Read the zero-sequence network with the "switch" rule: an earthed star side **joins** $Z_0$ to its own bus; an unearthed star side is **open**; a delta side **shorts** $Z_0$ to the reference (and is open towards its own bus).
+
+    **Steps:**
+    1. $T_1$: $X_{0T1}$ is joined to the Bus 1 side → that winding is **earthed star**. Its line-side end is open and not grounded → that winding is **unearthed star**. $T_1$ = earthed star–star.
+    2. $T_2$: $X_{0T2}$ is joined to the line side → **earthed star** on the line side. Its other end goes straight to the reference and is open towards Bus 2 → **delta** on the Bus 2 side. $T_2$ = earthed star–delta.
+    3. Answer **(B)**.
+
+    **Trap:** A delta never connects $Z_0$ to its own bus; it only connects it to the reference.
+
+    **Also remember:** the generator and motor neutral impedances appear as $3X_n$ in the zero-sequence network.

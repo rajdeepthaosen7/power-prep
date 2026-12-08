@@ -124,3 +124,45 @@
     **Trap:** Option D is the ordinary negative-feedback system.
 
     **Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2025-29
+  topic: ct4-rules
+  sources:
+  - code: GATE-2025
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A unity negative feedback system has the open-loop transfer function
+
+    $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
+
+    For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
+  options:
+  - label: A
+    md: −1 and −6 only
+    correct: true
+  - label: B
+    md: −4 and −10 only
+  - label: C
+    md: −1 only
+  - label: D
+    md: −1, −4 and −6
+  solution: |
+    **Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+
+    **Steps:**
+    1. Poles: −5, −7. Zeros: 0, −2.
+    2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
+    3. Point −4: to its right 0, −2 → 2 (even) → off.
+    4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
+    5. Point −10: all four → 4 (even) → off.
+    6. Answer **(A)**: −1 and −6.
+
+    **Trap:** Counting only poles; zeros count too.
+
+    **Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.

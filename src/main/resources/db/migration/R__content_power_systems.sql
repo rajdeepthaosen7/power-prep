@@ -17778,6 +17778,121 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-components');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The zero-sequence circuit of the three phase transformer shown in the figure is The figure: the primary (R, Y, B) is connected in star with the star point...', 'The zero-sequence circuit of the three phase transformer shown in the figure is
+
+The figure: the primary (R, Y, B) is connected in **star with the star point not earthed**; the secondary (r, y, b) is connected in **delta**. In the options, $Z_0$ is the transformer''s zero-sequence impedance and G is the reference (ground) bus.
+', '**Idea:** Zero-sequence current needs a return path: an earthed star gives one; an unearthed star does not; a delta lets it circulate inside but not enter its lines.
+
+**Steps:**
+1. Star side not earthed: no zero-sequence current can enter from R, Y, B. So R side is **open**.
+2. Delta side: zero-sequence current cannot flow in the lines r, y, b either. So r is **open**.
+3. Nothing connects to G either, because no zero-sequence current flows in the primary at all.
+4. Answer **(B)**: $Z_0$ hangs from R with an open end.
+
+**Trap:** (C) is the earthed-star/delta transformer ($Z_0$ to ground on the star side). Check the star point: here it is **not** earthed.
+
+**Also remember:** Yg–Yg: series path; Yg–Δ: $Z_0$ to ground from the Yg side; Y–Δ or Δ–Δ: open both sides.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The zero-sequence circuit of the three phase transformer shown in the figure is The figure: the primary (R, Y, B) is connected in star with the star point...'), stem_md = 'The zero-sequence circuit of the three phase transformer shown in the figure is
+
+The figure: the primary (R, Y, B) is connected in **star with the star point not earthed**; the secondary (r, y, b) is connected in **delta**. In the options, $Z_0$ is the transformer''s zero-sequence impedance and G is the reference (ground) bus.
+', solution_md = '**Idea:** Zero-sequence current needs a return path: an earthed star gives one; an unearthed star does not; a delta lets it circulate inside but not enter its lines.
+
+**Steps:**
+1. Star side not earthed: no zero-sequence current can enter from R, Y, B. So R side is **open**.
+2. Delta side: zero-sequence current cannot flow in the lines r, y, b either. So r is **open**.
+3. Nothing connects to G either, because no zero-sequence current flows in the primary at all.
+4. Answer **(B)**: $Z_0$ hangs from R with an open end.
+
+**Trap:** (C) is the earthed-star/delta transformer ($Z_0$ to ground on the star side). Check the star point: here it is **not** earthed.
+
+**Also remember:** Yg–Yg: series path; Yg–Δ: $Z_0$ to ground from the Yg side; Y–Δ or Δ–Δ: open both sides.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'R is joined to r through $Z_0$; nothing is joined to G', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'R is joined to one end of $Z_0$, whose other end is open; r is open; nothing is joined to G', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'R is joined to G through $Z_0$; r is open', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'R is open; r is joined to G through $Z_0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps14-sequence-impedances';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A 2-bus system and corresponding zero sequence network are shown in the figure. In words: (a) generator G (neutral earthed through $X{Gn}$) – Bus 1 –...', 'A 2-bus system and corresponding zero sequence network are shown in the figure.
+
+![Figure](fig:q-gate2014-s1-16)
+
+In words: (a) generator G (neutral earthed through $X_{Gn}$) – Bus 1 – transformer $T_1$ – line – transformer $T_2$ – Bus 2 – motor M (neutral earthed through $X_{Mn}$). (b) zero-sequence network, left to right: $3X_{Gn}$ and $X_{0G}$ and $X_{0T1}$ in series from the reference bus; then a **break**; then $X_{0L}$ and $X_{0T2}$ in series, and the end of $X_{0T2}$ is joined **straight down to the reference bus**; then another **break**; then $X_{0M}$ and $3X_{Mn}$ in series down to the reference bus.
+
+The transformers $T_1$ and $T_2$ are connected as (each written left winding first, as in the figure)
+', '**Idea:** Read the zero-sequence network with the "switch" rule: an earthed star side **joins** $Z_0$ to its own bus; an unearthed star side is **open**; a delta side **shorts** $Z_0$ to the reference (and is open towards its own bus).
+
+**Steps:**
+1. $T_1$: $X_{0T1}$ is joined to the Bus 1 side → that winding is **earthed star**. Its line-side end is open and not grounded → that winding is **unearthed star**. $T_1$ = earthed star–star.
+2. $T_2$: $X_{0T2}$ is joined to the line side → **earthed star** on the line side. Its other end goes straight to the reference and is open towards Bus 2 → **delta** on the Bus 2 side. $T_2$ = earthed star–delta.
+3. Answer **(B)**.
+
+**Trap:** A delta never connects $Z_0$ to its own bus; it only connects it to the reference.
+
+**Also remember:** the generator and motor neutral impedances appear as $3X_n$ in the zero-sequence network.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 2-bus system and corresponding zero sequence network are shown in the figure. In words: (a) generator G (neutral earthed through $X{Gn}$) – Bus 1 –...'), stem_md = 'A 2-bus system and corresponding zero sequence network are shown in the figure.
+
+![Figure](fig:q-gate2014-s1-16)
+
+In words: (a) generator G (neutral earthed through $X_{Gn}$) – Bus 1 – transformer $T_1$ – line – transformer $T_2$ – Bus 2 – motor M (neutral earthed through $X_{Mn}$). (b) zero-sequence network, left to right: $3X_{Gn}$ and $X_{0G}$ and $X_{0T1}$ in series from the reference bus; then a **break**; then $X_{0L}$ and $X_{0T2}$ in series, and the end of $X_{0T2}$ is joined **straight down to the reference bus**; then another **break**; then $X_{0M}$ and $3X_{Mn}$ in series down to the reference bus.
+
+The transformers $T_1$ and $T_2$ are connected as (each written left winding first, as in the figure)
+', solution_md = '**Idea:** Read the zero-sequence network with the "switch" rule: an earthed star side **joins** $Z_0$ to its own bus; an unearthed star side is **open**; a delta side **shorts** $Z_0$ to the reference (and is open towards its own bus).
+
+**Steps:**
+1. $T_1$: $X_{0T1}$ is joined to the Bus 1 side → that winding is **earthed star**. Its line-side end is open and not grounded → that winding is **unearthed star**. $T_1$ = earthed star–star.
+2. $T_2$: $X_{0T2}$ is joined to the line side → **earthed star** on the line side. Its other end goes straight to the reference and is open towards Bus 2 → **delta** on the Bus 2 side. $T_2$ = earthed star–delta.
+3. Answer **(B)**.
+
+**Trap:** A delta never connects $Z_0$ to its own bus; it only connects it to the reference.
+
+**Also remember:** the generator and motor neutral impedances appear as $3X_n$ in the zero-sequence network.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$T_1$: star–star; $T_2$: star–delta (no star point earthed)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$T_1$: earthed star–star; $T_2$: earthed star–delta', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$T_1$: earthed star–delta; $T_2$: delta–earthed star', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$T_1$: delta–earthed star; $T_2$: star–earthed star', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s1-16', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 194" width="520" height="194" class="scan"><image width="520" height="194" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-49';
   IF qid IS NULL THEN

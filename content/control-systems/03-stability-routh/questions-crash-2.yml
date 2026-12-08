@@ -284,3 +284,83 @@
     **Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
 
     **Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-8
+  topic: ct3-stability
+  sources:
+  - code: GATE-2007
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The system shown in the figure is
+
+    In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+  options:
+  - label: A
+    md: stable
+  - label: B
+    md: unstable
+  - label: C
+    md: conditionally stable
+  - label: D
+    md: stable for input $u_1$, but unstable for input $u_2$
+    correct: true
+  solution: |
+    **Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
+
+    **Steps:**
+    1. Call $x$ = output of summer 2. Then $x = \dfrac{s - 1}{s + 2}\left(u_1 - \dfrac{x}{s - 1}\right) + u_2$.
+    2. Loop gain: $\dfrac{s - 1}{s + 2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s + 2}$, so $1 + \text{loop gain} = \dfrac{s + 3}{s + 2}$.
+    3. From $u_1$: the signal fed back is $\dfrac{1}{s - 1}x = \dfrac{1}{s + 3}u_1$: pole at −3, **stable**.
+    4. From $u_2$: $x = \dfrac{s + 2}{s + 3}u_2$ and the fed-back signal is $\dfrac{s + 2}{(s - 1)(s + 3)}u_2$: pole at **+1**, unstable.
+    5. So the system is stable for $u_1$ but unstable for $u_2$: **(D)**.
+
+    **Trap:** Cancelling $(s - 1)$ between the two blocks and calling the system stable. A right-half-plane pole–zero cancellation never removes the instability; it only hides it from one input.
+
+    **Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
+- key: gate-2009-18
+  topic: ct3-routh
+  sources:
+  - code: GATE-2009
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The first two rows of Routh's tabulation of a third order equation are as follows.
+
+    $s^3$ row: 2, 2
+
+    $s^2$ row: 4, 4
+
+    This means there are
+  options:
+  - label: A
+    md: two roots at $s = \pm j$ and one root in right half s-plane
+  - label: B
+    md: two roots at $s = \pm j2$ and one root in left half s-plane
+  - label: C
+    md: two roots at $s = \pm j2$ and one root in right half s-plane
+  - label: D
+    md: two roots at $s = \pm j$ and one root in left half s-plane
+    correct: true
+  solution: |
+    **Idea:** The first two rows give the four coefficients of the cubic directly.
+
+    **Steps:**
+    1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
+    2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
+    3. Roots: $s = -2$ (left half) and $s = \pm j$.
+    4. Answer **(D)**.
+
+    **Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+
+    **Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.

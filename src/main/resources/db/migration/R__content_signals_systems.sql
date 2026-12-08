@@ -9596,6 +9596,120 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-filters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The transfer function of a real system, $H(s)$, is given as: $$H(s) = \frac{As + B}{s^2 + Cs + D}$$ where $A$, $B$, $C$ and $D$ are positive constants. This...', 'The transfer function of a real system, $H(s)$, is given as:
+
+$$H(s) = \frac{As + B}{s^2 + Cs + D}$$
+
+where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate as
+', '**Idea:** Look at very high frequencies. The denominator has a higher power of $s$ than the numerator.
+
+**Steps:**
+1. As $\omega \to \infty$: $H(j\omega) \approx \dfrac{A}{j\omega} \to 0$. High frequencies are always **blocked**.
+2. A high-pass filter must pass high frequencies, so it is **impossible**: answer **(B)**.
+3. Others are possible: low-pass (small $A$: $H \approx \dfrac{B}{s^2 + Cs + D}$); band-pass (small $B$: $H \approx \dfrac{As}{s^2 + Cs + D}$); integrator (above the poles, $H \approx A/s$).
+
+**Trap:** Thinking "an integrator" is impossible because the formula is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+
+**Also remember:** numerator degree < denominator degree → $H(\infty) = 0$ (no high-pass, no band-stop).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a real system, $H(s)$, is given as: $$H(s) = \frac{As + B}{s^2 + Cs + D}$$ where $A$, $B$, $C$ and $D$ are positive constants. This...'), stem_md = 'The transfer function of a real system, $H(s)$, is given as:
+
+$$H(s) = \frac{As + B}{s^2 + Cs + D}$$
+
+where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate as
+', solution_md = '**Idea:** Look at very high frequencies. The denominator has a higher power of $s$ than the numerator.
+
+**Steps:**
+1. As $\omega \to \infty$: $H(j\omega) \approx \dfrac{A}{j\omega} \to 0$. High frequencies are always **blocked**.
+2. A high-pass filter must pass high frequencies, so it is **impossible**: answer **(B)**.
+3. Others are possible: low-pass (small $A$: $H \approx \dfrac{B}{s^2 + Cs + D}$); band-pass (small $B$: $H \approx \dfrac{As}{s^2 + Cs + D}$); integrator (above the poles, $H \approx A/s$).
+
+**Trap:** Thinking "an integrator" is impossible because the formula is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+
+**Also remember:** numerator degree < denominator degree → $H(\infty) = 0$ (no high-pass, no band-stop).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low pass filter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'high pass filter.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'band pass filter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an integrator.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $X(\omega)$ be the Fourier transform of the signal $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$ The value of the derivative of $X(\omega)$ at...', 'Let $X(\omega)$ be the Fourier transform of the signal
+
+$$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$
+
+The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded off to 1 decimal place).
+', '**Idea:** $x(t)$ is real and **even** → $X(\omega)$ is real and even → an even function has zero slope at $\omega = 0$.
+
+**Steps:**
+1. $e^{-t^4}$ is even and $\cos t$ is even, so $x(t)$ is even.
+2. $\dfrac{dX}{d\omega} = \displaystyle\int_{-\infty}^{\infty}(-jt)\,x(t)\,e^{-j\omega t}\,dt$.
+3. At $\omega = 0$: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd, so the integral is **0**.
+4. Answer **0.0**.
+
+**Trap:** Trying to compute the transform of $e^{-t^4}$ (it has no simple form); symmetry alone settles it.
+
+**Also remember:** $\dfrac{dX}{d\omega}\Big|_0 = -j\displaystyle\int t\,x(t)\,dt$ (the "first moment").
+', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X(\omega)$ be the Fourier transform of the signal $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$ The value of the derivative of $X(\omega)$ at...'), stem_md = 'Let $X(\omega)$ be the Fourier transform of the signal
+
+$$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$
+
+The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded off to 1 decimal place).
+', solution_md = '**Idea:** $x(t)$ is real and **even** → $X(\omega)$ is real and even → an even function has zero slope at $\omega = 0$.
+
+**Steps:**
+1. $e^{-t^4}$ is even and $\cos t$ is even, so $x(t)$ is even.
+2. $\dfrac{dX}{d\omega} = \displaystyle\int_{-\infty}^{\infty}(-jt)\,x(t)\,e^{-j\omega t}\,dt$.
+3. At $\omega = 0$: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd, so the integral is **0**.
+4. Answer **0.0**.
+
+**Trap:** Trying to compute the transform of $e^{-t^4}$ (it has no simple form); symmetry alone settles it.
+
+**Also remember:** $\dfrac{dX}{d\omega}\Big|_0 = -j\displaystyle\int t\,x(t)\,dt$ (the "first moment").
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-properties');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';
   IF qid IS NULL THEN

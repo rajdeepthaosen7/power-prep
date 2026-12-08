@@ -347,6 +347,19 @@
     - gate-2007-15
     - gate-2008-16
     - gate-2004-24
+  - code: crash-r2-m4
+    title: 'Round 2: Mock 4 (figure questions)'
+    description: All subjects mixed. Figure questions skipped earlier (Task #72), now written with the figure in words or as a scan.
+    questions:
+    - gate-2010-20
+    - gate-2007-8
+    - gate-2023-29
+    - gate-2022-11
+    - gate-2023-23
+    - gate-2014-s1-16
+    - gate-2009-18
+    - gate-2024-33
+    - gate-2025-29
 # Round 3 chapters: protection, circuit breakers, 3-phase transformers, induction motor + control, LTI convolution,
 # frequency response, instrument transformers, CRO + digital instruments, sequential circuits, diode rectifiers,
 # sinusoidal steady state, resonance, conductors-dielectrics-capacitance.

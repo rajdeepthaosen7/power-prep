@@ -155,3 +155,84 @@
     **Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
 
     **Also remember:** numerator $s^2 + \omega_0^2$ → notch.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2022-11
+  topic: sg4-filters
+  sources:
+  - code: GATE-2022
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer function of a real system, $H(s)$, is given as:
+
+    $$H(s) = \frac{As + B}{s^2 + Cs + D}$$
+
+    where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate as
+  options:
+  - label: A
+    md: low pass filter.
+  - label: B
+    md: high pass filter.
+    correct: true
+  - label: C
+    md: band pass filter.
+  - label: D
+    md: an integrator.
+  solution: |
+    **Idea:** Look at very high frequencies. The denominator has a higher power of $s$ than the numerator.
+
+    **Steps:**
+    1. As $\omega \to \infty$: $H(j\omega) \approx \dfrac{A}{j\omega} \to 0$. High frequencies are always **blocked**.
+    2. A high-pass filter must pass high frequencies, so it is **impossible**: answer **(B)**.
+    3. Others are possible: low-pass (small $A$: $H \approx \dfrac{B}{s^2 + Cs + D}$); band-pass (small $B$: $H \approx \dfrac{As}{s^2 + Cs + D}$); integrator (above the poles, $H \approx A/s$).
+
+    **Trap:** Thinking "an integrator" is impossible because the formula is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+
+    **Also remember:** numerator degree < denominator degree → $H(\infty) = 0$ (no high-pass, no band-stop).
+- key: gate-2024-33
+  topic: sg4-properties
+  sources:
+  - code: GATE-2024
+    q: '33'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $X(\omega)$ be the Fourier transform of the signal
+
+    $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$
+
+    The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded off to 1 decimal place).
+  nat:
+    min: 0
+    max: 0
+  options:
+  - label: A
+    md: '0.0'
+    correct: true
+  - label: B
+    md: '0.5'
+  - label: C
+    md: '1.0'
+  - label: D
+    md: −1.0
+  solution: |
+    **Idea:** $x(t)$ is real and **even** → $X(\omega)$ is real and even → an even function has zero slope at $\omega = 0$.
+
+    **Steps:**
+    1. $e^{-t^4}$ is even and $\cos t$ is even, so $x(t)$ is even.
+    2. $\dfrac{dX}{d\omega} = \displaystyle\int_{-\infty}^{\infty}(-jt)\,x(t)\,e^{-j\omega t}\,dt$.
+    3. At $\omega = 0$: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd, so the integral is **0**.
+    4. Answer **0.0**.
+
+    **Trap:** Trying to compute the transform of $e^{-t^4}$ (it has no simple form); symmetry alone settles it.
+
+    **Also remember:** $\dfrac{dX}{d\omega}\Big|_0 = -j\displaystyle\int t\,x(t)\,dt$ (the "first moment").

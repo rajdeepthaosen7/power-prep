@@ -45,6 +45,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
@@ -16302,6 +16303,73 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of parameters of the circuit shown in the figure are $R1 = 2\ \Omega$, $R2 = 2\ \Omega$, $R3 = 3\ \Omega$, $L = 10$ mH, $C = 100$ µF. In words:...', 'The value of parameters of the circuit shown in the figure are $R_1 = 2\ \Omega$, $R_2 = 2\ \Omega$, $R_3 = 3\ \Omega$, $L = 10$ mH, $C = 100$ µF.
+
+![Figure](fig:q-gate2023-29)
+
+In words: four branches are in parallel between a top node and a bottom node: (1) a switch K in series with $R_3$; (2) a 10 A DC current source pushing current up into the top node; (3) $R_1$ in series with $L$; (4) $R_2$ in series with $C$. $V_L$ is the voltage across $L$ (+ on the $R_1$ side).
+
+For time $t < 0$, the circuit is at steady state with the switch K in closed condition. If the switch is opened at $t = 0$, the value of the voltage across the inductor ($V_L$) at $t = 0^+$ in Volts is ______ (Round off to 1 decimal place).
+', '**Idea:** Before switching (DC steady state): L = short, C = open. At $0^+$ the inductor **current** and capacitor **voltage** keep their old values.
+
+**Steps:**
+1. $t < 0$: the 10 A splits between $R_1$ (2 Ω, L shorted) and $R_3$ (3 Ω); the $R_2$–C branch is open.
+2. $i_L = 10\times\dfrac{3}{2 + 3} = 6$ A.
+3. Node voltage $= 6\times2 = 12$ V, so $v_C = 12$ V.
+4. $t = 0^+$: K opens. The 10 A now splits only between the L branch (still 6 A) and the C branch: $10 - 6 = 4$ A.
+5. Node voltage $= v_C + 4\times R_2 = 12 + 8 = 20$ V.
+6. $V_L = 20 - 6\times R_1 = 20 - 12 = $ **8.0 V**.
+
+**Trap:** Taking $V_L = 0$ because "an inductor is a short in DC": that was only true before the switch moved.
+
+**Also remember:** at $0^+$: inductor = current source of $i_L(0^-)$; capacitor = voltage source of $v_C(0^-)$.
+', 'READY', 'NAT', 7.9, 8.1, 2, 'UNVERIFIED', 'gate-2023-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of parameters of the circuit shown in the figure are $R1 = 2\ \Omega$, $R2 = 2\ \Omega$, $R3 = 3\ \Omega$, $L = 10$ mH, $C = 100$ µF. In words:...'), stem_md = 'The value of parameters of the circuit shown in the figure are $R_1 = 2\ \Omega$, $R_2 = 2\ \Omega$, $R_3 = 3\ \Omega$, $L = 10$ mH, $C = 100$ µF.
+
+![Figure](fig:q-gate2023-29)
+
+In words: four branches are in parallel between a top node and a bottom node: (1) a switch K in series with $R_3$; (2) a 10 A DC current source pushing current up into the top node; (3) $R_1$ in series with $L$; (4) $R_2$ in series with $C$. $V_L$ is the voltage across $L$ (+ on the $R_1$ side).
+
+For time $t < 0$, the circuit is at steady state with the switch K in closed condition. If the switch is opened at $t = 0$, the value of the voltage across the inductor ($V_L$) at $t = 0^+$ in Volts is ______ (Round off to 1 decimal place).
+', solution_md = '**Idea:** Before switching (DC steady state): L = short, C = open. At $0^+$ the inductor **current** and capacitor **voltage** keep their old values.
+
+**Steps:**
+1. $t < 0$: the 10 A splits between $R_1$ (2 Ω, L shorted) and $R_3$ (3 Ω); the $R_2$–C branch is open.
+2. $i_L = 10\times\dfrac{3}{2 + 3} = 6$ A.
+3. Node voltage $= 6\times2 = 12$ V, so $v_C = 12$ V.
+4. $t = 0^+$: K opens. The 10 A now splits only between the L branch (still 6 A) and the C branch: $10 - 6 = 4$ A.
+5. Node voltage $= v_C + 4\times R_2 = 12 + 8 = 20$ V.
+6. $V_L = 20 - 6\times R_1 = 20 - 12 = $ **8.0 V**.
+
+**Trap:** Taking $V_L = 0$ because "an inductor is a short in DC": that was only true before the switch moved.
+
+**Also remember:** at $0^+$: inductor = current source of $i_L(0^-)$; capacitor = voltage source of $v_C(0^-)$.
+', status = 'READY', answer_type = 'NAT', nat_min = 7.9, nat_max = 8.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-29', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 182" width="460" height="182" class="scan"><image width="460" height="182" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-15';

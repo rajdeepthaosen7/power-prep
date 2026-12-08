@@ -284,3 +284,50 @@
     **Trap:** Adding the two parallel inductors as 2 H gives 2 s.
 
     **Also remember:** inductors combine like resistors.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2023-29
+  topic: ec5-initial-final
+  sources:
+  - code: GATE-2023
+    q: '29'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The value of parameters of the circuit shown in the figure are $R_1 = 2\ \Omega$, $R_2 = 2\ \Omega$, $R_3 = 3\ \Omega$, $L = 10$ mH, $C = 100$ µF.
+
+    ![Figure](fig:q-gate2023-29)
+
+    In words: four branches are in parallel between a top node and a bottom node: (1) a switch K in series with $R_3$; (2) a 10 A DC current source pushing current up into the top node; (3) $R_1$ in series with $L$; (4) $R_2$ in series with $C$. $V_L$ is the voltage across $L$ (+ on the $R_1$ side).
+
+    For time $t < 0$, the circuit is at steady state with the switch K in closed condition. If the switch is opened at $t = 0$, the value of the voltage across the inductor ($V_L$) at $t = 0^+$ in Volts is ______ (Round off to 1 decimal place).
+  nat:
+    min: 7.9
+    max: 8.1
+  options:
+  - label: A
+    md: '0.0'
+  - label: B
+    md: '4.0'
+  - label: C
+    md: '8.0'
+    correct: true
+  - label: D
+    md: '12.0'
+  solution: |
+    **Idea:** Before switching (DC steady state): L = short, C = open. At $0^+$ the inductor **current** and capacitor **voltage** keep their old values.
+
+    **Steps:**
+    1. $t < 0$: the 10 A splits between $R_1$ (2 Ω, L shorted) and $R_3$ (3 Ω); the $R_2$–C branch is open.
+    2. $i_L = 10\times\dfrac{3}{2 + 3} = 6$ A.
+    3. Node voltage $= 6\times2 = 12$ V, so $v_C = 12$ V.
+    4. $t = 0^+$: K opens. The 10 A now splits only between the L branch (still 6 A) and the C branch: $10 - 6 = 4$ A.
+    5. Node voltage $= v_C + 4\times R_2 = 12 + 8 = 20$ V.
+    6. $V_L = 20 - 6\times R_1 = 20 - 12 = $ **8.0 V**.
+
+    **Trap:** Taking $V_L = 0$ because "an inductor is a short in DC": that was only true before the switch moved.
+
+    **Also remember:** at $0^+$: inductor = current source of $i_L(0^-)$; capacitor = voltage source of $v_C(0^-)$.

@@ -25,6 +25,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2001', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
@@ -7540,6 +7541,124 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The system shown in the figure is In words: input $u1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$...', 'The system shown in the figure is
+
+In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+', '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
+
+**Steps:**
+1. Call $x$ = output of summer 2. Then $x = \dfrac{s - 1}{s + 2}\left(u_1 - \dfrac{x}{s - 1}\right) + u_2$.
+2. Loop gain: $\dfrac{s - 1}{s + 2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s + 2}$, so $1 + \text{loop gain} = \dfrac{s + 3}{s + 2}$.
+3. From $u_1$: the signal fed back is $\dfrac{1}{s - 1}x = \dfrac{1}{s + 3}u_1$: pole at −3, **stable**.
+4. From $u_2$: $x = \dfrac{s + 2}{s + 3}u_2$ and the fed-back signal is $\dfrac{s + 2}{(s - 1)(s + 3)}u_2$: pole at **+1**, unstable.
+5. So the system is stable for $u_1$ but unstable for $u_2$: **(D)**.
+
+**Trap:** Cancelling $(s - 1)$ between the two blocks and calling the system stable. A right-half-plane pole–zero cancellation never removes the instability; it only hides it from one input.
+
+**Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system shown in the figure is In words: input $u1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$...'), stem_md = 'The system shown in the figure is
+
+In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+', solution_md = '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
+
+**Steps:**
+1. Call $x$ = output of summer 2. Then $x = \dfrac{s - 1}{s + 2}\left(u_1 - \dfrac{x}{s - 1}\right) + u_2$.
+2. Loop gain: $\dfrac{s - 1}{s + 2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s + 2}$, so $1 + \text{loop gain} = \dfrac{s + 3}{s + 2}$.
+3. From $u_1$: the signal fed back is $\dfrac{1}{s - 1}x = \dfrac{1}{s + 3}u_1$: pole at −3, **stable**.
+4. From $u_2$: $x = \dfrac{s + 2}{s + 3}u_2$ and the fed-back signal is $\dfrac{s + 2}{(s - 1)(s + 3)}u_2$: pole at **+1**, unstable.
+5. So the system is stable for $u_1$ but unstable for $u_2$: **(D)**.
+
+**Trap:** Cancelling $(s - 1)$ between the two blocks and calling the system stable. A right-half-plane pole–zero cancellation never removes the instability; it only hides it from one input.
+
+**Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'conditionally stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stable for input $u_1$, but unstable for input $u_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The first two rows of Routh''s tabulation of a third order equation are as follows. $s^3$ row: 2, 2 $s^2$ row: 4, 4 This means there are', 'The first two rows of Routh''s tabulation of a third order equation are as follows.
+
+$s^3$ row: 2, 2
+
+$s^2$ row: 4, 4
+
+This means there are
+', '**Idea:** The first two rows give the four coefficients of the cubic directly.
+
+**Steps:**
+1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
+2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
+3. Roots: $s = -2$ (left half) and $s = \pm j$.
+4. Answer **(D)**.
+
+**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+
+**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first two rows of Routh''s tabulation of a third order equation are as follows. $s^3$ row: 2, 2 $s^2$ row: 4, 4 This means there are'), stem_md = 'The first two rows of Routh''s tabulation of a third order equation are as follows.
+
+$s^3$ row: 2, 2
+
+$s^2$ row: 4, 4
+
+This means there are
+', solution_md = '**Idea:** The first two rows give the four coefficients of the cubic directly.
+
+**Steps:**
+1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
+2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
+3. Roots: $s = -2$ (left half) and $s = \pm j$.
+4. Answer **(D)**.
+
+**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+
+**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'two roots at $s = \pm j$ and one root in right half s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'two roots at $s = \pm j2$ and one root in left half s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two roots at $s = \pm j2$ and one root in right half s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two roots at $s = \pm j$ and one root in left half s-plane', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-50';
   IF qid IS NULL THEN
@@ -7707,6 +7826,68 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-concept');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct4-rules';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A unity negative feedback system has the open-loop transfer function $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$ For $K \ge 0$, which of the following real...', 'A unity negative feedback system has the open-loop transfer function
+
+$$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
+
+For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
+', '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+
+**Steps:**
+1. Poles: −5, −7. Zeros: 0, −2.
+2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
+3. Point −4: to its right 0, −2 → 2 (even) → off.
+4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
+5. Point −10: all four → 4 (even) → off.
+6. Answer **(A)**: −1 and −6.
+
+**Trap:** Counting only poles; zeros count too.
+
+**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback system has the open-loop transfer function $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$ For $K \ge 0$, which of the following real...'), stem_md = 'A unity negative feedback system has the open-loop transfer function
+
+$$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
+
+For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
+', solution_md = '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+
+**Steps:**
+1. Poles: −5, −7. Zeros: 0, −2.
+2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
+3. Point −4: to its right 0, −2 → 2 (even) → off.
+4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
+5. Point −10: all four → 4 (even) → off.
+6. Answer **(A)**: −1 and −6.
+
+**Trap:** Counting only poles; zeros count too.
+
+**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−1 and −6 only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−4 and −10 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1, −4 and −6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-59';
