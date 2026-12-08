@@ -1,0 +1,262 @@
+# GATE EE 1994. Source: GATE-Electrical-Engineering-1994.pdf in the owner's dump (a scanned copy; read page by page, no key).
+# IIT did not publish an answer key for GATE 1994, so every answer here was solved by us (status REVIEWED).
+# Section A objective parts only: Q1 (one-mark MCQ) and one Q3 matching set (four options are ours).
+# Already in chapter files, so not here: 1.14.
+# Left out: 1.1, 1.11, 1.15, 1.20, 3.1 (the figure or the drawn options cannot be read safely in our scan); 1.8 (our copy
+#   prints 350 kV, which gives none of the options; the options fit 360 kV); 1.12, 1.13 (mathematics); 1.18 (8085: no
+#   topic yet); Q2 (true/false with a written reason: no single-answer form).
+paper: {source: GATE-1994, q_prefix: "", key_prefix: gate1994, title: "GATE EE 1994"}
+questions:
+  - n: "1.2"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec7-parallel-q
+    status: REVIEWED
+    stem: |
+      At resonance, a parallel circuit made of an iron-cored coil (resistance R in series with inductance L) and a
+      capacitor C behaves like
+    options:
+      - {label: A, md: 'an open-circuit'}
+      - {label: B, md: 'a short-circuit'}
+      - {label: C, md: 'a pure resistor of value R'}
+      - {label: D, md: 'a pure resistor of value much higher than R', correct: true}
+    solution: |
+      **Idea used:** at resonance the impedance of this tank circuit is purely resistive: the **dynamic resistance** $R_D = \dfrac{L}{CR}$.
+
+      1. For a good coil, $L/C \gg R^2$, so $R_D = \dfrac{L}{CR} \gg R$.
+      2. It is not an open circuit, because R is not zero.
+
+      **Answer: (D).**
+  - n: "1.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      If a two-port network is passive, then we have, with the usual notation, the following relationship
+    options:
+      - {label: A, md: '$h_{12} = h_{21}$'}
+      - {label: B, md: '$h_{12} = -h_{21}$', correct: true}
+      - {label: C, md: '$h_{11} = h_{22}$'}
+      - {label: D, md: '$h_{11}h_{22} - h_{12}h_{21} = 1$'}
+    solution: |
+      **Idea used:** a passive (linear, bilateral) network is reciprocal.
+
+      1. Reciprocity in each parameter set: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
+
+      **Trap:** (D) looks like the ABCD condition, but written with h-parameters it is wrong.
+
+      **Answer: (B).**
+  - n: "1.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ef2-conductors
+    status: REVIEWED
+    stem: |
+      When a charge is given to a conductor
+    options:
+      - {label: A, md: 'it distributes uniformly all over the surface'}
+      - {label: B, md: 'it distributes uniformly all over the volume'}
+      - {label: C, md: 'it distributes on the surface, inversely proportional to the radius of curvature', correct: true}
+      - {label: D, md: 'it stays where it was placed'}
+    solution: |
+      **Idea used:** in a conductor the charges move until the field inside is zero, so all the charge sits on the **surface**, and the whole conductor is at one potential.
+
+      1. Equal potential everywhere needs more charge where the surface is sharply curved (small radius): surface charge density $\propto 1/r$ (this is why sharp points discharge, as in lightning rods).
+      2. Uniform spread (A) happens only for a sphere.
+
+      **Answer: (C).**
+  - n: "1.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em1-force-energy
+    status: REVIEWED
+    stem: |
+      When a transformer winding suffers a short-circuit, the adjoining turns of the same winding experience
+    options:
+      - {label: A, md: 'an attractive force', correct: true}
+      - {label: B, md: 'a repulsive force'}
+      - {label: C, md: 'no force'}
+      - {label: D, md: 'none of the above'}
+    solution: |
+      **Idea used:** parallel conductors with currents in the **same** direction attract; opposite directions repel.
+
+      1. Adjoining turns of one winding carry the same current in the same direction, so they **attract** (the winding is squeezed axially).
+      2. The primary and secondary windings carry opposite currents, so they repel each other (radial force).
+
+      **Answer: (A).**
+  - n: "1.6"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-equivalent-torque
+    status: REVIEWED
+    stem: |
+      Skew is used in induction motors in order to reduce torque due to
+    options:
+      - {label: A, md: 'time harmonics'}
+      - {label: B, md: 'space harmonics'}
+      - {label: C, md: 'slot harmonics', correct: true}
+      - {label: D, md: 'reverse rotating fields'}
+    solution: |
+      **Idea used:** skewing the rotor bars by about one slot pitch averages out the field ripple caused by the slot openings.
+
+      1. This reduces the **slot harmonic** torques, which cause cogging (magnetic locking), crawling and noise.
+
+      **Answer: (C).**
+  - n: "1.7"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em4-parallel
+    status: REVIEWED
+    stem: |
+      Two transformers of identical voltages but of different capacities are operating in parallel. For satisfactory load
+      sharing
+    options:
+      - {label: A, md: 'impedances must be equal'}
+      - {label: B, md: 'per-unit impedances must be equal'}
+      - {label: C, md: 'per-unit impedances and X/R ratios must be equal', correct: true}
+      - {label: D, md: 'impedances and X/R ratios must be equal'}
+    solution: |
+      **Idea used:** load divides in inverse proportion to the impedances, as phasors.
+
+      1. Equal **per-unit** impedances (on own ratings) make each share its rated fraction.
+      2. Equal **X/R** ratios make the two currents in phase, so neither runs at a worse power factor and no capacity is wasted.
+
+      **Trap:** equal ohmic impedances (A, D) would make a small and a big transformer share load equally.
+
+      **Answer: (C).**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps17-hvdc
+    status: REVIEWED
+    stem: |
+      HVDC Transmission is preferred to EHV-AC because
+    options:
+      - {label: A, md: 'HVDC terminal equipment are inexpensive'}
+      - {label: B, md: 'VAR compensation is not required in HVDC systems'}
+      - {label: C, md: 'system stability can be improved', correct: true}
+      - {label: D, md: 'Harmonics problem is avoided'}
+    solution: |
+      **Idea used:** a dc link has no power-angle (stability) limit, and its fast control can damp ac system swings.
+
+      1. (A) is wrong: converter stations are very costly. (B) is wrong: converters draw a lot of VAR. (D) is wrong: converters make harmonics, so filters are needed.
+
+      **Answer: (C).**
+  - n: "1.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      The input R(s) passes through a gain block of 3 to a summing junction; the junction output goes through an integrator
+      $1/s$ to give C(s), and C(s) is fed back (unity, negative) to the summing junction. The matrix A of any state-space
+      equations for the transfer function C(s)/R(s) of this system is
+    options:
+      - {label: A, md: '$\begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} 0 & 1 \\ 0 & -1 \end{bmatrix}$'}
+      - {label: C, md: '[−1]', correct: true}
+      - {label: D, md: '[3]'}
+    solution: |
+      **Idea used:** one integrator means one state; take the integrator output as the state, $x = c$.
+
+      1. $\dot x = 3r - x$.
+      2. So $A = [-1]$ (and $B = [3]$). The system is first order, so A is 1 × 1 (rules out A, B).
+
+      **Answer: (C).**
+  - n: "1.16"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      The number of comparisons carried out in a 4-bit flash-type A/D converter is
+    options:
+      - {label: A, md: '16'}
+      - {label: B, md: '15', correct: true}
+      - {label: C, md: '4'}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** an n-bit flash ADC compares the input with every threshold at once, using $2^n - 1$ comparators.
+
+      1. $2^4 - 1 = 15$.
+
+      **Answer: (B).**
+  - n: "1.17"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      In a transistor circuit, the base is driven from +10 V through 47 kΩ, the collector goes to +20 V through 10 kΩ and
+      the emitter is grounded. The collector-to-ground voltage is measured as +20 V. Which of the following is the probable
+      cause of error?
+    options:
+      - {label: A, md: 'Collector-emitter terminals shorted'}
+      - {label: B, md: 'Emitter to ground connection open', correct: true}
+      - {label: C, md: '10 kΩ resistor open'}
+      - {label: D, md: 'collector-base terminals shorted'}
+    solution: |
+      **Idea used:** $V_C = 20 - I_C \times 10$ k. Reading the full 20 V means **no collector current**, with the 10 kΩ still connected.
+
+      1. Normally the base current $\approx 9.3/47$ k $\approx 0.2$ mA would make the transistor conduct (in fact saturate), so $V_C$ would be low.
+      2. (A) would give $V_C = 0$. (C) would leave the collector connected only through the transistor, so the meter would not read 20 V. (D) would pull the collector towards the base voltage.
+      3. An **open emitter** stops all transistor current, so no drop across 10 kΩ: $V_C = 20$ V.
+
+      **Answer: (B).**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe1-transistors
+    status: REVIEWED
+    stem: |
+      A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
+    options:
+      - {label: A, md: 'Thyristor'}
+      - {label: B, md: 'MOSFET', correct: true}
+      - {label: C, md: 'Triac'}
+      - {label: D, md: 'UJT'}
+    solution: |
+      **Idea used:** switching at tens of kHz needs a device that turns on and off very fast, by its gate.
+
+      1. A **MOSFET** switches in tens of nanoseconds and is gate-controlled both ways.
+      2. A thyristor or triac cannot be turned off by its gate and is far too slow; a UJT is a trigger device, not a power switch.
+
+      **Answer: (B).**
+  - n: "3.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef4-maxwell
+    status: REVIEWED
+    stem: |
+      Match the items.
+      Left: (a) Line charge, (b) Magnetic flux density, (c) Displacement current, (d) Power flow.
+      Right: (P) Maxwell, (Q) Poynting's vector, (R) Transmission line conductors, (S) Biot-Savart's law, (T) Gauss's law,
+      (U) Faraday's law.
+      (The paper asked for matched pairs; these four options are ours.)
+    options:
+      - {label: A, md: 'a-T, b-S, c-P, d-Q', correct: true}
+      - {label: B, md: 'a-R, b-S, c-P, d-Q'}
+      - {label: C, md: 'a-T, b-U, c-P, d-Q'}
+      - {label: D, md: 'a-T, b-S, c-U, d-R'}
+    solution: |
+      **Idea used:** link each quantity with the law or idea used to find it.
+
+      1. Field of a line charge: found with **Gauss's law** (a-T).
+      2. Magnetic flux density of a current: **Biot-Savart's law** (b-S).
+      3. Displacement current: added to Ampere's law by **Maxwell** (c-P).
+      4. Power flow per unit area: **Poynting's vector** (d-Q).
+
+      **Answer: (A).**
