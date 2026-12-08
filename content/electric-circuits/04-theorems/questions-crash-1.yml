@@ -491,3 +491,46 @@
     **Trap:** With one source there is nothing to superpose.
 
     **Also remember:** turn off voltage sources by shorting, current sources by opening; keep dependent sources.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2012-5
+  topic: ec4-dependent
+  sources:
+  - code: GATE-2012
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The impedance looking into nodes 1 and 2 in the given circuit is
+
+    ![Figure](fig:q-gate2012-5)
+
+    In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and a 9 kΩ resistor in series also connect node 2 to node 1; the current $i_b$ flows in this path from the 9 kΩ side into node 1 through the 1 kΩ. A dependent current source $99i_b$ is connected from node 2 to node 1 (it pushes current into node 1).
+  options:
+  - label: A
+    md: 50 Ω
+    correct: true
+  - label: B
+    md: 100 Ω
+  - label: C
+    md: 5 kΩ
+  - label: D
+    md: 10.1 kΩ
+  solution: |
+    **Idea:** With a dependent source, apply a test voltage $V$ and find the current $I$ it supplies; $Z = V/I$.
+
+    **Steps:**
+    1. Put $V$ at node 1 (node 2 = 0 V).
+    2. Current in the 10 kΩ path flows from node 1 back to node 2, so $i_b = -\dfrac{V}{10\text{ k}}$.
+    3. Current leaving node 1 through 100 Ω: $\dfrac{V}{100}$.
+    4. Current leaving node 1 through the 10 kΩ path: $\dfrac{V}{10\text{ k}}$.
+    5. The source pushes $99i_b = -\dfrac{99V}{10\text{ k}}$ into node 1, i.e. $+\dfrac{99V}{10\text{ k}}$ leaves.
+    6. Total: $I = \dfrac{V}{100} + \dfrac{100V}{10\text{ k}} = \dfrac{V}{100} + \dfrac{V}{100} = \dfrac{V}{50}$.
+    7. $Z = V/I = $ **50 Ω**.
+
+    **Trap:** Ignoring the source gives $100\parallel10\text{ k} \approx 99$ Ω (option B is the lazy answer).
+
+    **Also remember:** this is the BJT emitter-follower idea: the $(\beta + 1)$ current makes the 10 kΩ look like $10\text{ k}/100 = 100$ Ω, in parallel with 100 Ω = 50 Ω.

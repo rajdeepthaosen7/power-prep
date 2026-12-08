@@ -248,3 +248,39 @@
     **Trap:** Options A and B are only the electric or only the magnetic part.
 
     **Also remember:** a charge at rest feels no magnetic force.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2015-s1-22
+  topic: ef3-biot-savart
+  sources:
+  - code: GATE-2015
+    q: S1-Q22
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A steady current $I$ is flowing in the $-x$ direction through each of two infinitely long wires at $y = \pm\dfrac{L}{2}$ (both wires lie in the $z = 0$ plane, parallel to the x-axis). The permeability of the medium is $\mu_0$. The $\vec B$-field at $(0, L, 0)$ is
+  options:
+  - label: A
+    md: $-\dfrac{4\mu_0 I}{3\pi L}\hat z$
+    correct: true
+  - label: B
+    md: $+\dfrac{4\mu_0 I}{3\pi L}\hat z$
+  - label: C
+    md: '0'
+  - label: D
+    md: $-\dfrac{3\mu_0 I}{4\pi L}\hat z$
+  solution: |
+    **Idea:** Long wire: $B = \dfrac{\mu_0 I}{2\pi r}$, direction by the right-hand rule ($\hat{dl}\times\hat r$).
+
+    **Steps:**
+    1. Distances from the point $(0, L, 0)$: wire at $y = L/2$ is $L/2$ away; wire at $y = -L/2$ is $3L/2$ away.
+    2. Direction: current along $-\hat x$, point on the $+\hat y$ side of both wires: $(-\hat x)\times\hat y = -\hat z$ for both.
+    3. Magnitudes: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{L}$ and $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{3L}$.
+    4. Sum: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{8}{3L} = \dfrac{4\mu_0 I}{3\pi L}$, along $-\hat z$: **(A)**.
+
+    **Trap:** Same-direction currents: between the wires the fields cancel, but outside them they **add**; 0 is the field midway.
+
+    **Also remember:** $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.

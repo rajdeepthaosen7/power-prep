@@ -202,6 +202,19 @@
     - gate-2007-16
     - apdcl-2023-2
     - apgcl-2023-25
+  - code: crash-r1-m5
+    title: 'Round 1: Mock 5 (figure questions)'
+    description: All subjects mixed. Figure questions skipped earlier (Task #72), now written with the figure in words or as a scan.
+    questions:
+    - gate-2011-12
+    - gate-2012-5
+    - gate-2015-s1-22
+    - gate-2015-s2-24
+    - gate-2020-3
+    - gate2002-q1.7
+    - gate2000-q1.3
+    - gate2003-q4
+    - gate-2005-1
 
 # Round 2 chapters: PS symmetrical + unsymmetrical faults, single-phase transformer, Fourier series + transform,
 # Routh + root locus, bridges & potentiometers, combinational circuits, choppers + inverters, transients, time-varying fields.

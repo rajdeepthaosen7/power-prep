@@ -15856,6 +15856,71 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-superposition');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The impedance looking into nodes 1 and 2 in the given circuit is In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and a 9 kΩ...', 'The impedance looking into nodes 1 and 2 in the given circuit is
+
+![Figure](fig:q-gate2012-5)
+
+In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and a 9 kΩ resistor in series also connect node 2 to node 1; the current $i_b$ flows in this path from the 9 kΩ side into node 1 through the 1 kΩ. A dependent current source $99i_b$ is connected from node 2 to node 1 (it pushes current into node 1).
+', '**Idea:** With a dependent source, apply a test voltage $V$ and find the current $I$ it supplies; $Z = V/I$.
+
+**Steps:**
+1. Put $V$ at node 1 (node 2 = 0 V).
+2. Current in the 10 kΩ path flows from node 1 back to node 2, so $i_b = -\dfrac{V}{10\text{ k}}$.
+3. Current leaving node 1 through 100 Ω: $\dfrac{V}{100}$.
+4. Current leaving node 1 through the 10 kΩ path: $\dfrac{V}{10\text{ k}}$.
+5. The source pushes $99i_b = -\dfrac{99V}{10\text{ k}}$ into node 1, i.e. $+\dfrac{99V}{10\text{ k}}$ leaves.
+6. Total: $I = \dfrac{V}{100} + \dfrac{100V}{10\text{ k}} = \dfrac{V}{100} + \dfrac{V}{100} = \dfrac{V}{50}$.
+7. $Z = V/I = $ **50 Ω**.
+
+**Trap:** Ignoring the source gives $100\parallel10\text{ k} \approx 99$ Ω (option B is the lazy answer).
+
+**Also remember:** this is the BJT emitter-follower idea: the $(\beta + 1)$ current makes the 10 kΩ look like $10\text{ k}/100 = 100$ Ω, in parallel with 100 Ω = 50 Ω.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impedance looking into nodes 1 and 2 in the given circuit is In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and a 9 kΩ...'), stem_md = 'The impedance looking into nodes 1 and 2 in the given circuit is
+
+![Figure](fig:q-gate2012-5)
+
+In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and a 9 kΩ resistor in series also connect node 2 to node 1; the current $i_b$ flows in this path from the 9 kΩ side into node 1 through the 1 kΩ. A dependent current source $99i_b$ is connected from node 2 to node 1 (it pushes current into node 1).
+', solution_md = '**Idea:** With a dependent source, apply a test voltage $V$ and find the current $I$ it supplies; $Z = V/I$.
+
+**Steps:**
+1. Put $V$ at node 1 (node 2 = 0 V).
+2. Current in the 10 kΩ path flows from node 1 back to node 2, so $i_b = -\dfrac{V}{10\text{ k}}$.
+3. Current leaving node 1 through 100 Ω: $\dfrac{V}{100}$.
+4. Current leaving node 1 through the 10 kΩ path: $\dfrac{V}{10\text{ k}}$.
+5. The source pushes $99i_b = -\dfrac{99V}{10\text{ k}}$ into node 1, i.e. $+\dfrac{99V}{10\text{ k}}$ leaves.
+6. Total: $I = \dfrac{V}{100} + \dfrac{100V}{10\text{ k}} = \dfrac{V}{100} + \dfrac{V}{100} = \dfrac{V}{50}$.
+7. $Z = V/I = $ **50 Ω**.
+
+**Trap:** Ignoring the source gives $100\parallel10\text{ k} \approx 99$ Ω (option B is the lazy answer).
+
+**Also remember:** this is the BJT emitter-follower idea: the $(\beta + 1)$ current makes the 10 kΩ look like $10\text{ k}/100 = 100$ Ω, in parallel with 100 Ω = 50 Ω.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10.1 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2012-5', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 347 304" width="347" height="304" class="scan"><image width="347" height="304" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVsAAAEwBAMAAADr0s9HAAAAMFBMVEX////FxcW5ubmpqamfn5+QkJCCgoJvb29YWFhHR0c4ODguLi4kJCQYGBgKCgoAAAC3mFHAAAAOIUlEQVR42u2dW2wjZxXHf2M7tnO1hUBstbSxun1ou2rjCiEu1TaBBygP1YYHRItYxaW09KVri1awCLXeChYWVcgpAiEuUiJQH0DAul36UIkqQaq4VEKbdmkRCNUuoO4K1Hqy2U2cOPbhYca3JE7mG894xsjfS7y72cwv9n/OOd855zsDbq2oiGzFHf6hmmu4DD1afYrBGqzBGqzB6usVVPruUzet9NMvJ6c9BgiofRTLAz0OlrEiz/cV7vga/XSrBap9hZss9hdunnB/vbtf7KNbrZDgh/3kg+H1PgqHtmH9QqVvvESZYG32rvk+wR25RmSNsN4nliFUIfgrav1iyDSd0DKBYp/gziyjFQn1Ucw7N8t0vH9wv/PK0CUvrx9S+/abf735+UHcP1gAT/ZVvMsbz/bVuxuTZ/sL1z+8C2J/pdScja1r7Kj8SBe/6mpcMcy3eY3WW007cE0Ad+zx93F/erUA3L/iUTVP1D+iWAeRxnRcF4Poyj8k3eGW6hmumhjezPtqW27bHvfq3Q3QV2uAO8Ad4A5wB7gD3AHuAHeAO8Ad4A5wPcWNxvsJtxp5O6ny/Rlvd8I8IpJRaPPWe5MW6byOKqRSp6TqNS4REavNA4WLkvEal6GClC1qgZzuOS4Bi/qd2mC86j3uCZGEJS2sELChBodxs1JNWdQCdtTgKG5gSSrWXMXUBthRg5O44YJsWLULK2BHDQ7iHhK5aNlHgC01OId7p8jTln2E8Smoq8Ex3LRKXa2wYlq9jDe42pJUEqCmBRtqcAbXsjNr04INNTiCGxV5TeX7CysNH5jxALegVtOONi+iqgZHcBdkHTtaUFeDI7jWvVm7FtTV4JBlyEl11oYWlNXglN09IZbP1ky1eupY1Rs3cZ3IeSUtfBqAoJoanHPCYbF2w9W1YH5Z0D0KcYJLshm3rgWxowYnA0jN0g1XtwvmldTUoIy7bw+LhUxDwy7UvyqpQQn3K8CEfkCm4TmLdkHs2AYl3EorbvhHL5/ZM9Mwa81H1K+kpAYV3GgrbrQ6y+fKe9mHlDUf0XihogYF3OC5VtzCPJArqlrfpo8QO57COm5EpAV3bBtgpKrq25rxQuNKKmqwjhs6+1Qd987zZNeMCOX0jizDrOV4ofmqoYbQqUcBAg9/EyBwtjvthk3coKQoGTIoFNXispZ4QXbFDcGCyDKQM/xjRJzBnV4HMU7R5K6oOeGW2LF5pboajle+8EQVxmqPfVZmYbTqCG6wlCJoqiB7TSnL0Bo7trw01VA4DYUM6SJki90bMhP39vWmaLNXzX87JvKkWuwoO6PIoRpwfIVCCsauOYW7XrpKQwzZVaUsQ4sWWq9kqCGyafTOSdx4PZp3AlcqVeDCMgDniipZhrZ9ROvrBR0YLgMTVzUBwttw3BncZCkDx43/V0oZW8uy+j5Cdu4pIltAbB1JGL9YNuME7lXSqzC8CRDdMjfuT6vuKduvFJSMqd3sBoXTMCGwNOOMIRutALkMkF2sp0Us5R7bEuttVyroQCFPWDaYW4cl2RvFDq4mqQCBn8DY8+YkCouZXcl3upLMA7fLy6U/rzMi/7mwKWg1SDmBS644nGQYRuCoSqZh7lqHK40bfzgn5fFrcFKqH6gxtEVAdwR3fHNERBJMSrOWZ6UqMdrJMmTNY/7vIrYGBAhXiG4QLjqCG5KPiMgM0y24nLDgKFrVIDu10NqzHC0ztkZ03sWtpYVMQ6saZJcWHgKyy3w8ARNrxHTGvyqvulhKOTDIGd07ZjC1IEkopMjmIV1kaoXYJV50sVB1cKahRQ2ySwsLK4xUYXKdkKRIzzOdYSrhYhnwwExDXQ13gDTm8ZhaYKL2C/knRORPhU3IpTgJsaSrRdZHROIW1DD5ekL4UKXdLnBOKgAnpZapTyqYcrmEXdh/52WqYVRERFZ32oX3G1/ebSrgMjzuKm7woJqKqQZNRMREH+94zTK85SaudduwJFKXTbbTKJjQOzPHFl3EPXxgyqmhhkkx8gBtWtiZKvheqexiBtJSBt1Uw2hDuuPiTcLUWn3CVIPWkG52zQtcy9Ufk3KpLl2Z9wDXaqq/oYZJMzpS0oJTuNYLKXU1jMqauhYcwrWWZWhTgyYr6lpwBnfaYsNQmxqWkupacAZXROU8o6mG621owal3V+kEdtueYt6DqqVKH07bnkJRC05ZBoUup7Y9haIWnLO71nvIWtWgqIXduClsezVdWQ2qWtiNqyLC9lVPniqoQVULu3BVu4DsHWuuq0FVC7tw1URoF9dUg7IWduMSUOpgs4drqkFZC+x1f2QVGmtsnnE31KCshT1xydk6JKCCO3fNlhb2xD0sMu8y7qjY0sJeuApNS/YHHkjejhb2wM3ZU64i7tw1O1rYhavYcGcbd1TsaGEnrvUtV7fTL+RZOzdIO67Clqtb3DmRbs/8KG25usStby3t42aVtlxdj0KZ7wpXs+t8PZmLE/5bojwM/XLW8r7Eep/QmpOaqskuf0JPZzopnZT0wQiqPU9Kar7F3XFSMvjwGSA971tchgpSbgQMSyL/asH94C9f+JLPRlBVblyM/Ne84SbuevDk4Wawc+x3j33y+ou+MxCNlqVzeTi3WH93I7UkBEqnfSUGaKa7JAExvY5rbF2n132HyyGR1yBYA8aukZ6HH89TygOMiP/Gp12OFG/dIChANQgwcn9mKJ4H2HLkGL3DEwS2jixH9WoACGoAz7xEiDzANjM+nM+gJShWmYEjGjByzwwBzA864T/c8HZiI8nizwjmNeD7L3Vfh3cR9/Am50fg5Pv+/o9RgeEUNKeyL/vN8DYinZxUopukZWkdQpI0erdnfWbIWrIMAUY2SG9FasCF0wCRqr/s7o7en/GrpJcpzMMNbwJMrPnK7oa3ZzYi5kUfAm7chhVSD8C/t+Ogrdzjp1vtuk1+M1L/u/sykFkEeHkEarf8Hk78dFl1CG14H78S73oSREuWIX2FiMRJz0MpczPcAl+Hb6iJIdp5NkpWqvFutLsjyzAiL5TWjXg3vTolsgULIlfVcHPSKVcTFpFuZotM7cwy5KQ6Y+COVaZEtmFJGVdEJNlpvLedbFwDd3rX/z4SVx4wrra6GYVi8aTk/g0jNqaC20462c5Dd1yaSKdsQExENrtzE11nGth9Vr/TWzjc7Cm07dWOWmhbU1qTnd9Cke7T0QozmSzuVMud7ochW8XnHcavLdPgROZNdzci0xakkuwfXMURLN7jKjbWeI5LVK3RymtcmyVsj3C1hS5rKj3FDTppy1zBDbU/ne6vt0KfTNk8XOa8z2lxL8pxVbvOx5Bu4nYfoffyVgtvsjFCvwy0bcsy+H6Nd9XL0HPtpuUKfYQ73E1fiw1czVaY2rQM3XQN2cBdshVWtxgyF+xYZ9xoM+l0Xdye3XUh09ARNyZSb7zNJe1GZI/ItsO4nXropptZnJJtXI46XOMZ69Q81cDVnpCkd+OC2TdpvIcYOuYoPcHt1PjXuNXOnvUVbicD2TRkJV/hElzaK1GmnaqL2me4BPf3CD7D1XL758mVcUO4uIK/ndl6Lx4+/ljtTnM+6Hfx8RguB/3SGy/hz1vNUgOzX3AtnhLwiWVwrYHZlVvt0GbiL8N98+Cc2y7x3dvw8UNOd9bNTruB59attqQ0uN1zXIcrXu4bMkcrXj2wu05WvHrh1Q7ZP8XriRO2f4rXm/A8sORc0asr3NA8QOCUMZD57h8ku3yUjsu4YzrAgsgrwJiIMRHy3l/+PGUjhnQfd04HonLm8Rpw4fK9pUXg5CWCC4v2p7q4hnuz6MDkOpROE64lmL5qzmYekpndmYakt7jTRg4ml4e5IuMbxnxQY/J19sruYegJb3EPnT2nA4UUxNaIXYGQ1J91MbHtXmnRtnYndUDiMLbO8SIgiWFjSlO07aN3Nmnc1W4igA7VAIkiQOId43evMrPSnmXQwQ95Bg1ANOJFoBjXjI+m1tKZ60ppMWC7adDE1QE9bipJ3M4y2MUVs1laN97OWsB8z4t1D/EWT7rQ/x3qri/T6MuO6xWDPojpKHKZ2gOL+Ae3ZuLqCSCul/WZZWDIGOkXeHFm+z06+GNraRiyBIytM20atbllwDBr7lQVu7S7FzIQWyW2BqEaDG0BobcBKMhFt7aWtvMM+VlIFagMwdAWicrEq/DtR4kDCd4A/+QZJnVgokxAUgRlhvQqX4YHYQXyuNBb64AYhuQP57aA3NbXJENWZANKZgXK6d5aB3C5x0jWREryFmRFytCoTbuRaeh2r3aTART4WG8yDe5uLR3PNLi8E3Y60+B2Xc3hTIPrZUDN0UxDD6qWTmYaelETPibST7hDBz1my1e4Trpj93EdPUjkOq6zDcwu42q5rsft9BDXUuPfZ76V9AeupQ3QSZHthB9wrQyZJyTPfKL1sWee4VqbeDhehrGK97gWU3nTOgTEc9wFixMP03nzKSk92Anvs1KcsZQTqSwD6F5X3E8c4B60hWaYNlTzXrsHON9Cy414w4YPLMO+oU205VhzuJT3g93d72H0MZH6PwYvbPrDq2kLHU9BtjRzL1Rn/BLipDvhTjVwb6+lfBORHdzZr5Xm8T9upJ6bmij3LmFqf20um4/S+9Qf8VNDbKf1UbljBWD21RvBdi5Yen2iqiDN5yn5VwyNlaAvxGBjjCfud0fTLx2mA9wB7gB3gDvAHeAOcAe4/6+4mdFOgXeY53x3Xm3a3WlvTuN2nqU36sAsPcezOCKdMuix5iNklXE1d4usTq7VeOOZ1AD63f7G/fBlF3945xmm4+JKFx9dllMcnhDr7op0tlZpO3ea6w6oc0nnCIM1WIPl6/U/Y/9Qq1/P1twAAAAASUVORK5CYII="/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-dependent');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-2';
   IF qid IS NULL THEN

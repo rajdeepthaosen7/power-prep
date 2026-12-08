@@ -6566,6 +6566,117 @@ S. High output impedance
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For the circuit shown below (all resistors are R; both op-amps work from ±12 V supplies), the CORRECT transfer characteristic is In words: the input $vi$ is...', 'For the circuit shown below (all resistors are R; both op-amps work from ±12 V supplies), the CORRECT transfer characteristic is
+
+![Figure](fig:q-gate2011-12)
+
+In words: the input $v_i$ is applied between two terminals. The top terminal feeds the inverting input of op-amp 1 through R; the bottom terminal feeds its non-inverting input through R, with R from that input to ground; op-amp 1 has R from output to inverting input. Op-amp 1''s output goes to the inverting input of op-amp 2. Op-amp 2''s non-inverting input sits at the middle of two equal resistors R connected between ground and its own output $v_o$.
+', '**Idea:** Stage 1 is a difference amplifier (all R, gain 1). Stage 2 is an inverting Schmitt trigger: positive feedback through an R–R divider gives thresholds $\pm\frac12V_{sat} = \pm6$ V.
+
+**Steps:**
+1. Stage 1: output $= (\text{bottom terminal}) - (\text{top terminal}) = -v_i$.
+2. Stage 2: its + input is at $v_o/2$, so it switches when its − input crosses $\pm6$ V.
+3. Stage 2 is inverting: its output goes to +12 V when its − input is below −6 V, that is when $-v_i < -6$, i.e. $v_i > +6$ V.
+4. It goes to −12 V when $-v_i > +6$, i.e. $v_i < -6$ V.
+5. So $v_o$ jumps **up** at $v_i = +6$ V (rising) and **down** at $v_i = -6$ V (falling): a non-inverting loop, option **(D)**.
+
+**Trap:** (C) is the loop of the Schmitt trigger alone; the first stage inverts once more, so the loop direction flips.
+
+**Also remember:** positive feedback (to the + input) = hysteresis (Schmitt trigger); thresholds $= \pm V_{sat}\,\dfrac{R_1}{R_1 + R_2}$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown below (all resistors are R; both op-amps work from ±12 V supplies), the CORRECT transfer characteristic is In words: the input $vi$ is...'), stem_md = 'For the circuit shown below (all resistors are R; both op-amps work from ±12 V supplies), the CORRECT transfer characteristic is
+
+![Figure](fig:q-gate2011-12)
+
+In words: the input $v_i$ is applied between two terminals. The top terminal feeds the inverting input of op-amp 1 through R; the bottom terminal feeds its non-inverting input through R, with R from that input to ground; op-amp 1 has R from output to inverting input. Op-amp 1''s output goes to the inverting input of op-amp 2. Op-amp 2''s non-inverting input sits at the middle of two equal resistors R connected between ground and its own output $v_o$.
+', solution_md = '**Idea:** Stage 1 is a difference amplifier (all R, gain 1). Stage 2 is an inverting Schmitt trigger: positive feedback through an R–R divider gives thresholds $\pm\frac12V_{sat} = \pm6$ V.
+
+**Steps:**
+1. Stage 1: output $= (\text{bottom terminal}) - (\text{top terminal}) = -v_i$.
+2. Stage 2: its + input is at $v_o/2$, so it switches when its − input crosses $\pm6$ V.
+3. Stage 2 is inverting: its output goes to +12 V when its − input is below −6 V, that is when $-v_i < -6$, i.e. $v_i > +6$ V.
+4. It goes to −12 V when $-v_i > +6$, i.e. $v_i < -6$ V.
+5. So $v_o$ jumps **up** at $v_i = +6$ V (rising) and **down** at $v_i = -6$ V (falling): a non-inverting loop, option **(D)**.
+
+**Trap:** (C) is the loop of the Schmitt trigger alone; the first stage inverts once more, so the loop direction flips.
+
+**Also remember:** positive feedback (to the + input) = hysteresis (Schmitt trigger); thresholds $= \pm V_{sat}\,\dfrac{R_1}{R_1 + R_2}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A straight line with positive slope: $v_o$ goes from −12 V at $v_i = -6$ V to +12 V at $v_i = +6$ V (no hysteresis)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'A straight line with negative slope: $v_o$ goes from +12 V at $v_i = -6$ V to −12 V at $v_i = +6$ V (no hysteresis)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A hysteresis loop: as $v_i$ rises past +6 V, $v_o$ falls from +12 V to −12 V; as $v_i$ falls past −6 V, $v_o$ rises back to +12 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A hysteresis loop: as $v_i$ rises past +6 V, $v_o$ rises from −12 V to +12 V; as $v_i$ falls past −6 V, $v_o$ falls back to −12 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-12', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 294" width="460" height="294" class="scan"><image width="460" height="294" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-filters-oscillators';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Filter F1 is a low-pass filter with cut-off frequency $f1$; filter F2 is a high-pass filter with cut-off frequency $f2$. The same input $Vi$ goes to both....', 'Filter F1 is a low-pass filter with cut-off frequency $f_1$; filter F2 is a high-pass filter with cut-off frequency $f_2$. The same input $V_i$ goes to both. F1''s output goes through a resistor R to the inverting input of an op-amp, and F2''s output goes through a resistor R to its non-inverting input; a resistor R/2 is connected from the op-amp output $V_o$ to its inverting input. If $f_1 < f_2$, the resultant circuit exhibits the characteristic of a
+', '**Idea:** The op-amp just combines the two filter outputs. So the whole circuit passes whatever **either** filter passes.
+
+**Steps:**
+1. Below $f_1$: the low-pass F1 passes the signal → output present.
+2. Above $f_2$: the high-pass F2 passes the signal → output present.
+3. Between $f_1$ and $f_2$ (possible because $f_1 < f_2$): neither passes → output nearly zero.
+4. Pass–stop–pass = **band-stop** filter.
+
+**Trap:** Low-pass and high-pass **in cascade** (one after the other) with $f_{HP} < f_{LP}$ give a band-pass; here they are **in parallel** and combined, so the result is the opposite.
+
+**Also remember:** parallel LP + HP with $f_{LP} < f_{HP}$ → band-stop (notch); cascade HP + LP with $f_{HP} < f_{LP}$ → band-pass.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Filter F1 is a low-pass filter with cut-off frequency $f1$; filter F2 is a high-pass filter with cut-off frequency $f2$. The same input $Vi$ goes to both....'), stem_md = 'Filter F1 is a low-pass filter with cut-off frequency $f_1$; filter F2 is a high-pass filter with cut-off frequency $f_2$. The same input $V_i$ goes to both. F1''s output goes through a resistor R to the inverting input of an op-amp, and F2''s output goes through a resistor R to its non-inverting input; a resistor R/2 is connected from the op-amp output $V_o$ to its inverting input. If $f_1 < f_2$, the resultant circuit exhibits the characteristic of a
+', solution_md = '**Idea:** The op-amp just combines the two filter outputs. So the whole circuit passes whatever **either** filter passes.
+
+**Steps:**
+1. Below $f_1$: the low-pass F1 passes the signal → output present.
+2. Above $f_2$: the high-pass F2 passes the signal → output present.
+3. Between $f_1$ and $f_2$ (possible because $f_1 < f_2$): neither passes → output nearly zero.
+4. Pass–stop–pass = **band-stop** filter.
+
+**Trap:** Low-pass and high-pass **in cascade** (one after the other) with $f_{HP} < f_{LP}$ give a band-pass; here they are **in parallel** and combined, so the result is the opposite.
+
+**Also remember:** parallel LP + HP with $f_{LP} < f_{HP}$ → band-stop (notch); cascade HP + LP with $f_{HP} < f_{LP}$ → band-pass.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Band-pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Band-stop filter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'All pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'High-Q filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 60, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 2001-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq');

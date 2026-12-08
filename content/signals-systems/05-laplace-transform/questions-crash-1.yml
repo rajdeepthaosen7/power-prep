@@ -475,3 +475,40 @@
     **Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
 
     **Also remember:** $-1 = X(0)$ is not an initial value.
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2020-3
+  topic: sg5-definition
+  sources:
+  - code: GATE-2020
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is true about the two sided Laplace transform?
+  options:
+  - label: A
+    md: It exists for every signal that may or may not have a Fourier transform.
+  - label: B
+    md: It has no poles for any bounded signal that is non-zero only inside a finite time interval.
+    correct: true
+  - label: C
+    md: The number of finite poles and finite zeroes must be equal.
+  - label: D
+    md: If a signal can be expressed as a weighted sum of shifted one sided exponentials, then its Laplace Transform will have no poles.
+  solution: |
+    **Idea:** A bounded signal that lives only for a finite time is absolutely integrable for **every** $\sigma$, so its ROC is the whole s-plane, and a ROC can never contain a pole.
+
+    **Steps:**
+    1. (A) is false: $e^{t^2}$, or $e^{t}$ for all $t$ (two-sided), has no Laplace transform at all.
+    2. (B) is true: e.g. a pulse of width $T$ gives $\dfrac{1 - e^{-sT}}{s}$; at $s = 0$ it is finite ($= T$), so there is no pole.
+    3. (C) is false: $1/(s + 1)$ has one pole and no finite zero.
+    4. (D) is false: $e^{-at}u(t)$ alone gives $\dfrac{1}{s + a}$, a pole.
+    5. Answer **(B)**.
+
+    **Trap:** In $\dfrac{1 - e^{-sT}}{s}$ the $s$ in the denominator looks like a pole, but the numerator is also zero there: it cancels.
+
+    **Also remember:** finite-duration signal → ROC = entire s-plane; right-sided → ROC to the right of the rightmost pole; left-sided → to the left.

@@ -10235,6 +10235,58 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-definition';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statements is true about the two sided Laplace transform?', 'Which of the following statements is true about the two sided Laplace transform?
+', '**Idea:** A bounded signal that lives only for a finite time is absolutely integrable for **every** $\sigma$, so its ROC is the whole s-plane, and a ROC can never contain a pole.
+
+**Steps:**
+1. (A) is false: $e^{t^2}$, or $e^{t}$ for all $t$ (two-sided), has no Laplace transform at all.
+2. (B) is true: e.g. a pulse of width $T$ gives $\dfrac{1 - e^{-sT}}{s}$; at $s = 0$ it is finite ($= T$), so there is no pole.
+3. (C) is false: $1/(s + 1)$ has one pole and no finite zero.
+4. (D) is false: $e^{-at}u(t)$ alone gives $\dfrac{1}{s + a}$, a pole.
+5. Answer **(B)**.
+
+**Trap:** In $\dfrac{1 - e^{-sT}}{s}$ the $s$ in the denominator looks like a pole, but the numerator is also zero there: it cancels.
+
+**Also remember:** finite-duration signal → ROC = entire s-plane; right-sided → ROC to the right of the rightmost pole; left-sided → to the left.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is true about the two sided Laplace transform?'), stem_md = 'Which of the following statements is true about the two sided Laplace transform?
+', solution_md = '**Idea:** A bounded signal that lives only for a finite time is absolutely integrable for **every** $\sigma$, so its ROC is the whole s-plane, and a ROC can never contain a pole.
+
+**Steps:**
+1. (A) is false: $e^{t^2}$, or $e^{t}$ for all $t$ (two-sided), has no Laplace transform at all.
+2. (B) is true: e.g. a pulse of width $T$ gives $\dfrac{1 - e^{-sT}}{s}$; at $s = 0$ it is finite ($= T$), so there is no pole.
+3. (C) is false: $1/(s + 1)$ has one pole and no finite zero.
+4. (D) is false: $e^{-at}u(t)$ alone gives $\dfrac{1}{s + a}$, a pole.
+5. Answer **(B)**.
+
+**Trap:** In $\dfrac{1 - e^{-sT}}{s}$ the $s$ in the denominator looks like a pole, but the numerator is also zero there: it cancels.
+
+**Also remember:** finite-duration signal → ROC = entire s-plane; right-sided → ROC to the right of the rightmost pole; left-sided → to the left.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It exists for every signal that may or may not have a Fourier transform.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It has no poles for any bounded signal that is non-zero only inside a finite time interval.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The number of finite poles and finite zeroes must be equal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'If a signal can be expressed as a weighted sum of shifted one sided exponentials, then its Laplace Transform will have no poles.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-20';
   IF qid IS NULL THEN

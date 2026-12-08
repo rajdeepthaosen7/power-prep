@@ -10280,6 +10280,65 @@ time duration of conduction of each feedback diode in a cycle?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{5}{C}t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{5u(t)}{C}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q1.7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor-types' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q1.7: unknown topic em2-motor-types'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q1.7: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed characteristic of this motor will be...', 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
+characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
+
+Fig. 1.7 (speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point):
+Curve A: speed **rises** steeply as torque increases. Curve B: a straight line, speed **falls slightly** as torque
+increases. Curve C: speed **falls steeply** along a curve as torque increases. Curve D: a vertical line (torque fixed,
+speed falls to zero).
+', '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
+$N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
+
+1. Overloaded → large current → iron saturated → flux nearly constant.
+2. Then $T = k\phi I \propto I$ and $N = \dfrac{V - I(R_a + R_{se})}{k\phi}$.
+3. As torque (and current) rises, only the small $IR$ drop grows: speed falls **slightly and linearly**.
+4. That is curve **B**.
+
+**Trap:** Curve C is the series motor at light/normal load (unsaturated); the question says saturated.
+
+**Answer: (b) Curve B.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed characteristic of this motor will be...'), stem_md = 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
+characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
+
+Fig. 1.7 (speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point):
+Curve A: speed **rises** steeply as torque increases. Curve B: a straight line, speed **falls slightly** as torque
+increases. Curve C: speed **falls steeply** along a curve as torque increases. Curve D: a vertical line (torque fixed,
+speed falls to zero).
+', solution_md = '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
+$N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
+
+1. Overloaded → large current → iron saturated → flux nearly constant.
+2. Then $T = k\phi I \propto I$ and $N = \dfrac{V - I(R_a + R_{se})}{k\phi}$.
+3. As torque (and current) rises, only the small $IR$ drop grows: speed falls **slightly and linearly**.
+4. That is curve **B**.
+
+**Trap:** Curve C is the series motor at light/normal load (unsaturated); the question says saturated.
+
+**Answer: (b) Curve B.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Curve A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Curve B', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Curve C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Curve D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q1.11';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id

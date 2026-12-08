@@ -515,3 +515,79 @@
     **Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
 
     **Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
+# Task #72 (8 Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2011-12
+  topic: ad7-feedback
+  sources:
+  - code: GATE-2011
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the circuit shown below (all resistors are R; both op-amps work from ±12 V supplies), the CORRECT transfer characteristic is
+
+    ![Figure](fig:q-gate2011-12)
+
+    In words: the input $v_i$ is applied between two terminals. The top terminal feeds the inverting input of op-amp 1 through R; the bottom terminal feeds its non-inverting input through R, with R from that input to ground; op-amp 1 has R from output to inverting input. Op-amp 1's output goes to the inverting input of op-amp 2. Op-amp 2's non-inverting input sits at the middle of two equal resistors R connected between ground and its own output $v_o$.
+  options:
+  - label: A
+    md: 'A straight line with positive slope: $v_o$ goes from −12 V at $v_i = -6$ V to +12 V at $v_i = +6$ V (no hysteresis)'
+  - label: B
+    md: 'A straight line with negative slope: $v_o$ goes from +12 V at $v_i = -6$ V to −12 V at $v_i = +6$ V (no hysteresis)'
+  - label: C
+    md: 'A hysteresis loop: as $v_i$ rises past +6 V, $v_o$ falls from +12 V to −12 V; as $v_i$ falls past −6 V, $v_o$ rises back to +12 V'
+  - label: D
+    md: 'A hysteresis loop: as $v_i$ rises past +6 V, $v_o$ rises from −12 V to +12 V; as $v_i$ falls past −6 V, $v_o$ falls back to −12 V'
+    correct: true
+  solution: |
+    **Idea:** Stage 1 is a difference amplifier (all R, gain 1). Stage 2 is an inverting Schmitt trigger: positive feedback through an R–R divider gives thresholds $\pm\frac12V_{sat} = \pm6$ V.
+
+    **Steps:**
+    1. Stage 1: output $= (\text{bottom terminal}) - (\text{top terminal}) = -v_i$.
+    2. Stage 2: its + input is at $v_o/2$, so it switches when its − input crosses $\pm6$ V.
+    3. Stage 2 is inverting: its output goes to +12 V when its − input is below −6 V, that is when $-v_i < -6$, i.e. $v_i > +6$ V.
+    4. It goes to −12 V when $-v_i > +6$, i.e. $v_i < -6$ V.
+    5. So $v_o$ jumps **up** at $v_i = +6$ V (rising) and **down** at $v_i = -6$ V (falling): a non-inverting loop, option **(D)**.
+
+    **Trap:** (C) is the loop of the Schmitt trigger alone; the first stage inverts once more, so the loop direction flips.
+
+    **Also remember:** positive feedback (to the + input) = hysteresis (Schmitt trigger); thresholds $= \pm V_{sat}\,\dfrac{R_1}{R_1 + R_2}$.
+- key: gate-2015-s2-24
+  topic: ad7-filters-oscillators
+  sources:
+  - code: GATE-2015
+    q: S2-Q24
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Filter F1 is a low-pass filter with cut-off frequency $f_1$; filter F2 is a high-pass filter with cut-off frequency $f_2$. The same input $V_i$ goes to both. F1's output goes through a resistor R to the inverting input of an op-amp, and F2's output goes through a resistor R to its non-inverting input; a resistor R/2 is connected from the op-amp output $V_o$ to its inverting input. If $f_1 < f_2$, the resultant circuit exhibits the characteristic of a
+  options:
+  - label: A
+    md: Band-pass filter
+  - label: B
+    md: Band-stop filter
+    correct: true
+  - label: C
+    md: All pass filter
+  - label: D
+    md: High-Q filter
+  solution: |
+    **Idea:** The op-amp just combines the two filter outputs. So the whole circuit passes whatever **either** filter passes.
+
+    **Steps:**
+    1. Below $f_1$: the low-pass F1 passes the signal → output present.
+    2. Above $f_2$: the high-pass F2 passes the signal → output present.
+    3. Between $f_1$ and $f_2$ (possible because $f_1 < f_2$): neither passes → output nearly zero.
+    4. Pass–stop–pass = **band-stop** filter.
+
+    **Trap:** Low-pass and high-pass **in cascade** (one after the other) with $f_{HP} < f_{LP}$ give a band-pass; here they are **in parallel** and combined, so the result is the opposite.
+
+    **Also remember:** parallel LP + HP with $f_{LP} < f_{HP}$ → band-stop (notch); cascade HP + LP with $f_{HP} < f_{LP}$ → band-pass.
