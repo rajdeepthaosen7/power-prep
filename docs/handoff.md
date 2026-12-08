@@ -1,0 +1,42 @@
+# Session handoff (written 8 Dec 2026, 23:10 IST)
+
+Read this first in a new session, then `CLAUDE.md` and `content/crash/README.md`.
+
+## Done in the previous session
+- Old GATE EE papers 1992-2006 are all in `content/gate-papers/<year>.yml` (objective parts). Each file header lists what
+  was left out and why. Progress row: `docs/pyq-plan.md` ("3. GATE EE papers"). `DUMP.md` updated.
+- Official APSC 2023 answer keys applied (`content/official-keys/*.json`).
+- Preview merged into main in power-prep-web (site live).
+
+## Next tasks (in this order)
+1. **Task #72: skipped crash figure questions** (~60-70). Lists: `content/crash/README.md` ("Skipped in Round 1",
+   "Still skipped after the gap fill", "Skipped in Round 3", Round 4 note). For each: read the question and its figure
+   from the GATE PDF, describe the figure in words in the stem (or crop it as a scan SVG, see README), solve with
+   Idea / Steps / Trap / Also remember, and add it to the right `questions-crash-<round>.yml` and to `content/crash/rounds.yml`.
+   Skip again only if the answer is truly unclear, and say why in the README.
+2. **Old-paper 1-mark questions into revision mocks** (31 Dec - 2 Jan): reuse keys `gate<year>-q<n>` from `content/gate-papers/`.
+3. Later TODOs: Paper II current affairs (waiting for SPM magazines), APDCL GS PYQs, full 100-question Paper II mocks.
+
+## Workspace (may not exist in a new session)
+- Repo: `/home/claude/pp-repo` (main; a push deploys to AWS Lambda via GitHub Actions). Frontend: `/home/claude/power-prep-web`.
+- GATE 2007-2026 PDFs: `/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee/`. Old papers: `.../dump/`.
+- Helpers: `/home/claude/work/gate/gq.py PAPER/Q` (OCR text of a question, with page), `gcrop.py PAPER PAGE Q` (crop),
+  `/home/claude/work/crash/r*_lib.py` (question writers), `/home/claude/work/keys/tools/qedit.py`.
+- If these paths are missing, re-clone the repo and ask the owner to attach the GATE PDFs; do not guess content.
+
+## Check before every push
+1. Topic slugs exist in the subject's `chapters.yml`.
+2. `python3 content/tools/build_sql.py <subject>`, `build_papers.py`, `build_crash.py`.
+3. `node /tmp/kcheck.cjs <files>` (always with file arguments; recreate it if missing: KaTeX check of all `$...$`).
+4. `mvn -q package` and the local e2e run if the workspace has it; then commit (attribution lines in CLAUDE.md rules) and push;
+   confirm with `gh run list`.
+
+## Owner's standing rules (short)
+Simple English. All permissions allowed (commit, push, deploy). No fake data; full solutions with a calculator-free way;
+mark answers verified (official key) or unverified. Never upload personal files (application forms, tax receipts,
+anything in sources/99_personal_do_not_share). Secrets only via CloudShell, never GitHub; never read DATABASE_URL.
+Do not touch Drive folder 1WHcJbfbefutrx1d_lXVxEftltP-DE_nn.
+
+## Talking between sessions
+Each session writes what it did and what is next at the top of this file (newest first) and in the README progress file,
+then commits. The owner can paste a message from one session into another.
