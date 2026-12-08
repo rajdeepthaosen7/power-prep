@@ -7,6 +7,9 @@
     q: '33'
     marks: 1.5
     primary: true
+  - code: GATE-2001
+    q: '1.7'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

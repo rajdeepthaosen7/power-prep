@@ -7,6 +7,9 @@
     q: '98'
     marks: 1.5
     primary: true
+  - code: GATE-2001
+    q: '2.14'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -32,7 +35,7 @@
 
     **Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r')$ H/m.
 
-    **Official key:** APSC's provisional key gives (D) 12.4 mH. That is close to one conductor's share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C).
+    **Official key:** APSC's provisional key gives (D) 12.4 mH. That is close to one conductor's share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C). This is GATE 2001 Q2.14, word for word, and there too 23.8 mH is the answer that fits the options.
 - key: gate-2022-14
   topic: ps5-gmd
   sources:

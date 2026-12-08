@@ -1,0 +1,589 @@
+# GATE EE 2001. Source: EE-2001.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
+# IIT did not publish an answer key for GATE 2001, so every answer here was solved by us (status REVIEWED).
+# Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
+# Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.4, 1.6, 1.9, 1.13, 1.15, 1.16, 1.17, 1.20, 1.23, 2.1, 2.5,
+#   2.17, 2.18; and two that APSC copied word for word, now sources of the APSC questions: 1.7 (APGCL 2023 Q33),
+#   2.14 (APGCL 2023 Q98).
+# Left out: 1.8 (the magnetization curves cannot be told apart in our copy); 1.21 (MUX input 3 is not shown);
+#   2.4 (the options are garbled in our copy); 2.11 (with the given data no option fits); 2.12 (P1 and P3 come out
+#   equal, so the figure in our copy does not settle one answer); 2.20 (8085 program).
+paper: {source: GATE-2001, q_prefix: "", key_prefix: gate2001, title: "GATE EE 2001"}
+questions:
+  - n: "1.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      A passive 2-port network is in a steady state. Compared to its input, the steady state output can never offer
+    options:
+      - {label: A, md: 'higher voltage'}
+      - {label: B, md: 'lower impedance'}
+      - {label: C, md: 'greater power', correct: true}
+      - {label: D, md: 'better regulation'}
+    solution: |
+      **Idea used:** a passive network has no energy source inside it.
+
+      1. It can step voltage up (a transformer or a resonant circuit can), and it can change impedance.
+      2. But it cannot **create** energy: output power ≤ input power.
+
+      **Answer: (C) greater power.**
+  - n: "1.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps13-generator
+    status: REVIEWED
+    stem: |
+      $X_d$, $X_d'$ and $X_d''$ are the steady state d-axis synchronous reactance, transient d-axis reactance and
+      sub-transient d-axis reactance of a synchronous machine respectively. Which of the following statements is true?
+    options:
+      - {label: A, md: '$X_d > X_d'' > X_d''''$', correct: true}
+      - {label: B, md: '$X_d'''' > X_d'' > X_d$'}
+      - {label: C, md: '$X_d'' > X_d'''' > X_d$'}
+      - {label: D, md: '$X_d > X_d'''' > X_d''$'}
+    solution: |
+      **Idea used:** just after a fault, the damper and field windings oppose the change of flux, so the flux is pushed into leakage paths and the reactance is small; it grows as these currents die away.
+
+      1. Sub-transient (first few cycles, dampers active): smallest, $X_d''$.
+      2. Transient (field still opposing): $X_d'$.
+      3. Steady state: largest, $X_d$.
+      4. So $X_d > X_d' > X_d''$ (typical values 1.0, 0.3, 0.2 p.u.).
+
+      **Answer: (A).**
+  - n: "1.11"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec11-balanced
+    status: REVIEWED
+    stem: |
+      A 50 Hz balanced three-phase, Y-connected supply is connected to a balanced three phase Y-connected load. If the
+      instantaneous phase-a supply voltage is $V\cos(\omega t)$ and the phase-a load current is $I\cos(\omega t - \phi)$,
+      the instantaneous three-phase power is
+    options:
+      - {label: A, md: 'a constant with a magnitude of $VI\cos\phi$'}
+      - {label: B, md: 'a constant with a magnitude of $\tfrac32 VI\cos\phi$', correct: true}
+      - {label: C, md: 'time-varying with an average value of $\tfrac32 VI\cos\phi$ and a frequency of 100 Hz'}
+      - {label: D, md: 'time-varying with an average value of $VI\cos\phi$ and a frequency of 50 Hz'}
+    solution: |
+      **Idea used:** balanced 3-phase power is constant; here V and I are **peak** values.
+
+      1. One phase: $VI\cos\omega t\cos(\omega t - \phi) = \tfrac12 VI[\cos\phi + \cos(2\omega t - \phi)]$.
+      2. The three $2\omega$ terms cancel, and the constant parts add: $3 \times \tfrac12 VI\cos\phi = \tfrac32 VI\cos\phi$.
+
+      **Check:** with rms values this is the usual $3V_{rms}I_{rms}\cos\phi$, since $V_{rms}I_{rms} = VI/2$.
+
+      **Answer: (B).**
+  - n: "1.12"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-equipment
+    status: REVIEWED
+    stem: |
+      In the protection of transformers, harmonic restraint is used to guard against
+    options:
+      - {label: A, md: 'magnetizing inrush current', correct: true}
+      - {label: B, md: 'unbalanced operation'}
+      - {label: C, md: 'lightning'}
+      - {label: D, md: 'switching over-voltages'}
+    solution: |
+      **Idea used:** inrush current flows in one winding only, so a differential relay sees it as a fault.
+
+      1. Inrush current is rich in the **2nd harmonic** (fault current is not).
+      2. The relay uses the 2nd harmonic to hold itself back (restraint), so it does not trip on inrush.
+
+      **Answer: (A) magnetizing inrush current.**
+  - n: "1.14"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    status: REVIEWED
+    stem: |
+      The polar plot of a type-1, 3-pole, open-loop system (all open-loop poles in the left half plane or at the origin)
+      comes in from infinity at the bottom as $\omega \to 0$, crosses the negative real axis at −1.42, and ends at the origin
+      as $\omega \to \infty$. The closed loop system is
+    options:
+      - {label: A, md: 'always stable'}
+      - {label: B, md: 'marginally stable'}
+      - {label: C, md: 'unstable with one pole on the right half s-plane'}
+      - {label: D, md: 'unstable with two poles on the right half s-plane', correct: true}
+    solution: |
+      **Idea used:** Nyquist criterion $Z = P + N$ (N = clockwise encirclements of −1).
+
+      1. The plot crosses the negative real axis at −1.42, to the **left** of −1.
+      2. The full Nyquist contour then encircles −1 twice clockwise: $N = 2$.
+      3. $P = 0$ (no open-loop poles in the right half), so $Z = 2$: **two** closed-loop poles in the right half.
+
+      **Check:** gain margin $= 1/1.42 < 1$, so the gain is already too high: unstable.
+
+      **Answer: (D).**
+  - n: "1.18"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      In a single-stage common-emitter transistor amplifier with voltage-divider bias, the emitter resistor is bypassed by
+      a capacitor $C_E$. If $C_E$ is removed, the ac small-signal midband voltage gain of the amplifier
+    options:
+      - {label: A, md: 'increases'}
+      - {label: B, md: 'decreases', correct: true}
+      - {label: C, md: 'is unaffected'}
+      - {label: D, md: 'drops to zero'}
+    solution: |
+      **Idea used:** an unbypassed $R_E$ gives negative (series-series) feedback.
+
+      1. With $C_E$: gain $\approx -R_C/r_e$ (large).
+      2. Without $C_E$: gain $\approx -\dfrac{R_C}{r_e + R_E} \approx -R_C/R_E$ (much smaller, but more stable).
+
+      **Answer: (B) decreases.**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      Among the following four, the slowest ADC (analog-to-digital converter) is
+    options:
+      - {label: A, md: 'parallel comparator (i.e., flash) type'}
+      - {label: B, md: 'successive approximation type'}
+      - {label: C, md: 'integrating type', correct: true}
+      - {label: D, md: 'counting type'}
+    solution: |
+      **Idea used:** speed order of ADCs.
+
+      1. Flash: one step (fastest). Successive approximation: $n$ steps.
+      2. Counting type: up to $2^n$ clock steps.
+      3. Integrating (dual-slope): integrates for a fixed time and then de-integrates, often over a whole mains cycle (20 ms) to reject hum: the **slowest**, used in digital voltmeters.
+
+      **Answer: (C) integrating type.**
+  - n: "1.22"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-basics
+    status: REVIEWED
+    stem: |
+      An op-amp has an open-loop gain of $10^5$ and an open-loop upper cutoff frequency of 10 Hz. If this op-amp is
+      connected as an amplifier with a closed-loop gain of 100, then the new upper cutoff frequency is
+    options:
+      - {label: A, md: '10 Hz'}
+      - {label: B, md: '100 Hz'}
+      - {label: C, md: '10 kHz', correct: true}
+      - {label: D, md: '100 kHz'}
+    solution: |
+      **Idea used:** gain × bandwidth is constant.
+
+      1. GBW $= 10^5 \times 10 = 10^6$ Hz.
+      2. New bandwidth $= 10^6/100 = $ **10 kHz**.
+
+      **Answer: (C) 10 kHz.**
+  - n: "1.24"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe3-converters
+    status: REVIEWED
+    stem: |
+      AC-to-DC circulating current dual converters are operated with the following relationship between their triggering
+      angles ($\alpha_1$ and $\alpha_2$):
+    options:
+      - {label: A, md: '$\alpha_1 + \alpha_2 = 180°$', correct: true}
+      - {label: B, md: '$\alpha_1 + \alpha_2 = 360°$'}
+      - {label: C, md: '$\alpha_1 - \alpha_2 = 180°$'}
+      - {label: D, md: '$\alpha_1 + \alpha_2 = 90°$'}
+    solution: |
+      **Idea used:** the two converters are back to back, so their average dc voltages must be equal and opposite.
+
+      1. $V_m\cos\alpha_1 = -V_m\cos\alpha_2$, so $\cos\alpha_2 = \cos(180° - \alpha_1)$.
+      2. $\alpha_1 + \alpha_2 = 180°$ (one converter rectifies, the other inverts).
+
+      **Answer: (A).**
+  - n: "1.25"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe7-dc-drives
+    status: REVIEWED
+    stem: |
+      In an armature controlled separately excited dc motor drive with closed-loop speed control, an inner current loop is
+      useful because it
+    options:
+      - {label: A, md: 'limits the speed of the motor to a safe value'}
+      - {label: B, md: 'helps in improving the drive energy efficiency'}
+      - {label: C, md: 'limits the peak current of the motor to the permissible value', correct: true}
+      - {label: D, md: 'reduces the steady state speed error'}
+    solution: |
+      **Idea used:** the speed controller's output is the current (torque) reference, and the inner loop makes the actual current follow it.
+
+      1. Clamping that reference keeps the armature current within its safe limit during starting, braking or sudden load changes.
+      2. It also gives faster response, but its main purpose is **current limiting**.
+
+      **Answer: (C).**
+  - n: "2.2"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec3-graph
+    status: REVIEWED
+    stem: |
+      A connected network of N > 2 nodes has at most one branch directly connecting any pair of nodes. The graph of the
+      network
+    options:
+      - {label: A, md: 'must have at least N branches for one or more closed paths to exist', correct: true}
+      - {label: B, md: 'can have an unlimited number of branches'}
+      - {label: C, md: 'can only have at most N branches'}
+      - {label: D, md: 'can have a minimum number of branches not decided by N'}
+    solution: |
+      **Idea used:** a connected graph of N nodes with no loop is a tree, with exactly $N - 1$ branches.
+
+      1. Adding any one more branch (N in total) closes a loop.
+      2. So a closed path needs **at least N** branches.
+      3. (B) is wrong: with one branch per pair, the most is $N(N - 1)/2$. (C) is wrong for the same reason. (D) is wrong: the minimum is $N - 1$.
+
+      **Answer: (A).**
+  - n: "2.3"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec2-star-delta
+    status: REVIEWED
+    stem: |
+      In a star network, resistors $R_A$, $R_B$, $R_C$ go from a common point to terminals A, B, C. The resistance between
+      terminals A and B with C open is 6 Ω, between B and C with A open is 11 Ω, and between C and A with B open is 9 Ω.
+      Then
+    options:
+      - {label: A, md: '$R_A = 4$ Ω, $R_B = 2$ Ω, $R_C = 5$ Ω'}
+      - {label: B, md: '$R_A = 2$ Ω, $R_B = 4$ Ω, $R_C = 7$ Ω', correct: true}
+      - {label: C, md: '$R_A = 3$ Ω, $R_B = 3$ Ω, $R_C = 4$ Ω'}
+      - {label: D, md: '$R_A = 5$ Ω, $R_B = 1$ Ω, $R_C = 10$ Ω'}
+    solution: |
+      **Idea used:** with one terminal open, the other two arms are in series.
+
+      1. $R_A + R_B = 6$, $R_B + R_C = 11$, $R_C + R_A = 9$.
+      2. Add all three: $2(R_A + R_B + R_C) = 26$, so the sum is 13.
+      3. $R_C = 13 - 6 = 7$, $R_A = 13 - 11 = 2$, $R_B = 13 - 9 = 4$.
+
+      **Without a calculator:** just test the options: only (B) gives 6, 11 and 9.
+
+      **Answer: (B).**
+  - n: "2.6"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: pe7-dynamics
+    status: REVIEWED
+    stem: |
+      An electric motor with 'constant output power' will have a torque speed characteristic in the form of a
+    options:
+      - {label: A, md: 'straight line through the origin'}
+      - {label: B, md: 'straight line parallel to the speed axis'}
+      - {label: C, md: 'circle about the origin'}
+      - {label: D, md: 'rectangular hyperbola', correct: true}
+    solution: |
+      **Idea used:** $P = T\omega$.
+
+      1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
+
+      **Also remember:** a dc series motor and field-weakening control give nearly this shape.
+
+      **Answer: (D).**
+  - n: "2.7"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps8-per-unit
+    status: REVIEWED
+    stem: |
+      A 3-phase transformer has a rating of 20 MVA, 220 kV (star) – 33 kV (delta) with leakage reactance of 12%. The
+      transformer reactance (in ohms) referred to each phase of the L.V. delta-connected side is
+    options:
+      - {label: A, md: '23.5'}
+      - {label: B, md: '19.6', correct: true}
+      - {label: C, md: '18.5'}
+      - {label: D, md: '8.7'}
+    solution: |
+      **Idea used:** each delta phase winding has the full line voltage (33 kV) across it and carries one third of the MVA.
+
+      1. Base impedance per delta phase $= \dfrac{33^2}{20/3} = \dfrac{1089 \times 3}{20} = 163.35$ Ω.
+      2. $X = 0.12 \times 163.35 = $ **19.6 Ω**.
+
+      **Trap:** $0.12 \times 33^2/20 = 6.53$ Ω is the equivalent star value (one third of the delta value).
+
+      **Answer: (B) 19.6.**
+  - n: "2.8"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps8-per-unit
+    status: REVIEWED
+    stem: |
+      A 75 MVA, 10 kV synchronous generator has $X_d = 0.4$ p.u. The $X_d$ value (in p.u.) on a base of 100 MVA, 11 kV is
+    options:
+      - {label: A, md: '0.578'}
+      - {label: B, md: '0.279'}
+      - {label: C, md: '0.412'}
+      - {label: D, md: '0.44', correct: true}
+    solution: |
+      **Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+
+      1. $0.4 \times \dfrac{100}{75} \times \left(\dfrac{10}{11}\right)^2 = 0.4 \times 1.333 \times 0.826 = $ **0.44**.
+
+      **Trap:** flipping the voltage ratio gives 0.645; forgetting it gives 0.533.
+
+      **Answer: (D) 0.44.**
+  - n: "2.9"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      A star-connected 440 V, 50 Hz alternator has a per phase synchronous reactance of 10 Ω (resistance neglected). It
+      supplies a balanced capacitive load current of 20 A. It is desired to have zero voltage regulation. The load power
+      factor should be
+    options:
+      - {label: A, md: '0.82'}
+      - {label: B, md: '0.47'}
+      - {label: C, md: '0.39'}
+      - {label: D, md: '0.92', correct: true}
+    solution: |
+      **Idea used:** zero regulation means $|E| = |V|$; with a leading current at angle θ, $E = V + jX_sI$.
+
+      1. $V = 440/\sqrt3 = 254$ V; $X_sI = 10 \times 20 = 200$ V.
+      2. $E = (V - 200\sin\theta) + j200\cos\theta$.
+      3. $|E|^2 = V^2$ gives $V^2 - 400V\sin\theta + 200^2 = V^2$, so $\sin\theta = \dfrac{200}{2V} = \dfrac{100}{254} = 0.394$.
+      4. pf $= \cos\theta = \sqrt{1 - 0.155} = $ **0.92** leading.
+
+      **Answer: (D) 0.92.**
+  - n: "2.10"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec6-power
+    status: REVIEWED
+    stem: |
+      A 240 V single-phase ac source is connected to a load with an impedance of $10\angle60°$ Ω. A capacitor is connected
+      in parallel with the load. If the capacitor supplies 1250 VAR, the real power supplied by the source is
+    options:
+      - {label: A, md: '3600 W'}
+      - {label: B, md: '2880 W', correct: true}
+      - {label: C, md: '2400 W'}
+      - {label: D, md: '1200 W'}
+    solution: |
+      **Idea used:** an ideal capacitor takes no real power, so the source's real power is just the load's.
+
+      1. $I = 240/10 = 24$ A.
+      2. $P = VI\cos60° = 240 \times 24 \times 0.5 = $ **2880 W**.
+
+      **Trap:** the 1250 VAR is a distractor; it changes only the reactive power.
+
+      **Answer: (B) 2880 W.**
+  - n: "2.13"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps11-lfc
+    status: REVIEWED
+    stem: |
+      A power system has two synchronous generators. The governor-turbine characteristics of the generators are
+      $P_1 = 50(50 - f)$ and $P_2 = 100(51 - f)$, where $f$ is the system frequency in Hz and $P_1$, $P_2$ are the power
+      outputs (in MW) of turbines 1 and 2. Assuming the generators and transmission network to be lossless, the system
+      frequency for a total load of 400 MW is
+    options:
+      - {label: A, md: '47.5 Hz'}
+      - {label: B, md: '48.0 Hz', correct: true}
+      - {label: C, md: '48.5 Hz'}
+      - {label: D, md: '49.0 Hz'}
+    solution: |
+      **Idea used:** both units run at the same frequency, and together they supply the load.
+
+      1. $50(50 - f) + 100(51 - f) = 400$.
+      2. $2500 + 5100 - 150f = 400$, so $150f = 7200$ and $f = $ **48 Hz**.
+
+      **Check:** $P_1 = 100$ MW, $P_2 = 300$ MW, total 400 MW.
+
+      **Answer: (B) 48.0 Hz.**
+  - n: "2.15"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct1-transfer-function
+    status: REVIEWED
+    stem: |
+      Given the relationship between the input $u(t)$ and the output $y(t)$ to be
+      $y(t) = \displaystyle\int_0^t (2 + t - \tau)\,e^{-3(t - \tau)}\,u(\tau)\,d\tau$, the transfer function $Y(s)/U(s)$ is
+    options:
+      - {label: A, md: '$\dfrac{2e^{-2s}}{s + 3}$'}
+      - {label: B, md: '$\dfrac{s + 2}{(s + 3)^2}$'}
+      - {label: C, md: '$\dfrac{2s + 5}{s + 3}$'}
+      - {label: D, md: '$\dfrac{2s + 7}{(s + 3)^2}$', correct: true}
+    solution: |
+      **Idea used:** the integral is a convolution $y = h * u$ with impulse response $h(t) = (2 + t)e^{-3t}$.
+
+      1. $H(s) = \dfrac{2}{s + 3} + \dfrac{1}{(s + 3)^2}$.
+      2. Common denominator: $\dfrac{2(s + 3) + 1}{(s + 3)^2} = \dfrac{2s + 7}{(s + 3)^2}$.
+
+      **Answer: (D).**
+  - n: "2.16"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    status: REVIEWED
+    stem: |
+      The asymptotic log-magnitude plot of a minimum phase system with real poles and one zero has these features: slope
+      −40 dB/dec at low frequency, with the line at 54 dB when $\omega = 0.1$ rad/s; the slope changes to −60 dB/dec at
+      2 rad/s, back to −40 dB/dec at 5 rad/s, and to −60 dB/dec at 25 rad/s. Its transfer function is
+    options:
+      - {label: A, md: '$\dfrac{20(s + 5)}{s(s + 2)(s + 25)}$'}
+      - {label: B, md: '$\dfrac{10(s + 5)}{(s + 2)^2(s + 25)}$'}
+      - {label: C, md: '$\dfrac{20(s + 5)}{s^2(s + 2)(s + 25)}$'}
+      - {label: D, md: '$\dfrac{50(s + 5)}{s^2(s + 2)(s + 25)}$', correct: true}
+    solution: |
+      **Idea used:** −40 dB/dec from the start means $1/s^2$; the corners give poles at 2 and 25 and a zero at 5. That leaves (C) or (D); the gain decides.
+
+      1. At low frequency $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10s^2}$.
+      2. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$.
+      3. 54 dB is a ratio of $10^{54/20} = 501$, so $10K \approx 500$ and $K = 50$.
+
+      **Answer: (D).**
+  - n: "2.19"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    status: REVIEWED
+    stem: |
+      In an op-amp astable oscillator, a resistor R goes from the output to the inverting input, a capacitor C goes from
+      the inverting input to ground, and two equal resistors R form a divider from the output to the non-inverting input to
+      ground. With $\tau = RC$, the time period of oscillation is
+    options:
+      - {label: A, md: '$\tau\ln3$'}
+      - {label: B, md: '$2\tau\ln3$', correct: true}
+      - {label: C, md: '$\tau\ln2$'}
+      - {label: D, md: '$2\tau\ln2$'}
+    solution: |
+      **Idea used:** for this square-wave generator $T = 2\tau\ln\dfrac{1 + \beta}{1 - \beta}$, with $\beta$ the feedback fraction of the divider.
+
+      1. Equal resistors: $\beta = 1/2$.
+      2. $\dfrac{1 + 0.5}{1 - 0.5} = 3$, so $T = 2\tau\ln3$.
+
+      **Why:** the capacitor charges from $-\beta V_{sat}$ to $+\beta V_{sat}$ towards $+V_{sat}$ in each half cycle, which takes $\tau\ln3$.
+
+      **Answer: (B) $2\tau\ln3$.**
+  - n: "2.21"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      A sample-and-hold (S/H) circuit, having a holding capacitor of 0.1 nF, is used at the input of an ADC. The conversion
+      time of the ADC is 1 μs, and during this time, the capacitor should not lose more than 0.5% of the charge put across
+      it during the sampling time. The maximum value of the input signal to the S/H circuit is 5 V. The leakage current of
+      the S/H circuit should be less than
+    options:
+      - {label: A, md: '2.5 mA'}
+      - {label: B, md: '0.25 mA'}
+      - {label: C, md: '25.0 μA'}
+      - {label: D, md: '2.5 μA', correct: true}
+    solution: |
+      **Idea used:** charge lost $= I \times t$.
+
+      1. Charge held $= CV = 0.1\times10^{-9} \times 5 = 5\times10^{-10}$ C.
+      2. Allowed loss $= 0.5\% \times 5\times10^{-10} = 2.5\times10^{-12}$ C.
+      3. $I = 2.5\times10^{-12}/10^{-6} = 2.5\times10^{-6}$ A $= $ **2.5 μA**.
+
+      **Answer: (D) 2.5 μA.**
+  - n: "2.22"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad7-basics
+    status: REVIEWED
+    stem: |
+      An op-amp, having a slew rate of 62.8 V/μs, is connected in a voltage follower configuration. If the maximum amplitude
+      of the input sinusoid is 10 V, then the minimum frequency at which slew-rate-limited distortion would set in at the
+      output is
+    options:
+      - {label: A, md: '1.0 MHz', correct: true}
+      - {label: B, md: '6.28 MHz'}
+      - {label: C, md: '10.0 MHz'}
+      - {label: D, md: '62.8 MHz'}
+    solution: |
+      **Idea used:** the fastest rate of change of $V_m\sin2\pi ft$ is $2\pi fV_m$; distortion starts when this reaches the slew rate.
+
+      1. $f = \dfrac{SR}{2\pi V_m} = \dfrac{62.8\times10^6}{6.28 \times 10} = $ **1 MHz**.
+
+      **Answer: (A) 1.0 MHz.**
+  - n: "2.23"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      An n-channel JFET, having a pinch-off voltage ($V_P$) of −5 V, shows a transconductance ($g_m$) of 1 mA/V when the
+      applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductance (in mA/V) is
+    options:
+      - {label: A, md: '1.5'}
+      - {label: B, md: '2.0'}
+      - {label: C, md: '2.5', correct: true}
+      - {label: D, md: '3.0'}
+    solution: |
+      **Idea used:** $g_m = g_{m0}\left(1 - \dfrac{V_{GS}}{V_P}\right)$; the maximum $g_{m0}$ is at $V_{GS} = 0$.
+
+      1. $1 - \dfrac{-3}{-5} = 1 - 0.6 = 0.4$.
+      2. $g_{m0} = 1/0.4 = $ **2.5 mA/V**.
+
+      **Answer: (C) 2.5.**
+  - n: "2.24"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe3-half-wave
+    status: REVIEWED
+    stem: |
+      A half-wave thyristor converter supplies a purely inductive load from $V_m\sin\omega t$. If the triggering angle of the
+      thyristor is 120°, the extinction angle will be
+    options:
+      - {label: A, md: '240°', correct: true}
+      - {label: B, md: '180°'}
+      - {label: C, md: '200°'}
+      - {label: D, md: '120°'}
+    solution: |
+      **Idea used:** with a pure inductor, $i = \dfrac{1}{\omega L}\displaystyle\int_\alpha^{\omega t} V_m\sin\theta\,d\theta$; it falls back to zero when the volt-seconds sum to zero.
+
+      1. $i \propto \cos\alpha - \cos\omega t$, which is zero again when $\cos\omega t = \cos\alpha$.
+      2. The next such angle after α is $360° - \alpha = 360° - 120° = $ **240°** (current symmetric about 180°).
+
+      **Answer: (A) 240°.**
+  - n: "2.25"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe5-single-phase
+    status: REVIEWED
+    stem: |
+      A single-phase full-bridge voltage source inverter with power transistors T1–T4 and feedback diodes D1–D4 feeds a
+      purely inductive load. It is operated in square-wave mode at 50 Hz. If the average load current is zero, what is the
+      time duration of conduction of each feedback diode in a cycle?
+    options:
+      - {label: A, md: '5 ms', correct: true}
+      - {label: B, md: '10 ms'}
+      - {label: C, md: '20 ms'}
+      - {label: D, md: '2.5 ms'}
+    solution: |
+      **Idea used:** with a square-wave voltage across a pure inductor, the current is a triangle that lags the voltage by 90°.
+
+      1. In each half cycle (10 ms), for the first quarter of the period the current is still flowing the "old" way, opposite to the new voltage; it flows back to the source through the diodes.
+      2. So each diode pair conducts for $T/4 = 20/4 = $ **5 ms** per cycle, and each transistor pair for the next 5 ms.
+
+      **Answer: (A) 5 ms.**
