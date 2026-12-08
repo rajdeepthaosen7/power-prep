@@ -2,7 +2,7 @@
 import sys,subprocess,re,csv,io
 from PIL import Image
 paper,page,n,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-src=f"/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee/{paper}.pdf"
+src=f"{__import__('os').environ.get('GATE_PDF_DIR') or '/home/claude/pp-repo/sources-public/gate-ee'}/{paper}.pdf"
 def img(p):
     b=f"/tmp/oc_{paper}_{p}"
     subprocess.run(["pdftoppm","-r","200","-f",str(p),"-l",str(p),"-png","-singlefile",src,b]); return Image.open(b+".png")

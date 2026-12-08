@@ -1,6 +1,6 @@
 import sys, re, subprocess, os
 from PIL import Image
-SRC = "/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee"
+SRC = (__import__("os").environ.get("GATE_PDF_DIR") or "/home/claude/pp-repo/sources-public/gate-ee")
 # usage: gcrop.py PAPER PAGE QNUM [out]
 def words(pdf, page):
     x = subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-bbox", pdf, "-"], capture_output=True, text=True).stdout

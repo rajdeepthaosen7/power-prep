@@ -1,5 +1,9 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 8 Dec 2026, 23:30 IST: UNBLOCKED
+- Owner chose to keep the public GATE PDFs in the repo: `sources-public/gate-ee/` and `sources-public/gate-ee-old/`.
+- Helper scripts and the GATE question text (OCR) are in `tools/work/` (setup in its README). Task #72 can start now.
+
 ## Update 8 Dec 2026, 23:15 IST (scheduled run): Task #72 NOT started
 - This new session had no GATE PDFs (`/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee/` missing) and no helper
   scripts (`/home/claude/work/` missing: gq.py, gcrop.py, r*_lib.py, qedit.py). No `sources/` or `dump/` in the repo either.
@@ -25,10 +29,11 @@ Read this first in a new session, then `CLAUDE.md` and `content/crash/README.md`
 
 ## Workspace (may not exist in a new session)
 - Repo: `/home/claude/pp-repo` (main; a push deploys to AWS Lambda via GitHub Actions). Frontend: `/home/claude/power-prep-web`.
-- GATE 2007-2026 PDFs: `/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee/`. Old papers: `.../dump/`.
-- Helpers: `/home/claude/work/gate/gq.py PAPER/Q` (OCR text of a question, with page), `gcrop.py PAPER PAGE Q` (crop),
-  `/home/claude/work/crash/r*_lib.py` (question writers), `/home/claude/work/keys/tools/qedit.py`.
-- If these paths are missing, re-clone the repo and ask the owner to attach the GATE PDFs; do not guess content.
+- GATE PDFs are **in the repo** (owner's choice, 8 Dec 2026): `sources-public/gate-ee/` (2007-2026) and
+  `sources-public/gate-ee-old/` (1992-2006). Public question papers only; personal files never go here.
+- Helpers are in the repo, `tools/work/` (see its README for setup): `tools/work/gate/gq.py PAPER/Q` (OCR text of a question, with page), `gcrop.py PAPER PAGE Q` (crop),
+  `tools/work/crash/r*_lib.py` (question writers), `tools/work/keys/qedit.py`, `tools/work/kcheck.cjs`.
+- Nothing else should be missing now. If something is, ask the owner; do not guess content.
 
 ## Check before every push
 1. Topic slugs exist in the subject's `chapters.yml`.

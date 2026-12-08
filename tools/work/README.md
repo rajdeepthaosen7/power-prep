@@ -7,4 +7,4 @@ Scripts the content sessions use. They were written for the old workspace paths;
 - `/home/claude/work/keys/tools/qedit.py` -> `tools/work/keys/qedit.py` (edit block-style question YAML).
 - `kcheck.cjs` -> copy to `/tmp/kcheck.cjs` (KaTeX check; always pass file arguments). Needs `npm i katex` nearby.
 - `pgup.sh` starts the local Postgres for the e2e check.
-The GATE PDFs themselves (`sources/04_gate_ee/GATE_EE_<year>.pdf`) are not in this repo; see docs/handoff.md.
+The GATE PDFs are in `sources-public/gate-ee/` (2007-2026) and `sources-public/gate-ee-old/` (1992-2006).
