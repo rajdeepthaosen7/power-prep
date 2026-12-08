@@ -1,0 +1,273 @@
+# GATE EE 1992. Source: GATE-Electrical-Engineering-1992.pdf in the owner's dump (an examrace.com scan with a heavy watermark,
+# no answer key). Only Q1 (one-mark MCQ, Part A) is here; the rest of the 1992 paper in our copy is descriptive, and the
+# file also carries pages of the 1993 and 1994 papers (used for those years).
+# IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
+# The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
+# Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the
+#   watermark); 1.11 (8085: no topic yet); 1.12 (dc stray field on a moving iron meter: books differ); 1.16 (two options,
+#   the integral and the point form of Gauss's law, are both correct); 1.21 (options B and C state the same condition).
+paper: {source: GATE-1992, q_prefix: "", key_prefix: gate1992, title: "GATE EE 1992"}
+questions:
+  - n: "1.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec5-first-order
+    status: REVIEWED
+    stem: |
+      A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both
+      connected across the output (in parallel with each other). The time constant of the network after the switch is
+      closed is
+    options:
+      - {label: A, md: '2RC'}
+      - {label: B, md: '3RC'}
+      - {label: C, md: '$\dfrac{RC}{2}$'}
+      - {label: D, md: '$\dfrac{2RC}{3}$', correct: true}
+    solution: |
+      **Idea used:** $\tau = R_{th}C$, where $R_{th}$ is the resistance seen by the capacitor with the source replaced by a short.
+
+      1. Seen from C: R (to the shorted source) in parallel with 2R.
+      2. $R_{th} = \dfrac{R \times 2R}{3R} = \dfrac{2R}{3}$, so $\tau = \dfrac{2RC}{3}$.
+
+      **Answer: (D).**
+  - n: "1.8"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      In a Common Emitter amplifier, the unbypassed emitter resistance provides
+    options:
+      - {label: A, md: 'Voltage-shunt feedback'}
+      - {label: B, md: 'Current-series feedback', correct: true}
+      - {label: C, md: 'Negative-voltage feedback'}
+      - {label: D, md: 'Positive-current feedback'}
+    solution: |
+      **Idea used:** the voltage across $R_E$ is proportional to the output (emitter ≈ collector) **current**, and it is in **series** with the input loop.
+
+      1. So $R_E$ samples current and mixes in series: current-series (negative) feedback.
+
+      **Answer: (B).**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-basics
+    status: REVIEWED
+    stem: |
+      An ideal OPAMP is used to make an inverting amplifier. The two input terminals of the OPAMP are at the same potential
+      because
+    options:
+      - {label: A, md: 'the two input terminals are directly shorted internally'}
+      - {label: B, md: 'the input impedance of the OPAMP is infinity'}
+      - {label: C, md: 'the open loop gain of the OPAMP is infinity', correct: true}
+      - {label: D, md: 'CMRR is infinity'}
+    solution: |
+      **Idea used:** $v_d = \dfrac{v_o}{A}$.
+
+      1. The output is finite, and A → ∞, so $v_d \to 0$: the inputs sit at the same potential (virtual short).
+      2. Infinite input impedance (B) is why no current flows into the inputs, a different rule.
+
+      **Answer: (C).**
+  - n: "1.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      In an RC-coupled Common Emitter amplifier, which of the following is true?
+    options:
+      - {label: A, md: 'Coupling capacitance affects the $f_H$ response and bypass capacitance affects the $f_L$ response'}
+      - {label: B, md: 'Both coupling and bypass capacitances affect the $f_L$ response only', correct: true}
+      - {label: C, md: 'Both coupling and bypass capacitances affect the $f_H$ response only'}
+      - {label: D, md: 'Coupling capacitance affects the $f_L$ response and the bypass capacitance affects the $f_H$ response'}
+    solution: |
+      **Idea used:** large external capacitors are short circuits at mid and high frequencies; they matter only when their reactance becomes large, i.e. at **low** frequencies.
+
+      1. Coupling and bypass capacitors set the lower cut-off $f_L$.
+      2. The upper cut-off $f_H$ is set by the small internal (junction) and stray capacitances.
+
+      **Answer: (B).**
+  - n: "1.14"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      The number of comparators needed in a parallel conversion type 8-bit A to D converter is
+    options:
+      - {label: A, md: '8'}
+      - {label: B, md: '16'}
+      - {label: C, md: '255', correct: true}
+      - {label: D, md: '256'}
+    solution: |
+      **Idea used:** an n-bit flash (parallel) ADC needs $2^n - 1$ comparators.
+
+      1. $2^8 - 1 = 255$.
+
+      **Answer: (C).**
+  - n: "1.15"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me2-potentiometer
+    status: REVIEWED
+    stem: |
+      In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply
+      and the unknown voltage, and the average of the two readings is taken. This is with a view to eliminate the effects of
+    options:
+      - {label: A, md: 'ripples in the d.c. supply'}
+      - {label: B, md: 'stray magnetic fields'}
+      - {label: C, md: 'stray thermal emf''s', correct: true}
+      - {label: D, md: 'erroneous standardisation'}
+    solution: |
+      **Idea used:** thermal emfs at junctions of different metals do not change sign when the supply is reversed.
+
+      1. So in one reading they add and in the reversed reading they subtract; the average cancels them.
+
+      **Answer: (C).**
+  - n: "1.17"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em3-principle
+    status: REVIEWED
+    stem: |
+      Two transformers of the same type, using the same grade of iron and conductor materials, are designed to work at the
+      same flux and current densities; but the linear dimensions of one are two times those of the other in all respects.
+      The ratio of kVA of the two transformers closely equals
+    options:
+      - {label: A, md: '16', correct: true}
+      - {label: B, md: '8'}
+      - {label: C, md: '4'}
+      - {label: D, md: '2'}
+    solution: |
+      **Idea used:** kVA ∝ (voltage per turn × ampere-turns) ∝ (core area × B) × (window area × J).
+
+      1. Core area and conductor (window) area each scale as $l^2$.
+      2. So kVA ∝ $l^2 \times l^2 = l^4 = 2^4 = 16$.
+
+      **Answer: (A).**
+  - n: "1.18"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em9-power-angle
+    status: REVIEWED
+    stem: |
+      The torque angle of a synchronous machine operating from a constant voltage bus, is usually defined as the space angle
+      between
+    options:
+      - {label: A, md: 'Rotor mmf wave and stator mmf wave'}
+      - {label: B, md: 'Rotor mmf wave and resultant flux density wave', correct: true}
+      - {label: C, md: 'Stator mmf wave and resultant flux density wave'}
+      - {label: D, md: 'Stator mmf wave and resultant mmf wave'}
+    solution: |
+      **Idea used:** on a constant voltage bus the resultant air-gap flux is fixed by the bus voltage.
+
+      1. The torque angle (load angle δ) is then the angle between the **rotor (field) mmf** and this **resultant flux** wave: $T \propto \phi_R F_f\sin\delta$.
+
+      **Answer: (B).**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      Neglecting all losses, the developed torque (T) of a d.c. separately excited motor, operating under constant terminal
+      voltage, is related to its output power (P) as under
+    options:
+      - {label: A, md: '$T \propto \sqrt P$'}
+      - {label: B, md: '$T \propto P$', correct: true}
+      - {label: C, md: '$T^2 \propto P^3$'}
+      - {label: D, md: 'T independent of P'}
+    solution: |
+      **Idea used:** $P = T\omega$; with no losses (no armature drop) and constant V and flux, the speed is constant.
+
+      1. ω constant, so $T \propto P$.
+
+      **Answer: (B).**
+  - n: "1.20"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em1-force-energy
+    status: REVIEWED
+    stem: |
+      The developed electromagnetic force and/or torque in electro-mechanical energy conversion systems act in a direction
+      that tends
+    options:
+      - {label: A, md: 'to increase the stored energy at constant mmf'}
+      - {label: B, md: 'to decrease the stored energy at constant flux', correct: true}
+      - {label: C, md: 'to decrease the co-energy at constant mmf'}
+      - {label: D, md: 'to decrease the stored energy at constant mmf'}
+    solution: |
+      **Idea used:** $F = -\left.\dfrac{\partial W_f}{\partial x}\right|_{\lambda} = +\left.\dfrac{\partial W'_f}{\partial x}\right|_{i}$.
+
+      1. At constant flux, force acts to **decrease the stored energy**.
+      2. At constant mmf (current), it acts to **increase the co-energy** (C and D state the opposite).
+      3. (A) looks close, but the constant-mmf statement is about co-energy, not stored energy.
+
+      **Answer: (B).**
+  - n: "1.22"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps5-inductance
+    status: REVIEWED
+    stem: |
+      The inductance of a power transmission line increases with
+    options:
+      - {label: A, md: 'decrease in line length'}
+      - {label: B, md: 'increase in diameter of conductor'}
+      - {label: C, md: 'increase in spacing between the phase conductors', correct: true}
+      - {label: D, md: 'increase in load current carried by the conductors'}
+    solution: |
+      **Idea used:** $L = 0.2\ln\dfrac{D}{r'}$ mH/km per phase.
+
+      1. Larger spacing D raises L; a larger radius lowers it; L does not depend on current; a shorter line has less total L.
+
+      **Answer: (C).**
+  - n: "1.23"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps4-design
+    status: REVIEWED
+    stem: |
+      The selection of size of conductors for a distributor in a distribution system is governed by
+    options:
+      - {label: A, md: 'corona loss'}
+      - {label: B, md: 'temperature rise'}
+      - {label: C, md: 'radio interference'}
+      - {label: D, md: 'voltage drop', correct: true}
+    solution: |
+      **Idea used:** consumers on a distributor need voltage within limits (about ±6%).
+
+      1. A distributor is tapped all along its length, so its size is set by the **voltage drop**.
+      2. (A feeder, which has no tappings, is sized by current capacity, i.e. temperature rise.)
+
+      **Answer: (D).**
+  - n: "1.24"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-equipment
+    status: REVIEWED
+    stem: |
+      A Buchholz relay is used for
+    options:
+      - {label: A, md: 'protection of a transformer against all internal faults', correct: true}
+      - {label: B, md: 'protection of a transformer against external faults'}
+      - {label: C, md: 'protection of a transformer against both internal and external faults'}
+      - {label: D, md: 'protection of induction motors'}
+    solution: |
+      **Idea used:** the Buchholz relay works on the gas made when oil breaks down inside the tank.
+
+      1. Only faults **inside** the transformer (winding faults, core faults, oil loss) make gas, so it cannot see external faults.
+
+      **Answer: (A).**

@@ -2,6 +2,8 @@
 # (the rest of the paper is not in our copy). Read page by page.
 # IIT did not publish an answer key for GATE 1993, so every answer here was solved by us (status REVIEWED). The copy has a
 # publisher's answer list; where we differ (6.14, 6.16, 6.25), the solution says why.
+# Already in a chapter file, so not here: 6.6 (it was labelled GATE 1992 there; examside.com and our copy both put it in 1993,
+#   so the label was corrected).
 # Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21,
 #   6.24 (two options are true or can be argued); 6.9 (8085: no topic yet); 6.12 (the correct value, 2.4 mΩ, is not among
 #   the printed options).
@@ -114,25 +116,6 @@ questions:
       2. $Y = CX + DU = [C(sI - A)^{-1}B + D]U$.
 
       **Answer: (A).**
-  - n: "6.6"
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: ct1-signal-flow-graphs
-    status: REVIEWED
-    stem: |
-      Signal flow graph is used to obtain the
-    options:
-      - {label: A, md: 'stability of a system'}
-      - {label: B, md: 'transfer function of a system', correct: true}
-      - {label: C, md: 'controllability of a system'}
-      - {label: D, md: 'observability of a system'}
-    solution: |
-      **Idea used:** Mason's gain formula works on a signal flow graph.
-
-      1. It gives the overall **transfer function** directly from the forward paths and loops.
-
-      **Answer: (B).**
   - n: "6.8"
     marks: 2
     type: MCQ

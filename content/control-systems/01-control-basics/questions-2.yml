@@ -258,7 +258,7 @@
 
 - key: gate-1992-6-6
   topic: ct1-signal-flow-graphs
-  sources: [{code: GATE-1992, q: "6.6", marks: 1}]
+  sources: [{code: GATE-1993, q: "6.6", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1

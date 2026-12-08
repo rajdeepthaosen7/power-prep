@@ -1,10 +1,13 @@
 # GATE EE 1994. Source: GATE-Electrical-Engineering-1994.pdf in the owner's dump (a scanned copy; read page by page, no key).
 # IIT did not publish an answer key for GATE 1994, so every answer here was solved by us (status REVIEWED).
-# Section A objective parts only: Q1 (one-mark MCQ) and one Q3 matching set (four options are ours).
+# Section A objective parts only: Q1 (one-mark MCQ), one Q3 matching set and Q4 fill in the blanks. Q3/Q4 had no options:
+#   the four options are ours (number answers are NAT). The copy has a publisher's answer list for Q1 only; where we
+#   differ (1.3, 1.4), the solution says why.
 # Already in chapter files, so not here: 1.14.
 # Left out: 1.1, 1.11, 1.15, 1.20, 3.1 (the figure or the drawn options cannot be read safely in our scan); 1.8 (our copy
 #   prints 350 kV, which gives none of the options; the options fit 360 kV); 1.12, 1.13 (mathematics); 1.18 (8085: no
-#   topic yet); Q2 (true/false with a written reason: no single-answer form).
+#   topic yet); Q2 (true/false with a written reason: no single-answer form); 3.3, 3.4, 3.5 (matching with drawings or more
+#   than one fitting item); 4.9, 4.11 (mathematics); 4.15 (where the grounded resistor connects is unclear); 4.16 (8085).
 paper: {source: GATE-1994, q_prefix: "", key_prefix: gate1994, title: "GATE EE 1994"}
 questions:
   - n: "1.2"
@@ -46,7 +49,7 @@ questions:
 
       1. Reciprocity in each parameter set: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
 
-      **Trap:** (D) looks like the ABCD condition, but written with h-parameters it is wrong.
+      **Trap:** (D) looks like the ABCD condition, but written with h-parameters it is wrong. (The answer list in our copy says (D).)
 
       **Answer: (B).**
   - n: "1.4"
@@ -66,7 +69,7 @@ questions:
       **Idea used:** in a conductor the charges move until the field inside is zero, so all the charge sits on the **surface**, and the whole conductor is at one potential.
 
       1. Equal potential everywhere needs more charge where the surface is sharply curved (small radius): surface charge density $\propto 1/r$ (this is why sharp points discharge, as in lightning rods).
-      2. Uniform spread (A) happens only for a sphere.
+      2. Uniform spread (A) happens only for a sphere. (The answer list in our copy says (A), which holds only for a sphere.)
 
       **Answer: (C).**
   - n: "1.5"
@@ -260,3 +263,297 @@ questions:
       4. Power flow per unit area: **Poynting's vector** (d-Q).
 
       **Answer: (A).**
+  - n: "4.1"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      A source $\bar V_s$ drives a 17.32 Ω resistor in series with a $j10$ Ω inductor. The voltage $\bar V_L$ across the inductor has a
+      phase angle of ______ degrees with respect to $\bar V_s$.
+    nat: {min: 60, max: 60}
+    options:
+      - {label: A, md: '30'}
+      - {label: B, md: '60', correct: true}
+      - {label: C, md: '90'}
+      - {label: D, md: '−30'}
+    solution: |
+      **Idea used:** the inductor voltage leads the current by 90°; the current lags the source by the impedance angle.
+
+      1. $Z = 17.32 + j10 = 20\angle30°$, so I lags $V_s$ by 30°.
+      2. $V_L = j10 \times I$ leads I by 90°: $-30° + 90° = +60°$.
+
+      **Answer: +60° (leading).**
+  - n: "4.2"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: ec11-unbalanced
+    status: REVIEWED
+    stem: |
+      An unbalanced delta-connected load on a 400 V, 3-phase supply (RYB) has a 100 Ω resistor in one arm, a $j50$ Ω inductor in
+      another and a $-j50$ Ω capacitor in the third. A set of 3 equal resistors, each of value $R_x$, connected in star across
+      RYB consumes the same power as this unbalanced delta-connected load. The value of $R_x$ is ______ Ω.
+    nat: {min: 100, max: 100}
+    options:
+      - {label: A, md: '40'}
+      - {label: B, md: '100', correct: true}
+      - {label: C, md: '133.3'}
+      - {label: D, md: '300'}
+    solution: |
+      **Idea used:** only resistors take real power.
+
+      1. Delta load power: only the 100 Ω arm takes real power, with 400 V across it: $P = \dfrac{400^2}{100} = 1600$ W.
+      2. Star resistors: each gets $400/\sqrt3$ V, so $P = 3 \times \dfrac{(400/\sqrt3)^2}{R_x} = \dfrac{400^2}{R_x}$.
+      3. $\dfrac{160000}{R_x} = 1600$, so $R_x = 100$ Ω.
+
+      **Answer: 100 Ω.**
+  - n: "4.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef2-conductors
+    status: REVIEWED
+    stem: |
+      A hollow conductor is at a potential V. The potential at any point inside the hollow is ______ (the paper gave no
+      options; these four are ours)
+    options:
+      - {label: A, md: 'zero'}
+      - {label: B, md: 'V', correct: true}
+      - {label: C, md: 'V/2'}
+      - {label: D, md: 'different at different points'}
+    solution: |
+      **Idea used:** inside an empty hollow conductor the field is zero (no charge inside).
+
+      1. Zero field means the potential does not change from point to point.
+      2. So everywhere inside it equals the conductor's own potential, **V**.
+
+      **Trap:** zero field does not mean zero potential (A).
+
+      **Answer: (B).**
+  - n: "4.4"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em1-magnetic-circuit
+    status: REVIEWED
+    stem: |
+      The inductance of a coil is proportional to the ______ of the number of turns, all other parameters remaining the
+      same. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'square root'}
+      - {label: B, md: 'first power'}
+      - {label: C, md: 'square', correct: true}
+      - {label: D, md: 'cube'}
+    solution: |
+      **Idea used:** $L = \dfrac{N\phi}{I}$ and $\phi = \dfrac{NI}{\mathcal R}$.
+
+      1. $L = \dfrac{N^2}{\mathcal R}$: proportional to the **square** of N (one N from the mmf, one from the flux linkage).
+
+      **Answer: (C).**
+  - n: "4.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-slip-power
+    status: REVIEWED
+    stem: |
+      A six pole 50 Hz induction motor rotating at 1400 rpm is in ______ mode. (The paper gave no options; these four are
+      ours.)
+    options:
+      - {label: A, md: 'motoring'}
+      - {label: B, md: 'generating', correct: true}
+      - {label: C, md: 'plugging (braking)'}
+      - {label: D, md: 'standstill'}
+    solution: |
+      **Idea used:** compare the speed with $N_s = 120f/P$.
+
+      1. $N_s = 120 \times 50/6 = 1000$ rpm.
+      2. 1400 rpm is **above** synchronous speed (slip $= -0.4$), so the machine is **generating**.
+
+      **Answer: (B).**
+  - n: "4.6"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em7-speed-control
+    status: REVIEWED
+    stem: |
+      In a variable frequency induction motor drive, the voltage must be varied ______ to the frequency. (The paper gave no
+      options; these four are ours.)
+    options:
+      - {label: A, md: 'in inverse proportion'}
+      - {label: B, md: 'in direct proportion', correct: true}
+      - {label: C, md: 'as the square'}
+      - {label: D, md: 'as the square root'}
+    solution: |
+      **Idea used:** air-gap flux $\propto V/f$.
+
+      1. To keep the flux at its rated value (no saturation, full torque), V must change **in direct proportion** to f (constant V/f), up to rated voltage.
+
+      **Answer: (B).**
+  - n: "4.7"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: ps12-swing
+    status: REVIEWED
+    stem: |
+      In a system, there are two generators operating in parallel. One generator, of rating 250 MVA, has an inertia
+      constant of 6 MJ/MVA while the other generator of 150 MVA has an inertia constant of 4 MJ/MVA. The inertia constant
+      for the combined system on 100 MVA common base is ______ MJ/MVA.
+    nat: {min: 21, max: 21}
+    options:
+      - {label: A, md: '5.25'}
+      - {label: B, md: '10'}
+      - {label: C, md: '21', correct: true}
+      - {label: D, md: '8.4'}
+    solution: |
+      **Idea used:** machines swinging together add their stored energies; $H = \dfrac{\text{stored energy}}{\text{base MVA}}$.
+
+      1. Stored energy $= 250 \times 6 + 150 \times 4 = 1500 + 600 = 2100$ MJ.
+      2. On 100 MVA base: $H = 2100/100 = 21$ MJ/MVA.
+
+      **Trap:** 5.25 (A) uses the combined rating (400 MVA) as the base.
+
+      **Answer: 21 MJ/MVA.**
+  - n: "4.8"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps5-inductance
+    status: REVIEWED
+    stem: |
+      The increase in resistance due to non-uniform distribution of current in a conductor is known as ______ effect.
+      (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'skin', correct: true}
+      - {label: B, md: 'Ferranti'}
+      - {label: C, md: 'corona'}
+      - {label: D, md: 'Hall'}
+    solution: |
+      **Idea used:** with ac, the current crowds towards the conductor surface.
+
+      1. The centre carries less current, so the useful area shrinks and the ac resistance rises: the **skin effect** (the proximity effect of nearby conductors adds to it).
+
+      **Answer: (A).**
+  - n: "4.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: sg2-impulse-step
+    status: REVIEWED
+    stem: |
+      If $f(t)$ is the step-response of a linear time-invariant system, then its impulse response is given by ______
+      (the paper gave no options; these four are ours)
+    options:
+      - {label: A, md: '$\dfrac{df(t)}{dt}$', correct: true}
+      - {label: B, md: '$\displaystyle\int_0^t f(\tau)\,d\tau$'}
+      - {label: C, md: '$f(t)$'}
+      - {label: D, md: '$t\,f(t)$'}
+    solution: |
+      **Idea used:** the impulse is the derivative of the step, and an LTI system keeps that relation between outputs.
+
+      1. $h(t) = \dfrac{df(t)}{dt}$.
+
+      **Answer: (A).**
+  - n: "4.12"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: sg2-impulse-step
+    status: REVIEWED
+    stem: |
+      The value of the integral $\displaystyle\int_{-5}^{+6} e^{-2t}\,\delta(t - 1)\,dt$ is equal to ______
+    nat: {min: 0.13, max: 0.14}
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1'}
+      - {label: C, md: '$e^{-2} = 0.135$', correct: true}
+      - {label: D, md: '$e^{2} = 7.39$'}
+    solution: |
+      **Idea used:** sifting property: $\int f(t)\delta(t - t_0)\,dt = f(t_0)$ when $t_0$ lies inside the limits.
+
+      1. $t_0 = 1$ is between −5 and 6, so the integral $= e^{-2 \times 1} = e^{-2} = 0.135$.
+
+      **Answer: 0.135.**
+  - n: "4.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me3-energy-meter
+    status: REVIEWED
+    stem: |
+      The light load adjustment is carried out on a single-phase house-service energy meter under ______ power factor
+      conditions. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'zero'}
+      - {label: B, md: '0.5 lagging'}
+      - {label: C, md: 'unity', correct: true}
+      - {label: D, md: '0.5 leading'}
+    solution: |
+      **Idea used:** light load adjustment cancels the friction torque, which matters most at small loads.
+
+      1. It is done at rated voltage, about 5–10% of rated current and **unity** pf.
+      2. (The lag (pf) adjustment is the one done at 0.5 pf lagging.)
+
+      **Answer: (C).**
+  - n: "4.14"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me1-instrument-torques
+    status: REVIEWED
+    stem: |
+      ______ torque is not provided in an electromagnetic flux meter. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'Deflecting'}
+      - {label: B, md: 'Controlling', correct: true}
+      - {label: C, md: 'Damping'}
+      - {label: D, md: 'Electromagnetic'}
+    solution: |
+      **Idea used:** a fluxmeter is a ballistic-type moving coil meter.
+
+      1. It has very weak (almost no) **controlling** torque, so the pointer stays where the flux change left it; heavy electromagnetic damping is provided.
+
+      **Answer: (B).**
+  - n: "4.17"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe1-scr
+    status: REVIEWED
+    stem: |
+      A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'positive only'}
+      - {label: B, md: 'negative only'}
+      - {label: C, md: 'either positive or negative', correct: true}
+      - {label: D, md: 'the same as the supply, only'}
+    solution: |
+      **Idea used:** a triac is two thyristors in anti-parallel with one gate.
+
+      1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; sensitivity differs).
+
+      **Answer: (C).**
+  - n: "4.18"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe6-ac-controllers
+    status: REVIEWED
+    stem: |
+      Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
+      ______ (the paper gave no options; these four are ours)
+    options:
+      - {label: A, md: 'inverters'}
+      - {label: B, md: 'choppers'}
+      - {label: C, md: 'cycloconverters', correct: true}
+      - {label: D, md: 'ac voltage controllers'}
+    solution: |
+      **Idea used:** "direct" means ac to ac with no dc link in between.
+
+      1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
+
+      **Answer: (C).**
