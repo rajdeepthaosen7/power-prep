@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
@@ -1140,6 +1141,906 @@ Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Genera
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'A-Q, B-P, C-U, D-R, E-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A-S, B-P, C-U, D-T, E-Q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A-Q, B-U, C-P, D-T, E-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec5-initial-final' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.1: unknown topic ec5-initial-final'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.1: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'An ideal voltage source will charge an ideal capacitor', 'An ideal voltage source will charge an ideal capacitor
+', '**Idea used:** charging time constant $\tau = RC$.
+
+1. Ideal source and ideal capacitor: no resistance anywhere, so $\tau = 0$.
+2. The capacitor voltage jumps to the source voltage at once (with an infinite current spike).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ideal voltage source will charge an ideal capacitor'), stem_md = 'An ideal voltage source will charge an ideal capacitor
+', solution_md = '**Idea used:** charging time constant $\tau = RC$.
+
+1. Ideal source and ideal capacitor: no resistance anywhere, so $\tau = 0$.
+2. The capacitor voltage jumps to the source voltage at once (with an infinite current spike).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'in infinite time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'exponentially', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'instantaneously', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec1-independent-sources' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.2: unknown topic ec1-independent-sources'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.2: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A practical current source is usually represented by', 'A practical current source is usually represented by
+', '**Idea used:** a practical source loses some of its current internally, through a shunt path.
+
+1. Model: ideal current source with a resistance in **parallel** (Norton form).
+2. A resistance in series with an ideal current source changes nothing at the terminals (A); a resistance across an ideal voltage source also changes nothing (C).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A practical current source is usually represented by'), stem_md = 'A practical current source is usually represented by
+', solution_md = '**Idea used:** a practical source loses some of its current internally, through a shunt path.
+
+1. Model: ideal current source with a resistance in **parallel** (Norton form).
+2. A resistance in series with an ideal current source changes nothing at the terminals (A); a resistance across an ideal voltage source also changes nothing (C).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a resistance in series with an ideal current source', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a resistance in parallel with an ideal current source', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a resistance in parallel with an ideal voltage source', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef1-potential' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.3: unknown topic ef1-potential'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.3: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'In a uniform electric field, field lines and equipotentials', 'In a uniform electric field, field lines and equipotentials
+', '**Idea used:** $\vec E = -\nabla V$: the field points along the fastest change of V, so it is at right angles to the surfaces where V is constant.
+
+1. This holds in any field, uniform or not: field lines cut equipotentials at **90°**.
+
+**Answer: (D).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a uniform electric field, field lines and equipotentials'), stem_md = 'In a uniform electric field, field lines and equipotentials
+', solution_md = '**Idea used:** $\vec E = -\nabla V$: the field points along the fastest change of V, so it is at right angles to the surfaces where V is constant.
+
+1. This holds in any field, uniform or not: field lines cut equipotentials at **90°**.
+
+**Answer: (D).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'are parallel to one another', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'intersect at 45°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'intersect at 30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'are orthogonal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me2-ac-bridges' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: unknown topic me2-ac-bridges'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is', 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is
+', '**Idea used:** a transfer instrument reads the same on dc and ac (rms), so it can carry a dc calibration over to ac.
+
+1. In a polar (Drysdale) ac potentiometer, a precision **electrodynamometer** ammeter is set to the same reading on dc (against a standard cell) and then on ac.
+2. A moving coil (PMMC) instrument cannot read ac at all (D).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q1.6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is'), stem_md = 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is
+', solution_md = '**Idea used:** a transfer instrument reads the same on dc and ac (rms), so it can carry a dc calibration over to ac.
+
+1. In a polar (Drysdale) ac potentiometer, a precision **electrodynamometer** ammeter is set to the same reading on dc (against a standard cell) and then on ac.
+2. A moving coil (PMMC) instrument cannot read ac at all (D).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an electrostatic instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a thermal instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a dynamometer instrument', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a moving coil instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me4-ct' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.8: unknown topic me4-ct'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.8: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The primary current in a current transformer is dictated by', 'The primary current in a current transformer is dictated by
+', '**Idea used:** the CT primary is in **series** with the line.
+
+1. So its current is whatever the load draws; the CT''s own burden has almost no effect on it.
+2. (This is the opposite of an ordinary transformer, where the secondary load decides the primary current.)
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The primary current in a current transformer is dictated by'), stem_md = 'The primary current in a current transformer is dictated by
+', solution_md = '**Idea used:** the CT primary is in **series** with the line.
+
+1. So its current is whatever the load draws; the CT''s own burden has almost no effect on it.
+2. (This is the opposite of an ordinary transformer, where the secondary load decides the primary current.)
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the secondary burden', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the core of the transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the load current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-nr' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.17: unknown topic ps9-nr'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.17: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'Gauss-Seidel iterative method can be used for solving a set of', 'Gauss-Seidel iterative method can be used for solving a set of
+', '**Idea used:** Gauss-Seidel solves $x = g(x)$ by repeated substitution.
+
+1. It works for linear algebraic equations, and also for nonlinear ones: load flow (the power-flow equations are nonlinear algebraic) is the standard example.
+2. It is not a method for differential equations.
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Gauss-Seidel iterative method can be used for solving a set of'), stem_md = 'Gauss-Seidel iterative method can be used for solving a set of
+', solution_md = '**Idea used:** Gauss-Seidel solves $x = g(x)$ by repeated substitution.
+
+1. It works for linear algebraic equations, and also for nonlinear ones: load flow (the power-flow equations are nonlinear algebraic) is the standard example.
+2. It is not a method for differential equations.
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'linear differential equations only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'linear algebraic equations only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both linear and nonlinear algebraic equations', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both linear and nonlinear differential equations', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-slip-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.18: unknown topic em6-slip-power'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.18: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'If an induction machine is run at above synchronous speed, it acts as', 'If an induction machine is run at above synchronous speed, it acts as
+', '**Idea used:** above synchronous speed the slip is negative.
+
+1. Negative slip reverses the rotor current and torque: the machine takes mechanical power and sends electrical power to the supply.
+2. It is an **induction generator** (it still needs reactive power from the supply).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If an induction machine is run at above synchronous speed, it acts as'), stem_md = 'If an induction machine is run at above synchronous speed, it acts as
+', solution_md = '**Idea used:** above synchronous speed the slip is negative.
+
+1. Negative slip reverses the rotor current and torque: the machine takes mechanical power and sends electrical power to the supply.
+2. It is an **induction generator** (it still needs reactive power from the supply).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a synchronous motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an induction generator', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an induction motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps12-swing' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.23: unknown topic ps12-swing'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.23: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A 100 MVA, 11 kV, 3-phase, 50 Hz, 8-pole synchronous generator has an inertia constant H equal to 4 seconds. The stored energy in the rotor of the generator...', 'A 100 MVA, 11 kV, 3-phase, 50 Hz, 8-pole synchronous generator has an inertia constant H equal to 4 seconds. The
+stored energy in the rotor of the generator at synchronous speed will be ($H = E/G$)
+', '**Idea used:** $E = GH$.
+
+1. $E = 100 \times 4 = 400$ MJ. (Voltage, frequency and poles are not needed.)
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 100 MVA, 11 kV, 3-phase, 50 Hz, 8-pole synchronous generator has an inertia constant H equal to 4 seconds. The stored energy in the rotor of the generator...'), stem_md = 'A 100 MVA, 11 kV, 3-phase, 50 Hz, 8-pole synchronous generator has an inertia constant H equal to 4 seconds. The
+stored energy in the rotor of the generator at synchronous speed will be ($H = E/G$)
+', solution_md = '**Idea used:** $E = GH$.
+
+1. $E = 100 \times 4 = 400$ MJ. (Voltage, frequency and poles are not needed.)
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 MJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '400 MJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '800 MJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.5 MJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q1.24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.24')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps12-improvement' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.24: unknown topic ps12-improvement'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.24: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The use of high-speed circuit-breakers', 'The use of high-speed circuit-breakers
+', '**Idea used:** equal area criterion: the sooner the fault is cleared, the smaller the accelerating area.
+
+1. Faster clearing keeps the rotor angle below the critical clearing angle, so the system stays in step: **stability improves**.
+2. The breaker does not change the fault current itself (A, D).
+
+**Answer: (B).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The use of high-speed circuit-breakers'), stem_md = 'The use of high-speed circuit-breakers
+', solution_md = '**Idea used:** equal area criterion: the sooner the fault is cleared, the smaller the accelerating area.
+
+1. Faster clearing keeps the rotor angle below the critical clearing angle, so the system stays in step: **stability improves**.
+2. The breaker does not change the fault current itself (A, D).
+
+**Answer: (B).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduces the short circuit current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'improves system stability', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'decreases system stability', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increases the short circuit current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec10-parameters' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.1: unknown topic ec10-parameters'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.1: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'For the two port network shown (a π network: a 10 Ω resistor across port 1, a 10 Ω resistor in series between the ports, and a 10 Ω resistor across port 2),...', 'For the two port network shown (a π network: a 10 Ω resistor across port 1, a 10 Ω resistor in series between the
+ports, and a 10 Ω resistor across port 2), the admittance matrix is ______ (the paper gave no options; these four
+are ours)
+', '**Idea used:** for a π network, $Y_{11} = y_a + y_b$, $Y_{22} = y_c + y_b$, $Y_{12} = Y_{21} = -y_b$ (b is the series branch).
+
+1. Each branch is 0.1 S.
+2. $Y_{11} = Y_{22} = 0.2$ S; $Y_{12} = Y_{21} = -0.1$ S.
+
+**Trap:** (D) is the z-matrix of a T network, a different thing.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q2.1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the two port network shown (a π network: a 10 Ω resistor across port 1, a 10 Ω resistor in series between the ports, and a 10 Ω resistor across port 2),...'), stem_md = 'For the two port network shown (a π network: a 10 Ω resistor across port 1, a 10 Ω resistor in series between the
+ports, and a 10 Ω resistor across port 2), the admittance matrix is ______ (the paper gave no options; these four
+are ours)
+', solution_md = '**Idea used:** for a π network, $Y_{11} = y_a + y_b$, $Y_{22} = y_c + y_b$, $Y_{12} = Y_{21} = -y_b$ (b is the series branch).
+
+1. Each branch is 0.1 S.
+2. $Y_{11} = Y_{22} = 0.2$ S; $Y_{12} = Y_{21} = -0.1$ S.
+
+**Trap:** (D) is the z-matrix of a T network, a different thing.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\begin{bmatrix} 0.2 & -0.1 \\ -0.1 & 0.2 \end{bmatrix}$ S', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\begin{bmatrix} 0.1 & -0.1 \\ -0.1 & 0.1 \end{bmatrix}$ S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix} 0.2 & 0.1 \\ 0.1 & 0.2 \end{bmatrix}$ S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix} 20 & 10 \\ 10 & 20 \end{bmatrix}$ Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec9-mutual' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.7: unknown topic ec9-mutual'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.7: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of 10 A. When the terminals of one of the...', 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of
+10 A. When the terminals of one of the coils are reversed, the current drawn is 8 A. The coefficient of coupling
+between the two coils is ______
+', '**Idea used:** series aiding gives $2L + 2M$, series opposing gives $2L - 2M$; aiding has the **larger** reactance, so the **smaller** current.
+
+1. 8 A (aiding): $\omega(2L + 2M) = 200/8 = 25$ Ω.
+2. 10 A (opposing): $\omega(2L - 2M) = 200/10 = 20$ Ω.
+3. Add: $4\omega L = 45$; subtract: $4\omega M = 5$.
+4. $k = \dfrac{M}{\sqrt{L \cdot L}} = \dfrac{M}{L} = \dfrac{5}{45} = 0.111$.
+
+**Answer: 0.11.**
+', 'READY', 'NAT', 0.1, 0.12, 2, 'REVIEWED', 'gate1997-q2.7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of 10 A. When the terminals of one of the...'), stem_md = 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of
+10 A. When the terminals of one of the coils are reversed, the current drawn is 8 A. The coefficient of coupling
+between the two coils is ______
+', solution_md = '**Idea used:** series aiding gives $2L + 2M$, series opposing gives $2L - 2M$; aiding has the **larger** reactance, so the **smaller** current.
+
+1. 8 A (aiding): $\omega(2L + 2M) = 200/8 = 25$ Ω.
+2. 10 A (opposing): $\omega(2L - 2M) = 200/10 = 20$ Ω.
+3. Add: $4\omega L = 45$; subtract: $4\omega M = 5$.
+4. $k = \dfrac{M}{\sqrt{L \cdot L}} = \dfrac{M}{L} = \dfrac{5}{45} = 0.111$.
+
+**Answer: 0.11.**
+', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.12, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.11', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.22', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef2-capacitance' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.8: unknown topic ef2-capacitance'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.8: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The capacitance of an isolated sphere of radius 10 cm in air is equal to pF.', 'The capacitance of an isolated sphere of radius 10 cm in air is equal to ______ pF.
+', '**Idea used:** $C = 4\pi\varepsilon_0 r$, and $4\pi\varepsilon_0 = \dfrac{1}{9\times10^9}$.
+
+1. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F $= 11.1$ pF.
+
+**Answer: 11.1 pF.**
+', 'READY', 'NAT', 11.0, 11.2, 1, 'REVIEWED', 'gate1997-q2.8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The capacitance of an isolated sphere of radius 10 cm in air is equal to pF.'), stem_md = 'The capacitance of an isolated sphere of radius 10 cm in air is equal to ______ pF.
+', solution_md = '**Idea used:** $C = 4\pi\varepsilon_0 r$, and $4\pi\varepsilon_0 = \dfrac{1}{9\times10^9}$.
+
+1. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F $= 11.1$ pF.
+
+**Answer: 11.1 pF.**
+', status = 'READY', answer_type = 'NAT', nat_min = 11.0, nat_max = 11.2, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.11', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '111', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.12')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.12: unknown topic ad7-circuits'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.12: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'An op-amp has its non-inverting input grounded. Two inputs, 1 V and 2 V, are applied to the inverting input, each through a 1 kΩ resistor, and a 1 kΩ...', 'An op-amp has its non-inverting input grounded. Two inputs, 1 V and 2 V, are applied to the inverting input, each
+through a 1 kΩ resistor, and a 1 kΩ resistor is connected from the output to the inverting input. The circuit acts as
+a ______ and for the given inputs, its output voltage is ______ V. (The paper gave no options; these four are ours.)
+', '**Idea used:** inverting summer: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$.
+
+1. All resistors are 1 kΩ: $V_o = -(1 + 2) = -3$ V.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q2.12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An op-amp has its non-inverting input grounded. Two inputs, 1 V and 2 V, are applied to the inverting input, each through a 1 kΩ resistor, and a 1 kΩ...'), stem_md = 'An op-amp has its non-inverting input grounded. Two inputs, 1 V and 2 V, are applied to the inverting input, each
+through a 1 kΩ resistor, and a 1 kΩ resistor is connected from the output to the inverting input. The circuit acts as
+a ______ and for the given inputs, its output voltage is ______ V. (The paper gave no options; these four are ours.)
+', solution_md = '**Idea used:** inverting summer: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$.
+
+1. All resistors are 1 kΩ: $V_o = -(1 + 2) = -3$ V.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'summing amplifier (adder); −3 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'summing amplifier (adder); +3 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'subtractor; −1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'integrator; −3 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.15')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-routh' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.15: unknown topic ct3-routh'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.15: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has pole(s) in the right-half s-plane.', 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has
+______ pole(s) in the right-half s-plane.
+', '**Idea used:** Routh array of the denominator; the number of sign changes in the first column = poles in the right half.
+
+1. $s^4$: 1, −39, 84. $s^3$: 6, 19.
+2. $s^2$: $\dfrac{6(-39) - 19}{6} = -42.17$, 84.
+3. $s^1$: $\dfrac{-42.17 \times 19 - 6 \times 84}{-42.17} = \dfrac{-801 - 504}{-42.17} = 30.95$.
+4. $s^0$: 84.
+5. First column: 1, 6, −42.17, 30.95, 84: two sign changes → **2 poles** in the right half.
+
+**Quick check:** the −39 coefficient alone shows the system is unstable (not all coefficients positive).
+
+**Answer: 2.**
+', 'READY', 'NAT', 2, 2, 2, 'REVIEWED', 'gate1997-q2.15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has pole(s) in the right-half s-plane.'), stem_md = 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has
+______ pole(s) in the right-half s-plane.
+', solution_md = '**Idea used:** Routh array of the denominator; the number of sign changes in the first column = poles in the right half.
+
+1. $s^4$: 1, −39, 84. $s^3$: 6, 19.
+2. $s^2$: $\dfrac{6(-39) - 19}{6} = -42.17$, 84.
+3. $s^1$: $\dfrac{-42.17 \times 19 - 6 \times 84}{-42.17} = \dfrac{-801 - 504}{-42.17} = 30.95$.
+4. $s^0$: 84.
+5. First column: 1, 6, −42.17, 30.95, 84: two sign changes → **2 poles** in the right half.
+
+**Quick check:** the −39 coefficient alone shows the system is unstable (not all coefficients positive).
+
+**Answer: 2.**
+', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.15', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.16')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct5-margins' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.16: unknown topic ct5-margins'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.16: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of dB.', 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of
+______ dB.
+', '**Idea used:** at the phase crossover the phase is −180°; GM $= 1/|G(j\omega_{pc})|$.
+
+1. $90° + \tan^{-1}\dfrac\omega2 + \tan^{-1}\dfrac\omega4 = 180°$, so $\dfrac\omega2 \cdot \dfrac\omega4 = 1$: $\omega_{pc} = \sqrt8$.
+2. $|G| = \dfrac{1}{\sqrt8\sqrt{12}\sqrt{24}} = \dfrac{1}{\sqrt{2304}} = \dfrac1{48}$.
+3. GM $= 48$, i.e. $20\log48 = 33.6$ dB.
+
+**Hand check:** Routh on $s^3 + 6s^2 + 8s + K$ gives $K_{max} = 48$ ✓; $20\log48 = 20(1.681) = 33.6$.
+
+**Trap:** 48 (D) is the GM as a ratio, not in dB.
+
+**Answer: 33.6 dB.**
+', 'READY', 'NAT', 33.4, 33.8, 2, 'REVIEWED', 'gate1997-q2.16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of dB.'), stem_md = 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of
+______ dB.
+', solution_md = '**Idea used:** at the phase crossover the phase is −180°; GM $= 1/|G(j\omega_{pc})|$.
+
+1. $90° + \tan^{-1}\dfrac\omega2 + \tan^{-1}\dfrac\omega4 = 180°$, so $\dfrac\omega2 \cdot \dfrac\omega4 = 1$: $\omega_{pc} = \sqrt8$.
+2. $|G| = \dfrac{1}{\sqrt8\sqrt{12}\sqrt{24}} = \dfrac{1}{\sqrt{2304}} = \dfrac1{48}$.
+3. GM $= 48$, i.e. $20\log48 = 33.6$ dB.
+
+**Hand check:** Routh on $s^3 + 6s^2 + 8s + K$ gives $K_{max} = 48$ ✓; $20\log48 = 20(1.681) = 33.6$.
+
+**Trap:** 48 (D) is the GM as a ratio, not in dB.
+
+**Answer: 33.6 dB.**
+', status = 'READY', answer_type = 'NAT', nat_min = 33.4, nat_max = 33.8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '15.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '27.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '33.6', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '48', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.17: unknown topic em2-motor'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.17: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At no-load, the motor draws 6 A from a 200 V...', 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At
+no-load, the motor draws 6 A from a 200 V supply and runs at 1000 rpm. The rotational loss of the machine is ______ W
+and the no load torque is ______ N-m. (The paper gave no options; these four are ours.)
+', '**Idea used:** at no load, all the developed power $E_bI_a$ goes into rotational loss.
+
+1. Field current $= 200/100 = 2$ A, so $I_a = 6 - 2 = 4$ A.
+2. $E_b = 200 - 4 \times 1 = 196$ V.
+3. Rotational loss $= 196 \times 4 = 784$ W.
+4. $\omega = 2\pi \times 1000/60 = 104.7$ rad/s; torque $= 784/104.7 = 7.49$ N-m.
+
+**Trap:** 800 W (C) forgets the armature drop; 1200 W (B) is the whole input.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At no-load, the motor draws 6 A from a 200 V...'), stem_md = 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At
+no-load, the motor draws 6 A from a 200 V supply and runs at 1000 rpm. The rotational loss of the machine is ______ W
+and the no load torque is ______ N-m. (The paper gave no options; these four are ours.)
+', solution_md = '**Idea used:** at no load, all the developed power $E_bI_a$ goes into rotational loss.
+
+1. Field current $= 200/100 = 2$ A, so $I_a = 6 - 2 = 4$ A.
+2. $E_b = 200 - 4 \times 1 = 196$ V.
+3. Rotational loss $= 196 \times 4 = 784$ W.
+4. $\omega = 2\pi \times 1000/60 = 104.7$ rad/s; torque $= 784/104.7 = 7.49$ N-m.
+
+**Trap:** 800 W (C) forgets the armature drop; 1200 W (B) is the whole input.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '784 W, 7.49 N-m', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1200 W, 11.46 N-m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '800 W, 7.64 N-m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1164 W, 11.1 N-m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-speed-control' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.19: unknown topic em7-speed-control'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.19: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A 3-phase, 20 kW, 400 V, 1470 rpm, 50 Hz squirrel cage induction motor develops a torque of 100 N-m at a speed of 1400 rpm. If the motor is connected to a...', 'A 3-phase, 20 kW, 400 V, 1470 rpm, 50 Hz squirrel cage induction motor develops a torque of 100 N-m at a speed of
+1400 rpm. If the motor is connected to a 30 Hz supply, for keeping the same air-gap flux, the supply voltage should
+be ______ V and for the same load torque, the new speed will be ______ rpm. (The paper gave no options; these four
+are ours.)
+', '**Idea used:** same flux means V/f constant; then the same torque needs the same slip speed (rpm).
+
+1. $V = 400 \times 30/50 = 240$ V.
+2. At 50 Hz, 100 N-m is at 1400 rpm: slip speed $= 1500 - 1400 = 100$ rpm.
+3. At 30 Hz, $N_s = 900$ rpm, so $N = 900 - 100 = 800$ rpm.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 20 kW, 400 V, 1470 rpm, 50 Hz squirrel cage induction motor develops a torque of 100 N-m at a speed of 1400 rpm. If the motor is connected to a...'), stem_md = 'A 3-phase, 20 kW, 400 V, 1470 rpm, 50 Hz squirrel cage induction motor develops a torque of 100 N-m at a speed of
+1400 rpm. If the motor is connected to a 30 Hz supply, for keeping the same air-gap flux, the supply voltage should
+be ______ V and for the same load torque, the new speed will be ______ rpm. (The paper gave no options; these four
+are ours.)
+', solution_md = '**Idea used:** same flux means V/f constant; then the same torque needs the same slip speed (rpm).
+
+1. $V = 400 \times 30/50 = 240$ V.
+2. At 50 Hz, 100 N-m is at 1400 rpm: slip speed $= 1500 - 1400 = 100$ rpm.
+3. At 30 Hz, $N_s = 900$ rpm, so $N = 900 - 100 = 800$ rpm.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.19', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '240 V, 800 rpm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '240 V, 840 rpm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '400 V, 800 rpm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '240 V, 882 rpm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.20: unknown topic em2-motor'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.20: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two sections of the field coil are connected in...', 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two
+sections of the field coil are connected in series, and in another case (ii) the two sections are connected in
+parallel. If the motor takes the rated current in both the cases, then torque (i) : torque (ii) is ______ and speed
+(i) : speed (ii) is ______. (Neglect the effect of magnetic saturation.) (The paper gave no options; these four are
+ours.)
+', '**Idea used:** without saturation, flux ∝ field mmf; $T \propto \phi I$ and $N \propto E/\phi$.
+
+1. Let each section have N turns and the motor current be I.
+2. Series: both sections carry I, mmf $= 2NI$.
+3. Parallel: each section carries $I/2$, mmf $= 2 \times N \times I/2 = NI$.
+4. Flux ratio (i) : (ii) $= 2 : 1$. Same current, so torque ratio $= 2 : 1$.
+5. Back emf is nearly the same (same current, small drops), so speed ratio $= 1 : 2$.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1997-q2.20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two sections of the field coil are connected in...'), stem_md = 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two
+sections of the field coil are connected in series, and in another case (ii) the two sections are connected in
+parallel. If the motor takes the rated current in both the cases, then torque (i) : torque (ii) is ______ and speed
+(i) : speed (ii) is ______. (Neglect the effect of magnetic saturation.) (The paper gave no options; these four are
+ours.)
+', solution_md = '**Idea used:** without saturation, flux ∝ field mmf; $T \propto \phi I$ and $N \propto E/\phi$.
+
+1. Let each section have N turns and the motor current be I.
+2. Series: both sections carry I, mmf $= 2NI$.
+3. Parallel: each section carries $I/2$, mmf $= 2 \times N \times I/2 = NI$.
+4. Flux ratio (i) : (ii) $= 2 : 1$. Same current, so torque ratio $= 2 : 1$.
+5. Back emf is nearly the same (same current, small drops), so speed ratio $= 1 : 2$.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1997-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.20', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 : 1 and 1 : 2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 : 2 and 2 : 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 : 1 and 1 : 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 : 1 and 1 : 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.21')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef4-waves' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.21: unknown topic ef4-waves'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.21: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be m/s (in units of $10^8$ m/s).', 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be
+______ m/s (in units of $10^8$ m/s).
+', '**Idea used:** $v = \dfrac{c}{\sqrt{\varepsilon_r}}$ (non-magnetic insulation).
+
+1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3 \times 10^8 = 1.73\times10^8$ m/s.
+
+**Answer: 1.73 × 10⁸ m/s.**
+', 'READY', 'NAT', 1.72, 1.74, 1, 'REVIEWED', 'gate1997-q2.21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be m/s (in units of $10^8$ m/s).'), stem_md = 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be
+______ m/s (in units of $10^8$ m/s).
+', solution_md = '**Idea used:** $v = \dfrac{c}{\sqrt{\varepsilon_r}}$ (non-magnetic insulation).
+
+1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3 \times 10^8 = 1.73\times10^8$ m/s.
+
+**Answer: 1.73 × 10⁸ m/s.**
+', status = 'READY', answer_type = 'NAT', nat_min = 1.72, nat_max = 1.74, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.73', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps8-per-unit' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.23: unknown topic ps8-per-unit'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.23: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The synchronous reactance of a 200 MVA, 10 kV, 3-phase, 50 Hz generator is 1.0 p.u. at its own base. Its p.u. reactance at 100 MVA, 20 kV base will be', 'The synchronous reactance of a 200 MVA, 10 kV, 3-phase, 50 Hz generator is 1.0 p.u. at its own base. Its p.u.
+reactance at 100 MVA, 20 kV base will be ______
+', '**Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+
+1. $= 1.0 \times \dfrac{100}{200} \times \left(\dfrac{10}{20}\right)^2 = 0.5 \times 0.25 = 0.125$ pu.
+
+**Answer: 0.125.**
+', 'READY', 'NAT', 0.125, 0.125, 1, 'REVIEWED', 'gate1997-q2.23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The synchronous reactance of a 200 MVA, 10 kV, 3-phase, 50 Hz generator is 1.0 p.u. at its own base. Its p.u. reactance at 100 MVA, 20 kV base will be'), stem_md = 'The synchronous reactance of a 200 MVA, 10 kV, 3-phase, 50 Hz generator is 1.0 p.u. at its own base. Its p.u.
+reactance at 100 MVA, 20 kV base will be ______
+', solution_md = '**Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+
+1. $= 1.0 \times \dfrac{100}{200} \times \left(\dfrac{10}{20}\right)^2 = 0.5 \times 0.25 = 0.125$ pu.
+
+**Answer: 0.125.**
+', status = 'READY', answer_type = 'NAT', nat_min = 0.125, nat_max = 0.125, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.23', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.125', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.24')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.24: unknown topic em8-regulation'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.24: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A single-phase alternator has a synchronous reactance of 2 ohms and negligible resistance. If it supplies 10 A to a purely capacitive load at 200 V, then...', 'A single-phase alternator has a synchronous reactance of 2 ohms and negligible resistance. If it supplies 10 A to a
+purely capacitive load at 200 V, then generated e.m.f will be ______ V and the regulation will be ______ %. (The
+paper gave no options; these four are ours.)
+', '**Idea used:** $E = V + jX_sI$. For a purely capacitive load, I leads V by 90°, so $jX_sI$ points **against** V.
+
+1. Take $V = 200\angle0°$, $I = 10\angle90° = j10$.
+2. $jX_sI = j2 \times j10 = -20$.
+3. $E = 200 - 20 = 180$ V.
+4. Regulation $= \dfrac{E - V}{V} = \dfrac{180 - 200}{200} = -10\%$. When the load is removed, the voltage falls to 180 V: a leading load gives negative regulation.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase alternator has a synchronous reactance of 2 ohms and negligible resistance. If it supplies 10 A to a purely capacitive load at 200 V, then...'), stem_md = 'A single-phase alternator has a synchronous reactance of 2 ohms and negligible resistance. If it supplies 10 A to a
+purely capacitive load at 200 V, then generated e.m.f will be ______ V and the regulation will be ______ %. (The
+paper gave no options; these four are ours.)
+', solution_md = '**Idea used:** $E = V + jX_sI$. For a purely capacitive load, I leads V by 90°, so $jX_sI$ points **against** V.
+
+1. Take $V = 200\angle0°$, $I = 10\angle90° = j10$.
+2. $jX_sI = j2 \times j10 = -20$.
+3. $E = 200 - 20 = 180$ V.
+4. Regulation $= \dfrac{E - V}{V} = \dfrac{180 - 200}{200} = -10\%$. When the load is removed, the voltage falls to 180 V: a leading load gives negative regulation.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '180 V, −10%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '220 V, +10%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '201 V, +0.5%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '180 V, +10%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1997-q2.25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '2.25')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em4-connections' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.25: unknown topic em4-connections'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q2.25: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in delta/delta. The bank supplies a 20 kVA,...', 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in
+delta/delta. The bank supplies a 20 kVA, unity p.f. 3-phase load. If one of the single-phase transformers develops a
+fault, and is removed, the load carried by each of the two transformers now operating in open delta will be ______ kVA.
+', '**Idea used:** in open delta, each transformer carries the full line current at its phase voltage, so each takes $S/\sqrt3$.
+
+1. Each: $20/\sqrt3 = 11.55$ kVA (within its 15 kVA rating).
+
+**Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
+
+**Answer: 11.55 kVA.**
+', 'READY', 'NAT', 11.5, 11.6, 2, 'REVIEWED', 'gate1997-q2.25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in delta/delta. The bank supplies a 20 kVA,...'), stem_md = 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in
+delta/delta. The bank supplies a 20 kVA, unity p.f. 3-phase load. If one of the single-phase transformers develops a
+fault, and is removed, the load carried by each of the two transformers now operating in open delta will be ______ kVA.
+', solution_md = '**Idea used:** in open delta, each transformer carries the full line current at its phase voltage, so each takes $S/\sqrt3$.
+
+1. Each: $20/\sqrt3 = 11.55$ kVA (within its 15 kVA rating).
+
+**Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
+
+**Answer: 11.55 kVA.**
+', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 11.6, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.55', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1998-q1.2';
   IF qid IS NULL THEN

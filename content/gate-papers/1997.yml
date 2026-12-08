@@ -1,0 +1,501 @@
+# GATE EE 1997. Source: EE-1997.pdf in the owner's dump (a scanned copy; read page by page by eye, no answer key).
+# IIT did not publish an answer key for GATE 1997, so every answer here was solved by us (status REVIEWED).
+# Only Section A objective parts are here: Q1 (one-mark MCQ) and Q2 (two-mark fill in the blanks). Q3 onwards is descriptive.
+# Q2 had blanks and no options: number answers are NAT with four options we added; answers with two blanks or words are
+# MCQ with four options we added.
+# Already in chapter files, so not here: 1.4, 1.5, 1.7, 1.9, 1.10, 1.11, 1.13, 1.14, 1.15, 1.19, 1.20, 1.21, 1.22, 2.3, 2.5.
+# Left out: 1.12 (microprocessor: no 8085 topic yet); 1.16 (mathematics); 1.25 (options misprinted in our copy: they repeat
+#   those of 1.24); 2.2, 2.4, 2.6, 2.9, 2.10, 2.11, 2.13, 2.14 (the figure cannot be read safely in our scan); 2.18
+#   (whether "conductors" means armature or compensating conductors changes the answer).
+paper: {source: GATE-1997, q_prefix: "", key_prefix: gate1997, title: "GATE EE 1997"}
+questions:
+  - n: "1.1"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec5-initial-final
+    status: REVIEWED
+    stem: |
+      An ideal voltage source will charge an ideal capacitor
+    options:
+      - {label: A, md: 'in infinite time'}
+      - {label: B, md: 'exponentially'}
+      - {label: C, md: 'instantaneously', correct: true}
+      - {label: D, md: 'none of these'}
+    solution: |
+      **Idea used:** charging time constant $\tau = RC$.
+
+      1. Ideal source and ideal capacitor: no resistance anywhere, so $\tau = 0$.
+      2. The capacitor voltage jumps to the source voltage at once (with an infinite current spike).
+
+      **Answer: (C).**
+  - n: "1.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec1-independent-sources
+    status: REVIEWED
+    stem: |
+      A practical current source is usually represented by
+    options:
+      - {label: A, md: 'a resistance in series with an ideal current source'}
+      - {label: B, md: 'a resistance in parallel with an ideal current source', correct: true}
+      - {label: C, md: 'a resistance in parallel with an ideal voltage source'}
+      - {label: D, md: 'none of the above'}
+    solution: |
+      **Idea used:** a practical source loses some of its current internally, through a shunt path.
+
+      1. Model: ideal current source with a resistance in **parallel** (Norton form).
+      2. A resistance in series with an ideal current source changes nothing at the terminals (A); a resistance across an ideal voltage source also changes nothing (C).
+
+      **Answer: (B).**
+  - n: "1.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef1-potential
+    status: REVIEWED
+    stem: |
+      In a uniform electric field, field lines and equipotentials
+    options:
+      - {label: A, md: 'are parallel to one another'}
+      - {label: B, md: 'intersect at 45°'}
+      - {label: C, md: 'intersect at 30°'}
+      - {label: D, md: 'are orthogonal', correct: true}
+    solution: |
+      **Idea used:** $\vec E = -\nabla V$: the field points along the fastest change of V, so it is at right angles to the surfaces where V is constant.
+
+      1. This holds in any field, uniform or not: field lines cut equipotentials at **90°**.
+
+      **Answer: (D).**
+  - n: "1.6"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: me2-ac-bridges
+    status: REVIEWED
+    stem: |
+      A transfer instrument employed in the standardization of a polar type a.c. potentiometer is
+    options:
+      - {label: A, md: 'an electrostatic instrument'}
+      - {label: B, md: 'a thermal instrument'}
+      - {label: C, md: 'a dynamometer instrument', correct: true}
+      - {label: D, md: 'a moving coil instrument'}
+    solution: |
+      **Idea used:** a transfer instrument reads the same on dc and ac (rms), so it can carry a dc calibration over to ac.
+
+      1. In a polar (Drysdale) ac potentiometer, a precision **electrodynamometer** ammeter is set to the same reading on dc (against a standard cell) and then on ac.
+      2. A moving coil (PMMC) instrument cannot read ac at all (D).
+
+      **Answer: (C).**
+  - n: "1.8"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me4-ct
+    status: REVIEWED
+    stem: |
+      The primary current in a current transformer is dictated by
+    options:
+      - {label: A, md: 'the secondary burden'}
+      - {label: B, md: 'the core of the transformer'}
+      - {label: C, md: 'the load current', correct: true}
+      - {label: D, md: 'none of the above'}
+    solution: |
+      **Idea used:** the CT primary is in **series** with the line.
+
+      1. So its current is whatever the load draws; the CT's own burden has almost no effect on it.
+      2. (This is the opposite of an ordinary transformer, where the secondary load decides the primary current.)
+
+      **Answer: (C).**
+  - n: "1.17"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps9-nr
+    status: REVIEWED
+    stem: |
+      Gauss-Seidel iterative method can be used for solving a set of
+    options:
+      - {label: A, md: 'linear differential equations only'}
+      - {label: B, md: 'linear algebraic equations only'}
+      - {label: C, md: 'both linear and nonlinear algebraic equations', correct: true}
+      - {label: D, md: 'both linear and nonlinear differential equations'}
+    solution: |
+      **Idea used:** Gauss-Seidel solves $x = g(x)$ by repeated substitution.
+
+      1. It works for linear algebraic equations, and also for nonlinear ones: load flow (the power-flow equations are nonlinear algebraic) is the standard example.
+      2. It is not a method for differential equations.
+
+      **Answer: (C).**
+  - n: "1.18"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-slip-power
+    status: REVIEWED
+    stem: |
+      If an induction machine is run at above synchronous speed, it acts as
+    options:
+      - {label: A, md: 'a synchronous motor'}
+      - {label: B, md: 'an induction generator', correct: true}
+      - {label: C, md: 'an induction motor'}
+      - {label: D, md: 'none of these'}
+    solution: |
+      **Idea used:** above synchronous speed the slip is negative.
+
+      1. Negative slip reverses the rotor current and torque: the machine takes mechanical power and sends electrical power to the supply.
+      2. It is an **induction generator** (it still needs reactive power from the supply).
+
+      **Answer: (B).**
+  - n: "1.23"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps12-swing
+    status: REVIEWED
+    stem: |
+      A 100 MVA, 11 kV, 3-phase, 50 Hz, 8-pole synchronous generator has an inertia constant H equal to 4 seconds. The
+      stored energy in the rotor of the generator at synchronous speed will be ($H = E/G$)
+    options:
+      - {label: A, md: '100 MJ'}
+      - {label: B, md: '400 MJ', correct: true}
+      - {label: C, md: '800 MJ'}
+      - {label: D, md: '12.5 MJ'}
+    solution: |
+      **Idea used:** $E = GH$.
+
+      1. $E = 100 \times 4 = 400$ MJ. (Voltage, frequency and poles are not needed.)
+
+      **Answer: (B).**
+  - n: "1.24"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps12-improvement
+    status: REVIEWED
+    stem: |
+      The use of high-speed circuit-breakers
+    options:
+      - {label: A, md: 'reduces the short circuit current'}
+      - {label: B, md: 'improves system stability', correct: true}
+      - {label: C, md: 'decreases system stability'}
+      - {label: D, md: 'increases the short circuit current'}
+    solution: |
+      **Idea used:** equal area criterion: the sooner the fault is cleared, the smaller the accelerating area.
+
+      1. Faster clearing keeps the rotor angle below the critical clearing angle, so the system stays in step: **stability improves**.
+      2. The breaker does not change the fault current itself (A, D).
+
+      **Answer: (B).**
+  - n: "2.1"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      For the two port network shown (a π network: a 10 Ω resistor across port 1, a 10 Ω resistor in series between the
+      ports, and a 10 Ω resistor across port 2), the admittance matrix is ______ (the paper gave no options; these four
+      are ours)
+    options:
+      - {label: A, md: '$\begin{bmatrix} 0.2 & -0.1 \\ -0.1 & 0.2 \end{bmatrix}$ S', correct: true}
+      - {label: B, md: '$\begin{bmatrix} 0.1 & -0.1 \\ -0.1 & 0.1 \end{bmatrix}$ S'}
+      - {label: C, md: '$\begin{bmatrix} 0.2 & 0.1 \\ 0.1 & 0.2 \end{bmatrix}$ S'}
+      - {label: D, md: '$\begin{bmatrix} 20 & 10 \\ 10 & 20 \end{bmatrix}$ Ω'}
+    solution: |
+      **Idea used:** for a π network, $Y_{11} = y_a + y_b$, $Y_{22} = y_c + y_b$, $Y_{12} = Y_{21} = -y_b$ (b is the series branch).
+
+      1. Each branch is 0.1 S.
+      2. $Y_{11} = Y_{22} = 0.2$ S; $Y_{12} = Y_{21} = -0.1$ S.
+
+      **Trap:** (D) is the z-matrix of a T network, a different thing.
+
+      **Answer: (A).**
+  - n: "2.7"
+    marks: 2
+    type: NAT
+    difficulty: 2
+    topic: ec9-mutual
+    status: REVIEWED
+    stem: |
+      Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of
+      10 A. When the terminals of one of the coils are reversed, the current drawn is 8 A. The coefficient of coupling
+      between the two coils is ______
+    nat: {min: 0.10, max: 0.12}
+    options:
+      - {label: A, md: '0.11', correct: true}
+      - {label: B, md: '0.22'}
+      - {label: C, md: '0.8'}
+      - {label: D, md: '0.5'}
+    solution: |
+      **Idea used:** series aiding gives $2L + 2M$, series opposing gives $2L - 2M$; aiding has the **larger** reactance, so the **smaller** current.
+
+      1. 8 A (aiding): $\omega(2L + 2M) = 200/8 = 25$ Ω.
+      2. 10 A (opposing): $\omega(2L - 2M) = 200/10 = 20$ Ω.
+      3. Add: $4\omega L = 45$; subtract: $4\omega M = 5$.
+      4. $k = \dfrac{M}{\sqrt{L \cdot L}} = \dfrac{M}{L} = \dfrac{5}{45} = 0.111$.
+
+      **Answer: 0.11.**
+  - n: "2.8"
+    marks: 2
+    type: NAT
+    difficulty: 1
+    topic: ef2-capacitance
+    status: REVIEWED
+    stem: |
+      The capacitance of an isolated sphere of radius 10 cm in air is equal to ______ pF.
+    nat: {min: 11.0, max: 11.2}
+    options:
+      - {label: A, md: '1.11'}
+      - {label: B, md: '11.1', correct: true}
+      - {label: C, md: '111'}
+      - {label: D, md: '0.9'}
+    solution: |
+      **Idea used:** $C = 4\pi\varepsilon_0 r$, and $4\pi\varepsilon_0 = \dfrac{1}{9\times10^9}$.
+
+      1. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F $= 11.1$ pF.
+
+      **Answer: 11.1 pF.**
+  - n: "2.12"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      An op-amp has its non-inverting input grounded. Two inputs, 1 V and 2 V, are applied to the inverting input, each
+      through a 1 kΩ resistor, and a 1 kΩ resistor is connected from the output to the inverting input. The circuit acts as
+      a ______ and for the given inputs, its output voltage is ______ V. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'summing amplifier (adder); −3 V', correct: true}
+      - {label: B, md: 'summing amplifier (adder); +3 V'}
+      - {label: C, md: 'subtractor; −1 V'}
+      - {label: D, md: 'integrator; −3 V'}
+    solution: |
+      **Idea used:** inverting summer: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$.
+
+      1. All resistors are 1 kΩ: $V_o = -(1 + 2) = -3$ V.
+
+      **Answer: (A).**
+  - n: "2.15"
+    marks: 2
+    type: NAT
+    difficulty: 2
+    topic: ct3-routh
+    status: REVIEWED
+    stem: |
+      The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has
+      ______ pole(s) in the right-half s-plane.
+    nat: {min: 2, max: 2}
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1'}
+      - {label: C, md: '2', correct: true}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** Routh array of the denominator; the number of sign changes in the first column = poles in the right half.
+
+      1. $s^4$: 1, −39, 84. $s^3$: 6, 19.
+      2. $s^2$: $\dfrac{6(-39) - 19}{6} = -42.17$, 84.
+      3. $s^1$: $\dfrac{-42.17 \times 19 - 6 \times 84}{-42.17} = \dfrac{-801 - 504}{-42.17} = 30.95$.
+      4. $s^0$: 84.
+      5. First column: 1, 6, −42.17, 30.95, 84: two sign changes → **2 poles** in the right half.
+
+      **Quick check:** the −39 coefficient alone shows the system is unstable (not all coefficients positive).
+
+      **Answer: 2.**
+  - n: "2.16"
+    marks: 2
+    type: NAT
+    difficulty: 2
+    topic: ct5-margins
+    status: REVIEWED
+    stem: |
+      A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of
+      ______ dB.
+    nat: {min: 33.4, max: 33.8}
+    options:
+      - {label: A, md: '15.6'}
+      - {label: B, md: '27.6'}
+      - {label: C, md: '33.6', correct: true}
+      - {label: D, md: '48'}
+    solution: |
+      **Idea used:** at the phase crossover the phase is −180°; GM $= 1/|G(j\omega_{pc})|$.
+
+      1. $90° + \tan^{-1}\dfrac\omega2 + \tan^{-1}\dfrac\omega4 = 180°$, so $\dfrac\omega2 \cdot \dfrac\omega4 = 1$: $\omega_{pc} = \sqrt8$.
+      2. $|G| = \dfrac{1}{\sqrt8\sqrt{12}\sqrt{24}} = \dfrac{1}{\sqrt{2304}} = \dfrac1{48}$.
+      3. GM $= 48$, i.e. $20\log48 = 33.6$ dB.
+
+      **Hand check:** Routh on $s^3 + 6s^2 + 8s + K$ gives $K_{max} = 48$ ✓; $20\log48 = 20(1.681) = 33.6$.
+
+      **Trap:** 48 (D) is the GM as a ratio, not in dB.
+
+      **Answer: 33.6 dB.**
+  - n: "2.17"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At
+      no-load, the motor draws 6 A from a 200 V supply and runs at 1000 rpm. The rotational loss of the machine is ______ W
+      and the no load torque is ______ N-m. (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: '784 W, 7.49 N-m', correct: true}
+      - {label: B, md: '1200 W, 11.46 N-m'}
+      - {label: C, md: '800 W, 7.64 N-m'}
+      - {label: D, md: '1164 W, 11.1 N-m'}
+    solution: |
+      **Idea used:** at no load, all the developed power $E_bI_a$ goes into rotational loss.
+
+      1. Field current $= 200/100 = 2$ A, so $I_a = 6 - 2 = 4$ A.
+      2. $E_b = 200 - 4 \times 1 = 196$ V.
+      3. Rotational loss $= 196 \times 4 = 784$ W.
+      4. $\omega = 2\pi \times 1000/60 = 104.7$ rad/s; torque $= 784/104.7 = 7.49$ N-m.
+
+      **Trap:** 800 W (C) forgets the armature drop; 1200 W (B) is the whole input.
+
+      **Answer: (A).**
+  - n: "2.19"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em7-speed-control
+    status: REVIEWED
+    stem: |
+      A 3-phase, 20 kW, 400 V, 1470 rpm, 50 Hz squirrel cage induction motor develops a torque of 100 N-m at a speed of
+      1400 rpm. If the motor is connected to a 30 Hz supply, for keeping the same air-gap flux, the supply voltage should
+      be ______ V and for the same load torque, the new speed will be ______ rpm. (The paper gave no options; these four
+      are ours.)
+    options:
+      - {label: A, md: '240 V, 800 rpm', correct: true}
+      - {label: B, md: '240 V, 840 rpm'}
+      - {label: C, md: '400 V, 800 rpm'}
+      - {label: D, md: '240 V, 882 rpm'}
+    solution: |
+      **Idea used:** same flux means V/f constant; then the same torque needs the same slip speed (rpm).
+
+      1. $V = 400 \times 30/50 = 240$ V.
+      2. At 50 Hz, 100 N-m is at 1400 rpm: slip speed $= 1500 - 1400 = 100$ rpm.
+      3. At 30 Hz, $N_s = 900$ rpm, so $N = 900 - 100 = 800$ rpm.
+
+      **Answer: (A).**
+  - n: "2.20"
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two
+      sections of the field coil are connected in series, and in another case (ii) the two sections are connected in
+      parallel. If the motor takes the rated current in both the cases, then torque (i) : torque (ii) is ______ and speed
+      (i) : speed (ii) is ______. (Neglect the effect of magnetic saturation.) (The paper gave no options; these four are
+      ours.)
+    options:
+      - {label: A, md: '2 : 1 and 1 : 2', correct: true}
+      - {label: B, md: '1 : 2 and 2 : 1'}
+      - {label: C, md: '4 : 1 and 1 : 4'}
+      - {label: D, md: '1 : 1 and 1 : 1'}
+    solution: |
+      **Idea used:** without saturation, flux ∝ field mmf; $T \propto \phi I$ and $N \propto E/\phi$.
+
+      1. Let each section have N turns and the motor current be I.
+      2. Series: both sections carry I, mmf $= 2NI$.
+      3. Parallel: each section carries $I/2$, mmf $= 2 \times N \times I/2 = NI$.
+      4. Flux ratio (i) : (ii) $= 2 : 1$. Same current, so torque ratio $= 2 : 1$.
+      5. Back emf is nearly the same (same current, small drops), so speed ratio $= 1 : 2$.
+
+      **Answer: (A).**
+  - n: "2.21"
+    marks: 2
+    type: NAT
+    difficulty: 1
+    topic: ef4-waves
+    status: REVIEWED
+    stem: |
+      The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be
+      ______ m/s (in units of $10^8$ m/s).
+    nat: {min: 1.72, max: 1.74}
+    options:
+      - {label: A, md: '1.0'}
+      - {label: B, md: '1.73', correct: true}
+      - {label: C, md: '3.0'}
+      - {label: D, md: '5.2'}
+    solution: |
+      **Idea used:** $v = \dfrac{c}{\sqrt{\varepsilon_r}}$ (non-magnetic insulation).
+
+      1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3 \times 10^8 = 1.73\times10^8$ m/s.
+
+      **Answer: 1.73 × 10⁸ m/s.**
+  - n: "2.23"
+    marks: 2
+    type: NAT
+    difficulty: 1
+    topic: ps8-per-unit
+    status: REVIEWED
+    stem: |
+      The synchronous reactance of a 200 MVA, 10 kV, 3-phase, 50 Hz generator is 1.0 p.u. at its own base. Its p.u.
+      reactance at 100 MVA, 20 kV base will be ______
+    nat: {min: 0.125, max: 0.125}
+    options:
+      - {label: A, md: '0.125', correct: true}
+      - {label: B, md: '0.25'}
+      - {label: C, md: '0.5'}
+      - {label: D, md: '2.0'}
+    solution: |
+      **Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+
+      1. $= 1.0 \times \dfrac{100}{200} \times \left(\dfrac{10}{20}\right)^2 = 0.5 \times 0.25 = 0.125$ pu.
+
+      **Answer: 0.125.**
+  - n: "2.24"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      A single-phase alternator has a synchronous reactance of 2 ohms and negligible resistance. If it supplies 10 A to a
+      purely capacitive load at 200 V, then generated e.m.f will be ______ V and the regulation will be ______ %. (The
+      paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: '180 V, −10%', correct: true}
+      - {label: B, md: '220 V, +10%'}
+      - {label: C, md: '201 V, +0.5%'}
+      - {label: D, md: '180 V, +10%'}
+    solution: |
+      **Idea used:** $E = V + jX_sI$. For a purely capacitive load, I leads V by 90°, so $jX_sI$ points **against** V.
+
+      1. Take $V = 200\angle0°$, $I = 10\angle90° = j10$.
+      2. $jX_sI = j2 \times j10 = -20$.
+      3. $E = 200 - 20 = 180$ V.
+      4. Regulation $= \dfrac{E - V}{V} = \dfrac{180 - 200}{200} = -10\%$. When the load is removed, the voltage falls to 180 V: a leading load gives negative regulation.
+
+      **Answer: (A).**
+  - n: "2.25"
+    marks: 2
+    type: NAT
+    difficulty: 2
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in
+      delta/delta. The bank supplies a 20 kVA, unity p.f. 3-phase load. If one of the single-phase transformers develops a
+      fault, and is removed, the load carried by each of the two transformers now operating in open delta will be ______ kVA.
+    nat: {min: 11.5, max: 11.6}
+    options:
+      - {label: A, md: '10'}
+      - {label: B, md: '11.55', correct: true}
+      - {label: C, md: '15'}
+      - {label: D, md: '6.67'}
+    solution: |
+      **Idea used:** in open delta, each transformer carries the full line current at its phase voltage, so each takes $S/\sqrt3$.
+
+      1. Each: $20/\sqrt3 = 11.55$ kVA (within its 15 kVA rating).
+
+      **Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
+
+      **Answer: 11.55 kVA.**
