@@ -1,5 +1,11 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 8 Dec 2026, 23:15 IST (scheduled run): Task #72 NOT started
+- This new session had no GATE PDFs (`/mnt/user-data/uploads/power-prep-git/sources/04_gate_ee/` missing) and no helper
+  scripts (`/home/claude/work/` missing: gq.py, gcrop.py, r*_lib.py, qedit.py). No `sources/` or `dump/` in the repo either.
+- So no questions were written (rule: do not guess content). Repo is linked at `/home/claude/pp-repo`.
+- Next: the owner attaches the GATE EE PDFs (2007-2026, plus old papers) to a session; then do Task #72 as below.
+
 Read this first in a new session, then `CLAUDE.md` and `content/crash/README.md`.
 
 ## Done in the previous session
