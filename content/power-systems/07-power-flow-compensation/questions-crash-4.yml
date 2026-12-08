@@ -270,6 +270,9 @@
     q: '32'
     marks: 1
     primary: true
+  - code: GATE-1998
+    q: '2.9'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

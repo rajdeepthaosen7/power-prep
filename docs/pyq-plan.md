@@ -64,7 +64,7 @@ Tick each paper when it is complete in the portal.
 |---|---|
 | 1. Backend | done 27 Nov 2026 (API below) |
 | 2. UI mockup, then UI | done 27 Nov 2026: mockup https://claude.ai/artifact/7bh3YuzxmTZjv1cnewn1dN approved; built on the frontend `preview` branch |
-| 3. GATE EE papers | 4 of about 45 (counting sets): GATE 2016 Set 1 and Set 2 complete, 27 Nov 2026; GATE 2004 complete, 8 Dec 2026 (`content/gate-papers/2004.yml`, 62 questions + 25 already in chapters; Q12, Q68, Q70 left out, reasons in the file; no official key exists for 2004, so answers are ours, status REVIEWED); GATE 2005 complete, 8 Dec 2026 (`2005.yml`, 68 questions + 10 in chapters; maths, 8085 and Q73 left out) |
+| 3. GATE EE papers | 5 of about 45 (counting sets): GATE 2016 Set 1 and Set 2 complete, 27 Nov 2026; GATE 2004 complete, 8 Dec 2026 (`content/gate-papers/2004.yml`, 62 questions + 25 already in chapters; Q12, Q68, Q70 left out, reasons in the file; no official key exists for 2004, so answers are ours, status REVIEWED); GATE 2005 complete, 8 Dec 2026 (`2005.yml`, 68 questions + 10 in chapters; maths, 8085 and Q73 left out); GATE 1998 Section A complete, 8 Dec 2026 (`1998.yml`, 23 questions + 16 in chapters + 3 added as sources of APSC copies; Section B is descriptive) |
 | 4. GATE EC (4 subjects) | not started |
 | 5. JE/AE Machines set | not started |
 

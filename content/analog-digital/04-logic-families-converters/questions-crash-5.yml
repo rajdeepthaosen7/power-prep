@@ -7,6 +7,9 @@
     q: '16'
     marks: 1.5
     primary: true
+  - code: GATE-1998
+    q: '1.21'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -38,6 +41,9 @@
     q: '82'
     marks: 1.5
     primary: true
+  - code: GATE-1998
+    q: '1.20'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
