@@ -198,6 +198,9 @@
     q: '93'
     marks: 1.5
     primary: true
+  - code: GATE-2003
+    q: '39'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
