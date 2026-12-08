@@ -1,0 +1,1560 @@
+# GATE EE 2005. Source: EE-2005.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
+# IIT did not publish an answer key for GATE 2005, so every answer here was solved by us (status REVIEWED).
+# Figures are described in words in the stem; where the options were drawings, they are described in words too.
+# Already written in chapter files, so not here: Q1, Q2, Q4, Q5, Q18, Q26, Q30, Q33, Q65, Q67.
+# Left out: engineering mathematics Q9-Q12 and Q41-Q46 (not in the APSC Paper I syllabus); Q24 (8085 instruction);
+#   Q73 (both the input/output waveforms and the four option circuits are drawings that words cannot carry safely).
+# Kept from the maths part because they are Signals topics: Q47 (final value), Q48 (Fourier series), Q49 (inverse z-transform).
+# Q58: the GATE Forum copy prints the self reactance as 0.5 Ω/km; the paper's value is 0.4 Ω/km (examside.com copy), the
+#   value that gives the options.
+# Q81-Q85 are linked answer pairs; they are numbered 81a, 81b, ... here.
+paper: {source: GATE-2005, q_prefix: "", key_prefix: gate2005, title: "GATE EE 2005"}
+questions:
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      In a two-port network, $Z_1$ is a shunt element across port 1, and $Z_2$ is a series element from the top of port 1
+      to the top of port 2 (port 2 has nothing across it). The Z-matrix is given by
+    options:
+      - {label: A, md: '$\begin{bmatrix} Z_1 & Z_1 + Z_2 \\ Z_1 + Z_2 & Z_2 \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} Z_1 & Z_1 \\ Z_1 + Z_2 & Z_2 \end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix} Z_1 & Z_2 \\ Z_2 & Z_1 + Z_2 \end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix} Z_1 & Z_1 \\ Z_1 & Z_1 + Z_2 \end{bmatrix}$', correct: true}
+    solution: |
+      **Idea used:** $Z_{11} = V_1/I_1$ and $Z_{21} = V_2/I_1$ with port 2 open; $Z_{22}$, $Z_{12}$ with port 1 open.
+
+      1. Port 2 open: no current in $Z_2$, so $V_1 = I_1Z_1$ and $V_2 = V_1$. So $Z_{11} = Z_1$, $Z_{21} = Z_1$.
+      2. Port 1 open: $I_2$ flows through $Z_2$ and then $Z_1$. $V_2 = I_2(Z_1 + Z_2)$, $V_1 = I_2Z_1$. So $Z_{22} = Z_1 + Z_2$, $Z_{12} = Z_1$.
+
+      **Check:** a passive network is reciprocal, so $Z_{12} = Z_{21}$. Options (A) and (D) pass this; only (D) has $Z_{11} = Z_1$ and $Z_{22} = Z_1 + Z_2$.
+
+      **Answer: (D).**
+  - n: 6
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct1-transfer-function
+    status: REVIEWED
+    stem: |
+      A system with zero initial conditions has the closed loop transfer function $T(s) = \dfrac{s^2 + 4}{(s + 1)(s + 4)}$.
+      The system output is zero at the frequency
+    options:
+      - {label: A, md: '0.5 rad/s'}
+      - {label: B, md: '1 rad/s'}
+      - {label: C, md: '2 rad/s', correct: true}
+      - {label: D, md: '4 rad/s'}
+    solution: |
+      **Idea used:** for a sine input of frequency $\omega$, the steady output has size $|T(j\omega)|$.
+
+      1. $T(j\omega) = \dfrac{4 - \omega^2}{(1 + j\omega)(4 + j\omega)}$.
+      2. The top is zero when $\omega^2 = 4$, i.e. $\omega = $ **2 rad/s** (the zeros of $T(s)$ are at $s = \pm j2$).
+
+      **Answer: (C) 2 rad/s.**
+  - n: 7
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct4-rules
+    status: REVIEWED
+    stem: |
+      The root locus plot of a third order system (location of poles not given) consists of three straight lines starting
+      at the origin: one along the negative real axis, and two going out at ±60° through the points $1 \pm j\sqrt3$ and
+      $2 \pm j2\sqrt3$. The open loop transfer function is
+    options:
+      - {label: A, md: '$\dfrac{K}{s^3}$', correct: true}
+      - {label: B, md: '$\dfrac{K}{s^2(s + 1)}$'}
+      - {label: C, md: '$\dfrac{K}{s(s^2 + 1)}$'}
+      - {label: D, md: '$\dfrac{K}{s(s^2 - 1)}$'}
+    solution: |
+      **Idea used:** with three open-loop poles and no zeros, the asymptotes are at 60°, 180°, 300° from the centroid.
+
+      1. All three branches are straight lines from the origin, so all three poles are **at the origin** and the centroid is 0.
+      2. Check: $1 + K/s^3 = 0$ gives $s^3 = -K$, so $s = K^{1/3}\angle60°$, $\angle180°$, $\angle300°$: exactly the three rays.
+      3. The other options have poles away from the origin (−1, $\pm j$, $\pm1$), so their loci would not all start at 0.
+
+      **Answer: (A) $K/s^3$.**
+  - n: 8
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct5-margins
+    status: REVIEWED
+    stem: |
+      The gain margin of a unity feedback control system with the open loop transfer function $G(s) = \dfrac{s + 1}{s^2}$ is
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '$\dfrac{1}{\sqrt2}$'}
+      - {label: C, md: '$\sqrt2$'}
+      - {label: D, md: '$\infty$', correct: true}
+    solution: |
+      **Idea used:** gain margin is read where the phase is −180° (the phase crossover).
+
+      1. $\angle G(j\omega) = \tan^{-1}\omega - 180°$.
+      2. For every $\omega > 0$, $\tan^{-1}\omega > 0$, so the phase stays **above** −180°; it never reaches −180°.
+      3. With no phase crossover, the gain can be raised without limit: GM $= \infty$.
+
+      **Answer: (D) $\infty$.**
+  - n: 13
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em3-equivalent
+    status: REVIEWED
+    stem: |
+      The equivalent circuit of a transformer has leakage reactances $X_1$, $X_2'$ and magnetizing reactance $X_M$. Their
+      magnitudes satisfy
+    options:
+      - {label: A, md: '$X_1 \gg X_2'' \gg X_M$'}
+      - {label: B, md: '$X_1 \ll X_2'' \ll X_M$'}
+      - {label: C, md: '$X_1 \approx X_2'' \gg X_M$'}
+      - {label: D, md: '$X_1 \approx X_2'' \ll X_M$', correct: true}
+    solution: |
+      **Idea used:** leakage flux is small and the magnetizing current is small.
+
+      1. Primary and secondary leakage reactances, referred to one side, are about equal (each a few per cent).
+      2. The magnetizing current is only 2–5% of rated current, so $X_M$ is very large (tens of per unit).
+
+      **Answer: (D) $X_1 \approx X_2' \ll X_M$.**
+  - n: 14
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      Which three-phase connection can be used in a transformer to introduce a phase difference of 30° between its output
+      and corresponding input line voltages?
+    options:
+      - {label: A, md: 'Star - Star'}
+      - {label: B, md: 'Star - Delta', correct: true}
+      - {label: C, md: 'Delta - Delta'}
+      - {label: D, md: 'Delta - Zigzag'}
+    solution: |
+      **Idea used:** Y-Y and Δ-Δ give 0° (or 180°); Y-Δ and Δ-Y give ±30°.
+
+      1. In a Y-Δ transformer the secondary line voltage equals a phase-winding voltage, which is in phase with a primary **phase** voltage; the primary line voltage leads that by 30°.
+
+      **Trap:** Δ-zigzag gives 0° (zigzag is used to get Δ-Y-like behaviour with no phase shift in some groups).
+
+      **Answer: (B) Star - Delta.**
+  - n: 15
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-equivalent-torque
+    status: REVIEWED
+    stem: |
+      On the torque/speed curve of an induction motor, four points of operation are marked: W at a negative speed with
+      positive torque, X and Y at positive speeds below synchronous speed (X before and Y after the peak torque), and Z just
+      above synchronous speed with negative torque. Which one of them represents operation at a slip greater than 1?
+    options:
+      - {label: A, md: 'W', correct: true}
+      - {label: B, md: 'X'}
+      - {label: C, md: 'Y'}
+      - {label: D, md: 'Z'}
+    solution: |
+      **Idea used:** $s = (N_s - N)/N_s$; $s > 1$ means $N < 0$ (the rotor turns against the field: braking/plugging).
+
+      1. W: negative speed, so $s > 1$.
+      2. X and Y: $0 < N < N_s$, so $0 < s < 1$ (motoring).
+      3. Z: $N > N_s$, so $s < 0$ (generating).
+
+      **Answer: (A) W.**
+  - n: 16
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-slip-power
+    status: REVIEWED
+    stem: |
+      For an induction motor operating at a slip $s$, the ratio of gross power output to air gap power is equal to
+    options:
+      - {label: A, md: '$(1 - s)^2$'}
+      - {label: B, md: '$(1 - s)$', correct: true}
+      - {label: C, md: '$\sqrt{1 - s}$'}
+      - {label: D, md: '$(1 - \sqrt s)$'}
+    solution: |
+      **Idea used:** air-gap power splits as $P_g$ : rotor copper loss : gross mechanical power $= 1 : s : (1 - s)$.
+
+      1. $P_{mech} = (1 - s)P_g$, so the ratio is $(1 - s)$.
+
+      **Answer: (B) $(1 - s)$.**
+  - n: 17
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps8-per-unit
+    status: REVIEWED
+    stem: |
+      The p.u. parameters for a 500 MVA machine on its own base are: inertia M = 20 p.u.; reactance X = 2 p.u. The p.u.
+      values of inertia and reactance on a 100 MVA common base, respectively, are
+    options:
+      - {label: A, md: '4, 0.4'}
+      - {label: B, md: '100, 10'}
+      - {label: C, md: '4, 10'}
+      - {label: D, md: '100, 0.4', correct: true}
+    solution: |
+      **Idea used:** inertia (stored energy over base MVA) goes **up** with a smaller base; impedance goes **down** with a smaller base.
+
+      1. $M_{new} = 20 \times \dfrac{500}{100} = 100$ p.u.
+      2. $X_{new} = 2 \times \dfrac{100}{500} = 0.4$ p.u.
+
+      **Trap:** scaling both the same way gives (A) or (B).
+
+      **Answer: (D) 100, 0.4.**
+  - n: 19
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps2-insulators
+    status: REVIEWED
+    stem: |
+      The insulation strength of an EHV transmission line is mainly governed by
+    options:
+      - {label: A, md: 'load power factor'}
+      - {label: B, md: 'switching over-voltages', correct: true}
+      - {label: C, md: 'harmonics'}
+      - {label: D, md: 'corona'}
+    solution: |
+      **Idea used:** which over-voltage sets the insulation level.
+
+      1. Below about 300 kV, lightning over-voltages decide the insulation.
+      2. At EHV (400 kV and above), switching surges (2.5–3 times the peak phase voltage) are larger than what lightning gives, so **switching over-voltages** govern the insulation design.
+
+      **Trap:** corona decides the conductor size, not the insulation level.
+
+      **Answer: (B) switching over-voltages.**
+  - n: 20
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps17-hvdc
+    status: REVIEWED
+    stem: |
+      High Voltage DC (HVDC) transmission is mainly used for
+    options:
+      - {label: A, md: 'bulk power transmission over very long distances', correct: true}
+      - {label: B, md: 'inter-connecting two systems with the same nominal frequency'}
+      - {label: C, md: 'eliminating reactive power requirement in the operation'}
+      - {label: D, md: 'minimizing harmonics at the converter stations'}
+    solution: |
+      **Idea used:** beyond the break-even distance (about 500–800 km overhead), HVDC is cheaper than HVAC.
+
+      1. Its main use is **bulk power over long distances** (and long cables).
+      2. It is also used to link systems of *different* frequencies or unsynchronised systems (option B says the same frequency, so it is not the main use).
+      3. Converters **need** reactive power and **produce** harmonics, so (C) and (D) are false.
+
+      **Answer: (A).**
+  - n: 21
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me2-ac-bridges
+    status: REVIEWED
+    stem: |
+      The Q-meter works on the principle of
+    options:
+      - {label: A, md: 'mutual inductance'}
+      - {label: B, md: 'self inductance'}
+      - {label: C, md: 'series resonance', correct: true}
+      - {label: D, md: 'parallel resonance'}
+    solution: |
+      **Idea used:** at series resonance, the capacitor voltage is $Q$ times the applied voltage.
+
+      1. The coil is put in series with a tuning capacitor and a small known voltage.
+      2. At resonance $V_C = QV$, so the voltmeter across C can be marked directly in Q.
+
+      **Answer: (C) series resonance.**
+  - n: 22
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me1-pmmc
+    status: REVIEWED
+    stem: |
+      A PMMC voltmeter is connected across a series combination of a DC voltage source $V_1 = 2$ V and an AC voltage source
+      $v_2(t) = 3\sin(4t)$ V. The meter reads
+    options:
+      - {label: A, md: '2 V', correct: true}
+      - {label: B, md: '5 V'}
+      - {label: C, md: '$\left(2 + \dfrac{\sqrt3}{2}\right)$ V'}
+      - {label: D, md: '$\left(\dfrac{\sqrt{17}}{2}\right)$ V'}
+    solution: |
+      **Idea used:** a PMMC meter reads the **average** value.
+
+      1. Average of $3\sin 4t$ over a cycle is 0.
+      2. Reading $= 2 + 0 = $ **2 V**.
+
+      **Trap:** $\sqrt{17/2}$ V is the rms value (a moving-iron meter would read that).
+
+      **Answer: (A) 2 V.**
+  - n: 23
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: REVIEWED
+    stem: |
+      Assume that $D_1$ and $D_2$ are ideal diodes. A 1 mA dc current source pushes current up into the top node T and takes
+      it back from the bottom node G. Between T and G there are two 2 kΩ resistors in series, with middle node M. Diode
+      $D_1$ goes from T (anode) to M (cathode). Diode $D_2$ goes from G (anode) to M (cathode); its current is $I$. The value
+      of current $I$ is
+    options:
+      - {label: A, md: '0 mA', correct: true}
+      - {label: B, md: '0.5 mA'}
+      - {label: C, md: '1 mA'}
+      - {label: D, md: '2 mA'}
+    solution: |
+      **Idea used:** guess the diode states and check the guess.
+
+      1. $D_1$ ON shorts the upper 2 kΩ, so the 1 mA goes T → $D_1$ → M → lower 2 kΩ → G.
+      2. Then $V_M - V_G = 1\text{ mA} \times 2\text{ kΩ} = 2$ V.
+      3. $D_2$ has anode at G and cathode at M, so it sees −2 V: reverse biased, OFF.
+      4. So $I = $ **0 mA**.
+
+      **Answer: (A) 0 mA.**
+  - n: 25
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      A 10 V source feeds, through 1 kΩ, a node D. An ideal N-channel MOSFET (threshold +1.0 V) has its drain at D, source
+      at the negative rail (node b), and gate held at +2 V above the source by a 2 V cell. From D, a further 1 kΩ goes to
+      node a, and a 2 kΩ resistor is connected between a and b. The voltage $V_{ab}$ between nodes a and b is
+    options:
+      - {label: A, md: '5 V'}
+      - {label: B, md: '2 V'}
+      - {label: C, md: '1 V'}
+      - {label: D, md: '0 V', correct: true}
+    solution: |
+      **Idea used:** an **ideal** MOSFET switched ON is a short circuit from drain to source.
+
+      1. $V_{GS} = 2$ V $> V_T = 1$ V, so the MOSFET is ON.
+      2. It shorts node D to node b, so no voltage reaches the 1 kΩ + 2 kΩ branch.
+      3. $V_{ab} = $ **0 V**.
+
+      **Trap:** with the MOSFET off, $V_{ab} = 10 \times 2/4 = 5$ V (option A).
+
+      **Answer: (D) 0 V.**
+  - n: 27
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      A digital-to-analog converter with a full-scale output voltage of 3.5 V has a resolution close to 14 mV. Its bit size is
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '8', correct: true}
+      - {label: C, md: '16'}
+      - {label: D, md: '32'}
+    solution: |
+      **Idea used:** resolution $\approx V_{FS}/2^n$.
+
+      1. $2^n \approx 3.5/0.014 = 250$.
+      2. $2^8 = 256$, so $n = $ **8**.
+
+      **Answer: (B) 8.**
+  - n: 28
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe1-transistors
+    status: REVIEWED
+    stem: |
+      The conduction loss versus device current characteristic of a power MOSFET is best approximated by
+    options:
+      - {label: A, md: 'a parabola', correct: true}
+      - {label: B, md: 'a straight line'}
+      - {label: C, md: 'a rectangular hyperbola'}
+      - {label: D, md: 'an exponentially decaying function'}
+    solution: |
+      **Idea used:** an ON MOSFET behaves as a resistance $R_{DS(on)}$.
+
+      1. Conduction loss $= I^2R_{DS(on)}$, which is a **parabola** in $I$.
+
+      **Trap:** a diode, thyristor or IGBT has a near-constant voltage drop, so its loss $\approx V_{on}I$ is nearly a straight line.
+
+      **Answer: (A) a parabola.**
+  - n: 29
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe2-three-phase
+    status: REVIEWED
+    stem: |
+      A three-phase diode bridge rectifier is fed from a 400 V RMS, 50 Hz, three-phase AC source. If the load is purely
+      resistive, the peak instantaneous output voltage is equal to
+    options:
+      - {label: A, md: '400 V'}
+      - {label: B, md: '$400\sqrt2$ V', correct: true}
+      - {label: C, md: '$400\sqrt{\dfrac{2}{3}}$ V'}
+      - {label: D, md: '$\dfrac{400}{\sqrt3}$ V'}
+    solution: |
+      **Idea used:** a 3-phase bridge output is always one line-to-line voltage, so its peak is the peak line voltage.
+
+      1. 400 V is the rms line voltage, so the peak is $400\sqrt2 = 566$ V.
+
+      **Trap:** $400\sqrt{2/3}$ is the peak **phase** voltage (the peak for a half-wave, 3-pulse rectifier).
+
+      **Answer: (B) $400\sqrt2$ V.**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      A series RL circuit is fed from a constant magnitude, variable frequency sinusoidal voltage source $v_{IN}$. At 100 Hz,
+      the R and L elements each have a voltage drop $u_{RMS}$. If the frequency of the source is changed to 50 Hz, the new
+      voltage drop across R is
+    options:
+      - {label: A, md: '$\sqrt{\dfrac58}\,u_{RMS}$'}
+      - {label: B, md: '$\sqrt{\dfrac23}\,u_{RMS}$'}
+      - {label: C, md: '$\sqrt{\dfrac85}\,u_{RMS}$', correct: true}
+      - {label: D, md: '$\sqrt{\dfrac32}\,u_{RMS}$'}
+    solution: |
+      **Idea used:** equal drops mean $X_L = R$ at 100 Hz; $X_L$ halves at 50 Hz.
+
+      1. At 100 Hz: $V_{IN} = \sqrt{u^2 + u^2} = \sqrt2\,u$.
+      2. At 50 Hz: $X_L = R/2$, so $|Z| = R\sqrt{1 + 1/4} = R\sqrt{5}/2$.
+      3. $V_R = V_{IN}\dfrac{R}{|Z|} = \sqrt2\,u \times \dfrac{2}{\sqrt5} = \sqrt{\dfrac{8}{5}}\,u$.
+
+      **Check:** less inductance means more voltage on R, so the answer must be more than $u$: only (C) and (D) are, and $\sqrt{8/5} < \sqrt2$ as it must be.
+
+      **Answer: (C).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec11-unbalanced
+    status: REVIEWED
+    stem: |
+      Two equal resistors $R_1$ are connected in series between lines R and Y of a balanced three-phase supply, and line B
+      is connected to their middle point. The ratio of the line currents $I_R : I_Y : I_B$ is given by
+    options:
+      - {label: A, md: '$1 : 1 : \sqrt3$', correct: true}
+      - {label: B, md: '1 : 1 : 2'}
+      - {label: C, md: '1 : 1 : 0'}
+      - {label: D, md: '$1 : 1 : \sqrt{\dfrac32}$'}
+    solution: |
+      **Idea used:** each resistor has a line voltage across it; the middle point is held at the B line.
+
+      1. $I_R = V_{RB}/R_1$ and $I_Y = V_{YB}/R_1$: both have size $V_L/R_1$.
+      2. $I_B = -(I_R + I_Y)$. $V_{RB}$ and $V_{YB}$ are 60° apart, so their sum has size $2V_L\cos30° = \sqrt3\,V_L$.
+      3. So $I_B = \sqrt3\,V_L/R_1$, and the ratio is $1 : 1 : \sqrt3$.
+
+      **Answer: (A) $1 : 1 : \sqrt3$.**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec5-initial-final
+    status: REVIEWED
+    stem: |
+      A 10 V dc source feeds, through 10 Ω, an ideal 10 mH inductor. A switch is connected directly across the inductor.
+      The circuit is in steady state with the switch open, and the switch is closed at $t = 0$. The current through the
+      inductor at $t = 0^+$ equals
+    options:
+      - {label: A, md: '0 A'}
+      - {label: B, md: '0.5 A'}
+      - {label: C, md: '1 A', correct: true}
+      - {label: D, md: '2 A'}
+    solution: |
+      **Idea used:** inductor current cannot change instantly.
+
+      1. Before closing, steady state: the inductor is a short, so $i_L = 10/10 = 1$ A.
+      2. At $t = 0^+$ it is still **1 A** (it then circulates through the switch; an ideal inductor keeps it).
+
+      **Answer: (C) 1 A.**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef2-dielectrics
+    status: REVIEWED
+    stem: |
+      A metal-dielectric-semiconductor specimen lies along $x$: metal from 0 to $X_1$, dielectric from $X_1$ to $X_2$,
+      semiconductor from $X_2$ to $X_3$. There is positive surface charge on the metal at $X_1$, no charge in the dielectric,
+      and negative charge in the semiconductor whose density decreases from $X_2$ to $X_3$. The magnitude of the electric
+      field $|E|$ along $x$ is
+    options:
+      - {label: A, md: 'zero from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$', correct: true}
+      - {label: B, md: 'constant from 0 to $X_2$; falling to zero from $X_2$ to $X_3$'}
+      - {label: C, md: 'rising from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$'}
+      - {label: D, md: 'zero up to $X_1$; then falling steadily from $X_1$ to zero at $X_3$'}
+    solution: |
+      **Idea used:** Gauss's law in one dimension: $dE/dx = \rho/\varepsilon$.
+
+      1. Inside the metal (a conductor), $E = 0$.
+      2. The positive surface charge at $X_1$ makes $E$ **jump** to a value there.
+      3. In the dielectric $\rho = 0$, so $E$ stays **constant**.
+      4. In the semiconductor $\rho$ is negative, so $E$ **falls**, reaching zero at $X_3$ where all the field lines have ended on the negative charge.
+
+      **Answer: (A).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec4-thevenin-norton
+    status: REVIEWED
+    stem: |
+      A 4 V ideal voltage source has a 20 Ω resistor across it. From the source's top a 10 Ω resistor goes to terminal P,
+      and a second 10 Ω resistor is connected between P and Q (Q is the source's bottom). An unknown network is connected at
+      P-Q. The Thevenin equivalent pair (voltage, impedance) seen at the terminals P-Q is
+    options:
+      - {label: A, md: '(2 V, 5 Ω)', correct: true}
+      - {label: B, md: '(2 V, 7.5 Ω)'}
+      - {label: C, md: '(4 V, 5 Ω)'}
+      - {label: D, md: '(4 V, 7.5 Ω)'}
+    solution: |
+      **Idea used:** a resistor straight across an ideal voltage source changes nothing seen from outside.
+
+      1. Ignore the 20 Ω. $V_{th} = 4 \times \dfrac{10}{10 + 10} = 2$ V.
+      2. Kill the source (short): $R_{th} = 10 \parallel 10 = 5$ Ω (the 20 Ω is shorted out).
+
+      **Answer: (A) (2 V, 5 Ω).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct3-stability
+    status: REVIEWED
+    stem: |
+      A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when
+    options:
+      - {label: A, md: '$|K| > 1$'}
+      - {label: B, md: '$K > 1$'}
+      - {label: C, md: '$|K| < 1$', correct: true}
+      - {label: D, md: '$K < -1$'}
+    solution: |
+      **Idea used:** find the closed-loop pole and keep it in the left half plane.
+
+      1. $1 + GH = 0$: $(1 + s) + K(1 - s) = 0$, i.e. $s(1 - K) + (1 + K) = 0$.
+      2. $s = -\dfrac{1 + K}{1 - K}$.
+      3. Stable needs $\dfrac{1 + K}{1 - K} > 0$: both positive gives $-1 < K < 1$ (both negative is impossible).
+      4. So $|K| < 1$.
+
+      **Check:** $K = 0$ gives $s = -1$ (stable); $K = 2$ gives $s = +3$ (unstable).
+
+      **Answer: (C) $|K| < 1$.**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-steady-state-error
+    status: REVIEWED
+    stem: |
+      In a closed loop system, the error $R - Y$ goes through a gain of 3. The result enters a second summing point, where
+      $R(s)$ itself is **subtracted**, and the output of that summer drives $\dfrac{2}{s + 2}$, whose output is $Y(s)$.
+      When subjected to a unit step input, the system will have a steady state error of
+    options:
+      - {label: A, md: '-1.0'}
+      - {label: B, md: '-0.5'}
+      - {label: C, md: '0'}
+      - {label: D, md: '0.5', correct: true}
+    solution: |
+      **Idea used:** write the output directly, then error $= R - Y$ at steady state.
+
+      1. Input to the plant $= 3(R - Y) - R = 2R - 3Y$.
+      2. $Y(s + 2) = 2(2R - 3Y)$, so $Y(s + 8) = 4R$ and $\dfrac{Y}{R} = \dfrac{4}{s + 8}$.
+      3. For a unit step, $y(\infty) = 4/8 = 0.5$.
+      4. Error $= 1 - 0.5 = $ **0.5**.
+
+      **Answer: (D) 0.5.**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    status: REVIEWED
+    stem: |
+      In the GH(s) plane, the Nyquist plot of the loop transfer function $G(s)H(s) = \dfrac{\pi e^{-0.25s}}{s}$ passes
+      through the negative real axis at the point
+    options:
+      - {label: A, md: '$(-0.25, j0)$'}
+      - {label: B, md: '$(-0.5, j0)$', correct: true}
+      - {label: C, md: '$(-1, j0)$'}
+      - {label: D, md: '$(-2, j0)$'}
+    solution: |
+      **Idea used:** the negative real axis is where the phase is −180°.
+
+      1. Phase $= -90° - 0.25\omega$ (radians turned to degrees): $-\dfrac{\pi}{2} - 0.25\omega = -\pi$, so $0.25\omega = \pi/2$ and $\omega = 2\pi$.
+      2. Magnitude there $= \pi/\omega = \pi/2\pi = 0.5$.
+      3. Point $= (-0.5, j0)$.
+
+      **Answer: (B).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-pid
+    status: REVIEWED
+    stem: |
+      A unity feedback system has a controller $K + 0.366s$ in series with the plant $\dfrac{1}{s(s + 1)}$. If the
+      compensated system has a phase margin of 60° at the crossover frequency of 1 rad/s, the value of the gain $K$ is
+    options:
+      - {label: A, md: '0.366'}
+      - {label: B, md: '0.732'}
+      - {label: C, md: '1.366', correct: true}
+      - {label: D, md: '2.738'}
+    solution: |
+      **Idea used:** PM $= 180° + \angle G(j\omega_c)$.
+
+      1. At $\omega = 1$: $\angle G = \tan^{-1}(0.366/K) - 90° - 45°$.
+      2. PM $= 60°$ means $\angle G = -120°$, so $\tan^{-1}(0.366/K) = 15°$.
+      3. $\tan15° = 0.268$, so $K = 0.366/0.268 = $ **1.366**.
+
+      **Check:** $|G(j1)| = \dfrac{\sqrt{1.366^2 + 0.366^2}}{1 \times \sqrt2} = \dfrac{\sqrt2}{\sqrt2} = 1$. So 1 rad/s really is the gain crossover.
+
+      **Answer: (C) 1.366.**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: sg5-properties
+    status: REVIEWED
+    stem: |
+      The Laplace transform of a function $f(t)$ is $F(s) = \dfrac{5s^2 + 23s + 6}{s(s^2 + 2s + 2)}$. As $t \to \infty$,
+      $f(t)$ approaches
+    options:
+      - {label: A, md: '3', correct: true}
+      - {label: B, md: '5'}
+      - {label: C, md: '$\dfrac{17}{2}$'}
+      - {label: D, md: '$\infty$'}
+    solution: |
+      **Idea used:** final value theorem $f(\infty) = \lim_{s\to0} sF(s)$, allowed when the poles of $sF(s)$ are in the left half plane.
+
+      1. $s^2 + 2s + 2$ has roots $-1 \pm j1$: left half, so the theorem applies.
+      2. $sF(s) = \dfrac{5s^2 + 23s + 6}{s^2 + 2s + 2} \to \dfrac{6}{2} = $ **3**.
+
+      **Trap:** 5 (option B) is the initial value $f(0^+)$.
+
+      **Answer: (A) 3.**
+  - n: 48
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: sg3-series
+    status: REVIEWED
+    stem: |
+      The Fourier series for the function $f(x) = \sin^2 x$ is
+    options:
+      - {label: A, md: '$\sin x + \sin 2x$'}
+      - {label: B, md: '$1 - \cos 2x$'}
+      - {label: C, md: '$\sin 2x + \cos 2x$'}
+      - {label: D, md: '$0.5 - 0.5\cos 2x$', correct: true}
+    solution: |
+      **Idea used:** the identity $\sin^2x = \dfrac{1 - \cos2x}{2}$ already is a (finite) Fourier series.
+
+      1. $\sin^2x = 0.5 - 0.5\cos2x$: a dc term 0.5 and one cosine at twice the frequency.
+
+      **Check:** at $x = 0$, $\sin^20 = 0$ and $0.5 - 0.5 = 0$. Option (B) gives 0 too but is twice too big at $x = \pi/2$ (gives 2, not 1).
+
+      **Answer: (D).**
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    status: REVIEWED
+    stem: |
+      If $u(k)$ is the unit step and $\delta(k)$ is the unit impulse, the inverse z-transform of $F(z) = \dfrac{1}{z + 1}$
+      for $k \ge 0$ is
+    options:
+      - {label: A, md: '$(-1)^k\delta(k)$'}
+      - {label: B, md: '$\delta(k) - (-1)^k$', correct: true}
+      - {label: C, md: '$(-1)^ku(k)$'}
+      - {label: D, md: '$u(k) - (-1)^k$'}
+    solution: |
+      **Idea used:** $\dfrac{z}{z + 1} \leftrightarrow (-1)^ku(k)$, and dividing by $z$ is a delay of one sample.
+
+      1. $\dfrac{1}{z + 1} = z^{-1}\cdot\dfrac{z}{z + 1} \leftrightarrow (-1)^{k-1}u(k - 1)$: values 0, 1, −1, 1, ... for $k = 0, 1, 2, 3$.
+      2. Check option (B): $\delta(k) - (-1)^k$ gives $1 - 1 = 0$, then $0 + 1 = 1$, then $0 - 1 = -1$, ... the same sequence.
+
+      **Answer: (B).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em1-induced-emf
+    status: REVIEWED
+    stem: |
+      Two magnetic poles revolve clockwise around a stationary armature carrying two coils ($c_1 - c_1'$, $c_2 - c_2'$). At
+      the instant considered, the S pole is on the left and the N pole on the right (N moving down, S moving up). Coil sides
+      $c_1$ (near N) and $c_1'$ (near S) lie on the line joining the pole centres; coil sides $c_2$ (bottom) and $c_2'$
+      (top) lie on the line at 90° to it. (⊙ = emf out of the page, ⊗ = into the page.) The polarity of the induced emf at
+      this instant in coil sides $c_1$ and $c_2$ is
+    options:
+      - {label: A, md: '⊙ in $c_1$, no emf in $c_2$', correct: true}
+      - {label: B, md: '⊗ in $c_1$, no emf in $c_2$'}
+      - {label: C, md: '⊙ in $c_2$, no emf in $c_1$'}
+      - {label: D, md: '⊗ in $c_2$, no emf in $c_1$'}
+    solution: |
+      **Idea used:** emf is largest in a conductor under a pole and zero on the neutral axis; its direction is $\vec v \times \vec B$ with $\vec v$ the conductor's velocity **relative to the field**.
+
+      1. $c_2$, $c_2'$ are midway between the poles (neutral axis): **no emf**. So the answer is (A) or (B).
+      2. At $c_1$ the flux goes from the N pole (right) into the armature: $\vec B$ points left.
+      3. The N pole moves down, so relative to the field the conductor moves **up**.
+      4. up × left = out of the page (⊙).
+
+      **Answer: (A).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em2-starting-control-braking
+    status: REVIEWED
+    stem: |
+      A 50 kW dc shunt motor is loaded to draw rated armature current at any given speed. When driven (i) at half the rated
+      speed by armature voltage control and (ii) at 1.5 times the rated speed by field control, the respective output powers
+      delivered by the motor are approximately
+    options:
+      - {label: A, md: '25 kW in (i) and 75 kW in (ii)'}
+      - {label: B, md: '25 kW in (i) and 50 kW in (ii)', correct: true}
+      - {label: C, md: '50 kW in (i) and 75 kW in (ii)'}
+      - {label: D, md: '50 kW in (i) and 50 kW in (ii)'}
+    solution: |
+      **Idea used:** armature voltage control = constant torque; field control = constant power (at rated current).
+
+      1. (i) Full flux, rated current: torque stays rated; power $= T\omega$ falls with speed: $50 \times 0.5 = 25$ kW.
+      2. (ii) $E = V$ (rated) and $I_a$ rated, so $EI_a$ stays 50 kW; the flux falls as the speed rises: **50 kW**.
+
+      **Answer: (B).**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      In relation to DC machines, match the performance variables with what they are proportional to.
+
+      Group 1: (P) Armature emf (E); (Q) Developed torque (T); (R) Developed power (P).
+
+      Group 2: (1) flux $\phi$, speed $\omega$ and armature current $I_a$; (2) $\phi$ and $\omega$ only; (3) $\phi$ and $I_a$
+      only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
+    options:
+      - {label: A, md: 'P-3, Q-3, R-1'}
+      - {label: B, md: 'P-2, Q-5, R-4'}
+      - {label: C, md: 'P-3, Q-5, R-4'}
+      - {label: D, md: 'P-2, Q-3, R-1', correct: true}
+    solution: |
+      **Idea used:** $E = k\phi\omega$, $T = k\phi I_a$, $P = EI_a = T\omega = k\phi\omega I_a$.
+
+      1. E: $\phi$ and $\omega$ → 2. T: $\phi$ and $I_a$ → 3. P: all three → 1.
+
+      **Answer: (D) P-2, Q-3, R-1.**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em9-v-curves
+    status: REVIEWED
+    stem: |
+      In relation to synchronous machines, which one of the following statements is false?
+    options:
+      - {label: A, md: 'In salient pole machines, the direct-axis synchronous reactance is greater than the quadrature-axis synchronous reactance'}
+      - {label: B, md: 'The damper bars help the synchronous motor self-start'}
+      - {label: C, md: 'Short circuit ratio is the ratio of the field current required to produce the rated voltage on open circuit to the rated armature current', correct: true}
+      - {label: D, md: 'The V-curve of a synchronous motor represents the variation in the armature current with field excitation, at a given output power'}
+    solution: |
+      **Idea used:** check each statement.
+
+      1. (A) True: the d-axis has the smaller air gap, so $X_d > X_q$.
+      2. (B) True: damper bars act as a squirrel cage, giving induction-motor starting torque.
+      3. (C) **False:** SCR $= \dfrac{\text{field current for rated open-circuit voltage}}{\text{field current for rated short-circuit armature current}}$, a ratio of two **field** currents.
+      4. (D) True: that is the definition of a V-curve.
+
+      **Answer: (C).**
+  - n: 54
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-equivalent-torque
+    status: REVIEWED
+    stem: |
+      Under no load condition, if the applied voltage to an induction motor is reduced from the rated voltage to half the
+      rated value,
+    options:
+      - {label: A, md: 'the speed decreases and the stator current increases'}
+      - {label: B, md: 'both the speed and the stator current decrease'}
+      - {label: C, md: 'the speed and the stator current remain practically constant'}
+      - {label: D, md: 'there is negligible change in the speed but the stator current decreases', correct: true}
+    solution: |
+      **Idea used:** at no load the stator current is mostly magnetizing current, which is proportional to voltage.
+
+      1. No-load torque needed is tiny (friction only), so even at half voltage (torque ÷ 4) the motor runs very close to synchronous speed: speed hardly changes.
+      2. Magnetizing current $\approx V/X_M$ halves, so the stator current **decreases**.
+
+      **Trap:** on **load**, lower voltage raises the current (option A); at no load it does not.
+
+      **Answer: (D).**
+  - n: 55
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em7-starting
+    status: REVIEWED
+    stem: |
+      A three-phase cage induction motor is started by direct-on-line (DOL) switching at the rated voltage. If the starting
+      current drawn is 6 times the full load current, and the full load slip is 4%, the ratio of the starting developed
+      torque to the full load torque is approximately equal to
+    options:
+      - {label: A, md: '0.24'}
+      - {label: B, md: '1.44', correct: true}
+      - {label: C, md: '2.40'}
+      - {label: D, md: '6.00'}
+    solution: |
+      **Idea used:** $T \propto I_2^2R_2/s$, so $\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$.
+
+      1. $\dfrac{T_{st}}{T_{fl}} = 6^2 \times 0.04 = 36 \times 0.04 = $ **1.44**.
+
+      **Trap:** $6 \times 0.04 = 0.24$ (option A) forgets to square the current ratio.
+
+      **Answer: (B) 1.44.**
+  - n: 56
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em6-single-phase
+    status: REVIEWED
+    stem: |
+      In a single phase induction motor driving a fan load, the reason for having a high resistance rotor is to achieve
+    options:
+      - {label: A, md: 'low starting torque'}
+      - {label: B, md: 'quick acceleration', correct: true}
+      - {label: C, md: 'high efficiency'}
+      - {label: D, md: 'reduced size'}
+    solution: |
+      **Idea used:** higher rotor resistance moves the maximum torque towards standstill.
+
+      1. So the starting and low-speed torque is high, and the fan **accelerates quickly** to speed.
+      2. It costs efficiency (more rotor copper loss), so (C) is wrong; it raises, not lowers, the starting torque, so (A) is wrong.
+      3. It also lets the fan speed be controlled by reducing the voltage (the high-resistance torque curve gives a wide speed range).
+
+      **Answer: (B) quick acceleration.**
+  - n: 57
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em7-speed-control
+    status: REVIEWED
+    stem: |
+      Assertion [a]: Under V/f control of an induction motor, the maximum value of the developed torque remains constant
+      over a wide range of speed in the sub-synchronous region.
+
+      Reason [r]: The magnetic flux is maintained almost constant at the rated value by keeping the ratio V/f constant over
+      the considered speed range.
+    options:
+      - {label: A, md: 'Both [a] and [r] are true and [r] is the correct reason for [a]', correct: true}
+      - {label: B, md: 'Both [a] and [r] are true but [r] is not the correct reason for [a]'}
+      - {label: C, md: 'Both [a] and [r] are false'}
+      - {label: D, md: '[a] is true but [r] is false'}
+    solution: |
+      **Idea used:** $T_{max} \propto (V/f)^2$ when stator resistance is neglected.
+
+      1. Constant V/f keeps the air-gap flux at its rated value.
+      2. With constant flux, the maximum torque stays the same at every speed (until very low speeds, where the stator resistance drop matters).
+      3. So both are true and [r] explains [a].
+
+      **Answer: (A).**
+  - n: 58
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps14-sequence-impedances
+    status: REVIEWED
+    stem: |
+      The parameters of a transposed overhead transmission line are given as: self reactance $x_s = 0.4$ Ω/km and mutual
+      reactance $x_m = 0.1$ Ω/km. The positive sequence reactance $x_1$ and zero sequence reactance $x_0$, respectively, in
+      Ω/km are
+    options:
+      - {label: A, md: '0.3, 0.2'}
+      - {label: B, md: '0.5, 0.2'}
+      - {label: C, md: '0.5, 0.6'}
+      - {label: D, md: '0.3, 0.6', correct: true}
+    solution: |
+      **Idea used:** for a transposed line, $x_1 = x_2 = x_s - x_m$ and $x_0 = x_s + 2x_m$.
+
+      1. $x_1 = 0.4 - 0.1 = 0.3$ Ω/km.
+      2. $x_0 = 0.4 + 2 \times 0.1 = 0.6$ Ω/km.
+
+      **Why:** zero-sequence currents are equal and in phase in all three conductors, so the mutual flux **adds** to the self flux.
+
+      **Answer: (D) 0.3, 0.6.**
+  - n: 59
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps7-compensation
+    status: REVIEWED
+    stem: |
+      At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at
+      0.97 lagging. If the capacitor goes out of service, the load power factor becomes
+    options:
+      - {label: A, md: '0.85 lag'}
+      - {label: B, md: '1.00 lag'}
+      - {label: C, md: '0.80 lag', correct: true}
+      - {label: D, md: '0.90 lag'}
+    solution: |
+      **Idea used:** the capacitor's 2 MVAR is added back to the net reactive power.
+
+      1. With the capacitor: $Q_{net} = P\tan(\cos^{-1}0.97) = 4 \times 0.25 = 1$ MVAR.
+      2. Load's own $Q = 1 + 2 = 3$ MVAR.
+      3. pf $= \dfrac{4}{\sqrt{4^2 + 3^2}} = \dfrac{4}{5} = $ **0.80 lag**.
+
+      **Without a calculator:** $\sin(\cos^{-1}0.97) = \sqrt{1 - 0.94} \approx 0.24$, so $\tan \approx 0.25$; then 4, 3, 5 is the famous triangle.
+
+      **Answer: (C) 0.80 lag.**
+  - n: 60
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps9-ybus
+    status: REVIEWED
+    stem: |
+      Three buses are connected in a chain: bus 1 to bus 2 by a line of impedance $j0.1$ p.u., and bus 2 to bus 3 by a line
+      of $j0.1$ p.u. Each bus has a shunt capacitor to ground: $-j20.0$ p.u. at bus 1, $-j20.0$ p.u. at bus 2 and $-j10.0$ p.u.
+      at bus 3 (these are impedances). The diagonal element $Y_{22}$ of the bus admittance matrix is
+    options:
+      - {label: A, md: '$-j19.8$'}
+      - {label: B, md: '$+j20.0$'}
+      - {label: C, md: '$+j0.2$'}
+      - {label: D, md: '$-j19.95$', correct: true}
+    solution: |
+      **Idea used:** $Y_{22}$ = sum of the admittances of everything connected at bus 2.
+
+      1. Each line: $1/(j0.1) = -j10$. Two lines: $-j20$.
+      2. Shunt at bus 2: $1/(-j20) = +j0.05$.
+      3. $Y_{22} = -j20 + j0.05 = $ **$-j19.95$**.
+
+      **Trap:** treating $-j20$ as an admittance instead of an impedance.
+
+      **Answer: (D) $-j19.95$.**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps10-eld
+    status: REVIEWED
+    stem: |
+      A load centre is equidistant from two thermal generating stations G1 and G2 (losses neglected). The fuel cost
+      characteristics are $F_1 = a + bP_1 + cP_1^2$ Rs/hour and $F_2 = a + bP_2 + 2cP_2^2$ Rs/hour, where $P_1$ and $P_2$ are
+      the generations in MW. For the most economic generation to meet 300 MW of load, $P_1$ and $P_2$ respectively are
+    options:
+      - {label: A, md: '150, 150'}
+      - {label: B, md: '100, 200'}
+      - {label: C, md: '200, 100', correct: true}
+      - {label: D, md: '175, 125'}
+    solution: |
+      **Idea used:** equal incremental cost: $dF_1/dP_1 = dF_2/dP_2$.
+
+      1. $b + 2cP_1 = b + 4cP_2$, so $P_1 = 2P_2$.
+      2. $P_1 + P_2 = 300$, so $3P_2 = 300$: $P_2 = 100$, $P_1 = 200$ MW.
+
+      **Answer: (C) 200, 100.**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      Two networks are connected in cascade: first a series impedance $Z_1 = 10\angle30°$ Ω, then a shunt impedance $Z_2$.
+      With the usual notations, the equivalent A, B, C, D constants are obtained. Given that $C = 0.025\angle45°$, the value
+      of $Z_2$ is
+    options:
+      - {label: A, md: '$10\angle30°$ Ω'}
+      - {label: B, md: '$40\angle-45°$ Ω', correct: true}
+      - {label: C, md: '1 Ω'}
+      - {label: D, md: '0 Ω'}
+    solution: |
+      **Idea used:** multiply the two ABCD matrices.
+
+      1. Series $Z_1$: $\begin{bmatrix}1 & Z_1\\0 & 1\end{bmatrix}$; shunt $Z_2$: $\begin{bmatrix}1 & 0\\1/Z_2 & 1\end{bmatrix}$.
+      2. Product: $C = 0 \times 1 + 1 \times \dfrac{1}{Z_2} = \dfrac{1}{Z_2}$.
+      3. $Z_2 = \dfrac{1}{0.025\angle45°} = $ **$40\angle-45°$ Ω**.
+
+      **Answer: (B).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps12-improvement
+    status: REVIEWED
+    stem: |
+      A generator with constant 1.0 p.u. terminal voltage supplies power through a step-up transformer of 0.12 p.u. reactance
+      and a double-circuit line to an infinite bus. The infinite bus voltage is maintained at 1.0 p.u. Neglecting the
+      resistances and susceptances of the system, the steady state stability power limit of the system is 6.25 p.u. If one of
+      the double circuits is tripped, the resulting steady state stability power limit in p.u. will be
+    options:
+      - {label: A, md: '12.5 p.u.'}
+      - {label: B, md: '3.125 p.u.'}
+      - {label: C, md: '10.0 p.u.'}
+      - {label: D, md: '5.0 p.u.', correct: true}
+    solution: |
+      **Idea used:** $P_{max} = \dfrac{V_1V_2}{X_{total}}$.
+
+      1. Both circuits: $X = 1/6.25 = 0.16$ p.u. So the two lines in parallel are $0.16 - 0.12 = 0.04$, and one line is 0.08 p.u.
+      2. One circuit out: $X = 0.12 + 0.08 = 0.20$ p.u.
+      3. $P_{max} = 1/0.20 = $ **5.0 p.u.**
+
+      **Trap:** halving 6.25 to 3.125 (option B) forgets that the transformer reactance does not double.
+
+      **Answer: (D) 5.0 p.u.**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me5-cro
+    status: REVIEWED
+    stem: |
+      The simultaneous application of signals $x(t)$ and $y(t)$ to the horizontal and vertical plates, respectively, of an
+      oscilloscope produces a vertical figure-of-8 display. If P and Q are constants and $x(t) = P\sin(4t + 30°)$, then
+      $y(t)$ is equal to
+    options:
+      - {label: A, md: '$Q\sin(4t - 30°)$'}
+      - {label: B, md: '$Q\sin(2t + 15°)$', correct: true}
+      - {label: C, md: '$Q\sin(8t + 60°)$'}
+      - {label: D, md: '$Q\sin(4t + 30°)$'}
+    solution: |
+      **Idea used:** in a Lissajous figure, $\dfrac{f_y}{f_x} = \dfrac{\text{touches on a horizontal (top) line}}{\text{touches on a vertical (side) line}}$.
+
+      1. A **vertical** (standing) figure-of-8 touches the top line once and a side line twice.
+      2. So $f_y/f_x = 1/2$: $y$ has half the frequency of $x$, i.e. $\omega_y = 2$ rad/s.
+      3. Only (B) has $2t$; its phase $15°$ is half of $30°$, which keeps the 8 symmetric.
+
+      **Trap:** $8t$ (option C) gives a figure-of-8 lying on its side.
+
+      **Answer: (B).**
+  - n: 66
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me1-errors
+    status: REVIEWED
+    stem: |
+      To measure a resistance R, the voltmeter is connected directly across R and the ammeter is in the line feeding both.
+      The ammeter and voltmeter resistances are 0.01 Ω and 2000 Ω respectively. Their readings are 2 A and 180 V, giving a
+      measured resistance of 90 Ω. The percentage error in the measurement is
+    options:
+      - {label: A, md: '2.25%'}
+      - {label: B, md: '2.35%'}
+      - {label: C, md: '4.5%', correct: true}
+      - {label: D, md: '4.71%'}
+    solution: |
+      **Idea used:** here the ammeter reads R's current **plus** the voltmeter's current, so the measured value is too low.
+
+      1. Voltmeter current $= 180/2000 = 0.09$ A.
+      2. Current in R $= 2 - 0.09 = 1.91$ A, so true $R = 180/1.91 = 94.24$ Ω.
+      3. Error $= \dfrac{90 - 94.24}{94.24} \times 100 = -4.5\%$ (the measured value is 4.5% low).
+
+      **Trap:** dividing by the measured 90 Ω instead of the true value gives 4.71% (option D).
+
+      **Answer: (C) 4.5%.**
+  - n: 68
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: me3-three-phase
+    status: REVIEWED
+    stem: |
+      Two wattmeters, which are connected to measure the total power on a three-phase system supplying a balanced load, read
+      10.5 kW and −2.5 kW respectively. The total power and the power factor, respectively, are
+    options:
+      - {label: A, md: '13.0 kW, 0.334'}
+      - {label: B, md: '13.0 kW, 0.684'}
+      - {label: C, md: '8.0 kW, 0.52'}
+      - {label: D, md: '8.0 kW, 0.334', correct: true}
+    solution: |
+      **Idea used:** $P = W_1 + W_2$ and $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
+
+      1. $P = 10.5 + (-2.5) = 8.0$ kW.
+      2. $\tan\phi = \sqrt3 \times \dfrac{13}{8} = 2.81$, so $\phi = 70.4°$ and pf $= \cos70.4° = $ **0.334**.
+
+      **Without a calculator:** a negative reading means pf < 0.5, so only (D) is possible once P = 8 kW.
+
+      **Answer: (D) 8.0 kW, 0.334.**
+  - n: 69
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      A common emitter amplifier ($\beta = 100$, $R_C = 1$ kΩ to $V_{CC} = 5$ V) is biased by an ideal 1 mA current source in
+      its emitter. The approximate base current is
+    options:
+      - {label: A, md: '0 μA'}
+      - {label: B, md: '10 μA', correct: true}
+      - {label: C, md: '100 μA'}
+      - {label: D, md: '1000 μA'}
+    solution: |
+      **Idea used:** $I_B = I_E/(\beta + 1)$.
+
+      1. $I_B = 1\text{ mA}/101 \approx $ **10 μA**.
+
+      **Answer: (B) 10 μA.**
+  - n: 70
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      In an inverting amplifier using an ideal op-amp (input resistor $R_1$, feedback resistor $R_F$), the designer wants
+      the input resistance seen by the source to be as large as possible, while keeping the voltage gain between −10 and −25.
+      The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
+    options:
+      - {label: A, md: 'Infinity'}
+      - {label: B, md: '1 MΩ'}
+      - {label: C, md: '100 kΩ', correct: true}
+      - {label: D, md: '40 kΩ'}
+    solution: |
+      **Idea used:** input resistance $= R_1$; gain $= -R_F/R_1$.
+
+      1. Largest $R_1$ with $|{\rm gain}| \ge 10$: $R_1 = R_F/10$.
+      2. Largest $R_F = 1$ MΩ, so $R_1 = $ **100 kΩ** (gain −10).
+
+      **Trap:** 40 kΩ gives gain −25, the other end, with a smaller input resistance.
+
+      **Answer: (C) 100 kΩ.**
+  - n: 71
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      The typical frequency response (gain against frequency) of a two-stage direct coupled voltage amplifier is
+    options:
+      - {label: A, md: 'gain falls at both low and high frequencies, flat in between'}
+      - {label: B, md: 'gain flat from zero frequency (dc), falling only at high frequencies', correct: true}
+      - {label: C, md: 'gain rising from zero at low frequencies, then flat at all higher frequencies'}
+      - {label: D, md: 'gain flat at every frequency'}
+    solution: |
+      **Idea used:** low-frequency fall-off comes from coupling and bypass capacitors; high-frequency fall-off from device and stray capacitances.
+
+      1. Direct coupling has no coupling capacitors, so the gain holds down to **dc**.
+      2. Transistor capacitances still cut the gain at high frequencies.
+
+      **Trap:** (A) is the RC-coupled amplifier.
+
+      **Answer: (B).**
+  - n: 72
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-basics
+    status: REVIEWED
+    stem: |
+      A sinusoidal input $v_{in}$ is applied through a resistor R to the inverting input of an op-amp with no feedback (supply
+      ±V); the non-inverting input goes to ground through a resistor, and two diodes in antiparallel are connected between the
+      two inputs. The output $v_{out}$ across $R_L$ will appear as
+    options:
+      - {label: A, md: 'a full-wave rectified sine'}
+      - {label: B, md: 'a sine wave inverted with respect to the input'}
+      - {label: C, md: 'a square wave in phase with the input (positive while the input is positive)'}
+      - {label: D, md: 'a square wave in antiphase with the input (negative while the input is positive)', correct: true}
+    solution: |
+      **Idea used:** an op-amp with no feedback is a comparator; the antiparallel diodes only protect the inputs.
+
+      1. When $v_{in} > 0$, the inverting input is above the non-inverting input, so the output swings to **−V**.
+      2. When $v_{in} < 0$, the output swings to **+V**.
+      3. So the output is a square wave, opposite in phase to the input.
+
+      **Answer: (D).**
+  - n: 74
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-logic-families
+    status: REVIEWED
+    stem: |
+      In an NMOS circuit, input $X_1$ drives a transistor with a depletion load to $V_{DD}$; its drain (node A) drives a
+      second transistor. That second transistor and a third transistor driven by $X_2$ are in parallel from the output node Q
+      to ground, with one depletion load from Q to $V_{DD}$. The output Q is
+    options:
+      - {label: A, md: '$\overline{X_1 + X_2}$'}
+      - {label: B, md: '$\overline{X_1 \cdot X_2}$'}
+      - {label: C, md: '$\overline{X_1} \cdot X_2$'}
+      - {label: D, md: '$X_1 \cdot \overline{X_2}$', correct: true}
+    solution: |
+      **Idea used:** NMOS pull-downs in parallel make a NOR.
+
+      1. First stage is an inverter: $A = \overline{X_1}$.
+      2. Second stage is a 2-input NOR of A and $X_2$: $Q = \overline{A + X_2} = \overline{\overline{X_1} + X_2}$.
+      3. De Morgan: $Q = X_1 \cdot \overline{X_2}$.
+
+      **Answer: (D).**
+  - n: 75
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad1-logic-gates
+    status: REVIEWED
+    stem: |
+      $X_2$ and the output Q go into a NAND gate; $X_1$ and the NAND output go into an AND gate whose output is Q. As long as
+      $X_1 = 1$ and $X_2 = 1$, the output Q remains
+    options:
+      - {label: A, md: 'at 1'}
+      - {label: B, md: 'at 0'}
+      - {label: C, md: 'at its initial value'}
+      - {label: D, md: 'unstable', correct: true}
+    solution: |
+      **Idea used:** follow the loop.
+
+      1. $Q = X_1 \cdot \overline{X_2 \cdot Q}$. With $X_1 = X_2 = 1$: $Q = \overline{Q}$.
+      2. No logic value equals its own complement, so Q keeps toggling (with the gate delays): it **oscillates**.
+
+      **Answer: (D) unstable.**
+  - n: 76
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe1-intro-devices
+    status: REVIEWED
+    stem: |
+      During a switching transition of a power semiconductor device: for time $t_1$ the voltage across it stays at V while
+      the current rises in a straight line from 0 to I; then for time $t_2$ the current stays at I while the voltage falls in
+      a straight line from V to 0. Is the transition turn ON or turn OFF, and what is the energy lost during it?
+    options:
+      - {label: A, md: 'Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$', correct: true}
+      - {label: B, md: 'Turn OFF, $VI(t_1 + t_2)$'}
+      - {label: C, md: 'Turn ON, $VI(t_1 + t_2)$'}
+      - {label: D, md: 'Turn OFF, $\dfrac{VI}{2}(t_1 + t_2)$'}
+    solution: |
+      **Idea used:** energy = area under $v \times i$.
+
+      1. Current rises and voltage falls: the device is **turning ON**.
+      2. During $t_1$: $v = V$, $i$ ramps 0 → I: energy $= V \times \tfrac{I}{2} \times t_1$.
+      3. During $t_2$: $i = I$, $v$ ramps V → 0: energy $= I \times \tfrac{V}{2} \times t_2$.
+      4. Total $= \tfrac{VI}{2}(t_1 + t_2)$.
+
+      **Answer: (A).**
+  - n: 77
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe1-intro-devices
+    status: REVIEWED
+    stem: |
+      An electronic switch S must block voltages of either polarity in its OFF state, and must conduct in only one direction
+      in its ON state. Which of the following are valid realizations of S?
+
+      (P) a thyristor; (Q) a transistor with a diode connected in antiparallel across it; (R) a transistor with a diode in
+      series, pointing the same way as the transistor's current; (S) a transistor with a series diode, and another diode in
+      antiparallel across the pair.
+    options:
+      - {label: A, md: 'Only P'}
+      - {label: B, md: 'P and Q'}
+      - {label: C, md: 'P and R', correct: true}
+      - {label: D, md: 'R and S'}
+    solution: |
+      **Idea used:** we need forward and reverse blocking, and one-way conduction.
+
+      1. P: a thyristor blocks both polarities when off and conducts one way: valid.
+      2. Q: the antiparallel diode conducts in reverse, so it cannot block reverse voltage: not valid.
+      3. R: the series diode blocks reverse voltage (a transistor alone cannot), and current flows one way: valid.
+      4. S: the antiparallel diode again conducts in reverse: not valid.
+
+      **Answer: (C) P and R.**
+  - n: 78
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe4-buck-boost
+    status: REVIEWED
+    stem: |
+      A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with
+      5 Ω, with a freewheeling diode across it. The peak-to-peak ripple in the load current is close to
+    options:
+      - {label: A, md: '10 A'}
+      - {label: B, md: '0.5 A'}
+      - {label: C, md: '0.125 A', correct: true}
+      - {label: D, md: '0.25 A'}
+    solution: |
+      **Idea used:** when $L/R \gg T$, the ripple is $\Delta I \approx \dfrac{V D(1 - D)T}{L}$.
+
+      1. $L/R = 0.2/5 = 40$ ms, much longer than $T = 1$ ms, so the formula holds.
+      2. $\Delta I = \dfrac{100 \times 0.5 \times 0.5 \times 10^{-3}}{0.2} = \dfrac{0.025}{0.2} = $ **0.125 A**.
+
+      **Answer: (C) 0.125 A.**
+  - n: 79
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: pe7-dynamics
+    status: REVIEWED
+    stem: |
+      An electric motor, developing a starting torque of 15 Nm, starts with a load torque of 7 Nm on its shaft. If the
+      acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting viscous and Coulomb friction)
+    options:
+      - {label: A, md: '0.25 kg m²'}
+      - {label: B, md: '0.25 N m²'}
+      - {label: C, md: '4 kg m²', correct: true}
+      - {label: D, md: '4 N m²'}
+    solution: |
+      **Idea used:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
+
+      1. $J = \dfrac{15 - 7}{2} = $ **4 kg·m²**.
+
+      **Trap:** the unit of J is kg·m², not N·m².
+
+      **Answer: (C) 4 kg m².**
+  - n: 80
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe3-half-wave
+    status: REVIEWED
+    stem: |
+      A thyristor in series with a resistive load R is fed from 230 V (RMS), 50 Hz. It is fired at an angle α in every
+      positive half cycle. If the peak value of the instantaneous output voltage equals 230 V, the firing angle α is close to
+    options:
+      - {label: A, md: '45°'}
+      - {label: B, md: '135°', correct: true}
+      - {label: C, md: '90°'}
+      - {label: D, md: '83.6°'}
+    solution: |
+      **Idea used:** if α is before 90°, the output reaches the full peak $230\sqrt2 = 325$ V; a lower peak means firing **after** 90°, and the peak is then $V_m\sin\alpha$.
+
+      1. $325.3\sin\alpha = 230$, so $\sin\alpha = 0.707$.
+      2. α after 90°: **135°**.
+
+      **Trap:** 45° (option A) also has $\sin = 0.707$, but firing at 45° lets the output reach 325 V at 90°.
+
+      **Answer: (B) 135°.**
+  - n: 81a
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-first-order
+    status: REVIEWED
+    stem: |
+      A coil of inductance 10 H and resistance 40 Ω is in series with a 20 Ω resistor. Switch S has been at point 1 (which
+      connects a 120 V dc source across the 20 Ω + coil) for a very long time; at $t = 0$ it is moved to point 2, which
+      replaces the source by a resistor R. If, at $t = 0^+$, the voltage across the coil is 120 V, the value of R is
+    options:
+      - {label: A, md: '0 Ω'}
+      - {label: B, md: '20 Ω'}
+      - {label: C, md: '40 Ω', correct: true}
+      - {label: D, md: '60 Ω'}
+    solution: |
+      **Idea used:** the coil current cannot change at the switching instant.
+
+      1. Before: $i = 120/(20 + 40) = 2$ A.
+      2. After: the coil drives 2 A through 20 Ω and R in series, so the coil's terminal voltage $= 2(20 + R)$.
+      3. $2(20 + R) = 120$, so $R = $ **40 Ω**.
+
+      **Answer: (C) 40 Ω.**
+  - n: 81b
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-first-order
+    status: REVIEWED
+    stem: |
+      (Continuing the previous question: coil 10 H, 40 Ω, discharging through 20 Ω and R = 40 Ω.) The time taken for 95% of
+      the stored energy to be dissipated is close to
+    options:
+      - {label: A, md: '0.10 s'}
+      - {label: B, md: '0.15 s', correct: true}
+      - {label: C, md: '0.50 s'}
+      - {label: D, md: '1.0 s'}
+    solution: |
+      **Idea used:** current decays as $e^{-t/\tau}$, so energy ($\propto i^2$) decays as $e^{-2t/\tau}$.
+
+      1. $\tau = L/R_{total} = 10/(40 + 20 + 40) = 0.1$ s.
+      2. 5% energy left: $e^{-2t/0.1} = 0.05$, so $2t/0.1 = \ln20 = 3.0$.
+      3. $t = 0.15$ s.
+
+      **Trap:** using $e^{-t/\tau}$ for energy gives 0.3 s.
+
+      **Answer: (B) 0.15 s.**
+  - n: 82a
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: REVIEWED
+    stem: |
+      A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$,
+      with initial condition $X(0) = [-1 \;\; 3]^T$ and unit step input $u(t)$, has the state transition matrix
+    options:
+      - {label: A, md: '$\begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$', correct: true}
+      - {label: B, md: '$\begin{bmatrix}1 & \tfrac13(e^{-t} - e^{-3t})\\0 & e^{-t}\end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix}1 & \tfrac13(e^{-t} - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix}1 & (1 - e^{-t})\\0 & e^{-t}\end{bmatrix}$'}
+    solution: |
+      **Idea used:** $\Phi(t) = \mathcal{L}^{-1}\{(sI - A)^{-1}\}$.
+
+      1. $sI - A = \begin{bmatrix}s & -1\\0 & s + 3\end{bmatrix}$, so $(sI - A)^{-1} = \begin{bmatrix}\tfrac1s & \tfrac{1}{s(s + 3)}\\0 & \tfrac{1}{s + 3}\end{bmatrix}$.
+      2. $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right) \leftrightarrow \tfrac13(1 - e^{-3t})$.
+      3. So $\Phi = \begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$.
+
+      **Check:** $\Phi(0) = I$. Only (A) has $e^{-3t}$ in the corner with the eigenvalues 0 and −3.
+
+      **Answer: (A).**
+  - n: 82b
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct7-solution
+    status: REVIEWED
+    stem: |
+      (Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
+      transition equation (the solution) is
+    options:
+      - {label: A, md: '$X(t) = \begin{bmatrix}t - e^{-t}\\e^{-t}\end{bmatrix}$'}
+      - {label: B, md: '$X(t) = \begin{bmatrix}t - e^{-t}\\3e^{-3t}\end{bmatrix}$'}
+      - {label: C, md: '$X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$', correct: true}
+      - {label: D, md: '$X(t) = \begin{bmatrix}t - e^{-3t}\\e^{-t}\end{bmatrix}$'}
+    solution: |
+      **Idea used:** $X(t) = \Phi(t)X(0) + \displaystyle\int_0^t \Phi(t - \tau)Bu(\tau)\,d\tau$.
+
+      1. Free part: $\Phi X(0) = \begin{bmatrix}-1 + \tfrac13(1 - e^{-3t}) \times 3\\3e^{-3t}\end{bmatrix} = \begin{bmatrix}-e^{-3t}\\3e^{-3t}\end{bmatrix}$.
+      2. Forced part: $\Phi(t - \tau)B = \begin{bmatrix}1\\0\end{bmatrix}$, so the integral is $\begin{bmatrix}t\\0\end{bmatrix}$.
+      3. $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.
+
+      **Check:** at $t = 0$ it gives $[-1, 3]$, the initial condition.
+
+      **Answer: (C).**
+  - n: 83a
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of
+      20 Ω. Neglect the armature resistance and consider operation at full load and unity power factor. The induced emf
+      (line-to-line) is close to
+    options:
+      - {label: A, md: '5.5 kV'}
+      - {label: B, md: '7.2 kV', correct: true}
+      - {label: C, md: '9.6 kV'}
+      - {label: D, md: '12.5 kV'}
+    solution: |
+      **Idea used:** at unity pf, $E^2 = V^2 + (IX_s)^2$ per phase.
+
+      1. $I = \dfrac{1000}{\sqrt3 \times 6.6} = 87.5$ A; $V_{ph} = 6600/\sqrt3 = 3810$ V.
+      2. $IX_s = 87.5 \times 20 = 1750$ V.
+      3. $E_{ph} = \sqrt{3810^2 + 1750^2} = 4193$ V; line value $= \sqrt3 \times 4193 = 7262$ V ≈ **7.2 kV**.
+
+      **Answer: (B) 7.2 kV.**
+  - n: 83b
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em9-power-angle
+    status: REVIEWED
+    stem: |
+      (Continuing the previous question: 6.6 kV, star, $X_s = 20$ Ω, full load at unity pf.) The power (torque) angle is
+      close to
+    options:
+      - {label: A, md: '13.9°'}
+      - {label: B, md: '18.3°'}
+      - {label: C, md: '24.6°', correct: true}
+      - {label: D, md: '33.0°'}
+    solution: |
+      **Idea used:** at unity pf, $\tan\delta = IX_s/V$.
+
+      1. $\tan\delta = 1750/3810 = 0.459$.
+      2. $\delta = 24.7°$, close to **24.6°**.
+
+      **Answer: (C) 24.6°.**
+  - n: 84a
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps13-fault-mva
+    status: REVIEWED
+    stem: |
+      At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
+      level is 5000 MVA. Neglecting resistance and shunt susceptances, the positive sequence driving point reactance at the
+      bus is
+    options:
+      - {label: A, md: '2.5 Ω'}
+      - {label: B, md: '4.033 Ω'}
+      - {label: C, md: '5.5 Ω'}
+      - {label: D, md: '12.1 Ω', correct: true}
+    solution: |
+      **Idea used:** 3-phase fault MVA $= V_L^2/X_1$ (MVA with kV).
+
+      1. $X_1 = 220^2/4000 = 48400/4000 = $ **12.1 Ω**.
+
+      **Answer: (D) 12.1 Ω.**
+  - n: 84b
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps14-faults
+    status: REVIEWED
+    stem: |
+      (Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
+      5000 MVA.) The zero sequence driving point reactance at the bus is
+    options:
+      - {label: A, md: '2.2 Ω'}
+      - {label: B, md: '4.84 Ω', correct: true}
+      - {label: C, md: '18.18 Ω'}
+      - {label: D, md: '22.72 Ω'}
+    solution: |
+      **Idea used:** single line to ground fault MVA $= \dfrac{3V_L^2}{X_1 + X_2 + X_0}$, with $X_2 = X_1$.
+
+      1. $X_1 + X_2 + X_0 = \dfrac{3 \times 48400}{5000} = 29.04$ Ω.
+      2. $X_0 = 29.04 - 2 \times 12.1 = $ **4.84 Ω**.
+
+      **Answer: (B) 4.84 Ω.**
+  - n: 85a
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      An N-channel MOSFET amplifier has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal
+      $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
+      $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
+    options:
+      - {label: A, md: '0.75 mS'}
+      - {label: B, md: '1 mS', correct: true}
+      - {label: C, md: '2 mS'}
+      - {label: D, md: '10 mS'}
+    solution: |
+      **Idea used:** $g_m = \Delta I_D/\Delta V_{GS}$ at the operating point.
+
+      1. Each 1 V step in $V_{GS}$ adds 1 mA of drain current.
+      2. $g_m = 1\text{ mA}/1\text{ V} = $ **1 mS**.
+
+      **Answer: (B) 1 mS.**
+  - n: 85b
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      (Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
+      the amplifier is
+    options:
+      - {label: A, md: '+5'}
+      - {label: B, md: '-7.5'}
+      - {label: C, md: '+10'}
+      - {label: D, md: '-10', correct: true}
+    solution: |
+      **Idea used:** common-source gain $A_v = -g_mR_D$ (drain resistance of the MOSFET taken as very large).
+
+      1. $A_v = -1\text{ mS} \times 10\text{ kΩ} = $ **−10**.
+
+      **Check:** a common-source stage inverts, so the gain must be negative: (B) or (D).
+
+      **Answer: (D) −10.**
