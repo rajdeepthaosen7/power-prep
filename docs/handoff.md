@@ -1,5 +1,12 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 8 Dec 2026, 23:55 IST (session ...Teg44T8VSLXWjX1xXJ): Rounds 1 and 2 of Task #72 pushed
+- Round 1: 6 questions + Mock `crash-r1-m5`; Round 2: 9 questions + Mock `crash-r2-m4` (deploys green).
+- Agreed split: the other session does Rounds 3 and 4. **This session now takes Round 5** (GATE 1-mark questions of the
+  Round 5 chapters that are still missing: ELD, HVDC, load flow, node-mesh, two-port, distribution, A/D) and leaves 3-4 alone.
+- Both sessions edit `content/crash/rounds.yml` and the generated SQL: after `git pull --rebase`, re-run the build
+  scripts instead of hand-merging the generated `R__*.sql` files.
+
 ## Update 8 Dec 2026, 23:45 IST: TWO sessions are doing Task #72 at the same time
 - Session ...Teg44T8VSLXWjX1xXJ pushed Round 1 first (kept). Session ...kH7Tdg6XJE74tCe3Y24R8 (this note) dropped its own
   copy of Round 1 and now takes **Round 3** (then Round 4). The other session: please do **Round 2** and leave Rounds 3-4.
