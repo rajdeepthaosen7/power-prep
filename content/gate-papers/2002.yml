@@ -1,0 +1,610 @@
+# GATE EE 2002. Source: EE-2002.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
+# IIT did not publish an answer key for GATE 2002, so every answer here was solved by us (status REVIEWED).
+# Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
+# Already in chapter files, so not here: 1.3 (APGCL 2023 Q9), 1.4, 1.5, 1.6 (also APGCL 2023 Q34), 1.8, 1.10, 1.24, 2.19.
+# Left out for now (figures that words cannot carry safely, or options that are drawings): 1.2, 1.7, 1.9, 1.12, 1.13,
+#   1.18, 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24; maths 1.21; 8085 1.14.
+paper: {source: GATE-2002, q_prefix: "", key_prefix: gate2002, title: "GATE EE 2002"}
+questions:
+  - n: "1.1"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec1-capacitor
+    status: REVIEWED
+    stem: |
+      A current impulse, $5\delta(t)$, is forced through a capacitor C. The voltage, $V_C(t)$, across the capacitor is given by
+    options:
+      - {label: A, md: '$5t$'}
+      - {label: B, md: '$5u(t) - C$'}
+      - {label: C, md: '$\dfrac{5}{C}t$'}
+      - {label: D, md: '$\dfrac{5u(t)}{C}$', correct: true}
+    solution: |
+      **Idea used:** $v_C = \dfrac{1}{C}\displaystyle\int i\,dt$, and the integral of an impulse is a step.
+
+      1. The impulse puts a charge of 5 C into the capacitor at $t = 0$.
+      2. $v_C = \dfrac{1}{C}\displaystyle\int 5\delta(t)\,dt = \dfrac{5}{C}u(t)$: the voltage jumps to $5/C$ and stays there.
+
+      **Answer: (D).**
+  - n: "1.11"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe2-single-phase
+    status: REVIEWED
+    stem: |
+      A source $V_m\sin\omega t$ ($\omega = 314$ rad/s) feeds a 45 Ω resistor through a diode. The forward resistance of the
+      diode is 5 Ω and its other parameters are those of an ideal diode. The dc component of the source current is
+    options:
+      - {label: A, md: '$\dfrac{V_m}{50\pi}$', correct: true}
+      - {label: B, md: '$\dfrac{V_m}{50\pi\sqrt2}$'}
+      - {label: C, md: '$\dfrac{V_m}{100\pi\sqrt2}$'}
+      - {label: D, md: '$\dfrac{2V_m}{50\pi}$'}
+    solution: |
+      **Idea used:** a half-wave rectifier's current is a half sine of peak $V_m/R_{total}$, whose average is peak/π.
+
+      1. Total resistance $= 45 + 5 = 50$ Ω; peak current $= V_m/50$.
+      2. Average (dc) $= \dfrac{V_m}{50\pi}$.
+
+      **Trap:** $2V_m/50\pi$ (option D) is the full-wave value.
+
+      **Answer: (A).**
+  - n: "1.15"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps5-inductance
+    status: REVIEWED
+    stem: |
+      Consider a long, two-wire line composed of solid round conductors. The radius of both conductors is 0.25 cm and the
+      distance between their centres is 1 m. If this distance is doubled, then the inductance per unit length
+    options:
+      - {label: A, md: 'doubles'}
+      - {label: B, md: 'halves'}
+      - {label: C, md: 'increases but does not double', correct: true}
+      - {label: D, md: 'decreases but does not halve'}
+    solution: |
+      **Idea used:** $L = 4\times10^{-7}\ln\dfrac{D}{r'}$ H/m for the loop: it grows only with the **log** of the spacing.
+
+      1. $r' = 0.7788 \times 0.25 = 0.195$ cm, so $D/r' = 100/0.195 = 513$, $\ln 513 = 6.24$.
+      2. Doubling D adds $\ln2 = 0.69$: $\ln1027 = 6.93$, about 11% more.
+      3. So L **increases, but does not double**.
+
+      **Answer: (C).**
+  - n: "1.16"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps11-lfc
+    status: REVIEWED
+    stem: |
+      Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1)
+      has a speed governor which maintains its speed constant at the rated value, while the other generators (G2 and G3)
+      have governors with a droop of 5%. If the load of the system is increased, then in steady state
+    options:
+      - {label: A, md: 'generation of G2 and G3 is increased equally while generation of G1 is unchanged'}
+      - {label: B, md: 'generation of G1 alone is increased while generation of G2 and G3 is unchanged', correct: true}
+      - {label: C, md: 'generation of G1, G2 and G3 is increased equally'}
+      - {label: D, md: 'generation of G1, G2 and G3 is increased in the ratio 0.5 : 0.25 : 0.25'}
+    solution: |
+      **Idea used:** a droop governor changes its output only if the frequency changes.
+
+      1. G1 is isochronous: it holds the frequency at exactly the rated value.
+      2. So the frequency does not change in steady state, and G2 and G3 (5% droop) stay at their old outputs.
+      3. G1 alone picks up all the extra load.
+
+      **Answer: (B).**
+  - n: "1.17"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef2-conductors
+    status: REVIEWED
+    stem: |
+      A long wire composed of a smooth round conductor runs above and parallel to the ground (assumed to be a large
+      conducting plane). A high voltage exists between the conductor and the ground. The maximum electric stress occurs at
+    options:
+      - {label: A, md: 'the upper surface of the conductor'}
+      - {label: B, md: 'the lower surface of the conductor', correct: true}
+      - {label: C, md: 'the ground surface'}
+      - {label: D, md: 'midway between the conductor and ground'}
+    solution: |
+      **Idea used:** the field is strongest at a conductor's surface, and on the side where the field lines are crowded.
+
+      1. By the method of images, the ground acts like an opposite charge below the ground plane.
+      2. The field lines bunch together on the side facing the ground, so the stress is highest at the **lower surface** of the conductor.
+
+      **Answer: (B).**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    status: REVIEWED
+    stem: |
+      Let $s(t)$ be the step response of a linear system with zero initial conditions. Then the response of this system to an
+      input $u(t)$ is
+    options:
+      - {label: A, md: '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$'}
+      - {label: B, md: '$\dfrac{d}{dt}\left[\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau\right]$', correct: true}
+      - {label: C, md: '$\displaystyle\int_0^t s(t - \tau)\left[\int_0^\tau u(\tau_1)\,d\tau_1\right]d\tau$'}
+      - {label: D, md: '$\displaystyle\int_0^t \left[s(t - \tau)\right]^2u(\tau)\,d\tau$'}
+    solution: |
+      **Idea used:** the impulse response is the derivative of the step response, $h = ds/dt$, and $y = h * u$.
+
+      1. In Laplace terms: $S(s) = H(s)/s$, so $Y = HU = s\,[S(s)U(s)]$.
+      2. Multiplying by $s$ is differentiating in time: $y = \dfrac{d}{dt}(s * u)$.
+
+      **Answer: (B).**
+  - n: "1.20"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: sg5-properties
+    status: REVIEWED
+    stem: |
+      Let $Y(s)$ be the Laplace transform of the function $y(t)$. Then the final value of the function is
+    options:
+      - {label: A, md: '$\lim_{s\to0} Y(s)$'}
+      - {label: B, md: '$\lim_{s\to\infty} Y(s)$'}
+      - {label: C, md: '$\lim_{s\to0} sY(s)$', correct: true}
+      - {label: D, md: '$\lim_{s\to\infty} sY(s)$'}
+    solution: |
+      **Idea used:** final value theorem (valid when $sY(s)$ has all its poles in the left half plane).
+
+      1. $y(\infty) = \lim_{s\to0} sY(s)$.
+
+      **Trap:** $\lim_{s\to\infty} sY(s)$ (option D) is the **initial** value $y(0^+)$.
+
+      **Answer: (C).**
+  - n: "1.22"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct7-solution
+    status: REVIEWED
+    stem: |
+      The state transition matrix for the system $\dot X = AX$ with initial state $X(0)$ is
+    options:
+      - {label: A, md: '$(sI - A)^{-1}$'}
+      - {label: B, md: '$e^{At}X(0)$'}
+      - {label: C, md: 'Laplace inverse of $[(sI - A)^{-1}]$', correct: true}
+      - {label: D, md: 'Laplace inverse of $[(sI - A)^{-1}X(0)]$'}
+    solution: |
+      **Idea used:** $\Phi(t) = e^{At} = \mathcal{L}^{-1}\{(sI - A)^{-1}\}$.
+
+      1. (A) is its Laplace transform (the resolvent), not the matrix itself.
+      2. (B) and (D) are the **state** $X(t) = \Phi(t)X(0)$, not the transition matrix.
+
+      **Answer: (C).**
+  - n: "1.23"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe3-input-pf
+    status: REVIEWED
+    stem: |
+      A six pulse thyristor rectifier bridge is connected to a balanced 50 Hz three phase ac source. Assuming that the dc
+      output current of the rectifier is constant, the lowest frequency harmonic component in the ac source line current is
+    options:
+      - {label: A, md: '100 Hz'}
+      - {label: B, md: '150 Hz'}
+      - {label: C, md: '250 Hz', correct: true}
+      - {label: D, md: '300 Hz'}
+    solution: |
+      **Idea used:** a $p$-pulse converter's line current has harmonics $h = kp \pm 1$.
+
+      1. $p = 6$: $h = 5, 7, 11, 13, \dots$ (no even and no triplen harmonics).
+      2. Lowest $= 5 \times 50 = $ **250 Hz**.
+
+      **Trap:** 300 Hz (6th) is the lowest ripple on the **dc** side.
+
+      **Answer: (C) 250 Hz.**
+  - n: "1.25"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: pe4-buck-boost
+    status: REVIEWED
+    stem: |
+      A step down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio D. If
+      $V_0$ is the magnitude of the dc output voltage and $V_s$ is the magnitude of the dc input voltage, the ratio
+      $V_0/V_s$ is given by
+    options:
+      - {label: A, md: '$D$', correct: true}
+      - {label: B, md: '$1 - D$'}
+      - {label: C, md: '$\dfrac{1}{1 - D}$'}
+      - {label: D, md: '$\dfrac{D}{1 - D}$'}
+    solution: |
+      **Idea used:** a buck converter applies $V_s$ for a fraction D of the time.
+
+      1. $V_0 = DV_s$, so $V_0/V_s = D$.
+
+      **Also remember:** boost $\dfrac{1}{1 - D}$ (C); buck-boost $\dfrac{D}{1 - D}$ (D).
+
+      **Answer: (A) D.**
+  - n: "2.1"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      A two port T network has 2 Ω in series from port 1, 2 Ω in series to port 2, and 2 Ω in the shunt arm between them.
+      It is described by $I_1 = Y_{11}E_1 + Y_{12}E_2$ and $I_2 = Y_{21}E_1 + Y_{22}E_2$. The admittance parameters
+      $Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$ for the network are
+    options:
+      - {label: A, md: '0.5, 1, 2 and 1 mho respectively'}
+      - {label: B, md: '$\tfrac13$, $-\tfrac16$, $-\tfrac16$ and $\tfrac13$ mho respectively', correct: true}
+      - {label: C, md: '0.5, 0.5, 1.5 and 2 mho respectively'}
+      - {label: D, md: '$-\tfrac25$, $-\tfrac37$, $\tfrac37$ and $\tfrac25$ mho respectively'}
+    solution: |
+      **Idea used:** find z-parameters of the T first, then invert.
+
+      1. $Z_{11} = 2 + 2 = 4$, $Z_{22} = 4$, $Z_{12} = Z_{21} = 2$; $\Delta Z = 16 - 4 = 12$.
+      2. $Y_{11} = Y_{22} = 4/12 = 1/3$; $Y_{12} = Y_{21} = -2/12 = -1/6$ mho.
+
+      **Check:** a passive network has $Y_{12} = Y_{21}$, and for a T they are negative. Only (B) fits.
+
+      **Answer: (B).**
+  - n: "2.2"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec8-power
+    status: REVIEWED
+    stem: |
+      A 230 V, 50 Hz source feeds a load $Z_L = 30\angle40°$ Ω with a capacitor C connected in parallel with it. What value
+      of C will cause unity power factor at the ac source?
+    options:
+      - {label: A, md: '68.1 μF', correct: true}
+      - {label: B, md: '165 μF'}
+      - {label: C, md: '0.681 μF'}
+      - {label: D, md: '6.81 μF'}
+    solution: |
+      **Idea used:** the capacitor current must cancel the reactive (quadrature) part of the load current.
+
+      1. $I_L = 230/30 = 7.667$ A at 40° lag; reactive part $= 7.667\sin40° = 4.93$ A.
+      2. $I_C = \omega CV$, so $C = \dfrac{4.93}{314.16 \times 230} = 68.2$ μF.
+
+      **Answer: (A) 68.1 μF.**
+  - n: "2.3"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-series
+    status: REVIEWED
+    stem: |
+      A first order, low pass RC filter is given with R = 50 Ω and C = 5 μF. What is the frequency at which the gain of the
+      voltage transfer function of the filter is 0.25?
+    options:
+      - {label: A, md: '4.92 kHz'}
+      - {label: B, md: '0.49 kHz'}
+      - {label: C, md: '2.46 kHz', correct: true}
+      - {label: D, md: '24.6 kHz'}
+    solution: |
+      **Idea used:** $|H| = \dfrac{1}{\sqrt{1 + (\omega RC)^2}}$.
+
+      1. $|H| = 0.25$ means $1 + (\omega RC)^2 = 16$, so $\omega RC = \sqrt{15} = 3.873$.
+      2. $RC = 50 \times 5\times10^{-6} = 250$ μs, so $\omega = 3.873/250\times10^{-6} = 15492$ rad/s.
+      3. $f = 15492/2\pi = $ **2.46 kHz**.
+
+      **Answer: (C) 2.46 kHz.**
+  - n: "2.4"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-series
+    status: REVIEWED
+    stem: |
+      A series R-L-C circuit has R = 50 Ω, L = 100 μH and C = 1 μF. The lower half power frequency of the circuit is
+    options:
+      - {label: A, md: '30.55 kHz'}
+      - {label: B, md: '3.055 kHz', correct: true}
+      - {label: C, md: '51.92 kHz'}
+      - {label: D, md: '1.92 kHz'}
+    solution: |
+      **Idea used:** $\omega_1 = -\dfrac{R}{2L} + \sqrt{\left(\dfrac{R}{2L}\right)^2 + \omega_0^2}$.
+
+      1. $\omega_0^2 = \dfrac{1}{LC} = \dfrac{1}{10^{-4} \times 10^{-6}} = 10^{10}$.
+      2. $\dfrac{R}{2L} = \dfrac{50}{2\times10^{-4}} = 2.5\times10^5$.
+      3. $\omega_1 = -2.5\times10^5 + \sqrt{6.25\times10^{10} + 10^{10}} = -250000 + 269258 = 19258$ rad/s.
+      4. $f_1 = 19258/2\pi = 3.06$ kHz, i.e. **3.055 kHz** (option B).
+
+      **Note:** the Q here is low (0.2), so the simple $f_0 \pm BW/2$ rule does not work.
+
+      **Answer: (B).**
+  - n: "2.5"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      A 200 V, 2000 rpm, 10 A, separately excited dc motor has an armature resistance of 2 Ω. Rated dc voltage is applied to
+      both the armature and field winding of the motor. If the armature draws 5 A from the source, the torque developed by
+      the motor is
+    options:
+      - {label: A, md: '4.30 Nm', correct: true}
+      - {label: B, md: '4.77 Nm'}
+      - {label: C, md: '0.45 Nm'}
+      - {label: D, md: '0.50 Nm'}
+    solution: |
+      **Idea used:** $T = KI_a$, with $K = E/\omega$ found at the rated point.
+
+      1. Rated: $E = 200 - 10 \times 2 = 180$ V at $\omega = 2000 \times 2\pi/60 = 209.4$ rad/s.
+      2. $K = 180/209.4 = 0.859$ V·s/rad (= N·m/A).
+      3. $T = 0.859 \times 5 = $ **4.30 N·m**.
+
+      **Trap:** using $V/\omega$ instead of $E/\omega$ gives 4.77 N·m (option B).
+
+      **Answer: (A) 4.30 Nm.**
+  - n: "2.6"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em6-rotating-field
+    status: REVIEWED
+    stem: |
+      The rotor of a three phase, 5 kW, 400 V, 50 Hz, slip ring induction motor is wound for 6 poles while its stator is
+      wound for 4 poles. The approximate average no load steady state speed when this motor is connected to a 400 V, 50 Hz
+      supply is
+    options:
+      - {label: A, md: '1500 rpm'}
+      - {label: B, md: '500 rpm'}
+      - {label: C, md: '0 rpm', correct: true}
+      - {label: D, md: '1000 rpm'}
+    solution: |
+      **Idea used:** steady torque needs the stator and rotor fields to have the **same number of poles**.
+
+      1. A 4-pole field and a 6-pole rotor winding give a torque that averages to zero.
+      2. So the motor does not start: speed $= $ **0 rpm**.
+
+      **Also remember:** a cage rotor has no fixed poles, so it always matches the stator; a wound rotor does not.
+
+      **Answer: (C) 0 rpm.**
+  - n: "2.7"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em9-v-curves
+    status: REVIEWED
+    stem: |
+      The flux per pole in a synchronous motor with the field circuit ON and the stator disconnected from the supply is
+      found to be 25 mWb. When the stator is connected to the rated supply with the field excitation unchanged, the flux per
+      pole in the machine is found to be 20 mWb while the motor is running on no load. Assuming no load losses to be zero,
+      the no load current drawn by the motor from the supply
+    options:
+      - {label: A, md: 'lags the supply voltage'}
+      - {label: B, md: 'leads the supply voltage', correct: true}
+      - {label: C, md: 'is in phase with the supply voltage'}
+      - {label: D, md: 'is zero'}
+    solution: |
+      **Idea used:** when connected, the supply voltage fixes the air-gap flux (20 mWb); the field alone would give 25 mWb, so the motor is **over-excited**.
+
+      1. The armature must draw a current whose reaction **reduces** the flux from 25 to 20 mWb (demagnetising).
+      2. In a motor, a demagnetising armature reaction comes from a **leading** current.
+      3. This is the over-excited motor (synchronous condenser) that draws leading current.
+
+      **Answer: (B) leads.**
+  - n: "2.8"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-first-order
+    status: REVIEWED
+    stem: |
+      An 11 V pulse of 10 μs duration is applied through a 1 kΩ series resistor to a 10 kΩ resistor and an 11 nF capacitor,
+      both connected across the output. Assuming that the capacitor is completely discharged before the pulse, the peak value
+      of the capacitor voltage is
+    options:
+      - {label: A, md: '11 V'}
+      - {label: B, md: '5.5 V'}
+      - {label: C, md: '6.32 V', correct: true}
+      - {label: D, md: '0.96 V'}
+    solution: |
+      **Idea used:** replace the source, 1 kΩ and 10 kΩ by their Thevenin equivalent across the capacitor.
+
+      1. $V_{th} = 11 \times \dfrac{10}{11} = 10$ V; $R_{th} = 1 \parallel 10 = 0.909$ kΩ.
+      2. $\tau = 0.909\text{ kΩ} \times 11\text{ nF} = 10$ μs, exactly the pulse width.
+      3. At the end of the pulse: $v_C = 10(1 - e^{-1}) = 10 \times 0.632 = $ **6.32 V** (the peak, as it falls after that).
+
+      **Answer: (C) 6.32 V.**
+  - n: "2.9"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      In a Schmitt trigger, the input $10\sin\omega t$ goes through 10 kΩ to the inverting input of an ideal op-amp. The
+      non-inverting input is joined to the output through 10 kΩ and to a +2 V source through 3 kΩ. The output swings between
+      +15 V and −15 V. The output will change from +15 V to −15 V when the instantaneous value of the input sine wave is
+    options:
+      - {label: A, md: '5 V in the positive slope only', correct: true}
+      - {label: B, md: '5 V in the negative slope only'}
+      - {label: C, md: '5 V in the positive and negative slopes'}
+      - {label: D, md: '3 V in the positive and negative slopes'}
+    solution: |
+      **Idea used:** the output flips when the inverting input crosses the non-inverting input's voltage, which depends on the present output.
+
+      1. With $V_o = +15$ V, by superposition: $V_+ = \dfrac{15 \times 3 + 2 \times 10}{3 + 10} = \dfrac{65}{13} = 5$ V.
+      2. The output goes from +15 to −15 when the input **rises** past 5 V, i.e. on the positive slope.
+      3. (On the way back it needs the input to fall below the lower threshold, $\dfrac{-45 + 20}{13} = -1.9$ V.)
+
+      **Answer: (A).**
+  - n: "2.12"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-sinusoidal
+    status: REVIEWED
+    stem: |
+      A source $\sin\omega t$ (50 Hz) is switched at $t = t_0$ onto a series circuit of 5 Ω and 0.01 H. A value of $t_0$ which
+      results in a transient free response is
+    options:
+      - {label: A, md: '0 ms'}
+      - {label: B, md: '1.78 ms', correct: true}
+      - {label: C, md: '2.71 ms'}
+      - {label: D, md: '2.91 ms'}
+    solution: |
+      **Idea used:** there is no transient if the switch closes at the moment the steady-state current would pass through zero (the inductor starts at zero current).
+
+      1. The current lags the voltage by $\phi = \tan^{-1}\dfrac{\omega L}{R} = \tan^{-1}\dfrac{3.14}{5} = 32.1°$.
+      2. Steady current $\propto \sin(\omega t - \phi)$ is zero at $\omega t = \phi$.
+      3. $t_0 = \dfrac{32.1}{360} \times 20\text{ ms} = $ **1.78 ms**.
+
+      **Answer: (B).**
+  - n: "2.13"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps17-hvdc
+    status: REVIEWED
+    stem: |
+      A three phase thyristor bridge rectifier is used in an HVDC link. The firing angle α (measured from the point of
+      natural commutation) is constrained to lie between 5° and 30°. If the dc side current and ac side voltage magnitudes
+      are constant, which of the following statements is true? (Neglect harmonics in the ac side currents and commutation
+      overlap.)
+    options:
+      - {label: A, md: 'Reactive power absorbed by the rectifier is maximum when α = 5°'}
+      - {label: B, md: 'Reactive power absorbed by the rectifier is maximum when α = 30°', correct: true}
+      - {label: C, md: 'Reactive power absorbed by the rectifier is maximum when α = 15°'}
+      - {label: D, md: 'Reactive power absorbed by the rectifier is maximum when α = 10°'}
+    solution: |
+      **Idea used:** with constant $I_d$ and ac voltage, the apparent power is constant, $P \propto \cos\alpha$ and $Q \propto \sin\alpha$.
+
+      1. $\sin\alpha$ rises with α in 5°–30°, so Q is largest at **30°**.
+
+      **Answer: (B).**
+  - n: "2.14"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps9-nr
+    status: REVIEWED
+    stem: |
+      A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a
+      load flow study on this system. While entering the network data, the tie-line data (connectivity and parameters) is
+      inadvertently left out. If the load flow program is run with this incomplete data
+    options:
+      - {label: A, md: 'the load-flow will converge only if the slack bus is specified in Area 1'}
+      - {label: B, md: 'the load-flow will converge only if the slack bus is specified in Area 2'}
+      - {label: C, md: 'the load-flow will converge if the slack bus is specified in either Area 1 or Area 2'}
+      - {label: D, md: 'the load-flow will not converge if only one slack bus is specified', correct: true}
+    solution: |
+      **Idea used:** without the tie line the network is two separate islands.
+
+      1. Each island must have its own slack bus to balance its power and fix its angle reference.
+      2. With only one slack bus, the other island's power cannot balance (its Jacobian is singular), so the load flow fails.
+
+      **Answer: (D).**
+  - n: "2.15"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps7-compensation
+    status: REVIEWED
+    stem: |
+      A transmission line has a total series reactance of 0.2 pu. Reactive power compensation is applied at the midpoint of
+      the line and it is controlled such that the midpoint voltage of the transmission line is always maintained at 0.98 pu.
+      If the voltages at both ends of the line are maintained at 1.0 pu, then the steady state power transfer limit of the
+      transmission line is
+    options:
+      - {label: A, md: '9.8 pu', correct: true}
+      - {label: B, md: '4.9 pu'}
+      - {label: C, md: '19.6 pu'}
+      - {label: D, md: '5 pu'}
+    solution: |
+      **Idea used:** each half of the line (0.1 pu) carries the same power, $P = \dfrac{V_1V_m}{X/2}\sin\delta_1$.
+
+      1. $P_{max} = \dfrac{1.0 \times 0.98}{0.1} = $ **9.8 pu**.
+
+      **Trap:** using the whole line, $1 \times 1/0.2 = 5$ pu (option D), ignores the midpoint support.
+
+      **Answer: (A) 9.8 pu.**
+  - n: "2.17"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
+      following statements is true?
+    options:
+      - {label: A, md: 'The system is controllable but unstable'}
+      - {label: B, md: 'The system is uncontrollable but unstable', correct: true}
+      - {label: C, md: 'The system is controllable but stable'}
+      - {label: D, md: 'The system is uncontrollable but stable'}
+    solution: |
+      **Idea used:** controllability matrix $[B \;\; AB]$; stability from the eigenvalues.
+
+      1. $AB = \begin{bmatrix}2\\0\end{bmatrix}$, so $[B \;\; AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix}$: rank 1 < 2, **uncontrollable** (the input cannot reach $x_2$).
+      2. A is triangular, so its eigenvalues are 2 and 5: both positive, **unstable**.
+
+      **Answer: (B).**
+  - n: "2.20"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: REVIEWED
+    stem: |
+      For the system $\dot X = \begin{bmatrix}2 & 0\\0 & 4\end{bmatrix}X + \begin{bmatrix}1\\1\end{bmatrix}u$,
+      $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero initial state, the output $y$ becomes
+    options:
+      - {label: A, md: '$2e^{2t}$'}
+      - {label: B, md: '$4e^{2t}$', correct: true}
+      - {label: C, md: '$2e^{4t}$'}
+      - {label: D, md: '$4e^{4t}$'}
+    solution: |
+      **Idea used:** the states are decoupled; y depends only on $x_1$.
+
+      1. $\dot x_1 = 2x_1 + u$; an impulse gives $x_1 = e^{2t}$.
+      2. $y = 4x_1 = $ **$4e^{2t}$**.
+
+      **Answer: (B).**
+  - n: "2.21"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      The eigenvalues of the system represented by
+      $\dot X = \begin{bmatrix}0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\\0 & 0 & 0 & 1\end{bmatrix}X$ are
+    options:
+      - {label: A, md: '0, 0, 0, 0'}
+      - {label: B, md: '1, 1, 1, 1'}
+      - {label: C, md: '0, 0, 0, −1'}
+      - {label: D, md: '1, 0, 0, 0', correct: true}
+    solution: |
+      **Idea used:** the eigenvalues of a triangular matrix are its diagonal entries.
+
+      1. The matrix is upper triangular with diagonal 0, 0, 0, 1.
+      2. Eigenvalues: 0, 0, 0, 1.
+
+      **Answer: (D) 1, 0, 0, 0.**
+  - n: "2.25"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: pe2-single-phase
+    status: REVIEWED
+    stem: |
+      In a single phase diode bridge rectifier, the load resistor is R = 50 Ω. The source voltage is $v = 200\sin\omega t$,
+      where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor R is
+    options:
+      - {label: A, md: '$\dfrac{3200}{\pi}$ W'}
+      - {label: B, md: '$\dfrac{400}{\pi}$ W'}
+      - {label: C, md: '400 W', correct: true}
+      - {label: D, md: '800 W'}
+    solution: |
+      **Idea used:** a full-wave rectified sine has the same **rms** value as the sine itself.
+
+      1. $V_{rms} = 200/\sqrt2$, so $P = \dfrac{V_{rms}^2}{R} = \dfrac{20000}{50} = $ **400 W**.
+
+      **Trap:** using the dc value $2V_m/\pi$ gives $\dfrac{(400/\pi)^2}{50} = \dfrac{3200}{\pi^2}$ W, which is only the dc part of the power.
+
+      **Answer: (C) 400 W.**
