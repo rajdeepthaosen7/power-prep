@@ -1,0 +1,373 @@
+# GATE EE 1993. Source: GATE-Electrical-Engineering-1993.pdf in the owner's dump: a scanned copy of Part II, Q6.1-6.25 only
+# (the rest of the paper is not in our copy). Read page by page.
+# IIT did not publish an answer key for GATE 1993, so every answer here was solved by us (status REVIEWED). The copy has a
+# publisher's answer list; where we differ (6.14, 6.16, 6.25), the solution says why.
+# Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21,
+#   6.24 (two options are true or can be argued); 6.9 (8085: no topic yet); 6.12 (the correct value, 2.4 mΩ, is not among
+#   the printed options).
+paper: {source: GATE-1993, q_prefix: "", key_prefix: gate1993, title: "GATE EE 1993"}
+questions:
+  - n: "6.1"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      In a series circuit, a 5 V dc source and a $10\sin t$ V ac source (in series with each other) drive a 1 Ω resistor,
+      a 2 H inductor and a 1 F capacitor, all in series. The current $i(t)$ under steady state is
+    options:
+      - {label: A, md: 'zero'}
+      - {label: B, md: '5'}
+      - {label: C, md: '$7.07\sin t$'}
+      - {label: D, md: '$7.07\sin(t - 45°)$', correct: true}
+    solution: |
+      **Idea used:** superposition; in steady state the series capacitor blocks dc.
+
+      1. DC part: no steady current through the capacitor.
+      2. AC part, ω = 1: $Z = 1 + j(2 \times 1) - j\dfrac{1}{1 \times 1} = 1 + j1 = \sqrt2\angle45°$.
+      3. $i = \dfrac{10}{\sqrt2}\sin(t - 45°) = 7.07\sin(t - 45°)$ A.
+
+      **Answer: (D).**
+  - n: "6.2"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-parallel-q
+    status: REVIEWED
+    stem: |
+      A 10 Ω resistor is in series with a parallel combination of two branches: one branch is a 4 H inductor in series
+      with a 1 F capacitor, the other is a 1 F capacitor. The circuit, fed from an ac source, resonates (its input
+      impedance becomes purely resistive, 10 Ω) at
+    options:
+      - {label: A, md: 'all frequencies'}
+      - {label: B, md: '0.5 rad/sec', correct: true}
+      - {label: C, md: '5 rad/sec'}
+      - {label: D, md: '1 rad/sec'}
+    solution: |
+      **Idea used:** when the L-C branch is in series resonance it becomes a short circuit, which also shorts the other branch.
+
+      1. Series resonance of 4 H and 1 F: $\omega = \dfrac{1}{\sqrt{4 \times 1}} = 0.5$ rad/s.
+      2. Then the parallel part is zero impedance and the input sees only 10 Ω (resistive).
+      3. (At $\omega = 1/\sqrt2$ the parallel part is open, an anti-resonance, which is not an option.)
+
+      **Answer: (B).**
+  - n: "6.3"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: REVIEWED
+    stem: |
+      Consider a second order system whose state space representation is of the form $\dot X = AX + Bu$. If
+      $x_1(t) = x_2(t)$, then the system is
+    options:
+      - {label: A, md: 'controllable'}
+      - {label: B, md: 'uncontrollable', correct: true}
+      - {label: C, md: 'observable'}
+      - {label: D, md: 'unstable'}
+    solution: |
+      **Idea used:** controllable means the input can drive the states to **any** chosen values.
+
+      1. If $x_1 = x_2$ always, no input can make them different (for example $x_1 = 1$, $x_2 = 0$ cannot be reached).
+      2. So the system is **uncontrollable**. Nothing is said about outputs (observability) or about stability.
+
+      **Answer: (B).**
+  - n: "6.4"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    status: REVIEWED
+    stem: |
+      $s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
+      is given by
+    options:
+      - {label: A, md: '$\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', correct: true}
+      - {label: B, md: '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$'}
+      - {label: C, md: '$\displaystyle\int_0^t\int_0^t s(t - \tau_1)u(\tau_1)\,d\tau_1\,dt$'}
+      - {label: D, md: '$\dfrac{d}{dt}\displaystyle\int_0^t h(t - \tau)u(\tau)\,d\tau$'}
+    solution: |
+      **Idea used:** $h = \dfrac{ds}{dt}$, and $y = h * u$. Differentiation can be moved outside the convolution: $y = \dfrac{d}{dt}(s * u)$.
+
+      1. So $y(t) = \dfrac{d}{dt}\int_0^t s(t - \tau)u(\tau)\,d\tau$ (this is Duhamel's integral).
+      2. (D) differentiates once too often (that is $dy/dt$); (B) is the response to the **integral** of u.
+
+      **Answer: (A).**
+  - n: "6.5"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      The transfer function for the state variable representation $\dot X = AX + Bu$, $y = CX + Du$, is given by
+    options:
+      - {label: A, md: '$D + C(sI - A)^{-1}B$', correct: true}
+      - {label: B, md: '$B(sI - A)^{-1}C + D$'}
+      - {label: C, md: '$D(sI - A)^{-1}B + C$'}
+      - {label: D, md: '$C(sI - A)^{-1}D + B$'}
+    solution: |
+      **Idea used:** Laplace transform with zero initial state.
+
+      1. $sX = AX + BU$, so $X = (sI - A)^{-1}BU$.
+      2. $Y = CX + DU = [C(sI - A)^{-1}B + D]U$.
+
+      **Answer: (A).**
+  - n: "6.6"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct1-signal-flow-graphs
+    status: REVIEWED
+    stem: |
+      Signal flow graph is used to obtain the
+    options:
+      - {label: A, md: 'stability of a system'}
+      - {label: B, md: 'transfer function of a system', correct: true}
+      - {label: C, md: 'controllability of a system'}
+      - {label: D, md: 'observability of a system'}
+    solution: |
+      **Idea used:** Mason's gain formula works on a signal flow graph.
+
+      1. It gives the overall **transfer function** directly from the forward paths and loops.
+
+      **Answer: (B).**
+  - n: "6.8"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      A 10 bit A/D converter is used to digitise an analog signal in the 0 to 5 V range. The maximum peak to peak ripple
+      voltage that can be allowed in the D.C. supply voltage is
+    options:
+      - {label: A, md: 'nearly 100 mV'}
+      - {label: B, md: 'nearly 50 mV'}
+      - {label: C, md: 'nearly 25 mV'}
+      - {label: D, md: 'nearly 5.0 mV', correct: true}
+    solution: |
+      **Idea used:** supply ripple must stay below one step (1 LSB) of the converter, or it shows up as wrong codes.
+
+      1. $1\text{ LSB} = \dfrac{5}{2^{10}} = \dfrac{5}{1024} \approx 4.9$ mV.
+      2. So the ripple must be about **5 mV** or less.
+
+      **Answer: (D).**
+  - n: "6.10"
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: me3-three-phase
+    status: REVIEWED
+    stem: |
+      $V_{RN}$, $V_{YN}$ and $V_{BN}$ are the instantaneous line to neutral voltages and $i_R$, $i_Y$ and $i_B$ are
+      instantaneous line currents in a balanced three-phase circuit. The computation
+      $V_{RN}(i_Y - i_B) - (V_{YN} - V_{BN})i_R$ will yield a quantity proportional to
+    options:
+      - {label: A, md: 'the active power'}
+      - {label: B, md: 'the power factor'}
+      - {label: C, md: 'the reactive power', correct: true}
+      - {label: D, md: 'the complex power'}
+    solution: |
+      **Idea used:** in a balanced RYB system, $(i_Y - i_B)$ is a current of size $\sqrt3 I$ shifted by **90°** from $i_R$; likewise $(V_{YN} - V_{BN})$ is shifted 90° from $V_{RN}$.
+
+      1. Multiplying a voltage by a current shifted 90° gives $VI\cos(90° - \phi) = VI\sin\phi$ on average: a reactive-power term.
+      2. Both products in the expression are of this kind and add up (the instantaneous sum is constant in a balanced system), giving $2\sqrt3 \times V_{ph}I\sin\phi$, which is proportional to **Q**. (This is the idea of a varmeter built from cross-connected voltages and currents.)
+
+      **Answer: (C).**
+  - n: "6.11"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: me5-cro
+    status: REVIEWED
+    stem: |
+      A CRO screen has ten divisions on the horizontal scale. If a voltage signal $5\sin(314t + 45°)$ is examined with a
+      time base setting of 5 msec/div, the number of cycles of signal displayed on the screen will be
+    options:
+      - {label: A, md: '0.5 cycles'}
+      - {label: B, md: '2.5 cycles', correct: true}
+      - {label: C, md: '5 cycles'}
+      - {label: D, md: '10 cycles'}
+    solution: |
+      **Idea used:** cycles shown = screen time ÷ period.
+
+      1. Screen time $= 10 \times 5 = 50$ ms.
+      2. $\omega = 314$, so f = 50 Hz and T = 20 ms.
+      3. $50/20 = 2.5$ cycles.
+
+      **Answer: (B).**
+  - n: "6.13"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ef3-biot-savart
+    status: REVIEWED
+    stem: |
+      The line integral of the vector potential $\vec A$ around the boundary of a surface S represents
+    options:
+      - {label: A, md: 'flux through the surface S', correct: true}
+      - {label: B, md: 'flux density in the surface S'}
+      - {label: C, md: 'magnetic density'}
+      - {label: D, md: 'current density'}
+    solution: |
+      **Idea used:** $\vec B = \nabla \times \vec A$, and Stokes' theorem.
+
+      1. $\oint \vec A \cdot d\vec l = \int_S (\nabla \times \vec A) \cdot d\vec S = \int_S \vec B \cdot d\vec S = \Phi$.
+      2. So it is the magnetic **flux** through S.
+
+      **Answer: (A).**
+  - n: "6.14"
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em1-core-losses
+    status: REVIEWED
+    stem: |
+      A 220/440 V, 50 Hz, 5 kVA single phase transformer operates on 220 V, 40 Hz supply with secondary winding open. Then
+    options:
+      - {label: A, md: 'the eddy current loss and hysteresis loss of the transformer decrease'}
+      - {label: B, md: 'the eddy current loss and hysteresis loss of the transformer increase'}
+      - {label: C, md: 'the hysteresis loss of the transformer increases while eddy current loss remains the same', correct: true}
+      - {label: D, md: 'the hysteresis loss remains the same whereas eddy current loss decreases'}
+    solution: |
+      **Idea used:** $B_m \propto V/f$. Eddy loss $\propto B_m^2f^2 \propto V^2$. Hysteresis loss $\propto fB_m^{1.6}$.
+
+      1. 220 V is applied to the 220 V winding at 40 Hz (secondary open), so $V/f$ rises from $220/50$ to $220/40$: $B_m$ becomes **1.25 times** rated.
+      2. Eddy loss $\propto V^2$: same voltage, so **unchanged**.
+      3. Hysteresis loss $\propto fB_m^{1.6} = 0.8 \times 1.25^{1.6} = 0.8 \times 1.43 = 1.14$ times: **increases**.
+
+      **Note:** our copy drops the word "open" after "secondary winding". The answer list in our copy says (A).
+
+      **Answer: (C).**
+  - n: "6.16"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      A three phase alternator has negligible stator resistance. A short circuit test is conducted on this alternator. At a
+      particular speed a field current of $I_f$ is required to drive the rated armature current. If the speed of the
+      alternator is reduced to half, the field current required to maintain rated armature current
+    options:
+      - {label: A, md: 'would be equal to $I_f$', correct: true}
+      - {label: B, md: 'would be equal to $2I_f$'}
+      - {label: C, md: 'would be equal to $I_f/2$'}
+      - {label: D, md: 'cannot be predicted due to insufficient data'}
+    solution: |
+      **Idea used:** on short circuit $I_{sc} = \dfrac{E}{X_s}$; both E and $X_s$ are proportional to speed (frequency).
+
+      1. At half speed, E halves (same $I_f$) and $X_s$ halves.
+      2. So $I_{sc} = E/X_s$ is unchanged: the same $I_f$ still gives rated current (as long as R is negligible).
+
+      **Note:** the answer list in our copy says (D), but R is given as negligible, which is exactly what makes (A) work.
+
+      **Answer: (A).**
+  - n: "6.18"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-slip-power
+    status: REVIEWED
+    stem: |
+      A three phase slip ring induction motor is fed from the rotor side with stator winding short circuited. The frequency
+      of the currents flowing in the short circuited stator is
+    options:
+      - {label: A, md: 'slip frequency', correct: true}
+      - {label: B, md: 'supply frequency'}
+      - {label: C, md: 'frequency corresponding to rotor speed'}
+      - {label: D, md: 'zero'}
+    solution: |
+      **Idea used:** the roles of stator and rotor swap: the rotor makes a field that turns at synchronous speed relative to the rotor, and the rotor runs against it.
+
+      1. So the field moves past the stator at only the **slip speed** (the difference between synchronous speed and rotor speed).
+      2. So stator currents are at slip frequency $sf$, just as rotor currents are in a normal motor.
+
+      **Answer: (A).**
+  - n: "6.20"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps15-basics
+    status: REVIEWED
+    stem: |
+      A distribution feeder is supplied at 33 kV from both ends. Going from the left supply: breaker 1, then a bus with
+      breakers 2 and 3 on either side, from which the load is fed through breaker 5, then breaker 4 at the right supply. The
+      system is to be protected by an over current system of protection. For proper fault discrimination, directional over
+      current relays will be required at locations
+    options:
+      - {label: A, md: '1 and 4'}
+      - {label: B, md: '2 and 3', correct: true}
+      - {label: C, md: '1, 4 and 5'}
+      - {label: D, md: '2, 3 and 5'}
+    solution: |
+      **Idea used:** with sources at both ends, fault current can flow through a breaker in either direction. A relay needs to be directional where current flows **away from the fault side** towards it during a fault elsewhere.
+
+      1. Breakers 1 and 4 at the source ends: fault current through them always flows out of their own source, so plain time-graded overcurrent works.
+      2. Breakers 2 and 3 at the middle bus: for a fault on the other section, current flows through them **into** their own section from the bus; they must trip only for current flowing into their own section, so they need directional relays.
+      3. Breaker 5 feeds only the load (no source beyond it): non-directional.
+
+      **Answer: (B).**
+  - n: "6.22"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ps9-nr
+    status: REVIEWED
+    stem: |
+      In load flow analysis, the load connected at a bus is represented as
+    options:
+      - {label: A, md: 'constant current drawn from the bus'}
+      - {label: B, md: 'constant impedance connected at the bus'}
+      - {label: C, md: 'voltage and frequency dependent source at the bus'}
+      - {label: D, md: 'constant real and reactive power drawn from the bus', correct: true}
+    solution: |
+      **Idea used:** load buses are PQ buses.
+
+      1. The load is given as fixed P and Q, and the load flow finds V and δ.
+
+      **Answer: (D).**
+  - n: "6.23"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: pe1-intro-devices
+    status: REVIEWED
+    stem: |
+      The thermal resistance between the body of a power semiconductor device and the ambient is expressed as
+    options:
+      - {label: A, md: 'voltage across the device divided by current through the device'}
+      - {label: B, md: 'average power dissipated in the device divided by the square of the RMS current in the device'}
+      - {label: C, md: 'average power dissipated in the device divided by the temperature difference from body to ambient'}
+      - {label: D, md: 'temperature difference from body to ambient divided by average power dissipated in the device', correct: true}
+    solution: |
+      **Idea used:** thermal "Ohm's law": temperature difference = power × thermal resistance.
+
+      1. $\theta = \dfrac{\Delta T}{P}$, in °C/W.
+
+      **Answer: (D).**
+  - n: "6.25"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe4-buck-boost
+    status: REVIEWED
+    stem: |
+      A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from
+      25% to 75%, the ripple in the load current
+    options:
+      - {label: A, md: 'remains constant'}
+      - {label: B, md: 'decreases, reaches a minimum at 50% duty ratio and then increases'}
+      - {label: C, md: 'increases, reaches a maximum at 50% duty ratio and then decreases', correct: true}
+      - {label: D, md: 'keeps on increasing as the duty ratio is increased'}
+    solution: |
+      **Idea used:** for a highly inductive load, peak-to-peak ripple $\Delta I \approx \dfrac{V_sD(1 - D)}{fL}$.
+
+      1. $D(1 - D)$: 0.1875 at D = 0.25, 0.25 at D = 0.5, 0.1875 at D = 0.75.
+      2. So the ripple rises to a maximum at 50% and then falls.
+
+      **Note:** the answer list in our copy says (A); the formula shows the ripple does change.
+
+      **Answer: (C).**
