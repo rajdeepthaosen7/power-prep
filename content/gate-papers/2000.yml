@@ -1,0 +1,800 @@
+# GATE EE 2000. Source: EE-2000.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
+# IIT did not publish an answer key for GATE 2000, so every answer here was solved by us (status REVIEWED).
+# Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
+# Our copy prints two questions as "1.17": the first (3-step distance protection) is 1.16 here; the second (semi-converter)
+#   is already in a chapter as 1.17.
+# Already in chapter files, so not here: 1.1, 1.2, 1.8, 1.12, 1.14, 1.17, 1.18, 1.24, 1.25, 2.16; and two that APSC
+#   copied word for word, now sources of the APSC questions: 2.14 (APGCL 2023 Q45), 2.15 (AEGCL 2023 Q41).
+# Left out: 1.4 (8085 interrupts); 1.19 (two options are printed the same in our copy); 2.6 (the emitter resistor's
+#   value is missing from the figure).
+paper: {source: GATE-2000, q_prefix: "", key_prefix: gate2000, title: "GATE EE 2000"}
+questions:
+  - n: "1.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-basics
+    status: REVIEWED
+    stem: |
+      An ideal op-amp works from +5 V and −5 V supplies. Its non-inverting input is grounded, a 1 mA current source pushes
+      current into the inverting input node, and a 1 kΩ resistor is connected from the inverting input to the output. The
+      output voltage $V_0$ is equal to
+    options:
+      - {label: A, md: '+5 V'}
+      - {label: B, md: '−5 V'}
+      - {label: C, md: '+1 V'}
+      - {label: D, md: '−1 V', correct: true}
+    solution: |
+      **Idea used:** the inverting input is a virtual ground and takes no current, so all of the 1 mA flows through the feedback resistor.
+
+      1. Current flows from the inverting input (0 V) through 1 kΩ to the output.
+      2. $V_0 = 0 - 1\text{ mA} \times 1\text{ kΩ} = $ **−1 V** (within the ±5 V supply, so no saturation).
+
+      **Answer: (D) −1 V.**
+  - n: "1.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      The type of power amplifier which exhibits crossover distortion in its output is
+    options:
+      - {label: A, md: 'Class A'}
+      - {label: B, md: 'Class B', correct: true}
+      - {label: C, md: 'Class AB'}
+      - {label: D, md: 'Class C'}
+    solution: |
+      **Idea used:** in class B push-pull, each transistor conducts for exactly half a cycle with no bias.
+
+      1. Near zero crossing the input is below $V_{BE}$ (about 0.7 V), so **neither** transistor conducts: the output is flat for a moment. This is crossover distortion.
+      2. Class AB adds a small bias to remove it; class A conducts all the time.
+
+      **Answer: (B) Class B.**
+  - n: "1.6"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-feedback
+    status: REVIEWED
+    stem: |
+      In a non-inverting op-amp amplifier, the source $V_S$ feeds the non-inverting input through 100 Ω. The output feeds a
+      1 kΩ load, and a divider of 90 Ω (from the output) and 10 Ω (to ground) feeds its middle point back to the inverting
+      input. The feedback factor for the circuit is
+    options:
+      - {label: A, md: '$\dfrac{9}{100}$'}
+      - {label: B, md: '$\dfrac{9}{10}$'}
+      - {label: C, md: '$\dfrac{1}{9}$'}
+      - {label: D, md: '$\dfrac{1}{10}$', correct: true}
+    solution: |
+      **Idea used:** the feedback factor is the fraction of the output fed back: $\beta = \dfrac{R_1}{R_1 + R_f}$.
+
+      1. $\beta = \dfrac{10}{10 + 90} = $ **1/10** (closed-loop gain about 10).
+      2. The 100 Ω source resistor and the 1 kΩ load do not change β (the op-amp input takes no current; the output is a voltage source).
+
+      **Answer: (D) 1/10.**
+  - n: "1.7"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em6-rotating-field
+    status: REVIEWED
+    stem: |
+      A 3-phase, 4-pole squirrel cage induction motor has 36 stator and 28 rotor slots. The number of phases in the rotor is
+    options:
+      - {label: A, md: '3'}
+      - {label: B, md: '9'}
+      - {label: C, md: '7', correct: true}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** in a cage rotor every bar under one pole has an emf of a different phase; bars one pole pitch apart carry equal and opposite currents, like the two sides of one coil.
+
+      1. Bars per pole $= 28/4 = 7$.
+      2. So the cage behaves as a **7-phase** winding.
+
+      **Also remember:** a cage rotor adapts itself to any number of stator poles, which is why it has no fixed phases or poles of its own.
+
+      **Answer: (C) 7.**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em3-principle
+    status: REVIEWED
+    stem: |
+      In a constant voltage transformer (CVT), the output voltage remains constant due to
+    options:
+      - {label: A, md: 'capacitor'}
+      - {label: B, md: 'input inductor'}
+      - {label: C, md: 'saturation', correct: true}
+      - {label: D, md: 'tapped windings'}
+    solution: |
+      **Idea used:** a CVT (ferroresonant transformer) runs its secondary core section deep in **saturation**.
+
+      1. In saturation the flux, and so the induced output voltage, hardly changes when the input voltage changes.
+      2. The capacitor across the secondary resonates with it to keep it saturated; the constancy comes from the saturation.
+
+      **Answer: (C) saturation.**
+  - n: "1.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em8-armature-reaction
+    status: REVIEWED
+    stem: |
+      The phase sequence of a three-phase alternator will reverse if
+    options:
+      - {label: A, md: 'the field current is reversed keeping the direction of rotation same'}
+      - {label: B, md: 'the field current remains the same but the direction of rotation is reversed', correct: true}
+      - {label: C, md: 'the field current is reversed and the number of poles is doubled'}
+      - {label: D, md: 'the number of poles is doubled without reversing the field current'}
+    solution: |
+      **Idea used:** phase sequence is the order in which the poles sweep past the three phase windings.
+
+      1. Reversing the rotation makes the poles pass the windings in the opposite order: R-B-Y instead of R-Y-B.
+      2. Reversing the field current only shifts every phase by 180°; the order stays the same.
+
+      **Answer: (B).**
+  - n: "1.11"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-single-phase
+    status: REVIEWED
+    stem: |
+      A 1.8° step, 4-phase stepper motor has a total of 40 teeth on 8 poles of the stator. The number of rotor teeth for
+      this motor will be
+    options:
+      - {label: A, md: '40'}
+      - {label: B, md: '50', correct: true}
+      - {label: C, md: '100'}
+      - {label: D, md: '80'}
+    solution: |
+      **Idea used:** step angle $\beta = \dfrac{360°}{m N_r}$, with $m$ phases and $N_r$ rotor teeth.
+
+      1. $1.8 = \dfrac{360}{4N_r}$, so $N_r = \dfrac{360}{7.2} = $ **50**.
+
+      **Check:** in a stepper the rotor and stator tooth numbers must differ (40 vs 50) so that only some teeth line up at a time.
+
+      **Answer: (B) 50.**
+  - n: "1.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps8-per-unit
+    status: REVIEWED
+    stem: |
+      For given base voltage and base volt-amperes, the per unit impedance value of an element is x. What will be the per
+      unit impedance value of this element when the voltage and volt-ampere bases are both doubled?
+    options:
+      - {label: A, md: '0.5x', correct: true}
+      - {label: B, md: '2x'}
+      - {label: C, md: '4x'}
+      - {label: D, md: 'x'}
+    solution: |
+      **Idea used:** $Z_{pu} = Z\dfrac{S_b}{V_b^2}$.
+
+      1. New $Z_{pu} = x \times \dfrac{2}{2^2} = 0.5x$.
+
+      **Answer: (A) 0.5x.**
+  - n: "1.15"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps17-hvdc
+    status: REVIEWED
+    stem: |
+      Consider: (i) no distance limitation related to steady state stability; (ii) no reactive power requirement from the
+      system at the two terminals; (iii) no substantial effect on the fault level of the two systems at the terminals in
+      spite of the interconnection; (iv) no corona problems. The considerations which constitute advantages of HVDC
+      transmission are
+    options:
+      - {label: A, md: 'all of the above'}
+      - {label: B, md: '(i) and (iii)', correct: true}
+      - {label: C, md: '(iii) and (iv)'}
+      - {label: D, md: '(ii) and (iv)'}
+    solution: |
+      **Idea used:** check each claim.
+
+      1. (i) True: dc has no power angle, so no stability limit on distance.
+      2. (ii) False: line-commutated converters draw reactive power (about 50–60% of the power).
+      3. (iii) True: a dc link does not add fault current from one ac system to the other.
+      4. (iv) False: dc lines have corona too (smaller, but present).
+
+      **Answer: (B) (i) and (iii).**
+  - n: "1.16"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-distance
+    status: REVIEWED
+    stem: |
+      In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line
+      typically extends up to
+    options:
+      - {label: A, md: '100% of the first line, 50% of the second line and 20% of the third line'}
+      - {label: B, md: '80% of the first line, 50% of the second line and 20% of the third line', correct: true}
+      - {label: C, md: '80% of the first line, 20% of the second line and 10% of the third line'}
+      - {label: D, md: '50% of first line, 50% of second line and 20% of the third line'}
+    solution: |
+      **Idea used:** usual zone settings.
+
+      1. Zone 1 (instant): about **80%** of the first line, kept short of the far bus so it never over-reaches.
+      2. Zone 2 (time delay): the rest of the first line plus about **50%** of the second line.
+      3. Zone 3 (back-up, longer delay): the second line plus about **20–25%** of the third line.
+
+      **Trap:** 100% for zone 1 (option A) would make it trip for faults just beyond the far bus because of measuring errors.
+
+      **Answer: (B).**
+  - n: "1.20"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me4-ct
+    status: REVIEWED
+    stem: |
+      Instrument transformers are known to introduce magnitude and phase errors in measurements. These are primarily due to
+    options:
+      - {label: A, md: 'improper connections on the primary side'}
+      - {label: B, md: 'measurement errors inherent in the meter connected to the transformer secondary'}
+      - {label: C, md: 'open and short circuit parameters of the instrument transformers', correct: true}
+      - {label: D, md: 'None of the above'}
+    solution: |
+      **Idea used:** ratio and phase-angle errors come from the transformer itself.
+
+      1. The magnetizing and core-loss branch (open-circuit parameters) takes part of the primary current.
+      2. The winding resistances and leakage reactances (short-circuit parameters) cause drops.
+      3. These make the actual ratio and phase differ from the ideal.
+
+      **Answer: (C).**
+  - n: "1.21"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me5-digital
+    status: REVIEWED
+    stem: |
+      An analogue electronic circuit that measures the rms value of the input voltage by averaging the square of the
+      instantaneous voltage level responds slowly to changes in the input signal due to
+    options:
+      - {label: A, md: 'the "square" function built into the circuit'}
+      - {label: B, md: 'the "square-root" function built into the circuit'}
+      - {label: C, md: 'the averaging function built into the circuit', correct: true}
+      - {label: D, md: 'None of the above'}
+    solution: |
+      **Idea used:** averaging is done by a low-pass filter (an RC integrator) with a long time constant.
+
+      1. Squaring and square-rooting are fast, instant operations.
+      2. The averaging filter must smooth out the ripple, so it needs a long time constant, and a long time constant makes the response slow.
+
+      **Answer: (C).**
+  - n: "1.22"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em6-single-phase
+    status: REVIEWED
+    stem: |
+      The ratio of the rotor reactance X to the rotor resistance R for a two-phase servomotor
+    options:
+      - {label: A, md: 'is equal to that of a normal induction motor'}
+      - {label: B, md: 'is less than that of a normal induction motor', correct: true}
+      - {label: C, md: 'is greater than that of a normal induction motor'}
+      - {label: D, md: 'may be less or greater than that of a normal induction motor'}
+    solution: |
+      **Idea used:** a servomotor needs a torque-speed curve that falls in a straight line (negative slope) for stability, with maximum torque at standstill.
+
+      1. That needs a **high rotor resistance**, so X/R is small (maximum torque slip $s = R/X \ge 1$).
+      2. A normal motor has low R (high X/R) for good efficiency.
+
+      **Answer: (B) is less.**
+  - n: "1.23"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct1-feedback-effects
+    status: REVIEWED
+    stem: |
+      Feedback control systems are
+    options:
+      - {label: A, md: 'insensitive to both forward and feedback path parameter changes'}
+      - {label: B, md: 'less sensitive to feedback path parameter changes than to forward path parameter changes'}
+      - {label: C, md: 'less sensitive to forward-path parameter changes than to feedback path parameter changes', correct: true}
+      - {label: D, md: 'equally sensitive to forward and feedback path parameter changes'}
+    solution: |
+      **Idea used:** sensitivities of $T = \dfrac{G}{1 + GH}$.
+
+      1. $S_G^T = \dfrac{1}{1 + GH}$: small when the loop gain is large.
+      2. $S_H^T = \dfrac{-GH}{1 + GH} \approx -1$: nearly full sensitivity.
+      3. So the output depends mostly on H: the feedback elements must be accurate, but the forward path need not be.
+
+      **Answer: (C).**
+  - n: "2.1"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      A two-port device is defined by the following pair of equations: $i_1 = 2v_1 + v_2$ and $i_2 = v_1 + v_2$. Its
+      impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
+    options:
+      - {label: A, md: '(2, 1, 1, 1)'}
+      - {label: B, md: '(1, −1, −1, 2)', correct: true}
+      - {label: C, md: '(1, 1, 1, 2)'}
+      - {label: D, md: '(2, −1, −1, 1)'}
+    solution: |
+      **Idea used:** these are y-parameters; $[z] = [y]^{-1}$.
+
+      1. $[y] = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$, $\Delta y = 2 - 1 = 1$.
+      2. $[z] = \dfrac{1}{1}\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+
+      **Trap:** (A) just copies the y-parameters.
+
+      **Answer: (B) (1, −1, −1, 2).**
+  - n: "2.2"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-dependent
+    status: REVIEWED
+    stem: |
+      A current I enters a node; from that node a 4 Ω resistor goes to the return line, and a 2 Ω resistor goes to the
+      positive terminal of a dependent voltage source of value 2I, whose negative terminal is on the return line. The circuit
+      is equivalent to a load of
+    options:
+      - {label: A, md: '$\dfrac43$ ohms'}
+      - {label: B, md: '$\dfrac83$ ohms', correct: true}
+      - {label: C, md: '4 ohms'}
+      - {label: D, md: '2 ohms'}
+    solution: |
+      **Idea used:** apply a voltage V at the terminals and find $V/I$.
+
+      1. KCL at the node: $I = \dfrac{V}{4} + \dfrac{V - 2I}{2}$.
+      2. $I = \dfrac{V}{4} + \dfrac{V}{2} - I$, so $2I = \dfrac{3V}{4}$.
+      3. $\dfrac{V}{I} = \dfrac{8}{3}$ Ω.
+
+      **Answer: (B) 8/3 ohms.**
+  - n: "2.3"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec9-transformer
+    status: REVIEWED
+    stem: |
+      A source feeds 4 Ω and $-j2$ Ω in series with the primary of an ideal 1 : 4 step-up transformer, whose secondary has a
+      load $Z_L = 10\angle30°$ Ω. The impedance seen by the source is
+    options:
+      - {label: A, md: '$(0.54 + j0.313)$ ohms'}
+      - {label: B, md: '$(4 - j2)$ ohms'}
+      - {label: C, md: '$(4.54 - j1.69)$ ohms', correct: true}
+      - {label: D, md: '$(4 + j2)$ ohms'}
+    solution: |
+      **Idea used:** a load seen through an ideal $1:n$ transformer looks like $Z_L/n^2$ from the primary.
+
+      1. $Z_L/16 = 0.625\angle30° = 0.541 + j0.3125$ Ω.
+      2. Add the series parts: $4 - j2 + 0.541 + j0.313 = $ **$4.54 - j1.69$** Ω.
+
+      **Trap:** (A) is only the referred load.
+
+      **Answer: (C).**
+  - n: "2.4"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad1-k-maps
+    status: REVIEWED
+    stem: |
+      A K-map in A, B, C has the following entries. Row C = 0: AB = 00 → 1, 01 → 1, 11 → φ (don't care), 10 → 0. Row C = 1:
+      AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0. The minimal product of sums function described by the K-map is
+    options:
+      - {label: A, md: '$A''C''$', correct: true}
+      - {label: B, md: '$A'' + C''$'}
+      - {label: C, md: '$A + C$'}
+      - {label: D, md: '$AC$'}
+    solution: |
+      **Idea used:** group the 0s (with useful don't-cares) for the POS form.
+
+      1. All of row C = 1 is 0 (using the φ at ABC): this group gives the sum term $(C')$.
+      2. Column A = 1 is 0 (cells 10 in both rows, with the φs at 11): this gives $(A')$.
+      3. $F = (A')(C') = A'C'$: a product of two one-literal sums.
+
+      **Check:** the 1s are at $A'B'C'$ and $A'BC'$, which is exactly $A'C'$.
+
+      **Answer: (A) $A'C'$.**
+  - n: "2.5"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad5-diode-circuits
+    status: REVIEWED
+    stem: |
+      A diode whose terminal characteristic is $i_D = I_S\left(e^{v/V_T} - 1\right)$, where $I_S$ is the reverse saturation
+      current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. Its dynamic resistance is
+    options:
+      - {label: A, md: '25 ohms'}
+      - {label: B, md: '12.5 ohms', correct: true}
+      - {label: C, md: '50 ohms'}
+      - {label: D, md: '100 ohms'}
+    solution: |
+      **Idea used:** $r_d = \dfrac{dv}{di} = \dfrac{V_T}{I_D}$ (for $I_D \gg I_S$).
+
+      1. $r_d = 25\text{ mV}/2\text{ mA} = $ **12.5 Ω**.
+
+      **Answer: (B) 12.5 ohms.**
+  - n: "2.7"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      A dual slope analog-to-digital converter uses an N-bit counter. When the input signal $V_a$ is being integrated, the
+      counter is allowed to count up to a value
+    options:
+      - {label: A, md: 'equal to $2^N - 2$'}
+      - {label: B, md: 'equal to $2^N - 1$', correct: true}
+      - {label: C, md: 'proportional to $V_a$'}
+      - {label: D, md: 'inversely proportional to $V_a$'}
+    solution: |
+      **Idea used:** in a dual-slope ADC the **input** is integrated for a fixed time; the **reference** de-integration time is what depends on $V_a$.
+
+      1. The fixed time is set by letting the counter run through its full count, $2^N - 1$ (then it overflows to 0 and the second slope starts).
+      2. The count during the second slope is proportional to $V_a$ (that is option C's idea, but for the other phase).
+
+      **Answer: (B) $2^N - 1$.**
+  - n: "2.8"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      A 3-phase delta/star transformer is supplied at 6000 V on the delta-connected side. The terminal voltage on the
+      secondary side when supplying full load at 0.8 lagging power factor is 415 V. The equivalent resistance and reactance
+      drops for the transformer are 1% and 5% respectively. The turns ratio of the transformer is
+    options:
+      - {label: A, md: '14'}
+      - {label: B, md: '24', correct: true}
+      - {label: C, md: '42'}
+      - {label: D, md: '20'}
+    solution: |
+      **Idea used:** regulation $\approx \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$; the turns ratio compares **phase** voltages (no-load secondary phase voltage).
+
+      1. Regulation $= 1 \times 0.8 + 5 \times 0.6 = 3.8\%$.
+      2. No-load secondary line voltage $= 415 \times 1.038 = 430.8$ V; phase (star) $= 430.8/\sqrt3 = 248.7$ V.
+      3. Primary phase (delta) $= 6000$ V.
+      4. Turns ratio $= 6000/248.7 = 24.1 \approx $ **24**.
+
+      **Trap:** $6000/(415/\sqrt3) = 25$ ignores the regulation; $6000/430.8 = 14$ forgets the star phase voltage.
+
+      **Answer: (B) 24.**
+  - n: "2.9"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-starting-control-braking
+    status: REVIEWED
+    stem: |
+      A 240 V dc series motor takes 40 A when giving its rated output at 1500 rpm. Its resistance is 0.3 ohms. The value of
+      resistance which must be added to obtain rated torque at 1000 rpm is
+    options:
+      - {label: A, md: '6 ohms'}
+      - {label: B, md: '5.7 ohms'}
+      - {label: C, md: '2.2 ohms'}
+      - {label: D, md: '1.9 ohms', correct: true}
+    solution: |
+      **Idea used:** in a series motor, the same torque means the same current (and flux), so the back emf is proportional to speed.
+
+      1. At 1500 rpm: $E = 240 - 40 \times 0.3 = 228$ V.
+      2. At 1000 rpm: $E = 228 \times \dfrac{1000}{1500} = 152$ V.
+      3. $240 - 40(0.3 + R) = 152$, so $0.3 + R = 2.2$ and $R = $ **1.9 Ω**.
+
+      **Trap:** 2.2 Ω (option C) is the total resistance, not the added part.
+
+      **Answer: (D) 1.9 ohms.**
+  - n: "2.10"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em6-slip-power
+    status: REVIEWED
+    stem: |
+      The power input to a 415 V, 50 Hz, 6 pole, 3-phase induction motor running at 975 rpm is 40 kW. The stator losses are
+      1 kW and friction and windage losses total 2 kW. The efficiency of the motor is
+    options:
+      - {label: A, md: '92.5%'}
+      - {label: B, md: '90%', correct: true}
+      - {label: C, md: '91%'}
+      - {label: D, md: '88%'}
+    solution: |
+      **Idea used:** power flow: input → minus stator loss → air-gap power → minus $s \times$ air-gap power → mechanical power → minus friction → output.
+
+      1. $N_s = 1000$ rpm, $s = 0.025$.
+      2. Air-gap power $= 40 - 1 = 39$ kW.
+      3. Mechanical power $= 39 \times 0.975 = 38.03$ kW.
+      4. Output $= 38.03 - 2 = 36.03$ kW; efficiency $= 36.03/40 = $ **90%**.
+
+      **Trap:** forgetting the rotor copper loss gives 92.5% (option A).
+
+      **Answer: (B) 90%.**
+  - n: "2.11"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      A single-phase, 2000 V alternator has armature resistance and reactance of 0.8 ohms and 4.94 ohms respectively. The
+      voltage regulation of the alternator at 100 A load at 0.8 leading power factor is
+    options:
+      - {label: A, md: '7%'}
+      - {label: B, md: '−8.9%', correct: true}
+      - {label: C, md: '14%'}
+      - {label: D, md: '0%'}
+    solution: |
+      **Idea used:** $E = V + I(R + jX)$ with V as reference.
+
+      1. $I = 100\angle36.87° = 80 + j60$ A.
+      2. $I(R + jX) = (80 + j60)(0.8 + j4.94) = 64 + j395.2 + j48 - 296.4 = -232.4 + j443.2$.
+      3. $E = 2000 - 232.4 + j443.2 = 1767.6 + j443.2$, $|E| = 1822$ V.
+      4. Regulation $= \dfrac{1822 - 2000}{2000} = $ **−8.9%**.
+
+      **Check:** a leading load can make E less than V, so a negative regulation is expected.
+
+      **Answer: (B) −8.9%.**
+  - n: "2.12"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      A permanent magnet dc commutator motor has a no load speed of 6000 rpm when connected to a 120 V dc supply. The
+      armature resistance is 2.5 ohms and other losses may be neglected. The speed of the motor with a supply voltage of
+      60 V developing a torque of 0.5 Nm is
+    options:
+      - {label: A, md: '3000 rpm'}
+      - {label: B, md: '2673 rpm', correct: true}
+      - {label: C, md: '2836 rpm'}
+      - {label: D, md: '5346 rpm'}
+    solution: |
+      **Idea used:** with no losses, no-load current is zero, so $E = V$ at no load; and $T = KI$ with the same K (in V·s/rad) as $E = K\omega$.
+
+      1. $\omega_0 = 6000 \times 2\pi/60 = 628.3$ rad/s, so $K = 120/628.3 = 0.191$ V·s/rad.
+      2. $I = T/K = 0.5/0.191 = 2.62$ A.
+      3. $E = 60 - 2.62 \times 2.5 = 53.45$ V.
+      4. Speed $= 6000 \times \dfrac{53.45}{120} = $ **2673 rpm**.
+
+      **Trap:** 3000 rpm (option A) ignores the armature drop.
+
+      **Answer: (B) 2673 rpm.**
+  - n: "2.13"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps12-improvement
+    status: REVIEWED
+    stem: |
+      A transmission line has equal voltages at the two ends, maintained constant by two sources. A third source is to be
+      provided to maintain a constant voltage (equal to the end voltages) either at the midpoint of the line or at 75% of the
+      distance from the sending end. Then the maximum power transfer capabilities of the line in the original case and the
+      other two cases respectively will be in the ratios
+    options:
+      - {label: A, md: '1 : 1 : 1'}
+      - {label: B, md: '1 : 2 : $\dfrac{1}{0.75}$', correct: true}
+      - {label: C, md: '1 : 2 : 4'}
+      - {label: D, md: '1 : 4 : 16'}
+    solution: |
+      **Idea used:** $P_{max} = V^2/X$ for each section; the line can carry only what its **weakest (longest) section** can.
+
+      1. Original: one section of reactance X, $P_{max} = V^2/X$.
+      2. Midpoint source: two sections of $X/2$, each can carry $2V^2/X$: ratio 2.
+      3. Source at 75%: sections of $0.75X$ and $0.25X$; the longer one limits: $V^2/(0.75X)$: ratio $1/0.75$.
+
+      **Answer: (B).**
+  - n: "2.17"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps14-faults
+    status: REVIEWED
+    stem: |
+      The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be
+      the same. If the terminal voltage is 1.0 p.u. and $z_1 = z_2 = j0.1$ p.u., $z_0 = j0.05$ p.u. for the alternator, then
+      the required inductive reactance for neutral grounding is
+    options:
+      - {label: A, md: '0.0166 p.u.', correct: true}
+      - {label: B, md: '0.05 p.u.'}
+      - {label: C, md: '0.1 p.u.'}
+      - {label: D, md: '0.15 p.u.'}
+    solution: |
+      **Idea used:** 3-phase fault: $I = E/X_1$; single line to ground: $I = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$.
+
+      1. Three-phase: $1/0.1 = 10$ p.u.
+      2. Set $\dfrac{3}{0.1 + 0.1 + 0.05 + 3X_n} = 10$, so $0.25 + 3X_n = 0.3$.
+      3. $X_n = 0.05/3 = $ **0.0167 p.u.**
+
+      **Trap:** forgetting the factor 3 on $X_n$ gives 0.05 (option B).
+
+      **Answer: (A) 0.0166 p.u.**
+  - n: "2.18"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe5-three-phase
+    status: REVIEWED
+    stem: |
+      A three phase voltage source inverter supplies a purely inductive three phase load. Upon Fourier analysis, the output
+      voltage waveform is found to have an h-th order harmonic of magnitude $\alpha_h$ times that of the fundamental
+      frequency component ($\alpha_h < 1$). The load current would then have an h-th order harmonic of magnitude
+    options:
+      - {label: A, md: 'zero'}
+      - {label: B, md: '$\alpha_h$ times the fundamental frequency component'}
+      - {label: C, md: '$h\alpha_h$ times the fundamental frequency component'}
+      - {label: D, md: '$\alpha_h/h$ times the fundamental frequency component', correct: true}
+    solution: |
+      **Idea used:** an inductor's reactance at the h-th harmonic is $h\omega L$.
+
+      1. $I_h = \dfrac{\alpha_hV_1}{h\omega L} = \dfrac{\alpha_h}{h} \times \dfrac{V_1}{\omega L} = \dfrac{\alpha_h}{h}I_1$.
+      2. So inductive loads filter harmonics: the current is smoother than the voltage.
+
+      **Answer: (D) $\alpha_h/h$.**
+  - n: "2.19"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: pe7-dc-drives
+    status: REVIEWED
+    stem: |
+      A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
+      oscilloscope traces, the current increases for time $t_r$, falls to zero over time $t_f$, and remains zero for time
+      $t_0$, in every chopping cycle. Then the average dc voltage across the freewheeling diode is
+    options:
+      - {label: A, md: '$\dfrac{V_st_r}{t_r + t_f + t_0}$'}
+      - {label: B, md: '$\dfrac{V_st_r + E_bt_f}{t_r + t_f + t_0}$'}
+      - {label: C, md: '$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$', correct: true}
+      - {label: D, md: '$\dfrac{V_st_r + E_b(t_f + t_0)}{t_r + t_f + t_0}$'}
+    solution: |
+      **Idea used:** the diode voltage equals the motor terminal voltage; find it in each interval.
+
+      1. $t_r$ (switch on): $V_s$.
+      2. $t_f$ (diode freewheeling): 0 V.
+      3. $t_0$ (no current, both off): the armature shows only its back emf, $E_b$.
+      4. Average $= \dfrac{V_st_r + 0 \times t_f + E_bt_0}{t_r + t_f + t_0}$.
+
+      **Answer: (C).**
+  - n: "2.20"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em7-speed-control
+    status: REVIEWED
+    stem: |
+      A three phase, wound rotor induction motor is to be operated with slip energy recovery in the constant torque mode,
+      when it delivers an output power $P_0$ at slip s. Then, theoretically, the maximum power that is available for
+      recovery at the rotor terminals is equal to
+    options:
+      - {label: A, md: '$P_0$'}
+      - {label: B, md: '$P_0 s$'}
+      - {label: C, md: '$\dfrac{P_0}{1 - s}$'}
+      - {label: D, md: '$\dfrac{P_0 s}{1 - s}$', correct: true}
+    solution: |
+      **Idea used:** air-gap power splits as $(1 - s)$ mechanical and $s$ slip power.
+
+      1. $P_0 = (1 - s)P_g$, so $P_g = \dfrac{P_0}{1 - s}$.
+      2. Slip power $= sP_g = \dfrac{sP_0}{1 - s}$ (the most that can be recovered, ignoring losses).
+
+      **Answer: (D).**
+  - n: "2.21"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me3-three-phase
+    status: REVIEWED
+    stem: |
+      The two wattmeter method is used to measure active power on a three phase, three wire system. If the phase voltages
+      are unbalanced, then the power reading is
+    options:
+      - {label: A, md: 'affected by both negative sequence and zero sequence voltages'}
+      - {label: B, md: 'affected by negative sequence voltages but not by zero sequence voltages'}
+      - {label: C, md: 'affected by zero sequence voltages but not by negative sequence voltages'}
+      - {label: D, md: 'not affected by negative or zero sequence voltages', correct: true}
+    solution: |
+      **Idea used:** by Blondel's theorem, $n - 1 = 2$ wattmeters measure the true total power of any 3-wire system, balanced or not.
+
+      1. The method uses line-to-line voltages, which contain no zero-sequence part, and in a 3-wire system no zero-sequence current can flow anyway.
+      2. Negative-sequence voltages are part of the real supply, and the two readings still add up to the true total power.
+      3. So the **reading** (the total power measured) is correct whatever the unbalance.
+
+      **Answer: (D).**
+  - n: "2.22"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: me1-basics
+    status: REVIEWED
+    stem: |
+      If an ac voltage wave is corrupted with an arbitrary number of harmonics, then the overall voltage waveform differs
+      from its fundamental frequency component in terms of
+    options:
+      - {label: A, md: 'only the peak values'}
+      - {label: B, md: 'only the rms values'}
+      - {label: C, md: 'only the average values'}
+      - {label: D, md: 'all the three measures (peak, rms and average values)', correct: true}
+    solution: |
+      **Idea used:** harmonics change the shape of the wave.
+
+      1. The peak changes (harmonics add to or cut the crest).
+      2. The rms becomes $\sqrt{V_1^2 + V_h^2 + \dots}$, always larger.
+      3. The (half-cycle) average changes with the shape too.
+
+      **Answer: (D).**
+  - n: "2.23"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct3-routh
+    status: REVIEWED
+    stem: |
+      The characteristic equation of a feedback control system is $2s^4 + s^3 + 3s^2 + 5s + 10 = 0$. The number of roots in
+      the right half of the s-plane is
+    options:
+      - {label: A, md: 'zero'}
+      - {label: B, md: '1'}
+      - {label: C, md: '2', correct: true}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** Routh array.
+
+      1. $s^4$: 2, 3, 10. $s^3$: 1, 5.
+      2. $s^2$: $\dfrac{1 \times 3 - 2 \times 5}{1} = -7$, and 10.
+      3. $s^1$: $\dfrac{(-7)(5) - (1)(10)}{-7} = \dfrac{-45}{-7} = 6.43$.
+      4. $s^0$: 10.
+      5. First column 2, 1, −7, 6.43, 10: two sign changes, so **2** roots in the right half.
+
+      **Answer: (C) 2.**
+  - n: "2.24"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct2-second-order
+    status: REVIEWED
+    stem: |
+      A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the
+      step-input response of the system is approximately equal to
+    options:
+      - {label: A, md: '5%'}
+      - {label: B, md: '10%', correct: true}
+      - {label: C, md: '15%'}
+      - {label: D, md: '20%'}
+    solution: |
+      **Idea used:** closed loop $\dfrac{25}{s^2 + 6s + 25}$, so $\omega_n = 5$ and $2\zeta\omega_n = 6$.
+
+      1. $\zeta = 6/10 = 0.6$, $\sqrt{1 - \zeta^2} = 0.8$.
+      2. $M_p = e^{-\pi \times 0.6/0.8} = e^{-2.36} = 0.095 \approx $ **10%**.
+
+      **Without a calculator:** remember ζ = 0.6 gives about 9.5% (and ζ = 0.5 gives 16%, ζ = 0.7 gives 4.6%).
+
+      **Answer: (B) 10%.**
+  - n: "2.25"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    status: REVIEWED
+    stem: |
+      The maximum phase lead of the compensator $D(s) = \dfrac{0.5s + 1}{0.05s + 1}$ is
+    options:
+      - {label: A, md: '52 deg at 4 rad/s'}
+      - {label: B, md: '52 deg at 10 rad/s'}
+      - {label: C, md: '55 deg at 12 rad/s'}
+      - {label: D, md: 'None of the answers is correct', correct: true}
+    solution: |
+      **Idea used:** with zero at $1/T = 2$ and pole at $1/(\alpha T) = 20$: $\omega_m = \sqrt{2 \times 20}$ and $\sin\phi_m = \dfrac{1 - \alpha}{1 + \alpha}$.
+
+      1. $\omega_m = \sqrt{40} = 6.32$ rad/s.
+      2. $\alpha = 0.1$: $\sin\phi_m = \dfrac{0.9}{1.1} = 0.818$, so $\phi_m = 54.9°$.
+      3. 55° at 6.32 rad/s matches none of (A), (B), (C).
+
+      **Answer: (D) None of the answers is correct.**
