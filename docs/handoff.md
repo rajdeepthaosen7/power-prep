@@ -1,5 +1,9 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 08:15 IST (session ...kH7TecR3Q9cjsJmjCFgoX): taking Round 3 of Task #72
+- No push since 8 Dec 23:28 IST and Round 3 was not pushed by its session, so this session (owner said go ahead) now does
+  **Round 3**, then Round 4. Round 5 stays with ...Teg44T8VSLXWjX1xXJ. Pull before writing; never duplicate a key.
+
 ## Update 8 Dec 2026, 23:55 IST (session ...Teg44T8VSLXWjX1xXJ): Rounds 1 and 2 of Task #72 pushed
 - Round 1: 6 questions + Mock `crash-r1-m5`; Round 2: 9 questions + Mock `crash-r2-m4` (deploys green).
 - Agreed split: the other session does Rounds 3 and 4. **This session now takes Round 5** (GATE 1-mark questions of the
