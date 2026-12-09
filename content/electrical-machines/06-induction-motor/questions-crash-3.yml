@@ -735,3 +735,80 @@
     **Trap:** The run capacitor is small (chosen for running), so less starting torque.
 
     **Also remember:** split-phase (resistance start) gives only about 30° split.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2010-15
+  topic: em6-equivalent-torque
+  sources:
+  - code: GATE-2010
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A balanced three-phase voltage is applied to a star-connected induction motor, the phase to neutral voltage being $V$.
+    The stator resistance, rotor resistance referred to the stator, stator leakage reactance, rotor leakage reactance referred
+    to the stator, and the magnetizing reactance are denoted by $r_s$, $r_r'$, $x_s$, $x_r'$ and $X_m$, respectively. The
+    magnitude of the starting current of the motor is given by
+  options:
+  - label: A
+    md: $\dfrac{V}{\sqrt{(r_s + r_r')^2 + (x_s + x_r')^2}}$
+    correct: true
+  - label: B
+    md: $\dfrac{V}{\sqrt{r_s^2 + (x_s + X_m)^2}}$
+  - label: C
+    md: $\dfrac{V}{\sqrt{(r_s + r_r')^2 + (X_m + x_r')^2}}$
+  - label: D
+    md: $\dfrac{V}{\sqrt{r_s^2 + (X_m + x_r')^2}}$
+  solution: |
+    **Idea:** At start the rotor is still, so slip $s = 1$ and the rotor branch is just $r_r' + jx_r'$ (the load resistance $r_r'(1-s)/s$ is zero). This small rotor branch is in parallel with the large $X_m$, so $X_m$ carries very little current and can be left out.
+
+    **Steps:**
+    1. $s = 1$ → rotor branch $= r_r'/1 + jx_r' = r_r' + jx_r'$.
+    2. Neglect $X_m$ (it is much larger than the rotor branch).
+    3. Series path: $(r_s + r_r') + j(x_s + x_r')$.
+    4. $I_{st} = \dfrac{V}{\sqrt{(r_s + r_r')^2 + (x_s + x_r')^2}}$: option **A**.
+
+    **Trap:** Options B and D are the no-load current (rotor branch open, current through $X_m$); C mixes $X_m$ into the series path.
+
+    **Also remember:** starting current is 5 to 7 times full-load current, which is why star-delta (1/3) or auto-transformer starters are used.
+- key: gate-2014-s3-12
+  topic: em6-single-phase
+  sources:
+  - code: GATE-2014
+    q: S3-Q12
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single phase induction motor is provided with capacitor and centrifugal switch in series with auxiliary winding. The
+    switch is expected to operate at a speed of $0.7N_s$, but due to malfunctioning the switch fails to operate. The
+    torque-speed characteristic of the motor is represented by
+
+    ![Four torque-speed curves](fig:q-gate2014-s3-12)
+  options:
+  - label: A
+    md: Torque rises from a good starting value, drops suddenly at $0.7N_s$ to a lower curve, then rises to a peak and falls to zero near $N_s$
+  - label: B
+    md: Torque starts from zero, rises, jumps up suddenly at $0.7N_s$ to a higher curve, then falls to zero near $N_s$
+  - label: C
+    md: 'One smooth curve: good starting torque that rises steadily to a peak near $N_s$ and then falls; no jump at $0.7N_s$'
+    correct: true
+  - label: D
+    md: One smooth curve starting from zero torque at standstill, rising to a peak and falling near $N_s$
+  solution: |
+    **Idea:** If the centrifugal switch never opens, the capacitor and auxiliary winding stay in circuit at all speeds. The motor simply works as a capacitor (two-winding) motor on **one** smooth characteristic.
+
+    **Steps:**
+    1. Standstill: both windings carry currents displaced in time → a rotating field → **non-zero starting torque** (rules out D).
+    2. At $0.7N_s$ nothing is switched → **no jump** in the curve (rules out A and B).
+    3. The torque keeps the single smooth shape up to near $N_s$: option **C**.
+
+    **Trap:** Option A is the **healthy** motor (the switch opens at $0.7N_s$ and the torque drops to the main-winding-only curve). D is a motor with only the main winding: zero starting torque.
+
+    **Also remember:** a single-phase motor with only one winding has zero starting torque (two equal and opposite rotating fields, double-revolving field theory).

@@ -509,6 +509,35 @@
     - gate-2013-21
     - gate-2019-10
     - gate-2023-16
+  - code: crash-r3-m5
+    title: 'Round 3: Mock 5 (figure questions)'
+    description: All subjects mixed. Figure questions skipped earlier (Task #72), now written with the figure in words or as a scan.
+    questions:
+    - gate-2023-20
+    - gate-2010-15
+    - gate-2023-31
+    - gate-2015-s1-34
+    - gate-2014-s3-20
+    - gate-2012-20
+    - gate-2017-2-12
+    - gate-2015-s1-30
+    - gate-2014-s1-7
+    - gate-2008-12
+    - gate-2014-s1-9
+    - gate-2026-29
+    - gate-2007-17
+    - gate-2026-34
+    - apgcl-2023-95
+    - gate-2007-3
+    - gate-2023-27
+    - gate-2015-s2-35
+    - gate-2011-23
+    - gate-2014-s3-12
+    - gate-2013-3
+    - gate-2009-19
+    - gate-2007-9
+    - gate-2014-s2-9
+
 # Round 4 chapters: line parameters, power flow & compensation, per-unit, stability, AC windings, synchronous machines,
 # sampling/DTFT, z-transform, compensators, state space, transducers, diodes, transistors, AC controllers, drives, AC power, three-phase.
 - round: 4

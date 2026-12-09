@@ -383,3 +383,48 @@
     **Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
 
     **Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2023-20
+  topic: ps15-basics
+  sources:
+  - code: GATE-2023
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    For the three-bus power system shown in the figure, the trip signals to the circuit breakers B$_1$ to B$_9$ are provided by
+    overcurrent relays R$_1$ to R$_9$, respectively, some of which have directional properties also. The necessary condition
+    for the system to be protected for short circuit fault at any part of the system between bus 1 and the R-L loads with
+    isolation of minimum portion of the network using minimum number of directional relays is
+
+    ![Three-bus system](fig:q-gate2023-20)
+
+    (In words: the only source is at bus 1 (breaker B$_9$). Two parallel lines, Line 1 (B$_1$ at bus 1, B$_3$ at bus 2) and
+    Line 2 (B$_2$ at bus 1, B$_4$ at bus 2), join bus 1 to bus 2. Bus 2 has an R-L load (B$_6$) and feeds Line 3 (B$_5$ at
+    bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
+  options:
+  - label: A
+    md: R$_3$ and R$_4$ are directional overcurrent relays blocking faults towards bus 2
+    correct: true
+  - label: B
+    md: R$_3$ and R$_4$ are directional overcurrent relays blocking faults towards bus 2 and R$_7$ is directional overcurrent relay blocking faults towards bus 3
+  - label: C
+    md: R$_3$ and R$_4$ are directional overcurrent relays blocking faults towards Line 1 and Line 2, respectively, R$_7$ is directional overcurrent relay blocking faults towards Line 3 and R$_5$ is directional overcurrent relay blocking faults towards bus 2
+  - label: D
+    md: R$_3$ and R$_4$ are directional overcurrent relays blocking faults towards Line 1 and Line 2, respectively.
+  solution: |
+    **Idea:** A relay needs to be directional only where fault current can reach it from **both** sides. R-L loads feed no fault current, so current always comes from the source at bus 1.
+
+    **Steps:**
+    1. Fault on Line 1: current reaches it from bus 1 (through B$_1$) **and** from bus 2 (through Line 2 and back through B$_3$). B$_1$ and B$_3$ must trip, B$_4$ must not.
+    2. Fault on Line 2: B$_4$ must trip; B$_3$ sees current flowing from Line 1 into bus 2 and must **not** trip.
+    3. So R$_3$ and R$_4$ must trip only for current flowing from bus 2 into their own line, and block for faults towards bus 2.
+    4. Line 3 is radial (fed only from bus 2), so R$_5$ and R$_7$ can be plain overcurrent relays. Minimum: option **A**.
+
+    **Trap:** D gives R$_3$ and R$_4$ the wrong direction (they would trip for faults behind them, on the healthy line).
+
+    **Also remember:** parallel feeders and ring mains need directional relays at the receiving ends; radial feeders need only time-graded overcurrent relays.

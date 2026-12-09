@@ -163,3 +163,43 @@
     **Trap:** Adding Q values (300) or averaging (150).
 
     **Also remember:** the overall Q is always below the smaller one.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2015-s1-30
+  topic: ec7-parallel-q
+  sources:
+  - code: GATE-2015
+    q: S1-Q30
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    An inductor is connected in parallel with a capacitor as shown in the figure.
+
+    ![Parallel LC and four impedance curves](fig:q-gate2015-s1-30)
+
+    As the frequency of current $i$ is increased, the impedance ($Z$) of the network varies as
+  options:
+  - label: A
+    md: Capacitive (negative, falling to $-\infty$) below resonance, then inductive (positive, falling from $+\infty$) above it
+  - label: B
+    md: Inductive (positive, rising to $+\infty$) below resonance, then capacitive (negative, rising from $-\infty$ towards 0) above it
+    correct: true
+  - label: C
+    md: 'A finite peak: inductive rising, then capacitive falling'
+  - label: D
+    md: One smooth curve going from inductive (positive) to capacitive (negative) through zero
+  solution: |
+    **Idea:** For ideal parallel L and C: $Z = \dfrac{j\omega L}{1 - \omega^2 LC}$. At resonance the denominator is zero → $Z \to \infty$.
+
+    **Steps:**
+    1. Low frequency: the inductor is nearly a short, $Z \approx j\omega L$ → small, **inductive**, rising.
+    2. Just below resonance: $Z \to +j\infty$.
+    3. Just above resonance: denominator negative → $Z \to -j\infty$ (**capacitive**).
+    4. High frequency: the capacitor shorts it, $Z \approx \dfrac{-j}{\omega C} \to 0$ from below. That is option **B**.
+
+    **Trap:** Mixing it up with **series** LC, which is capacitive below resonance and inductive above (shape A, with $Z = 0$ at resonance).
+
+    **Also remember:** parallel LC (tank) at resonance: infinite impedance, zero line current; series LC: zero impedance.

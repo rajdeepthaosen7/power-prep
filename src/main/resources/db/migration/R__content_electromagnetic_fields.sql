@@ -28,6 +28,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2006', 'GATE', 'GATE', 2006, 'GATE EE 2006') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2011', 'GATE', 'GATE', 2011, 'GATE EE 2011') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2012', 'GATE', 'GATE', 2012, 'GATE EE 2012') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2013', 'GATE', 'GATE', 2013, 'GATE EE 2013') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2014', 'GATE', 'GATE', 2014, 'GATE EE 2014') ON CONFLICT (code) DO NOTHING;
@@ -5906,6 +5907,127 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '440 pJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '22.1 nJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '44.3 nJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', '$C0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire gap as shown in figure (b) is filled...', '$C_0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire
+gap as shown in figure (b) is filled with a dielectric of permittivity $\epsilon_r$, the expression for the modified
+capacitance is
+
+![Capacitor (a) empty, (b) half filled side by side](fig:q-gate2014-s1-7)
+
+(In words: in (b) the dielectric slab fills the full gap between the plates, but over only half of the plate area; the
+other half stays air.)
+', '**Idea:** Slab side by side (each part touching both plates) → two capacitors in **parallel**, each with half the area.
+
+**Steps:**
+1. Air half: area $A/2$ → $C_1 = \dfrac{C_0}{2}$.
+2. Dielectric half: area $A/2$, permittivity $\epsilon_r\epsilon_0$ → $C_2 = \dfrac{\epsilon_r C_0}{2}$.
+3. Parallel: $C = C_1 + C_2 = \dfrac{C_0}{2}(1 + \epsilon_r)$: option **A**.
+
+**Trap:** Option B adds a pure number to a capacitance (units do not match), so it can never be right.
+
+**Also remember:** layers stacked one above the other (each layer covering the full area) are in **series**: half the gap filled that way gives $C = \dfrac{2\epsilon_r C_0}{1 + \epsilon_r}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$C0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire gap as shown in figure (b) is filled...'), stem_md = '$C_0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire
+gap as shown in figure (b) is filled with a dielectric of permittivity $\epsilon_r$, the expression for the modified
+capacitance is
+
+![Capacitor (a) empty, (b) half filled side by side](fig:q-gate2014-s1-7)
+
+(In words: in (b) the dielectric slab fills the full gap between the plates, but over only half of the plate area; the
+other half stays air.)
+', solution_md = '**Idea:** Slab side by side (each part touching both plates) → two capacitors in **parallel**, each with half the area.
+
+**Steps:**
+1. Air half: area $A/2$ → $C_1 = \dfrac{C_0}{2}$.
+2. Dielectric half: area $A/2$, permittivity $\epsilon_r\epsilon_0$ → $C_2 = \dfrac{\epsilon_r C_0}{2}$.
+3. Parallel: $C = C_1 + C_2 = \dfrac{C_0}{2}(1 + \epsilon_r)$: option **A**.
+
+**Trap:** Option B adds a pure number to a capacitance (units do not match), so it can never be right.
+
+**Also remember:** layers stacked one above the other (each layer covering the full area) are in **series**: half the gap filled that way gives $C = \dfrac{2\epsilon_r C_0}{1 + \epsilon_r}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{C_0}{2}(1 + \epsilon_r)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(C_0 + \epsilon_r)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{C_0}{2}\epsilon_r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$C_0(1 + \epsilon_r)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s1-7', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 264 59" width="264" height="59" class="scan"><image width="264" height="59" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWEAAABPCAAAAAAfRSv5AAAFEElEQVR42u2cf0yVZRTHPzdQ1GuJ4I+b2hR/BTWtDe3HEHKlDrNEAhYYjmUmma6ZTZlrK2nVCsFgWDAcqyU5SokpOdFmwzISMrQI1/wFCKig4+e4Cihvf7z31d1Lf131vveJ8/3nvjt3d/c5n3ue8z7Puc97LBqie6r7BIEQFsIiISyE/9/SNE3TtG9sHv3SVO3O1ZLgYVKza90ap064xdO/69E7J/yWx4NxtlvjlCzhoSzh4YBY0HfnMfzXbA+Tsu13a5wW2dPJWuKua7vFLe1y79sGYwxb3E2oEsNeKd9B6XWZG5+ZL3lY7nRCWCSEhbBICAthISwSwkJYCIuEsBAWeQ/hwsi1/U6Gysi4DuUQ1ixedqUkMvq2ofWlxSfwiurlr0lDMpx/4Scm53WUKjatrr5Q99XY+oPW25aAuOXVx21eEMPtCb0Zj7rYMoN//FSxEF5ZF5/kYkpIanpV8wLCmxrCkl1tw/PYclYpwLtKRmUPMGYGlu40n3B1PukDreFLe1NUAtyTwuYxA6z+77L5uul5OK0//CkAtF/K6nsD50TrmWzjvuLTM9UhXNA48g0ALPTs/a113KKFAKz+4GLBKpMJd+xGH0JjbAUA476dDzAv+J98hVLxDuJG6cngwpK/gfQlRX6ANT53xyqTs0RJj8+LAFpUxahPyo7lB7VEXQYgmj3qAG6swLFM813RnVt+6BX2b3J4UXnBZMJHmDUa4KcqclKeeXJlqW/nlwBEcL5RGcJHsIQ7FsHnKpKfXlgQT04bQJgPP5tMuIpQAB7ek70UYGYIJwGYA8eVIVzFVH/H5YaxABvoKwWwBhtemEb4PFMBmBSzTr/FTaQTgDEjqVWGsOEFsAiAUD+qAQgyvDDrTtfXjrHraSk5eanrxs1q49SS7WyzMoRbbnnBDD1iJ9Q26V7QbC5hO4zQr1I/6oNhw4bajbesdCtD2G54gZ+f8+hveWHink4P2awtfTHHrl1ra37OsPcrVfDTXF5vMtTZC7Ni2Ap60GawYLcFcGRhwI5VGb5WjKnX262Puh1/Zy/MChffQC4CtDWwzALQ/afx1iVsyhC26V4A1ADQdRl9R9pkeGHahJzGecfk0kvE6Z3c1AHbb9+fvV4OLwCKADikMc95lWEa4VB9vRgwgcIb0J+Vvgh9E/Q7zFWGcCh1V/Urny/Kgfb3eWQOQMcZwwvTCM/nVAvAesofW/fatLc/W87phEygjODxyhCOsOhnkW8wNjkiavObITW+ei3ziGaJMLny8/zwa3tfB95p33bqFCHFUb2FpYVn1qMVE6vOSsIWdrQ4FrDjn2bN2gfTtz8LwPeEPYjJz3Gsyg/V95X2mt6JUwC6+gLgYKTPucnc4+c4ytyadP+FqmDFsAajPtxzun28o/DaNsm+M9Hs9fAm3z8OAzBibtgUAO4PALaSMFmdGCZ+2vUs49pvVrhR2f7cHvQyZhOeuY6N/QOsBw6P+BiVnoPJYNvAUmBzGluHmP8/3YczTmx1tXWuIe0hlQgTtdy+eoBxTVdsDOYTtn5nfa/CxZZcH7MWtZQTciDTxZRbPD0PbziR8vjuuCKXEyk+yV8rBpgH9ieevOJkaa1M/GH0IH8m9O6tJZBza8jJQCEsEsJCWAiLhLAQFglhISyERW7v0aVXFdKr6m4r1aMfk56BeKbvZbaC3XEXIN1xke640h3XY1kiFeW649ZKd1yR7DiEsBAWCWEhPAj0LzuRSMCF8LJfAAAAAElFTkSuQmCC"/></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-95';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '95'), ('GATE-2011', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A capacitor is made with a polymeric dielectric having an $\epsilonr$ of 2.26 and a dielectric breakdown strength of 50 kV/cm. The permittivity of free...', 'A capacitor is made with a polymeric dielectric having an $\epsilon_r$ of 2.26 and a dielectric breakdown strength of
+50 kV/cm. The permittivity of free space is 8.85 pF/m. If the rectangular plates of the capacitor have a width of 20 cm
+and a length of 40 cm, then the maximum electric charge in the capacitor is
+', '**Idea:** The charge is largest when the field just reaches the breakdown strength. On a plate, surface charge density $\rho_s = D = \epsilon E$, so $Q = \epsilon E A$. The plate gap is not needed.
+
+**Steps:**
+1. $E_{max} = 50$ kV/cm $= 50\,000 \times 100 = 5 \times 10^6$ V/m.
+2. $\epsilon = 2.26 \times 8.85 \times 10^{-12} \approx 20 \times 10^{-12}$ F/m (since $2.26 \times 8.85 \approx 20.0$).
+3. $D = \epsilon E = 20 \times 10^{-12} \times 5 \times 10^6 = 100 \times 10^{-6} = 10^{-4}$ C/m².
+4. $A = 0.2 \times 0.4 = 0.08$ m².
+5. $Q = D A = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C $=$ **8 μC**.
+
+**Trap:** Forgetting the cm → m change of the field strength (×100), or looking for the plate gap: it cancels out.
+
+**Also remember:** $Q = CV = \dfrac{\epsilon A}{d} \times (E d) = \epsilon E A$. The number $2.26 \times 8.85 \approx 20$ is chosen for hand work.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-95', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A capacitor is made with a polymeric dielectric having an $\epsilonr$ of 2.26 and a dielectric breakdown strength of 50 kV/cm. The permittivity of free...'), stem_md = 'A capacitor is made with a polymeric dielectric having an $\epsilon_r$ of 2.26 and a dielectric breakdown strength of
+50 kV/cm. The permittivity of free space is 8.85 pF/m. If the rectangular plates of the capacitor have a width of 20 cm
+and a length of 40 cm, then the maximum electric charge in the capacitor is
+', solution_md = '**Idea:** The charge is largest when the field just reaches the breakdown strength. On a plate, surface charge density $\rho_s = D = \epsilon E$, so $Q = \epsilon E A$. The plate gap is not needed.
+
+**Steps:**
+1. $E_{max} = 50$ kV/cm $= 50\,000 \times 100 = 5 \times 10^6$ V/m.
+2. $\epsilon = 2.26 \times 8.85 \times 10^{-12} \approx 20 \times 10^{-12}$ F/m (since $2.26 \times 8.85 \approx 20.0$).
+3. $D = \epsilon E = 20 \times 10^{-12} \times 5 \times 10^6 = 100 \times 10^{-6} = 10^{-4}$ C/m².
+4. $A = 0.2 \times 0.4 = 0.08$ m².
+5. $Q = D A = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C $=$ **8 μC**.
+
+**Trap:** Forgetting the cm → m change of the field strength (×100), or looking for the plate gap: it cancels out.
+
+**Also remember:** $Q = CV = \dfrac{\epsilon A}{d} \times (E d) = \epsilon E A$. The number $2.26 \times 8.85 \approx 20$ is chosen for hand work.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '40', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('95', '40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 μC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4 μC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8 μC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 μC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');

@@ -290,3 +290,45 @@
     **Trap:** Missing the overlapping 101 starting at the 10th bit.
 
     **Also remember:** a 101 detector needs a 3-state Mealy machine.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2012-20
+  topic: ad3-flip-flops
+  sources:
+  - code: GATE-2012
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the given circuit.
+
+    ![Gated NAND latch](fig:q-gate2012-20)
+
+    (In words: two NAND gates take (A, CLK) and (B, CLK); their outputs drive a latch made of two cross-coupled NAND gates.
+    Nothing is fed back from the latch outputs to the first two gates.)
+
+    In this circuit, the race around
+  options:
+  - label: A
+    md: does not occur
+    correct: true
+  - label: B
+    md: occurs when CLK = 0
+  - label: C
+    md: occurs when CLK = 1 and A = B = 1
+  - label: D
+    md: occurs when CLK = 1 and A = B = 0
+  solution: |
+    **Idea:** Race around happens in a **JK** flip-flop with J = K = 1 and a long clock pulse, because the outputs are fed **back** to the input gates and the output toggles again and again.
+
+    **Steps:**
+    1. Here the input gates see only A, B and CLK; the outputs are **not** fed back to them.
+    2. So this is a clocked (gated) **SR latch**. With CLK = 1 and A = B = 1 it reaches the forbidden state (both outputs 1), but it does not toggle repeatedly.
+    3. Race around does not occur: option **A**.
+
+    **Trap:** Option C confuses the forbidden state of SR (S = R = 1) with race around of JK (J = K = 1).
+
+    **Also remember:** cures for race around: edge triggering, master-slave JK, or a clock pulse shorter than the propagation delay.

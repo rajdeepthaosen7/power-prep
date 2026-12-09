@@ -21,6 +21,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2006', 'GATE', 'GATE', 2006, 'GATE EE 2006') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2010', 'GATE', 'GATE', 2010, 'GATE EE 2010') ON CONFLICT (code) DO NOTHING;
@@ -9087,6 +9088,288 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is $$U(s) \;\longrightarrow\;...', 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is
+
+$$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
+', '**Idea:** $\dfrac1s$ is an integrator. Integrating a unit step gives a ramp.
+
+**Steps:**
+1. $U(s) = \dfrac1s$ (unit step).
+2. $Y(s) = \dfrac1s \times \dfrac1s = \dfrac{1}{s^2}$.
+3. $\mathcal{L}^{-1}\{1/s^2\} = t\,u(t)$: option **B**.
+
+**Trap:** Option C is the answer if the input were a ramp (one more integration).
+
+**Also remember:** $\dfrac{1}{s^n} \leftrightarrow \dfrac{t^{n-1}}{(n-1)!}u(t)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is $$U(s) \;\longrightarrow\;...'), stem_md = 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is
+
+$$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
+', solution_md = '**Idea:** $\dfrac1s$ is an integrator. Integrating a unit step gives a ramp.
+
+**Steps:**
+1. $U(s) = \dfrac1s$ (unit step).
+2. $Y(s) = \dfrac1s \times \dfrac1s = \dfrac{1}{s^2}$.
+3. $\mathcal{L}^{-1}\{1/s^2\} = t\,u(t)$: option **B**.
+
+**Trap:** Option C is the answer if the input were a ramp (one more integration).
+
+**Also remember:** $\dfrac{1}{s^n} \leftrightarrow \dfrac{t^{n-1}}{(n-1)!}u(t)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$t\,u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{t^2}{2}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '$x(t)$ is nonzero only for $Tx < t < Tx''$, and similarly, $y(t)$ is nonzero only for $Ty < t < Ty''$. Let $z(t)$ be convolution of $x(t)$ and $y(t)$. Which...', '$x(t)$ is nonzero only for $T_x < t < T_x''$, and similarly, $y(t)$ is nonzero only for $T_y < t < T_y''$. Let $z(t)$ be
+convolution of $x(t)$ and $y(t)$. Which one of the following statements is TRUE?
+', '**Idea:** Convolution of two finite pulses: the start times add and the end times add.
+
+**Steps:**
+1. $z(t) = \int x(\tau)\,y(t-\tau)\,d\tau$ needs both $x(\tau) \ne 0$ ($T_x < \tau < T_x''$) and $y(t-\tau) \ne 0$ ($T_y < t - \tau < T_y''$).
+2. Adding the two ranges: $T_x + T_y < t < T_x'' + T_y''$.
+3. Outside this range no $\tau$ satisfies both, so $z(t) = 0$: option **C**.
+
+**Trap:** Option A: two finite-length signals can never give an unbounded result.
+
+**Also remember:** width of $z$ = width of $x$ + width of $y$. Two equal rectangles give a triangle of double width.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$x(t)$ is nonzero only for $Tx < t < Tx''$, and similarly, $y(t)$ is nonzero only for $Ty < t < Ty''$. Let $z(t)$ be convolution of $x(t)$ and $y(t)$. Which...'), stem_md = '$x(t)$ is nonzero only for $T_x < t < T_x''$, and similarly, $y(t)$ is nonzero only for $T_y < t < T_y''$. Let $z(t)$ be
+convolution of $x(t)$ and $y(t)$. Which one of the following statements is TRUE?
+', solution_md = '**Idea:** Convolution of two finite pulses: the start times add and the end times add.
+
+**Steps:**
+1. $z(t) = \int x(\tau)\,y(t-\tau)\,d\tau$ needs both $x(\tau) \ne 0$ ($T_x < \tau < T_x''$) and $y(t-\tau) \ne 0$ ($T_y < t - \tau < T_y''$).
+2. Adding the two ranges: $T_x + T_y < t < T_x'' + T_y''$.
+3. Outside this range no $\tau$ satisfies both, so $z(t) = 0$: option **C**.
+
+**Trap:** Option A: two finite-length signals can never give an unbounded result.
+
+**Also remember:** width of $z$ = width of $x$ + width of $y$. Two equal rectangles give a triangle of double width.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$z(t)$ can be nonzero over an unbounded interval.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$z(t)$ is nonzero for $t < T_x + T_y$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$z(t)$ is zero outside of $T_x + T_y < t < T_x'' + T_y''$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$z(t)$ is nonzero for $t > T_x'' + T_y''$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) y(t)$ is maximum at $t = T1$. Then $T1$ in seconds is (Round off to the nearest...', 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) * y(t)$ is maximum at $t = T_1$. Then $T_1$ in
+seconds is ______ (Round off to the nearest integer).
+
+![x(t) and y(t)](fig:q-gate2023-31)
+
+(In words: $x(t) = 1$ for $-1 < t < 1$ and 0 elsewhere. $y(t)$ is 0 except for $1 < t < 5$, where it is a straight line
+from $-2$ at $t = 1$ up to $+2$ at $t = 5$, that is $y(t) = t - 3$.)
+', '**Idea:** Convolving with a unit pulse of width 2 centred at 0 is a **moving area**: $z(t) = \int_{t-1}^{t+1} y(\tau)\,d\tau$, the area of $y$ inside a window of width 2 centred at $t$.
+
+**Steps:**
+1. $y$ is negative for $1 < \tau < 3$, positive for $3 < \tau < 5$, zero after 5.
+2. Best window = the one that holds only positive area and the largest values: $[3, 5]$, centre $t = 4$.
+3. $z(4) = \int_3^5 (\tau - 3)\,d\tau = \dfrac{2^2}{2} = 2$.
+4. Check a neighbour: $z(4.2) = \int_{3.2}^{5}(\tau-3)d\tau = \dfrac{4 - 0.04}{2} = 1.98 < 2$; $z(3.8) = \int_{2.8}^{4.8} = \dfrac{1.8^2 - 0.2^2}{2} = 1.6 < 2$.
+5. $T_1 = $ **4**.
+
+**Trap:** Picking $t = 5$ (where $y$ is largest): the window $[4, 6]$ then holds the empty part after 5.
+
+**Also remember:** $x(t) * \text{rect}$ = running integral (moving average × width); the maximum sits where the window grabs the most area.
+', 'READY', 'NAT', 4, 4, 2, 'UNVERIFIED', 'gate-2023-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) y(t)$ is maximum at $t = T1$. Then $T1$ in seconds is (Round off to the nearest...'), stem_md = 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) * y(t)$ is maximum at $t = T_1$. Then $T_1$ in
+seconds is ______ (Round off to the nearest integer).
+
+![x(t) and y(t)](fig:q-gate2023-31)
+
+(In words: $x(t) = 1$ for $-1 < t < 1$ and 0 elsewhere. $y(t)$ is 0 except for $1 < t < 5$, where it is a straight line
+from $-2$ at $t = 1$ up to $+2$ at $t = 5$, that is $y(t) = t - 3$.)
+', solution_md = '**Idea:** Convolving with a unit pulse of width 2 centred at 0 is a **moving area**: $z(t) = \int_{t-1}^{t+1} y(\tau)\,d\tau$, the area of $y$ inside a window of width 2 centred at $t$.
+
+**Steps:**
+1. $y$ is negative for $1 < \tau < 3$, positive for $3 < \tau < 5$, zero after 5.
+2. Best window = the one that holds only positive area and the largest values: $[3, 5]$, centre $t = 4$.
+3. $z(4) = \int_3^5 (\tau - 3)\,d\tau = \dfrac{2^2}{2} = 2$.
+4. Check a neighbour: $z(4.2) = \int_{3.2}^{5}(\tau-3)d\tau = \dfrac{4 - 0.04}{2} = 1.98 < 2$; $z(3.8) = \int_{2.8}^{4.8} = \dfrac{1.8^2 - 0.2^2}{2} = 1.6 < 2$.
+5. $T_1 = $ **4**.
+
+**Trap:** Picking $t = 5$ (where $y$ is largest): the window $[4, 6]$ then holds the empty part after 5.
+
+**Also remember:** $x(t) * \text{rect}$ = running integral (moving average × width); the maximum sits where the window grabs the most area.
+', status = 'READY', answer_type = 'NAT', nat_min = 4, nat_max = 4, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-31', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 675 522" width="675" height="522" class="scan"><image width="675" height="522" href="data:image/png;base64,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"/></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.) P. If an LTI system is causal, it is stable. Q....', 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.)
+
+P. If an LTI system is causal, it is stable.
+Q. A discrete time LTI system is causal if and only if its response to a step input $u[n]$ is 0 for $n < 0$.
+R. If a discrete time LTI system has an impulse response $h[n]$ of finite duration the system is stable.
+S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is stable.
+', '**Idea:** Causal ⇔ $h[n] = 0$ for $n < 0$. Stable (BIBO) ⇔ $\sum |h[n]| < \infty$.
+
+**Steps:**
+1. P false: $h[n] = u[n]$ is causal but $\sum |h| = \infty$ (unstable).
+2. Q true: step response $s[n] = \sum_{k \le n} h[k]$ and $h[n] = s[n] - s[n-1]$. So $h = 0$ for $n<0$ exactly when $s = 0$ for $n<0$.
+3. R true: finitely many finite terms always have a finite sum.
+4. S false: $h[n] = 0.5$ for all $n$ lies between 0 and 1, yet $\sum |h| = \infty$.
+5. True: **Q and R** → option **A**.
+
+**Trap:** S: "each sample is small" is not enough; the **sum** must be finite.
+
+**Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.) P. If an LTI system is causal, it is stable. Q....'), stem_md = 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.)
+
+P. If an LTI system is causal, it is stable.
+Q. A discrete time LTI system is causal if and only if its response to a step input $u[n]$ is 0 for $n < 0$.
+R. If a discrete time LTI system has an impulse response $h[n]$ of finite duration the system is stable.
+S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is stable.
+', solution_md = '**Idea:** Causal ⇔ $h[n] = 0$ for $n < 0$. Stable (BIBO) ⇔ $\sum |h[n]| < \infty$.
+
+**Steps:**
+1. P false: $h[n] = u[n]$ is causal but $\sum |h| = \infty$ (unstable).
+2. Q true: step response $s[n] = \sum_{k \le n} h[k]$ and $h[n] = s[n] - s[n-1]$. So $h = 0$ for $n<0$ exactly when $s = 0$ for $n<0$.
+3. R true: finitely many finite terms always have a finite sum.
+4. S false: $h[n] = 0.5$ for all $n$ lies between 0 and 1, yet $\sum |h| = \infty$.
+5. True: **Q and R** → option **A**.
+
+**Trap:** S: "each sample is small" is not enough; the **sum** must be finite.
+
+**Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Q and R only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P and Q only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'R and S only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Q only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let a signal $a1\sin(\omega1 t + \phi1)$ be applied to a stable linear time-invariant system. Let the corresponding steady state output be represented as...', 'Let a signal $a_1\sin(\omega_1 t + \phi_1)$ be applied to a stable linear time-invariant system. Let the corresponding
+steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which of the following statements is true?
+', '**Idea:** Sinusoids are eigen-signals of LTI systems: a sinusoid goes in, the **same-frequency** sinusoid comes out, scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+**Steps:**
+1. Output $= a_1|H(j\omega_1)|\sin(\omega_1 t + \phi_1 + \angle H)$.
+2. Frequency is unchanged: $\omega_2 = \omega_1$.
+3. Amplitude and phase usually change ($a_2 \ne a_1$, $\phi_2 \ne \phi_1$), and a shifted sine can also be written as a cosine.
+4. So $F$ is a sine or cosine with $\omega_1 = \omega_2$: option **D**.
+
+**Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
+
+**Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let a signal $a1\sin(\omega1 t + \phi1)$ be applied to a stable linear time-invariant system. Let the corresponding steady state output be represented as...'), stem_md = 'Let a signal $a_1\sin(\omega_1 t + \phi_1)$ be applied to a stable linear time-invariant system. Let the corresponding
+steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which of the following statements is true?
+', solution_md = '**Idea:** Sinusoids are eigen-signals of LTI systems: a sinusoid goes in, the **same-frequency** sinusoid comes out, scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+**Steps:**
+1. Output $= a_1|H(j\omega_1)|\sin(\omega_1 t + \phi_1 + \angle H)$.
+2. Frequency is unchanged: $\omega_2 = \omega_1$.
+3. Amplitude and phase usually change ($a_2 \ne a_1$, $\phi_2 \ne \phi_1$), and a shifted sine can also be written as a cosine.
+4. So $F$ is a sine or cosine with $\omega_1 = \omega_2$: option **D**.
+
+**Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
+
+**Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$F$ is not necessarily a “sine” or “cosine” function but must be periodic with $\omega_1 = \omega_2$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$F$ must be a “sine” or “cosine” function with $a_1 = a_2$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$F$ must be a “sine” function with $\omega_1 = \omega_2$ and $\phi_1 = \phi_2$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-symmetry';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-3';

@@ -251,3 +251,124 @@
     **Trap:** Adding the peak (2) or rms of the sine.
 
     **Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2011-23
+  topic: me5-cro
+  sources:
+  - code: GATE-2011
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A dual trace oscilloscope is set to operate in the ALTernate mode. The control input of the multiplexer used in the
+    y-circuit is fed with a signal having a frequency equal to
+  options:
+  - label: A
+    md: the highest frequency that the multiplexer can operate properly
+  - label: B
+    md: twice the frequency of the time base (sweep) oscillator
+  - label: C
+    md: the frequency of the time base (sweep) oscillator
+    correct: true
+  - label: D
+    md: half the frequency of the time base (sweep) oscillator
+  solution: |
+    **Idea:** In ALTernate mode the electronic switch changes channel **at the end of every sweep**: one full sweep shows channel A, the next full sweep shows channel B. So the switch is driven by the time-base (sweep) signal itself.
+
+    **Steps:**
+    1. One switching command per sweep → control signal at the **sweep frequency**.
+    2. (A) describes CHOPped mode, where the switch runs at a high fixed rate (about 100-500 kHz) during each sweep.
+    3. Answer: option **C**.
+
+    **Trap:** Option D: each channel is **drawn** at half the sweep rate (every other sweep), but the control input receives one pulse per sweep. Our key (not official; some books phrase this differently).
+
+    **Also remember:** ALT mode suits high-frequency signals (fast sweeps); CHOP mode suits low-frequency signals, where ALT would flicker.
+- key: gate-2014-s3-20
+  topic: me5-cro
+  sources:
+  - code: GATE-2014
+    q: S3-Q20
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The two signals S1 and S2, shown in figure, are applied to Y and X deflection plates of an oscilloscope.
+
+    ![S1, S2 and the four displays](fig:q-gate2014-s3-20)
+
+    (In words: S1 is a triangle wave of peak 1 and period $T$, starting at 0, rising to +1 at $T/4$, back to 0 at $T/2$, down
+    to −1 at $3T/4$. S2 is a square wave of the same period: +1 for $0 < t < T/2$ and −1 for $T/2 < t < T$.)
+
+    The waveform displayed on the screen is
+  options:
+  - label: A
+    md: A vertical line at $X = +1$ from $Y = 0$ to $+1$, a vertical line at $X = -1$ from $Y = 0$ to $-1$, joined along the X axis
+    correct: true
+  - label: B
+    md: A square with corners at $(\pm1, \pm1)$
+  - label: C
+    md: A diamond with corners at $(\pm1, 0)$ and $(0, \pm1)$
+  - label: D
+    md: A vertical line at $X = -1$ from $Y = 0$ to $+1$, a vertical line at $X = +1$ from $Y = 0$ to $-1$, joined along the X axis
+  solution: |
+    **Idea:** Take the two signals point by point over one period: $(X, Y) = (S2, S1)$.
+
+    **Steps:**
+    1. $0 < t < T/2$: $X = +1$ while $Y$ goes $0 \to 1 \to 0$ → a vertical line at $X = +1$ from 0 up to +1.
+    2. $T/2 < t < T$: $X = -1$ while $Y$ goes $0 \to -1 \to 0$ → a vertical line at $X = -1$ from 0 down to −1.
+    3. The jumps of $X$ happen when $Y = 0$ → a horizontal trace along the X axis.
+    4. Right side up, left side down: option **A**.
+
+    **Trap:** Option D swaps the sides; check the sign of $X$ while $Y$ is positive.
+
+    **Also remember:** Y plates = vertical (signal), X plates = horizontal (normally the sweep). Two sines on X and Y give Lissajous figures: $f_y/f_x$ = horizontal tangencies / vertical tangencies.
+- key: gate-2007-17
+  topic: me5-cro
+  sources:
+  - code: GATE-2007
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The probes of a non-isolated, two-channel oscilloscope are clipped to points A, B and C in the circuit of the adjacent
+    figure. $V_{in}$ is a square wave of a suitable low frequency. The display on Ch$_1$ and Ch$_2$ are as shown on the right.
+    Then the "Signal" and "Ground" probes S$_1$, G$_1$ and S$_2$, G$_2$ of Ch$_1$ and Ch$_2$ respectively are connected to points:
+
+    ![RL circuit and the two traces](fig:q-gate2007-17)
+
+    (In words: $V_{in}$ drives a series circuit A → R → B → L → C, back to the source. On the screen, both traces share one
+    ground line GND$_{12}$. Ch$_1$ starts at GND and rises exponentially to a positive level. Ch$_2$ starts well below GND and
+    rises exponentially up to GND.)
+  options:
+  - label: A
+    md: A, B, C, A
+  - label: B
+    md: A, B, C, B
+    correct: true
+  - label: C
+    md: C, B, A, B
+  - label: D
+    md: B, A, B, C
+  solution: |
+    **Idea:** In a non-isolated scope both ground clips are joined to earth inside the scope, so G$_1$ and G$_2$ **must be the same point** (else part of the circuit is shorted through earth). This leaves B and C. Then match the shapes.
+
+    **Steps:**
+    1. After the step, the current rises: $i = I(1 - e^{-t/\tau})$.
+    2. Resistor voltage $V_{AB} = iR$: from 0 **rising** to a positive level. This is Ch$_1$ → S$_1$ = A, G$_1$ = B.
+    3. Inductor voltage $V_{BC} = V e^{-t/\tau}$, so $V_{CB} = -Ve^{-t/\tau}$: from $-V$ **rising** to 0. This is Ch$_2$ → S$_2$ = C, G$_2$ = B.
+    4. Order S$_1$, G$_1$, S$_2$, G$_2$ = A, B, C, B: option **B**.
+
+    **Trap:** Option C swaps the channels: Ch$_1$ would then show the inductor voltage.
+
+    **Also remember:** to see a current on a scope, look at the voltage across a resistor; ground both probes at the common point.

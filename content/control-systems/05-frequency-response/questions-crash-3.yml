@@ -443,3 +443,200 @@
     **Trap:** (D): the encirclement is double (the mirror half adds another), giving **two** RHP poles.
 
     **Also remember:** marginal stability is when the plot passes exactly through −1.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2014-s2-9
+  topic: ct5-basics
+  sources:
+  - code: GATE-2014
+    q: S2-Q9
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider an LTI system with transfer function $H(s) = \dfrac{1}{s(s+4)}$. If the input to the system is $\cos(3t)$ and
+    the steady state output is $A\sin(3t + \alpha)$, then the value of $A$ is
+  options:
+  - label: A
+    md: $\dfrac{1}{30}$
+  - label: B
+    md: $\dfrac{1}{15}$
+    correct: true
+  - label: C
+    md: $\dfrac34$
+  - label: D
+    md: $\dfrac43$
+  solution: |
+    **Idea:** Steady-state amplitude = input amplitude × $|H(j\omega)|$.
+
+    **Steps:**
+    1. $\omega = 3$: $|j3| = 3$, $|j3 + 4| = \sqrt{9 + 16} = 5$ (the 3-4-5 triangle).
+    2. $|H(j3)| = \dfrac{1}{3 \times 5} = \dfrac{1}{15}$.
+    3. $A = 1 \times \dfrac1{15} = $ **1/15**.
+
+    **Trap:** The "sin" in the output is only a phase change ($\cos$ becomes $\sin$ with a shift); it does not change $A$.
+
+    **Also remember:** GATE likes 3-4-5 and 5-12-13 numbers so $|a + jb|$ comes out whole; spot them for no-calculator work.
+- key: gate-2015-s1-34
+  topic: ct5-bode
+  sources:
+  - code: GATE-2015
+    q: S1-Q34
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A Bode magnitude plot for the transfer function $G(s)$ of a plant is shown in the figure. Which one of the following
+    transfer functions best describes the plant?
+
+    ![Bode magnitude plot](fig:q-gate2015-s1-34)
+
+    (In words: $20\log|G(j2\pi f)|$ is flat at +20 dB at low frequency, falls between about 1 Hz and 1 kHz, and is flat at
+    −20 dB at high frequency.)
+  options:
+  - label: A
+    md: $\dfrac{1000(s+10)}{s+1000}$
+  - label: B
+    md: $\dfrac{10(s+10)}{s(s+1000)}$
+  - label: C
+    md: $\dfrac{s+1000}{10s(s+10)}$
+  - label: D
+    md: $\dfrac{s+1000}{10(s+10)}$
+    correct: true
+  solution: |
+    **Idea:** Flat at both ends → no pole or zero at the origin. Falling in the middle → the **pole comes first** (lower frequency), then the zero.
+
+    **Steps:**
+    1. B and C have $s$ in the denominator: the plot would keep falling at low frequency. Rule them out.
+    2. A: pole at 1000, zero at 10 → the zero acts first → the plot would **rise**. Rule it out.
+    3. D at low frequency ($s \to 0$): $\dfrac{1000}{10 \times 10} = 10$ → **+20 dB** ✓.
+    4. D at high frequency ($s \to \infty$): $\dfrac{s}{10s} = 0.1$ → **−20 dB** ✓. Option **D**.
+
+    **Trap:** The axis is in Hz while the corners in $G(s)$ are in rad/s (10 rad/s ≈ 1.6 Hz); check the gains at the two ends instead of reading the corners.
+
+    **Also remember:** a pole before a zero = lag network (magnitude steps down); a zero before a pole = lead network (steps up).
+- key: gate-2015-s2-35
+  topic: ct5-nyquist
+  sources:
+  - code: GATE-2015
+    q: S2-Q35
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Nyquist plots of two functions $G_1(s)$ and $G_2(s)$ are shown in figure.
+
+    ![Nyquist plots of G1, G2 and the four options](fig:q-gate2015-s2-35)
+
+    (In words: the plot of $G_1$ lies on the negative imaginary axis, from $-j\infty$ at $\omega = 0$ to the origin at
+    $\omega = \infty$. The plot of $G_2$ lies on the positive imaginary axis, from the origin at $\omega = 0$ to $+j\infty$ at
+    $\omega = \infty$.)
+
+    Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
+  options:
+  - label: A
+    md: The negative real axis, from the origin ($\omega = 0$) to $-\infty$
+  - label: B
+    md: A single point at $+1$ on the real axis
+    correct: true
+  - label: C
+    md: A single point at the origin
+  - label: D
+    md: The whole imaginary axis, from $-j\infty$ to $+j\infty$
+  solution: |
+    **Idea:** Read each plot as a standard function. On the negative imaginary axis with magnitude falling as $\omega$ rises: $G_1 = \dfrac{1}{s}$ (phase $-90°$). On the positive imaginary axis with magnitude rising: $G_2 = s$ (phase $+90°$).
+
+    **Steps:**
+    1. $G_1 G_2 = \dfrac1s \times s = 1$.
+    2. Magnitude: $\dfrac1\omega \times \omega = 1$ at every $\omega$; phase: $-90° + 90° = 0°$.
+    3. The whole plot collapses to the single point $+1$: option **B**.
+
+    **Trap:** Option C (origin) would need the product to be zero; the magnitudes cancel to 1, not 0.
+
+    **Also remember:** for a product, magnitudes multiply and phases add; on a Bode plot both simply add.
+- key: gate-2026-29
+  topic: ct5-bode
+  sources:
+  - code: GATE-2026
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency,
+    reaches 0 dB at $\omega_0$, and stays flat at 0 dB for all $\omega > \omega_0$.
+
+    Which one of the following options best represents the transfer function of the system?
+  options:
+  - label: A
+    md: $G(s) = \dfrac{1 + \dfrac{s}{\omega_0}}{\dfrac{s}{\omega_0}}$
+    correct: true
+  - label: B
+    md: $G(s) = \dfrac{\dfrac{s}{\omega_0}}{1 + \dfrac{s}{\omega_0}}$
+  - label: C
+    md: $G(s) = \dfrac{1 + \dfrac{s}{\omega_0}}{1 - \dfrac{s}{\omega_0}}$
+  - label: D
+    md: $G(s) = \dfrac{1 - \dfrac{s}{\omega_0}}{1 + \dfrac{s}{\omega_0}}$
+  solution: |
+    **Idea:** −20 dB/decade from the start → a pole at the origin. The slope becomes 0 at $\omega_0$ → a zero at $\omega_0$ cancels it.
+
+    **Steps:**
+    1. Low $\omega$ for A: $G \approx \dfrac{1}{s/\omega_0}$ → −20 dB/dec, crossing 0 dB at $\omega = \omega_0$ ✓.
+    2. High $\omega$ for A: $G \approx \dfrac{s/\omega_0}{s/\omega_0} = 1$ → 0 dB flat ✓. Option **A**.
+    3. B rises at +20 dB/dec first; C and D have magnitude 1 at **every** frequency (flat 0 dB, all-pass type).
+
+    **Trap:** C and D look like they have a corner, but $|1 + j x| = |1 - jx|$, so their magnitude never changes.
+
+    **Also remember:** this is a PI controller, $K_p + \dfrac{K_i}{s}$ with $K_p = 1$, $K_i = \omega_0$.
+- key: gate-2009-19
+  topic: ct5-bode
+  sources:
+  - code: GATE-2009
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The asymptotic approximation of the log-magnitude vs frequency plot of a system containing only real poles and zeros is
+    shown. Its transfer function is
+
+    ![Asymptotic Bode plot](fig:q-gate2009-19)
+
+    (In words: at $\omega = 0.1$ rad/s the magnitude is 80 dB and the slope is −40 dB/dec. Corner frequencies are at 2, 5 and
+    25 rad/s: the slope becomes −60 dB/dec after 2, goes back to −40 dB/dec after 5, and becomes −60 dB/dec after 25.)
+  options:
+  - label: A
+    md: $\dfrac{10(s+5)}{s(s+2)(s+25)}$
+  - label: B
+    md: $\dfrac{1000(s+5)}{s^2(s+2)(s+25)}$
+    correct: true
+  - label: C
+    md: $\dfrac{100(s+5)}{s(s+2)(s+25)}$
+  - label: D
+    md: $\dfrac{80(s+5)}{s^2(s+2)(s+25)}$
+  solution: |
+    **Idea:** Starting slope tells the poles at the origin; each corner where the slope gets steeper is a pole, gentler is a zero; the low-frequency level fixes the gain.
+
+    **Steps:**
+    1. −40 dB/dec at the start → $s^2$ in the denominator (rules out A and C).
+    2. Corners: 2 (steeper → pole), 5 (gentler → zero), 25 (steeper → pole): $\dfrac{K(s+5)}{s^2(s+2)(s+25)}$.
+    3. At low $\omega$: $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10\,s^2}$.
+    4. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$. 80 dB means $10^4$, so $10K = 10^4$, $K = 1000$: option **B**.
+
+    **Trap:** Option D puts 80 straight into $K$; the dB value has to be turned into a ratio ($80 \text{ dB} = 10^4$) and read at $\omega = 0.1$, not at $\omega = 1$.
+
+    **Also remember:** $20\log_{10} x$: ×10 = 20 dB, ×100 = 40 dB, ×$10^4$ = 80 dB.

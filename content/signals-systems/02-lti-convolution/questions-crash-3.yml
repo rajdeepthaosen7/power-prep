@@ -465,3 +465,197 @@
     **Trap:** Causality depends on where $x$ lives; evenness is always true.
 
     **Also remember:** autocorrelation peaks at $t = 0$.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2013-3
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2013
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is
+
+    $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
+  options:
+  - label: A
+    md: $u(t)$
+  - label: B
+    md: $t\,u(t)$
+    correct: true
+  - label: C
+    md: $\dfrac{t^2}{2}u(t)$
+  - label: D
+    md: $e^{-t}u(t)$
+  solution: |
+    **Idea:** $\dfrac1s$ is an integrator. Integrating a unit step gives a ramp.
+
+    **Steps:**
+    1. $U(s) = \dfrac1s$ (unit step).
+    2. $Y(s) = \dfrac1s \times \dfrac1s = \dfrac{1}{s^2}$.
+    3. $\mathcal{L}^{-1}\{1/s^2\} = t\,u(t)$: option **B**.
+
+    **Trap:** Option C is the answer if the input were a ramp (one more integration).
+
+    **Also remember:** $\dfrac{1}{s^n} \leftrightarrow \dfrac{t^{n-1}}{(n-1)!}u(t)$.
+- key: gate-2014-s1-9
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2014
+    q: S1-Q9
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $x(t)$ is nonzero only for $T_x < t < T_x'$, and similarly, $y(t)$ is nonzero only for $T_y < t < T_y'$. Let $z(t)$ be
+    convolution of $x(t)$ and $y(t)$. Which one of the following statements is TRUE?
+  options:
+  - label: A
+    md: $z(t)$ can be nonzero over an unbounded interval.
+  - label: B
+    md: $z(t)$ is nonzero for $t < T_x + T_y$.
+  - label: C
+    md: $z(t)$ is zero outside of $T_x + T_y < t < T_x' + T_y'$.
+    correct: true
+  - label: D
+    md: $z(t)$ is nonzero for $t > T_x' + T_y'$.
+  solution: |
+    **Idea:** Convolution of two finite pulses: the start times add and the end times add.
+
+    **Steps:**
+    1. $z(t) = \int x(\tau)\,y(t-\tau)\,d\tau$ needs both $x(\tau) \ne 0$ ($T_x < \tau < T_x'$) and $y(t-\tau) \ne 0$ ($T_y < t - \tau < T_y'$).
+    2. Adding the two ranges: $T_x + T_y < t < T_x' + T_y'$.
+    3. Outside this range no $\tau$ satisfies both, so $z(t) = 0$: option **C**.
+
+    **Trap:** Option A: two finite-length signals can never give an unbounded result.
+
+    **Also remember:** width of $z$ = width of $x$ + width of $y$. Two equal rectangles give a triangle of double width.
+- key: gate-2023-31
+  topic: sg2-convolution
+  sources:
+  - code: GATE-2023
+    q: '31'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) * y(t)$ is maximum at $t = T_1$. Then $T_1$ in
+    seconds is ______ (Round off to the nearest integer).
+
+    ![x(t) and y(t)](fig:q-gate2023-31)
+
+    (In words: $x(t) = 1$ for $-1 < t < 1$ and 0 elsewhere. $y(t)$ is 0 except for $1 < t < 5$, where it is a straight line
+    from $-2$ at $t = 1$ up to $+2$ at $t = 5$, that is $y(t) = t - 3$.)
+  nat:
+    min: 4
+    max: 4
+  options:
+  - label: A
+    md: '3'
+  - label: B
+    md: '4'
+    correct: true
+  - label: C
+    md: '5'
+  - label: D
+    md: '6'
+  solution: |
+    **Idea:** Convolving with a unit pulse of width 2 centred at 0 is a **moving area**: $z(t) = \int_{t-1}^{t+1} y(\tau)\,d\tau$, the area of $y$ inside a window of width 2 centred at $t$.
+
+    **Steps:**
+    1. $y$ is negative for $1 < \tau < 3$, positive for $3 < \tau < 5$, zero after 5.
+    2. Best window = the one that holds only positive area and the largest values: $[3, 5]$, centre $t = 4$.
+    3. $z(4) = \int_3^5 (\tau - 3)\,d\tau = \dfrac{2^2}{2} = 2$.
+    4. Check a neighbour: $z(4.2) = \int_{3.2}^{5}(\tau-3)d\tau = \dfrac{4 - 0.04}{2} = 1.98 < 2$; $z(3.8) = \int_{2.8}^{4.8} = \dfrac{1.8^2 - 0.2^2}{2} = 1.6 < 2$.
+    5. $T_1 = $ **4**.
+
+    **Trap:** Picking $t = 5$ (where $y$ is largest): the window $[4, 6]$ then holds the empty part after 5.
+
+    **Also remember:** $x(t) * \text{rect}$ = running integral (moving average × width); the maximum sits where the window grabs the most area.
+- key: gate-2023-27
+  topic: sg2-causality-stability
+  sources:
+  - code: GATE-2023
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.)
+
+    P. If an LTI system is causal, it is stable.
+    Q. A discrete time LTI system is causal if and only if its response to a step input $u[n]$ is 0 for $n < 0$.
+    R. If a discrete time LTI system has an impulse response $h[n]$ of finite duration the system is stable.
+    S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is stable.
+  options:
+  - label: A
+    md: Q and R only
+    correct: true
+  - label: B
+    md: P and Q only
+  - label: C
+    md: R and S only
+  - label: D
+    md: Q only
+  solution: |
+    **Idea:** Causal ⇔ $h[n] = 0$ for $n < 0$. Stable (BIBO) ⇔ $\sum |h[n]| < \infty$.
+
+    **Steps:**
+    1. P false: $h[n] = u[n]$ is causal but $\sum |h| = \infty$ (unstable).
+    2. Q true: step response $s[n] = \sum_{k \le n} h[k]$ and $h[n] = s[n] - s[n-1]$. So $h = 0$ for $n<0$ exactly when $s = 0$ for $n<0$.
+    3. R true: finitely many finite terms always have a finite sum.
+    4. S false: $h[n] = 0.5$ for all $n$ lies between 0 and 1, yet $\sum |h| = \infty$.
+    5. True: **Q and R** → option **A**.
+
+    **Trap:** S: "each sample is small" is not enough; the **sum** must be finite.
+
+    **Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
+- key: gate-2007-9
+  topic: sg2-impulse-step
+  sources:
+  - code: GATE-2007
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let a signal $a_1\sin(\omega_1 t + \phi_1)$ be applied to a stable linear time-invariant system. Let the corresponding
+    steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which of the following statements is true?
+  options:
+  - label: A
+    md: $F$ is not necessarily a “sine” or “cosine” function but must be periodic with $\omega_1 = \omega_2$.
+  - label: B
+    md: $F$ must be a “sine” or “cosine” function with $a_1 = a_2$.
+  - label: C
+    md: $F$ must be a “sine” function with $\omega_1 = \omega_2$ and $\phi_1 = \phi_2$.
+  - label: D
+    md: $F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.
+    correct: true
+  solution: |
+    **Idea:** Sinusoids are eigen-signals of LTI systems: a sinusoid goes in, the **same-frequency** sinusoid comes out, scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+    **Steps:**
+    1. Output $= a_1|H(j\omega_1)|\sin(\omega_1 t + \phi_1 + \angle H)$.
+    2. Frequency is unchanged: $\omega_2 = \omega_1$.
+    3. Amplitude and phase usually change ($a_2 \ne a_1$, $\phi_2 \ne \phi_1$), and a shifted sine can also be written as a cosine.
+    4. So $F$ is a sine or cosine with $\omega_1 = \omega_2$: option **D**.
+
+    **Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
+
+    **Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.

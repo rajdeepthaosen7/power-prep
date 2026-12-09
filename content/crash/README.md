@@ -57,7 +57,10 @@ Round 3 (7 Dec 2026): generators `r3_ps_em.py`, `r3_sig_ct.py`, `r3_me_ad.py`, `
 Skipped in Round 3 (figure needed or answer unclear): GATE 2010 Q15, 2011 Q23, 2012 Q20, 2013 Q3, 2014 S1-Q7, S1-Q9, S2-Q9, S3-Q12, S3-Q20, 2015 S1-Q30, S1-Q34, S2-Q35, 2017-2 Q12, 2023 Q20, Q27 (MSQ), Q31, 2025 Q23, 2026 Q29, Q34; GATE 2007 Q3, Q9, Q17, 2008 Q12, 2009 Q19; APSC AEGCL Q18, Q51, APGCL Q12, Q95, APDCL Q15.
 
 Round 4 (7 Dec 2026): generators `r4_ps.py`, `r4_em.py`, `r4_sc.py`, `r4_ad.py`, `r4_pe_ec.py` (lib `r4_lib.py`). Many Round 4 GATE questions need figures (rectifier/BJT circuits, torque-speed plots) and were skipped.
-Task #72 (skipped figure questions): scheduled run 8 Dec 2026 could not start, GATE PDFs and helper scripts were not in the workspace. Waiting for the owner to attach the PDFs.
+Task #72 (skipped figure questions): Rounds 1 and 2 done 8 Dec (mocks `crash-r1-m5`, `crash-r2-m4`).
+Round 3 done 9 Dec: 24 written (all GATE ones listed above except 2025 Q23, plus APGCL Q95 = GATE 2011 Q40), mock `crash-r3-m5`.
+  Skipped again: GATE 2025 Q23 (the data contradict: a stable G(s) cannot encircle −1 anticlockwise, Z = −1; no official key here);
+  APSC AEGCL Q18, Q51, APGCL Q12, APDCL Q15 (need the APSC paper scans, not in the repo). Helpers: `tools/work/t72/`.
 Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.
 
 | 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |

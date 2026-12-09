@@ -225,3 +225,86 @@
     **Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
 
     **Also remember:** energy density $= \frac12\varepsilon E^2$.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2014-s1-7
+  topic: ef2-capacitance
+  sources:
+  - code: GATE-2014
+    q: S1-Q7
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $C_0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire
+    gap as shown in figure (b) is filled with a dielectric of permittivity $\epsilon_r$, the expression for the modified
+    capacitance is
+
+    ![Capacitor (a) empty, (b) half filled side by side](fig:q-gate2014-s1-7)
+
+    (In words: in (b) the dielectric slab fills the full gap between the plates, but over only half of the plate area; the
+    other half stays air.)
+  options:
+  - label: A
+    md: $\dfrac{C_0}{2}(1 + \epsilon_r)$
+    correct: true
+  - label: B
+    md: $(C_0 + \epsilon_r)$
+  - label: C
+    md: $\dfrac{C_0}{2}\epsilon_r$
+  - label: D
+    md: $C_0(1 + \epsilon_r)$
+  solution: |
+    **Idea:** Slab side by side (each part touching both plates) → two capacitors in **parallel**, each with half the area.
+
+    **Steps:**
+    1. Air half: area $A/2$ → $C_1 = \dfrac{C_0}{2}$.
+    2. Dielectric half: area $A/2$, permittivity $\epsilon_r\epsilon_0$ → $C_2 = \dfrac{\epsilon_r C_0}{2}$.
+    3. Parallel: $C = C_1 + C_2 = \dfrac{C_0}{2}(1 + \epsilon_r)$: option **A**.
+
+    **Trap:** Option B adds a pure number to a capacitance (units do not match), so it can never be right.
+
+    **Also remember:** layers stacked one above the other (each layer covering the full area) are in **series**: half the gap filled that way gives $C = \dfrac{2\epsilon_r C_0}{1 + \epsilon_r}$.
+- key: apgcl-2023-95
+  topic: ef2-capacitance
+  sources:
+  - code: APGCL-2023
+    q: '95'
+    marks: 1
+    primary: true
+  - code: GATE-2011
+    q: '40'
+    marks: 2
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A capacitor is made with a polymeric dielectric having an $\epsilon_r$ of 2.26 and a dielectric breakdown strength of
+    50 kV/cm. The permittivity of free space is 8.85 pF/m. If the rectangular plates of the capacitor have a width of 20 cm
+    and a length of 40 cm, then the maximum electric charge in the capacitor is
+  options:
+  - label: A
+    md: 2 μC
+  - label: B
+    md: 4 μC
+  - label: C
+    md: 8 μC
+    correct: true
+  - label: D
+    md: 10 μC
+  solution: |
+    **Idea:** The charge is largest when the field just reaches the breakdown strength. On a plate, surface charge density $\rho_s = D = \epsilon E$, so $Q = \epsilon E A$. The plate gap is not needed.
+
+    **Steps:**
+    1. $E_{max} = 50$ kV/cm $= 50\,000 \times 100 = 5 \times 10^6$ V/m.
+    2. $\epsilon = 2.26 \times 8.85 \times 10^{-12} \approx 20 \times 10^{-12}$ F/m (since $2.26 \times 8.85 \approx 20.0$).
+    3. $D = \epsilon E = 20 \times 10^{-12} \times 5 \times 10^6 = 100 \times 10^{-6} = 10^{-4}$ C/m².
+    4. $A = 0.2 \times 0.4 = 0.08$ m².
+    5. $Q = D A = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C $=$ **8 μC**.
+
+    **Trap:** Forgetting the cm → m change of the field strength (×100), or looking for the plate gap: it cancels out.
+
+    **Also remember:** $Q = CV = \dfrac{\epsilon A}{d} \times (E d) = \epsilon E A$. The number $2.26 \times 8.85 \approx 20$ is chosen for hand work.

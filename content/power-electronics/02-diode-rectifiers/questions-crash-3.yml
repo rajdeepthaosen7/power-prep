@@ -161,3 +161,87 @@
     **Trap:** 150 Hz is the 3-pulse (half-wave) converter.
 
     **Also remember:** higher pulse number → smaller, easier-to-filter ripple.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2017-2-12
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2017_2
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following
+    statements is true?
+
+    ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
+
+    (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load,
+    and the load is a constant current $I_0$.)
+  options:
+  - label: A
+    md: D$_1$ conducts for greater than 180° and D$_2$ conducts for greater than 180°.
+    correct: true
+  - label: B
+    md: D$_2$ conducts for more than 180° and D$_1$ conducts for 180°.
+  - label: C
+    md: D$_1$ conducts for 180° and D$_2$ conducts for 180°.
+  - label: D
+    md: D$_1$ conducts for more than 180° and D$_2$ conducts for 180°.
+  solution: |
+    **Idea:** The source inductance does not let the current in D$_1$ change suddenly, so every hand-over between D$_1$ and D$_2$ takes a short **overlap** time during which **both** conduct.
+
+    **Steps:**
+    1. Positive half cycle: D$_1$ carries $I_0$.
+    2. At $\omega t = 180°$ the source turns negative: D$_2$ starts, but the current in D$_1$ falls to zero only gradually → D$_1$ conducts a little **beyond** 180°.
+    3. At $360°$ the source turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ keeps conducting a little beyond its 180°.
+    4. Each diode conducts for $180° + \mu$ (overlap angle): option **A**.
+
+    **Trap:** C is right only with zero source inductance (instant hand-over).
+
+    **Also remember:** source inductance → overlap angle $\mu$ → the average output voltage drops a little (the load voltage is zero during each overlap).
+- key: gate-2026-34
+  topic: pe2-single-phase
+  sources:
+  - code: GATE-2026
+    q: '34'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V,
+    $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
+
+    ![Half-wave rectifier with RL load](fig:q-gate2026-34)
+
+    (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
+  nat:
+    min: 32.3
+    max: 32.6
+  options:
+  - label: A
+    md: '16.3'
+  - label: B
+    md: '23.0'
+  - label: C
+    md: '32.5'
+    correct: true
+  - label: D
+    md: '65.0'
+  solution: |
+    **Idea:** Check how big $L$ is: $X_L = \omega L$ is tiny compared with $R$, so the circuit is almost purely resistive and the peak current is almost $V_m/R$.
+
+    **Steps:**
+    1. $\omega L = 314 \times 0.0005 = 0.157\ \Omega$ (about 1.6 % of $R$).
+    2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001\ \Omega$; the phase lag is only about $0.9°$, and the time constant $L/R = 50\ \mu$s dies out almost at once.
+    3. Peak current $\approx \dfrac{325}{10.001} = $ **32.5 A**.
+
+    **Trap:** Halving for "half-wave" (16.3) or doubling: the peak current is set by the peak voltage, not by the average.
+
+    **Also remember:** with a large $L$, the diode would conduct beyond 180° (extinction angle $\beta > \pi$) and the peak would fall; here $L$ is too small for that.

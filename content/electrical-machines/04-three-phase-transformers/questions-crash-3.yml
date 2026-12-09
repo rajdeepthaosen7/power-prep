@@ -126,3 +126,94 @@
     **Trap:** 24.2 uses the 2200 V winding's current (10 A).
 
     **Also remember:** only $22$ kVA is transformed; $220$ kVA is conducted directly.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-3
+  topic: em4-connections
+  sources:
+  - code: GATE-2007
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the transformer connections in a part of a power system shown in the figure. The nature of transformer
+    connections and phase shifts are indicated for all but one transformer.
+
+    ![Transformers in a loop](fig:q-gate2007-03)
+
+    (In words: a 15 kV generator bus is tied to the 400 kV bus by a delta-star transformer marked $+30°$. The 15 kV bus also
+    feeds bus A through a star-delta transformer marked $-30°$. Bus A goes to bus B (on the 220 kV side) through the unknown
+    transformer with phase shift $\theta$. The 400 kV bus is tied to the 220 kV bus through an autotransformer, $0°$. So the
+    four transformers form one closed loop.)
+
+    Which of the following connections, and the corresponding phase shift $\theta$, should be used for the transformer
+    between A and B?
+  options:
+  - label: A
+    md: Star - Star ($\theta = 0°$)
+    correct: true
+  - label: B
+    md: Star - Delta ($\theta = -30°$)
+  - label: C
+    md: Delta - Star ($\theta = 30°$)
+  - label: D
+    md: Star - Zigzag ($\theta = 30°$)
+  solution: |
+    **Idea:** Around a closed loop of transformers the phase shifts must add up to zero; otherwise a large circulating current flows.
+
+    **Steps:**
+    1. Path one way from 400 kV to 220 kV: through the autotransformer, $0°$.
+    2. Path the other way: 400 kV → 15 kV ($30°$) → bus A ($-30°$) → bus B ($\theta$).
+    3. Both paths must give the same shift: $30° - 30° + \theta = 0°$.
+    4. $\theta = 0°$ → a **star-star** transformer: option **A**.
+
+    **Trap:** Choosing a $\pm30°$ transformer because the other two transformers have $30°$; their shifts already cancel each other.
+
+    **Also remember:** an autotransformer (star-star) gives no phase shift; star-delta and delta-star give $\pm 30°$. Transformers in parallel must have the same phase shift.
+- key: gate-2008-12
+  topic: em4-connections
+  sources:
+  - code: GATE-2008
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    Three single-phase transformers are connected to form a 3-phase transformer bank. The transformers are connected in the
+    following manner:
+
+    ![Primary and secondary connections](fig:q-gate2008-12)
+
+    (In words: primary windings $A_1A_2$, $B_1B_2$, $C_1C_2$ with $A_1$, $B_1$, $C_1$ joined together (star); line terminals
+    $A_2$, $B_2$, $C_2$. Secondary windings $a_2a_1$, $b_2b_1$, $c_2c_1$ joined in delta: $a_1$ to $b_2$, $b_1$ to $c_2$, and
+    $c_1$ to $a_2$; line terminals $a_2$, $b_2$, $c_2$. Ends with the same number have the same polarity.)
+
+    The transformer connection will be represented by
+  options:
+  - label: A
+    md: Yd0
+  - label: B
+    md: Yd1
+    correct: true
+  - label: C
+    md: Yd6
+  - label: D
+    md: Yd11
+  solution: |
+    **Idea:** Write each secondary line voltage as one winding voltage, then compare it with the primary **line** voltage. The clock number = lag of the LV line voltage behind the HV line voltage, in steps of $30°$.
+
+    **Steps:**
+    1. Winding $a$ carries $V_{a_2a_1} = kV_A$ (in phase with the primary phase voltage $V_A$), and so on for $b$ and $c$.
+    2. Secondary line voltage $V_{ab} = V_{a_2} - V_{b_2}$. Since $b_2$ is joined to $a_1$: $V_{ab} = V_{a_2} - V_{a_1} = kV_A$.
+    3. Primary line voltage $V_{AB} = V_A - V_B = \sqrt3\,V_A\angle{+30°}$ (it leads $V_A$ by $30°$).
+    4. So $V_{ab}$ (in phase with $V_A$) **lags** $V_{AB}$ by $30°$ → clock position 1: **Yd1**.
+
+    **Trap:** Answering Yd11 (secondary leading by $30°$). That needs the other delta order ($a_1$ to $c_2$).
+
+    **Also remember:** Yd1 = $-30°$ (LV lags), Yd11 = $+30°$ (LV leads), Yd0/Yy0 = $0°$, Yy6 = $180°$. Transformers with different clock groups (1 and 11) cannot run in parallel.
