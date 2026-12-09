@@ -95,3 +95,114 @@
     **Trap:** Thinking HVDC means a DC system end to end.
 
     **Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-5
+  topic: ps17-hvdc
+  sources:
+  - code: GATE-2007
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two regional systems, each having several synchronous generators and loads are interconnected by an ac line and a HVDC link
+    (in parallel; $P_{dc}$ flows in the link and $P_{ac}$ in the ac line, both from Region 1 to Region 2). Which of the
+    following statements is true in the steady state:
+  options:
+  - label: A
+    md: Both regions need not have the same frequency
+  - label: B
+    md: The total power flow between the regions ($P_{ac} + P_{dc}$) can be changed by controlling the HVDC converters alone
+  - label: C
+    md: The power sharing between the ac line and the HVDC link can be changed by controlling the HVDC converters alone.
+    correct: true
+  - label: D
+    md: The direction of power flow in the HVDC link ($P_{dc}$) cannot be reversed.
+  solution: |
+    **Idea:** the ac line ties the two regions together (same frequency); the dc link carries whatever power its converters are set to.
+
+    **Steps:**
+    1. (A) false: the ac line keeps both regions in synchronism, so one frequency.
+    2. (B) false: the total exchange is fixed by generation and load in each region; the converters cannot change it alone.
+    3. (C) true: changing $P_{dc}$ by converter control simply moves power between the dc link and the ac line.
+    4. (D) false: reversing the dc voltage polarity (rectifier ↔ inverter) reverses $P_{dc}$.
+
+    **Also remember:** fast dc power control in parallel with an ac line is used to damp oscillations on the ac line.
+- key: gate-2010-14
+  topic: ps17-hvdc
+  sources:
+  - code: GATE-2010
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Power is transferred from system A to system B by an HVDC link as shown in the figure. If the voltages $V_{AB}$ and
+    $V_{CD}$ are as indicated in the figure, and $I > 0$, then
+
+    (Figure in words: a rectifier at system A has output terminals A (top) and B (bottom); an inverter at system B has dc
+    terminals C (top) and D (bottom). The top line A–C has the series inductance and resistance and carries current I from A to
+    C. $V_{AB}$ is A with respect to B, $V_{CD}$ is C with respect to D.)
+  options:
+  - label: A
+    md: $V_{AB} < 0$, $V_{CD} < 0$, $V_{AB} > V_{CD}$
+  - label: B
+    md: $V_{AB} > 0$, $V_{CD} > 0$, $V_{AB} < V_{CD}$
+  - label: C
+    md: $V_{AB} > 0$, $V_{CD} > 0$, $V_{AB} > V_{CD}$
+    correct: true
+  - label: D
+    md: $V_{AB} > 0$, $V_{CD} < 0$
+  solution: |
+    **Idea:** thyristor current flows one way only; power direction is set by the voltage signs.
+
+    **Steps:**
+    1. Rectifier delivers power with I > 0 leaving A: $V_{AB} > 0$.
+    2. Inverter **receives** power with I > 0 entering C: $V_{CD} > 0$ too (the inverter's internal emf is opposite to the current, so it absorbs power).
+    3. Current flows from A to C through the line resistance, so A must be higher: $V_{AB} > V_{CD}$.
+
+    **Trap:** (D) thinks "inverter means negative voltage", but with the voltage measured as drawn (C over D) it is positive.
+- key: gate-2015-s1-26
+  topic: ps17-hvdc
+  sources:
+  - code: GATE-2015
+    q: S1-Q26
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider a HVDC link which uses thyristor based line-commutated converters (System 1 converter on the left, System 2
+    converter on the right; current I is taken from 1 towards 2 in the top line; $V_1$ and $V_2$ are the dc voltages at the two
+    ends, top positive). For a power flow of 750 MW from System 1 to System 2, the voltages at the two ends, and the current,
+    are given by: $V_1 = 500$ kV, $V_2 = 485$ kV and $I = 1.5$ kA. If the direction of power flow is to be reversed (that is,
+    from System 2 to System 1) without changing the electrical connections, then which one of the following combinations is
+    feasible?
+  options:
+  - label: A
+    md: $V_1 = -500$ kV, $V_2 = -485$ kV and $I = 1.5$ kA
+  - label: B
+    md: $V_1 = -485$ kV, $V_2 = -500$ kV and $I = 1.5$ kA
+    correct: true
+  - label: C
+    md: $V_1 = 500$ kV, $V_2 = 485$ kV and $I = -1.5$ kA
+  - label: D
+    md: $V_1 = -500$ kV, $V_2 = -485$ kV and $I = -1.5$ kA
+  solution: |
+    **Idea:** thyristors cannot reverse the current, so power is reversed by reversing **both** voltages; current still flows from the higher to the lower voltage end.
+
+    **Steps:**
+    1. I must stay +1.5 kA (rules out C and D).
+    2. With I flowing from end 1 to end 2 through the line resistance, $V_1 > V_2$.
+    3. (A): $-500 > -485$? No. (B): $-485 > -500$ ✓.
+    4. Now System 2 (at −500 kV, pushing current backwards against its voltage) sends power and System 1 receives it.
+
+    **Trap:** (A) reverses the signs but keeps the old sizes, which would drive the current the wrong way.

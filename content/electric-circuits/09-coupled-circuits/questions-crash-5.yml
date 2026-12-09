@@ -65,3 +65,43 @@
     **Trap:** M can never exceed the geometric mean (energy would go negative).
 
     **Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2015-s2-30
+  topic: ec9-transformer
+  sources:
+  - code: GATE-2015
+    q: S2-Q30
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Find the transformer ratios a and b such that the impedance ($Z_{in}$) is resistive and equals 2.5 Ω when the network is
+    excited with a sine wave voltage of angular frequency of 5000 rad/s.
+
+    (Circuit in words: from the input, a capacitor C = 10 μF in series with the primary of an ideal transformer of ratio
+    1 : b. Its secondary feeds an inductor L = 1 mH in series with the primary of a second ideal transformer of ratio 1 : a,
+    whose secondary is loaded by R = 2.5 Ω.)
+  options:
+  - label: A
+    md: a = 0.5, b = 2.0
+  - label: B
+    md: a = 2.0, b = 0.5
+    correct: true
+  - label: C
+    md: a = 1.0, b = 1.0
+  - label: D
+    md: a = 4.0, b = 0.5
+  solution: |
+    **Idea:** an ideal 1 : n transformer moves an impedance to the primary side as $Z/n^2$.
+
+    **Steps:**
+    1. Reactances at 5000 rad/s: $X_C = \dfrac{1}{5000 \times 10\times10^{-6}} = 20$ Ω; $X_L = 5000 \times 10^{-3} = 5$ Ω.
+    2. R seen at the middle: $\dfrac{2.5}{a^2}$.
+    3. Seen at the input: $Z_{in} = -j20 + \dfrac{j5 + 2.5/a^2}{b^2}$.
+    4. Resistive: $\dfrac{5}{b^2} = 20$, so $b^2 = \dfrac14$ and $b = 0.5$.
+    5. Equal to 2.5 Ω: $\dfrac{2.5/a^2}{0.25} = 2.5$, so $a^2 = 4$ and $a = 2$.
+
+    **Quick check by options:** only (B) and (D) have b = 0.5; (D) gives $\dfrac{2.5/16}{0.25} = 0.625$ Ω, not 2.5 Ω.

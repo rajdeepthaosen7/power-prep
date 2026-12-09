@@ -741,6 +741,32 @@
     - gate-2018-22
     - gate-2019-21
     - gate-2026-18
+  - code: crash-r5-m2
+    title: 'Round 5: Mock 2 (figure questions)'
+    description: All subjects mixed. Figure questions skipped earlier (Task #72), now written with the figure in words or as a scan.
+    questions:
+    - gate-2008-1
+    - gate-2024-12
+    - gate-2019-19
+    - gate-2021-16
+    - gate-2015-s2-30
+    - gate-2017-2-21
+    - gate-2018-19
+    - gate-2024-19
+    - gate-2012-9
+    - gate-2015-s2-27
+    - gate-2017-1-10
+    - gate-2017-2-15
+    - gate-2021-9
+    - gate-2023-28
+    - gate-2007-4
+    - gate-2012-21
+    - gate-2023-21
+    - gate-2024-34
+    - gate-2007-5
+    - gate-2010-14
+    - gate-2015-s1-26
+
 # Paper II (General Studies) crash course: round 50 (shown first on the Crash page, codes crash-gs-*). Marking +1 / -0.25.
 - round: 50
   name: Paper II

@@ -353,3 +353,220 @@
     **Trap:** $2N\times2N$ counts the slack and both equations at PV buses.
 
     **Also remember:** PV buses = P − 1.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2012-9
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2012
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The bus admittance matrix of a three-bus three-line system is
+    $Y = j\begin{bmatrix} -13 & 10 & 5 \\ 10 & -18 & 10 \\ 5 & 10 & -13 \end{bmatrix}$.
+    If each transmission line between the two buses is represented by an equivalent π-network, the magnitude of the shunt
+    susceptance of the line connecting bus 1 and 2 is
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '2'
+    correct: true
+  - label: C
+    md: '1'
+  - label: D
+    md: '0'
+  solution: |
+    **Idea:** the sum of a row of $Y_{bus}$ is the total shunt admittance at that bus (the series parts cancel). Each line puts
+    half its shunt susceptance (B/2) at each end.
+
+    **Steps:**
+    1. Row sums: bus 1: $-13 + 10 + 5 = 2$; bus 2: $10 - 18 + 10 = 2$; bus 3: $5 + 10 - 13 = 2$ (all j, capacitive).
+    2. So $\dfrac{B_{12}}2 + \dfrac{B_{13}}2 = 2$, $\dfrac{B_{12}}2 + \dfrac{B_{23}}2 = 2$, $\dfrac{B_{13}}2 + \dfrac{B_{23}}2 = 2$.
+    3. Symmetric solution: each $\dfrac B2 = 1$, so each line's shunt susceptance $B = 2$.
+
+    **Trap:** answering 1 gives only the half (one end) of the π-network; the line's shunt susceptance is the total, 2.
+
+    **Note:** answer solved by us (no official key in our copy).
+- key: gate-2015-s2-27
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2015
+    q: S2-Q27
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A 3-bus power system network consists of 3 transmission lines. The bus admittance matrix of the uncompensated system is
+    $\begin{bmatrix} -j6 & j3 & j4 \\ j3 & -j7 & j5 \\ j4 & j5 & -j8 \end{bmatrix}$ pu.
+    If the shunt capacitance of all transmission lines is 50% compensated, the imaginary part of the 3rd row 3rd column element
+    (in pu) of the bus admittance matrix after compensation is
+  options:
+  - label: A
+    md: −j7.0
+  - label: B
+    md: −j8.5
+    correct: true
+  - label: C
+    md: −j7.5
+  - label: D
+    md: −j9.0
+  solution: |
+    **Idea:** row sum = shunt admittance at the bus.
+
+    **Steps:**
+    1. Row 3: $-8 + 4 + 5 = +1$: the lines give $+j1$ of charging at bus 3.
+    2. 50% compensation removes half: $+j0.5$ is cancelled (by shunt reactors).
+    3. $Y_{33}$ new $= -j8 - j0.5 = -j8.5$.
+
+    **Trap:** adding 0.5 instead of taking it away gives −j7.5.
+- key: gate-2017-1-10
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2017_1
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 3-bus power system is shown in the figure below, where the diagonal elements of Y-bus matrix are: $Y_{11} = -j12$ pu,
+    $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reactances p, q and r shown in the figure are
+
+    (Figure in words: three lines, no shunt elements. Bus 1–Bus 2 has reactance jq, Bus 2–Bus 3 has jp, Bus 1–Bus 3 has jr.)
+  options:
+  - label: A
+    md: p = −0.2, q = −0.1, r = −0.5
+  - label: B
+    md: p = 0.2, q = 0.1, r = 0.5
+    correct: true
+  - label: C
+    md: p = −5, q = −10, r = −2
+  - label: D
+    md: p = 5, q = 10, r = 2
+  solution: |
+    **Idea:** with no shunts, $Y_{ii}$ is the sum of the admittances of the lines at bus i; a line of reactance jx has admittance $-j/x$.
+
+    **Steps:**
+    1. $\dfrac1q + \dfrac1r = 12$, $\dfrac1q + \dfrac1p = 15$, $\dfrac1r + \dfrac1p = 7$.
+    2. Add all three: $2\left(\dfrac1p + \dfrac1q + \dfrac1r\right) = 34$, so the sum is 17.
+    3. $\dfrac1p = 17 - 12 = 5$, $\dfrac1q = 17 - 7 = 10$, $\dfrac1r = 17 - 15 = 2$.
+    4. $p = 0.2$, $q = 0.1$, $r = 0.5$ pu.
+
+    **Trap:** (D) gives the admittances, not the reactances; (A) and (C) have the wrong sign.
+- key: gate-2017-2-15
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2017_2
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The figure shows the per-phase representation of a phase-shifting transformer connected between buses 1 and 2, where α is
+    a complex number with non-zero real and imaginary parts. (Figure in words: bus 1, a series impedance Z, then an ideal
+    transformer of ratio 1 : α, then bus 2.) For the given circuit, $Y_{bus}$ and $Z_{bus}$ are bus admittance matrix and bus
+    impedance matrix, respectively, each of size 2 × 2. Which one of the following statements is true?
+  options:
+  - label: A
+    md: Both $Y_{bus}$ and $Z_{bus}$ are symmetric
+  - label: B
+    md: $Y_{bus}$ is symmetric and $Z_{bus}$ is unsymmetric
+  - label: C
+    md: $Y_{bus}$ is unsymmetric and $Z_{bus}$ is symmetric
+  - label: D
+    md: Both $Y_{bus}$ and $Z_{bus}$ are unsymmetric
+    correct: true
+  solution: |
+    **Idea:** for an off-nominal transformer with complex ratio α, $Y_{12} = -\dfrac{y}{\alpha^*}$ but $Y_{21} = -\dfrac{y}{\alpha}$.
+
+    **Steps:**
+    1. α complex, so $\alpha \ne \alpha^*$: $Y_{12} \ne Y_{21}$; $Y_{bus}$ is **unsymmetric**.
+    2. $Z_{bus} = Y_{bus}^{-1}$; the inverse of an unsymmetric 2 × 2 matrix is unsymmetric too.
+
+    **Trap:** with a real ratio (ordinary tap changer) both matrices stay symmetric; it is the **phase shift** that breaks symmetry.
+- key: gate-2021-9
+  topic: ps9-nr
+  sources:
+  - code: GATE-2021
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a power system consisting of N number of buses. Buses in this power system are categorized into slack bus, PV
+    buses and PQ buses for load flow study. The number of PQ buses is $N_L$. The balanced Newton-Raphson method is used to
+    carry out load flow study in polar form. H, S, M, and R are sub-matrices of the Jacobian matrix J as shown below:
+    $\begin{bmatrix} \Delta P \\ \Delta Q \end{bmatrix} = J\begin{bmatrix} \Delta\delta \\ \Delta V \end{bmatrix}$, where
+    $J = \begin{bmatrix} H & S \\ M & R \end{bmatrix}$. The dimension of the sub-matrix M is
+  options:
+  - label: A
+    md: $N_L \times (N - 1)$
+    correct: true
+  - label: B
+    md: $(N - 1) \times (N - 1 - N_L)$
+  - label: C
+    md: $N_L \times (N - 1 + N_L)$
+  - label: D
+    md: $(N - 1) \times (N - 1 + N_L)$
+  solution: |
+    **Idea:** M links the ΔQ equations (rows) to the Δδ unknowns (columns).
+
+    **Steps:**
+    1. ΔQ equations: only at PQ buses (Q is not specified at PV buses): $N_L$ rows.
+    2. Δδ unknowns: every bus except the slack: $N - 1$ columns.
+    3. M is $N_L \times (N - 1)$.
+
+    **Also remember:** H is $(N-1)\times(N-1)$, S is $(N-1)\times N_L$, R is $N_L \times N_L$; the whole J is $(N - 1 + N_L)$ square.
+- key: gate-2023-28
+  topic: ps9-ybus
+  sources:
+  - code: GATE-2023
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The bus admittance matrix ($Y_{bus}$) of a 3-bus power system is
+    $\begin{bmatrix} -j15 & j10 & j5 \\ j10 & -j13.5 & j4 \\ j5 & j4 & -j8 \end{bmatrix}$.
+    Considering that there is no shunt inductor connected to any of the buses, which of the following **can** be true?
+
+    (GATE asked which statements can NOT be true, with more than one answer; here it is turned round into a single-answer question.)
+  options:
+  - label: A
+    md: Line charging capacitor of finite value is present in all three lines
+  - label: B
+    md: Line charging capacitor of finite value is present in line 2-3 only
+  - label: C
+    md: Line charging capacitor of finite value is present in line 2-3 only and shunt capacitor of finite value is present in bus 1 only
+  - label: D
+    md: Line charging capacitor of finite value is present in line 2-3 only and shunt capacitor of finite value is present in bus 3 only
+    correct: true
+  solution: |
+    **Idea:** row sum of $Y_{bus}$ = total shunt admittance at that bus. With no inductors, every shunt is capacitive (positive j).
+
+    **Steps:**
+    1. Bus 1: $-15 + 10 + 5 = 0$: nothing in shunt at bus 1, so lines 1-2 and 1-3 have no charging and bus 1 has no capacitor (rules out A and C).
+    2. Bus 2: $10 - 13.5 + 4 = +0.5$: this can only come from line 2-3's charging (half of it, $B_{23}/2 = 0.5$).
+    3. Bus 3: $5 + 4 - 8 = +1$: line 2-3 gives 0.5, so another **0.5 must be a shunt capacitor at bus 3** (rules out B).
+    4. Only (D) fits.
+
+    **GATE answer:** the statements that can NOT be true are A, B and C.

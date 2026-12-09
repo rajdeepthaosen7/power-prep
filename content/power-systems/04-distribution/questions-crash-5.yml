@@ -126,3 +126,44 @@
     **Trap:** Power transformers (always heavily loaded) are designed for max efficiency near full load.
 
     **Also remember:** max efficiency when copper loss = core loss.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2024-19
+  topic: ps4-systems
+  sources:
+  - code: GATE-2024
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The figure shows the single line diagram of a 4-bus power network. Branches $b_1$, $b_2$, $b_3$, and $b_4$ have impedances
+    4z, z, 2z, and 4z per-unit (pu), respectively, where $z = r + jx$, with $r > 0$ and $x > 0$. The current drawn from each
+    load bus (marked as arrows) is equal to I pu, where $I \ne 0$. If the network is to operate with minimum loss, the branch
+    that should be opened is
+
+    (Network in words: a ring of four buses. The source bus S is at the top. $b_1$ joins S to load bus L (left), $b_2$ joins S
+    to load bus R (right), $b_3$ joins L to load bus D (bottom) and $b_4$ joins R to D. Each of L, R and D draws I.)
+  options:
+  - label: A
+    md: $b_1$
+  - label: B
+    md: $b_2$
+  - label: C
+    md: $b_3$
+    correct: true
+  - label: D
+    md: $b_4$
+  solution: |
+    **Idea:** opening one branch makes the ring radial; loss $= \sum I_{branch}^2 r_{branch}$. Try each case (work in units of $I^2r$).
+
+    **Steps:**
+    1. Open $b_1$: path S–R–D–L. $b_2$ carries 3I (r ×1), $b_4$ carries 2I (×4), $b_3$ carries I (×2): $9 + 16 + 2 = 27$.
+    2. Open $b_2$: path S–L–D–R. $b_1$: 3I (×4) = 36; $b_3$: 2I (×2) = 8; $b_4$: I (×4) = 4. Total 48.
+    3. Open $b_3$: S–L via $b_1$ carries I (×4) = 4; S–R–D via $b_2$ carries 2I (×1) = 4, $b_4$ carries I (×4) = 4. Total **12**.
+    4. Open $b_4$: $b_1$ carries 2I (×4) = 16; $b_3$ carries I (×2) = 2; $b_2$ carries I (×1) = 1. Total 19.
+    5. Least loss when $b_3$ is opened.
+
+    **Trap:** opening the branch with the largest impedance is not the rule; what matters is how much current each remaining branch must carry.

@@ -71,6 +71,10 @@ Round 4 batch B done 9 Dec: 14 analog questions written, mock `crash-r4-m5`. Lef
   from the APSC 2023 scans (`tools/work/t72/apsc.py`; figures cropped as scans and described in words). Round 2 ones are
   added to `crash-r2-m4`, Round 3 ones to `crash-r3-m5`. All agree with the official key; APGCL Q19 is REVIEWED (its options
   B and C are also periodic; noted in the solution).
+Round 5 done 9 Dec (session ...kH7TcAprF7pmHmzDFLA41): 21 written, mock `crash-r5-m2` (`tools/work/t72/r5.py`). The list was made
+  from the DB like Round 4 (GATE 1-mark questions of the Round 5 chapters with no content: 22). Left out: GATE 2023 Q32 (the
+  crossing wires in the figure could not be traced with certainty). 2023 Q28 (an MSQ) is turned into 'which CAN be true'.
+  **Task #72 is complete** apart from GATE 2025 Q23 and 2023 Q32.
 Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.
 
 | 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |

@@ -1,5 +1,10 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 10:30 IST (session ...kH7TcAprF7pmHmzDFLA41): Task #72 Round 5 DONE, Task #72 complete
+- Round 5: 21 GATE 1-mark questions written (node-mesh, coupled circuits, two-port, distribution, load flow, ELD, HVDC),
+  mock `crash-r5-m2`. Left out: GATE 2023 Q32 (figure wiring unclear), and 2025 Q23 from Round 3 (data contradict).
+- Next: task 2 below (old-paper 1-mark questions 1992-2006 into the revision mocks, 31 Dec - 2 Jan).
+
 ## Update 9 Dec 2026, 09:45 IST (session ...kH7TcAprF7pmHmzDFLA41): the 9 APSC skipped questions DONE
 - Written from the APSC 2023 paper scans (this session has them; they are not in the repo): AEGCL Q18, Q51, Q67;
   APDCL Q5, Q13, Q15, Q20; APGCL Q12, Q19. Added to mocks `crash-r2-m4` and `crash-r3-m5`. Generator: `tools/work/t72/apsc.py`.

@@ -15192,6 +15192,244 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-graph';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The number of chords in the graph of the given circuit will be (Circuit in words: four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The...', 'The number of chords in the graph of the given circuit will be
+
+(Circuit in words: four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The six elements are: a voltage
+source from B to TL; an inductor from TL to TR along the top; a resistor from TL to M and another from M to TR (the two
+resistors sit below the inductor); a capacitor from M to B; a current source from B to TR.)
+', '**Idea:** chords (links) $= b - n + 1$, where b = branches and n = nodes.
+
+**Steps:**
+1. Branches: source, inductor, two resistors, capacitor, current source: $b = 6$.
+2. Nodes: TL, TR, M, B: $n = 4$.
+3. Chords $= 6 - 4 + 1 = 3$.
+
+**Trap:** counting tree branches ($n - 1 = 3$) happens to give the same number here, but the formulas are different; with b = 7 they would differ.
+
+**Also remember:** a tree has $n - 1$ branches; the rest of the branches are chords; number of chords = number of independent loops (meshes).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of chords in the graph of the given circuit will be (Circuit in words: four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The...'), stem_md = 'The number of chords in the graph of the given circuit will be
+
+(Circuit in words: four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The six elements are: a voltage
+source from B to TL; an inductor from TL to TR along the top; a resistor from TL to M and another from M to TR (the two
+resistors sit below the inductor); a capacitor from M to B; a current source from B to TR.)
+', solution_md = '**Idea:** chords (links) $= b - n + 1$, where b = branches and n = nodes.
+
+**Steps:**
+1. Branches: source, inductor, two resistors, capacitor, current source: $b = 6$.
+2. Nodes: TL, TR, M, B: $n = 4$.
+3. Chords $= 6 - 4 + 1 = 3$.
+
+**Trap:** counting tree branches ($n - 1 = 3$) happens to give the same number here, but the formulas are different; with b = 7 they would differ.
+
+**Also remember:** a tree has $n - 1$ branches; the rest of the branches are chords; number of chords = number of independent loops (meshes).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-graph';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The number of junctions in the circuit is (A junction is a point where three or more elements meet.)', 'The number of junctions in the circuit is
+
+![Circuit with resistors, inductors, capacitors and two cells](fig:q-gate2024-12)
+
+(A junction is a point where three or more elements meet.)
+', '**Idea:** a junction (principal node) is where **three or more** branches meet; a plain corner joining two elements does not count.
+
+**Steps (go round the drawing):**
+1. Top middle: two top resistors + the vertical capacitor: junction 1.
+2. Top right: right top resistor + upper right inductor + wire to the far-right capacitor: junction 2.
+3. Left middle: upper-left cell + horizontal capacitor + left inductor: junction 3.
+4. Centre (the dot): horizontal capacitor + upper resistor + lower resistor + wire to the right: junction 4.
+5. Right middle: that wire + upper inductor + lower inductor: junction 5.
+6. Bottom middle: lower cell + centre lower resistor + bottom resistor: junction 6.
+7. Bottom right: bottom resistor + lower inductor + far-right capacitor: junction 7.
+8. The top-left and bottom-left corners join only two elements each: not junctions.
+
+So there are **7** junctions.
+
+**Trap:** counting the two corners gives 9.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The number of junctions in the circuit is (A junction is a point where three or more elements meet.)'), stem_md = 'The number of junctions in the circuit is
+
+![Circuit with resistors, inductors, capacitors and two cells](fig:q-gate2024-12)
+
+(A junction is a point where three or more elements meet.)
+', solution_md = '**Idea:** a junction (principal node) is where **three or more** branches meet; a plain corner joining two elements does not count.
+
+**Steps (go round the drawing):**
+1. Top middle: two top resistors + the vertical capacitor: junction 1.
+2. Top right: right top resistor + upper right inductor + wire to the far-right capacitor: junction 2.
+3. Left middle: upper-left cell + horizontal capacitor + left inductor: junction 3.
+4. Centre (the dot): horizontal capacitor + upper resistor + lower resistor + wire to the right: junction 4.
+5. Right middle: that wire + upper inductor + lower inductor: junction 5.
+6. Bottom middle: lower cell + centre lower resistor + bottom resistor: junction 6.
+7. Bottom right: bottom resistor + lower inductor + far-right capacitor: junction 7.
+8. The top-left and bottom-left corners join only two elements each: not junctions.
+
+So there are **7** junctions.
+
+**Trap:** counting the two corners gives 9.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2024-12', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 431 402" width="431" height="402" class="scan"><image width="431" height="402" href="data:image/png;base64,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"/></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-nodal';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The current I flowing in the circuit shown below in amperes (round off to one decimal place) is (Circuit in words: a 20 V source (+ at top) feeds node X...', 'The current I flowing in the circuit shown below in amperes (round off to one decimal place) is ______
+
+(Circuit in words: a 20 V source (+ at top) feeds node X through a 2 Ω resistor; I is the current in this 2 Ω resistor,
+flowing towards X. A 2 A current source pushes current up from the bottom wire into X. From X a 3 Ω resistor goes to a
+dependent voltage source $5I$ (+ at top), whose other end is the bottom wire.)
+', '**Idea:** one node equation at X; express everything in I.
+
+**Steps:**
+1. Voltage of X: $V_X = 20 - 2I$.
+2. Current leaving X through 3 Ω to the dependent source: $\dfrac{V_X - 5I}{3}$.
+3. KCL at X (in = out): $I + 2 = \dfrac{V_X - 5I}{3}$, so $3I + 6 = V_X - 5I$, i.e. $V_X = 8I + 6$.
+4. $20 - 2I = 8I + 6$, so $10I = 14$ and $I = 1.4$ A.
+
+**Check:** $V_X = 17.2$ V; 3 Ω current $= (17.2 - 7)/3 = 3.4$ A $= 1.4 + 2$ ✓.
+
+**Trap:** forgetting the 2 A source gives $I = 2$ A.
+', 'READY', 'NAT', 1.4, 1.4, 2, 'UNVERIFIED', 'gate-2019-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current I flowing in the circuit shown below in amperes (round off to one decimal place) is (Circuit in words: a 20 V source (+ at top) feeds node X...'), stem_md = 'The current I flowing in the circuit shown below in amperes (round off to one decimal place) is ______
+
+(Circuit in words: a 20 V source (+ at top) feeds node X through a 2 Ω resistor; I is the current in this 2 Ω resistor,
+flowing towards X. A 2 A current source pushes current up from the bottom wire into X. From X a 3 Ω resistor goes to a
+dependent voltage source $5I$ (+ at top), whose other end is the bottom wire.)
+', solution_md = '**Idea:** one node equation at X; express everything in I.
+
+**Steps:**
+1. Voltage of X: $V_X = 20 - 2I$.
+2. Current leaving X through 3 Ω to the dependent source: $\dfrac{V_X - 5I}{3}$.
+3. KCL at X (in = out): $I + 2 = \dfrac{V_X - 5I}{3}$, so $3I + 6 = V_X - 5I$, i.e. $V_X = 8I + 6$.
+4. $20 - 2I = 8I + 6$, so $10I = 14$ and $I = 1.4$ A.
+
+**Check:** $V_X = 17.2$ V; 3 Ω current $= (17.2 - 7)/3 = 3.4$ A $= 1.4 + 2$ ✓.
+
+**Trap:** forgetting the 2 A source gives $I = 2$ A.
+', status = 'READY', answer_type = 'NAT', nat_min = 1.4, nat_max = 1.4, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-nodal');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-nodal';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the given circuit, for voltage $Vy$ to be zero, the value of β should be (Round off to 2 decimal places). (Circuit in words: a 6 V source (+ at top)...', 'In the given circuit, for voltage $V_y$ to be zero, the value of β should be ______ (Round off to 2 decimal places).
+
+(Circuit in words: a 6 V source (+ at top) feeds node $V_x$ through 1 Ω. A 4 Ω resistor goes from $V_x$ to ground and a
+2 Ω resistor from $V_x$ to node $V_y$. A 2 A current source pushes current from ground into $V_y$. From $V_y$ a 3 Ω
+resistor goes to a dependent voltage source $\beta V_x$ (+ at top) whose other end is ground.)
+', '**Idea:** put $V_y = 0$ first; then node $V_x$ is easy, and node $V_y$ gives β.
+
+**Steps:**
+1. Node $V_x$ with $V_y = 0$: $\dfrac{6 - V_x}{1} = \dfrac{V_x}{4} + \dfrac{V_x}{2}$.
+2. $6 = V_x(1 + 0.25 + 0.5) = 1.75V_x$, so $V_x = \dfrac{24}{7}$ V.
+3. Into node $V_y$: from the 2 Ω, $\dfrac{V_x}{2} = \dfrac{12}{7}$ A; from the source, 2 A. Total $\dfrac{26}{7}$ A.
+4. It must all leave through 3 Ω: $\dfrac{0 - \beta V_x}{3} = \dfrac{26}{7}$, so $\beta V_x = -\dfrac{78}{7}$.
+5. $\beta = -\dfrac{78}{7} \div \dfrac{24}{7} = -\dfrac{78}{24} = -3.25$.
+
+**Trap:** a sign slip in step 4 gives +3.25. The source must pull $V_y$''s 3 Ω end **below** zero to draw current out.
+', 'READY', 'NAT', -3.25, -3.25, 2, 'UNVERIFIED', 'gate-2021-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, for voltage $Vy$ to be zero, the value of β should be (Round off to 2 decimal places). (Circuit in words: a 6 V source (+ at top)...'), stem_md = 'In the given circuit, for voltage $V_y$ to be zero, the value of β should be ______ (Round off to 2 decimal places).
+
+(Circuit in words: a 6 V source (+ at top) feeds node $V_x$ through 1 Ω. A 4 Ω resistor goes from $V_x$ to ground and a
+2 Ω resistor from $V_x$ to node $V_y$. A 2 A current source pushes current from ground into $V_y$. From $V_y$ a 3 Ω
+resistor goes to a dependent voltage source $\beta V_x$ (+ at top) whose other end is ground.)
+', solution_md = '**Idea:** put $V_y = 0$ first; then node $V_x$ is easy, and node $V_y$ gives β.
+
+**Steps:**
+1. Node $V_x$ with $V_y = 0$: $\dfrac{6 - V_x}{1} = \dfrac{V_x}{4} + \dfrac{V_x}{2}$.
+2. $6 = V_x(1 + 0.25 + 0.5) = 1.75V_x$, so $V_x = \dfrac{24}{7}$ V.
+3. Into node $V_y$: from the 2 Ω, $\dfrac{V_x}{2} = \dfrac{12}{7}$ A; from the source, 2 A. Total $\dfrac{26}{7}$ A.
+4. It must all leave through 3 Ω: $\dfrac{0 - \beta V_x}{3} = \dfrac{26}{7}$, so $\beta V_x = -\dfrac{78}{7}$.
+5. $\beta = -\dfrac{78}{7} \div \dfrac{24}{7} = -\dfrac{78}{24} = -3.25$.
+
+**Trap:** a sign slip in step 4 gives +3.25. The source must pull $V_y$''s 3 Ω end **below** zero to draw current out.
+', status = 'READY', answer_type = 'NAT', nat_min = -3.25, nat_max = -3.25, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−3.25', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−2.17', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-nodal');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
@@ -17277,6 +17515,64 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec9-transformer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Find the transformer ratios a and b such that the impedance ($Z{in}$) is resistive and equals 2.5 Ω when the network is excited with a sine wave voltage of...', 'Find the transformer ratios a and b such that the impedance ($Z_{in}$) is resistive and equals 2.5 Ω when the network is
+excited with a sine wave voltage of angular frequency of 5000 rad/s.
+
+(Circuit in words: from the input, a capacitor C = 10 μF in series with the primary of an ideal transformer of ratio
+1 : b. Its secondary feeds an inductor L = 1 mH in series with the primary of a second ideal transformer of ratio 1 : a,
+whose secondary is loaded by R = 2.5 Ω.)
+', '**Idea:** an ideal 1 : n transformer moves an impedance to the primary side as $Z/n^2$.
+
+**Steps:**
+1. Reactances at 5000 rad/s: $X_C = \dfrac{1}{5000 \times 10\times10^{-6}} = 20$ Ω; $X_L = 5000 \times 10^{-3} = 5$ Ω.
+2. R seen at the middle: $\dfrac{2.5}{a^2}$.
+3. Seen at the input: $Z_{in} = -j20 + \dfrac{j5 + 2.5/a^2}{b^2}$.
+4. Resistive: $\dfrac{5}{b^2} = 20$, so $b^2 = \dfrac14$ and $b = 0.5$.
+5. Equal to 2.5 Ω: $\dfrac{2.5/a^2}{0.25} = 2.5$, so $a^2 = 4$ and $a = 2$.
+
+**Quick check by options:** only (B) and (D) have b = 0.5; (D) gives $\dfrac{2.5/16}{0.25} = 0.625$ Ω, not 2.5 Ω.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Find the transformer ratios a and b such that the impedance ($Z{in}$) is resistive and equals 2.5 Ω when the network is excited with a sine wave voltage of...'), stem_md = 'Find the transformer ratios a and b such that the impedance ($Z_{in}$) is resistive and equals 2.5 Ω when the network is
+excited with a sine wave voltage of angular frequency of 5000 rad/s.
+
+(Circuit in words: from the input, a capacitor C = 10 μF in series with the primary of an ideal transformer of ratio
+1 : b. Its secondary feeds an inductor L = 1 mH in series with the primary of a second ideal transformer of ratio 1 : a,
+whose secondary is loaded by R = 2.5 Ω.)
+', solution_md = '**Idea:** an ideal 1 : n transformer moves an impedance to the primary side as $Z/n^2$.
+
+**Steps:**
+1. Reactances at 5000 rad/s: $X_C = \dfrac{1}{5000 \times 10\times10^{-6}} = 20$ Ω; $X_L = 5000 \times 10^{-3} = 5$ Ω.
+2. R seen at the middle: $\dfrac{2.5}{a^2}$.
+3. Seen at the input: $Z_{in} = -j20 + \dfrac{j5 + 2.5/a^2}{b^2}$.
+4. Resistive: $\dfrac{5}{b^2} = 20$, so $b^2 = \dfrac14$ and $b = 0.5$.
+5. Equal to 2.5 Ω: $\dfrac{2.5/a^2}{0.25} = 2.5$, so $a^2 = 4$ and $a = 2$.
+
+**Quick check by options:** only (B) and (D) have b = 0.5; (D) gives $\dfrac{2.5/16}{0.25} = 0.625$ Ω, not 2.5 Ω.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a = 0.5, b = 2.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a = 2.0, b = 0.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a = 1.0, b = 1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a = 4.0, b = 0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-transformer');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec10-parameters';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-41';
   IF qid IS NULL THEN
@@ -17315,6 +17611,120 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '60 Ω, 15 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '60 Ω, 50 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 Ω, 55 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec10-parameters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the given 2-port network, the value of transfer impedance $z{21}$ in ohms is (Network in words: from terminal 1, a 4 Ω resistor goes to an internal node...', 'For the given 2-port network, the value of transfer impedance $z_{21}$ in ohms is ______
+
+(Network in words: from terminal 1, a 4 Ω resistor goes to an internal node N and a 2 Ω resistor goes from N to terminal 2.
+A 2 Ω resistor goes from N down to the common bottom wire (1′–2′). Another 2 Ω resistor connects terminal 1 directly to
+terminal 2, bridging the 4 Ω and 2 Ω.)
+', '**Idea:** $z_{21} = \dfrac{V_2}{I_1}$ with port 2 **open** ($I_2 = 0$).
+
+**Steps:**
+1. With port 2 open, the current $I_1$ goes from terminal 1 to N by two paths: the 4 Ω directly, or 2 Ω + 2 Ω through terminal 2 (also 4 Ω).
+2. Equal paths, so each carries $I_1/2$; all of $I_1$ then flows down the 2 Ω shunt: $V_N = 2I_1$.
+3. Terminal 2 is above N by the drop in its 2 Ω (current $I_1/2$ flowing from 2 to N): $V_2 = V_N + 2 \times \dfrac{I_1}{2} = 3I_1$.
+4. $z_{21} = 3$ Ω.
+
+**Trap:** taking $V_2 = V_N$ (ignoring the drop in the 2 Ω between 2 and N) gives 2 Ω.
+', 'READY', 'NAT', 3, 3, 2, 'UNVERIFIED', 'gate-2017-2-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the given 2-port network, the value of transfer impedance $z{21}$ in ohms is (Network in words: from terminal 1, a 4 Ω resistor goes to an internal node...'), stem_md = 'For the given 2-port network, the value of transfer impedance $z_{21}$ in ohms is ______
+
+(Network in words: from terminal 1, a 4 Ω resistor goes to an internal node N and a 2 Ω resistor goes from N to terminal 2.
+A 2 Ω resistor goes from N down to the common bottom wire (1′–2′). Another 2 Ω resistor connects terminal 1 directly to
+terminal 2, bridging the 4 Ω and 2 Ω.)
+', solution_md = '**Idea:** $z_{21} = \dfrac{V_2}{I_1}$ with port 2 **open** ($I_2 = 0$).
+
+**Steps:**
+1. With port 2 open, the current $I_1$ goes from terminal 1 to N by two paths: the 4 Ω directly, or 2 Ω + 2 Ω through terminal 2 (also 4 Ω).
+2. Equal paths, so each carries $I_1/2$; all of $I_1$ then flows down the 2 Ω shunt: $V_N = 2I_1$.
+3. Terminal 2 is above N by the drop in its 2 Ω (current $I_1/2$ flowing from 2 to N): $V_2 = V_N + 2 \times \dfrac{I_1}{2} = 3I_1$.
+4. $z_{21} = 3$ Ω.
+
+**Trap:** taking $V_2 = V_N$ (ignoring the drop in the 2 Ω between 2 and N) gives 2 Ω.
+', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec10-parameters';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the two-port network shown, the $h{11}$ parameter (where $h{11} = \dfrac{V1}{I1}$ when $V2 = 0$) in ohms is (up to 2 decimal places). (Network in words:...', 'In the two-port network shown, the $h_{11}$ parameter (where $h_{11} = \dfrac{V_1}{I_1}$ when $V_2 = 0$) in ohms is ______
+(up to 2 decimal places).
+
+(Network in words: from the + terminal of port 1, a 1 Ω resistor carries $I_1$ to node X. From X, a 1 Ω resistor goes down
+to the common bottom wire and another 1 Ω resistor goes to the + terminal of port 2. A current-controlled current source
+of value $2I_1$ is connected across this last 1 Ω, pushing current from X towards port 2.)
+', '**Idea:** short port 2 ($V_2 = 0$); then both the shunt 1 Ω and the X–port 2 branch go from X to ground.
+
+**Steps:**
+1. KCL at X: $I_1 = \dfrac{V_X}{1} + \dfrac{V_X}{1} + 2I_1$ (down the shunt, through the 1 Ω to the short, and the source).
+2. $2V_X = -I_1$, so $V_X = -0.5I_1$.
+3. $V_1 = 1 \times I_1 + V_X = 0.5I_1$.
+4. $h_{11} = 0.5$ Ω.
+
+**Trap:** leaving out the dependent source gives $1 + 0.5 = 1.5$ Ω.
+
+**Also remember:** a dependent source can make an input resistance smaller than the series resistor alone (even negative).
+', 'READY', 'NAT', 0.49, 0.51, 2, 'UNVERIFIED', 'gate-2018-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the two-port network shown, the $h{11}$ parameter (where $h{11} = \dfrac{V1}{I1}$ when $V2 = 0$) in ohms is (up to 2 decimal places). (Network in words:...'), stem_md = 'In the two-port network shown, the $h_{11}$ parameter (where $h_{11} = \dfrac{V_1}{I_1}$ when $V_2 = 0$) in ohms is ______
+(up to 2 decimal places).
+
+(Network in words: from the + terminal of port 1, a 1 Ω resistor carries $I_1$ to node X. From X, a 1 Ω resistor goes down
+to the common bottom wire and another 1 Ω resistor goes to the + terminal of port 2. A current-controlled current source
+of value $2I_1$ is connected across this last 1 Ω, pushing current from X towards port 2.)
+', solution_md = '**Idea:** short port 2 ($V_2 = 0$); then both the shunt 1 Ω and the X–port 2 branch go from X to ground.
+
+**Steps:**
+1. KCL at X: $I_1 = \dfrac{V_X}{1} + \dfrac{V_X}{1} + 2I_1$ (down the shunt, through the 1 Ω to the short, and the source).
+2. $2V_X = -I_1$, so $V_X = -0.5I_1$.
+3. $V_1 = 1 \times I_1 + V_X = 0.5I_1$.
+4. $h_{11} = 0.5$ Ω.
+
+**Trap:** leaving out the dependent source gives $1 + 0.5 = 1.5$ Ω.
+
+**Also remember:** a dependent source can make an input resistance smaller than the series resistor alone (even negative).
+', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.50', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');

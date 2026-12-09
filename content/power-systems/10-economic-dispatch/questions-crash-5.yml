@@ -65,3 +65,157 @@
     **Trap:** Swapping the answers.
 
     **Also remember:** the unit with the flatter incremental-cost curve takes more load.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-4
+  topic: ps10-eld
+  sources:
+  - code: GATE-2007
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The incremental cost curves in Rs/MWhr for two generators supplying a common load of 700 MW are shown in the figures. The
+    maximum and minimum generation limits are also indicated. The optimum generation schedule is:
+
+    (Curves in words: Generator A: a straight line from 450 Rs/MWh at 200 MW (its minimum) to 600 Rs/MWh at 450 MW (its
+    maximum). Generator B: a straight line from 650 Rs/MWh at 150 MW (minimum) to 800 Rs/MWh at 400 MW (maximum).)
+  options:
+  - label: A
+    md: 'Generator A: 400 MW, Generator B: 300 MW'
+  - label: B
+    md: 'Generator A: 350 MW, Generator B: 350 MW'
+  - label: C
+    md: 'Generator A: 450 MW, Generator B: 250 MW'
+    correct: true
+  - label: D
+    md: 'Generator A: 425 MW, Generator B: 275 MW'
+  solution: |
+    **Idea:** load the cheaper machine first; equal incremental cost only matters while both are inside their limits.
+
+    **Steps:**
+    1. Even at its **maximum** (450 MW), A's incremental cost is 600, which is below B's **minimum** cost of 650.
+    2. So A should run flat out: A = 450 MW.
+    3. B supplies the rest: $700 - 450 = 250$ MW (inside 150–400 ✓).
+
+    **Check:** B at 250 MW costs $650 + 0.6 \times 100 = 710$ Rs/MWh, still above A's 600, so no shift from A to B would help.
+
+    **Trap:** forcing equal incremental costs without limits gives A ≈ 542 MW, above its limit.
+- key: gate-2012-21
+  topic: ps10-eld
+  sources:
+  - code: GATE-2012
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The figure shows a two-generator system supplying a load of $P_D = 40$ MW, connected at bus 2 (G1 at bus 1 feeds bus 2
+    through a line; G2 is at bus 2). The fuel cost of generators $G_1$ and $G_2$ are:
+    $C_1(P_{G1}) = 10{,}000$ Rs/MWh and $C_2(P_{G2}) = 12{,}500$ Rs/MWh, and the loss in the line is
+    $P_{loss(pu)} = 0.5P^2_{G1(pu)}$, where the loss coefficient is specified in pu on a 100 MVA base. The most economic power
+    generation schedule in MW is
+  options:
+  - label: A
+    md: $P_{G1} = 20$, $P_{G2} = 22$
+    correct: true
+  - label: B
+    md: $P_{G1} = 22$, $P_{G2} = 20$
+  - label: C
+    md: $P_{G1} = 20$, $P_{G2} = 20$
+  - label: D
+    md: $P_{G1} = 0$, $P_{G2} = 40$
+  solution: |
+    **Idea:** with losses, equalise incremental cost × penalty factor: $L_1\lambda_1 = \lambda_2$, $L_1 = \dfrac{1}{1 - \partial P_{loss}/\partial P_{G1}}$.
+
+    **Steps:**
+    1. $\dfrac{\partial P_{loss}}{\partial P_{G1}} = P_{G1}$ (in pu). G2 is at the load bus, so its penalty factor is 1.
+    2. $\dfrac{10000}{1 - P_{G1}} = 12500$, so $1 - P_{G1} = 0.8$ and $P_{G1} = 0.2$ pu $= 20$ MW.
+    3. Loss $= 0.5 \times 0.2^2 = 0.02$ pu $= 2$ MW.
+    4. $P_{G2} = 40 + 2 - 20 = 22$ MW.
+
+    **Trap:** (C) forgets that G2 must also cover the 2 MW line loss.
+- key: gate-2023-21
+  topic: ps10-eld
+  sources:
+  - code: GATE-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The expressions of fuel cost of two thermal generating units as a function of the respective power generation $P_{G1}$ and
+    $P_{G2}$ are given as $F_1(P_{G1}) = 0.1aP_{G1}^2 + 40P_{G1} + 120$ Rs/hour ($0 \le P_{G1} \le 350$ MW) and
+    $F_2(P_{G2}) = 0.2P_{G2}^2 + 30P_{G2} + 100$ Rs/hour ($0 \le P_{G2} \le 300$ MW), where a is a constant. For a given value
+    of a, optimal dispatch requires the total load of 290 MW to be shared as $P_{G1} = 175$ MW and $P_{G2} = 115$ MW. With the
+    load remaining unchanged, the value of a is increased by 10% and optimal dispatch is carried out. The changes in $P_{G1}$
+    and the total cost of generation, F (= F1 + F2) in Rs/hour will be as follows
+  options:
+  - label: A
+    md: $P_{G1}$ will decrease and F will increase
+    correct: true
+  - label: B
+    md: Both $P_{G1}$ and F will increase
+  - label: C
+    md: $P_{G1}$ will increase and F will decrease
+  - label: D
+    md: Both $P_{G1}$ and F will decrease
+  solution: |
+    **Idea:** raising a makes unit 1's incremental cost rise faster, so it gets less load; and a cost curve that went up can never give a lower optimum.
+
+    **Steps:**
+    1. $\lambda_1 = 0.2aP_{G1} + 40$, $\lambda_2 = 0.4P_{G2} + 30$.
+    2. Before: $\lambda_2 = 0.4 \times 115 + 30 = 76$; so unit 1 also runs at 76.
+    3. With a larger a, at 175 MW unit 1's λ is above 76, so load shifts to unit 2: $P_{G1}$ **decreases**.
+    4. Every cost value of unit 1 has gone up (for the same output), so the new minimum total cost is **higher**: F increases.
+
+    **Trap:** thinking "less load on the dearer unit, so cost falls"; the shift only reduces the **increase**, it cannot undo it.
+- key: gate-2024-34
+  topic: ps10-eld
+  sources:
+  - code: GATE-2024
+    q: '34'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The incremental cost curves of two generators (Gen A and Gen B) in a plant supplying a common load are shown in the figure.
+    If the incremental cost of supplying the common load is Rs. 7400 per MWh, then the common load in MW is ______ (rounded
+    off to the nearest integer).
+
+    (Curves in words: Gen A: a straight line from 8000 Rs/MWh at 0 MW to 10000 Rs/MWh at 100 MW (and on to 11200 at 160 MW).
+    Gen B: a straight line from 6000 Rs/MWh at 0 MW to 10000 Rs/MWh at 100 MW (and on to 12400 at 160 MW).)
+  nat:
+    min: 35
+    max: 35
+  options:
+  - label: A
+    md: '35'
+    correct: true
+  - label: B
+    md: '70'
+  - label: C
+    md: '50'
+  - label: D
+    md: '17'
+  solution: |
+    **Idea:** at the common λ, each unit runs where its own curve equals λ; a unit whose lowest cost is above λ stays at 0.
+
+    **Steps:**
+    1. Gen A starts at 8000 > 7400, so Gen A produces **0 MW**.
+    2. Gen B: slope $= \dfrac{10000 - 6000}{100} = 40$ Rs/MWh per MW. $6000 + 40P_B = 7400$, so $P_B = 35$ MW.
+    3. Load $= 0 + 35 = 35$ MW.
+
+    **Trap:** extending Gen A's line below zero output gives a negative value; a unit cannot go below 0 MW.
