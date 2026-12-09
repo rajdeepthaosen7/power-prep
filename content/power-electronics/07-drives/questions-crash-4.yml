@@ -93,3 +93,183 @@
     **Trap:** Dynamic braking disconnects the supply and dissipates energy in a resistor.
 
     **Also remember:** regenerative braking returns energy to the supply (needs back emf > supply voltage).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-19
+  topic: pe7-dynamics
+  sources:
+  - code: GATE-2007
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The electromagnetic torque $T_e$ of a drive, and its connected load torque $T_L$ are as shown below. Out of the operating
+    points A, B, C and D, the stable ones are
+
+    ![Four torque-speed sketches](fig:q-gate2007-19)
+
+    (In words, torque on the vertical axis and speed on the horizontal axis:
+    A: $T_e$ falls with speed, $T_L$ rises with speed.
+    B: both rise; at B the $T_e$ curve is steeper than the $T_L$ curve.
+    C: both rise; at C the $T_L$ line is steeper than the $T_e$ curve, which is bending over.
+    D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
+  options:
+  - label: A
+    md: A, C, D
+    correct: true
+  - label: B
+    md: B, C
+  - label: C
+    md: A, D
+  - label: D
+    md: B, C, D
+  solution: |
+    **Idea:** An operating point (where motor torque $T_M$ = load torque $T_L$) is stable if, when the speed rises a little, the load torque becomes larger than the motor torque (the drive slows back), and when the speed falls a little, the motor torque becomes larger (it speeds back up). In symbols: $\dfrac{dT_L}{d\omega} > \dfrac{dT_M}{d\omega}$ at the point.
+
+    **Steps:**
+    1. A: $T_L$ rises, $T_e$ falls → $dT_L/d\omega > dT_e/d\omega$ → **stable**.
+    2. B: $T_e$ rises faster than $T_L$ → a small speed rise gives extra accelerating torque → unstable.
+    3. C: $T_L$ rises faster than $T_e$ → **stable**.
+    4. D: $T_e$ falls faster than $T_L$ → $dT_L/d\omega > dT_e/d\omega$ (a less negative number is larger) → **stable**.
+    5. Stable: A, C, D → option **A**.
+
+    **Trap:** Thinking "both curves rising" or "both falling" is always unstable: only the **difference of slopes** at the crossing matters.
+
+    **Also remember:** an induction motor runs stably only on the part of its curve between maximum torque and synchronous speed, where its torque falls as speed rises.
+- key: gate-2009-15
+  topic: pe7-dynamics
+  sources:
+  - code: GATE-2009
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a mechanical load. The torque-speed
+    characteristics of the motor (solid curve) and of the load (dotted curve) are shown. Of the two equilibrium points A and
+    B, which of the following options correctly describes the stability of A and B?
+
+    ![Motor (solid) and load (dotted) curves](fig:q-gate2009-15)
+
+    (In words: the solid motor curve rises from standstill to its peak and falls to zero at $N/N_{sync} = 1$. The dotted load
+    curve crosses it at A, on the rising part of the motor curve, going upwards more steeply; it peaks above the motor curve
+    and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.)
+  options:
+  - label: A
+    md: A is stable, B is unstable
+    correct: true
+  - label: B
+    md: A is unstable, B is stable
+  - label: C
+    md: Both are stable
+  - label: D
+    md: Both are unstable
+  solution: |
+    **Idea:** An operating point (where motor torque $T_M$ = load torque $T_L$) is stable if, when the speed rises a little, the load torque becomes larger than the motor torque (the drive slows back), and when the speed falls a little, the motor torque becomes larger (it speeds back up). In symbols: $\dfrac{dT_L}{d\omega} > \dfrac{dT_M}{d\omega}$ at the point.
+
+    **Steps:**
+    1. Point A: just below A the dotted load curve is under the motor curve (motor wins → speeds up to A); just above A the load is above the motor (slows back to A). **Stable.**
+    2. Point B: just below B the load is above the motor (the drive slows down, away from B); just above B the load drops below the motor (it speeds up, away from B). **Unstable.**
+    3. Option **A**.
+
+    **Trap:** Using the usual rule "the rising part of an induction motor curve is unstable". That rule assumes a load that does not change much with speed; here the load torque rises even faster than the motor torque at A.
+
+    **Also remember:** always compare slopes of **both** curves at the crossing.
+- key: gate-2014-s3-25
+  topic: pe7-dynamics
+  sources:
+  - code: GATE-2014
+    q: S3-Q25
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The torque-speed characteristics of motor ($T_M$) and load ($T_L$) for two cases are shown in the figures (a) and (b).
+    The load torque is equal to motor torque at points P, Q, R and S.
+
+    ![Cases (a) and (b)](fig:q-gate2014-s3-25)
+
+    (In words, speed on the vertical axis and torque on the horizontal axis.
+    (a) $T_L$ is constant (a vertical line). $T_M$ is an induction-motor curve: zero torque at the top (synchronous speed),
+    torque rising as speed falls to a maximum, then falling. P is the crossing on the upper part (near synchronous speed), Q the
+    crossing on the lower part.
+    (b) $T_M$ is a straight line through the origin. $T_L$ is a curve that crosses it at R (lower speed) and S (higher speed);
+    between R and S the $T_L$ curve lies at smaller torque than the $T_M$ line, and outside R and S it lies at larger torque.)
+
+    The stable operating points are
+  options:
+  - label: A
+    md: P and R
+  - label: B
+    md: P and S
+    correct: true
+  - label: C
+    md: Q and R
+  - label: D
+    md: Q and S
+  solution: |
+    **Idea:** An operating point (where motor torque $T_M$ = load torque $T_L$) is stable if, when the speed rises a little, the load torque becomes larger than the motor torque (the drive slows back), and when the speed falls a little, the motor torque becomes larger (it speeds back up). In symbols: $\dfrac{dT_L}{d\omega} > \dfrac{dT_M}{d\omega}$ at the point.
+
+    **Steps:**
+    1. P: a speed rise moves towards synchronous speed, where $T_M$ falls below the constant $T_L$ → it slows back. **Stable.**
+    2. Q: a speed rise moves towards the peak, where $T_M$ grows above $T_L$ → it speeds up further. Unstable.
+    3. R: just below R, $T_L > T_M$ → slows further; just above R, $T_M > T_L$ → speeds away. Unstable.
+    4. S: just below S, $T_M > T_L$ → speeds up to S; just above S, $T_L > T_M$ → slows back to S. **Stable.**
+    5. Option **B**: P and S.
+
+    **Trap:** Here the axes are swapped (speed vertical). Read "a little faster" as "a little higher on the graph" and compare torques horizontally.
+
+    **Also remember:** P is on the normal running part of the induction motor curve (low slip); Q is on the starting part.
+- key: gate-2025-26
+  topic: pe7-dynamics
+  sources:
+  - code: GATE-2025
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The operating region of the developed torque ($T_{em}$) and speed ($\omega$) of an induction motor drive is given by the
+    shaded region OQRE in the figure. The load torque ($T_L$) characteristic is also shown. The motor drive moves from the
+    initial operating point O to the final operating point S. Which one of the following trajectories will take the shortest
+    time?
+
+    ![Operating region OQRE and load curve](fig:q-gate2025-26)
+
+    (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
+    R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
+    The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
+  options:
+  - label: A
+    md: O – Q – R – S
+    correct: true
+  - label: B
+    md: O – P – S
+  - label: C
+    md: O – E – S
+  - label: D
+    md: O – F – S
+  solution: |
+    **Idea:** Acceleration $= \dfrac{T_{em} - T_L}{J}$. To reach the final speed fastest, keep the motor torque as high as the drive allows all the way.
+
+    **Steps:**
+    1. O – Q: raise the torque at once to the maximum $Q$ (allowed at zero speed).
+    2. Q – R: accelerate at maximum torque until the final speed; this gives the largest $T_{em} - T_L$ at every speed.
+    3. R – S: at the final speed, drop the torque to the load value S.
+    4. Any other path (P, or along the load curve F – S) uses less torque somewhere → less acceleration → more time. Option **A**.
+
+    **Trap:** O – F – S follows the load curve: $T_{em} = T_L$ means **zero** acceleration, so the drive would never get there.
+
+    **Also remember:** the area between the motor and load curves is the "accelerating torque"; time $t = J\int \dfrac{d\omega}{T_{em} - T_L}$.

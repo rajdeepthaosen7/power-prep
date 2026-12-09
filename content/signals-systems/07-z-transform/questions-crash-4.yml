@@ -217,3 +217,114 @@
     **Trap:** $e^{t^2}$ grows fast, but only over a finite window.
 
     **Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2012-8
+  topic: sg7-roc
+  sources:
+  - code: GATE-2012
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If $x[n] = (1/3)^{|n|} - (1/2)^n u[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be
+  options:
+  - label: A
+    md: $\dfrac13 < |z| < 3$
+  - label: B
+    md: $\dfrac13 < |z| < \dfrac12$
+  - label: C
+    md: $\dfrac12 < |z| < 3$
+    correct: true
+  - label: D
+    md: $\dfrac13 < |z|$
+  solution: |
+    **Idea:** The ROC of a sum is the **overlap** of the separate ROCs.
+
+    **Steps:**
+    1. $(1/3)^{|n|}$ = right-sided part $(1/3)^n u[n]$ (ROC $|z| > 1/3$) + left-sided part $3^{n}u[-n-1]$ (ROC $|z| < 3$) → $\dfrac13 < |z| < 3$.
+    2. $(1/2)^n u[n]$ → $|z| > \dfrac12$.
+    3. Overlap: $\dfrac12 < |z| < 3$: option **C**.
+
+    **Trap:** Option A forgets the second term; the larger right-sided pole (1/2) sets the inner edge.
+
+    **Also remember:** right-sided → outside the outermost pole; left-sided → inside the innermost pole; two-sided → a ring.
+- key: gate-2020-4
+  topic: sg7-roc
+  sources:
+  - code: GATE-2020
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The
+    z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with region of convergence being
+  options:
+  - label: A
+    md: $|z| < 2$
+  - label: B
+    md: $|z| > 2$
+  - label: C
+    md: $|z| < 1/2$
+  - label: D
+    md: $|z| > 1/2$
+    correct: true
+  solution: |
+    **Idea:** A delay multiplies by $z^{-k}$. For $k > 0$ this adds a pole only at $z = 0$, which does not change an ROC of the form $|z| > a$.
+
+    **Steps:**
+    1. $x[n] = (1/2)^n u[n]$ → right-sided, pole at $z = 1/2$ → ROC $|z| > 1/2$.
+    2. $x[n-k]$ is still right-sided (it starts at $n = k > 0$), so the ROC stays $|z| > 1/2$: option **D**.
+
+    **Trap:** Option B uses $2 = 1/(1/2)$; the pole is at $z = 1/2$, not 2.
+
+    **Also remember:** a **left** shift ($k < 0$) can remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.
+- key: gate-2017-2-4
+  topic: sg7-transform
+  sources:
+  - code: GATE-2017_2
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The pole-zero plots of three discrete-time systems P, Q and R on the z-plane are shown below.
+
+    ![Pole-zero plots of P, Q, R](fig:q-gate2017-2-04)
+
+    (In words: P has two poles at $z = 0$ and a zero at $z = -1$. Q has poles at $z = \pm j0.5$ and zeros at $z = +1$ and
+    $z = -1$. R has poles at $z = \pm j$ on the unit circle and a zero at $z = +1$.)
+
+    Which one of the following is TRUE about the frequency selectivity of these systems?
+  options:
+  - label: A
+    md: All three are high-pass filters.
+  - label: B
+    md: All three are band-pass filters.
+  - label: C
+    md: All three are low-pass filters.
+  - label: D
+    md: P is a low-pass filter, Q is a band-pass filter and R is a high-pass filter.
+    correct: true
+  solution: |
+    **Idea:** On the unit circle, $z = 1$ is $\omega = 0$ (DC), $z = -1$ is $\omega = \pi$ (highest frequency), $z = \pm j$ is $\omega = \pi/2$. A zero there kills that frequency; a pole near there boosts it.
+
+    **Steps:**
+    1. P: zero at $z = -1$ kills the highest frequency; poles at the centre do not favour any frequency → **low-pass**.
+    2. Q: zeros at $z = \pm1$ kill both DC and the highest frequency; poles near $\pm j$ boost the middle → **band-pass**.
+    3. R: zero at $z = 1$ kills DC → passes high frequencies → **high-pass** (as the answer choices intend).
+    4. Option **D**.
+
+    **Trap:** Reading a zero at $z = -1$ as "kills DC"; $z = -1$ is $\omega = \pi$.
+
+    **Also remember:** in the s-plane the frequency axis is the $j\omega$ axis; in the z-plane it is the unit circle.

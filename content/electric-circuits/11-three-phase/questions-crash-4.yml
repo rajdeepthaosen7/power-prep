@@ -157,3 +157,128 @@
     **Trap:** Thinking upf makes every voltage in phase with the current.
 
     **Also remember:** that is why each wattmeter in the two-wattmeter method sees $\cos(30^\circ \pm \phi)$.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2022-21
+  topic: ec11-unbalanced
+  sources:
+  - code: GATE-2022
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown below, a three-phase star-connected unbalanced load is connected to a balanced three-phase supply of
+    $100\sqrt3$ V with phase sequence ABC. The star connected load has $Z_A = 10\ \Omega$ and $Z_B = 20\angle 60°\ \Omega$. The
+    value of $Z_C$ in Ω, for which the voltage difference across the nodes $n$ and $n'$ is zero, is
+
+    ![Star source and star load, no neutral wire](fig:q-gate2022-21)
+
+    (In words: a star-connected source with neutral $n$ feeds a star-connected load with neutral $n'$; the two neutrals are not
+    joined.)
+  options:
+  - label: A
+    md: $20\angle{-30°}$
+  - label: B
+    md: $20\angle 30°$
+  - label: C
+    md: $20\angle{-60°}$
+    correct: true
+  - label: D
+    md: $20\angle 60°$
+  solution: |
+    **Idea:** With no neutral wire, $V_{n'n} = \dfrac{E_AY_A + E_BY_B + E_CY_C}{Y_A + Y_B + Y_C}$. It is zero when the top is zero.
+
+    **Steps:**
+    1. Take $E_A = E\angle 0°$, $E_B = E\angle{-120°}$, $E_C = E\angle 120°$.
+    2. $Y_A = 0.1\angle 0°$; $Y_B = 0.05\angle{-60°}$.
+    3. $E_BY_B$: angle $-120° - 60° = -180°$ → $0.05E\angle 180° = -0.05E$.
+    4. $E_AY_A + E_BY_B = 0.1E - 0.05E = 0.05E$.
+    5. Need $E_CY_C = -0.05E = 0.05E\angle 180°$ → $Y_C\angle 120° = 0.05\angle 180°$ → $Y_C = 0.05\angle 60°$.
+    6. $Z_C = \dfrac{1}{0.05\angle 60°} = 20\angle{-60°}$ Ω: option **C**.
+
+    **Trap:** Guessing $Z_C = Z_B$ (option D): equal $Z_B$, $Z_C$ with a different $Z_A$ always shifts the neutral.
+
+    **Also remember:** the neutral shift is zero for a balanced load, or for special unbalanced loads like this one where the three phasor currents still add to zero.
+- key: gate-2022-34
+  topic: ec11-balanced
+  sources:
+  - code: GATE-2022
+    q: '34'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two balanced three-phase loads, as shown in the figure, are connected to a $100\sqrt3$ V, three-phase, 50 Hz main supply.
+    Given $Z_1 = (18 + j24)\ \Omega$ and $Z_2 = (6 + j8)\ \Omega$. The ammeter reading, in amperes, is _______ (round off to
+    nearest integer)
+
+    ![Delta load Z1 and star load Z2 on lines R, Y, B](fig:q-gate2022-34)
+
+    (In words: three $Z_1$ are connected in delta across the lines R, Y, B; three $Z_2$ are connected in star to the same
+    lines. The ammeter is in line R.)
+  nat:
+    min: 20
+    max: 20
+  options:
+  - label: A
+    md: '10'
+  - label: B
+    md: '20'
+    correct: true
+  - label: C
+    md: '30'
+  - label: D
+    md: '40'
+  solution: |
+    **Idea:** Turn the delta into an equivalent star ($Z_Y = Z_\Delta/3$), put the two stars in parallel per phase, and use the phase voltage.
+
+    **Steps:**
+    1. Delta to star: $\dfrac{18 + j24}{3} = 6 + j8$ Ω.
+    2. Two equal stars in parallel: $\dfrac{6 + j8}{2} = 3 + j4$ Ω, magnitude $\sqrt{9 + 16} = 5$ Ω.
+    3. Phase voltage: $\dfrac{100\sqrt3}{\sqrt3} = 100$ V.
+    4. Line current $= \dfrac{100}{5} = $ **20 A**.
+
+    **Trap:** Using the line voltage $100\sqrt3$ V with a star impedance (gives 34.6 A).
+
+    **Also remember:** $Z_Y = Z_\Delta / 3$ for a balanced load; all loads here have the same angle ($53.13°$, the 3-4-5 triangle), so magnitudes simply combine.
+- key: gate-2012-11
+  topic: ec11-balanced
+  sources:
+  - code: GATE-2012
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A two-phase load draws the following phase currents: $i_1(t) = I_m\sin(\omega t - \phi_1)$,
+    $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ is equal to
+  options:
+  - label: A
+    md: $-\phi_2$
+  - label: B
+    md: $\phi_2$
+    correct: true
+  - label: C
+    md: $(\pi/2 - \phi_2)$
+  - label: D
+    md: $(\pi/2 + \phi_2)$
+  solution: |
+    **Idea:** A balanced **two-phase** system has two equal currents **90° apart**.
+
+    **Steps:**
+    1. Write both as sines: $i_2 = I_m\cos(\omega t - \phi_2) = I_m\sin(\omega t - \phi_2 + 90°)$.
+    2. Phase difference $i_2 - i_1$: $(-\phi_2 + 90°) - (-\phi_1) = 90° + \phi_1 - \phi_2$.
+    3. For exactly $90°$: $\phi_1 = \phi_2$. Option **B**.
+
+    **Trap:** Thinking "balanced" means 120° apart; that is for three-phase.
+
+    **Also remember:** $\cos\theta = \sin(\theta + 90°)$: a cosine leads the sine of the same angle by $90°$.

@@ -9028,6 +9028,62 @@ shown. Its transfer function is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-pid');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The transfer function $C(s)$ of a compensator is given below. $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1...', 'The transfer function $C(s)$ of a compensator is given below.
+
+$$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1 + \dfrac{s}{10}\right)}$$
+
+The frequency range in which the phase (lead) introduced by the compensator reaches the maximum is
+', '**Idea:** Corner frequencies in order: zero 0.1, pole 1, pole 10, zero 100. A zero **before** a pole gives lead; a pole before a zero gives lag.
+
+**Steps:**
+1. 0.1 (zero) then 1 (pole): a **lead** section, maximum lead at $\sqrt{0.1 \times 1} \approx 0.32$ rad/s.
+2. 10 (pole) then 100 (zero): a **lag** section, maximum lag near $\sqrt{1000} \approx 32$ rad/s.
+3. So the phase lead peaks between 0.1 and 1: option **A**.
+
+**Trap:** Looking only at the overall shape "lag-lead" and picking the high-frequency band.
+
+**Also remember:** maximum phase of a lead network occurs at the geometric mean of its zero and pole: $\omega_m = \sqrt{\omega_z\omega_p}$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $C(s)$ of a compensator is given below. $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1...'), stem_md = 'The transfer function $C(s)$ of a compensator is given below.
+
+$$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1 + \dfrac{s}{10}\right)}$$
+
+The frequency range in which the phase (lead) introduced by the compensator reaches the maximum is
+', solution_md = '**Idea:** Corner frequencies in order: zero 0.1, pole 1, pole 10, zero 100. A zero **before** a pole gives lead; a pole before a zero gives lag.
+
+**Steps:**
+1. 0.1 (zero) then 1 (pole): a **lead** section, maximum lead at $\sqrt{0.1 \times 1} \approx 0.32$ rad/s.
+2. 10 (pole) then 100 (zero): a **lag** section, maximum lag near $\sqrt{1000} \approx 32$ rad/s.
+3. So the phase lead peaks between 0.1 and 1: option **A**.
+
+**Trap:** Looking only at the overall shape "lag-lead" and picking the high-frequency band.
+
+**Also remember:** maximum phase of a lead network occurs at the geometric mean of its zero and pole: $\omega_m = \sqrt{\omega_z\omega_p}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.1 < \omega < 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1 < \omega < 10$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10 < \omega < 100$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\omega > 100$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-solution';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-18';
   IF qid IS NULL THEN

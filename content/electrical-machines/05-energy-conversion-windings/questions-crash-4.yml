@@ -98,3 +98,84 @@
     **Also remember:** $f = \dfrac{PN}{120}$ for any synchronous machine.
 
     **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2008-11
+  topic: em5-windings
+  sources:
+  - code: GATE-2008
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Distributed winding and short chording employed in AC machines will result in
+  options:
+  - label: A
+    md: increase in emf and reduction in harmonics
+  - label: B
+    md: reduction in emf and increase in harmonics
+  - label: C
+    md: increase in both emf and harmonics
+  - label: D
+    md: reduction in both emf and harmonics
+    correct: true
+  solution: |
+    **Idea:** Distribution factor $k_d$ and pitch factor $k_p$ are both **less than 1** for the fundamental, and **much smaller** for the harmonics.
+
+    **Steps:**
+    1. Emf $E = 4.44 f \phi N k_d k_p$: with $k_d, k_p < 1$ the emf falls a little.
+    2. For the $n$-th harmonic, $k_{pn} = \cos(n\alpha/2)$ and $k_{dn}$ are much smaller, so the harmonics fall a lot.
+    3. Both reduce: option **D**.
+
+    **Trap:** Thinking a "better" winding gives more emf. It gives a better **waveform**, at the cost of a slightly lower emf.
+
+    **Also remember:** a coil short-pitched by $1/5$ of a pole pitch ($\alpha = 36°$) removes the 5th harmonic; $k_p = \cos(\alpha/2)$.
+- key: gate-2023-22
+  topic: em5-windings
+  sources:
+  - code: GATE-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The four stator conductors (A, A′, B and B′) of a rotating machine are carrying DC currents of the same value, the
+    directions of which are shown in the figure (i). The rotor coils a-a′ and b-b′ are formed by connecting the back ends of
+    conductors ‘a’ and ‘a′’ and ‘b’ and ‘b′’, respectively, as shown in figure (ii). The e.m.f. induced in coil a-a′ and coil
+    b-b′ are denoted by $E_{a\text{-}a'}$ and $E_{b\text{-}b'}$, respectively. If the rotor is rotated at uniform angular speed
+    $\omega$ rad/s in the clockwise direction then which of the following correctly describes the $E_{a\text{-}a'}$ and
+    $E_{b\text{-}b'}$?
+
+    ![Stator conductors and rotor coils](fig:q-gate2023-22)
+
+    (In words: stator conductor A at the top and B at the bottom both carry current **into** the page; A′ on the right and B′
+    on the left both carry current **out of** the page. Rotor coil a-a′ has its sides at the top and bottom (180° apart);
+    coil b-b′ has its sides at the right and left.)
+  options:
+  - label: A
+    md: $E_{a\text{-}a'}$ and $E_{b\text{-}b'}$ have finite magnitudes and are in the same phase
+  - label: B
+    md: $E_{a\text{-}a'}$ and $E_{b\text{-}b'}$ have finite magnitudes with $E_{b\text{-}b'}$ leading $E_{a\text{-}a'}$
+  - label: C
+    md: $E_{a\text{-}a'}$ and $E_{b\text{-}b'}$ have finite magnitudes with $E_{a\text{-}a'}$ leading $E_{b\text{-}b'}$
+  - label: D
+    md: $E_{a\text{-}a'} = E_{b\text{-}b'} = 0$
+    correct: true
+  solution: |
+    **Idea:** Count the poles of the stator field. Currents go in-out-in-out around the circle (top in, right out, bottom in, left out): that is **four** current zones, so a **4-pole** field. One pole pitch is 90°.
+
+    **Steps:**
+    1. Rotor coil a-a′ spans 180° = **two** pole pitches.
+    2. Its two sides always sit under poles of the **same** polarity (for example both under N), so their emfs are equal and in the same direction along the conductors.
+    3. Joined at the back ends as a coil, the two emfs oppose round the loop and cancel: $E_{a\text{-}a'} = 0$.
+    4. The same holds for b-b′. Option **D**.
+
+    **Trap:** Seeing two "coils" of the stator (A-A′, B-B′) and assuming a 2-pole field; the current pattern decides the poles.
+
+    **Also remember:** a full-pitch coil spans one pole pitch ($180°$ electrical); a coil spanning $360°$ electrical links no net flux change and gets zero emf.

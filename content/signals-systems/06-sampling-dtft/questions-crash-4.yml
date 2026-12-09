@@ -189,3 +189,44 @@
     **Trap:** The phase is linear; the magnitude is the cosine.
 
     **Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-10
+  topic: sg6-sampling
+  sources:
+  - code: GATE-2007
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The frequency spectrum of a signal is shown in the figure. If this signal is ideally sampled at intervals of 1 ms, then
+    the frequency spectrum of the sampled signal will be
+
+    ![Original spectrum and four options](fig:q-gate2007-10)
+
+    (In words: the original spectrum $|U(j\omega)|$ is a triangle centred at zero that reaches zero at 1 kHz.)
+  options:
+  - label: A
+    md: Separate triangles, repeated, touching each other at their base corners
+  - label: B
+    md: A flat (constant) line at all frequencies
+    correct: true
+  - label: C
+    md: The same single triangle only
+  - label: D
+    md: Small triangles overlapping into a zigzag with a dip between every two peaks
+  solution: |
+    **Idea:** Ideal sampling repeats the spectrum every $f_s = 1/T_s$. Here $f_s = 1/1\text{ ms} = 1$ kHz, but the triangle is 2 kHz wide (from −1 to +1 kHz). So the copies **overlap** (aliasing).
+
+    **Steps:**
+    1. Copies are centred at 0, ±1 kHz, ±2 kHz, ...; each spreads ±1 kHz.
+    2. At any frequency exactly two copies overlap: one on its falling side, the next on its rising side.
+    3. A falling straight edge plus a rising straight edge of the same slope add up to a **constant**.
+    4. The sum is flat at every frequency: option **B**.
+
+    **Trap:** A assumes no aliasing; that needs $f_s \ge 2 f_m = 2$ kHz.
+
+    **Also remember:** Nyquist rate $= 2f_{max}$; sampling slower causes aliasing, and the overlapped parts cannot be separated by any filter.

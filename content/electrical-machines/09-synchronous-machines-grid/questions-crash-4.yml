@@ -318,3 +318,116 @@
     **Trap:** Stator losses hardly depend on rotor swings.
 
     **Also remember:** hunting = rotor oscillation about the new load angle after a sudden load change.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2011-6
+  topic: em9-v-curves
+  sources:
+  - code: GATE-2011
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A three-phase, salient pole synchronous motor is connected to an infinite bus. It is operated at no load at normal
+    excitation. The field excitation of the motor is first reduced to zero and then increased in the reverse direction
+    gradually. Then the armature current
+  options:
+  - label: A
+    md: increases continuously
+  - label: B
+    md: first increases and then decreases steeply
+    correct: true
+  - label: C
+    md: first decreases and then increases steeply
+  - label: D
+    md: remains constant
+  solution: |
+    **Idea:** At normal excitation ($E \approx V$) and no load, the armature current is almost zero. A **salient-pole** motor keeps running even at zero field because of its reluctance torque, but with a strong reversed field it slips one pole.
+
+    **Steps:**
+    1. Field reduced: $E$ falls below $V$ → lagging (magnetising) current $\approx \dfrac{V - E}{X_d}$ → **increases**.
+    2. Field zero: $I \approx V/X_d$; the rotor stays locked by reluctance torque.
+    3. Field reversed and growing: $E$ now adds to $V$ → current keeps rising, until the reversed field is too strong for the reluctance torque to hold the rotor.
+    4. The rotor then **slips by one pole** (180° electrical). Now the reversed field current makes an emf in phase with $V$ again, so the current **falls steeply**.
+    5. Option **B**. (Our key; it is not official.)
+
+    **Trap:** A, "increases continuously", ignores the pole slip.
+
+    **Also remember:** a salient-pole motor at no load runs as a reluctance motor with zero field; a cylindrical-rotor motor cannot.
+- key: gate-2026-22
+  topic: em9-v-curves
+  sources:
+  - code: GATE-2026
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the
+    generator feeds the infinite bus; $\bar{I}_s$ is the stator current phasor). If the field excitation is increased, which
+    one of the following options correctly describes its effect on the stator current, power factor, and load angle of the
+    machine?
+  options:
+  - label: A
+    md: Stator current increases, power factor becomes lagging, load angle remains the same
+  - label: B
+    md: Stator current decreases, power factor becomes leading, load angle remains the same
+  - label: C
+    md: Stator current increases, power factor becomes lagging, load angle decreases
+    correct: true
+  - label: D
+    md: Stator current increases, power factor becomes leading, load angle increases
+  solution: |
+    **Idea:** The turbine power is unchanged, so $P = \dfrac{EV}{X_s}\sin\delta$ stays 50 MW. Raising the field only adds reactive power.
+
+    **Steps:**
+    1. More field → larger $E$ → over-excited generator → it **supplies** reactive power → **lagging** power factor (generator convention).
+    2. Active current is the same, reactive current is added → stator current **increases** (it was at its minimum at upf).
+    3. $E\sin\delta$ = constant and $E$ rises → $\sin\delta$ falls → load angle **decreases**.
+    4. Option **C**.
+
+    **Trap:** Mixing up motor and generator: an over-excited **motor** draws leading current; an over-excited **generator** delivers lagging current.
+
+    **Also remember:** the V-curve: armature current is least at unity power factor; the V gets higher for higher load.
+- key: gate-2025-28
+  topic: em9-power-angle
+  sources:
+  - code: GATE-2025
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Instrument(s) required to synchronize an alternator to the grid is/are (GATE asked this as multiple-select; here it is one
+    answer.)
+  options:
+  - label: A
+    md: Voltmeter and synchroscope
+    correct: true
+  - label: B
+    md: Synchroscope only
+  - label: C
+    md: Wattmeter and synchroscope
+  - label: D
+    md: Synchroscope and stroboscope
+  solution: |
+    **Idea:** Before closing the breaker, the alternator and the grid must match in voltage, frequency, phase sequence and phase angle.
+
+    **Steps:**
+    1. Equal voltage → read both with a **voltmeter**.
+    2. Equal frequency and zero phase difference → **synchroscope** (its pointer rotates slowly at slight frequency difference and is at "12 o'clock" when in phase). Dark/bright lamps can do the same job.
+    3. A wattmeter reads power after connection; a stroboscope measures speed. Neither is needed.
+    4. Option **A**.
+
+    **Trap:** Choosing "synchroscope only": it does not show whether the voltages are equal.
+
+    **Also remember:** close the breaker with the machine running slightly fast (pointer moving slowly in the "fast" direction), so it picks up a little load.

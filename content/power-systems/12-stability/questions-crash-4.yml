@@ -157,3 +157,45 @@
     **Trap:** Opening the turbine valve **adds** accelerating power.
 
     **Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2015-s2-26
+  topic: ps12-swing
+  sources:
+  - code: GATE-2015
+    q: S2-Q26
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The synchronous generator shown in the figure is supplying active power to an infinite bus via two short, lossless
+    transmission lines, and is initially in steady state. The mechanical power input to the generator and the voltage
+    magnitude E are constant. If one line is tripped at time $t_1$ by opening the circuit breakers at the two ends (although
+    there is no fault), then it is seen that the generator undergoes a stable transient. Which one of the following waveforms
+    of the rotor angle $\delta$ shows the transient correctly?
+
+    ![The system and four rotor-angle waveforms](fig:q-gate2015-s2-26)
+  options:
+  - label: A
+    md: $\delta$ starts at a positive value, rises at $t_1$ and oscillates about a **higher** positive value
+    correct: true
+  - label: B
+    md: $\delta$ starts at a positive value, falls at $t_1$ and oscillates about a **lower** value near zero
+  - label: C
+    md: $\delta$ starts at a negative value, falls at $t_1$ and oscillates about a more negative value
+  - label: D
+    md: $\delta$ starts at a negative value, rises at $t_1$ and oscillates about a value near zero
+  solution: |
+    **Idea:** $P = \dfrac{EV}{X}\sin\delta$. Tripping one of two parallel lines **raises** $X$, so the same power needs a **larger** $\delta$.
+
+    **Steps:**
+    1. The generator supplies power → $\delta > 0$ before $t_1$ (rules out C and D).
+    2. After the trip, $P_{max} = EV/X$ falls; the input power is the same → new steady angle is larger.
+    3. The rotor accelerates, overshoots and swings about the new, **higher** angle, the swings dying out (stable).
+    4. Option **A**.
+
+    **Trap:** B shows the angle falling: that would happen if a line were **added** (lower $X$).
+
+    **Also remember:** equal-area criterion: the rotor overshoots the new angle until the decelerating area equals the accelerating area.

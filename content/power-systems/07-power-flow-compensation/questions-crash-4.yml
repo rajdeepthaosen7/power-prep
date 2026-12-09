@@ -328,3 +328,46 @@
     **Trap:** (D) ignores the loss term.
 
     **Also remember:** for a lossless line the limit is exactly $V_1V_2/X$ at $\delta = 90^\circ$.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2018-8
+  topic: ps7-power-flow
+  sources:
+  - code: GATE-2018
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the figure, the voltages are $v_1(t) = 100\cos(\omega t)$, $v_2(t) = 100\cos(\omega t + \pi/18)$ and
+    $v_3(t) = 100\cos(\omega t + \pi/36)$. The circuit is in sinusoidal steady state, and $R \ll \omega L$. $P_1$, $P_2$ and
+    $P_3$ are the average power outputs. Which one of the following statements is true?
+
+    ![Three sources joined by R-L links](fig:q-gate2018-08)
+
+    (In words: source $v_1$ is joined to source $v_2$ through a series $R$ and $L$, and $v_2$ is joined to $v_3$ through a
+    series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the powers each source sends out.)
+  options:
+  - label: A
+    md: $P_1 = P_2 = P_3 = 0$
+  - label: B
+    md: $P_1 < 0,\ P_2 > 0,\ P_3 > 0$
+  - label: C
+    md: $P_1 < 0,\ P_2 > 0,\ P_3 < 0$
+    correct: true
+  - label: D
+    md: $P_1 > 0,\ P_2 < 0,\ P_3 > 0$
+  solution: |
+    **Idea:** Over a mainly inductive link, real power flows from the **leading** voltage to the **lagging** voltage: $P \approx \dfrac{V_aV_b}{X}\sin(\delta_a - \delta_b)$.
+
+    **Steps:**
+    1. Angles: $v_1$: $0°$; $v_2$: $\pi/18 = 10°$; $v_3$: $\pi/36 = 5°$. $v_2$ leads both others.
+    2. Link 1-2: power flows from 2 to 1 → $P_1 < 0$.
+    3. Link 2-3: power flows from 2 to 3 → $P_3 < 0$.
+    4. Source 2 sends power both ways (plus the small $I^2R$ loss) → $P_2 > 0$. Option **C**.
+
+    **Trap:** Thinking power flows from the larger voltage: all three magnitudes are equal (100 V); only the angles differ.
+
+    **Also remember:** real power follows the angle; reactive power follows the voltage magnitude (from higher $|V|$ to lower).

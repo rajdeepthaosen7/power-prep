@@ -189,3 +189,42 @@
     **Trap:** Assuming the controller output equals the reference.
 
     **Also remember:** an integral term removes step error for any stable loop.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2017-2-7
+  topic: ct6-lead-lag
+  sources:
+  - code: GATE-2017_2
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The transfer function $C(s)$ of a compensator is given below.
+
+    $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1 + \dfrac{s}{10}\right)}$$
+
+    The frequency range in which the phase (lead) introduced by the compensator reaches the maximum is
+  options:
+  - label: A
+    md: $0.1 < \omega < 1$
+    correct: true
+  - label: B
+    md: $1 < \omega < 10$
+  - label: C
+    md: $10 < \omega < 100$
+  - label: D
+    md: $\omega > 100$
+  solution: |
+    **Idea:** Corner frequencies in order: zero 0.1, pole 1, pole 10, zero 100. A zero **before** a pole gives lead; a pole before a zero gives lag.
+
+    **Steps:**
+    1. 0.1 (zero) then 1 (pole): a **lead** section, maximum lead at $\sqrt{0.1 \times 1} \approx 0.32$ rad/s.
+    2. 10 (pole) then 100 (zero): a **lag** section, maximum lag near $\sqrt{1000} \approx 32$ rad/s.
+    3. So the phase lead peaks between 0.1 and 1: option **A**.
+
+    **Trap:** Looking only at the overall shape "lag-lead" and picking the high-frequency band.
+
+    **Also remember:** maximum phase of a lead network occurs at the geometric mean of its zero and pole: $\omega_m = \sqrt{\omega_z\omega_p}$.
