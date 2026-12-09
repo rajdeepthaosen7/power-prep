@@ -13,7 +13,6 @@ class RequestTimingTest {
             t.addUsed(40);
             t.addUsed(60);
             t.addWait(5_000_000);
-            t.addCreated(4);
             String h = t.header(200_000_000L);
             assertTrue(h.contains("db;dur=100.0;desc=\"2 connection uses\""), h);
             assertTrue(h.contains("conn;dur=5.0"), h);

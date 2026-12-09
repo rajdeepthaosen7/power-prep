@@ -12,7 +12,6 @@ public final class RequestTiming {
 
     private long waitNanos;
     private long usedMillis;
-    private long createdMillis;
     private int uses;
 
     static RequestTiming start() {
@@ -23,22 +22,30 @@ public final class RequestTiming {
 
     static void end() { CURRENT.remove(); }
 
+    /** Wraps work that runs on another thread, so its database time still counts for this request. */
+    public static <T> java.util.function.Supplier<T> carry(java.util.function.Supplier<T> work) {
+        RequestTiming t = CURRENT.get();
+        return () -> {
+            RequestTiming before = CURRENT.get();
+            if (t != null) CURRENT.set(t);
+            try { return work.get(); } finally { if (before == null) CURRENT.remove(); else CURRENT.set(before); }
+        };
+    }
+
     static RequestTiming current() { return CURRENT.get(); }
 
-    void addWait(long nanos) { waitNanos += nanos; }
+    synchronized void addWait(long nanos) { waitNanos += nanos; }
 
-    void addUsed(long millis) { usedMillis += millis; uses++; }
-
-    void addCreated(long millis) { createdMillis += millis; }
+    synchronized void addUsed(long millis) { usedMillis += millis; uses++; }
 
     /** Value of the Server-Timing header, e.g. {@code db;dur=12.0;desc="3 uses", conn;dur=0.4, app;dur=5.1, total;dur=17.5}. */
-    public String header(long totalNanos) {
+    public synchronized String header(long totalNanos) {
         double total = totalNanos / 1_000_000.0;
         double wait = waitNanos / 1_000_000.0;
         double db = usedMillis;
         double app = Math.max(0, total - wait - db);
         return String.format(Locale.ROOT,
-                "db;dur=%.1f;desc=\"%d connection uses\", conn;dur=%.1f;desc=\"wait for a connection (%.0f ms of it opening a new one)\", app;dur=%.1f, total;dur=%.1f",
-                db, uses, wait, (double) createdMillis, app, total);
+                "db;dur=%.1f;desc=\"%d connection uses\", conn;dur=%.1f;desc=\"wait for a connection (includes opening a new one)\", app;dur=%.1f, total;dur=%.1f",
+                db, uses, wait, app, total);
     }
 }

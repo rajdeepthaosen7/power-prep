@@ -2,8 +2,10 @@ package com.rajdeep.powerprep.today;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
 import com.rajdeep.powerprep.mistakes.RetestRule;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -29,14 +31,20 @@ class JdbcTodayRepository implements TodayRepository {
             .param("uid", userId).query(Rows.of(TrackChapter.class)).list();
     }
 
+    private record ChapterTopic(int chapterId, String slug, String name) {}
+
     @Override
-    public Optional<TodayPlan.TopicLink> firstUnattemptedTopic(int chapterId, long userId) {
-        return jdbc.sql("""
-                SELECT t.slug, t.name FROM topic t WHERE t.chapter_id = :cid
+    public Map<Integer, TodayPlan.TopicLink> firstUnattemptedTopics(Collection<Integer> chapterIds, long userId) {
+        if (chapterIds.isEmpty()) return Map.of();
+        Map<Integer, TodayPlan.TopicLink> out = new HashMap<>();
+        jdbc.sql("""
+                SELECT DISTINCT ON (t.chapter_id) t.chapter_id, t.slug, t.name FROM topic t WHERE t.chapter_id IN (:cids)
                   AND EXISTS (SELECT 1 FROM question q WHERE q.topic_id = t.id AND q.status = 'READY' AND q.origin = 'PYQ'
                               AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid))
-                ORDER BY t.sort_order LIMIT 1""")
-            .param("cid", chapterId).param("uid", userId).query(Rows.of(TodayPlan.TopicLink.class)).optional();
+                ORDER BY t.chapter_id, t.sort_order""")
+            .param("cids", chapterIds).param("uid", userId).query(Rows.of(ChapterTopic.class)).list()
+            .forEach(r -> out.put(r.chapterId(), new TodayPlan.TopicLink(r.slug(), r.name())));
+        return out;
     }
 
     @Override

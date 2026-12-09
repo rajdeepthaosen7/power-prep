@@ -22,12 +22,6 @@ public final class TimingMetrics implements MetricsTrackerFactory {
             }
 
             @Override
-            public void recordConnectionCreatedMillis(long millis) {
-                RequestTiming t = RequestTiming.current();
-                if (t != null) t.addCreated(millis);
-            }
-
-            @Override
             public void recordConnectionTimeout() { }
         };
     }

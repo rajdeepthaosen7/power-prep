@@ -1,5 +1,13 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 21:40 IST (Sonnet): /api/today made faster
+- Owner's Server-Timing numbers showed `/api/today` used 17 database trips (about 95 ms each = 1.6 s). Fixed: the per-subject
+  "first topic" query is now one query for all subjects, and the independent reads run at the same time (`TodayService`);
+  Lambda pool size 2 -> 5. Output checked identical to the old code (user 4 in the e2e DB). Now 8 uses, about 4 trips deep.
+- In the header, `db` is the SUM over parallel reads, so it can be larger than `total` on this endpoint.
+- Other endpoints may have the same problem (many small queries). Next: check `/api/subjects`, chapter, practice and mock
+  endpoints with the Timing tab. Real cure for all: Neon in Sydney (same region as Lambda) or in-memory cache of static content.
+
 ## Update 9 Dec 2026, 21:10 IST (session ...kH7TcAprF7pmHmzDFLA41, Sonnet): speed check added
 - Every `/api/*` response now has a `Server-Timing` header: `db` (time using the database), `conn` (waiting for a connection),
   `app` (our code), `total`. Code: `common/timing/`. Browser: dev tools, Network, click a request, Timing tab (or `curl -D - URL`).
