@@ -8775,6 +8775,52 @@ shown. Its transfer function is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-bode';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-51';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '51')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is', 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is
+', '**Idea:** each pole at the origin gives a slope of −20 dB/decade.
+
+**Steps:**
+1. $(j\omega)^2$ in the denominator: two poles at the origin.
+2. Slope $= 2 \times (-20) = -40$ dB/decade (at all frequencies; the 100 only shifts the line up by 40 dB).
+
+**Trap:** the gain 100 does not change the slope.
+
+**Also remember:** this line crosses 0 dB where $100/\omega^2 = 1$, i.e. at ω = 10 rad/s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-51', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is'), stem_md = 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is
+', solution_md = '**Idea:** each pole at the origin gives a slope of −20 dB/decade.
+
+**Steps:**
+1. $(j\omega)^2$ in the denominator: two poles at the origin.
+2. Slope $= 2 \times (-20) = -40$ dB/decade (at all frequencies; the 100 only shifts the line up by 40 dB).
+
+**Trap:** the gain 100 does not change the slope.
+
+**Also remember:** this line crosses 0 dB where $100/\omega^2 = 1$, i.e. at ω = 10 rad/s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−40 dB/decade', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−20 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '+20 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '+40 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct6-lead-lag';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-53';
   IF qid IS NULL THEN

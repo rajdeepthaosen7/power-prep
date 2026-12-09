@@ -7386,6 +7386,54 @@ In words: a 20 V source feeds a leg of two switches: $S_1$ (with anti-parallel d
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to', 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to
+', '**Idea:** the chopper output is a pulse train of height $V_s$ and duty D. Its nth harmonic has amplitude
+$\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
+
+**Steps:**
+1. For n = 3 the harmonic is zero when $\sin(3\pi D) = 0$, i.e. $3\pi D = \pi$ (or $2\pi$).
+2. $D = \dfrac13$ (or $\dfrac23$). Only 1/3 is an option.
+
+**Trap:** D = 1/2 removes the **even** harmonics, not the 3rd.
+
+**Also remember:** a pulse of width $T/n$ (or a multiple of it) has no nth harmonic: the same rule as "pulse width 2d removes the harmonic with $\sin(nd) = 0$" in PWM inverters.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to'), stem_md = 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to
+', solution_md = '**Idea:** the chopper output is a pulse train of height $V_s$ and duty D. Its nth harmonic has amplitude
+$\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
+
+**Steps:**
+1. For n = 3 the harmonic is zero when $\sin(3\pi D) = 0$, i.e. $3\pi D = \pi$ (or $2\pi$).
+2. $D = \dfrac13$ (or $\dfrac23$). Only 1/3 is an option.
+
+**Trap:** D = 1/2 removes the **even** harmonics, not the 3rd.
+
+**Also remember:** a pulse of width $T/n$ (or a multiple of it) has no nth harmonic: the same rule as "pulse width 2d removes the harmonic with $\sin(nd) = 0$" in PWM inverters.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac15$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac14$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac13$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-23';
   IF qid IS NULL THEN

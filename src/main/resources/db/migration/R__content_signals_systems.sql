@@ -9371,6 +9371,56 @@ steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which o
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$. If the LTI system is causal and unstable, then', 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$.
+If the LTI system is causal and unstable, then
+', '**Idea:** take the z-transform; a causal system is stable only if all its poles are inside the unit circle.
+
+**Steps:**
+1. $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}} = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$.
+2. One pole is cancelled by the zero; one pole remains at $z = a$.
+3. Causal and **unstable** means this pole is on or outside the unit circle: $|a| \ge 1$.
+
+**Trap:** forgetting the cancellation and reasoning with a double pole gives the same condition here, but always cancel first.
+
+**Also remember:** $h[n] = a^nu[n]$; it decays only when $|a| < 1$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$. If the LTI system is causal and unstable, then'), stem_md = 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$.
+If the LTI system is causal and unstable, then
+', solution_md = '**Idea:** take the z-transform; a causal system is stable only if all its poles are inside the unit circle.
+
+**Steps:**
+1. $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}} = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$.
+2. One pole is cancelled by the zero; one pole remains at $z = a$.
+3. Causal and **unstable** means this pole is on or outside the unit circle: $|a| \ge 1$.
+
+**Trap:** forgetting the cancellation and reasoning with a double pole gives the same condition here, but always cancel first.
+
+**Also remember:** $h[n] = a^nu[n]$; it decays only when $|a| < 1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$|a| < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$|a| > 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$|a| \ge 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Not possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-symmetry';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-3';
   IF qid IS NULL THEN
@@ -9668,6 +9718,58 @@ steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which o
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-symmetry');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg3-periodicity';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following is a Fourier series expansion of periodic signal?', 'Which of the following is a Fourier series expansion of periodic signal?
+', '**Idea:** a sum of sinusoids is periodic only when the ratio of every pair of frequencies is a **rational** number.
+
+**Steps:**
+1. (A) $\cos\pi t + \cos\pi t = 2\cos\pi t$: one frequency, periodic (period 2).
+2. (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$: rational, so periodic (fundamental $\sqrt3$ rad/s).
+3. (C) ratio $\dfrac51 = 5$: rational, so periodic (period 2π).
+4. (D) ratio $\sqrt3$: irrational, so **not** periodic.
+
+**Official key:** (A). Strictly, (B) and (C) are also periodic, so the question really has three correct options; only (D) is
+certainly wrong. In the exam, mark the key''s answer (A); for learning, remember the rule above.
+
+**Also remember:** the fundamental frequency of a periodic sum is the HCF of its frequencies (here 1 rad/s for C, √3 rad/s for B).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'apgcl-2023-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is a Fourier series expansion of periodic signal?'), stem_md = 'Which of the following is a Fourier series expansion of periodic signal?
+', solution_md = '**Idea:** a sum of sinusoids is periodic only when the ratio of every pair of frequencies is a **rational** number.
+
+**Steps:**
+1. (A) $\cos\pi t + \cos\pi t = 2\cos\pi t$: one frequency, periodic (period 2).
+2. (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$: rational, so periodic (fundamental $\sqrt3$ rad/s).
+3. (C) ratio $\dfrac51 = 5$: rational, so periodic (period 2π).
+4. (D) ratio $\sqrt3$: irrational, so **not** periodic.
+
+**Official key:** (A). Strictly, (B) and (C) are also periodic, so the question really has three correct options; only (D) is
+certainly wrong. In the exam, mark the key''s answer (A); for learning, remember the rule above.
+
+**Also remember:** the fundamental frequency of a periodic sum is the HCF of its frequencies (here 1 rad/s for C, √3 rad/s for B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'apgcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\cos\pi t + \cos\pi t$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\cos(\sqrt3 t) + \cos(3\sqrt3 t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\sin t + \cos(5t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sin t + \cos(\sqrt3 t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-periodicity');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-5';

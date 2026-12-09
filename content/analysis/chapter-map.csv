@@ -11,13 +11,13 @@ Analog & Digital Ch1: Digital basics,yes,APDCL,12,Boolean algebra / K-map,GATE-E
 Analog & Digital Ch1: Digital basics,yes,APGCL,77,Boolean algebra / K-map,GATE-EE 2004,Same question,2,gate-2004-66
 Analog & Digital Ch1: Digital basics,yes,APGCL,78,Boolean algebra / K-map,GATE-EE 1999,Same question,2,apgcl-2023-78
 Analog & Digital Ch1: Digital basics,yes,APGCL,79,Boolean algebra / K-map,GATE-EE 2012 Q7,Same question,1,gate-2012-7
-Analog & Digital: Combinational logic (adders),no,AEGCL,67,Combinational logic (adders),,Not traced,,
-Analog & Digital: Combinational logic (adders),no,APDCL,13,Combinational logic (adders),,Not traced,,
+Analog & Digital: Combinational logic (adders),no,AEGCL,67,Combinational logic (adders),,Not traced,,aegcl-2023-67
+Analog & Digital: Combinational logic (adders),no,APDCL,13,Combinational logic (adders),,Not traced,,apdcl-2023-13
 Analog & Digital: Combinational logic (comparator),no,APGCL,80,Combinational logic (comparator),GATE-EE 2012 Q19,Same question,1,
 Analog & Digital: Diode circuits,no,AEGCL,75,Diode circuits,GATE-EE 2012 Q18,Same question,1,
 Analog & Digital: Diode circuits,no,APDCL,7,Diode circuits,GATE EC 2016 Set-2 (NAT turned into MCQ),Same question,,
 Analog & Digital: Diode rectifiers / peak inverse voltage,no,AEGCL,68,Diode rectifiers / peak inverse voltage,MPPKVVCL JE EE 2018,Same question,,
-Analog & Digital: Flip-flops / sequential circuits,no,APDCL,15,Flip-flops / sequential circuits,,Not traced,,
+Analog & Digital: Flip-flops / sequential circuits,no,APDCL,15,Flip-flops / sequential circuits,,Not traced,,apdcl-2023-15
 Analog & Digital: Logic families (TTL / open collector),no,APGCL,16,Logic families (TTL / open collector),GATE-EE 1998,Same question,1,
 Analog & Digital: Logic families (TTL / open collector),no,APGCL,82,Logic families (TTL / open collector),GATE-EE 1998,Same question,1,
 Analog & Digital: Multiplexer,no,AEGCL,66,Multiplexer,In a bank (exam tag not read),Same idea,,
@@ -31,7 +31,7 @@ Analog & Digital: Op-amp active filters,no,APGCL,74,Op-amp active filters,GATE-E
 Analog & Digital: Zener regulator,no,AEGCL,70,Zener regulator,,Not traced,,
 "Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,APGCL,73,Analogous systems,"Question bank (testbook/sarthaks, force-voltage analogy)",Same idea,,apgcl-2023-73
 "Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,APGCL,51,Block diagram / signal flow graph,GATE-EE 1992,Same question,1,apgcl-2023-51
-"Control Systems: Bode plot (slopes, margins)",no,AEGCL,51,"Bode plot (slopes, margins)",,Not traced,,
+"Control Systems: Bode plot (slopes, margins)",no,AEGCL,51,"Bode plot (slopes, margins)",,Not traced,,aegcl-2023-51
 "Control Systems: Bode plot (slopes, margins)",no,APDCL,88,"Bode plot (slopes, margins)",,Not traced,,
 "Control Systems: Bode plot (slopes, margins)",no,APDCL,96,"Bode plot (slopes, margins)",GATE EC 2014 (Set 4),Same question,,
 "Control Systems Ch1: Control basics, block diagrams and signal flow graphs",yes,AEGCL,47,Closed-loop poles,ESE Electronics (E&T) 2014 Paper 2,"Same question, numbers changed",,aegcl-2023-47
@@ -121,7 +121,7 @@ Electrical Machines: Synchronous machines - synchronization / parallel operation
 Electrical Machines: Transformers - 3-phase connections / vector groups,no,AEGCL,25,Transformers - 3-phase connections / vector groups,GATE-EE 2005,Same question,1,
 Electrical Machines: Transformers - OC/SC tests,no,AEGCL,14,Transformers - OC/SC tests,"SSC JE EE 2017 (3 Mar, morning)",Same question,,
 Electrical Machines: Transformers - OC/SC tests,no,APDCL,73,Transformers - OC/SC tests,In a bank (exam tag not read),Same idea,,
-Electrical Machines: Transformers - autotransformer,no,AEGCL,18,Transformers - autotransformer,Question bank (byjus; exam not named),Found in a question bank (exam not named),,
+Electrical Machines: Transformers - autotransformer,no,AEGCL,18,Transformers - autotransformer,Question bank (byjus; exam not named),Found in a question bank (exam not named),,aegcl-2023-18
 Electrical Machines Ch1: Magnetic circuits and transformer basics,yes,AEGCL,13,Transformers - losses / efficiency,ISRO (VSSC) Technical Assistant Electrical 2017,Same question,,aegcl-2023-13
 Electrical Machines: Transformers - losses / efficiency,no,AEGCL,15,Transformers - losses / efficiency,GATE-EE 2004,"Same question, numbers changed",2,
 Electrical Machines: Transformers - losses / efficiency,no,AEGCL,16,Transformers - losses / efficiency,,Not traced,,
@@ -164,7 +164,7 @@ Engineering Maths (not in APGCL syllabus): Matrices - singular matrix,no,APDCL,2
 Engineering Maths (not in APGCL syllabus): Probability,no,APDCL,35,Probability,GATE EE 2017 Set-2 Q1 (related urn question),Same idea,1,
 Engineering Maths (not in APGCL syllabus): Probability - binomial,no,APDCL,36,Probability - binomial,AFCAT EKT 2015 (same template),"Same question, numbers changed",,
 Engineering Maths (not in APGCL syllabus): Vector calculus - line integral,no,APDCL,30,Vector calculus - line integral,GATE EC 2017 Set-1 (NAT turned into MCQ),Same question,,
-Measurements: AC bridge balance condition,no,APDCL,5,AC bridge balance condition,,Not traced,,
+Measurements: AC bridge balance condition,no,APDCL,5,AC bridge balance condition,,Not traced,,apdcl-2023-5
 Measurements: AC bridges - which bridge measures what,no,AEGCL,56,AC bridges - which bridge measures what,Classic textbook fact (Schering bridge measures capacitance),Same idea,,
 Measurements: AC bridges - which bridge measures what,no,APDCL,4,AC bridges - which bridge measures what,,Not traced,,
 Measurements: AC bridges - which bridge measures what,no,APDCL,100,AC bridges - which bridge measures what,In a bank (exam tag not read),Same idea,,
@@ -199,7 +199,7 @@ Measurements: Wattmeter connections / errors,no,APGCL,71,Wattmeter connections /
 "Power Electronics: Controlled rectifiers (output V, pf, overlap)",no,APGCL,88,"Controlled rectifiers (output V, pf, overlap)",GATE-EE 2010 Q25,Same question,1,
 "Power Electronics: Controlled rectifiers (output V, pf, overlap)",no,APGCL,89,"Controlled rectifiers (output V, pf, overlap)",GATE-EE 2016 Set-1 Q43,Same question,2,
 Power Electronics: DC-DC choppers (buck / boost),no,AEGCL,71,DC-DC choppers (buck / boost),DFCCIL Junior Executive Electrical 2021,Same question,,
-Power Electronics: DC-DC choppers (buck / boost),no,APDCL,20,DC-DC choppers (buck / boost),,Not traced,,
+Power Electronics: DC-DC choppers (buck / boost),no,APDCL,20,DC-DC choppers (buck / boost),,Not traced,,apdcl-2023-20
 Power Electronics: DC-DC choppers (buck / boost),no,APDCL,24,DC-DC choppers (buck / boost),,Not traced,,
 Power Electronics: DC-DC choppers (buck / boost),no,APGCL,90,DC-DC choppers (buck / boost),GATE-EE 2002,Same question,1,
 Power Electronics: Diode rectifiers with L load,no,APGCL,85,Diode rectifiers with L load,GATE-EE 2007 Q59,Same question,2,
@@ -268,12 +268,12 @@ Power Systems Ch12: Power system stability,no,APDCL,85,Stability - inertia const
 Power Systems Ch12: Power system stability,no,APGCL,40,Stability - transient stability,GATE-EE 1993,Same question,1,
 "Power Systems Ch14: Symmetrical components, unsymmetrical faults and neutral grounding",no,APGCL,36,Symmetrical components / sequence impedance,GATE-EE 2005,Same question,2,
 Signals & Systems: Causality and stability,no,AEGCL,1,Causality and stability,Classic textbook fact (BIBO: sum of abs(h[k]) finite),Same idea,,
-Signals & Systems: Causality and stability,no,APGCL,12,Causality and stability,Question bank (byjus; listed as a related GATE-type question),Found in a question bank (exam not named),,
+Signals & Systems: Causality and stability,no,APGCL,12,Causality and stability,Question bank (byjus; listed as a related GATE-type question),Found in a question bank (exam not named),,apgcl-2023-12
 Signals & Systems Ch1: Signals and system properties,yes,APDCL,61,Energy and power signals,,Not traced,,apdcl-2023-61
 Signals & Systems Ch1: Signals and system properties,yes,APGCL,14,Energy and power signals,Classic textbook fact (Ae^-t u(t) is an energy signal),Same idea,,apgcl-2023-14
 Signals & Systems: Fourier series (symmetry / periodicity),no,AEGCL,3,Fourier series (symmetry / periodicity),GATE EC 2009,Same question,,
 Signals & Systems: Fourier series (symmetry / periodicity),no,APDCL,63,Fourier series (symmetry / periodicity),ISRO TA (Electronics) 2021,Same question,,
-Signals & Systems: Fourier series (symmetry / periodicity),no,APGCL,19,Fourier series (symmetry / periodicity),GATE EC 2002,Same idea,,
+Signals & Systems: Fourier series (symmetry / periodicity),no,APGCL,19,Fourier series (symmetry / periodicity),GATE EC 2002,Same idea,,apgcl-2023-19
 Signals & Systems: Fourier transform properties,no,AEGCL,7,Fourier transform properties,,Not traced,,
 Signals & Systems: Fourier transform properties,no,APDCL,58,Fourier transform properties,GATE-EE 2014 Set-1 Q35,Same question,2,
 Signals & Systems: Frequency response (DTFT),no,AEGCL,2,Frequency response (DTFT),Classic textbook fact (DTFT period 2 pi),Same idea,,

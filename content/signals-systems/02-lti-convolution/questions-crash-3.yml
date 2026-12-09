@@ -659,3 +659,38 @@
     **Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
 
     **Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.
+- key: apgcl-2023-12
+  topic: sg2-causality-stability
+  sources:
+  - code: APGCL-2023
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$.
+    If the LTI system is causal and unstable, then
+  options:
+  - label: A
+    md: $|a| < 1$
+  - label: B
+    md: $|a| > 0.5$
+  - label: C
+    md: $|a| \ge 1$
+    correct: true
+  - label: D
+    md: Not possible
+  solution: |
+    **Idea:** take the z-transform; a causal system is stable only if all its poles are inside the unit circle.
+
+    **Steps:**
+    1. $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}} = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$.
+    2. One pole is cancelled by the zero; one pole remains at $z = a$.
+    3. Causal and **unstable** means this pole is on or outside the unit circle: $|a| \ge 1$.
+
+    **Trap:** forgetting the cancellation and reasoning with a double pole gives the same condition here, but always cancel first.
+
+    **Also remember:** $h[n] = a^nu[n]$; it decays only when $|a| < 1$.

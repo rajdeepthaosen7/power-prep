@@ -60,13 +60,17 @@ Round 4 (7 Dec 2026): generators `r4_ps.py`, `r4_em.py`, `r4_sc.py`, `r4_ad.py`,
 Task #72 (skipped figure questions): Rounds 1 and 2 done 8 Dec (mocks `crash-r1-m5`, `crash-r2-m4`).
 Round 3 done 9 Dec: 24 written (all GATE ones listed above except 2025 Q23, plus APGCL Q95 = GATE 2011 Q40), mock `crash-r3-m5`.
   Skipped again: GATE 2025 Q23 (the data contradict: a stable G(s) cannot encircle −1 anticlockwise, Z = −1; no official key here);
-  APSC AEGCL Q18, Q51, APGCL Q12, APDCL Q15 (need the APSC paper scans, not in the repo). Helpers: `tools/work/t72/`.
+  APSC AEGCL Q18, Q51, APGCL Q12, APDCL Q15 (written 9 Dec from the APSC scans, see below). Helpers: `tools/work/t72/`.
 Round 4 batch A done 9 Dec: 19 written (machines, drives, PS, circuits, signals, control), mock `crash-r4-m4`. Round 4 had no skip list;
   the list was made from the DB: GATE 1-mark questions of the Round 4 chapters with no content yet (38). Left out on purpose:
   GATE 2020 Q12 (AC controller with a capacitive load, answer not clear), 2023 Q33 and 2021 Q19 (need a calculator).
 Round 4 batch B done 9 Dec: 14 analog questions written, mock `crash-r4-m5`. Left out: GATE 2014 S1-Q23 (needs $h_{ie}$, not given),
   2021 Q23 (calculator work). Task #72 GATE part is now complete for Rounds 1-4. Still open: APSC skipped questions
-  (AEGCL Q18, Q51, Q67; APDCL Q5, Q13, Q15, Q20; APGCL Q12, Q19) need the APSC paper scans; GATE 2025 Q23 (data contradict).
+  GATE 2025 Q23 (data contradict).
+- 9 Dec 2026: the 9 skipped APSC questions (AEGCL Q18, Q51, Q67; APDCL Q5, Q13, Q15, Q20; APGCL Q12, Q19) are written
+  from the APSC 2023 scans (`tools/work/t72/apsc.py`; figures cropped as scans and described in words). Round 2 ones are
+  added to `crash-r2-m4`, Round 3 ones to `crash-r3-m5`. All agree with the official key; APGCL Q19 is REVIEWED (its options
+  B and C are also periodic; noted in the solution).
 Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.
 
 | 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |

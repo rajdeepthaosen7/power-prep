@@ -1,11 +1,16 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 09:45 IST (session ...kH7TcAprF7pmHmzDFLA41): the 9 APSC skipped questions DONE
+- Written from the APSC 2023 paper scans (this session has them; they are not in the repo): AEGCL Q18, Q51, Q67;
+  APDCL Q5, Q13, Q15, Q20; APGCL Q12, Q19. Added to mocks `crash-r2-m4` and `crash-r3-m5`. Generator: `tools/work/t72/apsc.py`.
+- Task #72 now open only for Round 5 (other session) and GATE 2025 Q23 (data contradict).
+
 ## Update 9 Dec 2026, 08:35 IST (session ...kH7TecR3Q9cjsJmjCFgoX): Task #72 Rounds 3 and 4 DONE
 - Round 3: 24 questions, mock `crash-r3-m5`. Round 4: 33 questions in `crash-r4-m4` (19) and `crash-r4-m5` (14, analog).
   Round 4 had no skip list; it was built from the DB (GATE 1-mark questions of Round 4 chapters with no content). Details
   and the few left out (with reasons) are in `content/crash/README.md`. Helpers: `tools/work/t72/` (lib.py, fig.py, addmock.py).
 - Tip for crops: render the page with a coordinate grid (100 dpi) before choosing the crop box; eyeballing a 75-dpi page misses.
-- Still open in Task #72: the APSC skipped questions need the APSC paper scans (not in the repo); GATE 2025 Q23 skipped.
+- Still open in Task #72: GATE 2025 Q23 skipped. (APSC ones done 9 Dec, see the update above.)
 - Next: task 2 in the list below (old-paper 1-mark questions into revision mocks), unless Round 5 session needs help.
 
 ## Update 9 Dec 2026, 08:15 IST (session ...kH7TecR3Q9cjsJmjCFgoX): taking Round 3 of Task #72

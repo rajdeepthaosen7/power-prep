@@ -640,3 +640,36 @@
     **Trap:** Option D puts 80 straight into $K$; the dB value has to be turned into a ratio ($80 \text{ dB} = 10^4$) and read at $\omega = 0.1$, not at $\omega = 1$.
 
     **Also remember:** $20\log_{10} x$: ×10 = 20 dB, ×100 = 40 dB, ×$10^4$ = 80 dB.
+- key: aegcl-2023-51
+  topic: ct5-bode
+  sources:
+  - code: AEGCL-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is
+  options:
+  - label: A
+    md: −40 dB/decade
+    correct: true
+  - label: B
+    md: −20 dB/decade
+  - label: C
+    md: +20 dB/decade
+  - label: D
+    md: +40 dB/decade
+  solution: |
+    **Idea:** each pole at the origin gives a slope of −20 dB/decade.
+
+    **Steps:**
+    1. $(j\omega)^2$ in the denominator: two poles at the origin.
+    2. Slope $= 2 \times (-20) = -40$ dB/decade (at all frequencies; the 100 only shifts the line up by 40 dB).
+
+    **Trap:** the gain 100 does not change the slope.
+
+    **Also remember:** this line crosses 0 dB where $100/\omega^2 = 1$, i.e. at ω = 10 rad/s.

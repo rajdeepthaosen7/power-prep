@@ -332,3 +332,44 @@
     **Trap:** Option C confuses the forbidden state of SR (S = R = 1) with race around of JK (J = K = 1).
 
     **Also remember:** cures for race around: edge triggering, master-slave JK, or a clock pulse shorter than the propagation delay.
+- key: apdcl-2023-15
+  topic: ad3-flip-flops
+  sources:
+  - code: APDCL-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the figure shown below, the initial state of Q is 0. The output is observed after the application of each clock pulse:
+
+    ![JK flip-flop with J = 1 and K tied to Q-bar](fig:q-apdcl2023-15)
+
+    (Figure in words: a JK flip-flop with J tied to logic 1 and K connected to its own $\overline Q$ output; CLOCK drives the
+    clock input.)
+
+    The output sequence at Q is
+  options:
+  - label: A
+    md: 0000…
+  - label: B
+    md: 1010…
+  - label: C
+    md: 1111…
+    correct: true
+  - label: D
+    md: 1000…
+  solution: |
+    **Idea:** use the JK table: J = 1, K = 1 toggles; J = 1, K = 0 sets Q = 1.
+
+    **Steps:**
+    1. Start: Q = 0, so $K = \overline Q = 1$. With J = K = 1 the first clock **toggles**: Q = 1.
+    2. Now $K = \overline Q = 0$. With J = 1, K = 0 every next clock **sets**: Q stays 1.
+    3. Sequence: 1, 1, 1, 1, …
+
+    **Trap:** assuming it keeps toggling gives 1010… (B).
+
+    **Also remember:** J = 1 with $K = \overline Q$ makes the next Q always 1, whatever the present state.

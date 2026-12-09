@@ -217,3 +217,46 @@
     **Trap:** Answering Yd11 (secondary leading by $30°$). That needs the other delta order ($a_1$ to $c_2$).
 
     **Also remember:** Yd1 = $-30°$ (LV lags), Yd11 = $+30°$ (LV leads), Yd0/Yy0 = $0°$, Yy6 = $180°$. Transformers with different clock groups (1 and 11) cannot run in parallel.
+- key: aegcl-2023-18
+  topic: em4-auto
+  sources:
+  - code: AEGCL-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase, 10 kVA, 2000/200 V, 50 Hz transformer is connected to form an auto-transformer as shown in the figure.
+    What are the values of $V_1$ and $I_2$, respectively?
+
+    ![Two-winding transformer reconnected as an auto-transformer](fig:q-aegcl2023-18)
+
+    (Figure in words: the 200 V winding (top) and the 2000 V winding (bottom) are in series. The input $V_1$ is across both
+    windings and the input current is 50 A. The output, 2000 V with current $I_2$, is taken across the 2000 V winding alone.
+    The dots of the two windings are both at the junction between them, so the 200 V winding **opposes** the 2000 V winding.)
+  options:
+  - label: A
+    md: 2200 V, 55 A
+  - label: B
+    md: 2200 V, 45 A
+  - label: C
+    md: 2000 V, 45 A
+  - label: D
+    md: 1800 V, 45 A
+    correct: true
+  solution: |
+    **Idea:** the polarity dots decide whether the series winding adds (2200 V) or subtracts (1800 V). Then power in = power out.
+
+    **Steps:**
+    1. The 50 A input current flows in the 200 V winding: that is its rated current ($10000/200 = 50$ A).
+    2. Dots at the junction on both windings: going from the input + terminal down to the junction you **lose** 200 V, then
+       the 2000 V winding adds 2000 V. So $V_1 = 2000 - 200 = 1800$ V.
+    3. Ideal: $V_1I_1 = V_2I_2$, so $I_2 = \dfrac{1800 \times 50}{2000} = 45$ A.
+    4. Check: the common (2000 V) winding carries $50 - 45 = 5$ A, its rated current ($10000/2000 = 5$ A) ✓.
+
+    **Trap:** ignoring the dots and adding the voltages gives 2200 V and 55 A (A).
+
+    **Also remember:** additive connection: $V_1 = 2200$ V, output kVA $= 2200 \times 50 = 110$ kVA; subtractive: $1800 \times 50 = 90$ kVA.

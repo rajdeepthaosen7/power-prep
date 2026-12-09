@@ -286,3 +286,44 @@
     **Trap:** For high-Q coils Hay's bridge (series RC) is used.
 
     **Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: apdcl-2023-5
+  topic: me2-ac-bridges
+  sources:
+  - code: APDCL-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the balanced bridge shown in the figure below, Z should be
+
+    ![Bridge with Z, L2-R2, R3, R4 and detector D](fig:q-apdcl2023-05)
+
+    (Figure in words: the source V is connected between the top and bottom corners. Upper-left arm: the unknown Z. Upper-right
+    arm: an inductor $L_2$ in series with $R_2$. Lower-left arm: $R_3$. Lower-right arm: $R_4$. The detector D is between the
+    left and right corners.)
+  options:
+  - label: A
+    md: self-inductance having resistance
+    correct: true
+  - label: B
+    md: a capacitance
+  - label: C
+    md: non-inductive resistance
+  - label: D
+    md: an inductance and capacitance in parallel
+  solution: |
+    **Idea:** at balance, the products of **opposite** arms are equal (as complex impedances).
+
+    **Steps:**
+    1. Z is opposite $R_4$; the $L_2$–$R_2$ arm is opposite $R_3$.
+    2. $Z \times R_4 = (R_2 + j\omega L_2) \times R_3$.
+    3. $Z = \dfrac{R_3}{R_4}R_2 + j\omega\dfrac{R_3}{R_4}L_2$: a resistance plus a positive reactance, i.e. an **inductance with resistance**.
+
+    **Trap:** a pure resistance (C) cannot balance the $j\omega L_2$ term; a capacitance (B) gives a negative reactance.
+
+    **Also remember:** this is the Maxwell inductance-comparison bridge: an unknown coil is compared with a standard inductor.

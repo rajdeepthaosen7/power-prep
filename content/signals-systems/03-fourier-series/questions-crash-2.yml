@@ -219,3 +219,40 @@
     **Trap:** Forgetting that 50 % duty kills the even harmonics.
 
     **Also remember:** a different duty cycle would bring back even harmonics.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: apgcl-2023-19
+  topic: sg3-periodicity
+  sources:
+  - code: APGCL-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of the following is a Fourier series expansion of periodic signal?
+  options:
+  - label: A
+    md: $\cos\pi t + \cos\pi t$
+    correct: true
+  - label: B
+    md: $\cos(\sqrt3 t) + \cos(3\sqrt3 t)$
+  - label: C
+    md: $\sin t + \cos(5t)$
+  - label: D
+    md: $\sin t + \cos(\sqrt3 t)$
+  solution: |
+    **Idea:** a sum of sinusoids is periodic only when the ratio of every pair of frequencies is a **rational** number.
+
+    **Steps:**
+    1. (A) $\cos\pi t + \cos\pi t = 2\cos\pi t$: one frequency, periodic (period 2).
+    2. (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$: rational, so periodic (fundamental $\sqrt3$ rad/s).
+    3. (C) ratio $\dfrac51 = 5$: rational, so periodic (period 2π).
+    4. (D) ratio $\sqrt3$: irrational, so **not** periodic.
+
+    **Official key:** (A). Strictly, (B) and (C) are also periodic, so the question really has three correct options; only (D) is
+    certainly wrong. In the exam, mark the key's answer (A); for learning, remember the rule above.
+
+    **Also remember:** the fundamental frequency of a periodic sum is the HCF of its frequencies (here 1 rad/s for C, √3 rad/s for B).

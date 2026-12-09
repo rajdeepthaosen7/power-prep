@@ -360,6 +360,11 @@
     - gate-2009-18
     - gate-2024-33
     - gate-2025-29
+    - apdcl-2023-5
+    - apdcl-2023-13
+    - aegcl-2023-67
+    - apdcl-2023-20
+    - apgcl-2023-19
 # Round 3 chapters: protection, circuit breakers, 3-phase transformers, induction motor + control, LTI convolution,
 # frequency response, instrument transformers, CRO + digital instruments, sequential circuits, diode rectifiers,
 # sinusoidal steady state, resonance, conductors-dielectrics-capacitance.
@@ -537,6 +542,10 @@
     - gate-2009-19
     - gate-2007-9
     - gate-2014-s2-9
+    - aegcl-2023-18
+    - aegcl-2023-51
+    - apgcl-2023-12
+    - apdcl-2023-15
 
 # Round 4 chapters: line parameters, power flow & compensation, per-unit, stability, AC windings, synchronous machines,
 # sampling/DTFT, z-transform, compensators, state space, transducers, diodes, transistors, AC controllers, drives, AC power, three-phase.

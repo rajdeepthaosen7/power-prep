@@ -220,3 +220,83 @@
     **Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
 
     **Also remember:** comparators are the building blocks of flash ADCs.
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: apdcl-2023-13
+  topic: ad2-adders
+  sources:
+  - code: APDCL-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A logic gate circuit is shown in the figure below:
+
+    ![Five NAND gates with inputs X, Y and output Z](fig:q-apdcl2023-13)
+
+    (Figure in words: all five gates are NAND gates. X feeds a NAND gate used as an inverter (giving $\overline X$), and Y feeds
+    another one (giving $\overline Y$). The upper middle NAND gate gets $\overline X$ and Y; the lower middle NAND gate gets X
+    and $\overline Y$ (the two input lines cross). The last NAND gate combines the two middle outputs to give Z.)
+
+    The logic function realized by the above logic circuit is
+  options:
+  - label: A
+    md: full-adder
+  - label: B
+    md: half-adder
+  - label: C
+    md: XOR
+    correct: true
+  - label: D
+    md: XNOR
+  solution: |
+    **Idea:** a NAND-NAND pair is the same as AND-OR.
+
+    **Steps:**
+    1. Upper middle gate: $\overline{\overline X Y}$; lower middle gate: $\overline{X\overline Y}$.
+    2. $Z = \overline{\overline{\overline X Y}\cdot\overline{X\overline Y}} = \overline X Y + X\overline Y$ (De Morgan).
+    3. $\overline X Y + X\overline Y = X \oplus Y$: **XOR**.
+
+    **Quick check:** X = Y = 1 → middle gates both output 1 → Z = 0 ✓ (XOR of equal inputs is 0).
+
+    **Trap:** a half-adder needs **two** outputs (sum and carry); this circuit has only one.
+- key: aegcl-2023-67
+  topic: ad2-adders
+  sources:
+  - code: AEGCL-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The outputs S and C of the digital circuit shown in the figure, for A = 0 and B = 1, are
+
+    ![XOR gate giving S and AND gate giving C](fig:q-aegcl2023-67)
+
+    (Figure in words: A and B both go to an XOR gate whose output is S, and to an AND gate whose output is C.)
+  options:
+  - label: A
+    md: S = 0 and C = 1
+  - label: B
+    md: S = 1 and C = 0
+    correct: true
+  - label: C
+    md: S = 0 and C = 0
+  - label: D
+    md: S = 1 and C = 1
+  solution: |
+    **Idea:** this is a **half-adder**: $S = A \oplus B$, $C = A \cdot B$.
+
+    **Steps:**
+    1. $S = 0 \oplus 1 = 1$.
+    2. $C = 0 \cdot 1 = 0$.
+
+    **Trap:** swapping the gates gives (A).
+
+    **Also remember:** 0 + 1 = 1 with no carry; only 1 + 1 gives a carry (S = 0, C = 1).
