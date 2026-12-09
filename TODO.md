@@ -2,9 +2,16 @@
 
 Open items the owner has asked to keep. Newest first. Tick when done.
 
+- [ ] **Old GATE 1-mark questions into the revision mocks** (added 9 Dec 2026): GATE 1992-2006 are now in
+  `content/gate-papers/<year>.yml` but in no crash mock. Add them to the 31 Dec - 2 Jan revision mocks (keys `gate<year>-q<n>`).
+- [ ] **Leftover single questions** (added 9 Dec 2026): GATE 2023 Q32 (crossing wires in the figure), GATE 2025 Q23 (data
+  contradict); old papers' left-out questions are listed in each `content/gate-papers/<year>.yml` header.
+- [ ] **8085 topic** (added 9 Dec 2026): no 8085 topic yet, so 8085 questions in GATE 1992-2006 were left out (APGCL 2023 asked 8085).
+- [ ] **APSC 2023 scans into the repo?** (added 9 Dec 2026): the three APSC 2023 paper scans are only in one session's workspace;
+  owner to decide whether to add them to `sources-public/` like the GATE papers.
 - [ ] **Crash course: revision mocks for 31 Dec - 2 Jan** (added 7 Dec 2026): full APSC-style Paper I papers (100 Q, 2 h)
   mixing all five crash rounds plus the basics chapters (generation, cables, magnetic basics, digital basics...).
-- [ ] **Crash course: skipped figure questions** (added 7 Dec 2026): about 60-70 GATE 1-mark questions across Rounds 1-5 were
+- [x] **Crash course: skipped figure questions** (added 7 Dec 2026, done 9 Dec 2026; see content/crash/README.md): about 60-70 GATE 1-mark questions across Rounds 1-5 were
   skipped because they need a circuit diagram or plot (lists in content/crash/README.md). Crop or redraw the figures and add them.
 - [ ] **Paper II current affairs: waiting for the owner's SPM Academy monthly magazines** (added 7 Dec 2026).
   Owner will dump the SPM monthly current-affairs magazines first; build the 2026 current-affairs chapter (Assam, national,
@@ -15,7 +22,7 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   Plan and progress: `docs/pyq-plan.md`. Next: phase 1 (backend), then a UI mockup for the owner.
 - [ ] **Dump GATE EC papers** (added 27 Nov 2026, optional): second source after GATE EE (10 APSC 2023 questions, GATE EC 2002-2017,
   Signals, Control, Analog & Digital, Maths). Without a dump they are read from examside.com.
-- [ ] **Dump GATE EE 1991-2006 papers** (added 27 Nov 2026): 43 APGCL 2023 questions are word-for-word from these years.
+- [x] **Dump GATE EE 1991-2006 papers** (added 27 Nov 2026, done: all in content/gate-papers/ by 8 Dec 2026): 43 APGCL 2023 questions are word-for-word from these years.
   With them in the dump, these PYQs can go into the portal and the 1991-2006 matches can be checked figure by figure.
 - [ ] **Finish tracing the untraced APSC 2023 questions** (added 27 Nov 2026): all 177 now have a verdict (second and third
   pass, 27 Nov). Traced: APGCL 95, APDCL 67, AEGCL 72. Still "Not traced": 66 (APGCL 5, APDCL 33, AEGCL 28). Of these, 11 are
@@ -32,5 +39,5 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   Decide how the portal covers it (the owner's APSC CCE portal already has current affairs; English/aptitude/EI need a plan).
 - [x] **Official Paper I syllabus, word for word** (added 26 Nov 2026, done 26 Nov 2026): owner dumped
   APGCL_AM_Elec_Engg_Syllabus.pdf; `content/syllabus/apgcl-am-2026.yml` now uses the APSC wording.
-- [ ] **Merge preview to main**: needs the owner to set the Cloudflare production build command to `npm run build`.
-- [ ] **APSC 2023 answer keys** (APGCL, APDCL, AEGCL) from the owner, to mark those questions as official.
+- [x] **Merge preview to main** (done 8 Dec 2026): needs the owner to set the Cloudflare production build command to `npm run build`.
+- [x] **APSC 2023 answer keys** (done 8 Dec 2026, content/official-keys/) (APGCL, APDCL, AEGCL) from the owner, to mark those questions as official.
