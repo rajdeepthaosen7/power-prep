@@ -1,5 +1,12 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 21:10 IST (session ...kH7TcAprF7pmHmzDFLA41, Sonnet): speed check added
+- Every `/api/*` response now has a `Server-Timing` header: `db` (time using the database), `conn` (waiting for a connection),
+  `app` (our code), `total`. Code: `common/timing/`. Browser: dev tools, Network, click a request, Timing tab (or `curl -D - URL`).
+- Reading it: `total` is time inside the server only. If the page takes much longer than `total`, the rest is the network
+  (India to Cloudflare to Sydney) or a Lambda cold start. If `db` is most of `total`, the Sydney-to-Singapore hop to Neon is the cost.
+- Moving the Lambda to Singapore is NOT possible on the AWS Free plan (see `deploy/aws/README.md`). Decide after the numbers.
+
 ## Update 9 Dec 2026, 10:30 IST (session ...kH7TcAprF7pmHmzDFLA41): Task #72 Round 5 DONE, Task #72 complete
 - Round 5: 21 GATE 1-mark questions written (node-mesh, coupled circuits, two-port, distribution, load flow, ELD, HVDC),
   mock `crash-r5-m2`. Left out: GATE 2023 Q32 (figure wiring unclear), and 2025 Q23 from Round 3 (data contradict).
