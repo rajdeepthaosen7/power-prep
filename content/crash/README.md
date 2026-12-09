@@ -64,8 +64,9 @@ Round 3 done 9 Dec: 24 written (all GATE ones listed above except 2025 Q23, plus
 Round 4 batch A done 9 Dec: 19 written (machines, drives, PS, circuits, signals, control), mock `crash-r4-m4`. Round 4 had no skip list;
   the list was made from the DB: GATE 1-mark questions of the Round 4 chapters with no content yet (38). Left out on purpose:
   GATE 2020 Q12 (AC controller with a capacitive load, answer not clear), 2023 Q33 and 2021 Q19 (need a calculator).
-  Still to do (batch B, analog): 2007 Q1, Q2; 2008 Q8; 2010 Q22; 2014 S1-Q23, S2-Q22, S2-Q23; 2015 S1-Q24, S2-Q18, S2-Q22;
-  2017-1 Q14; 2020 Q25; 2021 Q23, Q24; 2022 Q25; 2026 Q33.
+Round 4 batch B done 9 Dec: 14 analog questions written, mock `crash-r4-m5`. Left out: GATE 2014 S1-Q23 (needs $h_{ie}$, not given),
+  2021 Q23 (calculator work). Task #72 GATE part is now complete for Rounds 1-4. Still open: APSC skipped questions
+  (AEGCL Q18, Q51, Q67; APDCL Q5, Q13, Q15, Q20; APGCL Q12, Q19) need the APSC paper scans; GATE 2025 Q23 (data contradict).
 Not yet in any round (basics chapters, high value for APSC one-liners): generation & economics, overhead lines & insulators, cables & grounding, magnetic basics, circuit elements & basic laws, digital basics, control basics, signals basics, vectors & electrostatics, measurement basics, power devices.
 
 | 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |

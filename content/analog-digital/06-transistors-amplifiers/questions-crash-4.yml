@@ -282,3 +282,218 @@
     **Trap:** Mixing up the type of feedback.
 
     **Also remember:** this is the ideal voltage amplifier (op-amp non-inverting stage).
+# Task #72 (Dec 2026): figure questions skipped earlier, now written.
+- key: gate-2007-1
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2007
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The common emitter forward current gain of the transistor shown is $\beta_F = 100$.
+
+    ![Circuit](fig:q-gate2007-01)
+
+    (In words: a **pnp** transistor. Its emitter goes through 1 kΩ to +10 V, its collector goes through 1 kΩ to ground, and its
+    base goes through 270 kΩ to ground.)
+
+    The transistor is operating in
+  options:
+  - label: A
+    md: Saturation region
+  - label: B
+    md: Cutoff region
+  - label: C
+    md: Reverse active region
+  - label: D
+    md: Forward active region
+    correct: true
+  solution: |
+    **Idea:** Find the base current with the base-emitter loop, then check whether $V_{EC}$ stays above about 0.2 V.
+
+    **Steps:**
+    1. Loop: $10 = I_E(1\text{ k}) + 0.7 + I_B(270\text{ k})$, with $I_E = 101\,I_B$.
+    2. $9.3 = I_B(101\text{ k} + 270\text{ k}) = I_B \times 371\text{ k}$ → $I_B \approx 25\ \mu$A.
+    3. $I_C = 100 \times 25\ \mu\text{A} = 2.5$ mA; $I_E \approx 2.5$ mA.
+    4. $V_E = 10 - 2.5 = 7.5$ V; $V_C = 2.5 \times 1 = 2.5$ V → $V_{EC} = 5$ V (well above 0.2 V).
+    5. Emitter junction forward, collector junction reverse → **forward active**: option **D**.
+
+    **Trap:** Taking it as an npn with the base tied to ground and calling it cut off; the arrow (pointing in) shows a pnp, and grounding its base turns it **on**.
+
+    **Also remember:** saturation check: if the calculated $V_{CE}$ (or $V_{EC}$) comes out below about 0.2 V, the transistor is saturated and $I_C < \beta I_B$.
+- key: gate-2014-s2-22
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2014
+    q: S2-Q22
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The transistor in the given circuit should always be in active region. Take $V_{CE(sat)} = 0.2$ V, $V_{BE} = 0.7$ V. The
+    maximum value of $R_c$ in Ω which can be used, is ______.
+
+    ![Circuit](fig:q-gate2014-s2-22)
+
+    (In words: a 5 V source drives the base through $R_s = 2$ kΩ; the emitter is grounded; the collector goes through $R_c$
+    to a separate 5 V supply; $\beta = 100$.)
+  nat:
+    min: 22
+    max: 23
+  options:
+  - label: A
+    md: '2.23'
+  - label: B
+    md: '11.2'
+  - label: C
+    md: '22.3'
+    correct: true
+  - label: D
+    md: '223'
+  solution: |
+    **Idea:** The base current is fixed by the base loop, so $I_C = \beta I_B$ is fixed. The bigger $R_c$, the lower $V_{CE}$; stop when $V_{CE}$ hits 0.2 V.
+
+    **Steps:**
+    1. $I_B = \dfrac{5 - 0.7}{2\text{ k}} = \dfrac{4.3}{2000} = 2.15$ mA.
+    2. $I_C = 100 \times 2.15 = 215$ mA $= 0.215$ A.
+    3. Edge of saturation: $5 - 0.215R_c = 0.2$ → $R_c = \dfrac{4.8}{0.215}$.
+    4. Hand division: $0.215 \times 22 = 4.73$, remainder 0.07 → $0.07/0.215 \approx 0.33$ → $R_c \approx$ **22.3 Ω**.
+
+    **Trap:** Using 5 V instead of $5 - 0.2 = 4.8$ V (gives 23.3 Ω), or forgetting to multiply by $\beta$.
+
+    **Also remember:** larger $R_c$ (or larger base drive) pushes a BJT into saturation.
+- key: gate-2015-s1-24
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2015
+    q: S1-Q24
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the given circuit, the silicon transistor has $\beta = 75$ and a collector voltage $V_C = 9$ V. Then the ratio of $R_B$
+    and $R_C$ is ______.
+
+    ![Collector-feedback bias](fig:q-gate2015-s1-24)
+
+    (In words: collector-to-base feedback bias. $R_C$ goes from 15 V to the collector; $R_B$ goes from the collector to the
+    base; the emitter is grounded.)
+  nat:
+    min: 100
+    max: 110
+  options:
+  - label: A
+    md: '75'
+  - label: B
+    md: '105'
+    correct: true
+  - label: C
+    md: '125'
+  - label: D
+    md: '150'
+  solution: |
+    **Idea:** $R_C$ carries both the collector current and the base current ($I_E = (\beta+1)I_B$), and $R_B$ takes its current from the collector at 9 V.
+
+    **Steps:**
+    1. Base current: $I_B = \dfrac{9 - 0.7}{R_B} = \dfrac{8.3}{R_B}$.
+    2. Current in $R_C$: $\dfrac{15 - 9}{R_C} = \dfrac{6}{R_C} = (\beta + 1)I_B = 76 \times \dfrac{8.3}{R_B}$.
+    3. $\dfrac{R_B}{R_C} = \dfrac{76 \times 8.3}{6} = \dfrac{630.8}{6} \approx$ **105**.
+
+    **Trap:** Taking only $\beta I_B$ through $R_C$ (gives about 104) is close; using 9 V instead of $9 - 0.7$ gives 114. The official range is 100 to 110.
+
+    **Also remember:** collector-feedback bias is more stable than fixed bias: if $I_C$ rises, $V_C$ falls, which cuts $I_B$.
+- key: gate-2015-s2-22
+  topic: ad6-bjt
+  sources:
+  - code: GATE-2015
+    q: S2-Q22
+    marks: 1
+    primary: true
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the following circuit, the transistor is in active mode and $V_C = 2$ V. To get $V_C = 4$ V, we replace $R_C$ with
+    $R_C'$. Then the ratio $R_C'/R_C$ is ______.
+
+    ![Fixed-bias circuit](fig:q-gate2015-s2-22)
+
+    (In words: fixed bias from +10 V: $R_B$ from +10 V to the base, $R_C$ from +10 V to the collector ($V_C$), emitter grounded.)
+  nat:
+    min: 0.74
+    max: 0.76
+  options:
+  - label: A
+    md: '0.5'
+  - label: B
+    md: '0.75'
+    correct: true
+  - label: C
+    md: '1.33'
+  - label: D
+    md: '2'
+  solution: |
+    **Idea:** In fixed bias, $I_B = (10 - 0.7)/R_B$ does not depend on $R_C$. In active mode $I_C = \beta I_B$, so $I_C$ stays the same when $R_C$ changes.
+
+    **Steps:**
+    1. Drop across $R_C$ now: $10 - 2 = 8$ V $= I_CR_C$.
+    2. Needed drop: $10 - 4 = 6$ V $= I_CR_C'$.
+    3. Same $I_C$ → $\dfrac{R_C'}{R_C} = \dfrac68 = $ **0.75**.
+
+    **Trap:** Taking the ratio of collector voltages, $4/2 = 2$.
+
+    **Also remember:** this works only while the transistor stays in the active region (a smaller $R_C$ keeps it further from saturation).
+- key: gate-2020-25
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: GATE-2020
+    q: '25'
+    marks: 1
+    primary: true
+  type: NAT
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The cross-section of a metal-oxide-semiconductor structure is shown schematically. Starting from an uncharged condition, a
+    bias of +3 V is applied to the gate contact with respect to the body contact. The charge inside the silicon dioxide layer
+    is then measured to be $+Q$. The total charge contained within the dashed box shown, upon application of bias, expressed as
+    a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest integer) is ______.
+
+    (In words: the dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.)
+  nat:
+    min: 0
+    max: 0
+  options:
+  - label: A
+    md: '0'
+    correct: true
+  - label: B
+    md: '1'
+  - label: C
+    md: '2'
+  - label: D
+    md: '3'
+  solution: |
+    **Idea:** Charge is conserved. The bias source only **moves** charge from one contact to the other; both contacts and everything between them are inside the box.
+
+    **Steps:**
+    1. Before bias the structure is neutral: total charge 0.
+    2. The source takes some charge from the body side and puts the same amount on the gate side (both inside the box).
+    3. Whatever the split (gate, oxide $+Q$, silicon), the total inside the box stays **0**.
+
+    **Trap:** Adding up only the charges you can name (gate +, oxide $+Q$) and forgetting the equal negative charge in the silicon.
+
+    **Also remember:** a MOS structure is a capacitor: equal and opposite charges on the two sides of the oxide.

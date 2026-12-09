@@ -672,6 +672,24 @@
     - gate-2017-2-4
     - gate-2011-6
     - gate-2025-28
+  - code: crash-r4-m5
+    title: 'Round 4: Mock 5 (figure questions, analog)'
+    description: All subjects mixed. Figure questions skipped earlier (Task #72), now written with the figure in words or as a scan.
+    questions:
+    - gate-2007-1
+    - gate-2008-8
+    - gate-2014-s2-22
+    - gate-2022-25
+    - gate-2015-s1-24
+    - gate-2010-22
+    - gate-2026-33
+    - gate-2015-s2-22
+    - gate-2017-1-14
+    - gate-2014-s2-23
+    - gate-2020-25
+    - gate-2007-2
+    - gate-2015-s2-18
+    - gate-2021-24
 
 # Round 5 chapters: distribution, load flow, economic dispatch, LFC, HVDC, node-mesh, coupled circuits, two-port, logic families & converters.
 - round: 5

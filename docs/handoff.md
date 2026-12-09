@@ -1,5 +1,13 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 9 Dec 2026, 08:35 IST (session ...kH7TecR3Q9cjsJmjCFgoX): Task #72 Rounds 3 and 4 DONE
+- Round 3: 24 questions, mock `crash-r3-m5`. Round 4: 33 questions in `crash-r4-m4` (19) and `crash-r4-m5` (14, analog).
+  Round 4 had no skip list; it was built from the DB (GATE 1-mark questions of Round 4 chapters with no content). Details
+  and the few left out (with reasons) are in `content/crash/README.md`. Helpers: `tools/work/t72/` (lib.py, fig.py, addmock.py).
+- Tip for crops: render the page with a coordinate grid (100 dpi) before choosing the crop box; eyeballing a 75-dpi page misses.
+- Still open in Task #72: the APSC skipped questions need the APSC paper scans (not in the repo); GATE 2025 Q23 skipped.
+- Next: task 2 in the list below (old-paper 1-mark questions into revision mocks), unless Round 5 session needs help.
+
 ## Update 9 Dec 2026, 08:15 IST (session ...kH7TecR3Q9cjsJmjCFgoX): taking Round 3 of Task #72
 - No push since 8 Dec 23:28 IST and Round 3 was not pushed by its session, so this session (owner said go ahead) now does
   **Round 3**, then Round 4. Round 5 stays with ...Teg44T8VSLXWjX1xXJ. Pull before writing; never duplicate a key.
