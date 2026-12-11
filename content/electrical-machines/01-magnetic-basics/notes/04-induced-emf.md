@@ -138,6 +138,8 @@ $0.157 \times 12.57 = 1.97$
 **Watch out:** if the field is given as H (A/m) in air, first find $B = \mu_0 H$.
 ```
 
+![Flux and the emf it induces: the emf leads the flux by 90°](fig:em1-emf)
+
 ## Self-inductance
 
 When the current in a coil changes, its own flux changes, so an EMF is induced **in the same coil**, opposing the change of current (Lenz). A coil "resists" any change in its current, just as a heavy body resists any change in its speed. This property is **self-inductance**.
@@ -250,3 +252,11 @@ $k = 0.2 \div 0.2 = 1$
 - A coil turning in a uniform field: $e = NBA\omega\sin\omega t$, peak $N\Phi_m\omega$.
 - $L = N\Phi/I = N^2/S = \mu_0\mu_r N^2 A/l$; $e = L\,di/dt$; energy $\tfrac12 LI^2$.
 - $M = N_1N_2/S$ on a common core (position of the coils on one closed core does not matter); $k = M/\sqrt{L_1L_2} \le 1$.
+
+## How the exam asks it
+
+```remember
+$e = -N\,d\Phi/dt$; the emf is 90° from the flux and largest when the flux passes zero. $k = M/\sqrt{L_1L_2}$, never more than 1.
+```
+
+**Typical GATE-style question:** *"Two coils have $L_1 = 4$ H, $L_2 = 9$ H and $k = 0.5$. The mutual inductance is…"* $0.5\sqrt{36} =$ **3 H**.

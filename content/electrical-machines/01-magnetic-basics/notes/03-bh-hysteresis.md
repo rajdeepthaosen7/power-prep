@@ -31,6 +31,8 @@ For **air** (and every non-magnetic material) the B-H graph is a **straight line
 **Example:** silicon steel saturates at about 1.6 to 2 T. Pushing it from 1.5 T to 1.8 T can need several times the magnetising current.
 ```
 
+![The B-H curve of iron, with air for comparison](fig:em1-bh)
+
 ### μr is not constant
 
 Because the curve bends, the ratio $\mu_r = \dfrac{B}{\mu_0 H}$ changes along it. It is small at the foot, largest in the straight part, and falls steadily in saturation. When a question gives one value of $\mu_r$, it means "take the iron as working in its straight part".
@@ -56,6 +58,8 @@ On the hysteresis loop:
 - Point where the loop cuts the **H-axis** (B = 0): coercive force $H_c$ (coercivity).
 - The **area** inside the loop is the energy lost as heat in each cubic metre of iron in **every cycle** of magnetisation. More on this in the topic *Core losses*.
 ```
+
+![Hysteresis loops of a soft and a hard material](fig:em1-hysteresis)
 
 ## Soft and hard magnetic materials
 
@@ -123,3 +127,11 @@ Raising the flux density makes the hum **worse**.
 - Soft materials (narrow loop, low $H_c$, high μ): cores. Hard materials (broad loop, high $H_c$, high $B_r$, high Curie temperature): permanent magnets.
 - Silicon steel / CRGO for power transformers; ferrites (high resistivity) for high frequency.
 - Above the Curie temperature a ferromagnet becomes paramagnetic. Magnetostriction makes transformers hum at twice the supply frequency.
+
+## How the exam asks it
+
+```remember
+Match the material to the job: transformer core needs a **thin loop** (soft); permanent magnet needs **high $B_r$ and high $H_c$** (hard). Loop area = loss per cycle.
+```
+
+**Typical GATE-style question:** *"A material for a permanent magnet should have…"* **High retentivity and high coercivity.**

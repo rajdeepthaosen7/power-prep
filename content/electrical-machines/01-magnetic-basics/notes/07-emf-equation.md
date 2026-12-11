@@ -138,3 +138,11 @@ So inrush is **least** when the transformer is switched on at the **peak** of th
 - For any flux wave, EMF = N × slope. Triangle flux → square EMF.
 - Magnetising current of an iron core: peaky, rich in 3rd harmonic; of an air core: sinusoidal.
 - Inrush is least when switched on at a voltage peak and worst at a voltage zero (flux can reach about $2\Phi_m$).
+
+## How the exam asks it
+
+```remember
+$E = 4.44fN\Phi_m$ and $B_m \propto V/f$. Change $V$ or $f$, find the new flux first, then the losses.
+```
+
+**Typical GATE-style question:** *"A 50 Hz transformer is used on 60 Hz at the same voltage. The core flux…"* **Falls to 5/6 of its value** ($B_m \propto V/f$).

@@ -27,6 +27,8 @@ The only link between the two circuits is the magnetic flux. That is why a trans
 **A transformer does not change the frequency.** The flux alternates at the supply frequency, so the induced EMF has the same frequency.
 ```
 
+![A two-winding transformer: one alternating flux links both coils](fig:em1-transformer)
+
 ## Parts of a transformer
 
 ```remember
@@ -54,6 +56,8 @@ The alternating flux induces EMFs not only in the windings but also **inside the
 | Cooling and repair | windings easier to reach, cool and repair | windings harder to reach |
 | Used for | high voltages | low voltages, large currents |
 
+![Core-type and shell-type construction](fig:em1-core-types)
+
 ### Joints in the core
 
 The core is built of L-shaped or E-and-I shaped stampings. Where two stampings meet there is a small joint. The joints of **alternate layers are staggered** (placed one over another in overlapping positions) instead of being lined up. This:
@@ -76,3 +80,11 @@ A transformer can also be wound with **no iron**: the coils share flux through a
 - Core type: windings surround the core; shell type: core surrounds the windings (less leakage).
 - Staggered joints: no continuous air gap, more strength. Stepped core: shorter mean turn, less copper and copper loss.
 - Air-cored transformers: high-frequency use only.
+
+## How the exam asks it
+
+```remember
+Why laminations (eddy current loss), why silicon steel (hysteresis and resistivity), core vs shell type, and why a transformer cannot work on DC are all one-mark favourites.
+```
+
+**Typical GATE-style question:** *"The core of a transformer is laminated to reduce…"* **Eddy current loss.**

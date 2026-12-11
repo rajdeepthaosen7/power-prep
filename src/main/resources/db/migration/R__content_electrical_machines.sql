@@ -308,6 +308,14 @@ All materials respond a little to a magnetic field. They are grouped by their re
 | Permeability | μ | flux density per unit H, $B = \mu H$ | H/m |
 | Relative permeability | μr | $\mu / \mu_0$ | no unit |
 | Permeability of free space | μ0 | $4\pi \times 10^{-7}$ | H/m |
+
+## How the exam asks it
+
+```remember
+Units and $\mu_0 = 4\pi\times10^{-7}$ H/m are asked directly. Ferromagnetic: $\mu_r \gg 1$; paramagnetic: slightly above 1; diamagnetic: slightly below 1.
+```
+
+**Typical GATE-style question:** *"The relative permeability of a diamagnetic material is…"* Slightly **less than 1**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-magnetic-circuit'), 1, 'The magnetic circuit and reluctance', '## The idea: a "circuit" for flux
 
@@ -325,6 +333,8 @@ It behaves so much like an electric circuit that we can solve it with the same s
 | Ohm''s law: $I = \dfrac{E}{R}$ | "Ohm''s law of magnetic circuits": $\Phi = \dfrac{F}{S}$ |
 
 If you know DC circuits from Electric Circuits Chapters 1 and 2, you already know how to solve magnetic circuits.
+
+![A magnetic circuit and its electric-circuit twin](fig:em1-circuit)
 
 ## Magnetomotive force (MMF)
 
@@ -533,7 +543,51 @@ The analogy is very useful, but it is not perfect. These differences are often a
 - Series parts: reluctances add; the same flux passes through each. Parallel limbs: fluxes add at a junction.
 - A short air gap can need more MMF than a long iron path. With ideal iron, only the gap counts.
 - Leakage flux is unavoidable (no magnetic insulator); fringing widens the gap area.
+
+## How the exam asks it
+
+```remember
+With ideal iron, the air gap decides everything: double the gap and you need double the MMF for the same flux. Reluctances in series add like resistors.
+```
+
+**Typical GATE-style question:** *"In a magnetic circuit with ideal iron and an air gap, if the gap length is doubled, the MMF needed for the same flux…"* **Doubles**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-magnetic-circuit') AND cs.slug = 'main'), 'em1-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<path d="M146.0,40 H250 V210 H30 V40 H134.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M146.0,70 H220 V180 H60 V70 H134.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="134.0" y1="40.0" x2="134.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="146.0" y1="40.0" x2="146.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">air gap</text>
+<ellipse cx="45.0" cy="80" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="94" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="108" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="122" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="136" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="150" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="28.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">coil: N turns, current I</text>
+<rect x="45.0" y="55.0" width="190.0" height="140.0" stroke="#1f9d55" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="235.0" y1="130.0" x2="235.0" y2="141.0" stroke="#1f9d55" stroke-width="2"/><polygon points="235.0,150.0 230.9,141.0 239.1,141.0" fill="#1f9d55"/>
+<text x="227.0" y="140.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Φ</text>
+<line x1="360.0" y1="70.0" x2="360.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="360.0" cy="118.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="360.0" y1="136.0" x2="360.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="360.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="360.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="334.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">NI</text>
+<line x1="360.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="430.0,70.0 440.0,76.0 450.0,64.0 460.0,76.0 470.0,64.0 480.0,76.0 490.0,64.0 500.0,76.0 510.0,64.0 520.0,76.0 530.0,70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="530.0" y1="70.0" x2="570.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="70.0" x2="570.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="570.0,90.0 564.0,100.0 576.0,110.0 564.0,120.0 576.0,130.0 564.0,140.0 576.0,150.0 564.0,160.0 570.0,170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="170.0" x2="570.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="190.0" x2="360.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R iron = l/(μ0 μr A)</text>
+<text x="586.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">R gap = g/(μ0 A)</text>
+<line x1="390.0" y1="190.0" x2="441.0" y2="190.0" stroke="#1f9d55" stroke-width="2"/><polygon points="450.0,190.0 441.0,194.1 441.0,185.9" fill="#1f9d55"/>
+<text x="420.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Φ = NI / (R iron + R gap)</text>
+<text x="470.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">MMF is like voltage, flux like current, reluctance like resistance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-bh-hysteresis'), 1, 'B-H curve, saturation and hysteresis', '## Iron is not a straight line
 
 In the last two topics we took $\mu_r$ as a fixed number, as if $B$ grew in step with $H$ for ever. That is true for air, but **not for iron**. If we keep increasing the current in a coil on an iron ring and measure $B$, the graph of $B$ against $H$ bends over. This graph is the **B-H curve** (also called the magnetisation curve).
@@ -567,6 +621,8 @@ For **air** (and every non-magnetic material) the B-H graph is a **straight line
 **Example:** silicon steel saturates at about 1.6 to 2 T. Pushing it from 1.5 T to 1.8 T can need several times the magnetising current.
 ```
 
+![The B-H curve of iron, with air for comparison](fig:em1-bh)
+
 ### μr is not constant
 
 Because the curve bends, the ratio $\mu_r = \dfrac{B}{\mu_0 H}$ changes along it. It is small at the foot, largest in the straight part, and falls steadily in saturation. When a question gives one value of $\mu_r$, it means "take the iron as working in its straight part".
@@ -592,6 +648,8 @@ On the hysteresis loop:
 - Point where the loop cuts the **H-axis** (B = 0): coercive force $H_c$ (coercivity).
 - The **area** inside the loop is the energy lost as heat in each cubic metre of iron in **every cycle** of magnetisation. More on this in the topic *Core losses*.
 ```
+
+![Hysteresis loops of a soft and a hard material](fig:em1-hysteresis)
 
 ## Soft and hard magnetic materials
 
@@ -659,7 +717,59 @@ Raising the flux density makes the hum **worse**.
 - Soft materials (narrow loop, low $H_c$, high μ): cores. Hard materials (broad loop, high $H_c$, high $B_r$, high Curie temperature): permanent magnets.
 - Silicon steel / CRGO for power transformers; ferrites (high resistivity) for high frequency.
 - Above the Curie temperature a ferromagnet becomes paramagnetic. Magnetostriction makes transformers hum at twice the supply frequency.
+
+## How the exam asks it
+
+```remember
+Match the material to the job: transformer core needs a **thin loop** (soft); permanent magnet needs **high $B_r$ and high $H_c$** (hard). Loop area = loss per cycle.
+```
+
+**Typical GATE-style question:** *"A material for a permanent magnet should have…"* **High retentivity and high coercivity.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-bh-hysteresis') AND cs.slug = 'main'), 'em1-bh', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<line x1="50.0" y1="274.0" x2="620.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,274.0 616.5,271.0 616.5,277.0" fill="currentColor"/>
+<line x1="50.0" y1="278.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="628.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<text x="43.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="50.0,274.0 55.3,263.2 60.6,252.5 65.9,241.9 71.2,231.5 76.5,221.2 81.8,211.2 87.1,201.5 92.4,192.1 97.7,183.0 103.0,174.4 108.3,166.1 113.6,158.2 118.9,150.8 124.2,143.7 129.5,137.1 134.8,130.8 140.1,125.0 145.4,119.6 150.7,114.5 156.0,109.8 161.3,105.5 166.6,101.4 171.9,97.7 177.2,94.3 182.5,91.1 187.8,88.2 193.1,85.6 198.4,83.1 203.7,80.9 209.0,78.9 214.3,77.0 219.6,75.3 224.9,73.8 230.2,72.3 235.5,71.1 240.8,69.9 246.1,68.8 251.4,67.9 256.7,67.0 262.0,66.2 267.3,65.5 272.6,64.8 277.9,64.2 283.2,63.7 288.5,63.2 293.8,62.7 299.1,62.3 304.4,61.9 309.7,61.6 315.0,61.3 320.3,61.0 325.6,60.8 330.9,60.6 336.2,60.4 341.5,60.2 346.8,60.0 352.1,59.9 357.4,59.7 362.7,59.6 368.0,59.5 373.3,59.4 378.6,59.3 383.9,59.2 389.2,59.1 394.5,59.1 399.8,59.0 405.1,59.0 410.4,58.9 415.7,58.9 421.0,58.8 426.3,58.8 431.6,58.7 436.9,58.7 442.2,58.7 447.5,58.7 452.8,58.6 458.1,58.6 463.4,58.6 468.7,58.6 474.0,58.6 479.3,58.6 484.6,58.5 489.9,58.5 495.2,58.5 500.5,58.5 505.8,58.5 511.1,58.5 516.4,58.5 521.7,58.5 527.0,58.5 532.3,58.5 537.6,58.5 542.9,58.5 548.2,58.5 553.5,58.5 558.8,58.5 564.1,58.4 569.4,58.4 574.7,58.4 580.0,58.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,274.0 55.3,273.6 60.6,273.3 65.9,272.9 71.2,272.5 76.5,272.2 81.8,271.8 87.1,271.5 92.4,271.1 97.7,270.7 103.0,270.4 108.3,270.0 113.6,269.6 118.9,269.3 124.2,268.9 129.5,268.5 134.8,268.2 140.1,267.8 145.4,267.5 150.7,267.1 156.0,266.7 161.3,266.4 166.6,266.0 171.9,265.6 177.2,265.3 182.5,264.9 187.8,264.5 193.1,264.2 198.4,263.8 203.7,263.5 209.0,263.1 214.3,262.7 219.6,262.4 224.9,262.0 230.2,261.6 235.5,261.3 240.8,260.9 246.1,260.5 251.4,260.2 256.7,259.8 262.0,259.4 267.3,259.1 272.6,258.7 277.9,258.4 283.2,258.0 288.5,257.6 293.8,257.3 299.1,256.9 304.4,256.5 309.7,256.2 315.0,255.8 320.3,255.4 325.6,255.1 330.9,254.7 336.2,254.4 341.5,254.0 346.8,253.6 352.1,253.3 357.4,252.9 362.7,252.5 368.0,252.2 373.3,251.8 378.6,251.4 383.9,251.1 389.2,250.7 394.5,250.4 399.8,250.0 405.1,249.6 410.4,249.3 415.7,248.9 421.0,248.5 426.3,248.2 431.6,247.8 436.9,247.4 442.2,247.1 447.5,246.7 452.8,246.4 458.1,246.0 463.4,245.6 468.7,245.3 474.0,244.9 479.3,244.5 484.6,244.2 489.9,243.8 495.2,243.4 500.5,243.1 505.8,242.7 511.1,242.4 516.4,242.0 521.7,241.6 527.0,241.3 532.3,240.9 537.6,240.5 542.9,240.2 548.2,239.8 553.5,239.4 558.8,239.1 564.1,238.7 569.4,238.3 574.7,238.0 580.0,237.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="80.9" y="186.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">straight part: μ high</text>
+<text x="204.6" y="96.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">knee</text>
+<text x="350.3" y="42.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">saturation: μ falls</text>
+<text x="368.0" y="225.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">air (dashed): B = μ0 H, a straight line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-bh-hysteresis') AND cs.slug = 'main'), 'em1-hysteresis', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 315">
+<line x1="20.0" y1="150.0" x2="320.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="45.0" x2="170.0" y2="255.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="326.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<text x="178.0" y="46.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<polyline points="40.0,230.0 42.6,230.0 45.2,230.0 47.8,230.0 50.4,230.0 53.0,230.0 55.6,230.0 58.2,230.0 60.8,230.0 63.4,230.0 66.0,230.0 68.6,230.0 71.2,229.9 73.8,229.9 76.4,229.9 79.0,229.9 81.6,229.9 84.2,229.9 86.8,229.8 89.4,229.8 92.0,229.8 94.6,229.7 97.2,229.7 99.8,229.6 102.4,229.5 105.0,229.4 107.6,229.3 110.2,229.2 112.8,229.0 115.4,228.8 118.0,228.6 120.6,228.3 123.2,228.0 125.8,227.6 128.4,227.1 131.0,226.6 133.6,225.9 136.2,225.1 138.8,224.2 141.4,223.0 144.0,221.7 146.6,220.2 149.2,218.4 151.8,216.2 154.4,213.8 157.0,210.9 159.6,207.7 162.2,203.9 164.8,199.7 167.4,195.0 170.0,189.8 172.6,184.1 175.2,177.9 177.8,171.3 180.4,164.4 183.0,157.3 185.6,150.0 188.2,142.7 190.8,135.6 193.4,128.7 196.0,122.1 198.6,115.9 201.2,110.2 203.8,105.0 206.4,100.3 209.0,96.1 211.6,92.3 214.2,89.1 216.8,86.2 219.4,83.8 222.0,81.6 224.6,79.8 227.2,78.3 229.8,77.0 232.4,75.8 235.0,74.9 237.6,74.1 240.2,73.4 242.8,72.9 245.4,72.4 248.0,72.0 250.6,71.7 253.2,71.4 255.8,71.2 258.4,71.0 261.0,70.8 263.6,70.7 266.2,70.6 268.8,70.5 271.4,70.4 274.0,70.3 276.6,70.3 279.2,70.2 281.8,70.2 284.4,70.2 287.0,70.1 289.6,70.1 292.2,70.1 294.8,70.1 297.4,70.1 300.0,70.1" stroke="#2f6bff" fill="none" stroke-width="2.2"/>
+<polyline points="40.0,229.9 42.6,229.9 45.2,229.9 47.8,229.9 50.4,229.9 53.0,229.9 55.6,229.8 58.2,229.8 60.8,229.8 63.4,229.7 66.0,229.7 68.6,229.6 71.2,229.5 73.8,229.4 76.4,229.3 79.0,229.2 81.6,229.0 84.2,228.8 86.8,228.6 89.4,228.3 92.0,228.0 94.6,227.6 97.2,227.1 99.8,226.6 102.4,225.9 105.0,225.1 107.6,224.2 110.2,223.0 112.8,221.7 115.4,220.2 118.0,218.4 120.6,216.2 123.2,213.8 125.8,210.9 128.4,207.7 131.0,203.9 133.6,199.7 136.2,195.0 138.8,189.8 141.4,184.1 144.0,177.9 146.6,171.3 149.2,164.4 151.8,157.3 154.4,150.0 157.0,142.7 159.6,135.6 162.2,128.7 164.8,122.1 167.4,115.9 170.0,110.2 172.6,105.0 175.2,100.3 177.8,96.1 180.4,92.3 183.0,89.1 185.6,86.2 188.2,83.8 190.8,81.6 193.4,79.8 196.0,78.3 198.6,77.0 201.2,75.8 203.8,74.9 206.4,74.1 209.0,73.4 211.6,72.9 214.2,72.4 216.8,72.0 219.4,71.7 222.0,71.4 224.6,71.2 227.2,71.0 229.8,70.8 232.4,70.7 235.0,70.6 237.6,70.5 240.2,70.4 242.8,70.3 245.4,70.3 248.0,70.2 250.6,70.2 253.2,70.2 255.8,70.1 258.4,70.1 261.0,70.1 263.6,70.1 266.2,70.1 268.8,70.1 271.4,70.0 274.0,70.0 276.6,70.0 279.2,70.0 281.8,70.0 284.4,70.0 287.0,70.0 289.6,70.0 292.2,70.0 294.8,70.0 297.4,70.0 300.0,70.0" stroke="#2f6bff" fill="none" stroke-width="2.2"/>
+<circle cx="170.0" cy="110.2" r="3.0" fill="#2f6bff" stroke="none"/>
+<text x="178.0" y="98.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Br</text>
+<circle cx="154.4" cy="150.0" r="3.0" fill="#2f6bff" stroke="none"/>
+<text x="150.4" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">−Hc</text>
+<text x="170.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Soft iron (transformer core)</text>
+<line x1="360.0" y1="150.0" x2="660.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="510.0" y1="45.0" x2="510.0" y2="255.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="666.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<text x="518.0" y="46.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<polyline points="380.0,230.0 382.6,230.0 385.2,230.0 387.8,230.0 390.4,230.0 393.0,230.0 395.6,230.0 398.2,230.0 400.8,230.0 403.4,230.0 406.0,230.0 408.6,230.0 411.2,230.0 413.8,230.0 416.4,230.0 419.0,230.0 421.6,230.0 424.2,230.0 426.8,230.0 429.4,230.0 432.0,230.0 434.6,230.0 437.2,230.0 439.8,230.0 442.4,230.0 445.0,230.0 447.6,230.0 450.2,230.0 452.8,229.9 455.4,229.9 458.0,229.9 460.6,229.9 463.2,229.9 465.8,229.9 468.4,229.8 471.0,229.8 473.6,229.8 476.2,229.7 478.8,229.7 481.4,229.6 484.0,229.5 486.6,229.4 489.2,229.3 491.8,229.2 494.4,229.0 497.0,228.8 499.6,228.6 502.2,228.3 504.8,228.0 507.4,227.6 510.0,227.1 512.6,226.6 515.2,225.9 517.8,225.1 520.4,224.2 523.0,223.0 525.6,221.7 528.2,220.2 530.8,218.4 533.4,216.2 536.0,213.8 538.6,210.9 541.2,207.7 543.8,203.9 546.4,199.7 549.0,195.0 551.6,189.8 554.2,184.1 556.8,177.9 559.4,171.3 562.0,164.4 564.6,157.3 567.2,150.0 569.8,142.7 572.4,135.6 575.0,128.7 577.6,122.1 580.2,115.9 582.8,110.2 585.4,105.0 588.0,100.3 590.6,96.1 593.2,92.3 595.8,89.1 598.4,86.2 601.0,83.8 603.6,81.6 606.2,79.8 608.8,78.3 611.4,77.0 614.0,75.8 616.6,74.9 619.2,74.1 621.8,73.4 624.4,72.9 627.0,72.4 629.6,72.0 632.2,71.7 634.8,71.4 637.4,71.2 640.0,71.0" stroke="#e5484d" fill="none" stroke-width="2.2"/>
+<polyline points="380.0,229.0 382.6,228.8 385.2,228.6 387.8,228.3 390.4,228.0 393.0,227.6 395.6,227.1 398.2,226.6 400.8,225.9 403.4,225.1 406.0,224.2 408.6,223.0 411.2,221.7 413.8,220.2 416.4,218.4 419.0,216.2 421.6,213.8 424.2,210.9 426.8,207.7 429.4,203.9 432.0,199.7 434.6,195.0 437.2,189.8 439.8,184.1 442.4,177.9 445.0,171.3 447.6,164.4 450.2,157.3 452.8,150.0 455.4,142.7 458.0,135.6 460.6,128.7 463.2,122.1 465.8,115.9 468.4,110.2 471.0,105.0 473.6,100.3 476.2,96.1 478.8,92.3 481.4,89.1 484.0,86.2 486.6,83.8 489.2,81.6 491.8,79.8 494.4,78.3 497.0,77.0 499.6,75.8 502.2,74.9 504.8,74.1 507.4,73.4 510.0,72.9 512.6,72.4 515.2,72.0 517.8,71.7 520.4,71.4 523.0,71.2 525.6,71.0 528.2,70.8 530.8,70.7 533.4,70.6 536.0,70.5 538.6,70.4 541.2,70.3 543.8,70.3 546.4,70.2 549.0,70.2 551.6,70.2 554.2,70.1 556.8,70.1 559.4,70.1 562.0,70.1 564.6,70.1 567.2,70.1 569.8,70.0 572.4,70.0 575.0,70.0 577.6,70.0 580.2,70.0 582.8,70.0 585.4,70.0 588.0,70.0 590.6,70.0 593.2,70.0 595.8,70.0 598.4,70.0 601.0,70.0 603.6,70.0 606.2,70.0 608.8,70.0 611.4,70.0 614.0,70.0 616.6,70.0 619.2,70.0 621.8,70.0 624.4,70.0 627.0,70.0 629.6,70.0 632.2,70.0 634.8,70.0 637.4,70.0 640.0,70.0" stroke="#e5484d" fill="none" stroke-width="2.2"/>
+<circle cx="510.0" cy="72.9" r="3.0" fill="#e5484d" stroke="none"/>
+<text x="518.0" y="60.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Br</text>
+<circle cx="452.8" cy="150.0" r="3.0" fill="#e5484d" stroke="none"/>
+<text x="448.8" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">−Hc</text>
+<text x="510.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Hard steel (permanent magnet)</text>
+<text x="170.0" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thin loop: little energy lost per cycle</text>
+<text x="510.0" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wide loop: high Br and Hc, keeps its magnetism</text>
+<text x="340.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">area of the loop = hysteresis loss per cycle per m³</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-induced-emf'), 1, 'Induced EMF and inductance', '## Magnetism makes electricity
 
 A current makes a magnetic field. In 1831 Michael Faraday showed the reverse: a magnetic field can make a current, but **only while it is changing**. Push a bar magnet into a coil connected to a galvanometer: the needle kicks. Hold the magnet still: the needle returns to zero. Pull the magnet out: the needle kicks the other way.
@@ -800,6 +910,8 @@ $0.157 \times 12.57 = 1.97$
 **Watch out:** if the field is given as H (A/m) in air, first find $B = \mu_0 H$.
 ```
 
+![Flux and the emf it induces: the emf leads the flux by 90°](fig:em1-emf)
+
 ## Self-inductance
 
 When the current in a coil changes, its own flux changes, so an EMF is induced **in the same coil**, opposing the change of current (Lenz). A coil "resists" any change in its current, just as a heavy body resists any change in its speed. This property is **self-inductance**.
@@ -912,7 +1024,37 @@ $k = 0.2 \div 0.2 = 1$
 - A coil turning in a uniform field: $e = NBA\omega\sin\omega t$, peak $N\Phi_m\omega$.
 - $L = N\Phi/I = N^2/S = \mu_0\mu_r N^2 A/l$; $e = L\,di/dt$; energy $\tfrac12 LI^2$.
 - $M = N_1N_2/S$ on a common core (position of the coils on one closed core does not matter); $k = M/\sqrt{L_1L_2} \le 1$.
+
+## How the exam asks it
+
+```remember
+$e = -N\,d\Phi/dt$; the emf is 90° from the flux and largest when the flux passes zero. $k = M/\sqrt{L_1L_2}$, never more than 1.
+```
+
+**Typical GATE-style question:** *"Two coils have $L_1 = 4$ H, $L_2 = 9$ H and $k = 0.5$. The mutual inductance is…"* $0.5\sqrt{36} =$ **3 H**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-induced-emf') AND cs.slug = 'main'), 'em1-emf', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<line x1="50.0" y1="145.7" x2="613.0" y2="145.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="615.0,145.7 609.0,142.7 609.0,148.7" fill="currentColor"/>
+<line x1="50.0" y1="268.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="621.0" y="145.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<text x="43.0" y="156.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="183.5" y1="142.7" x2="183.5" y2="148.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="183.5" y="158.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="317.1" y1="142.7" x2="317.1" y2="148.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="317.1" y="158.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="450.6" y1="142.7" x2="450.6" y2="148.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.6" y="158.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">270°</text>
+<line x1="584.2" y1="142.7" x2="584.2" y2="148.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="584.2" y="158.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<polyline points="50.0,145.7 55.3,139.8 60.7,133.9 66.0,128.0 71.4,122.2 76.7,116.5 82.0,110.9 87.4,105.4 92.7,100.1 98.1,95.0 103.4,90.1 108.8,85.4 114.1,81.0 119.4,76.8 124.8,72.8 130.1,69.2 135.5,65.8 140.8,62.8 146.1,60.1 151.5,57.8 156.8,55.7 162.2,54.1 167.5,52.8 172.9,51.9 178.2,51.3 183.5,51.1 188.9,51.3 194.2,51.9 199.6,52.8 204.9,54.1 210.2,55.7 215.6,57.8 220.9,60.1 226.3,62.8 231.6,65.8 237.0,69.2 242.3,72.8 247.6,76.8 253.0,81.0 258.3,85.4 263.7,90.1 269.0,95.0 274.3,100.1 279.7,105.4 285.0,110.9 290.4,116.5 295.7,122.2 301.1,128.0 306.4,133.9 311.7,139.8 317.1,145.7 322.4,151.7 327.8,157.6 333.1,163.5 338.4,169.3 343.8,175.0 349.1,180.6 354.5,186.0 359.8,191.3 365.2,196.4 370.5,201.3 375.8,206.0 381.2,210.5 386.5,214.7 391.9,218.6 397.2,222.3 402.5,225.6 407.9,228.6 413.2,231.3 418.6,233.7 423.9,235.7 429.3,237.4 434.6,238.7 439.9,239.6 445.3,240.2 450.6,240.3 456.0,240.2 461.3,239.6 466.6,238.7 472.0,237.4 477.3,235.7 482.7,233.7 488.0,231.3 493.4,228.6 498.7,225.6 504.0,222.3 509.4,218.6 514.7,214.7 520.1,210.5 525.4,206.0 530.7,201.3 536.1,196.4 541.4,191.3 546.8,186.0 552.1,180.6 557.5,175.0 562.8,169.3 568.1,163.5 573.5,157.6 578.8,151.7 584.2,145.7" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,51.1 55.3,51.3 60.7,51.9 66.0,52.8 71.4,54.1 76.7,55.7 82.0,57.8 87.4,60.1 92.7,62.8 98.1,65.8 103.4,69.2 108.8,72.8 114.1,76.8 119.4,81.0 124.8,85.4 130.1,90.1 135.5,95.0 140.8,100.1 146.1,105.4 151.5,110.9 156.8,116.5 162.2,122.2 167.5,128.0 172.9,133.9 178.2,139.8 183.5,145.7 188.9,151.7 194.2,157.6 199.6,163.5 204.9,169.3 210.2,175.0 215.6,180.6 220.9,186.0 226.3,191.3 231.6,196.4 237.0,201.3 242.3,206.0 247.6,210.5 253.0,214.7 258.3,218.6 263.7,222.3 269.0,225.6 274.3,228.6 279.7,231.3 285.0,233.7 290.4,235.7 295.7,237.4 301.1,238.7 306.4,239.6 311.7,240.2 317.1,240.3 322.4,240.2 327.8,239.6 333.1,238.7 338.4,237.4 343.8,235.7 349.1,233.7 354.5,231.3 359.8,228.6 365.2,225.6 370.5,222.3 375.8,218.6 381.2,214.7 386.5,210.5 391.9,206.0 397.2,201.3 402.5,196.4 407.9,191.3 413.2,186.0 418.6,180.6 423.9,175.0 429.3,169.3 434.6,163.5 439.9,157.6 445.3,151.7 450.6,145.7 456.0,139.8 461.3,133.9 466.6,128.0 472.0,122.2 477.3,116.5 482.7,110.9 488.0,105.4 493.4,100.1 498.7,95.0 504.0,90.1 509.4,85.4 514.7,81.0 520.1,76.8 525.4,72.8 530.7,69.2 536.1,65.8 541.4,62.8 546.8,60.1 552.1,57.8 557.5,55.7 562.8,54.1 568.1,52.8 573.5,51.9 578.8,51.3 584.2,51.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="346.8" y="32.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">flux φ = Φm cos ωt (dashed)</text>
+<text x="346.8" y="55.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">emf e = ωNΦm sin ωt (solid)</text>
+<text x="64.8" y="254.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">emf is largest where the flux passes zero (changing fastest)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-force-energy'), 1, 'Force, torque and stored energy', '## Magnetism makes motion
 
 The last topic showed that motion in a magnetic field makes a voltage (generator action). The reverse is also true: a current in a magnetic field feels a **force** (motor action). With these two facts, a machine can turn electrical energy into mechanical energy and back again. This is called **electromechanical energy conversion**.
@@ -1077,6 +1219,14 @@ $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 - Motor and generator actions always occur together (back EMF; opposing torque).
 - Energy density $B^2/(2\mu)$: most of the stored energy is in the air gap. Pull across a gap $F = B^2A/(2\mu_0)$; with AC the average is half the peak.
 - Energy $= \int i\,d\lambda$, co-energy $= \int \lambda\,di$; equal for a linear system, co-energy larger when the iron saturates. $F = \partial W''/\partial x$ at constant current.
+
+## How the exam asks it
+
+```remember
+Most of the stored energy sits in the **air gap**. Pull of a magnet $F = B^2A/(2\mu_0)$; with AC the average pull is half the peak.
+```
+
+**Typical GATE-style question:** *"In an electromagnet with an air gap, most of the magnetic energy is stored in…"* **The air gap.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-transformer-principle'), 1, 'The transformer: principle and construction', '## Why we need transformers
 
@@ -1107,6 +1257,8 @@ The only link between the two circuits is the magnetic flux. That is why a trans
 **A transformer does not change the frequency.** The flux alternates at the supply frequency, so the induced EMF has the same frequency.
 ```
 
+![A two-winding transformer: one alternating flux links both coils](fig:em1-transformer)
+
 ## Parts of a transformer
 
 ```remember
@@ -1134,6 +1286,8 @@ The alternating flux induces EMFs not only in the windings but also **inside the
 | Cooling and repair | windings easier to reach, cool and repair | windings harder to reach |
 | Used for | high voltages | low voltages, large currents |
 
+![Core-type and shell-type construction](fig:em1-core-types)
+
 ### Joints in the core
 
 The core is built of L-shaped or E-and-I shaped stampings. Where two stampings meet there is a small joint. The joints of **alternate layers are staggered** (placed one over another in overlapping positions) instead of being lined up. This:
@@ -1156,7 +1310,82 @@ A transformer can also be wound with **no iron**: the coils share flux through a
 - Core type: windings surround the core; shell type: core surrounds the windings (less leakage).
 - Staggered joints: no continuous air gap, more strength. Stepped core: shorter mean turn, less copper and copper loss.
 - Air-cored transformers: high-frequency use only.
+
+## How the exam asks it
+
+```remember
+Why laminations (eddy current loss), why silicon steel (hysteresis and resistivity), core vs shell type, and why a transformer cannot work on DC are all one-mark favourites.
+```
+
+**Typical GATE-style question:** *"The core of a transformer is laminated to reduce…"* **Eddy current loss.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-transformer-principle') AND cs.slug = 'main'), 'em1-transformer', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 300">
+<rect x="160" y="30" width="300" height="210" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="200" y="70" width="220" height="130" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="180.0" cy="85" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="101" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="117" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="133" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="149" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="165" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="180.0" cy="181" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="440.0" cy="100" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="440.0" cy="118" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="440.0" cy="136" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="440.0" cy="154" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="440.0" cy="172" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<line x1="150.0" y1="85.0" x2="100.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="181.0" x2="100.0" y2="181.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="100.0" cy="133.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="100.0" y1="85.0" x2="100.0" y2="113.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="100.0" y1="153.0" x2="100.0" y2="181.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="100.0" y="133.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<text x="100.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V1 (AC supply)</text>
+<text x="180.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">primary, N1</text>
+<line x1="470.0" y1="100.0" x2="520.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="470.0" y1="172.0" x2="520.0" y2="172.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="510" y="116" width="20" height="40" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="100.0" x2="520.0" y2="116.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="156.0" x2="520.0" y2="172.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="536.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="440.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">secondary, N2</text>
+<rect x="180.0" y="50.0" width="260.0" height="170.0" stroke="#1f9d55" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="290.0" y1="50.0" x2="321.0" y2="50.0" stroke="#1f9d55" stroke-width="2"/><polygon points="330.0,50.0 321.0,54.0 321.0,46.0" fill="#1f9d55"/>
+<text x="310.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Φ (mutual flux, alternating)</text>
+<text x="310.0" y="284.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E1/E2 = N1/N2 = V1/V2,   I1/I2 = N2/N1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-transformer-principle') AND cs.slug = 'main'), 'em1-core-types', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 275">
+<rect x="40" y="40" width="220" height="180" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="80" y="80" width="140" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="90" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="106" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="122" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="138" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="154" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="170" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="90" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="106" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="122" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="138" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="154" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="170" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="150.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Core type</text>
+<text x="150.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">windings surround the core (two limbs)</text>
+<rect x="380" y="40" width="240" height="180" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="415" y="80" width="55" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="530" y="80" width="55" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="90" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="106" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="122" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="138" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="154" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="170" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="500.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Shell type</text>
+<text x="500.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core surrounds the windings (three limbs)</text>
+<text x="500.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both windings on the centre limb</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-emf-equation'), 1, 'EMF equation of a transformer', '## What we want to find
 
 A sinusoidal voltage at frequency $f$ is applied to the primary. The core flux then goes up and down as a sine wave between $+\Phi_m$ and $-\Phi_m$. How big is the EMF this flux induces in a winding of $N$ turns? The answer, $E = 4.44\,f\,N\,\Phi_m$, is the most used formula in the whole of transformers.
@@ -1297,6 +1526,14 @@ So inrush is **least** when the transformer is switched on at the **peak** of th
 - For any flux wave, EMF = N × slope. Triangle flux → square EMF.
 - Magnetising current of an iron core: peaky, rich in 3rd harmonic; of an air core: sinusoidal.
 - Inrush is least when switched on at a voltage peak and worst at a voltage zero (flux can reach about $2\Phi_m$).
+
+## How the exam asks it
+
+```remember
+$E = 4.44fN\Phi_m$ and $B_m \propto V/f$. Change $V$ or $f$, find the new flux first, then the losses.
+```
+
+**Typical GATE-style question:** *"A 50 Hz transformer is used on 60 Hz at the same voltage. The core flux…"* **Falls to 5/6 of its value** ($B_m \propto V/f$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-core-losses'), 1, 'Core losses: hysteresis and eddy current', '## Where the iron wastes energy
 
@@ -1487,6 +1724,8 @@ $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 The method works only if $B_m$ is the same in both tests, i.e. **V/f is kept constant**. Check this first in every question (for example 230 V at 50 Hz and 138 V at 30 Hz both give 4.6 V/Hz). If V/f is not constant, first scale the losses for the change in $B_m$.
 ```
 
+![Separating hysteresis and eddy loss with a test at two frequencies](fig:em1-loss-separation)
+
 ## Summary of this topic
 
 - Core loss = hysteresis + eddy; a constant loss in a transformer.
@@ -1494,7 +1733,34 @@ The method works only if $B_m$ is the same in both tests, i.e. **V/f is kept con
 - Eddy: $P_e = K_e B_m^2 f^2 t^2 V$; reduce with thin insulated laminations, silicon (higher resistivity), ferrites at high frequency.
 - $B_m \propto V/f$, so $P_e \propto V^2$ (independent of $f$); at constant V/f: $P_h \propto f$, $P_e \propto f^2$.
 - Separation: two tests at constant V/f; $P_i/f = A + Bf$.
+
+## How the exam asks it
+
+```remember
+At constant voltage, eddy loss does **not** depend on frequency; hysteresis loss falls as frequency rises. At constant V/f: $P_h \propto f$, $P_e \propto f^2$.
+```
+
+**Typical GATE-style question:** *"At constant applied voltage, the eddy current loss of a transformer core with frequency is…"* **Independent of frequency.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-core-losses') AND cs.slug = 'main'), 'em1-loss-separation', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<line x1="60.0" y1="264.0" x2="583.0" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="585.0,264.0 579.0,261.0 579.0,267.0" fill="currentColor"/>
+<line x1="60.0" y1="268.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="591.0" y="264.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f (Hz)</text>
+<text x="66.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">core loss ÷ f</text>
+<text x="53.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="265.2" y1="261.0" x2="265.2" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="265.2" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25</text>
+<line x1="470.5" y1="261.0" x2="470.5" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="470.5" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<line x1="60.0" y1="161.5" x2="552.6" y2="161.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="60.0,161.5 64.9,160.3 69.9,159.0 74.8,157.8 79.7,156.6 84.6,155.3 89.6,154.1 94.5,152.9 99.4,151.7 104.3,150.4 109.3,149.2 114.2,148.0 119.1,146.7 124.0,145.5 129.0,144.3 133.9,143.1 138.8,141.8 143.7,140.6 148.7,139.4 153.6,138.1 158.5,136.9 163.4,135.7 168.4,134.4 173.3,133.2 178.2,132.0 183.1,130.8 188.1,129.5 193.0,128.3 197.9,127.1 202.8,125.8 207.8,124.6 212.7,123.4 217.6,122.1 222.6,120.9 227.5,119.7 232.4,118.5 237.3,117.2 242.3,116.0 247.2,114.8 252.1,113.5 257.0,112.3 262.0,111.1 266.9,109.8 271.8,108.6 276.7,107.4 281.7,106.1 286.6,104.9 291.5,103.7 296.4,102.5 301.4,101.2 306.3,100.0 311.2,98.8 316.1,97.5 321.1,96.3 326.0,95.1 330.9,93.8 335.8,92.6 340.8,91.4 345.7,90.2 350.6,88.9 355.5,87.7 360.5,86.5 365.4,85.2 370.3,84.0 375.3,82.8 380.2,81.5 385.1,80.3 390.0,79.1 395.0,77.9 399.9,76.6 404.8,75.4 409.7,74.2 414.7,72.9 419.6,71.7 424.5,70.5 429.4,69.2 434.4,68.0 439.3,66.8 444.2,65.6 449.1,64.3 454.1,63.1 459.0,61.9 463.9,60.6 468.8,59.4 473.8,58.2 478.7,56.9 483.6,55.7 488.5,54.5 493.5,53.3 498.4,52.0 503.3,50.8 508.2,49.6 513.2,48.3 518.1,47.1 523.0,45.9 528.0,44.6 532.9,43.4 537.8,42.2 542.7,41.0 547.7,39.7 552.6,38.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="76.4" y="176.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">intercept A: hysteresis part (Ph = A f)</text>
+<text x="339.1" y="120.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">slope B: eddy part (Pe = B f²)</text>
+<text x="76.4" y="33.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">constant B: core loss = A f + B f², so loss ÷ f = A + B f is a straight line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-ideal-transformer'), 1, 'The ideal transformer', '## Why study an "ideal" transformer
 
 A real transformer has small imperfections: its windings have resistance, a little flux leaks, the core needs some magnetising current and has core loss. These are all small (efficiency is about 98 %). So we first study a transformer **without** them. The ideal transformer gives the main rules (voltage, current and impedance ratios) that we use in every question; the imperfections are added in Chapter 3 (*Single-phase transformer*).
@@ -1620,6 +1886,14 @@ Each winding has two ends. At any instant, one end of each winding is positive w
 - Impedance seen from the primary $= a^2 Z_2$ (L × $a^2$, C ÷ $a^2$). Matching: $a = \sqrt{R_s/R_L}$.
 - Thevenin through a transformer: voltage × turns ratio, impedance × (turns ratio)².
 - Dots: same polarity at the same instant; current in at one dot, out at the other.
+
+## How the exam asks it
+
+```remember
+Impedance moves across a transformer by the **square** of the turns ratio. Matching ratio $a = \sqrt{R_s/R_L}$.
+```
+
+**Typical GATE-style question:** *"An 8 Ω loudspeaker is to be matched to an 800 Ω amplifier. The turns ratio is…"* $\sqrt{100} =$ **10 : 1**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
