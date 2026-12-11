@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 300">
+<line x1="60.0" y1="150.0" x2="311.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/><polygon points="320.0,150.0 311.0,154.1 311.0,145.9" fill="currentColor"/>
+<text x="330.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="60.0" y1="150.0" x2="168.0" y2="240.6" stroke="#2f6bff" stroke-width="2.2"/><polygon points="174.9,246.4 165.4,243.7 170.6,237.5" fill="#2f6bff"/>
+<text x="184.9" y="252.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I(main): lags a lot</text>
+<line x1="60.0" y1="150.0" x2="159.7" y2="50.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="166.1,43.9 162.6,53.2 156.8,47.4" fill="#e5484d"/>
+<text x="174.1" y="37.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I(aux) with capacitor: leads</text>
+<path d="M 102.1 185.4 A 55 55 0 0 0 98.9 111.1" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="150.4" y="179.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">α ≈ 85°</text>
+<text x="220.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T(start) grows with sin α: near 90° gives high torque</text>
+</svg>
