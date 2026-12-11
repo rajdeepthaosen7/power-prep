@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 305">
+<circle cx="190.0" cy="140.0" r="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="190.0" y="63.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="190.0" y="217.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="91.0" y1="140.0" x2="69.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="289.0" y1="140.0" x2="311.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="190.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">2 poles</text>
+<text x="190.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one N–S pair = 360° electrical</text>
+<text x="190.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) 2 poles: one turn = 360° electrical</text>
+<circle cx="590.0" cy="140.0" r="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="590.0" y="63.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="513.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="590.0" y="217.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="667.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="520.0" y1="70.0" x2="504.4" y2="54.4" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="520.0" y1="210.0" x2="504.4" y2="225.6" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="660.0" y1="210.0" x2="675.6" y2="225.6" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="660.0" y1="70.0" x2="675.6" y2="54.4" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="590.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 poles</text>
+<text x="590.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one N–S pair = 360° electrical</text>
+<text x="590.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) 4 poles: one turn = 720° electrical</text>
+</svg>

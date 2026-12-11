@@ -5226,153 +5226,359 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="270.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1320 V × 68.2 A = 90 kVA from a 15 kVA two-winding transformer</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings'), 1, 'AC windings, pitch and distribution factors', '## Basic ideas
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings'), 1, 'AC windings, pitch and distribution factors', '## Why windings deserve their own topic
+
+Every AC machine you have studied, the alternator and the induction motor alike, has a distributed 3-phase winding in its stator slots. How those coils are laid out decides two things that matter a lot: **how much emf** you get from a given flux, and **how clean (sinusoidal)** that emf is. A badly laid-out winding gives a voltage full of harmonics, which heats equipment and interferes with telephone lines. This topic explains the two tricks every designer uses, **short pitching** and **distribution**, and how much emf each one costs.
+
+## Electrical and mechanical degrees
+
+One north–south pole pair under a conductor induces one full cycle of emf. So, electrically, **one pole pair = 360°**. A 2-pole machine gives one cycle per turn; a 4-pole machine gives two.
+
+![Electrical and mechanical degrees](fig:em5-angles)
 
 ```formula
-Electrical and mechanical angles: $$\theta_e = \frac P2\theta_m$$ (P = number of poles).
-Frequency of a machine: $$f = \frac{PN}{120}$$ (N in rpm).
-**Pole pitch** = 180° electrical = slots per pole.
+$$\fx{\theta_e = \frac{P}{2}\,\theta_m}$$
+$$\fx{f = \frac{PN}{120}}\quad(N\ \text{in rpm})$$
+**Pole pitch** = 180° electrical = the number of slots per pole.
 ```
 
-```example Motor–generator set for a new frequency
-:::given
-Need 16.67 Hz from a 50 Hz grid using a synchronous motor driving a synchronous generator on one shaft.
-:::find
-Suitable poles (motor, generator).
-:::step Same speed: $\dfrac{120\times50}{P_m} = \dfrac{120\times16.67}{P_g}$
-$\dfrac{P_g}{P_m} = \dfrac13$
-:::step Try $P_m = 6$: speed $= 6000/6$
-$1000$ rpm
-:::step Generator at 1000 rpm with 2 poles: $f = 2\times1000/120$
-$16.67$ Hz
-:::answer
-**Motor 6 poles, generator 2 poles.**
+Every angle in winding design (pitch, slot angle) is measured in **electrical** degrees.
+
+```example Worked example 1: motor–generator set for a new frequency (GATE type)
+Power at $\given{16.67\ \text{Hz}}$ is needed from a $\given{50\ \text{Hz}}$ grid. A synchronous motor on the grid drives a synchronous generator on the same shaft. Choose the poles of each.
+:::given $f_m = 50$ Hz, $f_g = 16.67$ Hz, same shaft speed
+:::find $P_m$, $P_g$
+:::step Same speed: $\fx{120f_m/P_m = 120f_g/P_g}$, so $P_g/P_m = f_g/f_m$
+$16.67 \div 50 = 1/3$
+:::step The generator needs a third of the motor''s poles. Try $P_m = 6$: speed
+$6000 \div 6 = 1000$ rpm
+:::step Generator with 2 poles at 1000 rpm: $\fx{f = PN/120}$
+$2 \times 1000 \div 120 = 16.67$ Hz ✓
+:::answer $\ans{\text{Motor 6 poles, generator 2 poles}}$
 ```
 
-## EMF equation of an AC machine
+## The emf equation and the winding factor
 
 ```formula
-$$E_{ph} = 4.44\,f\,\phi\,T_{ph}\,k_w, \qquad k_w = k_p\times k_d$$
-$\phi$ = flux per pole, $T_{ph}$ = turns per phase in series, $k_w$ = winding factor.
+$$\fx{E_{ph} = 4.44\,f\,\phi\,T_{ph}\,k_w}, \qquad \fx{k_w = k_p \times k_d}$$
+$\phi$ = flux per pole, $T_{ph}$ = turns per phase in series, $k_p$ = pitch factor, $k_d$ = distribution factor.
 ```
 
-## Pitch (coil span) factor
+If all the turns of a phase sat in one slot pair exactly one pole pitch apart, their emfs would add up perfectly and $k_w$ would be 1. Real windings give up a few per cent of emf ($k_w \approx 0.9$ to $0.96$) in return for a much cleaner waveform.
 
-A **full-pitched** coil spans exactly one pole pitch (180°). A **short-pitched (chorded)** coil spans less, by an angle $\alpha$.
+## Pitch factor: short pitching
+
+![Full-pitched and short-pitched coils](fig:em5-pitch)
+
+A **full-pitched** coil has its two sides exactly **one pole pitch (180°)** apart. When one side is under the middle of a north pole, the other is under the middle of a south pole, so their emfs add directly.
+
+A **short-pitched (chorded)** coil spans **less** than 180°, short by an angle $\alpha$. Its two side emfs are now slightly out of phase, so they add as phasors and the total is a little smaller.
 
 ```formula
-$$k_p = \cos\frac{\alpha}{2}, \qquad k_{pn} = \cos\frac{n\alpha}{2}\ \text{(for the }n\text{-th harmonic)}$$
-Full pitch: $k_p = 1$.
-To **remove** the $n$-th harmonic: $\cos\dfrac{n\alpha}{2} = 0$ → $\alpha = \dfrac{180^\circ}{n}$.
+$$\fx{k_p = \cos\frac{\alpha}{2}}, \qquad k_{pn} = \cos\frac{n\alpha}{2}\ \ \text{(for the }n\text{-th harmonic)}$$
+Full pitch: $\alpha = 0$, $k_p = 1$.
+To **remove** the $n$-th harmonic completely: $\cos\dfrac{n\alpha}{2} = 0$, so $\fx{\alpha = \dfrac{180°}{n}}$.
 ```
 
-```example Removing the 5th harmonic
-:::given
-Want zero 5th-harmonic emf.
-:::find
-Short-pitch angle and fundamental pitch factor.
-:::step $\alpha = 180^\circ/5$
-$36^\circ$ (coil span $144^\circ$)
-:::step Fundamental $k_p = \cos18^\circ$
-$0.951$
-:::answer
-**Short-pitch by 36°;** the fundamental falls only to 95.1 %.
+Why does this kill harmonics so well? The $n$-th harmonic sees the coil span as $n$ times larger in electrical angle. A short pitch that costs the fundamental only a little shifts the harmonic emfs by a large angle, so they cancel.
+
+```example Worked example 2: removing the 5th harmonic (GATE type)
+An alternator''s coils are to be short-pitched so that the 5th-harmonic emf is zero. Find the short-pitch angle and the fundamental pitch factor.
+:::given remove $n = 5$
+:::find $\alpha$, $k_{p1}$
+:::step $\fx{\alpha = 180°/n}$
+$180 \div 5 = 36°$ (coil span $144°$)
+:::step Fundamental: $\fx{k_p = \cos(\alpha/2)}$
+$\cos18° = 0.951$
+:::answer $\ans{\text{Short-pitch by } 36°;\ k_p = 0.951}$. The fundamental loses only 5 %, and the 5th harmonic is gone.
+```
+
+```example Worked example 3: the popular 5/6 pitch
+A coil spans $\given{5/6}$ of a pole pitch. Find the pitch factors for the fundamental, 5th and 7th harmonics.
+:::given span $= 5/6 \times 180° = 150°$, so $\alpha = 30°$
+:::find $k_{p1}$, $k_{p5}$, $k_{p7}$
+:::step Fundamental: $\cos(30/2)$
+$\cos15° = 0.966$
+:::step 5th: $\cos(5 \times 30/2)$
+$\cos75° = 0.259$
+:::step 7th: $\cos(7 \times 30/2)$
+$\cos105° = -0.259$ (size 0.259)
+:::answer $\ans{0.966,\ 0.259,\ 0.259}$. Both the 5th and the 7th drop to about a quarter, for only a 3.4 % loss of fundamental. That is why 5/6 pitch is so common.
 ```
 
 ```remember
-Short pitching: saves copper (shorter end connections), **reduces harmonics** (improves waveform), slightly reduces the fundamental emf. A 5/6 pitch (30° short) is a common compromise that greatly reduces both 5th and 7th.
+**Short pitching:** shorter end connections (**saves copper**), **reduces harmonics** (better waveform), but slightly **reduces the fundamental emf**.
 ```
 
-## Distribution (breadth) factor
+## Distribution factor: spreading the coils
 
-Coils of a phase are spread over several slots, so their emfs are slightly out of phase and add as phasors.
+A phase does not put all its coils in one slot. It spreads them over $m$ neighbouring slots under each pole. Neighbouring slots are a **slot angle** $\beta$ apart, so the coil emfs are shifted by $\beta$ from each other and add as phasors, like steps curving round an arc.
+
+![The coil emfs add as phasors, so the total is a little less than the plain sum](fig:em5-distribution)
 
 ```formula
-$$k_d = \frac{\sin(m\beta/2)}{m\sin(\beta/2)}$$
-$m$ = slots per pole per phase, $\beta$ = slot angle $= \dfrac{180^\circ}{\text{slots per pole}}$.
-For harmonics: $k_{dn} = \dfrac{\sin(nm\beta/2)}{m\sin(n\beta/2)}$.
+$$\fx{k_d = \frac{\sin(m\beta/2)}{m\,\sin(\beta/2)}}$$
+$m$ = slots per pole per phase, $\beta$ = slot angle $= \dfrac{180°}{\text{slots per pole}}$.
+For the $n$-th harmonic: $k_{dn} = \dfrac{\sin(nm\beta/2)}{m\sin(n\beta/2)}$.
 ```
 
-```example Winding factor
-:::given
-3-phase, 4-pole, 36-slot winding; coils short-pitched by one slot.
-:::find
-$k_d$, $k_p$, $k_w$.
-:::step Slots per pole $= 36/4$
-$9$ → $\beta = 180/9 = 20^\circ$
-:::step $m = 9/3$
-$3$
-:::step $k_d = \dfrac{\sin30^\circ}{3\sin10^\circ} = \dfrac{0.5}{0.521}$
-$0.960$
-:::step Short by one slot: $\alpha = 20^\circ$, $k_p = \cos10^\circ$
-$0.985$
-:::step $k_w = 0.960\times0.985$
-$0.945$
-:::answer
-**$k_d = 0.960$, $k_p = 0.985$, $k_w = 0.945$.**
+```example Worked example 4: winding factor of a 36-slot, 4-pole winding
+A 3-phase, $\given{4\text{-pole}}$, $\given{36\text{-slot}}$ winding has its coils short-pitched by $\given{one\ slot}$. Find $k_d$, $k_p$ and $k_w$.
+:::given 36 slots, 4 poles, 3 phases, short by 1 slot
+:::find $k_d$, $k_p$, $k_w$
+:::step Slots per pole
+$36 \div 4 = 9$
+:::step Slot angle $\fx{\beta = 180°/\text{slots per pole}}$
+$180 \div 9 = 20°$
+:::step Slots per pole per phase
+$m = 9 \div 3 = 3$
+:::step $\fx{k_d = \sin(m\beta/2) / (m\sin(\beta/2))}$
+$\sin30° \div (3\sin10°) = 0.5 \div 0.521 = 0.960$
+:::step Short by one slot: $\alpha = 20°$. $\fx{k_p = \cos(\alpha/2)}$
+$\cos10° = 0.985$
+:::step $\fx{k_w = k_p k_d}$
+$0.985 \times 0.960 = 0.945$
+:::answer $\ans{k_d = 0.960,\ k_p = 0.985,\ k_w = 0.945}$
+```
+
+```example Worked example 5: distribution factor for the 5th harmonic
+For the same winding ($\given{m = 3}$, $\given{\beta = 20°}$), find the 5th-harmonic distribution factor.
+:::given $m = 3$, $\beta = 20°$, $n = 5$
+:::find $k_{d5}$
+:::step Top: $\sin(nm\beta/2) = \sin(5 \times 3 \times 20/2)$
+$\sin150° = 0.5$
+:::step Bottom: $m\sin(n\beta/2) = 3\sin50°$
+$3 \times 0.766 = 2.298$
+:::step Divide
+$0.5 \div 2.298 = 0.218$
+:::answer $\ans{k_{d5} \approx 0.22}$, against $0.96$ for the fundamental. Distribution, too, cuts harmonics far more than the fundamental.
+```
+
+```watchout
+- Always work in **electrical** degrees. A one-slot short pitch on a 36-slot, 4-pole machine is $20°$ electrical, not $10°$ mechanical.
+- $m$ is slots per pole **per phase**, not slots per pole.
+- $k_d$ and $k_p$ are both less than 1, so $k_w$ is always below either of them.
 ```
 
 ## Constructional features and what they fix
 
+The exam likes to match a feature to its machine and to the problem it solves.
+
+```remember
 | Feature | Machine | Problem reduced |
 |---|---|---|
-| **Damper bars** (in pole faces) | synchronous | **hunting**; also allow starting of motors |
-| **Skewed rotor slots** | induction motor | **magnetic locking (cogging)**, slot harmonics, noise |
-| **Compensating winding** (in pole faces) | DC machine | **armature reaction** (flux distortion) |
-| **Interpoles** | DC machine | sparking (commutation) |
-| **Short pitching, distributed winding** | AC machines | harmonics in the emf |
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-energy'), 1, 'Electromechanical energy conversion', '## Electromechanical energy conversion
+| **Damper bars** (in the pole faces) | synchronous | **hunting**; also start a synchronous motor |
+| **Skewed rotor slots** | induction motor | **cogging (magnetic locking)**, slot harmonics, noise |
+| **Compensating winding** (in the pole faces) | DC machine | **armature reaction** (flux distortion under the poles) |
+| **Interpoles** | DC machine | sparking at the brushes (**commutation**) |
+| **Short pitching, distributed winding** | AC machines | **harmonics** in the emf |
+```
 
-Every rotating machine converts energy through a **magnetic field** that couples an electrical circuit and a mechanical system.
+## How the exam asks it
+
+```remember
+**One-liners that keep coming:**
+- $\theta_e = (P/2)\theta_m$; $f = PN/120$.
+- $E = 4.44 f\phi T_{ph}k_w$, $k_w = k_pk_d$.
+- $k_p = \cos(\alpha/2)$; remove the $n$-th harmonic with $\alpha = 180°/n$ (5th: 36°, 7th: 25.7°).
+- 5/6 pitch: $k_{p1} = 0.966$, 5th and 7th cut to about 0.26.
+- $k_d = \sin(m\beta/2)/(m\sin(\beta/2))$, $\beta = 180°/\text{slots per pole}$.
+- Distributed winding and short chording: **better waveform, slightly lower emf**.
+- Damper bars → hunting; skewing → cogging; compensating winding → armature reaction; interpoles → commutation.
+```
+
+**Typical GATE-style question:** *"Distributed winding and short chording in AC machines result in…"* The answer is a **reduction of harmonics and a slight reduction in the fundamental emf** (better waveform, lower emf).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings') AND cs.slug = 'main'), 'em5-angles', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 305">
+<circle cx="190.0" cy="140.0" r="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="190.0" y="63.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="190.0" y="217.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="91.0" y1="140.0" x2="69.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="289.0" y1="140.0" x2="311.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="190.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">2 poles</text>
+<text x="190.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one N–S pair = 360° electrical</text>
+<text x="190.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) 2 poles: one turn = 360° electrical</text>
+<circle cx="590.0" cy="140.0" r="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="590.0" y="63.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="513.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="590.0" y="217.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="667.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="520.0" y1="70.0" x2="504.4" y2="54.4" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="520.0" y1="210.0" x2="504.4" y2="225.6" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="660.0" y1="210.0" x2="675.6" y2="225.6" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="660.0" y1="70.0" x2="675.6" y2="54.4" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="590.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 poles</text>
+<text x="590.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one N–S pair = 360° electrical</text>
+<text x="590.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) 4 poles: one turn = 720° electrical</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings') AND cs.slug = 'main'), 'em5-pitch', '<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 290">
+<polyline points="60.0,150.0 61.4,148.9 62.8,147.8 64.2,146.7 65.6,145.6 67.0,144.5 68.4,143.4 69.8,142.3 71.2,141.2 72.6,140.1 74.0,139.0 75.4,138.0 76.8,136.9 78.2,135.8 79.6,134.7 81.0,133.7 82.4,132.6 83.8,131.5 85.2,130.5 86.6,129.4 88.0,128.4 89.4,127.3 90.8,126.3 92.2,125.3 93.6,124.2 95.0,123.2 96.4,122.2 97.8,121.2 99.2,120.2 100.6,119.2 102.0,118.2 103.4,117.2 104.8,116.3 106.2,115.3 107.6,114.4 109.0,113.4 110.4,112.5 111.8,111.6 113.2,110.7 114.6,109.7 116.0,108.9 117.4,108.0 118.8,107.1 120.2,106.2 121.6,105.4 123.0,104.5 124.4,103.7 125.8,102.9 127.2,102.1 128.6,101.3 130.0,100.5 131.4,99.7 132.8,99.0 134.2,98.2 135.6,97.5 137.0,96.8 138.4,96.1 139.8,95.4 141.2,94.7 142.6,94.0 144.0,93.4 145.4,92.7 146.8,92.1 148.2,91.5 149.6,90.9 151.0,90.3 152.4,89.7 153.8,89.2 155.2,88.7 156.6,88.1 158.0,87.6 159.4,87.1 160.8,86.7 162.2,86.2 163.6,85.8 165.0,85.3 166.4,84.9 167.8,84.5 169.2,84.1 170.6,83.8 172.0,83.4 173.4,83.1 174.8,82.8 176.2,82.5 177.6,82.2 179.0,81.9 180.4,81.7 181.8,81.5 183.2,81.2 184.6,81.0 186.0,80.9 187.4,80.7 188.8,80.6 190.2,80.4 191.6,80.3 193.0,80.2 194.4,80.1 195.8,80.1 197.2,80.0 198.6,80.0 200.0,80.0 201.4,80.0 202.8,80.0 204.2,80.1 205.6,80.1 207.0,80.2 208.4,80.3 209.8,80.4 211.2,80.6 212.6,80.7 214.0,80.9 215.4,81.0 216.8,81.2 218.2,81.5 219.6,81.7 221.0,81.9 222.4,82.2 223.8,82.5 225.2,82.8 226.6,83.1 228.0,83.4 229.4,83.8 230.8,84.1 232.2,84.5 233.6,84.9 235.0,85.3 236.4,85.8 237.8,86.2 239.2,86.7 240.6,87.1 242.0,87.6 243.4,88.1 244.8,88.7 246.2,89.2 247.6,89.7 249.0,90.3 250.4,90.9 251.8,91.5 253.2,92.1 254.6,92.7 256.0,93.4 257.4,94.0 258.8,94.7 260.2,95.4 261.6,96.1 263.0,96.8 264.4,97.5 265.8,98.2 267.2,99.0 268.6,99.7 270.0,100.5 271.4,101.3 272.8,102.1 274.2,102.9 275.6,103.7 277.0,104.5 278.4,105.4 279.8,106.2 281.2,107.1 282.6,108.0 284.0,108.9 285.4,109.7 286.8,110.7 288.2,111.6 289.6,112.5 291.0,113.4 292.4,114.4 293.8,115.3 295.2,116.3 296.6,117.2 298.0,118.2 299.4,119.2 300.8,120.2 302.2,121.2 303.6,122.2 305.0,123.2 306.4,124.2 307.8,125.3 309.2,126.3 310.6,127.3 312.0,128.4 313.4,129.4 314.8,130.5 316.2,131.5 317.6,132.6 319.0,133.7 320.4,134.7 321.8,135.8 323.2,136.9 324.6,138.0 326.0,139.0 327.4,140.1 328.8,141.2 330.2,142.3 331.6,143.4 333.0,144.5 334.4,145.6 335.8,146.7 337.2,147.8 338.6,148.9 340.0,150.0 341.4,151.1 342.8,152.2 344.2,153.3 345.6,154.4 347.0,155.5 348.4,156.6 349.8,157.7 351.2,158.8 352.6,159.9 354.0,161.0 355.4,162.0 356.8,163.1 358.2,164.2 359.6,165.3 361.0,166.3 362.4,167.4 363.8,168.5 365.2,169.5 366.6,170.6 368.0,171.6 369.4,172.7 370.8,173.7 372.2,174.7 373.6,175.8 375.0,176.8 376.4,177.8 377.8,178.8 379.2,179.8 380.6,180.8 382.0,181.8 383.4,182.8 384.8,183.7 386.2,184.7 387.6,185.6 389.0,186.6 390.4,187.5 391.8,188.4 393.2,189.3 394.6,190.3 396.0,191.1 397.4,192.0 398.8,192.9 400.2,193.8 401.6,194.6 403.0,195.5 404.4,196.3 405.8,197.1 407.2,197.9 408.6,198.7 410.0,199.5 411.4,200.3 412.8,201.0 414.2,201.8 415.6,202.5 417.0,203.2 418.4,203.9 419.8,204.6 421.2,205.3 422.6,206.0 424.0,206.6 425.4,207.3 426.8,207.9 428.2,208.5 429.6,209.1 431.0,209.7 432.4,210.3 433.8,210.8 435.2,211.3 436.6,211.9 438.0,212.4 439.4,212.9 440.8,213.3 442.2,213.8 443.6,214.2 445.0,214.7 446.4,215.1 447.8,215.5 449.2,215.9 450.6,216.2 452.0,216.6 453.4,216.9 454.8,217.2 456.2,217.5 457.6,217.8 459.0,218.1 460.4,218.3 461.8,218.5 463.2,218.8 464.6,219.0 466.0,219.1 467.4,219.3 468.8,219.4 470.2,219.6 471.6,219.7 473.0,219.8 474.4,219.9 475.8,219.9 477.2,220.0 478.6,220.0 480.0,220.0 481.4,220.0 482.8,220.0 484.2,219.9 485.6,219.9 487.0,219.8 488.4,219.7 489.8,219.6 491.2,219.4 492.6,219.3 494.0,219.1 495.4,219.0 496.8,218.8 498.2,218.5 499.6,218.3 501.0,218.1 502.4,217.8 503.8,217.5 505.2,217.2 506.6,216.9 508.0,216.6 509.4,216.2 510.8,215.9 512.2,215.5 513.6,215.1 515.0,214.7 516.4,214.2 517.8,213.8 519.2,213.3 520.6,212.9 522.0,212.4 523.4,211.9 524.8,211.3 526.2,210.8 527.6,210.3 529.0,209.7 530.4,209.1 531.8,208.5 533.2,207.9 534.6,207.3 536.0,206.6 537.4,206.0 538.8,205.3 540.2,204.6 541.6,203.9 543.0,203.2 544.4,202.5 545.8,201.8 547.2,201.0 548.6,200.3 550.0,199.5 551.4,198.7 552.8,197.9 554.2,197.1 555.6,196.3 557.0,195.5 558.4,194.6 559.8,193.8 561.2,192.9 562.6,192.0 564.0,191.1 565.4,190.3 566.8,189.3 568.2,188.4 569.6,187.5 571.0,186.6 572.4,185.6 573.8,184.7 575.2,183.7 576.6,182.8 578.0,181.8 579.4,180.8 580.8,179.8 582.2,178.8 583.6,177.8 585.0,176.8 586.4,175.8 587.8,174.7 589.2,173.7 590.6,172.7 592.0,171.6 593.4,170.6 594.8,169.5 596.2,168.5 597.6,167.4 599.0,166.3 600.4,165.3 601.8,164.2 603.2,163.1 604.6,162.0 606.0,161.0 607.4,159.9 608.8,158.8 610.2,157.7 611.6,156.6 613.0,155.5 614.4,154.4 615.8,153.3 617.2,152.2 618.6,151.1 620.0,150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="150.0" x2="640.0" y2="150.0" stroke="currentColor" stroke-width="1"/>
+<text x="200.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N pole</text>
+<text x="480.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S pole</text>
+<line x1="340.0" y1="50.0" x2="340.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="340.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180° = one pole pitch</text>
+<circle cx="60.0" cy="150.0" r="7.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.35" stroke-width="2"/>
+<circle cx="340.0" cy="150.0" r="7.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.35" stroke-width="2"/>
+<path d="M 60.0 138 Q 200.0 0 340.0 138" stroke="#2f6bff" fill="none" stroke-width="2"/>
+<text x="200.0" y="15.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">full pitch: span 180°</text>
+<circle cx="83.3" cy="150.0" r="7.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.35" stroke-width="2"/>
+<circle cx="316.7" cy="150.0" r="7.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.35" stroke-width="2"/>
+<path d="M 83.3 162 Q 200.0 270 316.7 162" stroke="#e5484d" fill="none" stroke-width="2"/>
+<text x="200.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">short pitch: span 180° − α</text>
+<text x="650.0" y="110.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">kp = cos(α/2)</text>
+<text x="650.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(α = 30° here:</text>
+<text x="650.0" y="154.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">kp = cos 15° = 0.966)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings') AND cs.slug = 'main'), 'em5-distribution', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 280">
+<line x1="60.0" y1="220.0" x2="171.0" y2="220.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="180.0,220.0 171.0,224.1 171.0,215.9" fill="#2f6bff"/>
+<text x="120.0" y="236.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 1</text>
+<line x1="180.0" y1="220.0" x2="284.3" y2="182.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="292.8,179.0 285.7,185.8 282.9,178.2" fill="#2f6bff"/>
+<text x="236.4" y="215.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 2</text>
+<line x1="292.8" y1="179.0" x2="377.8" y2="107.6" stroke="#2f6bff" stroke-width="2.4"/><polygon points="384.7,101.8 380.4,110.7 375.2,104.5" fill="#2f6bff"/>
+<text x="338.7" y="156.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 3</text>
+<line x1="60.0" y1="220.0" x2="376.2" y2="104.9" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="384.7,101.8 377.6,108.7 374.8,101.1" fill="#8e4ec6"/>
+<text x="212.3" y="144.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">phasor sum</text>
+<text x="60.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each coil''s emf is shifted by the slot angle β = 20°</text>
+<text x="470.0" y="90.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">kd = phasor sum ÷ arithmetic sum</text>
+<text x="470.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">kd = sin(mβ/2) / (m · sin(β/2))</text>
+<text x="470.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">here m = 3, β = 20°:</text>
+<text x="470.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">kd = sin 30° / (3 sin 10°) = 0.960</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-energy'), 1, 'Electromechanical energy conversion', '## The one idea behind every machine
+
+A DC motor, a transformer, an alternator and a relay look nothing alike. But every one of them converts energy the same way: through a **magnetic field** that sits between an electrical circuit and a mechanical (or another electrical) system. Energy flows in from one side, is stored for a moment in the field, and flows out the other side.
+
+This topic gives the single rule behind all of them: **the force or torque always acts to increase the inductance**, that is, to make the magnetic path easier. Once you feel that, relays, reluctance motors and the salient-pole reluctance torque all make sense.
+
+## The energy balance
 
 ```formula
-Energy balance: $$\text{Electrical input} = \text{mechanical output} + \Delta\text{stored field energy} + \text{losses}$$
-Force on a moving part (from field energy $W_f$ or co-energy $W_f''$):
-$$F = -\frac{\partial W_f}{\partial x}\Big|_{\lambda\ \text{const}} = \frac{\partial W_f''}{\partial x}\Big|_{i\ \text{const}}$$
-For a linear system with inductance $L(x)$: $$F = \frac12i^2\frac{dL}{dx}, \qquad T = \frac12i^2\frac{dL}{d\theta}$$
+$$\text{Electrical energy in} = \text{mechanical energy out} + \text{increase in stored field energy} + \text{losses}$$
+```
+
+When a part moves, some of the electrical energy goes into mechanical work and some changes the energy stored in the field. Working out how much goes to each gives the force.
+
+## Force and torque from inductance
+
+```formula
+From the field energy $W_f$ or the co-energy $W_f''$:
+$$F = -\frac{\partial W_f}{\partial x}\Big|_{\lambda\ \text{constant}} = +\frac{\partial W_f''}{\partial x}\Big|_{i\ \text{constant}}$$
+For a linear magnetic system with inductance $L(x)$ or $L(\theta)$, both give the same simple result:
+$$\fx{F = \frac12 i^2\frac{dL}{dx}}, \qquad \fx{T = \frac12 i^2\frac{dL}{d\theta}}$$
+```
+
+Read the torque formula in words: the torque is in the direction that **increases** $L$. A piece of iron near a coil is pulled to where the inductance is largest, which is where the flux has the easiest path. The current can be AC or DC: $i^2$ is always positive, so the pull is always the same way.
+
+```remember
+- This pull is **reluctance torque**: it needs a varying reluctance (a **salient**, non-round shape) and works even with only one winding.
+- A relay, a solenoid, a lifting magnet and a **reluctance motor** all work on this alone.
+```
+
+![Inductance and reluctance torque against rotor angle](fig:em5-reluctance)
+
+```example Worked example 1: reluctance torque
+A coil carries $\given{2\ \text{A}}$. The inductance of the magnetic system varies as $\given{L(\theta) = 0.1 + 0.05\cos2\theta}$ H. Find the torque at $\given{\theta = 45°}$.
+:::given $i = 2$ A, $L = 0.1 + 0.05\cos2\theta$
+:::find $T$ at $45°$
+:::step Differentiate: $\fx{dL/d\theta = -0.1\sin2\theta}$
+at $45°$: $-0.1\sin90° = -0.1$ H/rad
+:::step $\fx{T = \frac12 i^2\, dL/d\theta}$
+$\frac12 \times 4 \times (-0.1) = -0.2$ N·m
+:::answer $\ans{T = -0.2\ \text{N·m}}$. The minus sign means it pulls $\theta$ **back towards 0°**, where $L$ is largest.
+```
+
+```example Worked example 2: force on a plunger
+The inductance of a solenoid rises with plunger position as $\given{L = 0.2 + 2x}$ H ($x$ in metres). Find the force when the coil carries $\given{3\ \text{A}}$.
+:::given $dL/dx = 2$ H/m, $i = 3$ A
+:::find $F$
+:::step $\fx{F = \frac12 i^2\, dL/dx}$
+$\frac12 \times 9 \times 2$
+:::step Work it out
+$9$ N
+:::answer $\ans{9\ \text{N}}$, pulling the plunger further in (towards higher $L$)
+```
+
+## Two windings: alignment torque
+
+Most real machines have two windings, one on the stator and one on the rotor, with self-inductances $L_1$, $L_2$ and mutual inductance $M$.
+
+```formula
+$$T = \frac12 i_1^2\frac{dL_1}{d\theta} + \frac12 i_2^2\frac{dL_2}{d\theta} + i_1 i_2\frac{dM}{d\theta}$$
+- The first two terms are **reluctance torques**; they vanish if the iron is round (no saliency).
+- The last term is the **alignment (mutual) torque**: two magnets trying to line up. It is the main torque in DC, synchronous and induction machines.
+```
+
+```definition
+- **Singly excited system** (one winding: relay, reluctance motor): only reluctance torque, so it **needs saliency**.
+- **Doubly excited system** (two windings: DC, synchronous machines): alignment torque, plus reluctance torque if salient.
+```
+
+This is exactly why a salient-pole synchronous machine has an extra $\sin2\delta$ term in its power equation, and a cylindrical one does not.
+
+## How steady torque is made
+
+Two magnetic fields produce torque by trying to line up. For the torque to be **steady**, the two fields must keep a **fixed angle** between them, which means they must be **stationary relative to each other**.
+
+```formula
+$$T = k\,\phi_s\,\phi_r\sin\delta$$
+$\delta$ = angle between the stator and rotor fields.
 ```
 
 ```remember
-- Torque always tries to **increase the inductance** (reduce reluctance): a piece of iron is pulled into the gap. This is **reluctance torque**.
-- With two windings: $T = \frac12i_1^2\dfrac{dL_1}{d\theta} + \frac12i_2^2\dfrac{dL_2}{d\theta} + i_1i_2\dfrac{dM}{d\theta}$. The last term is the main (alignment) torque in most machines.
+Every machine keeps its two fields locked together, each in its own way:
+- **DC machine:** the commutator keeps the armature field fixed at **90°** to the main field (maximum torque per ampere).
+- **Synchronous machine:** the rotor field turns at **synchronous speed**, exactly with the stator field.
+- **Induction machine:** rotor currents at slip frequency make a rotor field that turns at $sN_s$ relative to the rotor, which is **$N_s$ in space**, again locked to the stator field.
+If the two fields turn at different speeds, the torque averages **zero**: that is why a synchronous motor is not self-starting.
 ```
-
-```example Reluctance torque
-:::given
-A coil carries 2 A; its inductance changes as $L(\theta) = 0.1 + 0.05\cos2\theta$ H.
-:::find
-Torque at $\theta = 45^\circ$.
-:::step $\dfrac{dL}{d\theta} = -0.1\sin2\theta$; at $45^\circ$
-$-0.1$ H/rad
-:::step $T = \frac12i^2\dfrac{dL}{d\theta} = \frac12\times4\times(-0.1)$
-$-0.2$ N m
-:::answer
-**−0.2 N m** (it pulls $\theta$ back towards 0°, where L is largest).
-```
-
-## The rotating field and torque production
-
-```remember
-- Torque is produced by two magnetic fields trying to align; steady torque needs the stator and rotor fields to be **stationary relative to each other**.
-- DC machine: commutator keeps the armature field fixed at 90° to the main field.
-- Synchronous machine: rotor field turns at synchronous speed with the stator field.
-- Induction machine: rotor currents at slip frequency make a rotor field that also turns at synchronous speed in space.
-$$T = k\,\phi_s\phi_r\sin\delta$$ ($\delta$ = angle between the two fields)
-```
-
-## Singly and doubly excited systems
-
-- **Singly excited** (one winding, e.g. relay, reluctance motor): only reluctance torque, needs varying reluctance (saliency).
-- **Doubly excited** (two windings, e.g. synchronous and DC machines): alignment torque plus any reluctance torque.
 
 ## Generated emf in a rotating coil
 
 ```formula
-A coil of $N$ turns rotating at $\omega$ in a field gives $e = N\phi_m\omega\sin\omega t$, rms $E = 4.44fN\phi_m$.
-In a DC machine the commutator rectifies it: $E = \dfrac{\phi ZNP}{60A}$.
+A coil of $N$ turns rotating at $\omega$ in a flux $\phi_m$ gives
+$$e = N\phi_m\omega\sin\omega t, \qquad E_{rms} = 4.44 f N\phi_m$$
+In a DC machine the commutator rectifies this: $\fx{E = \dfrac{\phi ZNP}{60A}}$.
 ```
+
+## How the exam asks it
+
+```remember
+**One-liners that keep coming:**
+- $T = \frac12 i^2\,dL/d\theta$; $F = \frac12 i^2\,dL/dx$.
+- Force and torque always act to **increase inductance** (reduce reluctance).
+- Reluctance torque needs **saliency**; works with one winding (relay, reluctance motor).
+- With two windings, the main torque is $i_1i_2\,dM/d\theta$ (alignment torque).
+- Steady torque needs stator and rotor fields **stationary relative to each other**.
+- $T = k\phi_s\phi_r\sin\delta$.
+```
+
+**Typical GATE-style question:** *"In a singly excited electromechanical system, the developed torque tends to…"* The answer is: move the rotor to the position of **maximum inductance (minimum reluctance)**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-energy') AND cs.slug = 'main'), 'em5-reluctance', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<line x1="50.0" y1="173.4" x2="620.5" y2="173.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,173.4 616.5,170.4 616.5,176.4" fill="currentColor"/>
+<line x1="50.0" y1="278.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="628.5" y="173.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θ</text>
+<text x="43.0" y="184.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="181.8" y1="170.4" x2="181.8" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="181.8" y="186.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">45°</text>
+<line x1="313.6" y1="170.4" x2="313.6" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="313.6" y="186.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="445.4" y1="170.4" x2="445.4" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="445.4" y="186.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">135°</text>
+<line x1="577.2" y1="170.4" x2="577.2" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="577.2" y="186.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<polyline points="50.0,173.4 52.9,176.3 55.9,179.2 58.8,182.0 61.7,184.9 64.6,187.7 67.6,190.5 70.5,193.3 73.4,196.1 76.4,198.9 79.3,201.6 82.2,204.3 85.1,206.9 88.1,209.5 91.0,212.1 93.9,214.6 96.9,217.0 99.8,219.4 102.7,221.8 105.7,224.1 108.6,226.3 111.5,228.5 114.4,230.6 117.4,232.6 120.3,234.6 123.2,236.5 126.2,238.3 129.1,240.0 132.0,241.6 134.9,243.2 137.9,244.7 140.8,246.1 143.7,247.4 146.7,248.6 149.6,249.7 152.5,250.8 155.4,251.7 158.4,252.5 161.3,253.3 164.2,253.9 167.2,254.5 170.1,254.9 173.0,255.3 175.9,255.5 178.9,255.7 181.8,255.7 184.7,255.7 187.7,255.5 190.6,255.3 193.5,254.9 196.4,254.5 199.4,253.9 202.3,253.3 205.2,252.5 208.2,251.7 211.1,250.8 214.0,249.7 216.9,248.6 219.9,247.4 222.8,246.1 225.7,244.7 228.7,243.2 231.6,241.6 234.5,240.0 237.5,238.3 240.4,236.5 243.3,234.6 246.2,232.6 249.2,230.6 252.1,228.5 255.0,226.3 258.0,224.1 260.9,221.8 263.8,219.4 266.7,217.0 269.7,214.6 272.6,212.1 275.5,209.5 278.5,206.9 281.4,204.3 284.3,201.6 287.2,198.9 290.2,196.1 293.1,193.3 296.0,190.5 299.0,187.7 301.9,184.9 304.8,182.0 307.7,179.2 310.7,176.3 313.6,173.4 316.5,170.6 319.5,167.7 322.4,164.8 325.3,162.0 328.2,159.1 331.2,156.3 334.1,153.5 337.0,150.7 340.0,148.0 342.9,145.3 345.8,142.6 348.8,140.0 351.7,137.4 354.6,134.8 357.5,132.3 360.5,129.8 363.4,127.4 366.3,125.1 369.3,122.8 372.2,120.5 375.1,118.4 378.0,116.3 381.0,114.2 383.9,112.3 386.8,110.4 389.8,108.6 392.7,106.9 395.6,105.2 398.5,103.6 401.5,102.2 404.4,100.8 407.3,99.5 410.3,98.3 413.2,97.1 416.1,96.1 419.0,95.2 422.0,94.3 424.9,93.6 427.8,92.9 430.8,92.4 433.7,91.9 436.6,91.6 439.5,91.3 442.5,91.2 445.4,91.1 448.3,91.2 451.3,91.3 454.2,91.6 457.1,91.9 460.1,92.4 463.0,92.9 465.9,93.6 468.8,94.3 471.8,95.2 474.7,96.1 477.6,97.1 480.6,98.3 483.5,99.5 486.4,100.8 489.3,102.2 492.3,103.6 495.2,105.2 498.1,106.9 501.1,108.6 504.0,110.4 506.9,112.3 509.8,114.2 512.8,116.3 515.7,118.4 518.6,120.5 521.6,122.8 524.5,125.1 527.4,127.4 530.3,129.8 533.3,132.3 536.2,134.8 539.1,137.4 542.1,140.0 545.0,142.6 547.9,145.3 550.9,148.0 553.8,150.7 556.7,153.5 559.6,156.3 562.6,159.1 565.5,162.0 568.4,164.8 571.4,167.7 574.3,170.6 577.2,173.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,36.3 52.9,36.3 55.9,36.4 58.8,36.5 61.7,36.7 64.6,37.0 67.6,37.3 70.5,37.6 73.4,38.1 76.4,38.5 79.3,39.0 82.2,39.6 85.1,40.2 88.1,40.9 91.0,41.6 93.9,42.4 96.9,43.2 99.8,44.1 102.7,45.0 105.7,46.0 108.6,47.0 111.5,48.0 114.4,49.1 117.4,50.2 120.3,51.4 123.2,52.6 126.2,53.9 129.1,55.1 132.0,56.4 134.9,57.8 137.9,59.1 140.8,60.5 143.7,62.0 146.7,63.4 149.6,64.9 152.5,66.4 155.4,67.9 158.4,69.4 161.3,70.9 164.2,72.5 167.2,74.1 170.1,75.6 173.0,77.2 175.9,78.8 178.9,80.4 181.8,82.0 184.7,83.6 187.7,85.2 190.6,86.8 193.5,88.4 196.4,89.9 199.4,91.5 202.3,93.1 205.2,94.6 208.2,96.1 211.1,97.6 214.0,99.1 216.9,100.6 219.9,102.0 222.8,103.5 225.7,104.9 228.7,106.2 231.6,107.6 234.5,108.9 237.5,110.1 240.4,111.4 243.3,112.6 246.2,113.8 249.2,114.9 252.1,116.0 255.0,117.0 258.0,118.0 260.9,119.0 263.8,119.9 266.7,120.8 269.7,121.6 272.6,122.4 275.5,123.1 278.5,123.8 281.4,124.4 284.3,125.0 287.2,125.5 290.2,125.9 293.1,126.4 296.0,126.7 299.0,127.0 301.9,127.3 304.8,127.5 307.7,127.6 310.7,127.7 313.6,127.7 316.5,127.7 319.5,127.6 322.4,127.5 325.3,127.3 328.2,127.0 331.2,126.7 334.1,126.4 337.0,125.9 340.0,125.5 342.9,125.0 345.8,124.4 348.8,123.8 351.7,123.1 354.6,122.4 357.5,121.6 360.5,120.8 363.4,119.9 366.3,119.0 369.3,118.0 372.2,117.0 375.1,116.0 378.0,114.9 381.0,113.8 383.9,112.6 386.8,111.4 389.8,110.1 392.7,108.9 395.6,107.6 398.5,106.2 401.5,104.9 404.4,103.5 407.3,102.0 410.3,100.6 413.2,99.1 416.1,97.6 419.0,96.1 422.0,94.6 424.9,93.1 427.8,91.5 430.8,89.9 433.7,88.4 436.6,86.8 439.5,85.2 442.5,83.6 445.4,82.0 448.3,80.4 451.3,78.8 454.2,77.2 457.1,75.6 460.1,74.1 463.0,72.5 465.9,70.9 468.8,69.4 471.8,67.9 474.7,66.4 477.6,64.9 480.6,63.4 483.5,62.0 486.4,60.5 489.3,59.1 492.3,57.8 495.2,56.4 498.1,55.1 501.1,53.9 504.0,52.6 506.9,51.4 509.8,50.2 512.8,49.1 515.7,48.0 518.6,47.0 521.6,46.0 524.5,45.0 527.4,44.1 530.3,43.2 533.3,42.4 536.2,41.6 539.1,40.9 542.1,40.2 545.0,39.6 547.9,39.0 550.9,38.5 553.8,38.1 556.7,37.6 559.6,37.3 562.6,37.0 565.5,36.7 568.4,36.5 571.4,36.4 574.3,36.3 577.2,36.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="61.7" y="27.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L(θ) (dashed): largest when the iron lines up with the coil</text>
+<text x="190.6" y="266.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">torque = ½ i² dL/dθ: pulls θ back towards the high-L position</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-rotating-field'), 1, 'Rotating field, crawling and cogging', '## The workhorse of every power station
 
 Walk through any thermal power station, like APGCL''s Namrup or Lakwa plants. The boiler feed pumps, the induced-draft and forced-draft fans, the cooling water pumps, the coal mills and the conveyors are almost all driven by **three-phase induction motors**. A cage induction motor has no brushes, no commutator and no DC supply. You connect three wires and it runs for years. That is why it carries more industrial load than every other motor put together, and why the exam asks about it every year.
