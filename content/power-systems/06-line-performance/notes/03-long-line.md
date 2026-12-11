@@ -16,6 +16,8 @@ Over the small piece $dx$:
 
 Combining these two gives a wave equation. Its solution brings in two new constants of the line.
 
+![A long line has its series and shunt parameters spread all along it](fig:c-ps6-distributed)
+
 ## Characteristic (surge) impedance $Z_c$
 
 ```formula
@@ -137,7 +139,7 @@ Then $Z_c = \sqrt{l/c}$ (purely resistive), $\alpha = \sqrt{rg}$, and $\beta = \
 
 Telephone lines were made distortionless by adding inductance (loading coils) to raise $l$.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $Z_c = \sqrt{z/y}$; lossless $Z_c = \sqrt{l/c}$; independent of length; overhead ≈ 400 Ω, cable ≈ 40 Ω.
@@ -151,3 +153,5 @@ Telephone lines were made distortionless by adding inductance (loading coils) to
 - Length does not enter $Z_c$; it enters $\gamma l$.
 - $\cosh(j x) = \cos x$, but $\sinh(jx) = j\sin x$ (keep the $j$).
 ```
+
+**Typical GATE-style question:** *"The surge impedance of a 400 km lossless line is 400 Ω. For an 800 km line of the same type it is…"* **Still 400 Ω** (it does not depend on length).

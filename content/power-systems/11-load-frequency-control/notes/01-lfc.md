@@ -1,3 +1,7 @@
+## Frequency is the grid's speedometer
+
+Every generator in the grid spins in step, and their common speed is the frequency. When load rises and nobody adds fuel, the extra energy comes out of the spinning rotors, they slow down, and the frequency falls. So the frequency is a live measure of the balance between generation and load: falling means "short of power", rising means "too much". Load frequency control is the system that watches the frequency and adjusts the steam or water to every turbine to keep it at 50 Hz.
+
 ## Frequency and load balance
 
 When load rises, generators slow down (their kinetic energy supplies the difference), and the frequency falls. **Load frequency control (LFC)** adjusts **turbine input** (steam/water) to match load and hold frequency.
@@ -32,6 +36,8 @@ $30$ MW
 **130 MW.**
 ```
 
+![Governor droop characteristic](fig:c-ps11-droop)
+
 ## Several units in one area
 
 ```formula
@@ -56,6 +62,8 @@ $0.04$ and $0.05$ pu
 **Δf = −0.004 pu; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu.**
 ```
 
+![Frequency after a load increase, with and without secondary control](fig:c-ps11-response)
+
 ## Primary and secondary control
 
 ```remember
@@ -63,3 +71,15 @@ $0.04$ and $0.05$ pu
 - **Secondary control (supplementary / automatic generation control, AGC):** an **integral** controller resets the governor set points to bring frequency back to 50 Hz (zero steady-state error).
 - **Two-area systems:** each area controls its **area control error** $ACE = \Delta P_{tie} + B\Delta f$, so each area absorbs its own load change and tie-line flow returns to schedule.
 ```
+
+## How the exam asks it
+
+```remember
+- Droop $R = \Delta f/\Delta P$; units share a load change in proportion to $1/R$.
+- $\Delta f = -\Delta P_L / (\sum 1/R + D)$.
+- Primary (governor) control leaves a **steady-state frequency error**; secondary (integral, AGC) control removes it.
+- Two areas: each controls its ACE $= \Delta P_{tie} + B\Delta f$.
+- P–f loop (governor) and Q–V loop (AVR) are nearly independent.
+```
+
+**Typical GATE-style question:** *"Two generators with droops of 4 % and 5 % (same base) share a load increase in the ratio…"* $1/0.04 : 1/0.05 =$ **5 : 4**.

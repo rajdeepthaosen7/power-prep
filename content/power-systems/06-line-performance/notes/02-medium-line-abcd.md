@@ -37,6 +37,8 @@ $$I_S = Y\,V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
 
 Compare: the two models share the same $A$ and $D$; they differ in where the extra factor $\left(1 + YZ/4\right)$ appears.
 
+![Nominal π and nominal T models of a medium line](fig:c-ps6-pi-t)
+
 ## ABCD (transmission) constants
 
 Every line model above has the same shape: $V_S$ and $I_S$ are each a straight combination of $V_R$ and $I_R$. So we can write **any** line, short or long, as a two-port network:
@@ -136,7 +138,7 @@ $23.9$ A
 About 24 A. It flows even at no load, and it grows with **voltage** and **length**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Medium line: capacitance lumped; nominal π (half $Y$ at each end) or nominal T (all $Y$ in the middle).
@@ -150,3 +152,5 @@ About 24 A. It flows even at no load, and it grows with **voltage** and **length
 - In nominal π, $B = Z$ exactly; in nominal T, $C = Y$ exactly. Do not swap them.
 - Cascade: multiply matrices in the order the power flows (S side first).
 ```
+
+**Typical GATE-style question:** *"For a short transmission line, the ABCD constants are…"* $A = D = 1$, $B = Z$, $C = 0$.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 200">
+<circle cx="50.0" cy="80.0" r="22.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="50.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="72.0" y1="80.0" x2="110.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="150.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="168.0" y1="80.0" x2="330.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="350.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="370.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="388.0" y1="80.0" x2="450.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="450.0" y1="80.0" x2="450.0" y2="101.0" stroke="currentColor" stroke-width="2"/><polygon points="450.0,110.0 445.9,101.0 454.1,101.0" fill="currentColor"/>
+<text x="470.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="140.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T1 11/132 kV</text>
+<text x="360.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T2 132/33 kV</text>
+<text x="250.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<rect x="15" y="130" width="123" height="26" rx="4" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="76.5" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">zone 1: base 11 kV</text>
+<rect x="142" y="130" width="216" height="26" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="250.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zone 2: base 132 kV</text>
+<rect x="362" y="130" width="158" height="26" rx="4" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="441.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zone 3: base 33 kV</text>
+<text x="268.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one MVA base everywhere; the kV base changes by each transformer's ratio</text>
+</svg>

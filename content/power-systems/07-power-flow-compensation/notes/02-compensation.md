@@ -1,3 +1,7 @@
+## Keeping the voltage in its lane
+
+A line is like a long hose that leaks a little (capacitance makes reactive power) and resists flow (inductance uses reactive power). At night, with little load, the line makes more reactive power than it uses and the far-end voltage creeps **up**. In the evening peak it uses more than it makes and the voltage **sags**. Compensation means adding equipment that takes in or gives out reactive power, so the voltage stays near its rated value at every load, and the line can carry more.
+
 ## Why compensate?
 
 A line both **produces** reactive power (its shunt capacitance) and **absorbs** it (series inductance, $I^2X$). At light load the capacitance wins and the voltage rises; at heavy load the inductance wins and the voltage sags. Compensation keeps voltages within limits and raises power transfer.
@@ -43,6 +47,8 @@ $100.04$ MVAR
 **100.04 MVAR.**
 ```
 
+![Series capacitor, shunt reactor and shunt capacitor on a line](fig:c-ps7-compensation)
+
 ## Power factor correction
 
 ```formula
@@ -80,6 +86,8 @@ $0.80$
 **0.80 lagging.**
 ```
 
+![Power factor correction: P stays the same, the capacitor supplies part of Q](fig:c-ps7-pf)
+
 ## Series compensation
 
 ```definition
@@ -99,3 +107,15 @@ Problems: **sub-synchronous resonance** (SSR) with turbine-generator shafts; hig
 - Shunt capacitors improve **power factor**; series capacitors mainly improve **power transfer and voltage drop**.
 - A series capacitor does little for a load with near-unity power factor in a **distribution** line where R dominates.
 ```
+
+## How the exam asks it
+
+```remember
+- Light load / Ferranti rise → **shunt reactor**. Heavy load / low pf → **shunt capacitor**.
+- Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+- Shunt capacitor $Q \propto V^2 f$; shunt reactor $Q \propto V^2/f$.
+- **Series capacitor**: raises power transfer and stability, cuts voltage drop and flicker; risk of **sub-synchronous resonance**.
+- Synchronous condenser: over-excited gives VAr, under-excited absorbs VAr.
+```
+
+**Typical GATE-style question:** *"Series capacitors on long EHV lines are used mainly to…"* **Increase power transfer capability (and improve stability).**

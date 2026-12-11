@@ -1,3 +1,7 @@
+## What load flow is for
+
+Before a new line, generator or factory is connected, the grid operator wants to know: what will every bus voltage be, how much will flow on every line, and what will the losses be? Answering that is **load flow** (power flow). It is a steady-state calculation, run thousands of times a day in every control centre. It needs two things: a compact description of the network (the **bus admittance matrix**, $Y_{bus}$) and a list of what is known at each bus.
+
 ## Why a bus admittance matrix?
 
 Load flow solves the network's node equations $\mathbf I = \mathbf Y_{bus}\mathbf V$ at every bus. $\mathbf Y_{bus}$ is built directly from the line and transformer data.
@@ -44,6 +48,8 @@ $2b = 7000$
 **b = 3500.**
 ```
 
+![The three kinds of bus and what is given at each](fig:c-ps9-bus-types)
+
 ## Bus types
 
 | Bus | Specified | Unknown |
@@ -57,3 +63,14 @@ $2b = 7000$
 - P at PV buses comes from **economic load dispatch**.
 - If a PV generator hits its **Q limit**, Q is fixed at that limit and the bus is treated as **PQ**.
 ```
+
+## How the exam asks it
+
+```remember
+- $Y_{ii}$ = sum of all admittances at bus $i$ (including half line charging); $Y_{ik} = -y_{ik}$.
+- $Y_{bus}$ is **symmetric and sparse**; non-zero entries $= N + 2b$.
+- Slack bus: $|V|$, δ given. PV: P, $|V|$ given. PQ: P, Q given.
+- A PV bus that hits its Q limit becomes a **PQ** bus.
+```
+
+**Typical GATE-style question:** *"In load flow, the slack bus is needed because…"* **The losses are not known in advance** and someone has to supply them.

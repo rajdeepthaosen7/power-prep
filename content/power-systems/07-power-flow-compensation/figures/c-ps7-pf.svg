@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 280">
+<line x1="60.0" y1="250.0" x2="219.0" y2="250.0" stroke="currentColor" stroke-width="2.4"/><polygon points="228.0,250.0 219.0,254.1 219.0,245.9" fill="currentColor"/>
+<text x="144.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = 12 MW (unchanged)</text>
+<line x1="228.0" y1="250.0" x2="228.0" y2="35.0" stroke="#e5484d" stroke-width="2"/><polygon points="228.0,26.0 232.1,35.0 223.9,35.0" fill="#e5484d"/>
+<text x="236.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Q1 = 16 MVAr</text>
+<line x1="60.0" y1="250.0" x2="222.6" y2="33.2" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="228.0,26.0 225.8,35.6 219.4,30.8" fill="#e5484d"/>
+<text x="100.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">before: pf 0.6</text>
+<line x1="60.0" y1="250.0" x2="220.8" y2="129.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="228.0,124.0 223.2,132.6 218.4,126.2" fill="#1f9d55"/>
+<text x="170.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">after: pf 0.8</text>
+<line x1="348.0" y1="26.0" x2="348.0" y2="124.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="358.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">capacitor Qc = 16 − 9 = 7 MVAr</text>
+<text x="268.0" y="187.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Q2 = 9 MVAr still from the supply</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 320">
+<line x1="60.0" y1="30.0" x2="60.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<line x1="380.0" y1="30.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<line x1="60.0" y1="60.0" x2="160.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="160.0,60.0 172.0,66.0 184.0,54.0 196.0,66.0 208.0,54.0 220.0,66.0 232.0,54.0 244.0,66.0 256.0,54.0 268.0,66.0 280.0,60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="60.0" x2="380.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">jX</text>
+<text x="60.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_S at angle δ</text>
+<text x="380.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_R at angle 0</text>
+<line x1="140.0" y1="82.0" x2="291.0" y2="82.0" stroke="#1f9d55" stroke-width="2"/><polygon points="300.0,82.0 291.0,86.0 291.0,78.0" fill="#1f9d55"/>
+<text x="220.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">P flows from leading angle to lagging</text>
+<line x1="470.0" y1="284.0" x2="780.5" y2="284.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="782.5,284.0 776.5,281.0 776.5,287.0" fill="currentColor"/>
+<line x1="470.0" y1="288.0" x2="470.0" y2="118.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="470.0,116.0 467.0,122.0 473.0,122.0" fill="currentColor"/>
+<text x="788.5" y="284.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="463.0" y="295.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="610.4" y1="281.0" x2="610.4" y2="287.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="610.4" y="297.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="750.9" y1="281.0" x2="750.9" y2="287.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="750.9" y="297.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="467.0" y1="159.2" x2="473.0" y2="159.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="464.0" y="159.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Pmax</text>
+<line x1="610.4" y1="284.0" x2="610.4" y2="159.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="470.0,284.0 472.8,280.1 475.6,276.2 478.4,272.3 481.2,268.4 484.0,264.5 486.9,260.6 489.7,256.8 492.5,253.0 495.3,249.2 498.1,245.4 500.9,241.7 503.7,238.1 506.5,234.4 509.3,230.9 512.1,227.3 514.9,223.9 517.8,220.5 520.6,217.1 523.4,213.9 526.2,210.6 529.0,207.5 531.8,204.4 534.6,201.5 537.4,198.6 540.2,195.8 543.0,193.0 545.8,190.4 548.7,187.8 551.5,185.4 554.3,183.0 557.1,180.8 559.9,178.6 562.7,176.6 565.5,174.6 568.3,172.8 571.1,171.1 573.9,169.5 576.7,168.0 579.5,166.6 582.4,165.3 585.2,164.2 588.0,163.1 590.8,162.2 593.6,161.4 596.4,160.7 599.2,160.2 602.0,159.8 604.8,159.4 607.6,159.3 610.4,159.2 613.3,159.3 616.1,159.4 618.9,159.8 621.7,160.2 624.5,160.7 627.3,161.4 630.1,162.2 632.9,163.1 635.7,164.2 638.5,165.3 641.3,166.6 644.2,168.0 647.0,169.5 649.8,171.1 652.6,172.8 655.4,174.6 658.2,176.6 661.0,178.6 663.8,180.8 666.6,183.0 669.4,185.4 672.2,187.8 675.1,190.4 677.9,193.0 680.7,195.8 683.5,198.6 686.3,201.5 689.1,204.4 691.9,207.5 694.7,210.6 697.5,213.9 700.3,217.1 703.1,220.5 706.0,223.9 708.8,227.3 711.6,230.9 714.4,234.4 717.2,238.1 720.0,241.7 722.8,245.4 725.6,249.2 728.4,253.0 731.2,256.8 734.0,260.6 736.9,264.5 739.7,268.4 742.5,272.3 745.3,276.2 748.1,280.1 750.9,284.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="482.5" y="140.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P = (V_S V_R / X) sin δ</text>
+<text x="220.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P depends mainly on δ;</text>
+<text x="220.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q depends mainly on |V_S| − |V_R|</text>
+</svg>

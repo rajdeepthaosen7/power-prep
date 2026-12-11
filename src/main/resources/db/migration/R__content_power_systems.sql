@@ -3133,6 +3133,8 @@ $6000 + 480 = 6480$ V
 $V_S \approx 6480$ V. The exact phasor sum is $6480 + j140$, magnitude 6481.5 V, so the shortcut is very good.
 ```
 
+![Phasor diagram of a short line at lagging power factor](fig:c-ps6-short-phasor)
+
 ## Voltage regulation
 
 ```definition
@@ -3238,7 +3240,7 @@ $30/31.2 = 0.9615$
 96.2 %.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Short line: only series $R + jX$; $I_S = I_R$; regulation $= (V_S - V_R)/V_R$.
@@ -3253,7 +3255,25 @@ $30/31.2 = 0.9615$
 - Zero regulation needs **leading** pf; maximum regulation needs **lagging** pf. Do not swap $R/X$ and $X/R$.
 - Regulation is divided by the **full-load** receiving voltage, not by $V_S$.
 ```
+
+**Typical GATE-style question:** *"A short line has $R = X$. The load power factor for zero voltage regulation is…"* $\tan\phi = R/X = 1$, so **0.707 leading**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models') AND cs.slug = 'main'), 'c-ps6-short-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<line x1="60.0" y1="190.0" x2="351.0" y2="190.0" stroke="currentColor" stroke-width="2.4"/><polygon points="360.0,190.0 351.0,194.1 351.0,185.9" fill="currentColor"/>
+<text x="210.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V_R (reference)</text>
+<line x1="60.0" y1="190.0" x2="140.8" y2="250.6" stroke="#1f9d55" stroke-width="2"/><polygon points="148.0,256.0 138.4,253.8 143.2,247.4" fill="#1f9d55"/>
+<text x="156.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I (lags by φ)</text>
+<line x1="360.0" y1="190.0" x2="400.8" y2="220.6" stroke="#d9822b" stroke-width="2"/><polygon points="408.0,226.0 398.4,223.8 403.2,217.4" fill="#d9822b"/>
+<text x="414.0" y="236.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">IR (along I)</text>
+<line x1="408.0" y1="226.0" x2="486.6" y2="121.2" stroke="#8e4ec6" stroke-width="2"/><polygon points="492.0,114.0 489.8,123.6 483.4,118.8" fill="#8e4ec6"/>
+<text x="470.0" y="184.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">jIX (90° ahead of I)</text>
+<line x1="60.0" y1="190.0" x2="483.1" y2="115.6" stroke="#e5484d" stroke-width="2.4"/><polygon points="492.0,114.0 483.8,119.5 482.4,111.6" fill="#e5484d"/>
+<text x="266.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_S = V_R + IR + jIX</text>
+<line x1="360" y1="190" x2="512.0" y2="190" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="360.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The part of IZ along V_R is I(R cos φ + X sin φ):</text>
+<text x="360.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">that is almost the whole rise from V_R to V_S</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line'), 1, 'Medium lines and ABCD constants', '## Why a medium line needs a new model
 
 In a line longer than about 80 km, the **capacitance** between the conductors can no longer be ignored. It draws a **charging current** $I_C$ that flows even when no load is connected. So now the sending-end current is **not** equal to the receiving-end current:
@@ -3292,6 +3312,8 @@ $$I_S = Y\,V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
 ```
 
 Compare: the two models share the same $A$ and $D$; they differ in where the extra factor $\left(1 + YZ/4\right)$ appears.
+
+![Nominal π and nominal T models of a medium line](fig:c-ps6-pi-t)
 
 ## ABCD (transmission) constants
 
@@ -3392,7 +3414,7 @@ $23.9$ A
 About 24 A. It flows even at no load, and it grows with **voltage** and **length**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Medium line: capacitance lumped; nominal π (half $Y$ at each end) or nominal T (all $Y$ in the middle).
@@ -3406,7 +3428,39 @@ About 24 A. It flows even at no load, and it grows with **voltage** and **length
 - In nominal π, $B = Z$ exactly; in nominal T, $C = Y$ exactly. Do not swap them.
 - Cascade: multiply matrices in the order the power flows (S side first).
 ```
+
+**Typical GATE-style question:** *"For a short transmission line, the ABCD constants are…"* $A = D = 1$, $B = Z$, $C = 0$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-pi-t', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 200">
+<text x="170.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Nominal π: C split, half at each end</text>
+<line x1="20.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="90" y="52.0" width="160" height="16" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="170.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z = R + jX</text>
+<line x1="250.0" y1="60.0" x2="320.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="20.0" y1="150.0" x2="320.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="48.0" y1="100.0" x2="72.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="48.0" y1="110.0" x2="72.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="110.0" x2="60.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="78.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Y/2</text>
+<line x1="280.0" y1="60.0" x2="280.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="268.0" y1="100.0" x2="292.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="268.0" y1="110.0" x2="292.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="298.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Y/2</text>
+<text x="20.0" y="45.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="320.0" y="45.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="520.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Nominal T: C lumped in the middle</text>
+<line x1="370.0" y1="60.0" x2="390.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="390" y="52.0" width="100" height="16" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="440.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z/2</text>
+<line x1="490.0" y1="60.0" x2="550.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="550" y="52.0" width="100" height="16" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="600.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z/2</text>
+<line x1="650.0" y1="60.0" x2="670.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="370.0" y1="150.0" x2="670.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="60.0" x2="520.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="508.0" y1="100.0" x2="532.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="508.0" y1="110.0" x2="532.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="110.0" x2="520.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="538.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Y</text>
+<text x="335.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y = jωCl, the whole line''s shunt admittance; Z = the whole line''s series impedance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line'), 1, 'Long lines: surge impedance and propagation', '## Why a long line is different
 
 In a long line (above about 250 km) the series impedance and the shunt capacitance are **both spread evenly** along the whole length. Every small piece of line has a little series drop and a little charging current. Lumping them at one or two points (like the π or T model) is no longer accurate enough.
@@ -3424,6 +3478,8 @@ Over the small piece $dx$:
 - the current changes by the shunt current: $dI = V\,y\,dx$
 
 Combining these two gives a wave equation. Its solution brings in two new constants of the line.
+
+![A long line has its series and shunt parameters spread all along it](fig:c-ps6-distributed)
 
 ## Characteristic (surge) impedance $Z_c$
 
@@ -3546,7 +3602,7 @@ Then $Z_c = \sqrt{l/c}$ (purely resistive), $\alpha = \sqrt{rg}$, and $\beta = \
 
 Telephone lines were made distortionless by adding inductance (loading coils) to raise $l$.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $Z_c = \sqrt{z/y}$; lossless $Z_c = \sqrt{l/c}$; independent of length; overhead ≈ 400 Ω, cable ≈ 40 Ω.
@@ -3560,7 +3616,46 @@ Telephone lines were made distortionless by adding inductance (loading coils) to
 - Length does not enter $Z_c$; it enters $\gamma l$.
 - $\cosh(j x) = \cos x$, but $\sinh(jx) = j\sin x$ (keep the $j$).
 ```
+
+**Typical GATE-style question:** *"The surge impedance of a 400 km lossless line is 400 Ω. For an 800 km line of the same type it is…"* **Still 400 Ω** (it does not depend on length).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line') AND cs.slug = 'main'), 'c-ps6-distributed', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 175">
+<line x1="10.0" y1="50.0" x2="30.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="10.0" y1="130.0" x2="640.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="30.0,50.0 38.3,55.0 46.7,45.0 55.0,55.0 63.3,45.0 71.7,55.0 80.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="80.0" y1="50.0" x2="120.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="120.0" y1="50.0" x2="120.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="108.0" y1="85.0" x2="132.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="108.0" y1="95.0" x2="132.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="120.0" y1="95.0" x2="120.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="130.0,50.0 138.3,55.0 146.7,45.0 155.0,55.0 163.3,45.0 171.7,55.0 180.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="180.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="208.0" y1="85.0" x2="232.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="208.0" y1="95.0" x2="232.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="220.0" y1="95.0" x2="220.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="230.0,50.0 238.3,55.0 246.7,45.0 255.0,55.0 263.3,45.0 271.7,55.0 280.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="50.0" x2="320.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="308.0" y1="85.0" x2="332.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="308.0" y1="95.0" x2="332.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="95.0" x2="320.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="330.0,50.0 338.3,55.0 346.7,45.0 355.0,55.0 363.3,45.0 371.7,55.0 380.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="420.0" y1="50.0" x2="420.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="408.0" y1="85.0" x2="432.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="408.0" y1="95.0" x2="432.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="420.0" y1="95.0" x2="420.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="430.0,50.0 438.3,55.0 446.7,45.0 455.0,55.0 463.3,45.0 471.7,55.0 480.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="480.0" y1="50.0" x2="520.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="50.0" x2="520.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="508.0" y1="85.0" x2="532.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="508.0" y1="95.0" x2="532.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="95.0" x2="520.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="530.0,50.0 538.3,55.0 546.7,45.0 555.0,55.0 563.3,45.0 571.7,55.0 580.0,50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="580.0" y1="50.0" x2="620.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="620.0" y1="50.0" x2="620.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="608.0" y1="85.0" x2="632.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="608.0" y1="95.0" x2="632.0" y2="95.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="620.0" y1="95.0" x2="620.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="320.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A long line: tiny series z and shunt y in every metre</text>
+<text x="320.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the current and the voltage change all the way along, so lumping C is no longer good enough</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti'), 1, 'SIL, power limits and Ferranti effect', '## A line both makes and uses reactive power
 
 Think of a line as having two "reactive" parts that work against each other:
@@ -3625,6 +3720,8 @@ SIL = 400 MW.
 - **Bundled conductors** lower $l$ and raise $c$, so they **lower** $Z_c$ and **raise** SIL.
 - A cable has a very low $Z_c$ (≈ 40 Ω), so its SIL is very high: a cable almost always runs **below** SIL and makes lots of VAR.
 ```
+
+![Voltage along a line below, at and above its surge impedance loading](fig:c-ps6-sil)
 
 ## How much power can a line carry?
 
@@ -3725,7 +3822,9 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 - Also seen in the nominal-π model: $V_{R0} = V_S/A$ with $A < 1$ (topic 2).
 ```
 
-## Quick revision
+![Ferranti effect: at no load the charging current makes the receiving voltage rise](fig:c-ps6-ferranti)
+
+## How the exam asks it
 
 ```remember
 - Capacitance makes VAR ($\propto V^2$); inductance uses VAR ($\propto I^2$).
@@ -3740,7 +3839,44 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 - $\sqrt{l/c}$ is the impedance; $1/\sqrt{lc}$ is the speed. Do not mix them.
 - SIL uses **line** voltage squared (no factor 3).
 ```
+
+**Typical GATE-style question:** *"The Ferranti effect occurs on a long line when it is…"* **Lightly loaded or open at the receiving end**, giving $V_R > V_S$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-sil', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<line x1="60.0" y1="264.0" x2="568.0" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="570.0,264.0 564.0,261.0 564.0,267.0" fill="currentColor"/>
+<line x1="60.0" y1="268.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="576.0" y="264.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">distance</text>
+<text x="66.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<text x="53.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="60.0" y1="261.0" x2="60.0" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="60.0" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<line x1="517.4" y1="261.0" x2="517.4" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="517.4" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">receiving end</text>
+<line x1="57.0" y1="116.4" x2="63.0" y2="116.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="116.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<polyline points="60.0,116.4 64.6,115.5 69.1,114.5 73.7,113.6 78.3,112.7 82.9,111.8 87.4,110.8 92.0,109.9 96.6,109.0 101.2,108.1 105.7,107.2 110.3,106.2 114.9,105.3 119.5,104.4 124.0,103.5 128.6,102.6 133.2,101.7 137.8,100.8 142.3,99.9 146.9,99.0 151.5,98.2 156.1,97.3 160.6,96.4 165.2,95.5 169.8,94.7 174.4,93.8 178.9,93.0 183.5,92.1 188.1,91.3 192.6,90.4 197.2,89.6 201.8,88.8 206.4,88.0 210.9,87.1 215.5,86.3 220.1,85.6 224.7,84.8 229.2,84.0 233.8,83.2 238.4,82.5 243.0,81.7 247.5,81.0 252.1,80.2 256.7,79.5 261.3,78.8 265.8,78.1 270.4,77.4 275.0,76.7 279.6,76.0 284.1,75.3 288.7,74.7 293.3,74.0 297.9,73.4 302.4,72.7 307.0,72.1 311.6,71.5 316.1,70.9 320.7,70.3 325.3,69.7 329.9,69.2 334.4,68.6 339.0,68.1 343.6,67.6 348.2,67.1 352.7,66.6 357.3,66.1 361.9,65.6 366.5,65.1 371.0,64.7 375.6,64.2 380.2,63.8 384.8,63.4 389.3,63.0 393.9,62.6 398.5,62.2 403.1,61.9 407.6,61.5 412.2,61.2 416.8,60.9 421.4,60.5 425.9,60.2 430.5,60.0 435.1,59.7 439.6,59.5 444.2,59.2 448.8,59.0 453.4,58.8 457.9,58.6 462.5,58.4 467.1,58.2 471.7,58.1 476.2,57.9 480.8,57.8 485.4,57.7 490.0,57.6 494.5,57.5 499.1,57.5 503.7,57.4 508.3,57.4 512.8,57.4 517.4,57.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,116.4 64.6,116.4 69.1,116.4 73.7,116.4 78.3,116.4 82.9,116.4 87.4,116.4 92.0,116.4 96.6,116.4 101.2,116.4 105.7,116.4 110.3,116.4 114.9,116.4 119.5,116.4 124.0,116.4 128.6,116.4 133.2,116.4 137.8,116.4 142.3,116.4 146.9,116.4 151.5,116.4 156.1,116.4 160.6,116.4 165.2,116.4 169.8,116.4 174.4,116.4 178.9,116.4 183.5,116.4 188.1,116.4 192.6,116.4 197.2,116.4 201.8,116.4 206.4,116.4 210.9,116.4 215.5,116.4 220.1,116.4 224.7,116.4 229.2,116.4 233.8,116.4 238.4,116.4 243.0,116.4 247.5,116.4 252.1,116.4 256.7,116.4 261.3,116.4 265.8,116.4 270.4,116.4 275.0,116.4 279.6,116.4 284.1,116.4 288.7,116.4 293.3,116.4 297.9,116.4 302.4,116.4 307.0,116.4 311.6,116.4 316.1,116.4 320.7,116.4 325.3,116.4 329.9,116.4 334.4,116.4 339.0,116.4 343.6,116.4 348.2,116.4 352.7,116.4 357.3,116.4 361.9,116.4 366.5,116.4 371.0,116.4 375.6,116.4 380.2,116.4 384.8,116.4 389.3,116.4 393.9,116.4 398.5,116.4 403.1,116.4 407.6,116.4 412.2,116.4 416.8,116.4 421.4,116.4 425.9,116.4 430.5,116.4 435.1,116.4 439.6,116.4 444.2,116.4 448.8,116.4 453.4,116.4 457.9,116.4 462.5,116.4 467.1,116.4 471.7,116.4 476.2,116.4 480.8,116.4 485.4,116.4 490.0,116.4 494.5,116.4 499.1,116.4 503.7,116.4 508.3,116.4 512.8,116.4 517.4,116.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,116.4 64.6,117.8 69.1,119.2 73.7,120.6 78.3,122.0 82.9,123.3 87.4,124.7 92.0,126.1 96.6,127.5 101.2,128.9 105.7,130.3 110.3,131.6 114.9,133.0 119.5,134.4 124.0,135.7 128.6,137.1 133.2,138.4 137.8,139.8 142.3,141.1 146.9,142.4 151.5,143.8 156.1,145.1 160.6,146.4 165.2,147.7 169.8,149.0 174.4,150.3 178.9,151.6 183.5,152.8 188.1,154.1 192.6,155.4 197.2,156.6 201.8,157.8 206.4,159.1 210.9,160.3 215.5,161.5 220.1,162.7 224.7,163.9 229.2,165.0 233.8,166.2 238.4,167.3 243.0,168.5 247.5,169.6 252.1,170.7 256.7,171.8 261.3,172.9 265.8,173.9 270.4,175.0 275.0,176.0 279.6,177.0 284.1,178.0 288.7,179.0 293.3,180.0 297.9,181.0 302.4,181.9 307.0,182.8 311.6,183.7 316.1,184.6 320.7,185.5 325.3,186.4 329.9,187.2 334.4,188.0 339.0,188.9 343.6,189.6 348.2,190.4 352.7,191.2 357.3,191.9 361.9,192.6 366.5,193.3 371.0,194.0 375.6,194.7 380.2,195.3 384.8,195.9 389.3,196.5 393.9,197.1 398.5,197.7 403.1,198.2 407.6,198.7 412.2,199.2 416.8,199.7 421.4,200.2 425.9,200.6 430.5,201.0 435.1,201.4 439.6,201.8 444.2,202.2 448.8,202.5 453.4,202.8 457.9,203.1 462.5,203.4 467.1,203.6 471.7,203.9 476.2,204.1 480.8,204.3 485.4,204.4 490.0,204.6 494.5,204.7 499.1,204.8 503.7,204.9 508.3,204.9 512.8,204.9 517.4,205.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="220.1" y="52.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">light load (below SIL): voltage rises along the line</text>
+<text x="220.1" y="106.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load = SIL: flat voltage profile</text>
+<text x="220.1" y="190.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">heavy load (above SIL): voltage falls</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-ferranti', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 295">
+<line x1="80.0" y1="235.0" x2="451.0" y2="235.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="460.0,235.0 451.0,239.1 451.0,230.9" fill="#2f6bff"/>
+<text x="460.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_R</text>
+<line x1="80.0" y1="235.0" x2="80.0" y2="104.0" stroke="#1f9d55" stroke-width="2"/><polygon points="80.0,95.0 84.0,104.0 76.0,104.0" fill="#1f9d55"/>
+<text x="90.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I_c (leads V_R by 90°)</text>
+<line x1="460.0" y1="229.0" x2="389.0" y2="229.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="380.0,229.0 389.0,224.9 389.0,233.1" fill="#e5484d"/>
+<text x="420.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I_c X</text>
+<line x1="80.0" y1="265.0" x2="371.0" y2="265.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="380.0,265.0 371.0,269.1 371.0,260.9" fill="#8e4ec6"/>
+<text x="230.0" y="281.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">V_S = V_R − I_c X (shorter)</text>
+<text x="310.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At no load the only current is the charging current I_c.</text>
+<text x="310.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Its drop across X points backwards, so V_R ends up bigger than V_S.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves', '## Why waves travel on a line
 
 So far we looked at a line in **steady state**: 50 Hz voltages that have been on for a long time. Now think of a **sudden** event: lightning strikes the line, or a breaker closes. The voltage at that point jumps suddenly. Does the far end feel it at the same instant? No.
@@ -3854,7 +3990,9 @@ $-0.6\times50 = -30$ kV
 - The open end of a line sees **double** the incoming voltage. This is why line ends and transformers need surge arresters.
 ```
 
-## Quick revision
+![A voltage wave meeting an open end and a short-circuited end](fig:c-ps6-waves)
+
+## How the exam asks it
 
 ```remember
 - For a wave, the line is a resistance $Z_c$; $v = 1/\sqrt{lc}$.
@@ -3869,8 +4007,32 @@ $-0.6\times50 = -30$ kV
 - The reflected wave at a line-to-cable joint is **negative**.
 - In the lightning case use $Z_c/2$, not $Z_c$.
 ```
+
+**Typical GATE-style question:** *"A voltage surge reaches an open-circuited end of a line. The voltage there becomes…"* **Twice the incident voltage.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow'), 1, 'Power flow and transfer limit', '## Power flow over a line
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-waves', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 270">
+<text x="330.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Open end: wave reflects with the same sign</text>
+<line x1="40.0" y1="80.0" x2="460.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="460.0" y1="40.0" x2="460.0" y2="90.0" stroke="currentColor" stroke-width="3"/>
+<rect x="280" y="50" width="100" height="30" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<line x1="390.0" y1="65.0" x2="431.0" y2="65.0" stroke="#2f6bff" stroke-width="2"/><polygon points="440.0,65.0 431.0,69.0 431.0,61.0" fill="#2f6bff"/>
+<text x="330.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V</text>
+<text x="480.0" y="65.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">V doubles, I becomes 0</text>
+<text x="330.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Short-circuited end: wave reflects with opposite sign</text>
+<line x1="40.0" y1="200.0" x2="460.0" y2="200.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="460.0" y1="160.0" x2="460.0" y2="210.0" stroke="currentColor" stroke-width="3"/>
+<rect x="280" y="170" width="100" height="30" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<line x1="390.0" y1="185.0" x2="431.0" y2="185.0" stroke="#2f6bff" stroke-width="2"/><polygon points="440.0,185.0 431.0,189.1 431.0,180.9" fill="#2f6bff"/>
+<text x="330.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V</text>
+<text x="480.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V becomes 0, I doubles</text>
+<text x="330.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reflection coefficient of voltage = (ZL − Zc)/(ZL + Zc); matched end (ZL = Zc): no reflection</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow'), 1, 'Power flow and transfer limit', '## The two questions of every line
+
+When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line''s reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so they are worth learning well.
+
+## Power flow over a line
 
 Take a short lossless line of reactance $X$ between a sending bus $V_S\angle\delta$ and a receiving bus $V_R\angle0$.
 
@@ -3899,6 +4061,8 @@ $\dfrac{10000 - 8660}{5} = 268$ VAr
 **1000 W and 268 VAr** (sent by bus 1).
 ```
 
+![Two buses joined by a reactance, and the power-angle curve](fig:c-ps7-two-bus)
+
 ## Maximum power transfer (steady-state stability limit)
 
 ```formula
@@ -3926,8 +4090,53 @@ $0.25$
 - Hold voltages up with shunt compensation (SVC, STATCOM, synchronous condensers).
 - HVDC for very long distances.
 ```
+
+## How the exam asks it
+
+```remember
+- $P = \dfrac{V_SV_R}{X}\sin\delta$; maximum at $\delta = 90°$.
+- P follows the **angle**; Q follows the **voltage magnitude** difference.
+- $P_{max} \propto V^2$ and $\propto 1/X$.
+- Raise the limit: higher voltage, series capacitors, parallel lines, bundling.
+```
+
+**Typical GATE-style question:** *"In a power system, real power flows from…"* **The bus with the leading voltage angle to the bus with the lagging angle**, whatever the voltage magnitudes.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation'), 1, 'Reactive power compensation', '## Why compensate?
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow') AND cs.slug = 'main'), 'c-ps7-two-bus', '<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 320">
+<line x1="60.0" y1="30.0" x2="60.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<line x1="380.0" y1="30.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<line x1="60.0" y1="60.0" x2="160.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="160.0,60.0 172.0,66.0 184.0,54.0 196.0,66.0 208.0,54.0 220.0,66.0 232.0,54.0 244.0,66.0 256.0,54.0 268.0,66.0 280.0,60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="60.0" x2="380.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">jX</text>
+<text x="60.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_S at angle δ</text>
+<text x="380.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_R at angle 0</text>
+<line x1="140.0" y1="82.0" x2="291.0" y2="82.0" stroke="#1f9d55" stroke-width="2"/><polygon points="300.0,82.0 291.0,86.0 291.0,78.0" fill="#1f9d55"/>
+<text x="220.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">P flows from leading angle to lagging</text>
+<line x1="470.0" y1="284.0" x2="780.5" y2="284.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="782.5,284.0 776.5,281.0 776.5,287.0" fill="currentColor"/>
+<line x1="470.0" y1="288.0" x2="470.0" y2="118.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="470.0,116.0 467.0,122.0 473.0,122.0" fill="currentColor"/>
+<text x="788.5" y="284.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="463.0" y="295.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="610.4" y1="281.0" x2="610.4" y2="287.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="610.4" y="297.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="750.9" y1="281.0" x2="750.9" y2="287.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="750.9" y="297.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="467.0" y1="159.2" x2="473.0" y2="159.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="464.0" y="159.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Pmax</text>
+<line x1="610.4" y1="284.0" x2="610.4" y2="159.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="470.0,284.0 472.8,280.1 475.6,276.2 478.4,272.3 481.2,268.4 484.0,264.5 486.9,260.6 489.7,256.8 492.5,253.0 495.3,249.2 498.1,245.4 500.9,241.7 503.7,238.1 506.5,234.4 509.3,230.9 512.1,227.3 514.9,223.9 517.8,220.5 520.6,217.1 523.4,213.9 526.2,210.6 529.0,207.5 531.8,204.4 534.6,201.5 537.4,198.6 540.2,195.8 543.0,193.0 545.8,190.4 548.7,187.8 551.5,185.4 554.3,183.0 557.1,180.8 559.9,178.6 562.7,176.6 565.5,174.6 568.3,172.8 571.1,171.1 573.9,169.5 576.7,168.0 579.5,166.6 582.4,165.3 585.2,164.2 588.0,163.1 590.8,162.2 593.6,161.4 596.4,160.7 599.2,160.2 602.0,159.8 604.8,159.4 607.6,159.3 610.4,159.2 613.3,159.3 616.1,159.4 618.9,159.8 621.7,160.2 624.5,160.7 627.3,161.4 630.1,162.2 632.9,163.1 635.7,164.2 638.5,165.3 641.3,166.6 644.2,168.0 647.0,169.5 649.8,171.1 652.6,172.8 655.4,174.6 658.2,176.6 661.0,178.6 663.8,180.8 666.6,183.0 669.4,185.4 672.2,187.8 675.1,190.4 677.9,193.0 680.7,195.8 683.5,198.6 686.3,201.5 689.1,204.4 691.9,207.5 694.7,210.6 697.5,213.9 700.3,217.1 703.1,220.5 706.0,223.9 708.8,227.3 711.6,230.9 714.4,234.4 717.2,238.1 720.0,241.7 722.8,245.4 725.6,249.2 728.4,253.0 731.2,256.8 734.0,260.6 736.9,264.5 739.7,268.4 742.5,272.3 745.3,276.2 748.1,280.1 750.9,284.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="482.5" y="140.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P = (V_S V_R / X) sin δ</text>
+<text x="220.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P depends mainly on δ;</text>
+<text x="220.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q depends mainly on |V_S| − |V_R|</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation'), 1, 'Reactive power compensation', '## Keeping the voltage in its lane
+
+A line is like a long hose that leaks a little (capacitance makes reactive power) and resists flow (inductance uses reactive power). At night, with little load, the line makes more reactive power than it uses and the far-end voltage creeps **up**. In the evening peak it uses more than it makes and the voltage **sags**. Compensation means adding equipment that takes in or gives out reactive power, so the voltage stays near its rated value at every load, and the line can carry more.
+
+## Why compensate?
 
 A line both **produces** reactive power (its shunt capacitance) and **absorbs** it (series inductance, $I^2X$). At light load the capacitance wins and the voltage rises; at heavy load the inductance wins and the voltage sags. Compensation keeps voltages within limits and raises power transfer.
 
@@ -3972,6 +4181,8 @@ $100.04$ MVAR
 **100.04 MVAR.**
 ```
 
+![Series capacitor, shunt reactor and shunt capacitor on a line](fig:c-ps7-compensation)
+
 ## Power factor correction
 
 ```formula
@@ -4009,6 +4220,8 @@ $0.80$
 **0.80 lagging.**
 ```
 
+![Power factor correction: P stays the same, the capacitor supplies part of Q](fig:c-ps7-pf)
+
 ## Series compensation
 
 ```definition
@@ -4028,8 +4241,60 @@ Problems: **sub-synchronous resonance** (SSR) with turbine-generator shafts; hig
 - Shunt capacitors improve **power factor**; series capacitors mainly improve **power transfer and voltage drop**.
 - A series capacitor does little for a load with near-unity power factor in a **distribution** line where R dominates.
 ```
+
+## How the exam asks it
+
+```remember
+- Light load / Ferranti rise → **shunt reactor**. Heavy load / low pf → **shunt capacitor**.
+- Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+- Shunt capacitor $Q \propto V^2 f$; shunt reactor $Q \propto V^2/f$.
+- **Series capacitor**: raises power transfer and stability, cuts voltage drop and flicker; risk of **sub-synchronous resonance**.
+- Synchronous condenser: over-excited gives VAr, under-excited absorbs VAr.
+```
+
+**Typical GATE-style question:** *"Series capacitors on long EHV lines are used mainly to…"* **Increase power transfer capability (and improve stability).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## Why per unit?
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-compensation', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 215">
+<line x1="20.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="120.0,70.0 131.0,76.0 142.0,64.0 153.0,76.0 164.0,64.0 175.0,76.0 186.0,64.0 197.0,76.0 208.0,64.0 219.0,76.0 230.0,70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="175.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line X_L</text>
+<line x1="230.0" y1="70.0" x2="290.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="290.0" y1="56.0" x2="290.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="300.0" y1="56.0" x2="300.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="300.0" y1="70.0" x2="580.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">series C</text>
+<text x="295.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">cancels part of X_L</text>
+<line x1="20.0" y1="170.0" x2="580.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="430.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="430.0,110.0 424.0,116.7 436.0,123.3 424.0,130.0 436.0,136.7 424.0,143.3 430.0,150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="150.0" x2="430.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="418.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">shunt reactor (light load)</text>
+<line x1="540.0" y1="70.0" x2="540.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="528.0" y1="115.0" x2="552.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="528.0" y1="125.0" x2="552.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="125.0" x2="540.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="540.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">shunt capacitor (heavy load)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-pf', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 280">
+<line x1="60.0" y1="250.0" x2="219.0" y2="250.0" stroke="currentColor" stroke-width="2.4"/><polygon points="228.0,250.0 219.0,254.1 219.0,245.9" fill="currentColor"/>
+<text x="144.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = 12 MW (unchanged)</text>
+<line x1="228.0" y1="250.0" x2="228.0" y2="35.0" stroke="#e5484d" stroke-width="2"/><polygon points="228.0,26.0 232.1,35.0 223.9,35.0" fill="#e5484d"/>
+<text x="236.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Q1 = 16 MVAr</text>
+<line x1="60.0" y1="250.0" x2="222.6" y2="33.2" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="228.0,26.0 225.8,35.6 219.4,30.8" fill="#e5484d"/>
+<text x="100.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">before: pf 0.6</text>
+<line x1="60.0" y1="250.0" x2="220.8" y2="129.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="228.0,124.0 223.2,132.6 218.4,126.2" fill="#1f9d55"/>
+<text x="170.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">after: pf 0.8</text>
+<line x1="348.0" y1="26.0" x2="348.0" y2="124.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="358.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">capacitor Qc = 16 − 9 = 7 MVAr</text>
+<text x="268.0" y="187.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Q2 = 9 MVAr still from the supply</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## The idea in one line
+
+Instead of saying "the generator''s reactance is 0.6 Ω", say "its reactance is 0.25 of its natural size". That is all per unit means: every quantity is written as a fraction of a chosen **base**. It sounds like extra work, but it removes the most annoying job in power systems, which is carrying impedances through transformers. And it makes numbers easy to judge at a glance: a transformer with 0.08 pu impedance is normal, one with 8 pu is a typing mistake.
+
+## Why per unit?
 
 A power system has many voltage levels (11 kV, 132 kV, 400 kV …). Working in ohms means referring every impedance through every transformer. In the **per-unit (pu) system**, every quantity is expressed as a fraction of a chosen **base**:
 
@@ -4043,6 +4308,8 @@ Advantages:
 - Machine impedances fall in a narrow range (easy to check data).
 - $\sqrt3$ factors vanish from 3-phase calculations.
 ```
+
+![Each transformer starts a new voltage zone; the MVA base is the same everywhere](fig:c-ps8-zones)
 
 ## Choosing bases
 
@@ -4108,8 +4375,47 @@ $0.60$ pu
 - If a transformer''s rated voltages do not match the chosen bases (off-nominal), its pu impedance must be converted with the $(V_{old}/V_{new})^2$ factor.
 - Per-unit impedance of a transformer referred to either side is the **same**.
 ```
+
+## How the exam asks it
+
+```remember
+- $Z_B = V_B^2/S_B$ (kV²/MVA gives Ω); $I_B = S_B/(\sqrt3 V_B)$.
+- Change of base: $Z_{new} = Z_{old}\,(S_{new}/S_{old})\,(V_{old}/V_{new})^2$.
+- A transformer''s pu impedance is the **same from either side**.
+- One MVA base for the whole system; the kV base follows the transformer ratios zone by zone.
+```
+
+**Typical GATE-style question:** *"A generator has $X = 0.2$ pu on its own 50 MVA, 11 kV rating. On a 100 MVA, 11 kV base it is…"* $0.2 \times 100/50 =$ **0.4 pu**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-ybus'), 1, 'Y-bus and bus types', '## Why a bus admittance matrix?
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-zones', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 200">
+<circle cx="50.0" cy="80.0" r="22.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="50.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="72.0" y1="80.0" x2="110.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="150.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="168.0" y1="80.0" x2="330.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="350.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="370.0" cy="80.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="388.0" y1="80.0" x2="450.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="450.0" y1="80.0" x2="450.0" y2="101.0" stroke="currentColor" stroke-width="2"/><polygon points="450.0,110.0 445.9,101.0 454.1,101.0" fill="currentColor"/>
+<text x="470.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="140.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T1 11/132 kV</text>
+<text x="360.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T2 132/33 kV</text>
+<text x="250.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<rect x="15" y="130" width="123" height="26" rx="4" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="76.5" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">zone 1: base 11 kV</text>
+<rect x="142" y="130" width="216" height="26" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="250.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zone 2: base 132 kV</text>
+<rect x="362" y="130" width="158" height="26" rx="4" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.4"/>
+<text x="441.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zone 3: base 33 kV</text>
+<text x="268.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one MVA base everywhere; the kV base changes by each transformer''s ratio</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-ybus'), 1, 'Y-bus and bus types', '## What load flow is for
+
+Before a new line, generator or factory is connected, the grid operator wants to know: what will every bus voltage be, how much will flow on every line, and what will the losses be? Answering that is **load flow** (power flow). It is a steady-state calculation, run thousands of times a day in every control centre. It needs two things: a compact description of the network (the **bus admittance matrix**, $Y_{bus}$) and a list of what is known at each bus.
+
+## Why a bus admittance matrix?
 
 Load flow solves the network''s node equations $\mathbf I = \mathbf Y_{bus}\mathbf V$ at every bus. $\mathbf Y_{bus}$ is built directly from the line and transformer data.
 
@@ -4155,6 +4461,8 @@ $2b = 7000$
 **b = 3500.**
 ```
 
+![The three kinds of bus and what is given at each](fig:c-ps9-bus-types)
+
 ## Bus types
 
 | Bus | Specified | Unknown |
@@ -4168,8 +4476,43 @@ $2b = 7000$
 - P at PV buses comes from **economic load dispatch**.
 - If a PV generator hits its **Q limit**, Q is fixed at that limit and the bus is treated as **PQ**.
 ```
+
+## How the exam asks it
+
+```remember
+- $Y_{ii}$ = sum of all admittances at bus $i$ (including half line charging); $Y_{ik} = -y_{ik}$.
+- $Y_{bus}$ is **symmetric and sparse**; non-zero entries $= N + 2b$.
+- Slack bus: $|V|$, δ given. PV: P, $|V|$ given. PQ: P, Q given.
+- A PV bus that hits its Q limit becomes a **PQ** bus.
+```
+
+**Typical GATE-style question:** *"In load flow, the slack bus is needed because…"* **The losses are not known in advance** and someone has to supply them.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-nr'), 1, 'Gauss-Seidel and Newton-Raphson', '## Load flow equations
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-ybus') AND cs.slug = 'main'), 'c-ps9-bus-types', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="90.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="400.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="230.0" y1="210.0" x2="290.0" y2="210.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="40.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="58.0" y1="70.0" x2="60.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<circle cx="480.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="260.0" y1="210.0" x2="260.0" y2="236.0" stroke="currentColor" stroke-width="2"/><polygon points="260.0,245.0 255.9,236.0 264.1,236.0" fill="currentColor"/>
+<text x="90.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slack: |V| and δ = 0 given</text>
+<text x="90.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">finds P and Q (covers the losses)</text>
+<text x="430.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">PV (generator): P and |V| given</text>
+<text x="430.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">finds Q and δ</text>
+<text x="330.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">PQ (load): P and Q given; finds |V| and δ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-nr'), 1, 'Gauss-Seidel and Newton-Raphson', '## Why we have to iterate
+
+The load flow equations contain products of voltages and sines and cosines of angles, so they cannot be solved in one step like a set of linear equations. We start from a guess (usually all voltages 1 pu at angle 0, the **flat start**), correct it, and repeat until the corrections are tiny. The two classic ways of correcting are Gauss–Seidel (simple, slow) and Newton–Raphson (more work per step, very few steps).
+
+## Load flow equations
 
 ```formula
 At bus i: $$P_i - jQ_i = V_i^*\sum_kY_{ik}V_k$$
@@ -4179,6 +4522,8 @@ These are **non-linear** in V, so they are solved by iteration.
 ## Gauss–Seidel method
 
 Update each bus voltage in turn using the latest values. Simple, little memory, but **slow** (many iterations, more with system size); acceleration factor (about 1.6) speeds it up.
+
+![Newton–Raphson follows the tangent to find the root](fig:c-ps9-nr)
 
 ## Newton–Raphson (polar form)
 
@@ -4223,14 +4568,51 @@ $14$
 - **Fast decoupled load flow:** uses $P \leftrightarrow \delta$ and $Q \leftrightarrow \lvert V\rvert$ coupling only ($J_2, J_3 \approx 0$) with constant matrices → very fast, good for repeated studies.
 - **DC load flow:** lossless, flat voltages, small angles → linear $P = B''\delta$; quick estimates.
 ```
+
+## How the exam asks it
+
+```remember
+- GS: simple, little memory, slow, iterations grow with system size; acceleration factor about 1.6.
+- NR: **quadratic** convergence, 3 to 5 iterations whatever the size; Jacobian size $2N_{PQ} + N_{PV}$.
+- Fast decoupled: drops the P–V and Q–δ coupling; constant matrices; very fast.
+- DC load flow: linear, lossless, flat voltages.
+```
+
+**Typical GATE-style question:** *"A 50-bus system has 1 slack, 9 PV and 40 PQ buses. The size of the NR Jacobian is…"* $2 \times 40 + 9 =$ **89 × 89**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld'), 1, 'Economic load dispatch', '## The problem
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-nr') AND cs.slug = 'main'), 'c-ps9-nr', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<line x1="50.0" y1="198.5" x2="580.5" y2="198.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.5,198.5 576.5,195.5 576.5,201.5" fill="currentColor"/>
+<line x1="50.0" y1="258.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="588.5" y="198.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="43.0" y="209.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="483.2" y1="195.5" x2="483.2" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="483.2" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x0</text>
+<line x1="321.5" y1="195.5" x2="321.5" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="321.5" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x1</text>
+<line x1="268.3" y1="195.5" x2="268.3" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="268.3" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">root</text>
+<line x1="483.2" y1="198.5" x2="483.2" y2="75.9" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,240.1 55.0,240.1 60.0,240.0 65.0,239.9 70.0,239.8 75.0,239.6 80.0,239.3 85.0,239.0 90.0,238.7 95.0,238.3 100.0,237.9 105.0,237.5 110.0,237.0 115.0,236.4 120.0,235.8 125.0,235.2 130.0,234.5 135.0,233.8 140.0,233.0 145.0,232.2 150.0,231.4 155.0,230.5 160.0,229.5 165.0,228.6 170.0,227.5 175.0,226.5 180.0,225.3 185.0,224.2 190.0,223.0 195.0,221.7 200.0,220.4 204.9,219.1 209.9,217.7 214.9,216.3 219.9,214.8 224.9,213.3 229.9,211.8 234.9,210.2 239.9,208.5 244.9,206.9 249.9,205.1 254.9,203.4 259.9,201.5 264.9,199.7 269.9,197.8 274.9,195.8 279.9,193.9 284.9,191.8 289.9,189.7 294.9,187.6 299.9,185.5 304.9,183.2 309.9,181.0 314.9,178.7 319.9,176.4 324.9,174.0 329.9,171.5 334.9,169.1 339.9,166.6 344.9,164.0 349.9,161.4 354.9,158.8 359.9,156.1 364.9,153.3 369.9,150.6 374.9,147.7 379.9,144.9 384.9,142.0 389.9,139.0 394.9,136.0 399.9,133.0 404.9,129.9 409.9,126.8 414.9,123.6 419.9,120.4 424.9,117.1 429.9,113.8 434.9,110.5 439.9,107.1 444.9,103.7 449.9,100.2 454.9,96.7 459.9,93.1 464.9,89.5 469.9,85.8 474.9,82.1 479.9,78.4 484.9,74.6 489.9,70.8 494.9,66.9 499.9,63.0 504.9,59.1 509.9,55.1 514.9,51.0 519.8,46.9 524.8,42.8 529.8,38.6 534.8,34.4 539.8,30.1 544.8,25.8 549.8,21.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="313.2,204.8 516.5,50.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="83.3" y="38.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Newton–Raphson: follow the tangent to the axis, repeat</text>
+<text x="83.3" y="59.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each step roughly doubles the correct digits (quadratic)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld'), 1, 'Economic load dispatch', '## The shopkeeper''s question
+
+Suppose two plants together must supply 200 MW. One burns cheap coal but gets expensive quickly as it is pushed harder; the other starts dearer but rises slowly. How should the 200 MW be split so that the total fuel bill is as small as possible? The answer is a beautifully simple rule: keep pushing load to whichever unit can make the **next** megawatt more cheaply, until both make it at the same price.
+
+## The problem
 
 Several generators supply a total load $P_D$. Each has a fuel cost curve $C_i(P_i)$ (Rs/h), usually quadratic: $C_i = a_iP_i^2 + b_iP_i + c_i$. **Economic load dispatch (ELD)** finds the outputs that meet the load at **minimum total cost**.
 
 ```definition
 **Incremental cost (IC):** the extra cost per hour of producing one more MW: $\lambda_i = \dfrac{dC_i}{dP_i}$ (Rs/MWh). For a quadratic cost: $\lambda_i = 2a_iP_i + b_i$.
 ```
+
+![Equal incremental cost: one λ line sets both outputs](fig:c-ps10-ic)
 
 ## Equal incremental cost rule (losses neglected)
 
@@ -4292,8 +4674,47 @@ $L_i$ = **penalty factor**: a unit whose output causes more loss is "penalised" 
 ## Unit commitment (brief)
 
 Deciding **which** units to switch on for each hour (start-up costs, minimum up/down times, spinning reserve) comes before ELD, which shares the load among the committed units.
+
+## How the exam asks it
+
+```remember
+- Optimum (no losses): all units at **equal incremental cost** λ, within their limits.
+- IC $= dC/dP = 2aP + b$ for $C = aP^2 + bP + c$; the constant $c$ does not affect dispatch.
+- With losses: $\lambda = IC_i \times L_i$, penalty factor $L_i = 1/(1 - \partial P_L/\partial P_i)$.
+- Unit commitment decides **which** units run; ELD shares the load among them.
+```
+
+**Typical GATE-style question:** *"For economic dispatch neglecting losses, the generators must operate at…"* **Equal incremental fuel costs.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## Frequency and load balance
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-ic', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 310">
+<line x1="60.0" y1="274.0" x2="583.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="585.0,274.0 579.0,271.0 579.0,277.0" fill="currentColor"/>
+<line x1="60.0" y1="278.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="591.0" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P (MW)</text>
+<text x="66.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Rs/MWh</text>
+<text x="53.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="258.6" y1="271.0" x2="258.6" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="258.6" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P2 = 80</text>
+<line x1="358.0" y1="271.0" x2="358.0" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="358.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P1 = 120</text>
+<line x1="57.0" y1="96.8" x2="63.0" y2="96.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="96.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">λ = 3.2</text>
+<line x1="60.0" y1="96.8" x2="556.6" y2="96.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="258.6" y1="274.0" x2="258.6" y2="96.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="358.0" y1="274.0" x2="358.0" y2="96.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="60.0,214.9 65.0,213.0 69.9,211.0 74.9,209.0 79.9,207.0 84.8,205.1 89.8,203.1 94.8,201.1 99.7,199.2 104.7,197.2 109.7,195.2 114.6,193.3 119.6,191.3 124.6,189.3 129.5,187.4 134.5,185.4 139.5,183.4 144.4,181.4 149.4,179.5 154.4,177.5 159.3,175.5 164.3,173.6 169.2,171.6 174.2,169.6 179.2,167.7 184.1,165.7 189.1,163.7 194.1,161.8 199.0,159.8 204.0,157.8 209.0,155.8 213.9,153.9 218.9,151.9 223.9,149.9 228.8,148.0 233.8,146.0 238.8,144.0 243.7,142.1 248.7,140.1 253.7,138.1 258.6,136.2 263.6,134.2 268.6,132.2 273.5,130.2 278.5,128.3 283.5,126.3 288.4,124.3 293.4,122.4 298.4,120.4 303.3,118.4 308.3,116.5 313.3,114.5 318.2,112.5 323.2,110.6 328.2,108.6 333.1,106.6 338.1,104.6 343.1,102.7 348.0,100.7 353.0,98.7 358.0,96.8 362.9,94.8 367.9,92.8 372.8,90.9 377.8,88.9 382.8,86.9 387.7,85.0 392.7,83.0 397.7,81.0 402.6,79.0 407.6,77.1 412.6,75.1 417.5,73.1 422.5,71.2 427.5,69.2 432.4,67.2 437.4,65.3 442.4,63.3 447.3,61.3 452.3,59.4 457.3,57.4 462.2,55.4 467.2,53.4 472.2,51.5 477.1,49.5 482.1,47.5 487.1,45.6 492.0,43.6 497.0,41.6 502.0,39.7 506.9,37.7 511.9,35.7 516.9,33.8 521.8,31.8 526.8,29.8 531.8,27.8 536.7,25.9 541.7,23.9 546.7,21.9 551.6,20.0 556.6,18.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,254.3 65.0,250.4 69.9,246.4 74.9,242.5 79.9,238.6 84.8,234.6 89.8,230.7 94.8,226.7 99.7,222.8 104.7,218.9 109.7,214.9 114.6,211.0 119.6,207.0 124.6,203.1 129.5,199.2 134.5,195.2 139.5,191.3 144.4,187.4 149.4,183.4 154.4,179.5 159.3,175.5 164.3,171.6 169.2,167.7 174.2,163.7 179.2,159.8 184.1,155.8 189.1,151.9 194.1,148.0 199.0,144.0 204.0,140.1 209.0,136.2 213.9,132.2 218.9,128.3 223.9,124.3 228.8,120.4 233.8,116.5 238.8,112.5 243.7,108.6 248.7,104.6 253.7,100.7 258.6,96.8 263.6,92.8 268.6,88.9 273.5,85.0 278.5,81.0 283.5,77.1 288.4,73.1 293.4,69.2 298.4,65.3 303.3,61.3 308.3,57.4 313.3,53.4 318.2,49.5 323.2,45.6 328.2,41.6 333.1,37.7 338.1,33.8 343.1,29.8 348.0,25.9 353.0,21.9 358.0,18.0 362.9,14.1 367.9,10.1 372.8,6.2 377.8,2.2 382.8,-1.7 387.7,-5.6 392.7,-9.6 397.7,-13.5 402.6,-17.4 407.6,-21.4 412.6,-25.3 417.5,-29.3 422.5,-33.2 427.5,-37.1 432.4,-41.1 437.4,-45.0 442.4,-49.0 447.3,-52.9 452.3,-56.8 457.3,-60.8 462.2,-64.7 467.2,-68.6 472.2,-72.6 477.1,-76.5 482.1,-80.5 487.1,-84.4 492.0,-88.3 497.0,-92.3 502.0,-96.2 506.9,-100.2 511.9,-104.1 516.9,-108.0 521.8,-112.0 526.8,-115.9 531.8,-119.8 536.7,-123.8 541.7,-127.7 546.7,-131.7 551.6,-135.6 556.6,-139.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="432.4" y="72.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unit 1: 2.0 + 0.01P (flatter)</text>
+<text x="79.9" y="42.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unit 2: 1.6 + 0.02P (steeper)</text>
+<text x="233.8" y="259.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">one horizontal λ line: each unit runs where it cuts its IC line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## Frequency is the grid''s speedometer
+
+Every generator in the grid spins in step, and their common speed is the frequency. When load rises and nobody adds fuel, the extra energy comes out of the spinning rotors, they slow down, and the frequency falls. So the frequency is a live measure of the balance between generation and load: falling means "short of power", rising means "too much". Load frequency control is the system that watches the frequency and adjusts the steam or water to every turbine to keep it at 50 Hz.
+
+## Frequency and load balance
 
 When load rises, generators slow down (their kinetic energy supplies the difference), and the frequency falls. **Load frequency control (LFC)** adjusts **turbine input** (steam/water) to match load and hold frequency.
 
@@ -4327,6 +4748,8 @@ $30$ MW
 **130 MW.**
 ```
 
+![Governor droop characteristic](fig:c-ps11-droop)
+
 ## Several units in one area
 
 ```formula
@@ -4351,6 +4774,8 @@ $0.04$ and $0.05$ pu
 **Δf = −0.004 pu; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu.**
 ```
 
+![Frequency after a load increase, with and without secondary control](fig:c-ps11-response)
+
 ## Primary and secondary control
 
 ```remember
@@ -4358,7 +4783,53 @@ $0.04$ and $0.05$ pu
 - **Secondary control (supplementary / automatic generation control, AGC):** an **integral** controller resets the governor set points to bring frequency back to 50 Hz (zero steady-state error).
 - **Two-area systems:** each area controls its **area control error** $ACE = \Delta P_{tie} + B\Delta f$, so each area absorbs its own load change and tie-line flow returns to schedule.
 ```
+
+## How the exam asks it
+
+```remember
+- Droop $R = \Delta f/\Delta P$; units share a load change in proportion to $1/R$.
+- $\Delta f = -\Delta P_L / (\sum 1/R + D)$.
+- Primary (governor) control leaves a **steady-state frequency error**; secondary (integral, AGC) control removes it.
+- Two areas: each controls its ACE $= \Delta P_{tie} + B\Delta f$.
+- P–f loop (governor) and Q–V loop (AVR) are nearly independent.
+```
+
+**Typical GATE-style question:** *"Two generators with droops of 4 % and 5 % (same base) share a load increase in the ratio…"* $1/0.04 : 1/0.05 =$ **5 : 4**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-droop', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<line x1="60.0" y1="254.0" x2="505.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="507.5,254.0 501.5,251.0 501.5,257.0" fill="currentColor"/>
+<line x1="60.0" y1="258.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="513.5" y="254.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">output (pu)</text>
+<text x="66.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f (Hz)</text>
+<text x="53.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="452.3" y1="251.0" x2="452.3" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="452.3" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full load</text>
+<line x1="57.0" y1="63.7" x2="63.0" y2="63.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="63.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">50</text>
+<line x1="57.0" y1="215.9" x2="63.0" y2="215.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="215.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">48</text>
+<line x1="452.3" y1="254.0" x2="452.3" y2="215.9" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="60.0,63.7 452.3,215.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="216.9" y="75.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 % droop: frequency falls 2 Hz from no load to full load</text>
+<text x="236.5" y="97.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = Δf / ΔP; a smaller R means a stiffer unit that takes more load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-response', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<line x1="50.0" y1="80.9" x2="620.5" y2="80.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,80.9 616.5,77.9 616.5,83.9" fill="currentColor"/>
+<line x1="50.0" y1="258.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="628.5" y="80.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Δf</text>
+<text x="43.0" y="91.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="50.0,80.9 55.4,113.8 60.9,137.6 66.3,153.6 71.7,163.2 77.1,168.0 82.6,169.4 88.0,168.6 93.4,166.7 98.9,164.5 104.3,162.5 109.7,161.0 115.2,160.3 120.6,160.2 126.0,160.8 131.4,162.0 136.9,163.5 142.3,165.2 147.7,166.9 153.2,168.6 158.6,170.2 164.0,171.6 169.4,172.7 174.9,173.6 180.3,174.2 185.7,174.7 191.2,175.0 196.6,175.1 202.0,175.2 207.4,175.2 212.9,175.2 218.3,169.0 223.7,163.3 229.2,158.0 234.6,153.0 240.0,148.3 245.5,144.0 250.9,139.9 256.3,136.1 261.7,132.6 267.2,129.3 272.6,126.2 278.0,123.3 283.5,120.6 288.9,118.0 294.3,115.6 299.7,113.4 305.2,111.3 310.6,109.4 316.0,107.5 321.5,105.8 326.9,104.2 332.3,102.7 337.8,101.3 343.2,100.0 348.6,98.8 354.0,97.6 359.5,96.5 364.9,95.5 370.3,94.6 375.8,93.7 381.2,92.9 386.6,92.1 392.0,91.4 397.5,90.7 402.9,90.1 408.3,89.5 413.8,88.9 419.2,88.4 424.6,87.9 430.0,87.5 435.5,87.1 440.9,86.7 446.3,86.3 451.8,86.0 457.2,85.6 462.6,85.3 468.1,85.0 473.5,84.8 478.9,84.5 484.3,84.3 489.8,84.1 495.2,83.9 500.6,83.7 506.1,83.5 511.5,83.3 516.9,83.2 522.3,83.0 527.8,82.9 533.2,82.8 538.6,82.7 544.1,82.6 549.5,82.4 554.9,82.3 560.4,82.3 565.8,82.2 571.2,82.1 576.6,82.0 582.1,81.9 587.5,81.9 592.9,81.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,80.9 55.4,113.8 60.9,137.6 66.3,153.6 71.7,163.2 77.1,168.0 82.6,169.4 88.0,168.6 93.4,166.7 98.9,164.5 104.3,162.5 109.7,161.0 115.2,160.3 120.6,160.2 126.0,160.8 131.4,162.0 136.9,163.5 142.3,165.2 147.7,166.9 153.2,168.6 158.6,170.2 164.0,171.6 169.4,172.7 174.9,173.6 180.3,174.2 185.7,174.7 191.2,175.0 196.6,175.1 202.0,175.2 207.4,175.2 212.9,175.2 218.3,175.1 223.7,175.0 229.2,175.0 234.6,175.0 240.0,175.0 245.5,175.0 250.9,175.0 256.3,175.0 261.7,175.1 267.2,175.1 272.6,175.2 278.0,175.2 283.5,175.2 288.9,175.3 294.3,175.3 299.7,175.3 305.2,175.3 310.6,175.3 316.0,175.3 321.5,175.3 326.9,175.3 332.3,175.3 337.8,175.3 343.2,175.3 348.6,175.3 354.0,175.3 359.5,175.3 364.9,175.3 370.3,175.3 375.8,175.3 381.2,175.3 386.6,175.3 392.0,175.3 397.5,175.3 402.9,175.3 408.3,175.3 413.8,175.3 419.2,175.3 424.6,175.3 430.0,175.3 435.5,175.3 440.9,175.3 446.3,175.3 451.8,175.3 457.2,175.3 462.6,175.3 468.1,175.3 473.5,175.3 478.9,175.3 484.3,175.3 489.8,175.3 495.2,175.3 500.6,175.3 506.1,175.3 511.5,175.3 516.9,175.3 522.3,175.3 527.8,175.3 533.2,175.3 538.6,175.3 544.1,175.3 549.5,175.3 554.9,175.3 560.4,175.3 565.8,175.3 571.2,175.3 576.6,175.3 582.1,175.3 587.5,175.3 592.9,175.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="253.6" y="203.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">primary only (dashed): settles with a steady error</text>
+<text x="307.9" y="46.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">with secondary (integral) control: back to zero</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## What is stability?
 
 ```definition

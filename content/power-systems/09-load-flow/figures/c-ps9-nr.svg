@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<line x1="50.0" y1="198.5" x2="580.5" y2="198.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.5,198.5 576.5,195.5 576.5,201.5" fill="currentColor"/>
+<line x1="50.0" y1="258.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="588.5" y="198.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="43.0" y="209.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="483.2" y1="195.5" x2="483.2" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="483.2" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x0</text>
+<line x1="321.5" y1="195.5" x2="321.5" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="321.5" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x1</text>
+<line x1="268.3" y1="195.5" x2="268.3" y2="201.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="268.3" y="211.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">root</text>
+<line x1="483.2" y1="198.5" x2="483.2" y2="75.9" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,240.1 55.0,240.1 60.0,240.0 65.0,239.9 70.0,239.8 75.0,239.6 80.0,239.3 85.0,239.0 90.0,238.7 95.0,238.3 100.0,237.9 105.0,237.5 110.0,237.0 115.0,236.4 120.0,235.8 125.0,235.2 130.0,234.5 135.0,233.8 140.0,233.0 145.0,232.2 150.0,231.4 155.0,230.5 160.0,229.5 165.0,228.6 170.0,227.5 175.0,226.5 180.0,225.3 185.0,224.2 190.0,223.0 195.0,221.7 200.0,220.4 204.9,219.1 209.9,217.7 214.9,216.3 219.9,214.8 224.9,213.3 229.9,211.8 234.9,210.2 239.9,208.5 244.9,206.9 249.9,205.1 254.9,203.4 259.9,201.5 264.9,199.7 269.9,197.8 274.9,195.8 279.9,193.9 284.9,191.8 289.9,189.7 294.9,187.6 299.9,185.5 304.9,183.2 309.9,181.0 314.9,178.7 319.9,176.4 324.9,174.0 329.9,171.5 334.9,169.1 339.9,166.6 344.9,164.0 349.9,161.4 354.9,158.8 359.9,156.1 364.9,153.3 369.9,150.6 374.9,147.7 379.9,144.9 384.9,142.0 389.9,139.0 394.9,136.0 399.9,133.0 404.9,129.9 409.9,126.8 414.9,123.6 419.9,120.4 424.9,117.1 429.9,113.8 434.9,110.5 439.9,107.1 444.9,103.7 449.9,100.2 454.9,96.7 459.9,93.1 464.9,89.5 469.9,85.8 474.9,82.1 479.9,78.4 484.9,74.6 489.9,70.8 494.9,66.9 499.9,63.0 504.9,59.1 509.9,55.1 514.9,51.0 519.8,46.9 524.8,42.8 529.8,38.6 534.8,34.4 539.8,30.1 544.8,25.8 549.8,21.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="313.2,204.8 516.5,50.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="83.3" y="38.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Newton–Raphson: follow the tangent to the axis, repeat</text>
+<text x="83.3" y="59.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each step roughly doubles the correct digits (quadratic)</text>
+</svg>

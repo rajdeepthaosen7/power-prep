@@ -1,3 +1,7 @@
+## Why we have to iterate
+
+The load flow equations contain products of voltages and sines and cosines of angles, so they cannot be solved in one step like a set of linear equations. We start from a guess (usually all voltages 1 pu at angle 0, the **flat start**), correct it, and repeat until the corrections are tiny. The two classic ways of correcting are Gauss–Seidel (simple, slow) and Newton–Raphson (more work per step, very few steps).
+
 ## Load flow equations
 
 ```formula
@@ -8,6 +12,8 @@ These are **non-linear** in V, so they are solved by iteration.
 ## Gauss–Seidel method
 
 Update each bus voltage in turn using the latest values. Simple, little memory, but **slow** (many iterations, more with system size); acceleration factor (about 1.6) speeds it up.
+
+![Newton–Raphson follows the tangent to find the root](fig:c-ps9-nr)
 
 ## Newton–Raphson (polar form)
 
@@ -52,3 +58,14 @@ $14$
 - **Fast decoupled load flow:** uses $P \leftrightarrow \delta$ and $Q \leftrightarrow \lvert V\rvert$ coupling only ($J_2, J_3 \approx 0$) with constant matrices → very fast, good for repeated studies.
 - **DC load flow:** lossless, flat voltages, small angles → linear $P = B'\delta$; quick estimates.
 ```
+
+## How the exam asks it
+
+```remember
+- GS: simple, little memory, slow, iterations grow with system size; acceleration factor about 1.6.
+- NR: **quadratic** convergence, 3 to 5 iterations whatever the size; Jacobian size $2N_{PQ} + N_{PV}$.
+- Fast decoupled: drops the P–V and Q–δ coupling; constant matrices; very fast.
+- DC load flow: linear, lossless, flat voltages.
+```
+
+**Typical GATE-style question:** *"A 50-bus system has 1 slack, 9 PV and 40 PQ buses. The size of the NR Jacobian is…"* $2 \times 40 + 9 =$ **89 × 89**.
