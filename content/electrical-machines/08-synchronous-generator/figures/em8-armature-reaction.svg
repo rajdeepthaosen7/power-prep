@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 300">
+<line x1="140.0" y1="150.0" x2="140.0" y2="64.0" stroke="#d9822b" stroke-width="3"/><polygon points="140.0,55.0 144.1,64.0 135.9,64.0" fill="#d9822b"/>
+<text x="148.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">F(field)</text>
+<line x1="140.0" y1="150.0" x2="211.0" y2="150.0" stroke="#2f6bff" stroke-width="3"/><polygon points="220.0,150.0 211.0,154.1 211.0,145.9" fill="#2f6bff"/>
+<text x="228.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">F(armature)</text>
+<text x="140.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Unity pf</text>
+<text x="140.0" y="268.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">cross-magnetising</text>
+<text x="140.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field is twisted, small drop</text>
+<line x1="420.0" y1="150.0" x2="420.0" y2="64.0" stroke="#d9822b" stroke-width="3"/><polygon points="420.0,55.0 424.1,64.0 415.9,64.0" fill="#d9822b"/>
+<text x="428.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">F(field)</text>
+<line x1="420.0" y1="150.0" x2="420.0" y2="201.0" stroke="#2f6bff" stroke-width="3"/><polygon points="420.0,210.0 415.9,201.0 424.1,201.0" fill="#2f6bff"/>
+<text x="428.0" y="202.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">F(armature)</text>
+<text x="420.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Zero pf lagging</text>
+<text x="420.0" y="268.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">demagnetising</text>
+<text x="420.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">opposes the field, large drop</text>
+<line x1="700.0" y1="150.0" x2="700.0" y2="64.0" stroke="#d9822b" stroke-width="3"/><polygon points="700.0,55.0 704.0,64.0 696.0,64.0" fill="#d9822b"/>
+<text x="708.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">F(field)</text>
+<line x1="730.0" y1="150.0" x2="730.0" y2="89.0" stroke="#2f6bff" stroke-width="3"/><polygon points="730.0,80.0 734.0,89.0 726.0,89.0" fill="#2f6bff"/>
+<text x="738.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">F(armature)</text>
+<text x="700.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Zero pf leading</text>
+<text x="700.0" y="268.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">magnetising</text>
+<text x="700.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">aids the field, voltage rises</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 325">
+<line x1="30.0" y1="200.0" x2="186.0" y2="200.0" stroke="currentColor" stroke-width="2.4"/><polygon points="195.0,200.0 186.0,204.1 186.0,195.9" fill="currentColor"/>
+<text x="199.0" y="214.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="30.0" y1="200.0" x2="102.0" y2="254.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="109.2,259.4 99.6,257.2 104.4,250.8" fill="#2f6bff"/>
+<text x="117.2" y="271.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<line x1="195.0" y1="200.0" x2="244.1" y2="134.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="249.5,127.4 247.3,137.0 240.8,132.2" fill="#e5484d"/>
+<text x="230.2" y="163.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jI·Xs</text>
+<line x1="30.0" y1="200.0" x2="240.9" y2="130.2" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="249.5,127.4 242.2,134.1 239.6,126.4" fill="#8e4ec6"/>
+<text x="243.5" y="117.4" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<text x="150.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lagging pf: E much bigger than V</text>
+<text x="150.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|E| = 1.40 × V</text>
+<line x1="330.0" y1="200.0" x2="486.0" y2="200.0" stroke="currentColor" stroke-width="2.4"/><polygon points="495.0,200.0 486.0,204.1 486.0,195.9" fill="currentColor"/>
+<text x="499.0" y="214.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="330.0" y1="200.0" x2="420.0" y2="200.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="429.0,200.0 420.0,204.1 420.0,195.9" fill="#2f6bff"/>
+<text x="437.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<line x1="495.0" y1="200.0" x2="495.0" y2="118.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="495.0,109.2 499.1,118.2 490.9,118.2" fill="#e5484d"/>
+<text x="503.0" y="154.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jI·Xs</text>
+<line x1="330.0" y1="200.0" x2="487.1" y2="113.6" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="495.0,109.2 489.1,117.1 485.2,110.0" fill="#8e4ec6"/>
+<text x="489.0" y="99.2" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<text x="450.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Unity pf: E a little bigger</text>
+<text x="450.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|E| = 1.14 × V</text>
+<line x1="630.0" y1="200.0" x2="786.0" y2="200.0" stroke="currentColor" stroke-width="2.4"/><polygon points="795.0,200.0 786.0,204.1 786.0,195.9" fill="currentColor"/>
+<text x="799.0" y="214.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="630.0" y1="200.0" x2="684.0" y2="128.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="689.4,120.8 687.2,130.4 680.8,125.6" fill="#2f6bff"/>
+<text x="697.4" y="110.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<line x1="795.0" y1="200.0" x2="729.6" y2="151.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="722.4,145.6 732.0,147.7 727.2,154.2" fill="#e5484d"/>
+<text x="766.7" y="172.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jI·Xs</text>
+<line x1="630.0" y1="200.0" x2="714.6" y2="150.1" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="722.4,145.6 716.7,153.6 712.6,146.6" fill="#8e4ec6"/>
+<text x="716.4" y="135.6" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<text x="750.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Leading pf: E can be smaller than V</text>
+<text x="750.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|E| = 0.65 × V</text>
+</svg>
