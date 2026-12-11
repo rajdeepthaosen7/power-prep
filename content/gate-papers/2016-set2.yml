@@ -9,6 +9,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: op-amp-active-filters-9
     stem: |
       The circuit shown below is an example of a
 
@@ -32,6 +33,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: lti-system-response-laplace-52
     stem: |
       Consider a causal LTI system characterized by differential equation $\dfrac{dy(t)}{dt} + \dfrac16 y(t) = 3x(t)$. The response of the system
       to the input $x(t) = 3e^{-\frac{t}{3}}u(t)$, where $u(t)$ denotes the unit step function, is
@@ -59,6 +61,7 @@ questions:
     type: NAT
     nat: {min: 6, max: 6}
     difficulty: 1
+    topic: fourier-transform-properties-51
     stem: |
       Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz,
       is ________.
@@ -79,6 +82,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: complex-variables-analytic-functions-29
     stem: |
       Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the
       following is TRUE?
@@ -102,6 +106,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: matrices-eigenvalues-eigenvectors-245
     key_note: "GATE accepted A or D"
     stem: |
       A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
@@ -127,6 +132,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: differential-equations-27
     stem: |
       The solution of the differential equation, for $t > 0$, $y''(t) + 2y'(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y'(0) = 1$,
       is ($u(t)$ denotes the unit step function),
@@ -149,6 +155,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: vector-calculus-line-integral-26
     stem: |
       The value of the line integral
       $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
@@ -173,6 +180,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: fourier-series-symmetry-periodicity-55
     stem: |
       Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be
     options:
@@ -193,6 +201,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: ac-phasor-circuits-impedance-35
     status: REVIEWED
     key_note: "GATE gave marks to all (question judged defective)"
     stem: |
@@ -230,6 +239,7 @@ questions:
     type: NAT
     nat: {min: 249, max: 251}
     difficulty: 1
+    topic: ac-power-p-q-pf-complex-power-34
     stem: |
       The voltage (V) and current (A) across a load are as follows.
       $v(t) = 100\sin(\omega t)$,
@@ -256,6 +266,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: protection-relays-and-zones-69
     stem: |
       A power system with two generators is shown in the figure below. The system (generators, buses and transmission lines) is protected by
       six overcurrent relays $R_1$ to $R_6$. Assuming a mix of directional and nondirectional relays at appropriate locations, the remote
@@ -285,6 +296,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: load-flow-newton-raphson-74
     stem: |
       A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar
       coordinates, the size of the Jacobian is
@@ -309,6 +321,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: transmission-line-sil-surge-impedance-148
     stem: |
       The inductance and capacitance of a 400 kV, three-phase, 50 Hz lossless transmission line are 1.6 mH/km/phase and 10 nF/km/phase
       respectively. The sending end voltage is maintained at 400 kV. To maintain a voltage of 400 kV at the receiving end, when the line
@@ -335,6 +348,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: dielectric-boundary-conditions-278
     stem: |
       A parallel plate capacitor filled with two dielectrics is shown in the figure below. If the electric field in the region A is
       4 kV/cm, the electric field in the region B, in kV/cm, is
@@ -362,6 +376,7 @@ questions:
     type: NAT
     nat: {min: 4.9, max: 5.1}
     difficulty: 1
+    topic: fault-analysis-symmetrical-faults-289
     stem: |
       A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient
       reactance of 0.2 p.u. If a 3-phase short circuit occurs close to the generator terminals, the ratio of initial and final values of
@@ -388,6 +403,7 @@ questions:
     type: NAT
     nat: {min: 0.69, max: 0.72}
     difficulty: 1
+    topic: frequency-response-sinusoidal-steady-state-121
     stem: |
       Consider a linear time-invariant system with transfer function
 
@@ -415,6 +431,7 @@ questions:
     type: NAT
     nat: {min: 57, max: 58}
     difficulty: 2
+    topic: diode-rectifiers-with-l-load-130
     stem: |
       A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V,
       50 Hz AC source is supplying to this bridge rectifier then the rms value of the current in each diode, in ampere, is _____________.
@@ -441,6 +458,7 @@ questions:
     type: NAT
     nat: {min: 59.5, max: 60.5}
     difficulty: 2
+    topic: dc-dc-choppers-buck-boost-19
     stem: |
       A buck-boost DC-DC converter, shown in the figure below, is used to convert 24 V battery voltage to 36 V DC voltage to feed a load
       of 72 W. It is operated at 20 kHz with an inductor of 2 mH and output capacitor of 1000 µF. All devices are considered to be ideal.
@@ -472,6 +490,7 @@ questions:
     type: NAT
     nat: {min: 0.30, max: 0.33}
     difficulty: 2
+    topic: lead-lag-compensators-83
     stem: |
       For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, ___________.
 
@@ -499,6 +518,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: single-phase-induction-motor-101
     stem: |
       The direction of rotation of a single-phase capacitor run induction motor is reversed by
     options:
@@ -524,6 +544,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: network-graph-theory-91
     stem: |
       The graph associated with an electrical network has 7 branches and 5 nodes. The number of independent KCL equations and the number
       of independent KVL equations, respectively, are
@@ -547,6 +568,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
     stem: |
       For the circuit shown below, taking the opamp as ideal, the output voltage $V_{out}$ in terms of the input voltages $V_1$, $V_2$
       and $V_3$ is
@@ -575,6 +597,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: sampling-theorem-nyquist-rate-56
     stem: |
       Let $x_1(t) \leftrightarrow X_1(\omega)$ and $x_2(t) \leftrightarrow X_2(\omega)$ be two signals whose Fourier Transforms are as
       shown in the figure below. In the figure, $h(t) = e^{-2|t|}$ denotes the impulse response.
@@ -606,6 +629,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: calculus-definite-integral-25
     stem: |
       The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
     options:
@@ -632,6 +656,7 @@ questions:
     type: NAT
     nat: {min: 7.0, max: 7.5}
     difficulty: 2
+    topic: differential-equations-27
     stem: |
       Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions
       $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is _________.
@@ -658,6 +683,7 @@ questions:
     type: NAT
     nat: {min: 4.40, max: 4.45}
     difficulty: 2
+    topic: vector-calculus-line-integral-26
     stem: |
       The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to
       $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
@@ -682,6 +708,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
+    topic: matrices-eigenvalues-eigenvectors-245
     stem: |
       Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$
       such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
@@ -710,6 +737,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: probability-31
     stem: |
       Let the probability density function of a random variable, $X$, be given as:
 
@@ -738,6 +766,7 @@ questions:
     type: NAT
     nat: {min: 19.5, max: 20.5}
     difficulty: 2
+    topic: network-functions-driving-point-impedance-258
     stem: |
       The driving point input impedance seen from the source $V_S$ of the circuit shown below, in Ω, is ______.
 
@@ -766,6 +795,7 @@ questions:
     type: NAT
     nat: {min: 34.0, max: 36.0}
     difficulty: 2
+    topic: two-port-parameters-37
     stem: |
       The $z$-parameters of the two port network shown in the figure are $z_{11} = 40\ \Omega$, $z_{12} = 60\ \Omega$, $z_{21} = 80\ \Omega$
       and $z_{22} = 100\ \Omega$. The average power delivered to $R_L = 20\ \Omega$, in watts, is _______.
@@ -795,6 +825,7 @@ questions:
     type: NAT
     nat: {min: 2.9, max: 3.1}
     difficulty: 2
+    topic: balanced-3-phase-circuits-41
     stem: |
       In the balanced 3-phase, 50 Hz, circuit shown below, the value of inductance (L) is 10 mH. The value of the capacitance (C) for
       which all the line currents are zero, in millifarads, is ___________.
@@ -823,6 +854,7 @@ questions:
     type: NAT
     nat: {min: 6.8, max: 7.2}
     difficulty: 2
+    topic: transients-rc-ideal-elements-88
     stem: |
       In the circuit shown below, the initial capacitor voltage is 4 V. Switch S$_1$ is closed at $t = 0$. The charge (in µC) lost by the
       capacitor from $t = 25$ µs to $t = 100$ µs is ____________.
@@ -850,6 +882,7 @@ questions:
     type: NAT
     nat: {min: 2.20, max: 2.35}
     difficulty: 3
+    topic: power-transfer-capability-113
     stem: |
       The single line diagram of a balanced power system is shown in the figure. The voltage magnitude at the generator internal bus is
       constant and 1.0 p.u. The p.u. reactances of different components in the system are also shown in the figure. The infinite bus
@@ -884,6 +917,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: routh-hurwitz-stability-119
     stem: |
       The open loop transfer function of a unity feedback control system is given by
 
@@ -914,6 +948,7 @@ questions:
     type: NAT
     nat: {min: 294, max: 298}
     difficulty: 2
+    topic: transmission-line-ferranti-effect-150
     stem: |
       At no load condition, a 3-phase, 50 Hz, lossless power transmission line has sending-end and receiving-end voltages of 400 kV and
       420 kV respectively. Assuming the velocity of traveling wave to be the velocity of light, the length of the line, in km, is
@@ -941,6 +976,7 @@ questions:
     type: NAT
     nat: {min: 0.31, max: 0.33}
     difficulty: 1
+    topic: reactive-power-compensation-109
     stem: |
       The power consumption of an industry is 500 kVA, at 0.8 p.f. lagging. A synchronous motor is added to raise the power factor of the
       industry to unity. If the power intake of the motor is 100 kW, the p.f. of the motor is _____________
@@ -966,6 +1002,7 @@ questions:
     type: NAT
     nat: {min: 31, max: 33}
     difficulty: 1
+    topic: induction-motor-starting-298
     stem: |
       The starting line current of a 415 V, 3-phase, delta connected induction motor is 120 A, when the rated voltage is applied to its
       stator winding. The starting line current at a reduced voltage of 110 V, in ampere, is _________.
@@ -990,6 +1027,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 2
+    topic: transformers-autotransformer-141
     stem: |
       A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new
       rating, in kVA, is ______.
@@ -1016,6 +1054,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 3
+    topic: controlled-rectifiers-output-v-pf-overlap-18
     stem: |
       A full-bridge converter supplying an RLE load is shown in figure. The firing angle of the bridge converter is 120°. The supply
       voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L is large enough to make the output current I$_L$ a
@@ -1047,6 +1086,7 @@ questions:
     type: NAT
     nat: {min: 23, max: 25}
     difficulty: 2
+    topic: inverters-21
     stem: |
       A three-phase Voltage Source Inverter (VSI) as shown in the figure is feeding a delta connected resistive load of 30 Ω/phase. If it
       is fed from a 600 V battery, with 180° conduction of solid-state devices, the power consumed by the load, in kW, is __________.
@@ -1075,6 +1115,7 @@ questions:
     type: NAT
     nat: {min: 3.0, max: 4.0}
     difficulty: 2
+    topic: dc-dc-choppers-buck-boost-19
     stem: |
       A DC-DC boost converter, as shown in the figure below, is used to boost 360 V to 400 V, at a power of 4 kW. All devices are ideal.
       Considering continuous inductor current, the rms current in the solid state switch (S), in ampere, is _________.
@@ -1103,6 +1144,7 @@ questions:
     type: NAT
     nat: {min: 9.1, max: 9.3}
     difficulty: 2
+    topic: inverters-21
     stem: |
       A single-phase bi-directional voltage source converter (VSC) is shown in the figure below. All devices are ideal. It is used to
       charge a battery at 400 V with power of 5 kW from a source $V_s$ = 220 V (rms), 50 Hz sinusoidal AC mains at unity p.f. If its AC
@@ -1135,6 +1177,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: state-space-82
     stem: |
       Consider a linear time invariant system $\dot x = Ax$, with initial condition $x(0)$ at $t = 0$. Suppose $\alpha$ and $\beta$ are
       eigenvectors of (2 x 2) matrix $A$ corresponding to distinct eigenvalues $\lambda_1$ and $\lambda_2$ respectively. Then the
@@ -1158,6 +1201,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
+    topic: second-order-system-damping-overshoot-79
     stem: |
       A second-order real system has the following properties:
 
@@ -1185,6 +1229,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: transformers-3-phase-connections-vector-groups-146
     stem: |
       Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies
       at 11 kV a load of 8 MW at 0.8 p.f. lagging to a nearby plant. Neglect the transformer losses. The ratio of phase currents in delta
@@ -1211,6 +1256,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: root-locus-77
     stem: |
       The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function
       $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is
@@ -1236,6 +1282,7 @@ questions:
     type: NAT
     nat: {min: 5.5, max: 6.5}
     difficulty: 2
+    topic: symmetrical-components-sequence-impedance-107
     stem: |
       Two identical unloaded generators are connected in parallel as shown in the figure. Both the generators are having positive,
       negative and zero sequence impedances of j0.4 p.u., j0.3 p.u. and j0.15 p.u., respectively. If the pre-fault voltage is 1 p.u., for a
@@ -1265,6 +1312,7 @@ questions:
     type: NAT
     nat: {min: 1.9, max: 2.1}
     difficulty: 1
+    topic: energy-meter-constant-rev-kwh-3
     stem: |
       An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load,
       in kW, is _____________.
