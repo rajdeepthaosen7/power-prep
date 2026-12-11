@@ -1,3 +1,7 @@
+Multiplying many factors together is hard work. Adding straight lines is easy. A Bode plot turns the first job into the second: on a log scale every factor of the transfer function becomes a straight line, and you just add the lines.
+
+So learn the few building blocks below, place each one at its corner frequency, and add up the slopes as you move right. Every pole bends the line down by another 20 dB per decade.
+
 ## Why Bode plots?
 
 A Bode plot is two graphs against $\log\omega$:
@@ -39,6 +43,8 @@ $4\times(-20)$
 :::answer
 **−80 dB/decade.**
 ```
+
+![Each corner bends the straight-line plot down by another 20 dB/decade](fig:ct5-bode)
 
 ## Drawing an asymptotic Bode plot
 
@@ -95,3 +101,14 @@ $0.1$ Ω
 ```watchout
 A Bode magnitude plot that is **flat** with phase going to −180° is an **all-pass** with a RHP zero (non-minimum phase). The magnitude alone cannot tell you the phase for such systems.
 ```
+
+## How the exam asks it
+
+```remember
+- $1/s$: −20 dB/dec through 0 dB at $\omega = 1$; phase −90°.
+- Each simple pole: −20 dB/dec after its corner, −45° at the corner, −3 dB error there.
+- Final slope $= -20(n - m)$ dB/dec; final phase $= -90^\circ(n - m)$ (minimum phase).
+- Read $K$ from the low-frequency line: for type 1, the line meets 0 dB at $\omega = K$.
+```
+
+**Typical GATE-style question:** The asymptotic Bode magnitude of a system falls at −20 dB/decade, then −40, then −60. With no zeros, the system has (A) 1 pole (B) 2 poles (C) 3 poles (D) 3 poles and 1 zero. Answer: (C).

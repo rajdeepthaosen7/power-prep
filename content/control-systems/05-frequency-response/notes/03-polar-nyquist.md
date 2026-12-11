@@ -1,3 +1,7 @@
+A polar plot draws the same information as a Bode plot, but on one picture: for each frequency, put a dot at distance $|G|$ and angle $\angle G$, then join the dots.
+
+The point to watch is **−1**. If the open loop $GH$ ever equals −1, then $1 + GH = 0$ and the closed loop has a pole right on the edge. The Nyquist test counts how the plot wraps around −1 to tell you whether the closed loop is stable, without solving for any roots.
+
 ## Polar plot
 
 ```definition
@@ -25,6 +29,8 @@ $\dfrac{\pi}{2\pi} = 0.5$
 :::answer
 **At $(-0.5, j0)$.**
 ```
+
+![Polar plot of 3/(s(s+1)(s+2)): it crosses the real axis at −0.5, short of −1](fig:ct5-nyquist)
 
 ## The Nyquist criterion
 
@@ -77,3 +83,14 @@ $\dfrac{3s}{s}$
 - Count encirclements of **−1** for $GH$ (or of the origin for $1 + GH$) — not of the origin for $GH$.
 - Always check $P$: forgetting an open-loop RHP pole gives the wrong answer.
 ```
+
+## How the exam asks it
+
+```remember
+- $Z = N + P$: closed-loop RHP poles = clockwise encirclements of −1 + open-loop RHP poles.
+- Open loop stable ($P = 0$): closed loop stable if −1 is not encircled.
+- Crossing at $-a$ on the real axis: $GM = 1/a$.
+- Type 1 starts from far away along −90°; type 2 along −180°.
+```
+
+**Typical GATE-style question:** The polar plot of an open-loop stable $G(s)H(s)$ crosses the negative real axis at −0.25. The gain margin is (A) 0.25 (B) 4 (C) −12 dB (D) cannot say. Answer: (B), $1/0.25 = 4$, that is 12 dB.

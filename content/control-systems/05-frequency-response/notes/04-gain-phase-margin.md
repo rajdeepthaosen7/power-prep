@@ -1,3 +1,7 @@
+Knowing a system is stable is not enough. A bridge that stands but sways in every breeze is not a good bridge. Gain margin and phase margin say **how much room is left** before the loop becomes unstable.
+
+Gain margin: how many times you could turn up the gain before trouble. Phase margin: how much extra delay (phase lag) the loop could take before trouble. Both are read where the plot comes closest to −1.
+
 ## Relative stability
 
 The Nyquist criterion says whether the closed loop is stable. **Gain margin** and **phase margin** say **how far** it is from instability (how close the plot comes to −1).
@@ -38,6 +42,8 @@ $30^\circ$
 - **GM:** go to the frequency where the phase curve crosses −180°; GM is how far the magnitude curve is **below** 0 dB there.
 - **PM:** go to the frequency where the magnitude curve crosses 0 dB; PM is how far the phase curve is **above** −180° there.
 
+![Reading GM at the phase crossover and PM at the gain crossover](fig:ct5-margins)
+
 ## Special cases
 
 ```formula
@@ -73,3 +79,14 @@ $N = 2$, $Z = N + P = 2$
 :::answer
 **Closed loop unstable** (two RHP poles).
 ```
+
+## How the exam asks it
+
+```remember
+- $GM = 1/|GH|$ at $\omega_{pc}$ (phase = −180°); $PM = 180^\circ + \angle GH$ at $\omega_{gc}$ (|GH| = 1).
+- Both positive → stable (minimum phase). $\omega_{gc} < \omega_{pc}$ → stable.
+- $K/(s(s+a))$: $GM = \infty$. Delay $e^{-sT}$ cuts PM by $\omega_{gc}T$ rad.
+- $\zeta \approx PM/100$.
+```
+
+**Typical GATE-style question:** For $G(s) = K/(s(s+1)(s+2))$ with unity feedback and $K = 3$, the gain margin is (A) 2 (B) 3 (C) 6 (D) infinite. Answer: (A), the critical gain is 6, so $GM = 6/3$.

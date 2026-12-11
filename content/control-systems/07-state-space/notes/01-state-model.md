@@ -1,3 +1,7 @@
+To predict where a ball will be a moment from now, you need two numbers: where it is and how fast it is going. Those two numbers are its **state**. Know them, and the input, and the whole future follows.
+
+A state model writes any system this way: a few first-order equations, one for each stored quantity (a capacitor voltage, an inductor current, a position, a speed). It handles many inputs and outputs at once, and a computer can solve it directly.
+
 ## State variables
 
 ```definition
@@ -32,6 +36,8 @@ $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 - Sum of eigenvalues = trace of A; product = det A.
 ```
 
+![The state model as a block diagram: the loop through A is the system's own dynamics](fig:ct7-state)
+
 ## Controllability and observability
 
 ```definition
@@ -58,3 +64,13 @@ $0$ → rank 1
 - In diagonal form, a mode is uncontrollable if its row of B is zero, unobservable if its column of C is zero.
 - A pole–zero **cancellation** in the transfer function means the state model is uncontrollable or unobservable (the transfer function hides that mode).
 ```
+
+## How the exam asks it
+
+```remember
+- Poles = eigenvalues of A = roots of $|sI - A| = 0$; $G(s) = C(sI-A)^{-1}B + D$.
+- Sum of eigenvalues = trace A; product = det A.
+- Controllable if $[B\ AB\ \ldots]$ has full rank; observable if $[C;\ CA;\ \ldots]$ has full rank.
+```
+
+**Typical GATE-style question:** For $A = \begin{bmatrix}0 & 1\\ -6 & -5\end{bmatrix}$, the eigenvalues are (A) −1, −6 (B) −2, −3 (C) 2, 3 (D) −1, −5. Answer: (B), $s^2 + 5s + 6 = 0$.

@@ -1,3 +1,7 @@
+Push a swing gently, once every few seconds, and it swings back and forth at exactly your rhythm. Push at a different rhythm and the swing still follows your rhythm, only it swings higher or lower, and it lags a little behind your hand.
+
+A linear system does the same with a sine wave. Feed in a sine and, after the start-up dies away, out comes a sine of **the same frequency**. Only two things change: its **size** and its **timing (phase)**. Frequency response is simply a record of those two changes at every frequency. It is how engineers test real plants: you can't always find the transfer function, but you can always feed in sines and measure.
+
 ## What is frequency response?
 
 ```definition
@@ -22,6 +26,8 @@ $-\tan^{-1}1 = -45^\circ$
 :::answer
 **$c(t) = 0.707\sin(t - 45^\circ)$.**
 ```
+
+![The output is the same sine, made smaller and shifted later](fig:ct5-sine)
 
 ## Zeros on the jω axis block a frequency
 
@@ -83,3 +89,13 @@ $10\sqrt{0.68} = 8.25$ rad/s
 - **All-pass:** $\dfrac{1 - s/a}{1 + s/a}$: magnitude **1 at all frequencies**, phase $= -2\tan^{-1}(\omega/a)$, going from $0$ to $-180^\circ$.
 - **Time delay** $e^{-sT}$: magnitude 1, phase $= -\omega T$ radians (grows without limit).
 ```
+
+## How the exam asks it
+
+```remember
+- Put $s = j\omega$: output amplitude $= A|G(j\omega)|$, phase shift $= \angle G(j\omega)$; frequency unchanged.
+- Zeros at $\pm j\omega_0$ block that frequency completely.
+- $M_r = 1/(2\zeta\sqrt{1-\zeta^2})$ for $\zeta < 0.707$; bandwidth rises as $\omega_n$ rises.
+```
+
+**Typical GATE-style question:** For $G(s) = 1/(s+1)$ and input $\sin t$, the steady-state output is (A) $\sin t$ (B) $0.707\sin(t - 45^\circ)$ (C) $0.5\sin(t - 90^\circ)$ (D) $0.707\sin(t + 45^\circ)$. Answer: (B).
