@@ -27,7 +27,9 @@ class JdbcTodayRepository implements TodayRepository {
                        EXISTS (SELECT 1 FROM chapter_progress cp WHERE cp.user_id = :uid AND cp.chapter_id = c.id) AS studied
                 FROM chapter c JOIN subject s ON s.id = c.subject_id
                 WHERE EXISTS (SELECT 1 FROM topic t JOIN concept_section cs ON cs.topic_id = t.id WHERE t.chapter_id = c.id)
-                ORDER BY CASE s.slug WHEN 'electric-circuits' THEN 0 WHEN 'power-systems' THEN 1 ELSE 2 END, s.name, c.sort_order""")
+                ORDER BY coalesce(array_position(ARRAY['electric-circuits','power-systems','general-studies','electrical-machines',
+                  'measurements','control-systems','power-electronics','analog-digital','signals-systems',
+                  'electromagnetic-fields','engineering-maths','8085-microprocessor']::text[], s.slug::text), 99), s.name, c.sort_order""")
             .param("uid", userId).query(Rows.of(TrackChapter.class)).list();
     }
 

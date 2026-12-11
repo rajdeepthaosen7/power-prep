@@ -60,12 +60,18 @@ public class TodayService {
 
     private static <T> T await(CompletableFuture<T> f) { return ParallelReads.await(f); }
 
-    /** One row per subject that has notes: its first chapter not yet studied, or "all studied". */
+    /**
+     * One row per subject that has notes: its first chapter not yet studied, or "all studied".
+     * Subjects you have started (a chapter studied or a PYQ solved) and not finished come first,
+     * then the ones not started, then the finished ones; each group in the prep plan's study order.
+     */
     private List<TodayPlan.Track> tracks(long userId) {
         List<TrackChapter> chapters = today.chaptersWithNotes(userId);
         Map<String, Integer> chaptersReady = new LinkedHashMap<>();
         Map<String, TrackChapter> firstInSubject = new LinkedHashMap<>(), nextToStudy = new LinkedHashMap<>();
+        java.util.Set<String> started = new java.util.HashSet<>();
         for (TrackChapter c : chapters) {
+            if (c.studied() || c.attempted() > 0) started.add(c.subjectSlug());
             chaptersReady.merge(c.subjectSlug(), 1, Integer::sum);
             firstInSubject.putIfAbsent(c.subjectSlug(), c);
             if (!c.studied()) nextToStudy.putIfAbsent(c.subjectSlug(), c);
@@ -75,7 +81,7 @@ public class TodayService {
             int ready = chaptersReady.get(first.subjectSlug());
             TrackChapter next = nextToStudy.get(first.subjectSlug());
             return next == null ? TodayPlan.Track.finished(first, ready)
-                : TodayPlan.Track.nextChapter(next, topics.get(next.id()), ready);
-        }).toList();
+                : TodayPlan.Track.nextChapter(next, topics.get(next.id()), ready, started.contains(first.subjectSlug()));
+        }).sorted(Comparator.comparingInt(t -> Boolean.TRUE.equals(t.allStudied()) ? 2 : t.started() ? 0 : 1)).toList();
     }
 }

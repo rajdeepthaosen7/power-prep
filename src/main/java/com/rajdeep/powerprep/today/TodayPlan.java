@@ -14,14 +14,15 @@ public record TodayPlan(List<Track> tracks, List<Revision> revisionsDue, List<Re
      * or {@code allStudied = true} when every chapter with notes is studied.
      */
     public record Track(String subjectSlug, String subjectName, Integer id, String slug, String name, Integer sortOrder,
-                        Long ready, Long attempted, Boolean studied, TopicLink topic, Boolean allStudied, int chaptersReady) {
-        static Track nextChapter(TrackChapter c, TopicLink topic, int chaptersReady) {
+                        Long ready, Long attempted, Boolean studied, TopicLink topic, Boolean allStudied, int chaptersReady,
+                        boolean started) {
+        static Track nextChapter(TrackChapter c, TopicLink topic, int chaptersReady, boolean started) {
             return new Track(c.subjectSlug(), c.subjectName(), c.id(), c.slug(), c.name(), c.sortOrder(),
-                c.ready(), c.attempted(), c.studied(), topic, null, chaptersReady);
+                c.ready(), c.attempted(), c.studied(), topic, null, chaptersReady, started);
         }
 
         static Track finished(TrackChapter c, int chaptersReady) {
-            return new Track(c.subjectSlug(), c.subjectName(), null, null, null, null, null, null, null, null, true, chaptersReady);
+            return new Track(c.subjectSlug(), c.subjectName(), null, null, null, null, null, null, null, null, true, chaptersReady, true);
         }
     }
 
