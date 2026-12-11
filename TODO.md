@@ -2,6 +2,10 @@
 
 Open items the owner has asked to keep. Newest first. Tick when done.
 
+- [ ] **Dashboard follow-ups** (added 11 Dec 2026): (a) owner to check the Dashboard with his real data and say what to change;
+  (b) 1992 and 1993 totals cover only our partial copies of those papers: if full copies turn up, recount them in
+  content/gate-papers/totals.yml.
+- [x] **Dashboard** (added and done 11 Dec 2026): /dashboard, see docs/handoff.md.
 - [ ] **Old GATE 1-mark questions into the revision mocks** (added 9 Dec 2026): GATE 1992-2006 are now in
   `content/gate-papers/<year>.yml` but in no crash mock. Add them to the 31 Dec - 2 Jan revision mocks (keys `gate<year>-q<n>`).
 - [ ] **Leftover single questions** (added 9 Dec 2026): GATE 2023 Q32 (crossing wires in the figure), GATE 2025 Q23 (data
