@@ -1,3 +1,5 @@
+A drive is everything that makes a motor do what the machine wants: start, run at the right speed, slow down, reverse. The whole subject rests on one balance: the motor's torque minus the load's torque is what speeds the shaft up. If that is positive the drive accelerates, if negative it slows down, and the point where they are equal is where it settles, if that point is stable.
+
 ## What is an electric drive?
 
 ```definition
@@ -41,6 +43,8 @@ For an induction motor driving a constant-torque load, the operating point on th
 | Winders, machine tools (constant power) | $T \propto 1/\omega$ |
 | Friction (viscous) | $T \propto \omega$ |
 
+![The four quadrants of operation on the speed-torque plane](fig:pe7-quad)
+
 ## Four quadrants
 
 ```remember
@@ -51,3 +55,14 @@ For an induction motor driving a constant-torque load, the operating point on th
 | III | − | − | reverse motoring |
 | IV | − | + | reverse braking (e.g. hoist lowering a load) |
 ```
+
+## How the exam asks it
+
+```remember
+- $T - T_L = J\,\dfrac{d\omega}{dt}$.
+- Steady state is **stable** if $\dfrac{dT_L}{d\omega} > \dfrac{dT}{d\omega}$.
+- Quadrant I forward motoring, II forward braking, III reverse motoring, IV reverse braking.
+- Fan and pump load torque grows as speed squared.
+```
+
+**Typical GATE-style question:** An operating point of a drive is stable when (A) dT/dω > dT_L/dω (B) dT_L/dω > dT/dω (C) T = 0 (D) J is very small. Answer: (B)

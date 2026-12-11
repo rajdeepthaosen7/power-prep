@@ -1,3 +1,5 @@
+The mains gives you ac, but a phone charger, a battery bank or a dc motor wants dc. A rectifier is a set of one-way valves (diodes) that let current flow only one way, so the negative halves of the sine get blocked or flipped. The output is bumpy dc, and most questions ask just two things: what its average value is, and what changes when the load is a big inductor or has a capacitor across it.
+
 ## What a rectifier does
 
 ```definition
@@ -54,6 +56,8 @@ $2\times50\sqrt2 = 100\sqrt2$ V
 **$100\sqrt2 = 141$ V.**
 ```
 
+![Half-wave and full-wave outputs: the full-wave output has twice the average value](fig:pe2-rect)
+
 ## Highly inductive load (constant current)
 
 If the load has a very large inductance, the load current is almost **constant** ($I_d$). The diodes simply steer this current, so the **AC source current is a square wave** of $\pm I_d$.
@@ -90,3 +94,14 @@ Peak-to-peak ripple (full-wave): $$\Delta V \approx \frac{I_{dc}}{2fC} = \frac{V
 ## Freewheeling diode
 
 In a half-wave rectifier with an R–L load, a diode across the load (**freewheeling diode**) carries the inductor current when the supply reverses. It stops the output going negative, raises the average output voltage and makes the load current smoother.
+
+## How the exam asks it
+
+```remember
+- Half-wave (R load): $V_{dc} = V_m/\pi$, $V_{rms} = V_m/2$.
+- Full-wave: $V_{dc} = 2V_m/\pi$, $V_{rms} = V_m/\sqrt2$; ripple frequency $2f$.
+- Peak inverse voltage: centre-tap $2V_m$, bridge $V_m$.
+- A freewheeling diode stops the output going negative with an inductive load.
+```
+
+**Typical GATE-style question:** A single-phase full-wave diode bridge is fed from 230 V rms with a resistive load. The average output voltage is about (A) 103.5 V (B) 207 V (C) 230 V (D) 325 V. Answer: (B), because 2 × 325 / π ≈ 207 V.

@@ -29,6 +29,8 @@ For $\alpha > 90^\circ$, $\cos\alpha$ is negative → $V_{dc}$ is **negative**, 
 - In practice $\alpha$ is limited to about 150°–165°, to leave the outgoing SCR time to turn off.
 ```
 
+![Single-phase full converter at α = 60° with a highly inductive load](fig:pe3-full)
+
 ## The single-phase semi-converter (half-controlled bridge)
 
 Two SCRs and two diodes. Now, when the supply goes negative, a **diode and the conducting SCR on the same side** (or the two diodes) form a short path across the load. The load current free-wheels through it, and the output is clamped at **zero** instead of going negative.
@@ -75,7 +77,7 @@ $155$ V
 Full 103.5 V, semi 155 V. The semi-converter is higher because it cuts off the negative part.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Full: $V_{dc} = 0.9V\cos\alpha$; inverter for $\alpha > 90^\circ$ (needs DC source); ripple 100 Hz.
@@ -87,3 +89,5 @@ Full 103.5 V, semi 155 V. The semi-converter is higher because it cuts off the n
 - 0.9 × rms (not 0.9 × peak) is the maximum of a single-phase bridge.
 - A semi-converter cannot work as an inverter.
 ```
+
+**Typical GATE-style question:** A single-phase full converter with a highly inductive load works as an inverter (power flows back to ac) when (A) α < 90° (B) α > 90° (C) α = 0 (D) a freewheeling diode is added. Answer: (B)

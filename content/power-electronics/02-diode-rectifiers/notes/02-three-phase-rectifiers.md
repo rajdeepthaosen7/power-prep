@@ -1,3 +1,5 @@
+With three phases the diodes simply hand over to whichever phase is highest at each moment, so the output never dips far. More pulses per cycle means a smoother dc and smaller harmonics on the supply side. That is why big rectifiers are three-phase.
+
 ## Three-phase half-wave (3-pulse) rectifier
 
 Three diodes, one per phase, with a common cathode. At any instant the diode on the **most positive** phase conducts; each conducts for 120°.
@@ -59,3 +61,13 @@ Input power factor of a 6-pulse diode bridge (large L): $3/\pi = 0.955$.
 - Use **line** voltage with the bridge formula ($1.35V_L$) and **phase** voltage with the half-wave formula ($0.827V_{mp}$). Mixing them is the most common error.
 - Diode rectifiers draw harmonic currents; large ones need filters or multi-pulse transformers.
 ```
+
+## How the exam asks it
+
+```remember
+- 3-pulse (half-wave): $V_{dc} = \dfrac{3\sqrt3\,V_m}{2\pi} \approx 0.827V_m$ (phase peak), each diode conducts 120°.
+- 6-pulse bridge: $V_{dc} = \dfrac{3V_{mL}}{\pi} \approx 1.35V_L$ (line rms), ripple at $6f$.
+- A p-pulse converter's supply current has harmonics of order $kp \pm 1$.
+```
+
+**Typical GATE-style question:** The output ripple frequency of a three-phase full-wave (6-pulse) bridge rectifier on a 50 Hz supply is (A) 50 Hz (B) 150 Hz (C) 300 Hz (D) 100 Hz. Answer: (C)

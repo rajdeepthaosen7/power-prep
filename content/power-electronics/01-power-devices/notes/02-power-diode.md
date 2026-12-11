@@ -69,9 +69,11 @@ $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 - In **series** (for high voltage), equal resistors across each diode share the reverse voltage (static sharing) and capacitors share it during switching (dynamic sharing).
 - In **parallel** (for high current), small series resistors or inductors make them share current, because diodes with a lower drop would otherwise take more.
 
-## Summary of this topic
+## How the exam asks it
 
 - Power diode: lightly doped drift region; conductivity modulation keeps the drop low.
 - Conduction loss $P = V_0I_{avg} + I_{rms}^2r$.
 - Reverse recovery: $Q_{RR} = \frac12 I_{RR}t_{rr}$; $I_{RR} = t_{rr}\,di/dt$.
 - Diodes are uncontrolled switches; Schottky diodes are fastest.
+
+**Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off with a bigger load (D) heating it. Answer: (A)

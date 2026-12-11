@@ -82,7 +82,7 @@ Even when the average voltages match, the **instantaneous** voltages of the two 
 - In the **circulating-current-free mode**, only one converter is fired at a time. No reactor, but a small **dead time** is needed when changing over.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Overlap: both thyristors conduct; output = average of the commutating voltages (zero in a 1-ph bridge).
@@ -95,3 +95,5 @@ Even when the average voltages match, the **instantaneous** voltages of the two 
 - During overlap in a 3-phase converter the output is **not** zero; it is the average of the two conducting phases.
 - The circulating current flows between the converters, not through the load.
 ```
+
+**Typical GATE-style question:** Source inductance in a controlled rectifier (A) raises the average output (B) lowers the average output because of overlap (C) has no effect (D) makes α larger than 180°. Answer: (B)

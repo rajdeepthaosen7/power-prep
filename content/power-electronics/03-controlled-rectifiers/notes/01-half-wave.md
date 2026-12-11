@@ -74,7 +74,7 @@ When the supply goes negative, the load's + side would go below its − side. Th
 - A FWD matters only for an **inductive** load. With a purely **resistive** load the current falls to zero with the voltage, so the FWD never carries any current.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - SCR needs forward bias + gate pulse; firing angle $\alpha$ is measured from the diode's natural turn-on point.
@@ -87,3 +87,5 @@ When the supply goes negative, the load's + side would go below its − side. Th
 - Do not use $\cos\alpha$ alone for a half-wave R-load converter; it is $(1 + \cos\alpha)$.
 - $V_m$ is the **peak** voltage: $\sqrt2\times$ rms.
 ```
+
+**Typical GATE-style question:** A single-phase half-wave controlled rectifier with a resistive load is fired at α = 90°. Its average output (Vm = peak) is (A) Vm/π (B) Vm/2π (C) 0 (D) 2Vm/π. Answer: (B), because Vdc = Vm(1 + cos α)/2π.

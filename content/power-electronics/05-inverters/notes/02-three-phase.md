@@ -25,6 +25,8 @@ The 3rd harmonic of the three pole voltages: each pole is shifted by 120°, so i
 - All outputs have half-wave symmetry → only odd harmonics.
 ```
 
+![180° conduction: the phase voltage is a six-step wave](fig:pe5-six)
+
 ## 120° conduction mode
 
 Each switch conducts for **120°**; at any instant only **two** switches are on (one upper, one lower, in different legs). So two load phases are in series across $V_{dc}$ and the third is open.
@@ -59,7 +61,7 @@ With sinusoidal PWM (triangular carrier compared with sine references):
 - Fundamental line voltage rms $= 0.612\,mV_{dc}$ for $m \le 1$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - 180°: three switches on; pole has 3rd harmonic, line does not; phase fundamental peak $2V_{dc}/\pi$.
@@ -70,3 +72,5 @@ With sinusoidal PWM (triangular carrier compared with sine references):
 ```watchout
 - The phase fundamental ($2V_{dc}/\pi$) is the same as the pole fundamental; the line fundamental is $\sqrt3$ times larger.
 ```
+
+**Typical GATE-style question:** In a three-phase inverter with 180° conduction, the rms line voltage is (A) 0.471 Vdc (B) 0.816 Vdc (C) 0.707 Vdc (D) Vdc. Answer: (B)

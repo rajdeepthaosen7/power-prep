@@ -20,6 +20,8 @@ The **silicon controlled rectifier** (SCR), the most common **thyristor**, is a 
 - **Reverse blocking** up to the reverse breakdown voltage; the SCR blocks both polarities when off.
 ```
 
+![SCR V-I characteristic: it blocks both ways until it is triggered, then stays on above the holding current](fig:pe1-scr)
+
 ## Ways of turning an SCR on
 
 ```definition
@@ -122,10 +124,12 @@ $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - p-n-p-n, three junctions; ON: all forward biased; forward blocking: middle junction reverse biased.
 - Latching current (to stay on when the gate is removed) > holding current (to keep conducting); ratio about 2–3.
 - Turn-on: gate, breakover voltage, dv/dt ($i = C_j\,dv/dt$), temperature, light. Gate turns it ON, not OFF.
 - Gate pulse width on an L load: $t = LI_L/V$. Pulse transformer: isolation.
 - di/dt: series L; dv/dt: RC snubber.
+
+**Typical GATE-style question:** The minimum anode current needed to keep an SCR on just after the gate pulse is removed is the (A) holding current (B) latching current (C) gate current (D) leakage current. Answer: (B); latching current is larger than holding current.

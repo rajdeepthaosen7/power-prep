@@ -95,7 +95,7 @@ $18\times0.966 = 17.39$ A
 17.39 A. Displacement factor $= \cos15^\circ = 0.966$ (block centred at 105°, 15° after the voltage peak).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Pure-sine voltage: only fundamental current gives power.
@@ -108,3 +108,5 @@ $18\times0.966 = 17.39$ A
 - Add currents in squares for rms: $\sqrt{I_1^2 + I_3^2 + \dots}$, never $I_1 + I_3 + \dots$
 - Do not stop at the displacement factor when harmonics are present.
 ```
+
+**Typical GATE-style question:** For a single-phase full converter with a constant (ripple-free) load current, the input displacement factor is (A) cos α (B) sin α (C) 0.9 (D) 1. Answer: (A)

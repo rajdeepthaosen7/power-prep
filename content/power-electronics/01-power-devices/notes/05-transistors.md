@@ -74,10 +74,12 @@ $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - BJT: current controlled, ODF $= I_B/I_{BS}$, second breakdown.
 - MOSFET: voltage controlled, majority carrier, fastest, acts as a resistor when on, body diode, high drop at high voltage.
 - IGBT: MOS input + bipolar output; no second breakdown; medium frequency.
 - GTO: off by large negative gate current, low turn-off gain. TRIAC: two-way.
 - Switching loss $\propto$ frequency; conduction loss $= V_0I_{avg} + I_{rms}^2r$.
+
+**Typical GATE-style question:** The IGBT combines (A) the input of a BJT with the output of a MOSFET (B) the high input impedance of a MOSFET with the low on-state loss of a BJT (C) two SCRs back to back (D) a diode and a capacitor. Answer: (B)
