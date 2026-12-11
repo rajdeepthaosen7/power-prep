@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 425">
+<path d="M 155 210 a 175 175 0 1 0 350 0 a 175 175 0 1 0 -350 0 Z M 180 210 a 150 150 0 1 1 300 0 a 150 150 0 1 1 -300 0 Z" fill-rule="evenodd" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="358.6,62.8 301.4,62.8 305.2,117.3 354.8,117.3" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="389.1,134.4 384.8,131.2 380.4,128.3 375.8,125.6 371.1,123.2 366.2,121.1 361.3,119.2 356.2,117.6 351.1,116.3 345.8,115.3 340.6,114.6 335.3,114.1 330.0,114.0 324.7,114.1 319.4,114.6 314.2,115.3 308.9,116.3 303.8,117.6 298.7,119.2 293.8,121.1 288.9,123.2 284.2,125.6 279.6,128.3 275.2,131.2 270.9,134.4 280.7,147.0 284.3,144.3 288.0,141.9 291.8,139.7 295.8,137.7 299.8,135.9 304.0,134.4 308.2,133.0 312.5,131.9 316.8,131.1 321.2,130.5 325.6,130.1 330.0,130.0 334.4,130.1 338.8,130.5 343.2,131.1 347.5,131.9 351.8,133.0 356.0,134.4 360.2,135.9 364.2,137.7 368.2,139.7 372.0,141.9 375.7,144.3 379.3,147.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="361.5,73.6 389.2,83.1 380.4,119.0 360.4,110.5" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<polygon points="298.5,73.6 270.8,83.1 279.6,119.0 299.6,110.5" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<text x="330.0" y="87.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<polygon points="301.4,357.2 358.6,357.2 354.8,302.7 305.2,302.7" fill="#2f6bff" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.9,285.6 275.2,288.8 279.6,291.7 284.2,294.4 288.9,296.8 293.8,298.9 298.7,300.8 303.8,302.4 308.9,303.7 314.2,304.7 319.4,305.4 324.7,305.9 330.0,306.0 335.3,305.9 340.6,305.4 345.8,304.7 351.1,303.7 356.2,302.4 361.3,300.8 366.2,298.9 371.1,296.8 375.8,294.4 380.4,291.7 384.8,288.8 389.1,285.6 379.3,273.0 375.7,275.7 372.0,278.1 368.2,280.3 364.2,282.3 360.2,284.1 356.0,285.6 351.8,287.0 347.5,288.1 343.2,288.9 338.8,289.5 334.4,289.9 330.0,290.0 325.6,289.9 321.2,289.5 316.8,288.9 312.5,288.1 308.2,287.0 304.0,285.6 299.8,284.1 295.8,282.3 291.8,280.3 288.0,278.1 284.3,275.7 280.7,273.0" fill="#2f6bff" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="298.5,346.4 270.8,336.9 279.6,301.0 299.6,309.5" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<polygon points="361.5,346.4 389.2,336.9 380.4,301.0 360.4,309.5" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<text x="330.0" y="333.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<line x1="302.0" y1="131.0" x2="302.0" y2="289.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="302.0,250.0 298.5,243.0 305.5,243.0" fill="currentColor"/>
+<line x1="330.0" y1="131.0" x2="330.0" y2="289.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="330.0,250.0 326.5,243.0 333.5,243.0" fill="currentColor"/>
+<line x1="358.0" y1="131.0" x2="358.0" y2="289.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="358.0,250.0 354.5,243.0 361.5,243.0" fill="currentColor"/>
+<polyline points="249.0,350.3 239.4,344.3 230.3,337.7 221.6,330.4 213.5,322.5 205.9,314.1 198.9,305.2 192.6,295.8 187.0,286.1 182.0,275.9 177.8,265.4 174.3,254.7 171.5,243.7 169.6,232.5 168.4,221.3 168.0,210.0 168.4,198.7 169.6,187.5 171.5,176.3 174.3,165.3 177.8,154.6 182.0,144.1 187.0,133.9 192.6,124.2 198.9,114.8 205.9,105.9 213.5,97.5 221.6,89.6 230.3,82.3 239.4,75.7 249.0,69.7" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="168.0,208.0 164.5,215.0 171.5,215.0" fill="currentColor"/>
+<polyline points="411.0,350.3 420.6,344.3 429.7,337.7 438.4,330.4 446.5,322.5 454.1,314.1 461.1,305.2 467.4,295.8 473.0,286.1 478.0,275.9 482.2,265.4 485.7,254.7 488.5,243.7 490.4,232.5 491.6,221.3 492.0,210.0 491.6,198.7 490.4,187.5 488.5,176.3 485.7,165.3 482.2,154.6 478.0,144.1 473.0,133.9 467.4,124.2 461.1,114.8 454.1,105.9 446.5,97.5 438.4,89.6 429.7,82.3 420.6,75.7 411.0,69.7" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="492.0,208.0 488.5,215.0 495.5,215.0" fill="currentColor"/>
+<circle cx="330.0" cy="210.0" r="70.0" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="388.8" cy="198.3" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="385.7" y1="195.2" x2="391.9" y2="201.4" stroke="currentColor" stroke-width="1.2"/><line x1="385.7" y1="201.4" x2="391.9" y2="195.2" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="379.9" cy="176.7" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="376.8" y1="173.6" x2="383.0" y2="179.8" stroke="currentColor" stroke-width="1.2"/><line x1="376.8" y1="179.8" x2="383.0" y2="173.6" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="363.3" cy="160.1" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="360.2" y1="157.0" x2="366.4" y2="163.2" stroke="currentColor" stroke-width="1.2"/><line x1="360.2" y1="163.2" x2="366.4" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="341.7" cy="151.2" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="338.6" y1="148.1" x2="344.8" y2="154.3" stroke="currentColor" stroke-width="1.2"/><line x1="338.6" y1="154.3" x2="344.8" y2="148.1" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="318.3" cy="151.2" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="315.2" y1="148.1" x2="321.4" y2="154.3" stroke="currentColor" stroke-width="1.2"/><line x1="315.2" y1="154.3" x2="321.4" y2="148.1" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="296.7" cy="160.1" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="293.6" y1="157.0" x2="299.8" y2="163.2" stroke="currentColor" stroke-width="1.2"/><line x1="293.6" y1="163.2" x2="299.8" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="280.1" cy="176.7" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="277.0" y1="173.6" x2="283.2" y2="179.8" stroke="currentColor" stroke-width="1.2"/><line x1="277.0" y1="179.8" x2="283.2" y2="173.6" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="271.2" cy="198.3" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="268.1" y1="195.2" x2="274.3" y2="201.4" stroke="currentColor" stroke-width="1.2"/><line x1="268.1" y1="201.4" x2="274.3" y2="195.2" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="271.2" cy="221.7" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="271.2" cy="221.7" r="1.6" fill="currentColor"/>
+<circle cx="280.1" cy="243.3" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="280.1" cy="243.3" r="1.6" fill="currentColor"/>
+<circle cx="296.7" cy="259.9" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="296.7" cy="259.9" r="1.6" fill="currentColor"/>
+<circle cx="318.3" cy="268.8" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="318.3" cy="268.8" r="1.6" fill="currentColor"/>
+<circle cx="341.7" cy="268.8" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="341.7" cy="268.8" r="1.6" fill="currentColor"/>
+<circle cx="363.3" cy="259.9" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="363.3" cy="259.9" r="1.6" fill="currentColor"/>
+<circle cx="379.9" cy="243.3" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="379.9" cy="243.3" r="1.6" fill="currentColor"/>
+<circle cx="388.8" cy="221.7" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="388.8" cy="221.7" r="1.6" fill="currentColor"/>
+<circle cx="330.0" cy="210.0" r="30.0" fill="#d9822b" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+<line x1="330.0" y1="210.0" x2="357.7" y2="198.5" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="341.5" y2="182.3" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="318.5" y2="182.3" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="302.3" y2="198.5" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="302.3" y2="221.5" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="318.5" y2="237.7" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="341.5" y2="237.7" stroke="currentColor" stroke-width="0.8"/>
+<line x1="330.0" y1="210.0" x2="357.7" y2="221.5" stroke="currentColor" stroke-width="0.8"/>
+<circle cx="330.0" cy="210.0" r="8.0" fill="currentColor" fill-opacity="0.6" stroke="currentColor"/>
+<rect x="288.0" y="204" width="12" height="12" fill="currentColor" fill-opacity="0.75"/>
+<rect x="360.0" y="204" width="12" height="12" fill="currentColor" fill-opacity="0.75"/>
+<line x1="150.0" y1="210.0" x2="510.0" y2="210.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.6"/>
+<line x1="235.4" y1="74.8" x2="130.0" y2="40.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Yoke (frame)</text>
+<line x1="311.2" y1="91.5" x2="130.0" y2="72.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="72.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Main pole (core)</text>
+<line x1="286.0" y1="133.8" x2="130.0" y2="104.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="104.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Pole shoe</text>
+<line x1="361.6" y1="92.2" x2="530.0" y2="60.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="534.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Field winding (copper)</text>
+<line x1="379.9" y1="176.7" x2="530.0" y2="120.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="534.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Armature conductors</text>
+<line x1="367.5" y1="145.0" x2="530.0" y2="90.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="534.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Air gap</text>
+<line x1="378.0" y1="230.0" x2="530.0" y2="300.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="534.0" y="300.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Armature core (laminated)</text>
+<line x1="350.0" y1="232.0" x2="530.0" y2="330.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="534.0" y="330.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Commutator</text>
+<line x1="292.0" y1="216.0" x2="130.0" y2="300.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="300.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Brush</text>
+<line x1="326.0" y1="216.0" x2="130.0" y2="330.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="330.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Shaft</text>
+<line x1="164.0" y1="180.0" x2="130.0" y2="200.0" stroke="currentColor" stroke-width="0.9" opacity="0.7"/><text x="126.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Flux path</text>
+<text x="510.0" y="222.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">neutral axis</text>
+<circle cx="180.0" cy="415.0" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><line x1="176.9" y1="411.9" x2="183.1" y2="418.1" stroke="currentColor" stroke-width="1.2"/><line x1="176.9" y1="418.1" x2="183.1" y2="411.9" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="415.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">current into the page</text>
+<circle cx="360.0" cy="415.0" r="5.0" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="360.0" cy="415.0" r="1.6" fill="currentColor"/><text x="370.0" y="415.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">current out of the page</text>
+</svg>
