@@ -38,6 +38,8 @@ Neighbouring zones are made to **overlap**, usually around a circuit breaker. If
 A fault in the overlap region trips the breakers of **both** zones. This is accepted because the overlap is very small.
 ```
 
+![Overlapping protective zones](fig:c-ps15-zones)
+
 ## Primary and back-up protection
 
 - **Primary protection:** the first line of defence. It should clear the fault in its zone.
@@ -98,6 +100,8 @@ In an electromagnetic IDMT relay, the **minimum time** feature comes from **satu
 
 Other forms: very inverse and extremely inverse (for feeders where the fault current depends strongly on distance).
 
+![Inverse-time overcurrent relay characteristics](fig:c-ps15-idmt)
+
 ## Directional relay
 
 An ordinary overcurrent relay operates for current in either direction. In ring mains and parallel feeders this causes wrong tripping. A **directional relay** operates only when power (current) flows in a **chosen direction**. It compares the phase of the current with a reference voltage.
@@ -111,3 +115,15 @@ An ordinary overcurrent relay operates for current in either direction. In ring 
 ## Relay coordination (grading)
 
 On a radial feeder with relays at several points, the relay nearest the fault must trip first. Upstream relays are set with a time margin (grading margin, about 0.3–0.5 s) so they act only as back-up.
+
+## How the exam asks it
+
+```remember
+- Qualities: **selectivity, speed, sensitivity, reliability, stability** (no trip for outside faults).
+- Zones overlap at breakers; back-up clears the fault if the main protection fails.
+- PSM = fault current ÷ (CT ratio × plug setting); operating time = (time from curve at that PSM) × TMS.
+- IDMT standard: $t = 0.14\,TMS/(PSM^{0.02} - 1)$.
+- Directional relay needs both current and **voltage** (to know which way the power flows).
+```
+
+**Typical GATE-style question:** *"A relay set at 125 % on a 400/5 CT sees a fault current of 4000 A. The PSM is…"* $4000 / (80 \times 6.25) =$ **8**.

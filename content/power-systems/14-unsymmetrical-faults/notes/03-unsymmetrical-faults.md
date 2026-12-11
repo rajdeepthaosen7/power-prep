@@ -34,6 +34,8 @@ $15.79\times4.656 = 73.5$ kA
 About 73.5 kA.
 ```
 
+![LG fault: the three sequence networks in series](fig:c-ps14-lg)
+
 ## Line-to-line (LL) fault between phases b and c
 
 Conditions: $I_a = 0$, $I_b = -I_c$, $V_b - V_c = Z_fI_b$. No path to ground → $I_0 = 0$. Positive and negative networks in **parallel opposition**:
@@ -96,7 +98,7 @@ LG (6.67) > 3-phase (5) > LL (4.33). At generator terminals, the **LG fault** gi
 LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - LG: networks in series, $I_f = 3E/(Z_1 + Z_2 + Z_0 + 3Z_f)$.
@@ -109,3 +111,5 @@ LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z
 - In the LG formula the factor is 3 in the numerator **and** $3Z_f$ (or $3Z_n$) in the denominator.
 - LL fault has no zero sequence.
 ```
+
+**Typical GATE-style question:** *"For an LG fault at a generator with $Z_1 = Z_2 = Z_0 = j0.1$ pu, solidly grounded, the fault current is…"* $3 \times 1/(j0.3)$, magnitude **10 pu**.

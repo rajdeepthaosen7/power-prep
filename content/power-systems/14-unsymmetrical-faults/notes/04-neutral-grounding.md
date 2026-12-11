@@ -54,7 +54,7 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 - Equipment grounding (earthing the metal body) is for safety; system/neutral grounding is for the system's behaviour.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Ungrounded: healthy phases rise to line voltage; arcing grounds.
@@ -65,3 +65,5 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 ```watchout
 - The 3 in the Peterson coil formula: each healthy phase now sees line voltage ($\sqrt3$ times normal), and their two charging currents are 60° apart, so together they give $\sqrt3\times\sqrt3 = 3$ times one normal charging current.
 ```
+
+**Typical GATE-style question:** *"A Peterson coil is used to…"* **Cancel the capacitive earth-fault current (arc suppression).**

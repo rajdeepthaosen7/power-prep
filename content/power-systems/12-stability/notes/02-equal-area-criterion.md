@@ -1,3 +1,7 @@
+## Reading stability from a graph
+
+Solving the swing equation step by step is slow. For one machine on an infinite bus there is a shortcut that needs only the power-angle curve. While $P_m > P_e$ the rotor gains energy (area $A_1$); once $\delta$ passes the point where $P_e > P_m$ it gives energy back (area $A_2$). If the curve has enough room to give back everything it gained, the rotor stops and returns: stable. That is the **equal area criterion**.
+
 ## The idea
 
 For **one machine connected to an infinite bus** (or two machines), we can tell if the system is transiently stable without solving the swing equation in time. Multiply the swing equation by $d\delta/dt$ and integrate:
@@ -26,6 +30,8 @@ $0.724P_{max}$
 **About 72 % of $P_{max}$** — less than the steady-state limit.
 ```
 
+![Equal area criterion for a sudden increase in mechanical input](fig:c-ps12-eac)
+
 ## Fault cleared on the same line
 
 Three curves: pre-fault $P_{max1}$, during fault $P_{max2}$ (smaller, zero for a 3-phase fault at the generator bus), post-fault $P_{max3}$.
@@ -47,3 +53,14 @@ $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_sP_m}}$$
 ```watchout
 The equal area criterion directly applies to **one machine – infinite bus** or two-machine systems. Multi-machine systems need numerical (step-by-step) solution of the swing equations.
 ```
+
+## How the exam asks it
+
+```remember
+- Stable if the decelerating area $A_2$ can equal the accelerating area $A_1$ before $\delta$ reaches $\delta_{max} = 180° - \delta_1$.
+- Critical clearing angle: the largest angle at which the fault can be cleared and still keep $A_1 = A_2$.
+- Fault with zero transfer during the fault: $\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
+- Critical clearing **time** comes from the angle using the swing equation; faster breakers give more margin.
+```
+
+**Typical GATE-style question:** *"The equal area criterion is used to judge the… of a single machine connected to an infinite bus."* **Transient stability.**

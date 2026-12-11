@@ -78,7 +78,7 @@ $0.84$ pu
 0.84 pu. (This is the bus-impedance idea of the next topic.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $I_f = V_{pre}/X_{th}$; take $V_{pre} = 1$ pu if not given.
@@ -91,3 +91,5 @@ $0.84$ pu
 - Put all reactances on one common base before combining.
 - Fault MVA is $\sqrt3V_LI_f$, not $3V_LI_f$.
 ```
+
+**Typical GATE-style question:** *"The fault level at a bus is 500 MVA on a 100 MVA base. The Thevenin reactance there is…"* $100/500 =$ **0.2 pu**.

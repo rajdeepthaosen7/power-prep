@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 290">
+<line x1="50.0" y1="250.0" x2="513.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/><polygon points="520.0,250.0 513.0,253.2 513.0,246.8" fill="currentColor"/>
+<line x1="200.0" y1="280.0" x2="200.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,15.0 203.2,22.0 196.8,22.0" fill="currentColor"/>
+<text x="525.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="208.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="214.2" cy="196.9" r="55.0" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="185.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">zone 1 (80–90 % of line, instant)</text>
+<circle cx="221.4" cy="170.3" r="82.5" stroke="#d9822b" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="133.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">zone 2 (about 120 %, delayed)</text>
+<circle cx="229.8" cy="138.9" r="115.0" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="71.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 3 (backup, longer delay)</text>
+<line x1="200.0" y1="250.0" x2="251.8" y2="56.8" stroke="currentColor" stroke-width="2.4"/>
+<text x="245.8" y="56.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">line impedance</text>
+<text x="360.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mho relay: trips when the measured Z falls inside its circle</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 215">
+<circle cx="40.0" cy="100.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="60.0" y1="100.0" x2="650.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="142" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<rect x="322" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<rect x="502" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<circle cx="240.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="256.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="248.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transformer</text>
+<line x1="420.0" y1="70.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="5"/>
+<text x="420.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bus</text>
+<rect x="15" y="48" width="150" height="104" rx="10" stroke="#e5484d" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="90.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">generator zone</text>
+<rect x="135" y="56" width="210" height="88" rx="10" stroke="#2f6bff" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="240.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transformer zone</text>
+<rect x="315" y="48" width="210" height="104" rx="10" stroke="#1f9d55" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="420.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bus zone</text>
+<rect x="495" y="56" width="165" height="88" rx="10" stroke="#8e4ec6" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="577.5" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">line zone</text>
+<text x="340.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zones overlap at every breaker (small squares), so no part is left unprotected</text>
+</svg>

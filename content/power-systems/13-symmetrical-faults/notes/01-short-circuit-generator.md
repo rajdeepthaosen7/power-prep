@@ -1,3 +1,7 @@
+## Why we must know the fault current
+
+When a short circuit happens, current rises to 10 to 20 times its normal value within a fraction of a cycle. Breakers must be strong enough to interrupt it, bus bars strong enough to survive its forces, and relays set to see it. All of that needs one number for each point of the grid: **how big is the fault current?** This topic shows what that current looks like on a generator, and why it is largest in the first few cycles.
+
 ## What a fault is
 
 ```definition
@@ -53,6 +57,8 @@ $\alpha = -45^\circ$ (or $135^\circ$)
 No DC offset at $\alpha = 45^\circ$; maximum offset at $\alpha = -45^\circ$ (equivalently $135^\circ$).
 ```
 
+![Short circuit at a voltage zero: the current has a decaying DC offset](fig:c-ps13-offset)
+
 ## Short circuit at the terminals of an unloaded generator
 
 When a generator's terminals are suddenly shorted, the armature current does not settle at once. Look at the AC envelope of the current (ignoring the DC offset): it starts very high and falls in **two stages** to a steady value.
@@ -91,7 +97,9 @@ $5/1 = 5$
 - The DC offset adds on top of the subtransient AC current in the first cycles.
 ```
 
-## Quick revision
+![Symmetrical short-circuit current of a generator: subtransient, transient and steady state](fig:c-ps13-envelope)
+
+## How the exam asks it
 
 ```remember
 - 3-phase fault: rare but usually the most severe; the only balanced fault, solved per phase.
@@ -103,3 +111,5 @@ $5/1 = 5$
 - The largest current uses the **smallest** reactance ($X_d''$).
 - $\theta$ is the impedance angle, $\alpha$ is the voltage angle at the fault instant.
 ```
+
+**Typical GATE-style question:** *"The reactance that decides the current in the first few cycles of a generator short circuit is…"* **The subtransient reactance $X''_d$.**

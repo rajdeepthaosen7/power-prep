@@ -4830,7 +4830,11 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="307.9" y="46.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">with secondary (integral) control: back to zero</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## What is stability?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## A tug of war on every rotor
+
+Every generator''s rotor is pulled two ways at once: the turbine pushes it forward with mechanical power $P_m$, and the grid holds it back with electrical power $P_e$. In steady running the two balance and the rotor turns at exactly synchronous speed. A fault, a sudden load change or a line tripping upsets the balance for a moment. The rotor then speeds up or slows down, its angle $\delta$ swings, and the question is simple: does it swing back and settle, or swing so far that it slips out of step? That is what stability is about.
+
+## What is stability?
 
 ```definition
 **Power system stability:** the ability of the synchronous machines in a system to stay **in step (synchronism)** with each other after a disturbance.
@@ -4838,6 +4842,8 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Transient stability:** for large sudden disturbances — faults, loss of a line, sudden load change.
 - **Dynamic (small-signal) stability:** small oscillations over a longer time, with controls acting.
 ```
+
+![Rotor angle after a disturbance: stable and unstable swings](fig:c-ps12-swing)
 
 ## Inertia constant H
 
@@ -4906,8 +4912,42 @@ $1080$ deg/s²
 :::answer
 **1080 electrical degrees per second².**
 ```
+
+## How the exam asks it
+
+```remember
+- Swing equation: $\dfrac{2H}{\omega_s}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ (pu).
+- $H$ = stored kinetic energy ÷ machine rating (MJ/MVA), typically 2 to 9 s.
+- Changing the MVA base: $H_{new} = H_{old} \times S_{machine}/S_{base}$.
+- Machines swinging together: equivalent $H = H_1 + H_2$ (on a common base).
+- Steady-state stability: small, slow changes, limit $\delta = 90°$. Transient stability: large sudden disturbances.
+```
+
+**Typical GATE-style question:** *"A 100 MVA machine has $H = 5$ MJ/MVA. On a 200 MVA base its H is…"* $5 \times 100/200 =$ **2.5 MJ/MVA**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area'), 1, 'Equal area criterion', '## The idea
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing') AND cs.slug = 'main'), 'c-ps12-swing', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
+<line x1="55.0" y1="254.0" x2="570.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="572.5,254.0 566.5,251.0 566.5,257.0" fill="currentColor"/>
+<line x1="55.0" y1="258.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="578.5" y="254.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="48.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="52.0" y1="223.2" x2="58.0" y2="223.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="223.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ0</text>
+<line x1="52.0" y1="69.3" x2="58.0" y2="69.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="69.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">180°</text>
+<polyline points="55.0,223.2 59.9,218.4 64.7,213.7 69.6,209.3 74.4,205.2 79.3,201.4 84.1,198.0 89.0,195.1 93.8,192.7 98.7,190.7 103.5,189.3 108.4,188.4 113.2,188.0 118.1,188.1 122.9,188.7 127.8,189.8 132.7,191.4 137.5,193.4 142.4,195.7 147.2,198.4 152.1,201.4 156.9,204.6 161.8,208.1 166.6,211.6 171.5,215.3 176.3,218.9 181.2,222.6 186.0,226.1 190.9,229.6 195.7,232.8 200.6,235.9 205.4,238.7 210.3,241.2 215.2,243.4 220.0,245.2 224.9,246.7 229.7,247.8 234.6,248.6 239.4,248.9 244.3,248.9 249.1,248.5 254.0,247.8 258.8,246.7 263.7,245.3 268.5,243.6 273.4,241.7 278.2,239.6 283.1,237.2 288.0,234.7 292.8,232.2 297.7,229.5 302.5,226.8 307.4,224.2 312.2,221.5 317.1,219.0 321.9,216.6 326.8,214.4 331.6,212.3 336.5,210.4 341.3,208.8 346.2,207.4 351.0,206.2 355.9,205.4 360.8,204.8 365.6,204.5 370.5,204.4 375.3,204.7 380.2,205.2 385.0,205.9 389.9,206.9 394.7,208.1 399.6,209.5 404.4,211.0 409.3,212.7 414.1,214.5 419.0,216.3 423.8,218.3 428.7,220.2 433.6,222.2 438.4,224.1 443.3,226.0 448.1,227.7 453.0,229.4 457.8,230.9 462.7,232.3 467.5,233.6 472.4,234.6 477.2,235.5 482.1,236.2 486.9,236.6 491.8,236.9 496.6,237.0 501.5,236.8 506.4,236.5 511.2,236.0 516.1,235.3 520.9,234.4 525.8,233.5 530.6,232.4 535.5,231.1 540.3,229.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,223.2 59.9,218.3 64.7,213.5 69.6,208.8 74.4,204.3 79.3,200.0 84.1,196.2 89.0,192.7 93.8,189.6 98.7,187.0 103.5,185.0 108.4,183.5 113.2,182.5 118.1,182.2 122.9,181.8 127.8,180.7 132.7,178.9 137.5,176.3 142.4,172.9 147.2,168.9 152.1,164.1 156.9,158.5 161.8,152.3 166.6,145.2 171.5,137.5 176.3,129.0 181.2,119.7 186.0,109.8 190.9,99.1 195.7,87.6 200.6,75.4 205.4,62.5 210.3,48.8 215.2,34.4 220.0,19.3 224.9,3.4 229.7,-13.2 234.6,-30.6 239.4,-48.7 244.3,-67.5 249.1,-87.1 254.0,-107.4 258.8,-128.5 263.7,-150.3 268.5,-172.8 273.4,-196.1 278.2,-220.1 283.1,-244.8 288.0,-270.3 292.8,-296.6 297.7,-323.5 302.5,-351.2 307.4,-379.7 312.2,-408.8 317.1,-438.8 321.9,-469.4 326.8,-500.8 331.6,-533.0 336.5,-565.8 341.3,-599.5 346.2,-633.8 351.0,-668.9 355.9,-704.7 360.8,-741.3 365.6,-778.6 370.5,-816.7 375.3,-855.4 380.2,-895.0 385.0,-935.2 389.9,-976.2 394.7,-1018.0 399.6,-1060.5 404.4,-1103.7 409.3,-1147.6 414.1,-1192.3 419.0,-1237.8 423.8,-1283.9 428.7,-1330.9 433.6,-1378.5 438.4,-1426.9 443.3,-1476.0 448.1,-1525.9 453.0,-1576.5 457.8,-1627.8 462.7,-1679.9 467.5,-1732.7 472.4,-1786.3 477.2,-1840.6 482.1,-1895.6 486.9,-1951.4 491.8,-2007.9 496.6,-2065.2 501.5,-2123.2 506.4,-2181.9 511.2,-2241.4 516.1,-2301.6 520.9,-2362.6 525.8,-2424.2 530.6,-2486.7 535.5,-2549.8 540.3,-2613.7" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="249.1" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stable: δ swings and settles</text>
+<text x="216.8" y="84.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unstable: δ keeps growing (loses step)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area'), 1, 'Equal area criterion', '## Reading stability from a graph
+
+Solving the swing equation step by step is slow. For one machine on an infinite bus there is a shortcut that needs only the power-angle curve. While $P_m > P_e$ the rotor gains energy (area $A_1$); once $\delta$ passes the point where $P_e > P_m$ it gives energy back (area $A_2$). If the curve has enough room to give back everything it gained, the rotor stops and returns: stable. That is the **equal area criterion**.
+
+## The idea
 
 For **one machine connected to an infinite bus** (or two machines), we can tell if the system is transiently stable without solving the swing equation in time. Multiply the swing equation by $d\delta/dt$ and integrate:
 
@@ -4935,6 +4975,8 @@ $0.724P_{max}$
 **About 72 % of $P_{max}$** — less than the steady-state limit.
 ```
 
+![Equal area criterion for a sudden increase in mechanical input](fig:c-ps12-eac)
+
 ## Fault cleared on the same line
 
 Three curves: pre-fault $P_{max1}$, during fault $P_{max2}$ (smaller, zero for a 3-phase fault at the generator bus), post-fault $P_{max3}$.
@@ -4956,8 +4998,50 @@ $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_sP_m}}$$
 ```watchout
 The equal area criterion directly applies to **one machine – infinite bus** or two-machine systems. Multi-machine systems need numerical (step-by-step) solution of the swing equations.
 ```
+
+## How the exam asks it
+
+```remember
+- Stable if the decelerating area $A_2$ can equal the accelerating area $A_1$ before $\delta$ reaches $\delta_{max} = 180° - \delta_1$.
+- Critical clearing angle: the largest angle at which the fault can be cleared and still keep $A_1 = A_2$.
+- Fault with zero transfer during the fault: $\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
+- Critical clearing **time** comes from the angle using the swing equation; faster breakers give more margin.
+```
+
+**Typical GATE-style question:** *"The equal area criterion is used to judge the… of a single machine connected to an infinite bus."* **Transient stability.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-improvement'), 1, 'Improving stability', '## How to improve transient stability
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area') AND cs.slug = 'main'), 'c-ps12-eac', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
+<line x1="60.0" y1="300.0" x2="509.0" y2="300.0" stroke="currentColor" stroke-width="1.2"/><polygon points="516.0,300.0 509.0,303.1 509.0,296.9" fill="currentColor"/>
+<line x1="60.0" y1="300.0" x2="60.0" y2="77.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,70.0 63.1,77.0 56.9,77.0" fill="currentColor"/>
+<text x="524.0" y="300.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="54.0" y="76.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<polyline points="60.0,300.0 67.2,289.5 74.4,279.1 81.6,268.7 88.8,258.4 96.0,248.2 103.2,238.2 110.4,228.3 117.6,218.7 124.8,209.2 132.0,200.0 139.2,191.1 146.4,182.4 153.6,174.1 160.8,166.2 168.0,158.6 175.2,151.4 182.4,144.6 189.6,138.2 196.8,132.3 204.0,126.8 211.2,121.8 218.4,117.3 225.6,113.3 232.8,109.8 240.0,106.8 247.2,104.4 254.4,102.5 261.6,101.1 268.8,100.3 276.0,100.0 283.2,100.3 290.4,101.1 297.6,102.5 304.8,104.4 312.0,106.8 319.2,109.8 326.4,113.3 333.6,117.3 340.8,121.8 348.0,126.8 355.2,132.3 362.4,138.2 369.6,144.6 376.8,151.4 384.0,158.6 391.2,166.2 398.4,174.1 405.6,182.4 412.8,191.1 420.0,200.0 427.2,209.2 434.4,218.7 441.6,228.3 448.8,238.2 456.0,248.2 463.2,258.4 470.4,268.7 477.6,279.1 484.8,289.5 492.0,300.0" stroke="currentColor" fill="none" stroke-width="2"/>
+<polygon points="116.6,160.0 116.6,220.0 119.1,216.7 121.6,213.4 124.1,210.1 126.6,206.9 129.1,203.7 131.6,200.5 134.1,197.4 136.6,194.3 139.1,191.2 141.6,188.2 144.1,185.2 146.6,182.2 149.1,179.3 151.6,176.4 154.1,173.6 156.6,170.8 159.1,168.0 161.6,165.3 164.1,162.6 166.6,160.0" fill="#e5484d" fill-opacity="0.3" stroke="none"/>
+<polygon points="166.6,160.0 173.1,153.5 179.5,147.3 185.9,141.4 192.3,135.9 198.8,130.7 205.2,125.9 211.6,121.5 218.1,117.5 224.5,113.9 230.9,110.7 237.3,107.9 243.8,105.5 250.2,103.5 256.6,102.0 263.1,100.9 269.5,100.2 275.9,100.0 282.3,100.2 288.8,100.9 295.2,101.9 295.2,160.0" fill="#1f9d55" fill-opacity="0.3" stroke="none"/>
+<line x1="60.0" y1="220.0" x2="492.0" y2="220.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="160.0" x2="492.0" y2="160.0" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="496.8" y="220.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">old Pm</text>
+<text x="496.8" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">new Pm</text>
+<text x="137.6" y="174.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">A1</text>
+<text x="252.0" y="142.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="600">A2</text>
+<line x1="116.6" y1="300.0" x2="116.6" y2="306.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="116.6" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">δ0</text>
+<line x1="166.6" y1="300.0" x2="166.6" y2="306.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="166.6" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">δ1</text>
+<line x1="295.2" y1="300.0" x2="295.2" y2="306.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.2" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">δmax</text>
+<line x1="385.4" y1="300.0" x2="385.4" y2="306.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="385.4" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">δ critical</text>
+<text x="430.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">A1: rotor speeds up (Pm &gt; Pe)</text>
+<text x="430.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">A2: rotor slows down (Pe &gt; Pm)</text>
+<text x="430.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stable if A2 can grow as large as A1 before δ critical</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-improvement'), 1, 'Improving stability', '## Three ways to win the tug of war
+
+Looking at the equal area picture, there are only three ways to make a system more stable: make the power-angle curve **taller** (so there is more room for $A_2$), make the accelerating area $A_1$ **smaller**, or **clear the fault sooner** so $A_1$ has less time to grow. Every practical method falls into one of these three.
+
+## How to improve transient stability
 
 All methods either **increase $P_{max}$**, **reduce the accelerating power during the fault**, or **clear the fault faster**.
 
@@ -5009,8 +5093,23 @@ $50\%$
 :::answer
 **$\delta_0 = 30^\circ$; margin 50 %.**
 ```
+
+## How the exam asks it
+
+```remember
+- Taller curve: higher voltage, lower reactance (parallel lines, series capacitors, bundled conductors), fast excitation.
+- Smaller $A_1$: fast valving, braking resistors.
+- Faster clearing: fast breakers and relays, single-pole switching, auto-reclosing.
+- Higher inertia $H$ slows the swing and raises the critical clearing time.
+```
+
+**Typical GATE-style question:** *"Which of these improves transient stability: series capacitor, shunt reactor, higher line reactance?"* **Series capacitor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator'), 1, 'Short circuit of a generator and the DC offset', '## What a fault is
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator'), 1, 'Short circuit of a generator and the DC offset', '## Why we must know the fault current
+
+When a short circuit happens, current rises to 10 to 20 times its normal value within a fraction of a cycle. Breakers must be strong enough to interrupt it, bus bars strong enough to survive its forces, and relays set to see it. All of that needs one number for each point of the grid: **how big is the fault current?** This topic shows what that current looks like on a generator, and why it is largest in the first few cycles.
+
+## What a fault is
 
 ```definition
 A **fault** is any abnormal condition that makes current leave its normal path, usually a **short circuit**: a conductor touches another conductor or the earth (a tree branch, a broken insulator, lightning flashover, a bird).
@@ -5065,6 +5164,8 @@ $\alpha = -45^\circ$ (or $135^\circ$)
 No DC offset at $\alpha = 45^\circ$; maximum offset at $\alpha = -45^\circ$ (equivalently $135^\circ$).
 ```
 
+![Short circuit at a voltage zero: the current has a decaying DC offset](fig:c-ps13-offset)
+
 ## Short circuit at the terminals of an unloaded generator
 
 When a generator''s terminals are suddenly shorted, the armature current does not settle at once. Look at the AC envelope of the current (ignoring the DC offset): it starts very high and falls in **two stages** to a steady value.
@@ -5103,7 +5204,9 @@ $5/1 = 5$
 - The DC offset adds on top of the subtransient AC current in the first cycles.
 ```
 
-## Quick revision
+![Symmetrical short-circuit current of a generator: subtransient, transient and steady state](fig:c-ps13-envelope)
+
+## How the exam asks it
 
 ```remember
 - 3-phase fault: rare but usually the most severe; the only balanced fault, solved per phase.
@@ -5115,7 +5218,40 @@ $5/1 = 5$
 - The largest current uses the **smallest** reactance ($X_d''''$).
 - $\theta$ is the impedance angle, $\alpha$ is the voltage angle at the fault instant.
 ```
+
+**Typical GATE-style question:** *"The reactance that decides the current in the first few cycles of a generator short circuit is…"* **The subtransient reactance $X''''_d$.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-offset', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
+<line x1="50.0" y1="166.3" x2="600.5" y2="166.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,166.3 596.5,163.3 596.5,169.3" fill="currentColor"/>
+<line x1="50.0" y1="258.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="608.5" y="166.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="43.0" y="177.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="50.0,166.3 52.6,166.4 55.3,164.7 57.9,161.5 60.5,156.8 63.1,150.7 65.8,143.4 68.4,135.2 71.0,126.2 73.7,116.6 76.3,106.8 78.9,97.0 81.6,87.5 84.2,78.4 86.8,70.1 89.4,62.8 92.1,56.6 94.7,51.7 97.3,48.4 100.0,46.6 102.6,46.4 105.2,47.9 107.9,51.0 110.5,55.7 113.1,61.8 115.7,69.3 118.4,78.0 121.0,87.6 123.6,98.0 126.3,108.9 128.9,120.0 131.5,131.1 134.2,142.0 136.8,152.3 139.4,161.9 142.0,170.5 144.7,177.9 147.3,184.0 149.9,188.5 152.6,191.5 155.2,192.9 157.8,192.6 160.5,190.6 163.1,187.0 165.7,182.0 168.3,175.6 171.0,168.0 173.6,159.5 176.2,150.2 178.9,140.3 181.5,130.3 184.1,120.2 186.8,110.3 189.4,101.0 192.0,92.4 194.6,84.8 197.3,78.3 199.9,73.2 202.5,69.6 205.2,67.5 207.8,67.1 210.4,68.3 213.1,71.1 215.7,75.6 218.3,81.5 220.9,88.7 223.6,97.2 226.2,106.5 228.8,116.7 231.5,127.3 234.1,138.2 236.7,149.1 239.4,159.8 242.0,169.9 244.6,179.2 247.2,187.6 249.9,194.8 252.5,200.7 255.1,205.0 257.8,207.8 260.4,209.0 263.0,208.4 265.7,206.3 268.3,202.5 270.9,197.3 273.5,190.7 276.2,183.0 278.8,174.2 281.4,164.7 284.1,154.7 286.7,144.5 289.3,134.2 292.0,124.2 294.6,114.6 297.2,105.9 299.8,98.1 302.5,91.5 305.1,86.2 307.7,82.4 310.4,80.2 313.0,79.6 315.6,80.7 318.3,83.4 320.9,87.7 323.5,93.4 326.1,100.5 328.8,108.8 331.4,118.0 334.0,128.0 336.7,138.5 339.3,149.3 341.9,160.1 344.5,170.6 347.2,180.5 349.8,189.8 352.4,198.0 355.1,205.1 357.7,210.8 360.3,215.0 363.0,217.7 365.6,218.7 368.2,218.1 370.8,215.8 373.5,211.9 376.1,206.6 378.7,199.9 381.4,192.0 384.0,183.2 386.6,173.6 389.3,163.4 391.9,153.1 394.5,142.7 397.1,132.6 399.8,122.9 402.4,114.1 405.0,106.2 407.7,99.5 410.3,94.1 412.9,90.2 415.6,87.9 418.2,87.2 420.8,88.2 423.4,90.8 426.1,95.0 428.7,100.6 431.3,107.7 434.0,115.8 436.6,125.0 439.2,134.9 441.9,145.3 444.5,156.0 447.1,166.7 449.7,177.1 452.4,187.0 455.0,196.1 457.6,204.3 460.3,211.3 462.9,216.9 465.5,221.1 468.2,223.7 470.8,224.6 473.4,223.9 476.0,221.6 478.7,217.6 481.3,212.2 483.9,205.4 486.6,197.5 489.2,188.6 491.8,178.9 494.5,168.7 497.1,158.3 499.7,147.8 502.3,137.7 505.0,128.0 507.6,119.0 510.2,111.1 512.9,104.3 515.5,98.9 518.1,94.9 520.8,92.5 523.4,91.8 526.0,92.7 528.6,95.3 531.3,99.4 533.9,105.0 536.5,112.0 539.2,120.1 541.8,129.2 544.4,139.1 547.1,149.4 549.7,160.1 552.3,170.7 554.9,181.1 557.6,190.9 560.2,200.0 562.8,208.1 565.5,215.1 568.1,220.7 570.7,224.8 573.4,227.3 576.0,228.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,233.8 52.6,232.9 55.3,230.5 57.9,226.4 60.5,220.9 63.1,214.0 65.8,206.0 68.4,197.0 71.0,187.2 73.7,176.9 76.3,166.3 78.9,155.8 81.6,145.5 84.2,135.7 86.8,126.7 89.4,118.7 92.1,111.8 94.7,106.3 97.3,102.2 100.0,99.7 102.6,98.9 105.2,99.7 107.9,102.2 110.5,106.3 113.1,111.8 115.7,118.7 118.4,126.7 121.0,135.7 123.6,145.5 126.3,155.8 128.9,166.3 131.5,176.9 134.2,187.2 136.8,197.0 139.4,206.0 142.0,214.0 144.7,220.9 147.3,226.4 149.9,230.5 152.6,232.9 155.2,233.8 157.8,232.9 160.5,230.5 163.1,226.4 165.7,220.9 168.3,214.0 171.0,206.0 173.6,197.0 176.2,187.2 178.9,176.9 181.5,166.3 184.1,155.8 186.8,145.5 189.4,135.7 192.0,126.7 194.6,118.7 197.3,111.8 199.9,106.3 202.5,102.2 205.2,99.7 207.8,98.9 210.4,99.7 213.1,102.2 215.7,106.3 218.3,111.8 220.9,118.7 223.6,126.7 226.2,135.7 228.8,145.5 231.5,155.8 234.1,166.3 236.7,176.9 239.4,187.2 242.0,197.0 244.6,206.0 247.2,214.0 249.9,220.9 252.5,226.4 255.1,230.5 257.8,232.9 260.4,233.8 263.0,232.9 265.7,230.5 268.3,226.4 270.9,220.9 273.5,214.0 276.2,206.0 278.8,197.0 281.4,187.2 284.1,176.9 286.7,166.3 289.3,155.8 292.0,145.5 294.6,135.7 297.2,126.7 299.8,118.7 302.5,111.8 305.1,106.3 307.7,102.2 310.4,99.7 313.0,98.9 315.6,99.7 318.3,102.2 320.9,106.3 323.5,111.8 326.1,118.7 328.8,126.7 331.4,135.7 334.0,145.5 336.7,155.8 339.3,166.3 341.9,176.9 344.5,187.2 347.2,197.0 349.8,206.0 352.4,214.0 355.1,220.9 357.7,226.4 360.3,230.5 363.0,232.9 365.6,233.8 368.2,232.9 370.8,230.5 373.5,226.4 376.1,220.9 378.7,214.0 381.4,206.0 384.0,197.0 386.6,187.2 389.3,176.9 391.9,166.3 394.5,155.8 397.1,145.5 399.8,135.7 402.4,126.7 405.0,118.7 407.7,111.8 410.3,106.3 412.9,102.2 415.6,99.7 418.2,98.9 420.8,99.7 423.4,102.2 426.1,106.3 428.7,111.8 431.3,118.7 434.0,126.7 436.6,135.7 439.2,145.5 441.9,155.8 444.5,166.3 447.1,176.9 449.7,187.2 452.4,197.0 455.0,206.0 457.6,214.0 460.3,220.9 462.9,226.4 465.5,230.5 468.2,232.9 470.8,233.8 473.4,232.9 476.0,230.5 478.7,226.4 481.3,220.9 483.9,214.0 486.6,206.0 489.2,197.0 491.8,187.2 494.5,176.9 497.1,166.3 499.7,155.8 502.3,145.5 505.0,135.7 507.6,126.7 510.2,118.7 512.9,111.8 515.5,106.3 518.1,102.2 520.8,99.7 523.4,98.9 526.0,99.7 528.6,102.2 531.3,106.3 533.9,111.8 536.5,118.7 539.2,126.7 541.8,135.7 544.4,145.5 547.1,155.8 549.7,166.3 552.3,176.9 554.9,187.2 557.6,197.0 560.2,206.0 562.8,214.0 565.5,220.9 568.1,226.4 570.7,230.5 573.4,232.9 576.0,233.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<polyline points="50.0,98.9 52.6,99.8 55.3,100.6 57.9,101.4 60.5,102.2 63.1,103.0 65.8,103.8 68.4,104.6 71.0,105.3 73.7,106.1 76.3,106.8 78.9,107.6 81.6,108.3 84.2,109.0 86.8,109.7 89.4,110.4 92.1,111.1 94.7,111.8 97.3,112.5 100.0,113.2 102.6,113.8 105.2,114.5 107.9,115.1 110.5,115.8 113.1,116.4 115.7,117.0 118.4,117.6 121.0,118.2 123.6,118.8 126.3,119.4 128.9,120.0 131.5,120.6 134.2,121.1 136.8,121.7 139.4,122.3 142.0,122.8 144.7,123.3 147.3,123.9 149.9,124.4 152.6,124.9 155.2,125.4 157.8,126.0 160.5,126.5 163.1,127.0 165.7,127.4 168.3,127.9 171.0,128.4 173.6,128.9 176.2,129.3 178.9,129.8 181.5,130.3 184.1,130.7 186.8,131.1 189.4,131.6 192.0,132.0 194.6,132.4 197.3,132.9 199.9,133.3 202.5,133.7 205.2,134.1 207.8,134.5 210.4,134.9 213.1,135.3 215.7,135.7 218.3,136.0 220.9,136.4 223.6,136.8 226.2,137.2 228.8,137.5 231.5,137.9 234.1,138.2 236.7,138.6 239.4,138.9 242.0,139.3 244.6,139.6 247.2,139.9 249.9,140.3 252.5,140.6 255.1,140.9 257.8,141.2 260.4,141.5 263.0,141.8 265.7,142.1 268.3,142.5 270.9,142.7 273.5,143.0 276.2,143.3 278.8,143.6 281.4,143.9 284.1,144.2 286.7,144.5 289.3,144.7 292.0,145.0 294.6,145.3 297.2,145.5 299.8,145.8 302.5,146.0 305.1,146.3 307.7,146.5 310.4,146.8 313.0,147.0 315.6,147.3 318.3,147.5 320.9,147.7 323.5,148.0 326.1,148.2 328.8,148.4 331.4,148.6 334.0,148.9 336.7,149.1 339.3,149.3 341.9,149.5 344.5,149.7 347.2,149.9 349.8,150.1 352.4,150.3 355.1,150.5 357.7,150.7 360.3,150.9 363.0,151.1 365.6,151.3 368.2,151.5 370.8,151.7 373.5,151.9 376.1,152.0 378.7,152.2 381.4,152.4 384.0,152.6 386.6,152.7 389.3,152.9 391.9,153.1 394.5,153.2 397.1,153.4 399.8,153.6 402.4,153.7 405.0,153.9 407.7,154.0 410.3,154.2 412.9,154.3 415.6,154.5 418.2,154.6 420.8,154.8 423.4,154.9 426.1,155.1 428.7,155.2 431.3,155.3 434.0,155.5 436.6,155.6 439.2,155.7 441.9,155.9 444.5,156.0 447.1,156.1 449.7,156.3 452.4,156.4 455.0,156.5 457.6,156.6 460.3,156.7 462.9,156.9 465.5,157.0 468.2,157.1 470.8,157.2 473.4,157.3 476.0,157.4 478.7,157.6 481.3,157.7 483.9,157.8 486.6,157.9 489.2,158.0 491.8,158.1 494.5,158.2 497.1,158.3 499.7,158.4 502.3,158.5 505.0,158.6 507.6,158.7 510.2,158.8 512.9,158.9 515.5,159.0 518.1,159.1 520.8,159.1 523.4,159.2 526.0,159.3 528.6,159.4 531.3,159.5 533.9,159.6 536.5,159.7 539.2,159.7 541.8,159.8 544.4,159.9 547.1,160.0 549.7,160.1 552.3,160.1 554.9,160.2 557.6,160.3 560.2,160.4 562.8,160.5 565.5,160.5 568.1,160.6 570.7,160.7 573.4,160.7 576.0,160.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="71.0" y="28.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fault at a voltage zero: current starts with a DC offset</text>
+<text x="286.7" y="61.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak can reach almost twice the symmetrical peak</text>
+<text x="365.6" y="243.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dashed: symmetrical part and the decaying DC part</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-envelope', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 310">
+<line x1="50.0" y1="148.3" x2="640.5" y2="148.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,148.3 636.5,145.3 636.5,151.3" fill="currentColor"/>
+<line x1="50.0" y1="278.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="648.5" y="148.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="43.0" y="159.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="50.0,148.3 50.6,115.1 51.1,87.3 51.7,66.8 52.2,54.8 52.8,51.8 53.4,57.4 53.9,70.5 54.5,89.7 55.1,112.9 55.6,137.9 56.2,162.5 56.7,184.6 57.3,202.5 57.9,214.9 58.4,220.8 59.0,220.1 59.6,213.2 60.1,200.8 60.7,184.2 61.2,165.0 61.8,145.0 62.4,125.9 62.9,109.4 63.5,96.7 64.1,89.0 64.6,86.8 65.2,90.0 65.7,98.4 66.3,111.0 66.9,126.7 67.4,143.9 68.0,161.3 68.6,177.1 69.1,190.1 69.7,199.1 70.2,203.5 70.8,202.9 71.4,197.4 71.9,187.5 72.5,174.4 73.1,159.1 73.6,143.0 74.2,127.6 74.7,114.2 75.3,104.1 75.9,98.0 76.4,96.6 77.0,99.8 77.6,107.3 78.1,118.4 78.7,132.0 79.2,147.1 79.8,162.0 80.4,175.6 80.9,186.7 81.5,194.2 82.1,197.5 82.6,196.3 83.2,190.9 83.7,181.7 84.3,169.5 84.9,155.6 85.4,141.1 86.0,127.4 86.6,115.7 87.1,107.0 87.7,102.0 88.2,101.3 88.8,104.8 89.4,112.2 89.9,122.8 90.5,135.6 91.1,149.5 91.6,163.1 92.2,175.4 92.7,185.1 93.3,191.4 93.9,193.8 94.4,192.1 95.0,186.5 95.6,177.5 96.1,165.9 96.7,152.8 97.2,139.4 97.8,126.9 98.4,116.4 98.9,108.8 99.5,104.9 100.1,104.9 100.6,108.7 101.2,116.2 101.7,126.4 102.3,138.6 102.9,151.6 103.4,164.2 104.0,175.3 104.6,183.9 105.1,189.2 105.7,190.9 106.2,188.7 106.8,182.8 107.4,174.0 107.9,162.8 108.5,150.4 109.1,137.9 109.6,126.5 110.2,117.0 110.7,110.4 111.3,107.3 111.9,107.9 112.4,112.1 113.0,119.6 113.6,129.6 114.1,141.2 114.7,153.4 115.2,165.1 115.8,175.2 116.4,182.8 116.9,187.3 117.5,188.3 118.1,185.6 118.6,179.6 119.2,170.8 119.7,160.1 120.3,148.3 120.9,136.6 121.4,126.1 122.0,117.6 122.6,111.9 123.1,109.5 123.7,110.6 124.2,115.1 124.8,122.6 125.4,132.4 125.9,143.5 126.5,155.0 127.1,165.9 127.6,175.1 128.2,181.9 128.7,185.6 129.3,185.9 129.9,182.9 130.4,176.7 131.0,168.0 131.6,157.6 132.1,146.5 132.7,135.5 133.2,125.7 133.8,118.1 134.4,113.2 134.9,111.4 135.5,113.1 136.1,117.8 136.6,125.3 137.2,134.9 137.7,145.6 138.3,156.5 138.9,166.6 139.4,175.0 140.0,181.0 140.6,184.0 141.1,183.8 141.7,180.4 142.2,174.1 142.8,165.5 143.4,155.4 143.9,144.8 144.5,134.5 145.1,125.5 145.6,118.6 146.2,114.4 146.7,113.2 147.3,115.3 147.9,120.3 148.4,127.8 149.0,137.2 149.6,147.5 150.1,157.8 150.7,167.2 151.2,174.9 151.8,180.2 152.4,182.5 152.9,181.8 153.5,178.1 154.1,171.7 154.6,163.2 155.2,153.4 155.7,143.2 156.3,133.5 156.9,125.2 157.4,119.0 158.0,115.5 158.6,114.9 159.1,117.3 159.7,122.6 160.2,130.1 160.8,139.2 161.4,149.2 161.9,159.0 162.5,167.8 163.1,174.8 163.6,179.4 164.2,181.2 164.7,180.0 165.3,176.0 165.9,169.5 166.4,161.1 167.0,151.6 167.5,141.8 168.1,132.7 168.7,125.0 169.2,119.4 169.8,116.5 170.4,116.4 170.9,119.2 171.5,124.7 172.0,132.2 172.6,141.2 173.2,150.7 173.7,160.1 174.3,168.3 174.9,174.7 175.4,178.7 176.0,180.0 176.5,178.4 177.1,174.1 177.7,167.5 178.2,159.2 178.8,149.9 179.4,140.5 179.9,131.9 180.5,124.8 181.0,119.8 181.6,117.4 182.2,117.8 182.7,121.0 183.3,126.6 183.9,134.1 184.4,142.9 185.0,152.2 185.5,161.1 186.1,168.8 186.7,174.6 187.2,178.1 187.8,178.8 188.4,176.8 188.9,172.3 189.5,165.6 190.0,157.3 190.6,148.3 191.2,139.3 191.7,131.2 192.3,124.6 192.9,120.2 193.4,118.3 194.0,119.1 194.5,122.6 195.1,128.4 195.7,135.9 196.2,144.6 196.8,153.5 197.4,162.0 197.9,169.2 198.5,174.5 199.0,177.4 199.6,177.7 200.2,175.4 200.7,170.6 201.3,163.8 201.9,155.6 202.4,146.9 203.0,138.2 203.5,130.5 204.1,124.4 204.7,120.5 205.2,119.1 205.8,120.4 206.4,124.2 206.9,130.1 207.5,137.6 208.0,146.1 208.6,154.8 209.2,162.9 209.7,169.6 210.3,174.4 210.9,176.9 211.4,176.7 212.0,174.0 212.5,169.0 213.1,162.1 213.7,154.0 214.2,145.5 214.8,137.2 215.4,129.9 215.9,124.3 216.5,120.9 217.0,119.9 217.6,121.6 218.2,125.6 218.7,131.7 219.3,139.3 219.9,147.6 220.4,156.0 221.0,163.7 221.5,170.0 222.1,174.3 222.7,176.3 223.2,175.7 223.8,172.7 224.4,167.5 224.9,160.5 225.5,152.5 226.0,144.1 226.6,136.1 227.2,129.3 227.7,124.1 228.3,121.2 228.9,120.7 229.4,122.7 230.0,127.0 230.5,133.2 231.1,140.8 231.7,149.0 232.2,157.2 232.8,164.5 233.4,170.4 233.9,174.2 234.5,175.8 235.0,174.8 235.6,171.5 236.2,166.0 236.7,159.0 237.3,151.1 237.9,142.9 238.4,135.2 239.0,128.7 239.5,124.0 240.1,121.5 240.7,121.4 241.2,123.8 241.8,128.3 242.4,134.7 242.9,142.3 243.5,150.4 244.0,158.3 244.6,165.3 245.2,170.7 245.7,174.1 246.3,175.2 246.9,173.9 247.4,170.3 248.0,164.6 248.5,157.6 249.1,149.7 249.7,141.7 250.2,134.3 250.8,128.2 251.4,123.9 251.9,121.8 252.5,122.1 253.0,124.8 253.6,129.6 254.2,136.1 254.7,143.7 255.3,151.7 255.9,159.3 256.4,166.0 257.0,171.0 257.5,174.0 258.1,174.7 258.7,173.0 259.2,169.1 259.8,163.3 260.4,156.2 260.9,148.3 261.5,140.5 262.0,133.4 262.6,127.7 263.2,123.8 263.7,122.1 264.3,122.9 264.9,125.9 265.4,130.9 266.0,137.5 266.5,145.1 267.1,152.9 267.7,160.3 268.2,166.6 268.8,171.3 269.4,173.9 269.9,174.2 270.5,172.1 271.0,167.9 271.6,162.0 272.2,154.8 272.7,147.0 273.3,139.4 273.9,132.6 274.4,127.2 275.0,123.7 275.5,122.5 276.1,123.6 276.7,126.9 277.2,132.1 277.8,138.8 278.4,146.4 278.9,154.1 279.5,161.3 280.0,167.3 280.6,171.6 281.2,173.8 281.7,173.6 282.3,171.3 282.8,166.8 283.4,160.7 284.0,153.4 284.5,145.8 285.1,138.3 285.7,131.8 286.2,126.8 286.8,123.7 287.3,122.8 287.9,124.3 288.5,127.9 289.0,133.4 289.6,140.2 290.2,147.7 290.7,155.3 291.3,162.2 291.8,167.9 292.4,171.8 293.0,173.6 293.5,173.1 294.1,170.4 294.7,165.7 295.2,159.4 295.8,152.1 296.3,144.5 296.9,137.3 297.5,131.0 298.0,126.4 298.6,123.7 299.2,123.2 299.7,125.0 300.3,128.9 300.8,134.6 301.4,141.5 302.0,149.0 302.5,156.4 303.1,163.1 303.7,168.5 304.2,172.0 304.8,173.4 305.3,172.5 305.9,169.5 306.5,164.5 307.0,158.1 307.6,150.8 308.2,143.3 308.7,136.3 309.3,130.3 309.8,126.0 310.4,123.7 311.0,123.6 311.5,125.8 312.1,129.9 312.7,135.8 313.2,142.7 313.8,150.2 314.3,157.5 314.9,163.9 315.5,169.0 316.0,172.2 316.6,173.2 317.2,172.0 317.7,168.6 318.3,163.4 318.8,156.9 319.4,149.6 320.0,142.2 320.5,135.3 321.1,129.6 321.7,125.7 322.2,123.7 322.8,124.0 323.3,126.5 323.9,131.0 324.5,137.0 325.0,144.0 325.6,151.4 326.2,158.6 326.7,164.8 327.3,169.5 327.8,172.3 328.4,172.9 329.0,171.3 329.5,167.7 330.1,162.3 330.7,155.6 331.2,148.3 331.8,141.0 332.3,134.4 332.9,129.0 333.5,125.4 334.0,123.8 334.6,124.5 335.2,127.3 335.7,132.0 336.3,138.2 336.8,145.3 337.4,152.6 338.0,159.6 338.5,165.5 339.1,169.9 339.7,172.4 340.2,172.6 340.8,170.7 341.3,166.8 341.9,161.2 342.5,154.4 343.0,147.1 343.6,139.9 344.2,133.5 344.7,128.4 345.3,125.1 345.8,123.9 346.4,125.0 347.0,128.1 347.5,133.0 348.1,139.4 348.7,146.5 349.2,153.8 349.8,160.6 350.3,166.3 350.9,170.3 351.5,172.4 352.0,172.3 352.6,170.1 353.2,165.8 353.7,160.0 354.3,153.2 354.8,145.9 355.4,138.8 356.0,132.6 356.5,127.8 357.1,124.9 357.7,124.1 358.2,125.5 358.8,128.9 359.3,134.1 359.9,140.6 360.5,147.7 361.0,154.9 361.6,161.5 362.2,167.0 362.7,170.7 363.3,172.4 363.8,172.0 364.4,169.4 365.0,164.9 365.5,158.9 366.1,152.0 366.7,144.7 367.2,137.8 367.8,131.8 368.3,127.3 368.9,124.8 369.5,124.3 370.0,126.0 370.6,129.8 371.2,135.2 371.7,141.8 372.3,148.9 372.8,156.1 373.4,162.5 374.0,167.6 374.5,171.0 375.1,172.4 375.7,171.6 376.2,168.6 376.8,163.9 377.3,157.7 377.9,150.7 378.5,143.5 379.0,136.8 379.6,131.0 380.2,126.9 380.7,124.6 381.3,124.5 381.8,126.6 382.4,130.6 383.0,136.2 383.5,142.9 384.1,150.1 384.7,157.2 385.2,163.4 385.8,168.2 386.3,171.3 386.9,172.3 387.5,171.1 388.0,167.9 388.6,162.9 389.2,156.6 389.7,149.5 390.3,142.4 390.8,135.8 391.4,130.3 392.0,126.4 392.5,124.6 393.1,124.8 393.7,127.2 394.2,131.5 394.8,137.3 395.3,144.1 395.9,151.3 396.5,158.2 397.0,164.2 397.6,168.8 398.1,171.5 398.7,172.1 399.3,170.6 399.8,167.1 400.4,161.9 401.0,155.4 401.5,148.3 402.1,141.2 402.6,134.8 403.2,129.6 403.8,126.1 404.3,124.5 404.9,125.2 405.5,127.9 406.0,132.5 406.6,138.5 407.1,145.3 407.7,152.5 408.3,159.3 408.8,165.1 409.4,169.3 410.0,171.7 410.5,172.0 411.1,170.1 411.6,166.3 412.2,160.8 412.8,154.2 413.3,147.1 413.9,140.1 414.5,133.9 415.0,128.9 415.6,125.7 416.1,124.6 416.7,125.6 417.3,128.6 417.8,133.4 418.4,139.6 419.0,146.5 419.5,153.7 420.1,160.3 420.6,165.8 421.2,169.8 421.8,171.8 422.3,171.7 422.9,169.5 423.5,165.4 424.0,159.8 424.6,153.1 425.1,145.9 425.7,139.0 426.3,133.0 426.8,128.3 427.4,125.5 428.0,124.6 428.5,126.0 429.1,129.3 429.6,134.4 430.2,140.7 430.8,147.7 431.3,154.8 431.9,161.3 432.5,166.6 433.0,170.2 433.6,171.9 434.1,171.5 434.7,168.9 435.3,164.5 435.8,158.7 436.4,151.9 437.0,144.8 437.5,138.0 438.1,132.1 438.6,127.8 439.2,125.2 439.8,124.8 440.3,126.5 440.9,130.1 441.5,135.4 442.0,141.9 442.6,148.9 443.1,155.9 443.7,162.2 444.3,167.3 444.8,170.6 445.4,171.9 446.0,171.1 446.5,168.3 447.1,163.6 447.6,157.6 448.2,150.7 448.8,143.6 449.3,137.0 449.9,131.3 450.5,127.2 451.0,125.0 451.6,125.0 452.1,127.0 452.7,130.9 453.3,136.4 453.8,143.0 454.4,150.1 455.0,157.0 455.5,163.1 456.1,167.9 456.6,170.9 457.2,171.9 457.8,170.7 458.3,167.6 458.9,162.7 459.5,156.4 460.0,149.5 460.6,142.5 461.1,136.0 461.7,130.6 462.3,126.8 462.8,124.9 463.4,125.2 464.0,127.6 464.5,131.8 465.1,137.5 465.6,144.2 466.2,151.3 466.8,158.1 467.3,164.0 467.9,168.5 468.5,171.2 469.0,171.8 469.6,170.3 470.1,166.8 470.7,161.7 471.3,155.3 471.8,148.3 472.4,141.3 473.0,135.0 473.5,129.8 474.1,126.4 474.6,124.9 475.2,125.5 475.8,128.2 476.3,132.7 476.9,138.6 477.5,145.4 478.0,152.4 478.6,159.1 479.1,164.8 479.7,169.1 480.3,171.4 480.8,171.7 481.4,169.8 482.0,166.0 482.5,160.7 483.1,154.2 483.6,147.1 484.2,140.2 484.8,134.0 485.3,129.2 485.9,126.0 486.5,124.8 487.0,125.8 487.6,128.8 488.1,133.6 488.7,139.7 489.3,146.6 489.8,153.6 490.4,160.1 491.0,165.6 491.5,169.6 492.1,171.6 492.6,171.5 493.2,169.3 493.8,165.2 494.3,159.6 494.9,153.0 495.5,146.0 496.0,139.1 496.6,133.1 497.1,128.5 497.7,125.7 498.3,124.9 498.8,126.2 499.4,129.5 500.0,134.5 500.5,140.8 501.1,147.7 501.6,154.7 502.2,161.1 502.8,166.4 503.3,170.0 503.9,171.7 504.5,171.2 505.0,168.7 505.6,164.4 506.1,158.6 506.7,151.8 507.3,144.8 507.8,138.1 508.4,132.3 509.0,127.9 509.5,125.4 510.1,125.0 510.6,126.7 511.2,130.3 511.8,135.5 512.3,141.9 512.9,148.9 513.4,155.8 514.0,162.1 514.6,167.1 515.1,170.4 515.7,171.7 516.3,170.9 516.8,168.1 517.4,163.5 517.9,157.5 518.5,150.7 519.1,143.7 519.6,137.0 520.2,131.5 520.8,127.4 521.3,125.2 521.9,125.1 522.4,127.1 523.0,131.1 523.6,136.5 524.1,143.1 524.7,150.1 525.3,156.9 525.8,163.0 526.4,167.8 526.9,170.8 527.5,171.7 528.1,170.6 528.6,167.4 529.2,162.6 529.8,156.4 530.3,149.5 530.9,142.5 531.4,136.0 532.0,130.7 532.6,126.9 533.1,125.1 533.7,125.3 534.3,127.7 534.8,131.9 535.4,137.6 535.9,144.2 536.5,151.3 537.1,158.0 537.6,163.9 538.2,168.4 538.8,171.1 539.3,171.7 539.9,170.2 540.4,166.7 541.0,161.6 541.6,155.3 542.1,148.3 542.7,141.4 543.3,135.1 543.8,129.9 544.4,126.5 544.9,125.0 545.5,125.6 546.1,128.3 546.6,132.8 547.2,138.6 547.8,145.4 548.3,152.4 548.9,159.1 549.4,164.8 550.0,168.9 550.6,171.3 551.1,171.5 551.7,169.7 552.3,166.0 552.8,160.6 553.4,154.1 553.9,147.2 554.5,140.3 555.1,134.1 555.6,129.3 556.2,126.1 556.8,125.0 557.3,125.9 557.9,128.9 558.4,133.7 559.0,139.7 559.6,146.6 560.1,153.6 560.7,160.1 561.3,165.6 561.8,169.5 562.4,171.5 562.9,171.4 563.5,169.2 564.1,165.2 564.6,159.6 565.2,153.0 565.8,146.0 566.3,139.2 566.9,133.2 567.4,128.6 568.0,125.8 568.6,125.0 569.1,126.3 569.7,129.6 570.3,134.6 570.8,140.8 571.4,147.7 571.9,154.7 572.5,161.1 573.1,166.3 573.6,169.9 574.2,171.6 574.8,171.1 575.3,168.6 575.9,164.3 576.4,158.5 577.0,151.8 577.6,144.8 578.1,138.1 578.7,132.3 579.3,128.0 579.8,125.5 580.4,125.1 580.9,126.7 581.5,130.3 582.1,135.6 582.6,142.0 583.2,148.9 583.8,155.8 584.3,162.0 584.9,167.0 585.4,170.3 586.0,171.6 586.6,170.9 587.1,168.0 587.7,163.4 588.3,157.5 588.8,150.7 589.4,143.7 589.9,137.1 590.5,131.5 591.1,127.5 591.6,125.3 592.2,125.2 592.8,127.2 593.3,131.1 593.9,136.6 594.4,143.1 595.0,150.1 595.6,156.9 596.1,163.0 596.7,167.7 597.3,170.7 597.8,171.7 598.4,170.5 598.9,167.4 599.5,162.5 600.1,156.4 600.6,149.5 601.2,142.5 601.8,136.1 602.3,130.7 602.9,127.0 603.4,125.2 604.0,125.4 604.6,127.7 605.1,131.9 605.7,137.6 606.3,144.2 606.8,151.3 607.4,158.0 607.9,163.9 608.5,168.3 609.1,171.0 609.6,171.6 610.2,170.1 610.8,166.7 611.3,161.6 611.9,155.3 612.4,148.3" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,32.0 50.6,36.5 51.1,40.7 51.7,44.6 52.2,48.2 52.8,51.6 53.4,54.7 53.9,57.6 54.5,60.3 55.1,62.8 55.6,65.1 56.2,67.3 56.7,69.3 57.3,71.2 57.9,72.9 58.4,74.5 59.0,76.1 59.6,77.5 60.1,78.8 60.7,80.0 61.2,81.2 61.8,82.3 62.4,83.3 62.9,84.2 63.5,85.1 64.1,86.0 64.6,86.8 65.2,87.5 65.7,88.2 66.3,88.9 66.9,89.5 67.4,90.1 68.0,90.7 68.6,91.2 69.1,91.7 69.7,92.2 70.2,92.6 70.8,93.1 71.4,93.5 71.9,93.9 72.5,94.3 73.1,94.6 73.6,95.0 74.2,95.3 74.7,95.6 75.3,95.9 75.9,96.2 76.4,96.5 77.0,96.8 77.6,97.1 78.1,97.4 78.7,97.6 79.2,97.9 79.8,98.1 80.4,98.3 80.9,98.6 81.5,98.8 82.1,99.0 82.6,99.2 83.2,99.4 83.7,99.6 84.3,99.8 84.9,100.0 85.4,100.2 86.0,100.4 86.6,100.6 87.1,100.8 87.7,101.0 88.2,101.1 88.8,101.3 89.4,101.5 89.9,101.7 90.5,101.8 91.1,102.0 91.6,102.2 92.2,102.3 92.7,102.5 93.3,102.7 93.9,102.8 94.4,103.0 95.0,103.1 95.6,103.3 96.1,103.4 96.7,103.6 97.2,103.7 97.8,103.9 98.4,104.0 98.9,104.2 99.5,104.3 100.1,104.4 100.6,104.6 101.2,104.7 101.7,104.9 102.3,105.0 102.9,105.1 103.4,105.3 104.0,105.4 104.6,105.5 105.1,105.7 105.7,105.8 106.2,105.9 106.8,106.0 107.4,106.2 107.9,106.3 108.5,106.4 109.1,106.6 109.6,106.7 110.2,106.8 110.7,106.9 111.3,107.0 111.9,107.2 112.4,107.3 113.0,107.4 113.6,107.5 114.1,107.6 114.7,107.8 115.2,107.9 115.8,108.0 116.4,108.1 116.9,108.2 117.5,108.3 118.1,108.4 118.6,108.5 119.2,108.7 119.7,108.8 120.3,108.9 120.9,109.0 121.4,109.1 122.0,109.2 122.6,109.3 123.1,109.4 123.7,109.5 124.2,109.6 124.8,109.7 125.4,109.8 125.9,109.9 126.5,110.0 127.1,110.1 127.6,110.2 128.2,110.3 128.7,110.4 129.3,110.5 129.9,110.6 130.4,110.7 131.0,110.8 131.6,110.9 132.1,111.0 132.7,111.1 133.2,111.2 133.8,111.3 134.4,111.4 134.9,111.4 135.5,111.5 136.1,111.6 136.6,111.7 137.2,111.8 137.7,111.9 138.3,112.0 138.9,112.1 139.4,112.2 140.0,112.2 140.6,112.3 141.1,112.4 141.7,112.5 142.2,112.6 142.8,112.7 143.4,112.7 143.9,112.8 144.5,112.9 145.1,113.0 145.6,113.1 146.2,113.1 146.7,113.2 147.3,113.3 147.9,113.4 148.4,113.5 149.0,113.5 149.6,113.6 150.1,113.7 150.7,113.8 151.2,113.8 151.8,113.9 152.4,114.0 152.9,114.1 153.5,114.1 154.1,114.2 154.6,114.3 155.2,114.4 155.7,114.4 156.3,114.5 156.9,114.6 157.4,114.6 158.0,114.7 158.6,114.8 159.1,114.8 159.7,114.9 160.2,115.0 160.8,115.0 161.4,115.1 161.9,115.2 162.5,115.2 163.1,115.3 163.6,115.4 164.2,115.4 164.7,115.5 165.3,115.6 165.9,115.6 166.4,115.7 167.0,115.7 167.5,115.8 168.1,115.9 168.7,115.9 169.2,116.0 169.8,116.1 170.4,116.1 170.9,116.2 171.5,116.2 172.0,116.3 172.6,116.3 173.2,116.4 173.7,116.5 174.3,116.5 174.9,116.6 175.4,116.6 176.0,116.7 176.5,116.7 177.1,116.8 177.7,116.9 178.2,116.9 178.8,117.0 179.4,117.0 179.9,117.1 180.5,117.1 181.0,117.2 181.6,117.2 182.2,117.3 182.7,117.3 183.3,117.4 183.9,117.4 184.4,117.5 185.0,117.5 185.5,117.6 186.1,117.6 186.7,117.7 187.2,117.7 187.8,117.8 188.4,117.8 188.9,117.9 189.5,117.9 190.0,118.0 190.6,118.0 191.2,118.1 191.7,118.1 192.3,118.2 192.9,118.2 193.4,118.3 194.0,118.3 194.5,118.3 195.1,118.4 195.7,118.4 196.2,118.5 196.8,118.5 197.4,118.6 197.9,118.6 198.5,118.6 199.0,118.7 199.6,118.7 200.2,118.8 200.7,118.8 201.3,118.9 201.9,118.9 202.4,118.9 203.0,119.0 203.5,119.0 204.1,119.1 204.7,119.1 205.2,119.1 205.8,119.2 206.4,119.2 206.9,119.3 207.5,119.3 208.0,119.3 208.6,119.4 209.2,119.4 209.7,119.4 210.3,119.5 210.9,119.5 211.4,119.6 212.0,119.6 212.5,119.6 213.1,119.7 213.7,119.7 214.2,119.7 214.8,119.8 215.4,119.8 215.9,119.8 216.5,119.9 217.0,119.9 217.6,119.9 218.2,120.0 218.7,120.0 219.3,120.0 219.9,120.1 220.4,120.1 221.0,120.1 221.5,120.2 222.1,120.2 222.7,120.2 223.2,120.3 223.8,120.3 224.4,120.3 224.9,120.4 225.5,120.4 226.0,120.4 226.6,120.5 227.2,120.5 227.7,120.5 228.3,120.6 228.9,120.6 229.4,120.6 230.0,120.6 230.5,120.7 231.1,120.7 231.7,120.7 232.2,120.8 232.8,120.8 233.4,120.8 233.9,120.8 234.5,120.9 235.0,120.9 235.6,120.9 236.2,121.0 236.7,121.0 237.3,121.0 237.9,121.0 238.4,121.1 239.0,121.1 239.5,121.1 240.1,121.1 240.7,121.2 241.2,121.2 241.8,121.2 242.4,121.2 242.9,121.3 243.5,121.3 244.0,121.3 244.6,121.3 245.2,121.4 245.7,121.4 246.3,121.4 246.9,121.4 247.4,121.5 248.0,121.5 248.5,121.5 249.1,121.5 249.7,121.6 250.2,121.6 250.8,121.6 251.4,121.6 251.9,121.7 252.5,121.7 253.0,121.7 253.6,121.7 254.2,121.7 254.7,121.8 255.3,121.8 255.9,121.8 256.4,121.8 257.0,121.9 257.5,121.9 258.1,121.9 258.7,121.9 259.2,121.9 259.8,122.0 260.4,122.0 260.9,122.0 261.5,122.0 262.0,122.0 262.6,122.1 263.2,122.1 263.7,122.1 264.3,122.1 264.9,122.1 265.4,122.2 266.0,122.2 266.5,122.2 267.1,122.2 267.7,122.2 268.2,122.3 268.8,122.3 269.4,122.3 269.9,122.3 270.5,122.3 271.0,122.3 271.6,122.4 272.2,122.4 272.7,122.4 273.3,122.4 273.9,122.4 274.4,122.4 275.0,122.5 275.5,122.5 276.1,122.5 276.7,122.5 277.2,122.5 277.8,122.6 278.4,122.6 278.9,122.6 279.5,122.6 280.0,122.6 280.6,122.6 281.2,122.7 281.7,122.7 282.3,122.7 282.8,122.7 283.4,122.7 284.0,122.7 284.5,122.7 285.1,122.8 285.7,122.8 286.2,122.8 286.8,122.8 287.3,122.8 287.9,122.8 288.5,122.8 289.0,122.9 289.6,122.9 290.2,122.9 290.7,122.9 291.3,122.9 291.8,122.9 292.4,123.0 293.0,123.0 293.5,123.0 294.1,123.0 294.7,123.0 295.2,123.0 295.8,123.0 296.3,123.0 296.9,123.1 297.5,123.1 298.0,123.1 298.6,123.1 299.2,123.1 299.7,123.1 300.3,123.1 300.8,123.2 301.4,123.2 302.0,123.2 302.5,123.2 303.1,123.2 303.7,123.2 304.2,123.2 304.8,123.2 305.3,123.2 305.9,123.3 306.5,123.3 307.0,123.3 307.6,123.3 308.2,123.3 308.7,123.3 309.3,123.3 309.8,123.3 310.4,123.4 311.0,123.4 311.5,123.4 312.1,123.4 312.7,123.4 313.2,123.4 313.8,123.4 314.3,123.4 314.9,123.4 315.5,123.5 316.0,123.5 316.6,123.5 317.2,123.5 317.7,123.5 318.3,123.5 318.8,123.5 319.4,123.5 320.0,123.5 320.5,123.5 321.1,123.6 321.7,123.6 322.2,123.6 322.8,123.6 323.3,123.6 323.9,123.6 324.5,123.6 325.0,123.6 325.6,123.6 326.2,123.6 326.7,123.7 327.3,123.7 327.8,123.7 328.4,123.7 329.0,123.7 329.5,123.7 330.1,123.7 330.7,123.7 331.2,123.7 331.8,123.7 332.3,123.7 332.9,123.8 333.5,123.8 334.0,123.8 334.6,123.8 335.2,123.8 335.7,123.8 336.3,123.8 336.8,123.8 337.4,123.8 338.0,123.8 338.5,123.8 339.1,123.8 339.7,123.9 340.2,123.9 340.8,123.9 341.3,123.9 341.9,123.9 342.5,123.9 343.0,123.9 343.6,123.9 344.2,123.9 344.7,123.9 345.3,123.9 345.8,123.9 346.4,123.9 347.0,124.0 347.5,124.0 348.1,124.0 348.7,124.0 349.2,124.0 349.8,124.0 350.3,124.0 350.9,124.0 351.5,124.0 352.0,124.0 352.6,124.0 353.2,124.0 353.7,124.0 354.3,124.0 354.8,124.1 355.4,124.1 356.0,124.1 356.5,124.1 357.1,124.1 357.7,124.1 358.2,124.1 358.8,124.1 359.3,124.1 359.9,124.1 360.5,124.1 361.0,124.1 361.6,124.1 362.2,124.1 362.7,124.1 363.3,124.1 363.8,124.2 364.4,124.2 365.0,124.2 365.5,124.2 366.1,124.2 366.7,124.2 367.2,124.2 367.8,124.2 368.3,124.2 368.9,124.2 369.5,124.2 370.0,124.2 370.6,124.2 371.2,124.2 371.7,124.2 372.3,124.2 372.8,124.2 373.4,124.2 374.0,124.3 374.5,124.3 375.1,124.3 375.7,124.3 376.2,124.3 376.8,124.3 377.3,124.3 377.9,124.3 378.5,124.3 379.0,124.3 379.6,124.3 380.2,124.3 380.7,124.3 381.3,124.3 381.8,124.3 382.4,124.3 383.0,124.3 383.5,124.3 384.1,124.3 384.7,124.3 385.2,124.4 385.8,124.4 386.3,124.4 386.9,124.4 387.5,124.4 388.0,124.4 388.6,124.4 389.2,124.4 389.7,124.4 390.3,124.4 390.8,124.4 391.4,124.4 392.0,124.4 392.5,124.4 393.1,124.4 393.7,124.4 394.2,124.4 394.8,124.4 395.3,124.4 395.9,124.4 396.5,124.4 397.0,124.4 397.6,124.4 398.1,124.5 398.7,124.5 399.3,124.5 399.8,124.5 400.4,124.5 401.0,124.5 401.5,124.5 402.1,124.5 402.6,124.5 403.2,124.5 403.8,124.5 404.3,124.5 404.9,124.5 405.5,124.5 406.0,124.5 406.6,124.5 407.1,124.5 407.7,124.5 408.3,124.5 408.8,124.5 409.4,124.5 410.0,124.5 410.5,124.5 411.1,124.5 411.6,124.5 412.2,124.5 412.8,124.5 413.3,124.6 413.9,124.6 414.5,124.6 415.0,124.6 415.6,124.6 416.1,124.6 416.7,124.6 417.3,124.6 417.8,124.6 418.4,124.6 419.0,124.6 419.5,124.6 420.1,124.6 420.6,124.6 421.2,124.6 421.8,124.6 422.3,124.6 422.9,124.6 423.5,124.6 424.0,124.6 424.6,124.6 425.1,124.6 425.7,124.6 426.3,124.6 426.8,124.6 427.4,124.6 428.0,124.6 428.5,124.6 429.1,124.6 429.6,124.6 430.2,124.6 430.8,124.6 431.3,124.6 431.9,124.7 432.5,124.7 433.0,124.7 433.6,124.7 434.1,124.7 434.7,124.7 435.3,124.7 435.8,124.7 436.4,124.7 437.0,124.7 437.5,124.7 438.1,124.7 438.6,124.7 439.2,124.7 439.8,124.7 440.3,124.7 440.9,124.7 441.5,124.7 442.0,124.7 442.6,124.7 443.1,124.7 443.7,124.7 444.3,124.7 444.8,124.7 445.4,124.7 446.0,124.7 446.5,124.7 447.1,124.7 447.6,124.7 448.2,124.7 448.8,124.7 449.3,124.7 449.9,124.7 450.5,124.7 451.0,124.7 451.6,124.7 452.1,124.7 452.7,124.7 453.3,124.7 453.8,124.7 454.4,124.7 455.0,124.7 455.5,124.8 456.1,124.8 456.6,124.8 457.2,124.8 457.8,124.8 458.3,124.8 458.9,124.8 459.5,124.8 460.0,124.8 460.6,124.8 461.1,124.8 461.7,124.8 462.3,124.8 462.8,124.8 463.4,124.8 464.0,124.8 464.5,124.8 465.1,124.8 465.6,124.8 466.2,124.8 466.8,124.8 467.3,124.8 467.9,124.8 468.5,124.8 469.0,124.8 469.6,124.8 470.1,124.8 470.7,124.8 471.3,124.8 471.8,124.8 472.4,124.8 473.0,124.8 473.5,124.8 474.1,124.8 474.6,124.8 475.2,124.8 475.8,124.8 476.3,124.8 476.9,124.8 477.5,124.8 478.0,124.8 478.6,124.8 479.1,124.8 479.7,124.8 480.3,124.8 480.8,124.8 481.4,124.8 482.0,124.8 482.5,124.8 483.1,124.8 483.6,124.8 484.2,124.8 484.8,124.8 485.3,124.8 485.9,124.8 486.5,124.8 487.0,124.8 487.6,124.8 488.1,124.8 488.7,124.8 489.3,124.9 489.8,124.9 490.4,124.9 491.0,124.9 491.5,124.9 492.1,124.9 492.6,124.9 493.2,124.9 493.8,124.9 494.3,124.9 494.9,124.9 495.5,124.9 496.0,124.9 496.6,124.9 497.1,124.9 497.7,124.9 498.3,124.9 498.8,124.9 499.4,124.9 500.0,124.9 500.5,124.9 501.1,124.9 501.6,124.9 502.2,124.9 502.8,124.9 503.3,124.9 503.9,124.9 504.5,124.9 505.0,124.9 505.6,124.9 506.1,124.9 506.7,124.9 507.3,124.9 507.8,124.9 508.4,124.9 509.0,124.9 509.5,124.9 510.1,124.9 510.6,124.9 511.2,124.9 511.8,124.9 512.3,124.9 512.9,124.9 513.4,124.9 514.0,124.9 514.6,124.9 515.1,124.9 515.7,124.9 516.3,124.9 516.8,124.9 517.4,124.9 517.9,124.9 518.5,124.9 519.1,124.9 519.6,124.9 520.2,124.9 520.8,124.9 521.3,124.9 521.9,124.9 522.4,124.9 523.0,124.9 523.6,124.9 524.1,124.9 524.7,124.9 525.3,124.9 525.8,124.9 526.4,124.9 526.9,124.9 527.5,124.9 528.1,124.9 528.6,124.9 529.2,124.9 529.8,124.9 530.3,124.9 530.9,124.9 531.4,124.9 532.0,124.9 532.6,124.9 533.1,124.9 533.7,124.9 534.3,124.9 534.8,124.9 535.4,124.9 535.9,124.9 536.5,124.9 537.1,124.9 537.6,124.9 538.2,124.9 538.8,124.9 539.3,124.9 539.9,124.9 540.4,124.9 541.0,124.9 541.6,124.9 542.1,124.9 542.7,124.9 543.3,124.9 543.8,124.9 544.4,124.9 544.9,124.9 545.5,124.9 546.1,125.0 546.6,125.0 547.2,125.0 547.8,125.0 548.3,125.0 548.9,125.0 549.4,125.0 550.0,125.0 550.6,125.0 551.1,125.0 551.7,125.0 552.3,125.0 552.8,125.0 553.4,125.0 553.9,125.0 554.5,125.0 555.1,125.0 555.6,125.0 556.2,125.0 556.8,125.0 557.3,125.0 557.9,125.0 558.4,125.0 559.0,125.0 559.6,125.0 560.1,125.0 560.7,125.0 561.3,125.0 561.8,125.0 562.4,125.0 562.9,125.0 563.5,125.0 564.1,125.0 564.6,125.0 565.2,125.0 565.8,125.0 566.3,125.0 566.9,125.0 567.4,125.0 568.0,125.0 568.6,125.0 569.1,125.0 569.7,125.0 570.3,125.0 570.8,125.0 571.4,125.0 571.9,125.0 572.5,125.0 573.1,125.0 573.6,125.0 574.2,125.0 574.8,125.0 575.3,125.0 575.9,125.0 576.4,125.0 577.0,125.0 577.6,125.0 578.1,125.0 578.7,125.0 579.3,125.0 579.8,125.0 580.4,125.0 580.9,125.0 581.5,125.0 582.1,125.0 582.6,125.0 583.2,125.0 583.8,125.0 584.3,125.0 584.9,125.0 585.4,125.0 586.0,125.0 586.6,125.0 587.1,125.0 587.7,125.0 588.3,125.0 588.8,125.0 589.4,125.0 589.9,125.0 590.5,125.0 591.1,125.0 591.6,125.0 592.2,125.0 592.8,125.0 593.3,125.0 593.9,125.0 594.4,125.0 595.0,125.0 595.6,125.0 596.1,125.0 596.7,125.0 597.3,125.0 597.8,125.0 598.4,125.0 598.9,125.0 599.5,125.0 600.1,125.0 600.6,125.0 601.2,125.0 601.8,125.0 602.3,125.0 602.9,125.0 603.4,125.0 604.0,125.0 604.6,125.0 605.1,125.0 605.7,125.0 606.3,125.0 606.8,125.0 607.4,125.0 607.9,125.0 608.5,125.0 609.1,125.0 609.6,125.0 610.2,125.0 610.8,125.0 611.3,125.0 611.9,125.0 612.4,125.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="78.1" y="26.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">subtransient: first cycles, X″d (largest current)</text>
+<text x="218.7" y="85.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">transient: X′d</text>
+<text x="443.7" y="113.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">steady state: Xd</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-fault-mva'), 1, 'Symmetrical fault calculation and fault MVA', '## The method in one line
 
 For a three-phase fault, draw the **positive-sequence (normal per-phase) reactance diagram** in per unit, take the prefault voltage at the fault point as **1 pu** (if no load data are given), reduce the network to one Thevenin reactance $X_{th}$ seen from the fault, and:
@@ -5196,7 +5332,7 @@ $0.84$ pu
 0.84 pu. (This is the bus-impedance idea of the next topic.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $I_f = V_{pre}/X_{th}$; take $V_{pre} = 1$ pu if not given.
@@ -5209,6 +5345,8 @@ $0.84$ pu
 - Put all reactances on one common base before combining.
 - Fault MVA is $\sqrt3V_LI_f$, not $3V_LI_f$.
 ```
+
+**Typical GATE-style question:** *"The fault level at a bus is 500 MVA on a 100 MVA base. The Thevenin reactance there is…"* $100/500 =$ **0.2 pu**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-zbus'), 1, 'Fault calculation with the bus impedance matrix', '## Why use the bus impedance matrix
 
@@ -5260,7 +5398,7 @@ Which bus has the highest fault level?
 Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $Z_{kk}$ = Thevenin impedance of bus $k$; $Z_{ik}$ = transfer impedance.
@@ -5272,6 +5410,8 @@ Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
 - Use the **column of the faulted bus** ($Z_{ik}$ with $k$ = faulted bus).
 - With $j$''s: $j\times(-j) = +1$.
 ```
+
+**Typical GATE-style question:** *"For a 3-phase solid fault at bus k, the fault current in pu is…"* $1/Z_{kk}$ (prefault voltage 1 pu).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components'), 1, 'Symmetrical components', '## The problem with unbalanced systems
 
@@ -5285,6 +5425,8 @@ In a balanced system we solve one phase and know the other two (same size, 120°
 ```
 
 Each set is balanced, so each can be solved per phase. Solve the three, then add them back.
+
+![Positive, negative and zero sequence sets](fig:c-ps14-sequences)
 
 ## The operator $a$
 
@@ -5348,7 +5490,7 @@ Zero both times: rotating a balanced set keeps it balanced. Only unequal magnitu
 $$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\right)$$
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Unbalanced = positive + negative + zero sequence sets.
@@ -5361,7 +5503,34 @@ $$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\rig
 - In $V_b$ the positive-sequence part is $a^2V_1$ (lags 120°), not $aV_1$.
 - Don''t forget the $\frac13$.
 ```
+
+**Typical GATE-style question:** *"In a balanced 3-phase system, the zero and negative sequence components are…"* **Both zero.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components') AND cs.slug = 'main'), 'c-ps14-sequences', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 230">
+<text x="110.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Positive: a-b-c</text>
+<line x1="110.0" y1="120.0" x2="110.0" y2="69.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="110.0,60.0 114.0,69.0 106.0,69.0" fill="#e5484d"/>
+<text x="110.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a1</text>
+<line x1="110.0" y1="120.0" x2="154.2" y2="145.5" stroke="#1f9d55" stroke-width="2.2"/><polygon points="162.0,150.0 152.1,149.0 156.2,142.0" fill="#1f9d55"/>
+<text x="175.8" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b1</text>
+<line x1="110.0" y1="120.0" x2="65.8" y2="145.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="58.0,150.0 63.8,142.0 67.9,149.0" fill="#2f6bff"/>
+<text x="44.2" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c1</text>
+<text x="330.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Negative: a-c-b</text>
+<line x1="330.0" y1="120.0" x2="330.0" y2="69.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="330.0,60.0 334.1,69.0 325.9,69.0" fill="#e5484d"/>
+<text x="330.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a2</text>
+<line x1="330.0" y1="120.0" x2="285.8" y2="145.5" stroke="#1f9d55" stroke-width="2.2"/><polygon points="278.0,150.0 283.8,142.0 287.9,149.0" fill="#1f9d55"/>
+<text x="264.2" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b2</text>
+<line x1="330.0" y1="120.0" x2="374.2" y2="145.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="382.0,150.0 372.1,149.0 376.2,142.0" fill="#2f6bff"/>
+<text x="395.8" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c2</text>
+<text x="550.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Zero: all in phase</text>
+<line x1="530.0" y1="160.0" x2="530.0" y2="109.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="530.0,100.0 534.0,109.0 526.0,109.0" fill="#e5484d"/>
+<text x="530.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a0</text>
+<line x1="550.0" y1="160.0" x2="550.0" y2="109.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="550.0,100.0 554.0,109.0 546.0,109.0" fill="#1f9d55"/>
+<text x="550.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b0</text>
+<line x1="570.0" y1="160.0" x2="570.0" y2="109.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="570.0,100.0 574.0,109.0 566.0,109.0" fill="#2f6bff"/>
+<text x="570.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c0</text>
+<text x="330.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">any unbalanced set = positive + negative + zero sequence sets</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-sequence-impedances'), 1, 'Sequence impedances and networks', '## Each sequence sees its own impedance
 
 ```definition
@@ -5445,7 +5614,7 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 - An **ungrounded star** blocks zero-sequence current completely.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Line: $Z_1 = Z_2 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$; $Z_0 > Z_1$.
@@ -5457,6 +5626,8 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 - $Z_0 = Z_s + 2Z_m$ (two mutuals), not $Z_s + Z_m$.
 - A valid line set has $Z_1 = Z_2 < Z_0$.
 ```
+
+**Typical GATE-style question:** *"For a transmission line, the relation between sequence impedances is…"* $Z_1 = Z_2 < Z_0$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-faults'), 1, 'Unsymmetrical faults: LG, LL, LLG', '## The idea
 
@@ -5493,6 +5664,8 @@ $15.79\times4.656 = 73.5$ kA
 :::answer
 About 73.5 kA.
 ```
+
+![LG fault: the three sequence networks in series](fig:c-ps14-lg)
 
 ## Line-to-line (LL) fault between phases b and c
 
@@ -5556,7 +5729,7 @@ LG (6.67) > 3-phase (5) > LL (4.33). At generator terminals, the **LG fault** gi
 LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - LG: networks in series, $I_f = 3E/(Z_1 + Z_2 + Z_0 + 3Z_f)$.
@@ -5569,7 +5742,32 @@ LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z
 - In the LG formula the factor is 3 in the numerator **and** $3Z_f$ (or $3Z_n$) in the denominator.
 - LL fault has no zero sequence.
 ```
+
+**Typical GATE-style question:** *"For an LG fault at a generator with $Z_1 = Z_2 = Z_0 = j0.1$ pu, solidly grounded, the fault current is…"* $3 \times 1/(j0.3)$, magnitude **10 pu**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-faults') AND cs.slug = 'main'), 'c-ps14-lg', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<rect x="120" y="30" width="200" height="44" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">positive network (Z1, source E)</text>
+<rect x="120" y="110" width="200" height="44" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">negative network (Z2)</text>
+<rect x="120" y="190" width="200" height="44" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero network (Z0)</text>
+<line x1="320.0" y1="52.0" x2="380.0" y2="52.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="52.0" x2="380.0" y2="132.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="132.0" x2="380.0" y2="132.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="132.0" x2="380.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="212.0" x2="380.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="120.0" y1="52.0" x2="80.0" y2="52.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="80.0" y1="52.0" x2="80.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="80.0" y1="212.0" x2="120.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="66" y="120" width="28" height="26" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<text x="60.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">3Zf</text>
+<text x="395.0" y="132.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">all three in series:</text>
+<text x="395.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Ia1 = Ia2 = Ia0 = E / (Z1 + Z2 + Z0 + 3Zf)</text>
+<text x="395.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">fault current If = 3 Ia0</text>
+<text x="395.0" y="210.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(one loop: positive → negative → zero → 3Zf)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-grounding'), 1, 'Neutral grounding', '## Grounded and ungrounded systems
 
 ```definition
@@ -5626,7 +5824,7 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 - Equipment grounding (earthing the metal body) is for safety; system/neutral grounding is for the system''s behaviour.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Ungrounded: healthy phases rise to line voltage; arcing grounds.
@@ -5637,6 +5835,8 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 ```watchout
 - The 3 in the Peterson coil formula: each healthy phase now sees line voltage ($\sqrt3$ times normal), and their two charging currents are 60° apart, so together they give $\sqrt3\times\sqrt3 = 3$ times one normal charging current.
 ```
+
+**Typical GATE-style question:** *"A Peterson coil is used to…"* **Cancel the capacitive earth-fault current (arc suppression).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics'), 1, 'Protection basics, zones and relays', '## Why we need protection
 
@@ -5677,6 +5877,8 @@ Neighbouring zones are made to **overlap**, usually around a circuit breaker. If
 ```watchout
 A fault in the overlap region trips the breakers of **both** zones. This is accepted because the overlap is very small.
 ```
+
+![Overlapping protective zones](fig:c-ps15-zones)
 
 ## Primary and back-up protection
 
@@ -5738,6 +5940,8 @@ In an electromagnetic IDMT relay, the **minimum time** feature comes from **satu
 
 Other forms: very inverse and extremely inverse (for feeders where the fault current depends strongly on distance).
 
+![Inverse-time overcurrent relay characteristics](fig:c-ps15-idmt)
+
 ## Directional relay
 
 An ordinary overcurrent relay operates for current in either direction. In ring mains and parallel feeders this causes wrong tripping. A **directional relay** operates only when power (current) flows in a **chosen direction**. It compares the phase of the current with a reference voltage.
@@ -5751,7 +5955,63 @@ An ordinary overcurrent relay operates for current in either direction. In ring 
 ## Relay coordination (grading)
 
 On a radial feeder with relays at several points, the relay nearest the fault must trip first. Upstream relays are set with a time margin (grading margin, about 0.3–0.5 s) so they act only as back-up.
+
+## How the exam asks it
+
+```remember
+- Qualities: **selectivity, speed, sensitivity, reliability, stability** (no trip for outside faults).
+- Zones overlap at breakers; back-up clears the fault if the main protection fails.
+- PSM = fault current ÷ (CT ratio × plug setting); operating time = (time from curve at that PSM) × TMS.
+- IDMT standard: $t = 0.14\,TMS/(PSM^{0.02} - 1)$.
+- Directional relay needs both current and **voltage** (to know which way the power flows).
+```
+
+**Typical GATE-style question:** *"A relay set at 125 % on a 400/5 CT sees a fault current of 4000 A. The PSM is…"* $4000 / (80 \times 6.25) =$ **8**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-zones', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 215">
+<circle cx="40.0" cy="100.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="60.0" y1="100.0" x2="650.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="142" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<rect x="322" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<rect x="502" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<circle cx="240.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="256.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="248.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transformer</text>
+<line x1="420.0" y1="70.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="5"/>
+<text x="420.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bus</text>
+<rect x="15" y="48" width="150" height="104" rx="10" stroke="#e5484d" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="90.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">generator zone</text>
+<rect x="135" y="56" width="210" height="88" rx="10" stroke="#2f6bff" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="240.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transformer zone</text>
+<rect x="315" y="48" width="210" height="104" rx="10" stroke="#1f9d55" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="420.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bus zone</text>
+<rect x="495" y="56" width="165" height="88" rx="10" stroke="#8e4ec6" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="577.5" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">line zone</text>
+<text x="340.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zones overlap at every breaker (small squares), so no part is left unprotected</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-idmt', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<line x1="55.0" y1="274.0" x2="605.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="607.5,274.0 601.5,271.0 601.5,277.0" fill="currentColor"/>
+<line x1="55.0" y1="278.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="613.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">PSM</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time (s)</text>
+<text x="48.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="316.7" y1="271.0" x2="316.7" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="316.7" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="578.4" y1="271.0" x2="578.4" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="578.4" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<polyline points="89.0,23.1 93.9,23.1 98.8,23.1 103.7,23.1 108.6,25.8 113.5,53.0 118.4,73.2 123.3,88.9 128.2,101.5 133.1,111.8 138.0,120.5 142.9,127.8 147.7,134.2 152.6,139.7 157.5,144.6 162.4,148.9 167.3,152.8 172.2,156.3 177.1,159.4 182.0,162.3 186.9,165.0 191.8,167.4 196.7,169.7 201.6,171.8 206.5,173.7 211.4,175.5 216.3,177.2 221.2,178.8 226.1,180.3 230.9,181.7 235.8,183.1 240.7,184.3 245.6,185.5 250.5,186.7 255.4,187.8 260.3,188.8 265.2,189.8 270.1,190.7 275.0,191.6 279.9,192.5 284.8,193.3 289.7,194.1 294.6,194.8 299.5,195.6 304.4,196.3 309.2,197.0 314.1,197.6 319.0,198.3 323.9,198.9 328.8,199.5 333.7,200.0 338.6,200.6 343.5,201.1 348.4,201.6 353.3,202.1 358.2,202.6 363.1,203.1 368.0,203.6 372.9,204.0 377.8,204.4 382.7,204.9 387.6,205.3 392.4,205.7 397.3,206.1 402.2,206.5 407.1,206.8 412.0,207.2 416.9,207.6 421.8,207.9 426.7,208.2 431.6,208.6 436.5,208.9 441.4,209.2 446.3,209.5 451.2,209.8 456.1,210.1 461.0,210.4 465.9,210.7 470.7,211.0 475.6,211.2 480.5,211.5 485.4,211.8 490.3,212.0 495.2,212.3 500.1,212.5 505.0,212.8 509.9,213.0 514.8,213.3 519.7,213.5 524.6,213.7 529.5,213.9 534.4,214.1 539.3,214.4 544.2,214.6 549.1,214.8 553.9,215.0 558.8,215.2 563.7,215.4 568.6,215.6 573.5,215.8 578.4,216.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="89.0,23.1 93.9,23.1 98.8,23.1 103.7,23.1 108.6,23.1 113.5,23.1 118.4,31.0 123.3,59.2 128.2,81.6 133.1,99.7 138.0,114.7 142.9,127.4 147.7,138.2 152.6,147.5 157.5,155.6 162.4,162.7 167.3,169.0 172.2,174.7 177.1,179.7 182.0,184.3 186.9,188.5 191.8,192.2 196.7,195.7 201.6,198.9 206.5,201.8 211.4,204.5 216.3,207.0 221.2,209.4 226.1,211.6 230.9,213.6 235.8,215.5 240.7,217.3 245.6,219.0 250.5,220.6 255.4,222.1 260.3,223.5 265.2,224.9 270.1,226.1 275.0,227.3 279.9,228.5 284.8,229.6 289.7,230.6 294.6,231.6 299.5,232.6 304.4,233.5 309.2,234.3 314.1,235.2 319.0,236.0 323.9,236.7 328.8,237.5 333.7,238.2 338.6,238.9 343.5,239.5 348.4,240.2 353.3,240.8 358.2,241.4 363.1,241.9 368.0,242.5 372.9,243.0 377.8,243.5 382.7,244.0 387.6,244.5 392.4,244.9 397.3,245.4 402.2,245.8 407.1,246.3 412.0,246.7 416.9,247.1 421.8,247.4 426.7,247.8 431.6,248.2 436.5,248.5 441.4,248.9 446.3,249.2 451.2,249.6 456.1,249.9 461.0,250.2 465.9,250.5 470.7,250.8 475.6,251.1 480.5,251.4 485.4,251.6 490.3,251.9 495.2,252.2 500.1,252.4 505.0,252.7 509.9,252.9 514.8,253.1 519.7,253.4 524.6,253.6 529.5,253.8 534.4,254.0 539.3,254.3 544.2,254.5 549.1,254.7 553.9,254.9 558.8,255.1 563.7,255.3 568.6,255.4 573.5,255.6 578.4,255.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="89.0,23.1 93.9,23.1 98.8,23.1 103.7,23.1 108.6,23.1 113.5,23.1 118.4,23.1 123.3,23.1 128.2,23.1 133.1,23.1 138.0,47.7 142.9,74.6 147.7,96.8 152.6,115.5 157.5,131.3 162.4,144.8 167.3,156.4 172.2,166.6 177.1,175.4 182.0,183.2 186.9,190.1 191.8,196.2 196.7,201.7 201.6,206.6 206.5,211.0 211.4,215.0 216.3,218.6 221.2,221.9 226.1,224.9 230.9,227.7 235.8,230.2 240.7,232.5 245.6,234.7 250.5,236.6 255.4,238.5 260.3,240.2 265.2,241.8 270.1,243.2 275.0,244.6 279.9,245.9 284.8,247.1 289.7,248.2 294.6,249.3 299.5,250.3 304.4,251.2 309.2,252.1 314.1,252.9 319.0,253.7 323.9,254.4 328.8,255.1 333.7,255.8 338.6,256.4 343.5,257.0 348.4,257.6 353.3,258.1 358.2,258.6 363.1,259.1 368.0,259.6 372.9,260.0 377.8,260.4 382.7,260.9 387.6,261.2 392.4,261.6 397.3,262.0 402.2,262.3 407.1,262.6 412.0,262.9 416.9,263.2 421.8,263.5 426.7,263.8 431.6,264.1 436.5,264.3 441.4,264.6 446.3,264.8 451.2,265.0 456.1,265.2 461.0,265.5 465.9,265.7 470.7,265.9 475.6,266.0 480.5,266.2 485.4,266.4 490.3,266.6 495.2,266.7 500.1,266.9 505.0,267.0 509.9,267.2 514.8,267.3 519.7,267.5 524.6,267.6 529.5,267.8 534.4,267.9 539.3,268.0 544.2,268.1 549.1,268.2 553.9,268.3 558.8,268.5 563.7,268.6 568.6,268.7 573.5,268.8 578.4,268.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="329.8" y="181.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">normal inverse (IDMT)</text>
+<text x="225.1" y="233.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">very inverse</text>
+<text x="123.0" y="258.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">extremely inverse</text>
+<text x="159.7" y="43.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">higher current (plug setting multiplier) → faster trip</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance'), 1, 'Distance protection', '## The idea of distance protection
 
 On a long line, the fault current changes a lot with source strength, so a plain overcurrent relay cannot judge where the fault is. A **distance relay** measures the **impedance** from the relay to the fault:
@@ -5817,6 +6077,8 @@ A distance relay is never set to 100 % of the line, because the CT/PT errors and
 
 Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.
 
+![Zones of a mho distance relay on the R–X diagram](fig:c-ps15-mho)
+
 ## Pilot (carrier) protection
 
 For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). It is used on important EHV lines.
@@ -5829,7 +6091,35 @@ For instant tripping over 100 % of the line, the two ends talk to each other via
 - **Reactance** = earth faults, short lines.
 - **Zone 1 ≈ 80 %, instantaneous.**
 ```
+
+## How the exam asks it
+
+```remember
+- Distance relay measures $Z = V/I$ up to the fault; independent of source strength.
+- Zone 1 ≈ 80 to 90 % of the line, instant; zone 2 ≈ 120 %, delayed; zone 3 back-up.
+- **Mho**: directional by itself, least affected by power swings; used on long lines.
+- **Reactance** relay: not affected by arc resistance; used on short lines.
+- Impedance relay: non-directional circle at the origin.
+```
+
+**Typical GATE-style question:** *"For long transmission lines, the distance relay most suitable is…"* **Mho relay.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance') AND cs.slug = 'main'), 'c-ps15-mho', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 290">
+<line x1="50.0" y1="250.0" x2="513.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/><polygon points="520.0,250.0 513.0,253.2 513.0,246.8" fill="currentColor"/>
+<line x1="200.0" y1="280.0" x2="200.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,15.0 203.2,22.0 196.8,22.0" fill="currentColor"/>
+<text x="525.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="208.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="214.2" cy="196.9" r="55.0" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="185.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">zone 1 (80–90 % of line, instant)</text>
+<circle cx="221.4" cy="170.3" r="82.5" stroke="#d9822b" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="133.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">zone 2 (about 120 %, delayed)</text>
+<circle cx="229.8" cy="138.9" r="115.0" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="350.0" y="71.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 3 (backup, longer delay)</text>
+<line x1="200.0" y1="250.0" x2="251.8" y2="56.8" stroke="currentColor" stroke-width="2.4"/>
+<text x="245.8" y="56.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">line impedance</text>
+<text x="360.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mho relay: trips when the measured Z falls inside its circle</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment'), 1, 'Generator, transformer and bus protection', '## Differential protection: the main idea
 
 ```definition
@@ -5861,6 +6151,8 @@ $30\times\dfrac{5}{400} = 0.375$ A
 - Differential protection is used for **generators, transformers, large motors and bus bars**.
 - In a biased relay, bias $= \dfrac{\text{operating coil current}}{\text{restraining coil current}}$.
 ```
+
+![Merz–Price differential protection](fig:c-ps15-diff)
 
 ## Generator (alternator) protection
 
@@ -5919,7 +6211,42 @@ $\sqrt3\times1 = 1.732$ A
 
 - **Bus bars:** differential protection (current summation) or frame leakage.
 - **Feeders and large bus bars:** distance and differential relays; radial feeders use graded overcurrent relays; translay relays are a pilot-wire form for feeders.
+
+## How the exam asks it
+
+```remember
+- Differential protection: relay current = $I_1 - I_2$; **percentage (biased)** differential stops false trips from CT mismatch.
+- Transformer: magnetising **inrush** is rich in **2nd harmonic**, used to block the trip.
+- **Buchholz relay**: gas-operated, for oil-filled transformers (above about 500 kVA), detects incipient faults.
+- Star-delta transformer: CTs connected **delta on the star side, star on the delta side**.
+- Generator: stator earth fault, loss of excitation, negative sequence (unbalanced load), reverse power.
+```
+
+**Typical GATE-style question:** *"Harmonic restraint in transformer differential protection uses the… harmonic."* **Second.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment') AND cs.slug = 'main'), 'c-ps15-diff', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 280">
+<line x1="20.0" y1="70.0" x2="600.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230" y="40" width="160" height="60" rx="6" stroke="currentColor" fill="#d9822b" fill-opacity="0.15" stroke-width="1.6"/>
+<text x="310.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">protected unit</text>
+<ellipse cx="130" cy="70" rx="10" ry="22" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="130.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CT</text>
+<ellipse cx="490" cy="70" rx="10" ry="22" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CT</text>
+<line x1="40.0" y1="56.0" x2="91.0" y2="56.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="100.0,56.0 91.0,60.0 91.0,52.0" fill="#1f9d55"/>
+<text x="70.0" y="44.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I1 in</text>
+<line x1="520.0" y1="56.0" x2="571.0" y2="56.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="580.0,56.0 571.0,60.0 571.0,52.0" fill="#1f9d55"/>
+<text x="550.0" y="44.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I2 out</text>
+<line x1="130.0" y1="92.0" x2="130.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="490.0" y1="92.0" x2="490.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="130.0" y1="170.0" x2="490.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="170.0" x2="310.0" y2="195.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="290" y="195" width="40" height="30" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<text x="310.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">R</text>
+<line x1="310.0" y1="225.0" x2="310.0" y2="245.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">relay sees I1 − I2</text>
+<text x="310.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">healthy or outside fault: I1 = I2, relay current 0; inside fault: I1 ≠ I2, relay trips</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc'), 1, 'Arc interruption and recovery voltage', '## What a circuit breaker does
 
 ```definition
@@ -5981,6 +6308,8 @@ $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 **About 20.5 kHz.**
 ```
 
+![Restriking voltage after the arc is interrupted at current zero](fig:c-ps16-restrike)
+
 ## Problem cases
 
 **Current chopping:** in breakers with very strong de-ionisation (air-blast, vacuum), a **small inductive current** (such as the no-load current of a transformer) may be forced to zero **before** its natural zero. The energy stored in the inductance, $\frac12Li^2$, then goes into the capacitance and gives a high overvoltage:
@@ -6000,7 +6329,36 @@ Remedy: **resistance switching** (a resistor across the contacts) damps it.
 - **Total break time (interrupting time):** opening time + arcing time = from **trip coil energised** to **arc extinction**. Modern EHV breakers: 2–3 cycles.
 - **Auto-reclosing:** most line faults are temporary (lightning, birds). The breaker opens and recloses automatically after a dead time.
 ```
+
+## How the exam asks it
+
+```remember
+- AC arcs are put out at a **current zero**; the gap must then recover faster than the voltage rises.
+- RRRV $\approx$ peak restriking voltage ÷ time; natural frequency $f_n = 1/(2\pi\sqrt{LC})$.
+- Peak restriking voltage up to **2 ×** peak recovery voltage.
+- **Current chopping** (breaking small inductive currents early) causes overvoltage; cured with resistance switching.
+- High resistance method (DC breakers, low-voltage); low resistance / current zero method (AC high-voltage).
+```
+
+**Typical GATE-style question:** *"In a circuit breaker, the arc is interrupted at…"* **A natural current zero.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-restrike', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<line x1="50.0" y1="172.6" x2="620.5" y2="172.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,172.6 616.5,169.6 616.5,175.6" fill="currentColor"/>
+<line x1="50.0" y1="268.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="628.5" y="172.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="43.0" y="183.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="278.1" y1="169.6" x2="278.1" y2="175.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="278.1" y="185.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current zero</text>
+<polyline points="50.0,172.6 51.8,172.4 53.6,172.2 55.5,172.0 57.3,171.8 59.1,171.6 60.9,171.4 62.8,171.2 64.6,170.9 66.4,170.7 68.2,170.5 70.1,170.3 71.9,170.1 73.7,169.9 75.5,169.7 77.4,169.5 79.2,169.3 81.0,169.1 82.8,168.9 84.7,168.8 86.5,168.6 88.3,168.4 90.1,168.2 92.0,168.0 93.8,167.8 95.6,167.7 97.4,167.5 99.3,167.3 101.1,167.2 102.9,167.0 104.7,166.9 106.6,166.7 108.4,166.6 110.2,166.4 112.0,166.3 113.9,166.1 115.7,166.0 117.5,165.9 119.3,165.7 121.2,165.6 123.0,165.5 124.8,165.4 126.6,165.3 128.5,165.2 130.3,165.1 132.1,165.0 133.9,164.9 135.8,164.8 137.6,164.7 139.4,164.7 141.2,164.6 143.1,164.5 144.9,164.5 146.7,164.4 148.5,164.4 150.4,164.3 152.2,164.3 154.0,164.3 155.8,164.2 157.7,164.2 159.5,164.2 161.3,164.2 163.1,164.2 164.9,164.2 166.8,164.2 168.6,164.2 170.4,164.2 172.2,164.2 174.1,164.3 175.9,164.3 177.7,164.3 179.5,164.4 181.4,164.4 183.2,164.5 185.0,164.5 186.8,164.6 188.7,164.7 190.5,164.7 192.3,164.8 194.1,164.9 196.0,165.0 197.8,165.1 199.6,165.2 201.4,165.3 203.3,165.4 205.1,165.5 206.9,165.6 208.7,165.7 210.6,165.9 212.4,166.0 214.2,166.1 216.0,166.3 217.9,166.4 219.7,166.6 221.5,166.7 223.3,166.9 225.2,167.0 227.0,167.2 228.8,167.3 230.6,167.5 232.5,167.7 234.3,167.8 236.1,168.0 237.9,168.2 239.8,168.4 241.6,168.6 243.4,168.8 245.2,168.9 247.1,169.1 248.9,169.3 250.7,169.5 252.5,169.7 254.4,169.9 256.2,170.1 258.0,170.3 259.8,170.5 261.7,170.7 263.5,170.9 265.3,171.2 267.1,171.4 269.0,171.6 270.8,171.8 272.6,172.0 274.4,172.2 276.2,172.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="278.1,172.6 279.9,148.1 281.7,130.4 283.5,118.4 285.4,110.8 287.2,106.3 289.0,104.0 290.8,103.0 292.7,102.8 294.5,103.1 296.3,103.6 298.1,104.3 300.0,105.0 301.8,105.7 303.6,106.4 305.4,107.1 307.3,107.9 309.1,108.6 310.9,109.4 312.7,110.2 314.6,111.0 316.4,111.9 318.2,112.8 320.0,113.8 321.9,114.7 323.7,115.8 325.5,116.8 327.3,117.9 329.2,119.0 331.0,120.2 332.8,121.4 334.6,122.6 336.5,123.9 338.3,125.2 340.1,126.5 341.9,127.8 343.8,129.2 345.6,130.6 347.4,132.0 349.2,133.5 351.1,135.0 352.9,136.5 354.7,138.0 356.5,139.5 358.4,141.1 360.2,142.7 362.0,144.3 363.8,145.9 365.7,147.6 367.5,149.2 369.3,150.9 371.1,152.6 373.0,154.3 374.8,156.0 376.6,157.7 378.4,159.5 380.3,161.2 382.1,162.9 383.9,164.7 385.7,166.5 387.5,168.2 389.4,170.0 391.2,171.7 393.0,173.5 394.8,175.3 396.7,177.0 398.5,178.8 400.3,180.6 402.1,182.3 404.0,184.1 405.8,185.8 407.6,187.5 409.4,189.3 411.3,191.0 413.1,192.7 414.9,194.3 416.7,196.0 418.6,197.7 420.4,199.3 422.2,200.9 424.0,202.6 425.9,204.1 427.7,205.7 429.5,207.3 431.3,208.8 433.2,210.3 435.0,211.8 436.8,213.2 438.6,214.7 440.5,216.1 442.3,217.4 444.1,218.8 445.9,220.1 447.8,221.4 449.6,222.6 451.4,223.9 453.2,225.1 455.1,226.2 456.9,227.3 458.7,228.4 460.5,229.5 462.4,230.5 464.2,231.5 466.0,232.4 467.8,233.4 469.7,234.2 471.5,235.1 473.3,235.8 475.1,236.6 477.0,237.3 478.8,238.0 480.6,238.6 482.4,239.2 484.3,239.7 486.1,240.2 487.9,240.7 489.7,241.1 491.6,241.5 493.4,241.8 495.2,242.1 497.0,242.4 498.8,242.6 500.7,242.7 502.5,242.8 504.3,242.9 506.1,242.9 508.0,242.9 509.8,242.8 511.6,242.7 513.4,242.6 515.3,242.4 517.1,242.1 518.9,241.8 520.7,241.5 522.6,241.1 524.4,240.7 526.2,240.2 528.0,239.7 529.9,239.2 531.7,238.6 533.5,238.0 535.3,237.3 537.2,236.6 539.0,235.8 540.8,235.1 542.6,234.2 544.5,233.4 546.3,232.4 548.1,231.5 549.9,230.5 551.8,229.5 553.6,228.4 555.4,227.3 557.2,226.2 559.1,225.1 560.9,223.9 562.7,222.6 564.5,221.4 566.4,220.1 568.2,218.8 570.0,217.4 571.8,216.1 573.7,214.7 575.5,213.2 577.3,211.8 579.1,210.3 581.0,208.8 582.8,207.3 584.6,205.7 586.4,204.1 588.3,202.6 590.1,200.9 591.9,199.3 593.7,197.7 595.6,196.0 597.4,194.3" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,242.9 51.8,242.9 53.6,242.8 55.5,242.7 57.3,242.6 59.1,242.4 60.9,242.1 62.8,241.8 64.6,241.5 66.4,241.1 68.2,240.7 70.1,240.2 71.9,239.7 73.7,239.2 75.5,238.6 77.4,238.0 79.2,237.3 81.0,236.6 82.8,235.8 84.7,235.1 86.5,234.2 88.3,233.4 90.1,232.4 92.0,231.5 93.8,230.5 95.6,229.5 97.4,228.4 99.3,227.3 101.1,226.2 102.9,225.1 104.7,223.9 106.6,222.6 108.4,221.4 110.2,220.1 112.0,218.8 113.9,217.4 115.7,216.1 117.5,214.7 119.3,213.2 121.2,211.8 123.0,210.3 124.8,208.8 126.6,207.3 128.5,205.7 130.3,204.1 132.1,202.6 133.9,200.9 135.8,199.3 137.6,197.7 139.4,196.0 141.2,194.3 143.1,192.7 144.9,191.0 146.7,189.3 148.5,187.5 150.4,185.8 152.2,184.1 154.0,182.3 155.8,180.6 157.7,178.8 159.5,177.0 161.3,175.3 163.1,173.5 164.9,171.7 166.8,170.0 168.6,168.2 170.4,166.5 172.2,164.7 174.1,162.9 175.9,161.2 177.7,159.5 179.5,157.7 181.4,156.0 183.2,154.3 185.0,152.6 186.8,150.9 188.7,149.2 190.5,147.6 192.3,145.9 194.1,144.3 196.0,142.7 197.8,141.1 199.6,139.5 201.4,138.0 203.3,136.5 205.1,135.0 206.9,133.5 208.7,132.0 210.6,130.6 212.4,129.2 214.2,127.8 216.0,126.5 217.9,125.2 219.7,123.9 221.5,122.6 223.3,121.4 225.2,120.2 227.0,119.0 228.8,117.9 230.6,116.8 232.5,115.8 234.3,114.7 236.1,113.8 237.9,112.8 239.8,111.9 241.6,111.0 243.4,110.2 245.2,109.4 247.1,108.7 248.9,107.9 250.7,107.3 252.5,106.6 254.4,106.1 256.2,105.5 258.0,105.0 259.8,104.6 261.7,104.1 263.5,103.8 265.3,103.4 267.1,103.1 269.0,102.9 270.8,102.7 272.6,102.5 274.4,102.4 276.2,102.4 278.1,102.3 279.9,102.4 281.7,102.4 283.5,102.5 285.4,102.7 287.2,102.9 289.0,103.1 290.8,103.4 292.7,103.8 294.5,104.1 296.3,104.6 298.1,105.0 300.0,105.5 301.8,106.1 303.6,106.6 305.4,107.3 307.3,107.9 309.1,108.7 310.9,109.4 312.7,110.2 314.6,111.0 316.4,111.9 318.2,112.8 320.0,113.8 321.9,114.7 323.7,115.8 325.5,116.8 327.3,117.9 329.2,119.0 331.0,120.2 332.8,121.4 334.6,122.6 336.5,123.9 338.3,125.2 340.1,126.5 341.9,127.8 343.8,129.2 345.6,130.6 347.4,132.0 349.2,133.5 351.1,135.0 352.9,136.5 354.7,138.0 356.5,139.5 358.4,141.1 360.2,142.7 362.0,144.3 363.8,145.9 365.7,147.6 367.5,149.2 369.3,150.9 371.1,152.6 373.0,154.3 374.8,156.0 376.6,157.7 378.4,159.5 380.3,161.2 382.1,162.9 383.9,164.7 385.7,166.5 387.5,168.2 389.4,170.0 391.2,171.7 393.0,173.5 394.8,175.3 396.7,177.0 398.5,178.8 400.3,180.6 402.1,182.3 404.0,184.1 405.8,185.8 407.6,187.5 409.4,189.3 411.3,191.0 413.1,192.7 414.9,194.3 416.7,196.0 418.6,197.7 420.4,199.3 422.2,200.9 424.0,202.6 425.9,204.1 427.7,205.7 429.5,207.3 431.3,208.8 433.2,210.3 435.0,211.8 436.8,213.2 438.6,214.7 440.5,216.1 442.3,217.4 444.1,218.8 445.9,220.1 447.8,221.4 449.6,222.6 451.4,223.9 453.2,225.1 455.1,226.2 456.9,227.3 458.7,228.4 460.5,229.5 462.4,230.5 464.2,231.5 466.0,232.4 467.8,233.4 469.7,234.2 471.5,235.1 473.3,235.8 475.1,236.6 477.0,237.3 478.8,238.0 480.6,238.6 482.4,239.2 484.3,239.7 486.1,240.2 487.9,240.7 489.7,241.1 491.6,241.5 493.4,241.8 495.2,242.1 497.0,242.4 498.8,242.6 500.7,242.7 502.5,242.8 504.3,242.9 506.1,242.9 508.0,242.9 509.8,242.8 511.6,242.7 513.4,242.6 515.3,242.4 517.1,242.1 518.9,241.8 520.7,241.5 522.6,241.1 524.4,240.7 526.2,240.2 528.0,239.7 529.9,239.2 531.7,238.6 533.5,238.0 535.3,237.3 537.2,236.6 539.0,235.8 540.8,235.1 542.6,234.2 544.5,233.4 546.3,232.4 548.1,231.5 549.9,230.5 551.8,229.5 553.6,228.4 555.4,227.3 557.2,226.2 559.1,225.1 560.9,223.9 562.7,222.6 564.5,221.4 566.4,220.1 568.2,218.8 570.0,217.4 571.8,216.1 573.7,214.7 575.5,213.2 577.3,211.8 579.1,210.3 581.0,208.8 582.8,207.3 584.6,205.7 586.4,204.1 588.3,202.6 590.1,200.9 591.9,199.3 593.7,197.7 595.6,196.0 597.4,194.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="305.4" y="32.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">restriking voltage: oscillates about the recovery voltage</text>
+<text x="305.4" y="53.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">its steepest rise is the RRRV (kV/µs)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-types'), 1, 'Types of breakers, fuses, isolators and arresters', '## Classification
 
 Circuit breakers are named after the **medium** in which the arc is put out.
@@ -6087,6 +6445,17 @@ Interlocks prevent opening an isolator while the breaker is closed.
 
 - **Earth (ground) wire** above the line protects it against **direct lightning strokes**.
 - **Surge absorber** (e.g. Ferranti surge absorber) absorbs and dissipates surge energy, flattening the wave front.
+
+## How the exam asks it
+
+```remember
+- Bulk oil, minimum oil, air blast, **SF₆** (EHV, electronegative gas), **vacuum** (up to 33 kV, best for frequent switching).
+- SF₆ is electronegative: it grabs free electrons, so the gap recovers quickly.
+- Isolators are operated **off load** only.
+- Surge arresters (lightning arresters) clip overvoltages to earth.
+```
+
+**Typical GATE-style question:** *"For a 400 kV substation, the most suitable breaker is…"* **SF₆ circuit breaker.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-ratings'), 1, 'Breaker ratings', '## Ratings of a circuit breaker
 
@@ -6120,6 +6489,8 @@ $2.55 = \sqrt2\times1.8$: $\sqrt2$ for the peak, 1.8 for the doubling effect all
 ```remember
 Making current is always quoted as a **peak** value; breaking current as an **rms** value.
 ```
+
+![The first peak of an asymmetrical fault current sets the making capacity](fig:c-ps16-making)
 
 ## 3. Short-time rating
 
@@ -6172,12 +6543,48 @@ $35$ kA
 :::answer
 Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
 ```
+
+## How the exam asks it
+
+```remember
+- Breaking capacity (MVA) $= \sqrt3 \times$ rated kV $\times$ breaking current (kA).
+- **Making current = 2.55 × symmetrical breaking current** (rms).
+- Short-time rating: current carried for 1 s (or 3 s) without damage.
+```
+
+**Typical GATE-style question:** *"A breaker has a symmetrical breaking current of 20 kA. Its making current is…"* $2.55 \times 20 =$ **51 kA**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps17-hvdc'), 1, 'HVDC transmission', '## HVDC link
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-ratings') AND cs.slug = 'main'), 'c-ps16-making', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
+<line x1="55.0" y1="163.8" x2="600.5" y2="163.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,163.8 596.5,160.8 596.5,166.8" fill="currentColor"/>
+<line x1="55.0" y1="258.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="608.5" y="163.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="48.0" y="174.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="52.0" y1="94.4" x2="58.0" y2="94.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="94.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">√2 I</text>
+<line x1="52.0" y1="38.8" x2="58.0" y2="38.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="38.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.8√2 I</text>
+<line x1="55.0" y1="38.8" x2="159.2" y2="38.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="55.0,163.8 57.6,163.7 60.2,161.9 62.8,158.5 65.4,153.5 68.0,147.2 70.6,139.6 73.2,131.1 75.8,121.7 78.4,111.8 81.1,101.7 83.7,91.5 86.3,81.6 88.9,72.2 91.5,63.6 94.1,55.9 96.7,49.5 99.3,44.5 101.9,40.9 104.5,39.0 107.1,38.8 109.7,40.2 112.3,43.4 114.9,48.2 117.5,54.4 120.1,62.1 122.7,71.0 125.3,80.8 128.0,91.5 130.6,102.6 133.2,114.0 135.8,125.4 138.4,136.6 141.0,147.2 143.6,157.0 146.2,165.8 148.8,173.4 151.4,179.6 154.0,184.3 156.6,187.3 159.2,188.7 161.8,188.3 164.4,186.3 167.0,182.6 169.6,177.3 172.2,170.7 174.8,162.9 177.5,154.1 180.1,144.5 182.7,134.4 185.3,123.9 187.9,113.5 190.5,103.4 193.1,93.7 195.7,84.9 198.3,77.0 200.9,70.4 203.5,65.1 206.1,61.3 208.7,59.2 211.3,58.7 213.9,60.0 216.5,62.9 219.1,67.4 221.7,73.5 224.4,81.0 227.0,89.6 229.6,99.3 232.2,109.7 234.8,120.7 237.4,131.9 240.0,143.1 242.6,154.0 245.2,164.4 247.8,174.1 250.4,182.7 253.0,190.1 255.6,196.1 258.2,200.6 260.8,203.5 263.4,204.6 266.0,204.1 268.6,201.9 271.2,198.0 273.9,192.6 276.5,185.9 279.1,177.9 281.7,168.9 284.3,159.1 286.9,148.8 289.5,138.2 292.1,127.7 294.7,117.3 297.3,107.6 299.9,98.5 302.5,90.5 305.1,83.7 307.7,78.3 310.3,74.4 312.9,72.1 315.5,71.5 318.1,72.6 320.8,75.4 323.4,79.8 326.0,85.8 328.6,93.1 331.2,101.6 333.8,111.1 336.4,121.4 339.0,132.2 341.6,143.3 344.2,154.4 346.8,165.2 349.4,175.5 352.0,185.0 354.6,193.5 357.2,200.8 359.8,206.7 362.4,211.1 365.0,213.8 367.6,214.9 370.3,214.2 372.9,211.9 375.5,207.9 378.1,202.4 380.7,195.5 383.3,187.4 385.9,178.3 388.5,168.5 391.1,158.1 393.7,147.4 396.3,136.7 398.9,126.3 401.5,116.4 404.1,107.3 406.7,99.2 409.3,92.3 411.9,86.8 414.5,82.8 417.1,80.4 419.8,79.7 422.4,80.7 425.0,83.4 427.6,87.7 430.2,93.6 432.8,100.8 435.4,109.3 438.0,118.7 440.6,128.9 443.2,139.6 445.8,150.7 448.4,161.7 451.0,172.4 453.6,182.6 456.2,192.0 458.8,200.4 461.4,207.7 464.0,213.5 466.7,217.8 469.3,220.5 471.9,221.4 474.5,220.7 477.1,218.3 479.7,214.3 482.3,208.7 484.9,201.7 487.5,193.6 490.1,184.4 492.7,174.5 495.3,164.0 497.9,153.3 500.5,142.5 503.1,132.0 505.7,122.1 508.3,112.9 510.9,104.8 513.5,97.8 516.2,92.2 518.8,88.1 521.4,85.7 524.0,85.0 526.6,85.9 529.2,88.6 531.8,92.8 534.4,98.6 537.0,105.8 539.6,114.2 542.2,123.6 544.8,133.7 547.4,144.4 550.0,155.4 552.6,166.3 555.2,177.0 557.8,187.1 560.4,196.5 563.1,204.9 565.7,212.1 568.3,217.8 570.9,222.1 573.5,224.7 576.1,225.7" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,94.4 57.6,94.4 60.2,94.4 62.8,94.4 65.4,94.4 68.0,94.4 70.6,94.4 73.2,94.4 75.8,94.4 78.4,94.4 81.1,94.4 83.7,94.4 86.3,94.4 88.9,94.4 91.5,94.4 94.1,94.4 96.7,94.4 99.3,94.4 101.9,94.4 104.5,94.4 107.1,94.4 109.7,94.4 112.3,94.4 114.9,94.4 117.5,94.4 120.1,94.4 122.7,94.4 125.3,94.4 128.0,94.4 130.6,94.4 133.2,94.4 135.8,94.4 138.4,94.4 141.0,94.4 143.6,94.4 146.2,94.4 148.8,94.4 151.4,94.4 154.0,94.4 156.6,94.4 159.2,94.4 161.8,94.4 164.4,94.4 167.0,94.4 169.6,94.4 172.2,94.4 174.8,94.4 177.5,94.4 180.1,94.4 182.7,94.4 185.3,94.4 187.9,94.4 190.5,94.4 193.1,94.4 195.7,94.4 198.3,94.4 200.9,94.4 203.5,94.4 206.1,94.4 208.7,94.4 211.3,94.4 213.9,94.4 216.5,94.4 219.1,94.4 221.7,94.4 224.4,94.4 227.0,94.4 229.6,94.4 232.2,94.4 234.8,94.4 237.4,94.4 240.0,94.4 242.6,94.4 245.2,94.4 247.8,94.4 250.4,94.4 253.0,94.4 255.6,94.4 258.2,94.4 260.8,94.4 263.4,94.4 266.0,94.4 268.6,94.4 271.2,94.4 273.9,94.4 276.5,94.4 279.1,94.4 281.7,94.4 284.3,94.4 286.9,94.4 289.5,94.4 292.1,94.4 294.7,94.4 297.3,94.4 299.9,94.4 302.5,94.4 305.1,94.4 307.7,94.4 310.3,94.4 312.9,94.4 315.5,94.4 318.1,94.4 320.8,94.4 323.4,94.4 326.0,94.4 328.6,94.4 331.2,94.4 333.8,94.4 336.4,94.4 339.0,94.4 341.6,94.4 344.2,94.4 346.8,94.4 349.4,94.4 352.0,94.4 354.6,94.4 357.2,94.4 359.8,94.4 362.4,94.4 365.0,94.4 367.6,94.4 370.3,94.4 372.9,94.4 375.5,94.4 378.1,94.4 380.7,94.4 383.3,94.4 385.9,94.4 388.5,94.4 391.1,94.4 393.7,94.4 396.3,94.4 398.9,94.4 401.5,94.4 404.1,94.4 406.7,94.4 409.3,94.4 411.9,94.4 414.5,94.4 417.1,94.4 419.8,94.4 422.4,94.4 425.0,94.4 427.6,94.4 430.2,94.4 432.8,94.4 435.4,94.4 438.0,94.4 440.6,94.4 443.2,94.4 445.8,94.4 448.4,94.4 451.0,94.4 453.6,94.4 456.2,94.4 458.8,94.4 461.4,94.4 464.0,94.4 466.7,94.4 469.3,94.4 471.9,94.4 474.5,94.4 477.1,94.4 479.7,94.4 482.3,94.4 484.9,94.4 487.5,94.4 490.1,94.4 492.7,94.4 495.3,94.4 497.9,94.4 500.5,94.4 503.1,94.4 505.7,94.4 508.3,94.4 510.9,94.4 513.5,94.4 516.2,94.4 518.8,94.4 521.4,94.4 524.0,94.4 526.6,94.4 529.2,94.4 531.8,94.4 534.4,94.4 537.0,94.4 539.6,94.4 542.2,94.4 544.8,94.4 547.4,94.4 550.0,94.4 552.6,94.4 555.2,94.4 557.8,94.4 560.4,94.4 563.1,94.4 565.7,94.4 568.3,94.4 570.9,94.4 573.5,94.4 576.1,94.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<polyline points="55.0,233.2 57.6,232.3 60.2,229.8 62.8,225.6 65.4,219.9 68.0,212.8 70.6,204.6 73.2,195.3 75.8,185.2 78.4,174.6 81.1,163.8 83.7,152.9 86.3,142.3 88.9,132.3 91.5,123.0 94.1,114.7 96.7,107.6 99.3,101.9 101.9,97.8 104.5,95.2 107.1,94.4 109.7,95.2 112.3,97.8 114.9,101.9 117.5,107.6 120.1,114.7 122.7,123.0 125.3,132.3 128.0,142.3 130.6,152.9 133.2,163.8 135.8,174.6 138.4,185.2 141.0,195.3 143.6,204.6 146.2,212.8 148.8,219.9 151.4,225.6 154.0,229.8 156.6,232.3 159.2,233.2 161.8,232.3 164.4,229.8 167.0,225.6 169.6,219.9 172.2,212.8 174.8,204.6 177.5,195.3 180.1,185.2 182.7,174.6 185.3,163.8 187.9,152.9 190.5,142.3 193.1,132.3 195.7,123.0 198.3,114.7 200.9,107.6 203.5,101.9 206.1,97.8 208.7,95.2 211.3,94.4 213.9,95.2 216.5,97.8 219.1,101.9 221.7,107.6 224.4,114.7 227.0,123.0 229.6,132.3 232.2,142.3 234.8,152.9 237.4,163.8 240.0,174.6 242.6,185.2 245.2,195.3 247.8,204.6 250.4,212.8 253.0,219.9 255.6,225.6 258.2,229.8 260.8,232.3 263.4,233.2 266.0,232.3 268.6,229.8 271.2,225.6 273.9,219.9 276.5,212.8 279.1,204.6 281.7,195.3 284.3,185.2 286.9,174.6 289.5,163.8 292.1,152.9 294.7,142.3 297.3,132.3 299.9,123.0 302.5,114.7 305.1,107.6 307.7,101.9 310.3,97.8 312.9,95.2 315.5,94.4 318.1,95.2 320.8,97.8 323.4,101.9 326.0,107.6 328.6,114.7 331.2,123.0 333.8,132.3 336.4,142.3 339.0,152.9 341.6,163.8 344.2,174.6 346.8,185.2 349.4,195.3 352.0,204.6 354.6,212.8 357.2,219.9 359.8,225.6 362.4,229.8 365.0,232.3 367.6,233.2 370.3,232.3 372.9,229.8 375.5,225.6 378.1,219.9 380.7,212.8 383.3,204.6 385.9,195.3 388.5,185.2 391.1,174.6 393.7,163.8 396.3,152.9 398.9,142.3 401.5,132.3 404.1,123.0 406.7,114.7 409.3,107.6 411.9,101.9 414.5,97.8 417.1,95.2 419.8,94.4 422.4,95.2 425.0,97.8 427.6,101.9 430.2,107.6 432.8,114.7 435.4,123.0 438.0,132.3 440.6,142.3 443.2,152.9 445.8,163.8 448.4,174.6 451.0,185.2 453.6,195.3 456.2,204.6 458.8,212.8 461.4,219.9 464.0,225.6 466.7,229.8 469.3,232.3 471.9,233.2 474.5,232.3 477.1,229.8 479.7,225.6 482.3,219.9 484.9,212.8 487.5,204.6 490.1,195.3 492.7,185.2 495.3,174.6 497.9,163.8 500.5,152.9 503.1,142.3 505.7,132.3 508.3,123.0 510.9,114.7 513.5,107.6 516.2,101.9 518.8,97.8 521.4,95.2 524.0,94.4 526.6,95.2 529.2,97.8 531.8,101.9 534.4,107.6 537.0,114.7 539.6,123.0 542.2,132.3 544.8,142.3 547.4,152.9 550.0,163.8 552.6,174.6 555.2,185.2 557.8,195.3 560.4,204.6 563.1,212.8 565.7,219.9 568.3,225.6 570.9,229.8 573.5,232.3 576.1,233.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="211.3" y="28.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">first peak ≈ 1.8 × √2 = 2.55 × rms breaking current</text>
+<text x="263.4" y="243.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">so making capacity = 2.55 × breaking capacity</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps17-hvdc'), 1, 'HVDC transmission', '## Why carry power as DC at all?
+
+Almost the whole world generates and uses AC. Yet the longest and largest links (thousands of kilometres overland, or under the sea) often carry DC. The reason is that a long AC line has problems that grow with distance: reactance limits the power and threatens stability, and the line''s capacitance draws a huge charging current (in a cable this can use up the cable''s whole rating). A DC line has neither problem. The price is the expensive converter stations at each end, so DC wins only beyond a **break-even distance**.
+
+## HVDC link
 
 ```definition
 **HVDC transmission:** AC is converted to DC at the sending end (**rectifier**), sent over a DC line or cable, and converted back to AC (**inverter**). Generation and distribution remain **AC**.
 ```
+
+![An HVDC link between two AC grids](fig:c-ps17-hvdc)
 
 ## Types of DC links
 
@@ -6219,7 +6626,50 @@ $$V_d = 1.35V_L\cos\alpha - \frac{3}{\pi}\omega L_cI_d$$
 ## FACTS (brief)
 
 Flexible AC transmission systems use power electronics to control AC line power flow and voltage: **SVC** and **STATCOM** (shunt), **TCSC** (series), **UPFC** (both). See the AC controllers and SVC chapter for details.
+
+## How the exam asks it
+
+```remember
+- HVDC: no reactance limit, no charging current, no skin effect, fewer conductors, can link grids of **different frequencies** (asynchronous).
+- Converters are costly, make **harmonics** and need **reactive power** (filters and capacitors at both ends).
+- Break-even distance: about 500 to 800 km overhead, about 30 to 50 km for cables.
+- Monopolar (earth return), bipolar (most common), homopolar.
+- FACTS: SVC and STATCOM (shunt), TCSC (series), UPFC (both).
+```
+
+**Typical GATE-style question:** *"HVDC transmission is preferred over HVAC mainly for…"* **Long distances, submarine cables and linking asynchronous grids.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps17-hvdc') AND cs.slug = 'main'), 'c-ps17-hvdc', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 195">
+<circle cx="40.0" cy="90.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<text x="40.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC grid 1</text>
+<line x1="60.0" y1="90.0" x2="110.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="120.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="136.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="90.0" x2="180.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="180" y="60" width="90" height="60" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="225.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">rectifier</text>
+<text x="225.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">AC → DC</text>
+<line x1="270.0" y1="72.0" x2="470.0" y2="72.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="270.0" y1="108.0" x2="470.0" y2="108.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="370.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+ DC line</text>
+<text x="370.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">− (bipolar link)</text>
+<line x1="330.0" y1="90.0" x2="401.0" y2="90.0" stroke="#1f9d55" stroke-width="2"/><polygon points="410.0,90.0 401.0,94.0 401.0,86.0" fill="#1f9d55"/>
+<text x="370.0" y="92.0" font-size="1" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic"></text>
+<rect x="470" y="60" width="90" height="60" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="515.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inverter</text>
+<text x="515.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">DC → AC</text>
+<line x1="560.0" y1="90.0" x2="590.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="600.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="616.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="630.0" y1="90.0" x2="680.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="700.0" cy="90.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="700.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<text x="700.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC grid 2</text>
+<text x="370.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the long-distance link is DC; generation and use stay AC</text>
+<text x="370.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">converters need reactive power and filters; no charging current, no stability limit on the DC line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps1-power-system-structure';

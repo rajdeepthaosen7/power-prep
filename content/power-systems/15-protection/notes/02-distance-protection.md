@@ -63,6 +63,8 @@ A distance relay is never set to 100 % of the line, because the CT/PT errors and
 
 Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.
 
+![Zones of a mho distance relay on the R–X diagram](fig:c-ps15-mho)
+
 ## Pilot (carrier) protection
 
 For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). It is used on important EHV lines.
@@ -75,3 +77,15 @@ For instant tripping over 100 % of the line, the two ends talk to each other via
 - **Reactance** = earth faults, short lines.
 - **Zone 1 ≈ 80 %, instantaneous.**
 ```
+
+## How the exam asks it
+
+```remember
+- Distance relay measures $Z = V/I$ up to the fault; independent of source strength.
+- Zone 1 ≈ 80 to 90 % of the line, instant; zone 2 ≈ 120 %, delayed; zone 3 back-up.
+- **Mho**: directional by itself, least affected by power swings; used on long lines.
+- **Reactance** relay: not affected by arc resistance; used on short lines.
+- Impedance relay: non-directional circle at the origin.
+```
+
+**Typical GATE-style question:** *"For long transmission lines, the distance relay most suitable is…"* **Mho relay.**

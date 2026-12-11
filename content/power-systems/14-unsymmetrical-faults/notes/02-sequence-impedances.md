@@ -81,7 +81,7 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 - An **ungrounded star** blocks zero-sequence current completely.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Line: $Z_1 = Z_2 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$; $Z_0 > Z_1$.
@@ -93,3 +93,5 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 - $Z_0 = Z_s + 2Z_m$ (two mutuals), not $Z_s + Z_m$.
 - A valid line set has $Z_1 = Z_2 < Z_0$.
 ```
+
+**Typical GATE-style question:** *"For a transmission line, the relation between sequence impedances is…"* $Z_1 = Z_2 < Z_0$.

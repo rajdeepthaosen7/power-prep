@@ -1,3 +1,7 @@
+## A tug of war on every rotor
+
+Every generator's rotor is pulled two ways at once: the turbine pushes it forward with mechanical power $P_m$, and the grid holds it back with electrical power $P_e$. In steady running the two balance and the rotor turns at exactly synchronous speed. A fault, a sudden load change or a line tripping upsets the balance for a moment. The rotor then speeds up or slows down, its angle $\delta$ swings, and the question is simple: does it swing back and settle, or swing so far that it slips out of step? That is what stability is about.
+
 ## What is stability?
 
 ```definition
@@ -6,6 +10,8 @@
 - **Transient stability:** for large sudden disturbances — faults, loss of a line, sudden load change.
 - **Dynamic (small-signal) stability:** small oscillations over a longer time, with controls acting.
 ```
+
+![Rotor angle after a disturbance: stable and unstable swings](fig:c-ps12-swing)
 
 ## Inertia constant H
 
@@ -74,3 +80,15 @@ $1080$ deg/s²
 :::answer
 **1080 electrical degrees per second².**
 ```
+
+## How the exam asks it
+
+```remember
+- Swing equation: $\dfrac{2H}{\omega_s}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ (pu).
+- $H$ = stored kinetic energy ÷ machine rating (MJ/MVA), typically 2 to 9 s.
+- Changing the MVA base: $H_{new} = H_{old} \times S_{machine}/S_{base}$.
+- Machines swinging together: equivalent $H = H_1 + H_2$ (on a common base).
+- Steady-state stability: small, slow changes, limit $\delta = 90°$. Transient stability: large sudden disturbances.
+```
+
+**Typical GATE-style question:** *"A 100 MVA machine has $H = 5$ MJ/MVA. On a 200 MVA base its H is…"* $5 \times 100/200 =$ **2.5 MJ/MVA**.

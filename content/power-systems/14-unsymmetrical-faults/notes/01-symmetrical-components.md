@@ -11,6 +11,8 @@ In a balanced system we solve one phase and know the other two (same size, 120°
 
 Each set is balanced, so each can be solved per phase. Solve the three, then add them back.
 
+![Positive, negative and zero sequence sets](fig:c-ps14-sequences)
+
 ## The operator $a$
 
 To rotate a phasor by 120° we use the operator
@@ -73,7 +75,7 @@ Zero both times: rotating a balanced set keeps it balanced. Only unequal magnitu
 $$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\right)$$
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Unbalanced = positive + negative + zero sequence sets.
@@ -86,3 +88,5 @@ $$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\rig
 - In $V_b$ the positive-sequence part is $a^2V_1$ (lags 120°), not $aV_1$.
 - Don't forget the $\frac13$.
 ```
+
+**Typical GATE-style question:** *"In a balanced 3-phase system, the zero and negative sequence components are…"* **Both zero.**

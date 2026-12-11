@@ -31,6 +31,8 @@ $2.55 = \sqrt2\times1.8$: $\sqrt2$ for the peak, 1.8 for the doubling effect all
 Making current is always quoted as a **peak** value; breaking current as an **rms** value.
 ```
 
+![The first peak of an asymmetrical fault current sets the making capacity](fig:c-ps16-making)
+
 ## 3. Short-time rating
 
 The breaker must **carry** the fault current for a short time (1 s or 3 s) while other breakers clear the fault, without being damaged by heat. Written as the last figure of the rating, e.g. "3 s".
@@ -82,3 +84,13 @@ $35$ kA
 :::answer
 Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
 ```
+
+## How the exam asks it
+
+```remember
+- Breaking capacity (MVA) $= \sqrt3 \times$ rated kV $\times$ breaking current (kA).
+- **Making current = 2.55 × symmetrical breaking current** (rms).
+- Short-time rating: current carried for 1 s (or 3 s) without damage.
+```
+
+**Typical GATE-style question:** *"A breaker has a symmetrical breaking current of 20 kA. Its making current is…"* $2.55 \times 20 =$ **51 kA**.

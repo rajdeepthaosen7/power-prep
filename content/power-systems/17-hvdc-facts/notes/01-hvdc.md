@@ -1,8 +1,14 @@
+## Why carry power as DC at all?
+
+Almost the whole world generates and uses AC. Yet the longest and largest links (thousands of kilometres overland, or under the sea) often carry DC. The reason is that a long AC line has problems that grow with distance: reactance limits the power and threatens stability, and the line's capacitance draws a huge charging current (in a cable this can use up the cable's whole rating). A DC line has neither problem. The price is the expensive converter stations at each end, so DC wins only beyond a **break-even distance**.
+
 ## HVDC link
 
 ```definition
 **HVDC transmission:** AC is converted to DC at the sending end (**rectifier**), sent over a DC line or cable, and converted back to AC (**inverter**). Generation and distribution remain **AC**.
 ```
+
+![An HVDC link between two AC grids](fig:c-ps17-hvdc)
 
 ## Types of DC links
 
@@ -44,3 +50,15 @@ $$V_d = 1.35V_L\cos\alpha - \frac{3}{\pi}\omega L_cI_d$$
 ## FACTS (brief)
 
 Flexible AC transmission systems use power electronics to control AC line power flow and voltage: **SVC** and **STATCOM** (shunt), **TCSC** (series), **UPFC** (both). See the AC controllers and SVC chapter for details.
+
+## How the exam asks it
+
+```remember
+- HVDC: no reactance limit, no charging current, no skin effect, fewer conductors, can link grids of **different frequencies** (asynchronous).
+- Converters are costly, make **harmonics** and need **reactive power** (filters and capacitors at both ends).
+- Break-even distance: about 500 to 800 km overhead, about 30 to 50 km for cables.
+- Monopolar (earth return), bipolar (most common), homopolar.
+- FACTS: SVC and STATCOM (shunt), TCSC (series), UPFC (both).
+```
+
+**Typical GATE-style question:** *"HVDC transmission is preferred over HVAC mainly for…"* **Long distances, submarine cables and linking asynchronous grids.**

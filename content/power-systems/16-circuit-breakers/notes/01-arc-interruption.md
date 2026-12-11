@@ -59,6 +59,8 @@ $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 **About 20.5 kHz.**
 ```
 
+![Restriking voltage after the arc is interrupted at current zero](fig:c-ps16-restrike)
+
 ## Problem cases
 
 **Current chopping:** in breakers with very strong de-ionisation (air-blast, vacuum), a **small inductive current** (such as the no-load current of a transformer) may be forced to zero **before** its natural zero. The energy stored in the inductance, $\frac12Li^2$, then goes into the capacitance and gives a high overvoltage:
@@ -78,3 +80,15 @@ Remedy: **resistance switching** (a resistor across the contacts) damps it.
 - **Total break time (interrupting time):** opening time + arcing time = from **trip coil energised** to **arc extinction**. Modern EHV breakers: 2–3 cycles.
 - **Auto-reclosing:** most line faults are temporary (lightning, birds). The breaker opens and recloses automatically after a dead time.
 ```
+
+## How the exam asks it
+
+```remember
+- AC arcs are put out at a **current zero**; the gap must then recover faster than the voltage rises.
+- RRRV $\approx$ peak restriking voltage ÷ time; natural frequency $f_n = 1/(2\pi\sqrt{LC})$.
+- Peak restriking voltage up to **2 ×** peak recovery voltage.
+- **Current chopping** (breaking small inductive currents early) causes overvoltage; cured with resistance switching.
+- High resistance method (DC breakers, low-voltage); low resistance / current zero method (AC high-voltage).
+```
+
+**Typical GATE-style question:** *"In a circuit breaker, the arc is interrupted at…"* **A natural current zero.**
