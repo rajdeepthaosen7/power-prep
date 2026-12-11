@@ -1,3 +1,5 @@
+To put a signal into a computer we only record its value at regular instants, like frames of a film. The big question is how often is often enough. Sample too slowly and a fast signal pretends to be a slow one, the way car wheels in a film seem to turn backwards. That fake is called aliasing, and the sampling theorem tells you exactly how fast you must sample to avoid it.
+
 ## Sampling
 
 ```definition
@@ -57,6 +59,8 @@ Nyquist rate.
 - **Time compression** by $a$ multiplies the bandwidth by $a$.
 ```
 
+![Sampling copies the spectrum at every multiple of fs](fig:ss6-alias)
+
 ## Aliasing
 
 ```definition
@@ -81,3 +85,14 @@ Prevent aliasing with an **anti-aliasing (low-pass) filter** before the sampler,
 
 - **Natural sampling:** pulses of finite width follow the signal shape.
 - **Flat-top sampling (sample-and-hold):** each pulse holds the sampled value; causes **aperture effect** (high-frequency droop as a $\text{sinc}$), corrected by an equalizer.
+
+## How the exam asks it
+
+```remember
+- Nyquist rate = $2f_m$ (highest frequency); Nyquist interval = $1/(2f_m)$.
+- For $x(t)$ squared or multiplied, the highest frequency adds up: $x^2(t)$ has $2f_m$.
+- A sampled sinusoid of frequency $f$ looks like $|f - kf_s|$ (alias).
+- Anti-aliasing filter: low-pass before the sampler.
+```
+
+**Typical GATE-style question:** The Nyquist rate for x(t) = 5 cos(400πt) + 3 sin(1000πt) is (A) 400 Hz (B) 500 Hz (C) 1000 Hz (D) 1400 Hz. Answer: (C), because the highest frequency is 500 Hz.

@@ -130,7 +130,7 @@ $\dfrac{\pi}{2}$
 90°.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $H = Y/X = \mathcal L\{h\}$ (zero initial conditions).
@@ -144,3 +144,5 @@ $\dfrac{\pi}{2}$
 - Do not confuse $H(s)$ with $Y_{step}(s)$; they differ by a factor $s$.
 - Initial conditions must be zero for $H = Y/X$.
 ```
+
+**Typical GATE-style question:** A system has H(s) = 1/(s + 2). Its dc gain is (A) 1 (B) 0.5 (C) 2 (D) 0. Answer: (B)

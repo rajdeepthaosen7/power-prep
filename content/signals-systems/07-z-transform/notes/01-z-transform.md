@@ -1,3 +1,5 @@
+The z-transform does for sampled signals what Laplace does for continuous ones: it turns difference equations into algebra and convolution into multiplication. Think of z⁻¹ as "one sample of delay" and most of the subject falls into place.
+
 ## Definition
 
 ```formula
@@ -67,3 +69,14 @@ $x[n] = 2[1 - (0.5)^n]u[n]$
 $y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{b_0}{1 + a_1z^{-1}} = \dfrac{b_0z}{z + a_1}$
 Pole at $z = -a_1$: stable if $|a_1| < 1$.
 ```
+
+## How the exam asks it
+
+```remember
+- $a^n u[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$.
+- Delay by k samples: multiply by $z^{-k}$.
+- $\delta[n] \leftrightarrow 1$; $u[n] \leftrightarrow z/(z - 1)$.
+- Final value: $\lim_{z \to 1}(z - 1)X(z)$.
+```
+
+**Typical GATE-style question:** The z-transform of x[n] = (0.5)^n u[n] is (A) z/(z − 0.5), |z| > 0.5 (B) z/(z − 0.5), |z| < 0.5 (C) 1/(z − 0.5) (D) z/(z + 0.5). Answer: (A)

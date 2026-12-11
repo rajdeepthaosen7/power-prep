@@ -1,3 +1,5 @@
+Hit a bell once with a hammer and listen: that ring is the bell's impulse response, and it tells you everything about the bell. An LTI system works the same way. Know how it responds to one sharp kick δ(t), and you can work out its response to any input, because any input is just a string of little kicks. This note finds that response; the next one adds the kicks up.
+
 ## What is an LTI system?
 
 ```definition
@@ -72,3 +74,14 @@ $$e^{st} \to H(s)\,e^{st}$$
 - $e^{-\alpha t}\sin\omega t$ (a complex exponential pair) comes out as $Ke^{-\alpha t}\sin(\omega t + \phi)$ — same $\alpha$, same $\omega$.
 - $\sin\omega t \to |H(j\omega)|\sin(\omega t + \angle H(j\omega))$ in steady state.
 ```
+
+## How the exam asks it
+
+```remember
+- Impulse response $h(t)$ fully describes an LTI system; $H(s) = \mathcal{L}\{h(t)\}$.
+- Step response $s(t) = \int h\,dt$, so $h(t) = ds/dt$.
+- $e^{st}$ is an eigenfunction: output = $H(s)\,e^{st}$.
+- From $y' + ay = x$: $h(t) = e^{-at}u(t)$.
+```
+
+**Typical GATE-style question:** The step response of an LTI system is (1 − e^{−2t})u(t). Its impulse response is (A) e^{−2t}u(t) (B) 2e^{−2t}u(t) (C) (1 − e^{−2t})u(t) (D) δ(t). Answer: (B)

@@ -90,7 +90,7 @@ $$Y(s) = X(s)\,H(s)$$
 
 This one line is why the Laplace transform is the main tool of system analysis (topic 5).
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Delay $T$ → $e^{-sT}$. Multiply by $e^{-at}$ → $F(s+a)$.
@@ -103,3 +103,5 @@ This one line is why the Laplace transform is the main tool of system analysis (
 - Time shift needs the **whole** function shifted: $f(t-T)u(t-T)$, not $f(t)u(t-T)$.
 - Frequency shift sign: $e^{-at}$ → $s + a$; $e^{+at}$ → $s - a$.
 ```
+
+**Typical GATE-style question:** The Laplace transform of t·e^{−2t}u(t) is (A) 1/(s + 2) (B) 1/(s + 2)² (C) 2/(s + 2)² (D) s/(s + 2)². Answer: (B)

@@ -74,7 +74,7 @@ From these two, and Euler's formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^{
 - A **delayed step** $u(t-1)$ is $\dfrac{e^{-s}}{s}$; $e^{-s}$ alone would be a delayed impulse $\delta(t-1)$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $F(s) = \int_0^\infty f(t)e^{-st}dt$; $s = \sigma + j\omega$.
@@ -87,3 +87,5 @@ From these two, and Euler's formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^{
 - $e^{+at}$ has its pole at $s = +a$ (right half plane): a **growing** signal.
 - $\sin$ has $\omega$ in the numerator; $\cos$ has $s$.
 ```
+
+**Typical GATE-style question:** The Laplace transform of e^{−at}u(t) is (A) 1/(s − a) (B) 1/(s + a) (C) a/(s + a) (D) s/(s + a). Answer: (B)

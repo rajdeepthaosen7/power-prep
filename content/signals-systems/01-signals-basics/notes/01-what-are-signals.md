@@ -79,9 +79,11 @@ A system is described by its **input-output relation**, such as $y(t) = x(t)\cos
 - Input $x$, output $y$; a system turns $x$ into $y$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - A signal is a quantity that changes with time; $x(t)$ for continuous time, $x[n]$ for discrete time.
 - Sampling: $x[n] = x(nT_s)$.
 - Analog/digital is about the values; continuous/discrete is about the time.
 - A system turns an input signal into an output signal: $y = T\{x\}$.
+
+**Typical GATE-style question:** A signal defined only at integer values of time n, but able to take any real value, is (A) analog (B) digital (C) discrete-time (D) continuous-time. Answer: (C)

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" viewBox="0 0 630 315">
+<path d="M50 40 h220 v220 h-220 Z M120 150 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.12"/>
+<circle cx="160.0" cy="150.0" r="70.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="150.0" x2="270.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="160.0" y1="40.0" x2="160.0" y2="260.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="160.0" cy="150.0" r="40.0" stroke="#1f9d55" fill="none" stroke-width="1.6"/>
+<line x1="194.0" y1="144.0" x2="206.0" y2="156.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="194.0" y1="156.0" x2="206.0" y2="144.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="160.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">right-sided (causal): ROC |z| &gt; |a|</text>
+<text x="214.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<circle cx="470" cy="150" r="40" fill="#8e4ec6" opacity="0.12" stroke="none"/>
+<circle cx="470.0" cy="150.0" r="70.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="360.0" y1="150.0" x2="580.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="470.0" y1="40.0" x2="470.0" y2="260.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="470.0" cy="150.0" r="40.0" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<line x1="504.0" y1="144.0" x2="516.0" y2="156.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<line x1="504.0" y1="156.0" x2="516.0" y2="144.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<text x="470.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">left-sided: ROC |z| &lt; |a|</text>
+<text x="524.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<text x="315.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole at z = a (here |a| &lt; 1). Stable means the ROC contains the unit circle (dashed).</text>
+<text x="315.0" y="303.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">causal and stable: every pole inside the unit circle</text>
+</svg>

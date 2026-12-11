@@ -65,7 +65,7 @@ A periodic signal with fundamental $\omega_0$ can contain only frequencies $n\om
 
 That is exactly what the Fourier series (next topic) shows: a periodic signal = DC + fundamental + harmonics.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $T_0 = 2\pi/\omega_0$.
@@ -76,3 +76,5 @@ That is exactly what the Fourier series (next topic) shows: a periodic signal = 
 ```watchout
 - Use the GCD of the frequencies, not the LCM.
 ```
+
+**Typical GATE-style question:** The fundamental period of x(t) = sin(4πt) + cos(6πt) is (A) 1/2 (B) 1/3 (C) 1 (D) 1/6. Answer: (C)

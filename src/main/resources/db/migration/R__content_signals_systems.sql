@@ -166,12 +166,14 @@ A system is described by its **input-output relation**, such as $y(t) = x(t)\cos
 - Input $x$, output $y$; a system turns $x$ into $y$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - A signal is a quantity that changes with time; $x(t)$ for continuous time, $x[n]$ for discrete time.
 - Sampling: $x[n] = x(nT_s)$.
 - Analog/digital is about the values; continuous/discrete is about the time.
 - A system turns an input signal into an output signal: $y = T\{x\}$.
+
+**Typical GATE-style question:** A signal defined only at integer values of time n, but able to take any real value, is (A) analog (B) digital (C) discrete-time (D) continuous-time. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-kinds-of-signals'), 1, 'Kinds of signals: even, odd, periodic, causal', '## Sorting signals into kinds
 
@@ -351,13 +353,15 @@ $N_0 = 16$
 (Do not confuse with a **causal system**, Topic 7.)
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Even: $x(-t) = x(t)$; odd: $x(-t) = -x(t)$ (and $x(0) = 0$). Every signal = $x_e + x_o$ with $x_e = \frac{x(t) + x(-t)}{2}$, $x_o = \frac{x(t) - x(-t)}{2}$.
 - Periodic: $x(t + T) = x(t)$; $\cos\omega t$ has $T_0 = 2\pi/\omega$; $e^{j\omega_0 t}$ has $2\pi/\omega_0$.
 - Sum of periodic signals is periodic only if the ratio of periods is rational; $T_0$ = LCM of periods ($\omega_0$ = HCF of frequencies).
 - $\cos\Omega_0 n$ is periodic only if $\Omega_0/2\pi$ is rational; $N_0$ = denominator in lowest terms.
 - Causal signal: zero before $t = 0$.
+
+**Typical GATE-style question:** The signal x(t) = cos 2t + sin 3t is (A) not periodic (B) periodic with period π (C) periodic with period 2π (D) periodic with period 6π. Answer: (C), because the LCM of π and 2π/3 is 2π.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-kinds-of-signals') AND cs.slug = 'main'), 'sg1-even-odd-step', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 165">
 <line x1="128.2" y1="73.1" x2="230.5" y2="73.1" stroke="currentColor" stroke-width="1.2"/>
@@ -572,12 +576,14 @@ This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$
 
 ![A trapezoid built from four shifted ramps: +r(t−1), −r(t−2), −r(t−3), +r(t−4)](fig:sg1-trapezoid)
 
-## Summary of this topic
+## How the exam asks it
 
 - $u(t)$: 0 then 1; $r(t) = t\,u(t)$; $\text{sgn}(t) = 2u(t) - 1$; pulse $= u(t) - u(t - T)$.
 - $\delta(t)$: area 1 at $t = 0$; $\int\delta = u$, $u'' = \delta$; sifting $\int x(t)\delta(t - t_0)dt = x(t_0)$; $\delta(at) = \delta(t)/|a|$.
 - $\delta[n] = 1$ only at $n = 0$; $\delta[n] = u[n] - u[n - 1]$.
 - Piecewise-straight waveforms = sum of steps (for jumps) and ramps (for changes of slope).
+
+**Typical GATE-style question:** The value of ∫ from −∞ to ∞ of δ(t − 2)·(t² + 1) dt is (A) 1 (B) 2 (C) 5 (D) 0. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-basic-signals') AND cs.slug = 'main'), 'sg1-basic-signals', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 160">
 <line x1="89.1" y1="76.9" x2="170.5" y2="76.9" stroke="currentColor" stroke-width="1.2"/>
@@ -843,11 +849,13 @@ $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 - Time scaling $x(at)$: energy divides by $|a|$ (the signal lasts $1/|a|$ as long); for a periodic signal the average, RMS and power do **not** change.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $x(t - t_0)$: delay by $t_0$ (right); $x(-t)$: mirror; $x(at)$: compress if $a > 1$, stretch if $a < 1$.
 - For $x(at + b)$: a point at $t_x$ moves to $t = (t_x - b)/a$. Or shift first, then scale.
 - Discrete: $x[Mn]$ keeps every $M$-th sample and loses the rest; order of operations matters; check by substituting.
+
+**Typical GATE-style question:** If x(t) is nonzero only for 0 ≤ t ≤ 4, then x(2t − 2) is nonzero for (A) 0 ≤ t ≤ 2 (B) 1 ≤ t ≤ 3 (C) 2 ≤ t ≤ 6 (D) −1 ≤ t ≤ 1. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-operations') AND cs.slug = 'main'), 'sg1-operations', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 165">
 <line x1="88.9" y1="110.8" x2="170.5" y2="110.8" stroke="currentColor" stroke-width="1.2"/>
@@ -1062,13 +1070,15 @@ $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $E = \int x^2\,dt$ (or $\sum x^2[n]$); $P$ = long-time average of $x^2$.
 - Energy signal: $0 < E < \infty$, $P = 0$. Power signal: $0 < P < \infty$, $E = \infty$. Some are neither ($e^{t}u(t)$, $r(t)$, $n\,u[n]$).
 - Periodic signals are power signals: $P = \frac{1}{T_0}\int_{T_0}x^2$; $A\cos(\cdot)$ gives $A^2/2$.
 - $e^{-at}u(t)$: $E = 1/2a$. Pulse: $A^2T$. Ramp to $A$ over $T$: $A^2T/3$.
 - Energy of $A\,x(at + b)$ is $A^2E/|a|$.
+
+**Typical GATE-style question:** If x(t) has energy E, the energy of x(2t) is (A) 2E (B) E (C) E/2 (D) 4E. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-average-rms'), 1, 'Average and RMS values of waveforms', '## Two numbers for a periodic waveform
 
@@ -1215,13 +1225,15 @@ $V_{\text{rms}} = V_m/2$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Average = area ÷ period; RMS = √(area under $x^2$ ÷ period); mean square = power in 1 Ω.
 - Piece by piece: flat $A$ → $A^2$; ramp $a \to b$ → $(a^2 + ab + b^2)/3$; weight by fraction of the period.
 - Sine: RMS $A/\sqrt2$; half-wave: avg $A/\pi$, RMS $A/2$; full-wave: avg $2A/\pi$, RMS $A/\sqrt2$; sawtooth: RMS $A/\sqrt3$; pulse: avg $AD$, RMS $A\sqrt D$.
 - DC + sinusoids of different frequencies: add the mean squares.
 - Time shift changes nothing; scaling by $k$ scales the average by $k$ and the RMS by $|k|$.
+
+**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) √25. Answer: (C), because 9 + 16/2 = 17.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-system-properties'), 1, 'Properties of systems', '## Why we classify systems
 
@@ -1420,7 +1432,7 @@ A system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a 
 *A derivative needs values just before $t$, so it counts as having memory. **Its output is made of impulses, which are not bounded.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Memoryless: only $x$ at the same time. Causal: no future input (check every argument and every upper limit at a negative and a positive $t$).
 - Linear: zero in, zero out, and $x$ only to the first power (multipliers may depend on $t$).
@@ -1428,6 +1440,8 @@ A system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a 
 - BIBO stable: every bounded input gives a bounded output; integrator and accumulator are unstable.
 - Invertible: input can be recovered; $x^2$, $d/dt$ and systems that zero out samples are not.
 - $x(t - \tau)$ into $h(t - \tau)$ gives $y(t - 2\tau)$.
+
+**Typical GATE-style question:** The system y(t) = x(t) cos t is (A) linear and time-invariant (B) linear and time-varying (C) nonlinear and time-invariant (D) nonlinear and time-varying. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
@@ -1479,7 +1493,9 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - One counter-example is enough to show "non-linear", "time-varying", "non-causal" or "unstable".
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step'), 1, 'Impulse and step response', '## What is an LTI system?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step'), 1, 'Impulse and step response', 'Hit a bell once with a hammer and listen: that ring is the bell''s impulse response, and it tells you everything about the bell. An LTI system works the same way. Know how it responds to one sharp kick δ(t), and you can work out its response to any input, because any input is just a string of little kicks. This note finds that response; the next one adds the kicks up.
+
+## What is an LTI system?
 
 ```definition
 - **Linear:** obeys superposition — if $x_1 \to y_1$ and $x_2 \to y_2$, then $ax_1 + bx_2 \to ay_1 + by_2$.
@@ -1553,8 +1569,21 @@ $$e^{st} \to H(s)\,e^{st}$$
 - $e^{-\alpha t}\sin\omega t$ (a complex exponential pair) comes out as $Ke^{-\alpha t}\sin(\omega t + \phi)$ — same $\alpha$, same $\omega$.
 - $\sin\omega t \to |H(j\omega)|\sin(\omega t + \angle H(j\omega))$ in steady state.
 ```
+
+## How the exam asks it
+
+```remember
+- Impulse response $h(t)$ fully describes an LTI system; $H(s) = \mathcal{L}\{h(t)\}$.
+- Step response $s(t) = \int h\,dt$, so $h(t) = ds/dt$.
+- $e^{st}$ is an eigenfunction: output = $H(s)\,e^{st}$.
+- From $y'' + ay = x$: $h(t) = e^{-at}u(t)$.
+```
+
+**Typical GATE-style question:** The step response of an LTI system is (1 − e^{−2t})u(t). Its impulse response is (A) e^{−2t}u(t) (B) 2e^{−2t}u(t) (C) (1 − e^{−2t})u(t) (D) δ(t). Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution'), 1, 'Convolution', '## The convolution integral
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution'), 1, 'Convolution', 'Convolution is how an LTI system adds up its responses to all the little kicks that make up the input. Picture it as sliding: flip one signal, slide it across the other, and at each position add up how much they overlap. In the exam you rarely integrate; you use the shape rules or jump to Laplace, where convolution becomes plain multiplication.
+
+## The convolution integral
 
 ```formula
 $$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty}x(\tau)\,h(t - \tau)\,d\tau$$
@@ -1566,6 +1595,8 @@ Discrete: $$y[n] = \sum_{k=-\infty}^{\infty}x[k]\,h[n - k]$$
 2. Flip $h$ to get $h(-\tau)$, then shift it by $t$: $h(t - \tau)$.
 3. Multiply the two and find the area under the product. That area is $y(t)$.
 4. Repeat for every $t$ (slide).
+
+![Convolving two equal rectangular pulses gives a triangle](fig:ss2-conv)
 
 ## Properties
 
@@ -1648,8 +1679,62 @@ $\delta[n + 1] + \delta[n]$
 - Never **multiply** impulse responses for a cascade; multiply **transfer functions**.
 - $\delta[n]\cdot\delta[n - 1] = 0$ (product), but $\delta[n] * \delta[n - 1] = \delta[n - 1]$ (convolution).
 ```
+
+## How the exam asks it
+
+```remember
+- $y(t) = x(t) * h(t)$; in Laplace: $Y(s) = X(s)H(s)$.
+- Width of the result = sum of widths; start time = sum of start times; area = product of areas.
+- $x(t) * \delta(t - t_0) = x(t - t_0)$.
+- Discrete: length of $x[n] * h[n]$ = $N_1 + N_2 - 1$.
+```
+
+**Typical GATE-style question:** Two sequences of lengths 4 and 3 are convolved. The length of the result is (A) 7 (B) 12 (C) 6 (D) 4. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability'), 1, 'Causality and stability', '## Causality
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-conv', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="70.1" y1="140.8" x2="180.5" y2="140.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="182.5,140.8 176.5,137.8 176.5,143.8" fill="currentColor"/>
+<line x1="70.1" y1="158.0" x2="70.1" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.1,36.0 67.1,42.0 73.1,42.0" fill="currentColor"/>
+<text x="188.5" y="140.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="63.1" y="151.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="130.4" y1="137.8" x2="130.4" y2="143.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="130.4" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,140.8 70.1,140.8 70.1,74.5 130.4,74.5 130.4,140.8 166.5,140.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="285.1" y1="140.8" x2="395.5" y2="140.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="397.5,140.8 391.5,137.8 391.5,143.8" fill="currentColor"/>
+<line x1="285.1" y1="158.0" x2="285.1" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="285.1,36.0 282.1,42.0 288.1,42.0" fill="currentColor"/>
+<text x="403.5" y="140.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="278.1" y="151.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="345.4" y1="137.8" x2="345.4" y2="143.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="345.4" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="255.0,140.8 285.1,140.8 285.1,74.5 345.4,74.5 345.4,140.8 381.5,140.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="494.1" y1="140.8" x2="620.5" y2="140.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,140.8 616.5,137.8 616.5,143.8" fill="currentColor"/>
+<line x1="494.1" y1="158.0" x2="494.1" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="494.1,36.0 491.1,42.0 497.1,42.0" fill="currentColor"/>
+<text x="628.5" y="140.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="487.1" y="151.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="540.9" y1="137.8" x2="540.9" y2="143.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="540.9" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="587.8" y1="137.8" x2="587.8" y2="143.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="587.8" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="491.1" y1="74.5" x2="497.1" y2="74.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="488.1" y="74.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="480.0,140.8 494.1,140.8 540.9,74.5 587.8,140.8 606.5,140.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="100.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x(t): pulse of width 1</text>
+<text x="315.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">h(t): pulse of width 1</text>
+<text x="540.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">y(t) = x(t) * h(t): triangle</text>
+<text x="207.0" y="105.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">*</text>
+<text x="428.0" y="105.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<text x="330.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flip one pulse, slide it across the other, and add up the overlap: the area grows, peaks, then shrinks</text>
+<text x="330.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">width of the result = sum of the widths; area of the result = product of the areas</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability'), 1, 'Causality and stability', 'Two questions decide whether a system can be built and trusted. Causal: does it only use the past and present, never the future? Stable: does a bounded input always give a bounded output? Both can be read straight off the impulse response, or off where the poles sit.
+
+## Causality
 
 ```definition
 **Causal system:** the output at any time depends only on the **present and past** inputs, never on future inputs.
@@ -1703,11 +1788,59 @@ $= 2$ (finite) → stable
 - $0 < |h[n]| < 1$ for all $n$ does **not** guarantee stability ($h[n] = 0.9$ for all $n \ge 0$ sums to infinity).
 ```
 
+![Where the poles sit decides stability](fig:ss2-poles)
+
 ## Memory and invertibility (quick)
 
 - **Memoryless:** output depends only on the present input ($h(t) = k\delta(t)$).
 - **Invertible:** a second system can recover the input ($h * h_{inv} = \delta$).
+
+## How the exam asks it
+
+```remember
+- Causal: $h(t) = 0$ for $t < 0$.
+- BIBO stable: $\int |h(t)|\,dt < \infty$.
+- Causal LTI is stable when all poles of $H(s)$ are in the left half-plane (discrete: inside $|z| = 1$).
+- Memoryless: $h(t) = k\,\delta(t)$.
+```
+
+**Typical GATE-style question:** A system with impulse response h(t) = e^{2t}u(t) is (A) causal and stable (B) causal and unstable (C) non-causal and stable (D) non-causal and unstable. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-poles', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 292">
+<line x1="30.0" y1="150.0" x2="302.0" y2="150.0" stroke="currentColor" stroke-width="1.3"/><polygon points="310.0,150.0 302.0,153.6 302.0,146.4" fill="currentColor"/>
+<line x1="170.0" y1="260.0" x2="170.0" y2="43.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,35.0 173.6,43.0 166.4,43.0" fill="currentColor"/>
+<text x="316.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="178.0" y="38.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<rect x="30" y="40" width="140" height="220" fill="#1f9d55" opacity="0.10"/>
+<text x="100.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable side</text>
+<text x="240.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">unstable side</text>
+<line x1="84.0" y1="144.0" x2="96.0" y2="156.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="84.0" y1="156.0" x2="96.0" y2="144.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="90.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decays</text>
+<line x1="104.0" y1="84.0" x2="116.0" y2="96.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="104.0" y1="96.0" x2="116.0" y2="84.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="110.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decaying wobble</text>
+<line x1="104.0" y1="204.0" x2="116.0" y2="216.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="104.0" y1="216.0" x2="116.0" y2="204.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="110.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55"></text>
+<line x1="164.0" y1="74.0" x2="176.0" y2="86.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="164.0" y1="86.0" x2="176.0" y2="74.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="170.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">steady wobble</text>
+<line x1="164.0" y1="214.0" x2="176.0" y2="226.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="164.0" y1="226.0" x2="176.0" y2="214.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="170.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b"></text>
+<line x1="234.0" y1="144.0" x2="246.0" y2="156.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="234.0" y1="156.0" x2="246.0" y2="144.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="240.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows</text>
+<text x="330.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">poles of H(s), for a causal system:</text>
+<text x="330.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">all poles in the left half → BIBO stable</text>
+<text x="330.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">simple poles on the jω axis → marginal</text>
+<text x="330.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">(a bounded input at that frequency</text>
+<text x="330.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">gives an unbounded output)</text>
+<text x="330.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">any pole in the right half → unstable</text>
+<text x="330.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">complex poles always come in mirror pairs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-periodicity'), 1, 'Periodic signals and harmonics', '## Periodic signals
 
 ```definition
@@ -1775,7 +1908,7 @@ A periodic signal with fundamental $\omega_0$ can contain only frequencies $n\om
 
 That is exactly what the Fourier series (next topic) shows: a periodic signal = DC + fundamental + harmonics.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $T_0 = 2\pi/\omega_0$.
@@ -1786,6 +1919,8 @@ That is exactly what the Fourier series (next topic) shows: a periodic signal = 
 ```watchout
 - Use the GCD of the frequencies, not the LCM.
 ```
+
+**Typical GATE-style question:** The fundamental period of x(t) = sin(4πt) + cos(6πt) is (A) 1/2 (B) 1/3 (C) 1 (D) 1/6. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-series'), 1, 'The Fourier series', '## The idea
 
@@ -1802,6 +1937,8 @@ $$a_n = \frac{2}{T_0}\int_{T_0}x(t)\cos n\omega_0t\,dt, \qquad b_n = \frac{2}{T_
 Why these integrals work: sines and cosines of different harmonics are **orthogonal** — the integral of their product over one period is zero. Multiplying $x(t)$ by $\cos n\omega_0t$ and integrating kills every term except the $n$th cosine.
 
 The amplitude of the $n$th harmonic: $c_n = \sqrt{a_n^2 + b_n^2}$.
+
+![A square wave built up from its odd harmonics](fig:ss3-square)
 
 ## Exponential (complex) Fourier series
 
@@ -1861,7 +1998,7 @@ $4.12$
 4.12.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $a_0$ = average; $a_n$, $b_n$ by multiplying with cos/sin and integrating.
@@ -1874,7 +2011,32 @@ $4.12$
 ```watchout
 - $a_0$ has $1/T_0$; $a_n$, $b_n$ have $2/T_0$.
 ```
+
+**Typical GATE-style question:** The Fourier series of a square wave with zero average contains (A) all harmonics (B) only even harmonics (C) only odd harmonics (D) only the dc term. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-series') AND cs.slug = 'main'), 'ss3-square', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 292">
+<line x1="50.0" y1="121.0" x2="500.5" y2="121.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.5,121.0 496.5,118.0 496.5,124.0" fill="currentColor"/>
+<line x1="50.0" y1="218.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="508.5" y="121.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t / T</text>
+<line x1="268.2" y1="118.0" x2="268.2" y2="124.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="268.2" y="222.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="486.5" y1="118.0" x2="486.5" y2="124.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="486.5" y="222.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2T</text>
+<line x1="47.0" y1="59.0" x2="53.0" y2="59.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="59.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<polyline points="50.0,121.0 50.0,59.0 159.1,59.0 159.1,183.0 268.2,183.0 268.2,59.0 377.4,59.0 377.4,183.0 486.5,183.0 486.5,121.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,121.0 50.7,119.3 51.5,117.7 52.2,116.0 52.9,114.4 53.6,112.7 54.4,111.1 55.1,109.5 55.8,107.8 56.5,106.2 57.3,104.6 58.0,103.0 58.7,101.4 59.5,99.8 60.2,98.2 60.9,96.6 61.6,95.0 62.4,93.5 63.1,91.9 63.8,90.4 64.5,88.9 65.3,87.4 66.0,85.9 66.7,84.4 67.5,83.0 68.2,81.5 68.9,80.1 69.6,78.7 70.4,77.3 71.1,75.9 71.8,74.6 72.6,73.3 73.3,72.0 74.0,70.7 74.7,69.4 75.5,68.2 76.2,67.0 76.9,65.8 77.6,64.6 78.4,63.5 79.1,62.3 79.8,61.2 80.6,60.2 81.3,59.1 82.0,58.1 82.7,57.1 83.5,56.2 84.2,55.2 84.9,54.3 85.6,53.5 86.4,52.6 87.1,51.8 87.8,51.0 88.6,50.3 89.3,49.6 90.0,48.9 90.7,48.2 91.5,47.6 92.2,47.0 92.9,46.5 93.7,45.9 94.4,45.4 95.1,45.0 95.8,44.5 96.6,44.1 97.3,43.8 98.0,43.5 98.7,43.2 99.5,42.9 100.2,42.7 100.9,42.5 101.7,42.3 102.4,42.2 103.1,42.1 103.8,42.1 104.6,42.1 105.3,42.1 106.0,42.1 106.7,42.2 107.5,42.3 108.2,42.5 108.9,42.7 109.7,42.9 110.4,43.2 111.1,43.5 111.8,43.8 112.6,44.1 113.3,44.5 114.0,45.0 114.7,45.4 115.5,45.9 116.2,46.5 116.9,47.0 117.7,47.6 118.4,48.2 119.1,48.9 119.8,49.6 120.6,50.3 121.3,51.0 122.0,51.8 122.8,52.6 123.5,53.5 124.2,54.3 124.9,55.2 125.7,56.2 126.4,57.1 127.1,58.1 127.8,59.1 128.6,60.2 129.3,61.2 130.0,62.3 130.8,63.5 131.5,64.6 132.2,65.8 132.9,67.0 133.7,68.2 134.4,69.4 135.1,70.7 135.8,72.0 136.6,73.3 137.3,74.6 138.0,75.9 138.8,77.3 139.5,78.7 140.2,80.1 140.9,81.5 141.7,83.0 142.4,84.4 143.1,85.9 143.8,87.4 144.6,88.9 145.3,90.4 146.0,91.9 146.8,93.5 147.5,95.0 148.2,96.6 148.9,98.2 149.7,99.8 150.4,101.4 151.1,103.0 151.9,104.6 152.6,106.2 153.3,107.8 154.0,109.5 154.8,111.1 155.5,112.7 156.2,114.4 156.9,116.0 157.7,117.7 158.4,119.3 159.1,121.0 159.9,122.7 160.6,124.3 161.3,126.0 162.0,127.6 162.8,129.3 163.5,130.9 164.2,132.5 164.9,134.2 165.7,135.8 166.4,137.4 167.1,139.0 167.9,140.6 168.6,142.2 169.3,143.8 170.0,145.4 170.8,147.0 171.5,148.5 172.2,150.1 172.9,151.6 173.7,153.1 174.4,154.6 175.1,156.1 175.9,157.6 176.6,159.0 177.3,160.5 178.0,161.9 178.8,163.3 179.5,164.7 180.2,166.1 180.9,167.4 181.7,168.7 182.4,170.0 183.1,171.3 183.9,172.6 184.6,173.8 185.3,175.0 186.0,176.2 186.8,177.4 187.5,178.5 188.2,179.7 189.0,180.8 189.7,181.8 190.4,182.9 191.1,183.9 191.9,184.9 192.6,185.8 193.3,186.8 194.0,187.7 194.8,188.5 195.5,189.4 196.2,190.2 197.0,191.0 197.7,191.7 198.4,192.4 199.1,193.1 199.9,193.8 200.6,194.4 201.3,195.0 202.0,195.5 202.8,196.1 203.5,196.6 204.2,197.0 205.0,197.5 205.7,197.9 206.4,198.2 207.1,198.5 207.9,198.8 208.6,199.1 209.3,199.3 210.0,199.5 210.8,199.7 211.5,199.8 212.2,199.9 213.0,199.9 213.7,199.9 214.4,199.9 215.1,199.9 215.9,199.8 216.6,199.7 217.3,199.5 218.1,199.3 218.8,199.1 219.5,198.8 220.2,198.5 221.0,198.2 221.7,197.9 222.4,197.5 223.1,197.0 223.9,196.6 224.6,196.1 225.3,195.5 226.1,195.0 226.8,194.4 227.5,193.8 228.2,193.1 229.0,192.4 229.7,191.7 230.4,191.0 231.1,190.2 231.9,189.4 232.6,188.5 233.3,187.7 234.1,186.8 234.8,185.8 235.5,184.9 236.2,183.9 237.0,182.9 237.7,181.8 238.4,180.8 239.2,179.7 239.9,178.5 240.6,177.4 241.3,176.2 242.1,175.0 242.8,173.8 243.5,172.6 244.2,171.3 245.0,170.0 245.7,168.7 246.4,167.4 247.2,166.1 247.9,164.7 248.6,163.3 249.3,161.9 250.1,160.5 250.8,159.0 251.5,157.6 252.2,156.1 253.0,154.6 253.7,153.1 254.4,151.6 255.2,150.1 255.9,148.5 256.6,147.0 257.3,145.4 258.1,143.8 258.8,142.2 259.5,140.6 260.2,139.0 261.0,137.4 261.7,135.8 262.4,134.2 263.2,132.5 263.9,130.9 264.6,129.3 265.3,127.6 266.1,126.0 266.8,124.3 267.5,122.7 268.2,121.0 269.0,119.3 269.7,117.7 270.4,116.0 271.2,114.4 271.9,112.7 272.6,111.1 273.3,109.5 274.1,107.8 274.8,106.2 275.5,104.6 276.3,103.0 277.0,101.4 277.7,99.8 278.4,98.2 279.2,96.6 279.9,95.0 280.6,93.5 281.3,91.9 282.1,90.4 282.8,88.9 283.5,87.4 284.3,85.9 285.0,84.4 285.7,83.0 286.4,81.5 287.2,80.1 287.9,78.7 288.6,77.3 289.3,75.9 290.1,74.6 290.8,73.3 291.5,72.0 292.3,70.7 293.0,69.4 293.7,68.2 294.4,67.0 295.2,65.8 295.9,64.6 296.6,63.5 297.4,62.3 298.1,61.2 298.8,60.2 299.5,59.1 300.3,58.1 301.0,57.1 301.7,56.2 302.4,55.2 303.2,54.3 303.9,53.5 304.6,52.6 305.4,51.8 306.1,51.0 306.8,50.3 307.5,49.6 308.3,48.9 309.0,48.2 309.7,47.6 310.4,47.0 311.2,46.5 311.9,45.9 312.6,45.4 313.4,45.0 314.1,44.5 314.8,44.1 315.5,43.8 316.3,43.5 317.0,43.2 317.7,42.9 318.4,42.7 319.2,42.5 319.9,42.3 320.6,42.2 321.4,42.1 322.1,42.1 322.8,42.1 323.5,42.1 324.3,42.1 325.0,42.2 325.7,42.3 326.4,42.5 327.2,42.7 327.9,42.9 328.6,43.2 329.4,43.5 330.1,43.8 330.8,44.1 331.5,44.5 332.3,45.0 333.0,45.4 333.7,45.9 334.5,46.5 335.2,47.0 335.9,47.6 336.6,48.2 337.4,48.9 338.1,49.6 338.8,50.3 339.5,51.0 340.3,51.8 341.0,52.6 341.7,53.5 342.5,54.3 343.2,55.2 343.9,56.2 344.6,57.1 345.4,58.1 346.1,59.1 346.8,60.2 347.5,61.2 348.3,62.3 349.0,63.5 349.7,64.6 350.5,65.8 351.2,67.0 351.9,68.2 352.6,69.4 353.4,70.7 354.1,72.0 354.8,73.3 355.5,74.6 356.3,75.9 357.0,77.3 357.7,78.7 358.5,80.1 359.2,81.5 359.9,83.0 360.6,84.4 361.4,85.9 362.1,87.4 362.8,88.9 363.6,90.4 364.3,91.9 365.0,93.5 365.7,95.0 366.5,96.6 367.2,98.2 367.9,99.8 368.6,101.4 369.4,103.0 370.1,104.6 370.8,106.2 371.6,107.8 372.3,109.5 373.0,111.1 373.7,112.7 374.5,114.4 375.2,116.0 375.9,117.7 376.6,119.3 377.4,121.0 378.1,122.7 378.8,124.3 379.6,126.0 380.3,127.6 381.0,129.3 381.7,130.9 382.5,132.5 383.2,134.2 383.9,135.8 384.7,137.4 385.4,139.0 386.1,140.6 386.8,142.2 387.6,143.8 388.3,145.4 389.0,147.0 389.7,148.5 390.5,150.1 391.2,151.6 391.9,153.1 392.7,154.6 393.4,156.1 394.1,157.6 394.8,159.0 395.6,160.5 396.3,161.9 397.0,163.3 397.7,164.7 398.5,166.1 399.2,167.4 399.9,168.7 400.7,170.0 401.4,171.3 402.1,172.6 402.8,173.8 403.6,175.0 404.3,176.2 405.0,177.4 405.7,178.5 406.5,179.7 407.2,180.8 407.9,181.8 408.7,182.9 409.4,183.9 410.1,184.9 410.8,185.8 411.6,186.8 412.3,187.7 413.0,188.5 413.8,189.4 414.5,190.2 415.2,191.0 415.9,191.7 416.7,192.4 417.4,193.1 418.1,193.8 418.8,194.4 419.6,195.0 420.3,195.5 421.0,196.1 421.8,196.6 422.5,197.0 423.2,197.5 423.9,197.9 424.7,198.2 425.4,198.5 426.1,198.8 426.8,199.1 427.6,199.3 428.3,199.5 429.0,199.7 429.8,199.8 430.5,199.9 431.2,199.9 431.9,199.9 432.7,199.9 433.4,199.9 434.1,199.8 434.8,199.7 435.6,199.5 436.3,199.3 437.0,199.1 437.8,198.8 438.5,198.5 439.2,198.2 439.9,197.9 440.7,197.5 441.4,197.0 442.1,196.6 442.9,196.1 443.6,195.5 444.3,195.0 445.0,194.4 445.8,193.8 446.5,193.1 447.2,192.4 447.9,191.7 448.7,191.0 449.4,190.2 450.1,189.4 450.9,188.5 451.6,187.7 452.3,186.8 453.0,185.8 453.8,184.9 454.5,183.9 455.2,182.9 455.9,181.8 456.7,180.8 457.4,179.7 458.1,178.5 458.9,177.4 459.6,176.2 460.3,175.0 461.0,173.8 461.8,172.6 462.5,171.3 463.2,170.0 463.9,168.7 464.7,167.4 465.4,166.1 466.1,164.7 466.9,163.3 467.6,161.9 468.3,160.5 469.0,159.0 469.8,157.6 470.5,156.1 471.2,154.6 471.9,153.1 472.7,151.6 473.4,150.1 474.1,148.5 474.9,147.0 475.6,145.4 476.3,143.8 477.0,142.2 477.8,140.6 478.5,139.0 479.2,137.4 480.0,135.8 480.7,134.2 481.4,132.5 482.1,130.9 482.9,129.3 483.6,127.6 484.3,126.0 485.0,124.3 485.8,122.7 486.5,121.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,121.0 50.7,117.7 51.5,114.4 52.2,111.1 52.9,107.9 53.6,104.6 54.4,101.4 55.1,98.3 55.8,95.2 56.5,92.1 57.3,89.1 58.0,86.2 58.7,83.4 59.5,80.6 60.2,77.9 60.9,75.3 61.6,72.8 62.4,70.4 63.1,68.1 63.8,65.9 64.5,63.9 65.3,61.9 66.0,60.1 66.7,58.3 67.5,56.7 68.2,55.2 68.9,53.8 69.6,52.6 70.4,51.5 71.1,50.5 71.8,49.6 72.6,48.8 73.3,48.2 74.0,47.6 74.7,47.2 75.5,46.9 76.2,46.7 76.9,46.6 77.6,46.6 78.4,46.7 79.1,46.9 79.8,47.1 80.6,47.5 81.3,47.9 82.0,48.4 82.7,49.0 83.5,49.6 84.2,50.3 84.9,51.1 85.6,51.8 86.4,52.6 87.1,53.5 87.8,54.3 88.6,55.2 89.3,56.1 90.0,57.0 90.7,57.9 91.5,58.8 92.2,59.7 92.9,60.5 93.7,61.4 94.4,62.2 95.1,63.0 95.8,63.7 96.6,64.4 97.3,65.1 98.0,65.7 98.7,66.2 99.5,66.7 100.2,67.1 100.9,67.5 101.7,67.8 102.4,68.1 103.1,68.2 103.8,68.3 104.6,68.4 105.3,68.3 106.0,68.2 106.7,68.1 107.5,67.8 108.2,67.5 108.9,67.1 109.7,66.7 110.4,66.2 111.1,65.7 111.8,65.1 112.6,64.4 113.3,63.7 114.0,63.0 114.7,62.2 115.5,61.4 116.2,60.5 116.9,59.7 117.7,58.8 118.4,57.9 119.1,57.0 119.8,56.1 120.6,55.2 121.3,54.3 122.0,53.5 122.8,52.6 123.5,51.8 124.2,51.1 124.9,50.3 125.7,49.6 126.4,49.0 127.1,48.4 127.8,47.9 128.6,47.5 129.3,47.1 130.0,46.9 130.8,46.7 131.5,46.6 132.2,46.6 132.9,46.7 133.7,46.9 134.4,47.2 135.1,47.6 135.8,48.2 136.6,48.8 137.3,49.6 138.0,50.5 138.8,51.5 139.5,52.6 140.2,53.8 140.9,55.2 141.7,56.7 142.4,58.3 143.1,60.1 143.8,61.9 144.6,63.9 145.3,65.9 146.0,68.1 146.8,70.4 147.5,72.8 148.2,75.3 148.9,77.9 149.7,80.6 150.4,83.4 151.1,86.2 151.9,89.1 152.6,92.1 153.3,95.2 154.0,98.3 154.8,101.4 155.5,104.6 156.2,107.9 156.9,111.1 157.7,114.4 158.4,117.7 159.1,121.0 159.9,124.3 160.6,127.6 161.3,130.9 162.0,134.1 162.8,137.4 163.5,140.6 164.2,143.7 164.9,146.8 165.7,149.9 166.4,152.9 167.1,155.8 167.9,158.6 168.6,161.4 169.3,164.1 170.0,166.7 170.8,169.2 171.5,171.6 172.2,173.9 172.9,176.1 173.7,178.1 174.4,180.1 175.1,181.9 175.9,183.7 176.6,185.3 177.3,186.8 178.0,188.2 178.8,189.4 179.5,190.5 180.2,191.5 180.9,192.4 181.7,193.2 182.4,193.8 183.1,194.4 183.9,194.8 184.6,195.1 185.3,195.3 186.0,195.4 186.8,195.4 187.5,195.3 188.2,195.1 189.0,194.9 189.7,194.5 190.4,194.1 191.1,193.6 191.9,193.0 192.6,192.4 193.3,191.7 194.0,190.9 194.8,190.2 195.5,189.4 196.2,188.5 197.0,187.7 197.7,186.8 198.4,185.9 199.1,185.0 199.9,184.1 200.6,183.2 201.3,182.3 202.0,181.5 202.8,180.6 203.5,179.8 204.2,179.0 205.0,178.3 205.7,177.6 206.4,176.9 207.1,176.3 207.9,175.8 208.6,175.3 209.3,174.9 210.0,174.5 210.8,174.2 211.5,173.9 212.2,173.8 213.0,173.7 213.7,173.6 214.4,173.7 215.1,173.8 215.9,173.9 216.6,174.2 217.3,174.5 218.1,174.9 218.8,175.3 219.5,175.8 220.2,176.3 221.0,176.9 221.7,177.6 222.4,178.3 223.1,179.0 223.9,179.8 224.6,180.6 225.3,181.5 226.1,182.3 226.8,183.2 227.5,184.1 228.2,185.0 229.0,185.9 229.7,186.8 230.4,187.7 231.1,188.5 231.9,189.4 232.6,190.2 233.3,190.9 234.1,191.7 234.8,192.4 235.5,193.0 236.2,193.6 237.0,194.1 237.7,194.5 238.4,194.9 239.2,195.1 239.9,195.3 240.6,195.4 241.3,195.4 242.1,195.3 242.8,195.1 243.5,194.8 244.2,194.4 245.0,193.8 245.7,193.2 246.4,192.4 247.2,191.5 247.9,190.5 248.6,189.4 249.3,188.2 250.1,186.8 250.8,185.3 251.5,183.7 252.2,181.9 253.0,180.1 253.7,178.1 254.4,176.1 255.2,173.9 255.9,171.6 256.6,169.2 257.3,166.7 258.1,164.1 258.8,161.4 259.5,158.6 260.2,155.8 261.0,152.9 261.7,149.9 262.4,146.8 263.2,143.7 263.9,140.6 264.6,137.4 265.3,134.1 266.1,130.9 266.8,127.6 267.5,124.3 268.2,121.0 269.0,117.7 269.7,114.4 270.4,111.1 271.2,107.9 271.9,104.6 272.6,101.4 273.3,98.3 274.1,95.2 274.8,92.1 275.5,89.1 276.3,86.2 277.0,83.4 277.7,80.6 278.4,77.9 279.2,75.3 279.9,72.8 280.6,70.4 281.3,68.1 282.1,65.9 282.8,63.9 283.5,61.9 284.3,60.1 285.0,58.3 285.7,56.7 286.4,55.2 287.2,53.8 287.9,52.6 288.6,51.5 289.3,50.5 290.1,49.6 290.8,48.8 291.5,48.2 292.3,47.6 293.0,47.2 293.7,46.9 294.4,46.7 295.2,46.6 295.9,46.6 296.6,46.7 297.4,46.9 298.1,47.1 298.8,47.5 299.5,47.9 300.3,48.4 301.0,49.0 301.7,49.6 302.4,50.3 303.2,51.1 303.9,51.8 304.6,52.6 305.4,53.5 306.1,54.3 306.8,55.2 307.5,56.1 308.3,57.0 309.0,57.9 309.7,58.8 310.4,59.7 311.2,60.5 311.9,61.4 312.6,62.2 313.4,63.0 314.1,63.7 314.8,64.4 315.5,65.1 316.3,65.7 317.0,66.2 317.7,66.7 318.4,67.1 319.2,67.5 319.9,67.8 320.6,68.1 321.4,68.2 322.1,68.3 322.8,68.4 323.5,68.3 324.3,68.2 325.0,68.1 325.7,67.8 326.4,67.5 327.2,67.1 327.9,66.7 328.6,66.2 329.4,65.7 330.1,65.1 330.8,64.4 331.5,63.7 332.3,63.0 333.0,62.2 333.7,61.4 334.5,60.5 335.2,59.7 335.9,58.8 336.6,57.9 337.4,57.0 338.1,56.1 338.8,55.2 339.5,54.3 340.3,53.5 341.0,52.6 341.7,51.8 342.5,51.1 343.2,50.3 343.9,49.6 344.6,49.0 345.4,48.4 346.1,47.9 346.8,47.5 347.5,47.1 348.3,46.9 349.0,46.7 349.7,46.6 350.5,46.6 351.2,46.7 351.9,46.9 352.6,47.2 353.4,47.6 354.1,48.2 354.8,48.8 355.5,49.6 356.3,50.5 357.0,51.5 357.7,52.6 358.5,53.8 359.2,55.2 359.9,56.7 360.6,58.3 361.4,60.1 362.1,61.9 362.8,63.9 363.6,65.9 364.3,68.1 365.0,70.4 365.7,72.8 366.5,75.3 367.2,77.9 367.9,80.6 368.6,83.4 369.4,86.2 370.1,89.1 370.8,92.1 371.6,95.2 372.3,98.3 373.0,101.4 373.7,104.6 374.5,107.9 375.2,111.1 375.9,114.4 376.6,117.7 377.4,121.0 378.1,124.3 378.8,127.6 379.6,130.9 380.3,134.1 381.0,137.4 381.7,140.6 382.5,143.7 383.2,146.8 383.9,149.9 384.7,152.9 385.4,155.8 386.1,158.6 386.8,161.4 387.6,164.1 388.3,166.7 389.0,169.2 389.7,171.6 390.5,173.9 391.2,176.1 391.9,178.1 392.7,180.1 393.4,181.9 394.1,183.7 394.8,185.3 395.6,186.8 396.3,188.2 397.0,189.4 397.7,190.5 398.5,191.5 399.2,192.4 399.9,193.2 400.7,193.8 401.4,194.4 402.1,194.8 402.8,195.1 403.6,195.3 404.3,195.4 405.0,195.4 405.7,195.3 406.5,195.1 407.2,194.9 407.9,194.5 408.7,194.1 409.4,193.6 410.1,193.0 410.8,192.4 411.6,191.7 412.3,190.9 413.0,190.2 413.8,189.4 414.5,188.5 415.2,187.7 415.9,186.8 416.7,185.9 417.4,185.0 418.1,184.1 418.8,183.2 419.6,182.3 420.3,181.5 421.0,180.6 421.8,179.8 422.5,179.0 423.2,178.3 423.9,177.6 424.7,176.9 425.4,176.3 426.1,175.8 426.8,175.3 427.6,174.9 428.3,174.5 429.0,174.2 429.8,173.9 430.5,173.8 431.2,173.7 431.9,173.6 432.7,173.7 433.4,173.8 434.1,173.9 434.8,174.2 435.6,174.5 436.3,174.9 437.0,175.3 437.8,175.8 438.5,176.3 439.2,176.9 439.9,177.6 440.7,178.3 441.4,179.0 442.1,179.8 442.9,180.6 443.6,181.5 444.3,182.3 445.0,183.2 445.8,184.1 446.5,185.0 447.2,185.9 447.9,186.8 448.7,187.7 449.4,188.5 450.1,189.4 450.9,190.2 451.6,190.9 452.3,191.7 453.0,192.4 453.8,193.0 454.5,193.6 455.2,194.1 455.9,194.5 456.7,194.9 457.4,195.1 458.1,195.3 458.9,195.4 459.6,195.4 460.3,195.3 461.0,195.1 461.8,194.8 462.5,194.4 463.2,193.8 463.9,193.2 464.7,192.4 465.4,191.5 466.1,190.5 466.9,189.4 467.6,188.2 468.3,186.8 469.0,185.3 469.8,183.7 470.5,181.9 471.2,180.1 471.9,178.1 472.7,176.1 473.4,173.9 474.1,171.6 474.9,169.2 475.6,166.7 476.3,164.1 477.0,161.4 477.8,158.6 478.5,155.8 479.2,152.9 480.0,149.9 480.7,146.8 481.4,143.7 482.1,140.6 482.9,137.4 483.6,134.1 484.3,130.9 485.0,127.6 485.8,124.3 486.5,121.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,121.0 50.7,107.9 51.5,95.2 52.2,83.5 52.9,73.1 53.6,64.3 54.4,57.4 55.1,52.4 55.8,49.3 56.5,47.9 57.3,48.1 58.0,49.5 58.7,51.7 59.5,54.5 60.2,57.4 60.9,60.1 61.6,62.4 62.4,64.0 63.1,65.0 63.8,65.2 64.5,64.7 65.3,63.6 66.0,62.1 66.7,60.3 67.5,58.6 68.2,57.0 68.9,55.8 69.6,55.0 70.4,54.6 71.1,54.8 71.8,55.5 72.6,56.4 73.3,57.7 74.0,59.0 74.7,60.2 75.5,61.3 76.2,62.0 76.9,62.4 77.6,62.4 78.4,62.0 79.1,61.3 79.8,60.4 80.6,59.4 81.3,58.3 82.0,57.4 82.7,56.6 83.5,56.2 84.2,56.1 84.9,56.3 85.6,56.8 86.4,57.5 87.1,58.4 87.8,59.3 88.6,60.2 89.3,60.9 90.0,61.4 90.7,61.6 91.5,61.6 92.2,61.2 92.9,60.6 93.7,59.8 94.4,59.0 95.1,58.2 95.8,57.4 96.6,56.9 97.3,56.6 98.0,56.5 98.7,56.8 99.5,57.2 100.2,57.9 100.9,58.7 101.7,59.6 102.4,60.3 103.1,60.9 103.8,61.3 104.6,61.5 105.3,61.3 106.0,60.9 106.7,60.3 107.5,59.6 108.2,58.7 108.9,57.9 109.7,57.2 110.4,56.8 111.1,56.5 111.8,56.6 112.6,56.9 113.3,57.4 114.0,58.2 114.7,59.0 115.5,59.8 116.2,60.6 116.9,61.2 117.7,61.6 118.4,61.6 119.1,61.4 119.8,60.9 120.6,60.2 121.3,59.3 122.0,58.4 122.8,57.5 123.5,56.8 124.2,56.3 124.9,56.1 125.7,56.2 126.4,56.6 127.1,57.4 127.8,58.3 128.6,59.4 129.3,60.4 130.0,61.3 130.8,62.0 131.5,62.4 132.2,62.4 132.9,62.0 133.7,61.3 134.4,60.2 135.1,59.0 135.8,57.7 136.6,56.4 137.3,55.5 138.0,54.8 138.8,54.6 139.5,55.0 140.2,55.8 140.9,57.0 141.7,58.6 142.4,60.3 143.1,62.1 143.8,63.6 144.6,64.7 145.3,65.2 146.0,65.0 146.8,64.0 147.5,62.4 148.2,60.1 148.9,57.4 149.7,54.5 150.4,51.7 151.1,49.5 151.9,48.1 152.6,47.9 153.3,49.3 154.0,52.4 154.8,57.4 155.5,64.3 156.2,73.1 156.9,83.5 157.7,95.2 158.4,107.9 159.1,121.0 159.9,134.1 160.6,146.8 161.3,158.5 162.0,168.9 162.8,177.7 163.5,184.6 164.2,189.6 164.9,192.7 165.7,194.1 166.4,193.9 167.1,192.5 167.9,190.3 168.6,187.5 169.3,184.6 170.0,181.9 170.8,179.6 171.5,178.0 172.2,177.0 172.9,176.8 173.7,177.3 174.4,178.4 175.1,179.9 175.9,181.7 176.6,183.4 177.3,185.0 178.0,186.2 178.8,187.0 179.5,187.4 180.2,187.2 180.9,186.5 181.7,185.6 182.4,184.3 183.1,183.0 183.9,181.8 184.6,180.7 185.3,180.0 186.0,179.6 186.8,179.6 187.5,180.0 188.2,180.7 189.0,181.6 189.7,182.6 190.4,183.7 191.1,184.6 191.9,185.4 192.6,185.8 193.3,185.9 194.0,185.7 194.8,185.2 195.5,184.5 196.2,183.6 197.0,182.7 197.7,181.8 198.4,181.1 199.1,180.6 199.9,180.4 200.6,180.4 201.3,180.8 202.0,181.4 202.8,182.2 203.5,183.0 204.2,183.8 205.0,184.6 205.7,185.1 206.4,185.4 207.1,185.5 207.9,185.2 208.6,184.8 209.3,184.1 210.0,183.3 210.8,182.4 211.5,181.7 212.2,181.1 213.0,180.7 213.7,180.5 214.4,180.7 215.1,181.1 215.9,181.7 216.6,182.4 217.3,183.3 218.1,184.1 218.8,184.8 219.5,185.2 220.2,185.5 221.0,185.4 221.7,185.1 222.4,184.6 223.1,183.8 223.9,183.0 224.6,182.2 225.3,181.4 226.1,180.8 226.8,180.4 227.5,180.4 228.2,180.6 229.0,181.1 229.7,181.8 230.4,182.7 231.1,183.6 231.9,184.5 232.6,185.2 233.3,185.7 234.1,185.9 234.8,185.8 235.5,185.4 236.2,184.6 237.0,183.7 237.7,182.6 238.4,181.6 239.2,180.7 239.9,180.0 240.6,179.6 241.3,179.6 242.1,180.0 242.8,180.7 243.5,181.8 244.2,183.0 245.0,184.3 245.7,185.6 246.4,186.5 247.2,187.2 247.9,187.4 248.6,187.0 249.3,186.2 250.1,185.0 250.8,183.4 251.5,181.7 252.2,179.9 253.0,178.4 253.7,177.3 254.4,176.8 255.2,177.0 255.9,178.0 256.6,179.6 257.3,181.9 258.1,184.6 258.8,187.5 259.5,190.3 260.2,192.5 261.0,193.9 261.7,194.1 262.4,192.7 263.2,189.6 263.9,184.6 264.6,177.7 265.3,168.9 266.1,158.5 266.8,146.8 267.5,134.1 268.2,121.0 269.0,107.9 269.7,95.2 270.4,83.5 271.2,73.1 271.9,64.3 272.6,57.4 273.3,52.4 274.1,49.3 274.8,47.9 275.5,48.1 276.3,49.5 277.0,51.7 277.7,54.5 278.4,57.4 279.2,60.1 279.9,62.4 280.6,64.0 281.3,65.0 282.1,65.2 282.8,64.7 283.5,63.6 284.3,62.1 285.0,60.3 285.7,58.6 286.4,57.0 287.2,55.8 287.9,55.0 288.6,54.6 289.3,54.8 290.1,55.5 290.8,56.4 291.5,57.7 292.3,59.0 293.0,60.2 293.7,61.3 294.4,62.0 295.2,62.4 295.9,62.4 296.6,62.0 297.4,61.3 298.1,60.4 298.8,59.4 299.5,58.3 300.3,57.4 301.0,56.6 301.7,56.2 302.4,56.1 303.2,56.3 303.9,56.8 304.6,57.5 305.4,58.4 306.1,59.3 306.8,60.2 307.5,60.9 308.3,61.4 309.0,61.6 309.7,61.6 310.4,61.2 311.2,60.6 311.9,59.8 312.6,59.0 313.4,58.2 314.1,57.4 314.8,56.9 315.5,56.6 316.3,56.5 317.0,56.8 317.7,57.2 318.4,57.9 319.2,58.7 319.9,59.6 320.6,60.3 321.4,60.9 322.1,61.3 322.8,61.5 323.5,61.3 324.3,60.9 325.0,60.3 325.7,59.6 326.4,58.7 327.2,57.9 327.9,57.2 328.6,56.8 329.4,56.5 330.1,56.6 330.8,56.9 331.5,57.4 332.3,58.2 333.0,59.0 333.7,59.8 334.5,60.6 335.2,61.2 335.9,61.6 336.6,61.6 337.4,61.4 338.1,60.9 338.8,60.2 339.5,59.3 340.3,58.4 341.0,57.5 341.7,56.8 342.5,56.3 343.2,56.1 343.9,56.2 344.6,56.6 345.4,57.4 346.1,58.3 346.8,59.4 347.5,60.4 348.3,61.3 349.0,62.0 349.7,62.4 350.5,62.4 351.2,62.0 351.9,61.3 352.6,60.2 353.4,59.0 354.1,57.7 354.8,56.4 355.5,55.5 356.3,54.8 357.0,54.6 357.7,55.0 358.5,55.8 359.2,57.0 359.9,58.6 360.6,60.3 361.4,62.1 362.1,63.6 362.8,64.7 363.6,65.2 364.3,65.0 365.0,64.0 365.7,62.4 366.5,60.1 367.2,57.4 367.9,54.5 368.6,51.7 369.4,49.5 370.1,48.1 370.8,47.9 371.6,49.3 372.3,52.4 373.0,57.4 373.7,64.3 374.5,73.1 375.2,83.5 375.9,95.2 376.6,107.9 377.4,121.0 378.1,134.1 378.8,146.8 379.6,158.5 380.3,168.9 381.0,177.7 381.7,184.6 382.5,189.6 383.2,192.7 383.9,194.1 384.7,193.9 385.4,192.5 386.1,190.3 386.8,187.5 387.6,184.6 388.3,181.9 389.0,179.6 389.7,178.0 390.5,177.0 391.2,176.8 391.9,177.3 392.7,178.4 393.4,179.9 394.1,181.7 394.8,183.4 395.6,185.0 396.3,186.2 397.0,187.0 397.7,187.4 398.5,187.2 399.2,186.5 399.9,185.6 400.7,184.3 401.4,183.0 402.1,181.8 402.8,180.7 403.6,180.0 404.3,179.6 405.0,179.6 405.7,180.0 406.5,180.7 407.2,181.6 407.9,182.6 408.7,183.7 409.4,184.6 410.1,185.4 410.8,185.8 411.6,185.9 412.3,185.7 413.0,185.2 413.8,184.5 414.5,183.6 415.2,182.7 415.9,181.8 416.7,181.1 417.4,180.6 418.1,180.4 418.8,180.4 419.6,180.8 420.3,181.4 421.0,182.2 421.8,183.0 422.5,183.8 423.2,184.6 423.9,185.1 424.7,185.4 425.4,185.5 426.1,185.2 426.8,184.8 427.6,184.1 428.3,183.3 429.0,182.4 429.8,181.7 430.5,181.1 431.2,180.7 431.9,180.5 432.7,180.7 433.4,181.1 434.1,181.7 434.8,182.4 435.6,183.3 436.3,184.1 437.0,184.8 437.8,185.2 438.5,185.5 439.2,185.4 439.9,185.1 440.7,184.6 441.4,183.8 442.1,183.0 442.9,182.2 443.6,181.4 444.3,180.8 445.0,180.4 445.8,180.4 446.5,180.6 447.2,181.1 447.9,181.8 448.7,182.7 449.4,183.6 450.1,184.5 450.9,185.2 451.6,185.7 452.3,185.9 453.0,185.8 453.8,185.4 454.5,184.6 455.2,183.7 455.9,182.6 456.7,181.6 457.4,180.7 458.1,180.0 458.9,179.6 459.6,179.6 460.3,180.0 461.0,180.7 461.8,181.8 462.5,183.0 463.2,184.3 463.9,185.6 464.7,186.5 465.4,187.2 466.1,187.4 466.9,187.0 467.6,186.2 468.3,185.0 469.0,183.4 469.8,181.7 470.5,179.9 471.2,178.4 471.9,177.3 472.7,176.8 473.4,177.0 474.1,178.0 474.9,179.6 475.6,181.9 476.3,184.6 477.0,187.5 477.8,190.3 478.5,192.5 479.2,193.9 480.0,194.1 480.7,192.7 481.4,189.6 482.1,184.6 482.9,177.7 483.6,168.9 484.3,158.5 485.0,146.8 485.8,134.1 486.5,121.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="570.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">fundamental only</text>
+<text x="570.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">+ 3rd harmonic</text>
+<text x="570.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">up to the 15th</text>
+<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">square wave = (4A / π)[sin ωt + (1/3) sin 3ωt + (1/5) sin 5ωt + …]: odd harmonics only, falling as 1/n</text>
+<text x="330.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the overshoot near each jump stays about 9% however many terms you add (Gibbs effect)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-symmetry'), 1, 'Symmetry: which terms appear', '## Symmetry saves work
 
 Before integrating, look at the shape of the wave. Symmetry tells you, without any calculation, which coefficients are zero.
@@ -1948,7 +2110,7 @@ odd harmonics only, amplitude $4/n\pi$
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Even → no sines. Odd → no DC, no cosines.
@@ -1959,6 +2121,8 @@ $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time orig
 ```watchout
 - "Even function" (symmetry) is not the same as "even harmonics".
 ```
+
+**Typical GATE-style question:** A periodic signal with half-wave symmetry, x(t ± T/2) = −x(t), contains (A) only odd harmonics (B) only even harmonics (C) only cosine terms (D) a dc term. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform'), 1, 'The Fourier transform and standard pairs', '## From series to transform
 
@@ -2003,6 +2167,8 @@ $\dfrac{2j\sin\omega}{j\omega}$
 $X(\omega) = \dfrac{2\sin\omega}{\omega}$. At $\omega = 0$ it equals 2 = area of the pulse.
 ```
 
+![A rectangular pulse and its sinc-shaped spectrum](fig:ss4-sinc)
+
 ## Time width × bandwidth
 
 ```remember
@@ -2033,7 +2199,7 @@ If $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi x(-\omega)$
 
 So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $2\pi x(-t)$: the original signal **time-reversed**. It equals $2\pi x(t)$ only for an **even** signal.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $X(\omega) = \int x(t)e^{-j\omega t}dt$; inverse has $\frac{1}{2\pi}$ and $e^{+j\omega t}$.
@@ -2045,7 +2211,41 @@ So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $
 ```watchout
 - The $2\pi$ sits in the inverse transform (in this ω convention).
 ```
+
+**Typical GATE-style question:** The Fourier transform of a rectangular pulse of height 1 and width τ is (A) τ sinc(fτ) (B) sinc(f) (C) 1/(jω) (D) δ(f). Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-sinc', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="123.2" y1="150.4" x2="220.5" y2="150.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="222.5,150.4 216.5,147.4 216.5,153.4" fill="currentColor"/>
+<line x1="123.2" y1="178.0" x2="123.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="123.2,36.0 120.2,42.0 126.2,42.0" fill="currentColor"/>
+<text x="228.5" y="150.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="88.6" y1="147.4" x2="88.6" y2="153.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="88.6" y="163.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−τ/2</text>
+<line x1="157.9" y1="147.4" x2="157.9" y2="153.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="157.9" y="163.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ/2</text>
+<line x1="120.2" y1="71.6" x2="126.2" y2="71.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="117.2" y="71.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<polyline points="40.0,150.4 88.6,150.4 88.6,71.6 157.9,71.6 157.9,150.4 206.5,150.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="463.2" y1="150.4" x2="630.5" y2="150.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.5,150.4 626.5,147.4 626.5,153.4" fill="currentColor"/>
+<line x1="463.2" y1="178.0" x2="463.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="463.2,36.0 460.2,42.0 466.2,42.0" fill="currentColor"/>
+<text x="638.5" y="150.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<line x1="501.6" y1="147.4" x2="501.6" y2="153.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="501.6" y="163.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/τ</text>
+<line x1="539.9" y1="147.4" x2="539.9" y2="153.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="539.9" y="163.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2/τ</text>
+<line x1="424.9" y1="147.4" x2="424.9" y2="153.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="424.9" y="163.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1/τ</text>
+<line x1="460.2" y1="71.6" x2="466.2" y2="71.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="457.2" y="71.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Aτ</text>
+<polyline points="310.0,150.4 310.8,150.8 311.5,151.2 312.3,151.6 313.1,152.0 313.8,152.4 314.6,152.8 315.4,153.1 316.1,153.5 316.9,153.9 317.7,154.3 318.4,154.6 319.2,154.9 320.0,155.3 320.7,155.6 321.5,155.9 322.3,156.1 323.0,156.4 323.8,156.6 324.6,156.8 325.3,157.0 326.1,157.2 326.9,157.3 327.6,157.4 328.4,157.5 329.2,157.5 329.9,157.6 330.7,157.6 331.5,157.5 332.2,157.5 333.0,157.4 333.8,157.3 334.5,157.1 335.3,157.0 336.1,156.7 336.8,156.5 337.6,156.3 338.4,156.0 339.1,155.7 339.9,155.3 340.6,155.0 341.4,154.6 342.2,154.2 342.9,153.8 343.7,153.3 344.5,152.9 345.2,152.4 346.0,151.9 346.8,151.4 347.5,150.9 348.3,150.4 349.1,149.8 349.8,149.3 350.6,148.8 351.4,148.2 352.1,147.7 352.9,147.2 353.7,146.6 354.4,146.1 355.2,145.6 356.0,145.1 356.7,144.6 357.5,144.2 358.3,143.7 359.0,143.3 359.8,142.9 360.6,142.5 361.3,142.1 362.1,141.8 362.9,141.5 363.6,141.2 364.4,141.0 365.2,140.8 365.9,140.6 366.7,140.4 367.5,140.3 368.2,140.3 369.0,140.3 369.8,140.3 370.5,140.3 371.3,140.4 372.1,140.6 372.8,140.8 373.6,141.0 374.4,141.3 375.1,141.6 375.9,141.9 376.7,142.3 377.4,142.7 378.2,143.2 379.0,143.7 379.7,144.2 380.5,144.8 381.3,145.4 382.0,146.0 382.8,146.7 383.6,147.4 384.3,148.1 385.1,148.8 385.9,149.6 386.6,150.4 387.4,151.2 388.2,152.0 388.9,152.8 389.7,153.6 390.5,154.5 391.2,155.3 392.0,156.1 392.8,156.9 393.5,157.8 394.3,158.6 395.1,159.4 395.8,160.1 396.6,160.9 397.4,161.6 398.1,162.3 398.9,163.0 399.7,163.6 400.4,164.2 401.2,164.8 401.9,165.3 402.7,165.7 403.5,166.2 404.2,166.5 405.0,166.8 405.8,167.1 406.5,167.3 407.3,167.4 408.1,167.5 408.8,167.5 409.6,167.4 410.4,167.3 411.1,167.1 411.9,166.8 412.7,166.4 413.4,166.0 414.2,165.5 415.0,164.9 415.7,164.2 416.5,163.5 417.3,162.7 418.0,161.8 418.8,160.8 419.6,159.7 420.3,158.6 421.1,157.4 421.9,156.1 422.6,154.8 423.4,153.4 424.2,151.9 424.9,150.4 425.7,148.8 426.5,147.1 427.2,145.4 428.0,143.6 428.8,141.8 429.5,139.9 430.3,138.0 431.1,136.0 431.8,134.0 432.6,132.0 433.4,129.9 434.1,127.8 434.9,125.7 435.7,123.5 436.4,121.4 437.2,119.3 438.0,117.1 438.7,114.9 439.5,112.8 440.3,110.6 441.0,108.5 441.8,106.4 442.6,104.3 443.3,102.3 444.1,100.2 444.9,98.3 445.6,96.3 446.4,94.4 447.2,92.6 447.9,90.8 448.7,89.0 449.5,87.4 450.2,85.8 451.0,84.2 451.8,82.8 452.5,81.4 453.3,80.1 454.1,78.9 454.8,77.7 455.6,76.7 456.4,75.8 457.1,74.9 457.9,74.1 458.7,73.5 459.4,72.9 460.2,72.5 461.0,72.1 461.7,71.8 462.5,71.7 463.2,71.6 464.0,71.7 464.8,71.8 465.5,72.1 466.3,72.5 467.1,72.9 467.8,73.5 468.6,74.1 469.4,74.9 470.1,75.8 470.9,76.7 471.7,77.7 472.4,78.9 473.2,80.1 474.0,81.4 474.7,82.8 475.5,84.2 476.3,85.8 477.0,87.4 477.8,89.0 478.6,90.8 479.3,92.6 480.1,94.4 480.9,96.3 481.6,98.3 482.4,100.2 483.2,102.3 483.9,104.3 484.7,106.4 485.5,108.5 486.2,110.6 487.0,112.8 487.8,114.9 488.5,117.1 489.3,119.3 490.1,121.4 490.8,123.5 491.6,125.7 492.4,127.8 493.1,129.9 493.9,132.0 494.7,134.0 495.4,136.0 496.2,138.0 497.0,139.9 497.7,141.8 498.5,143.6 499.3,145.4 500.0,147.1 500.8,148.8 501.6,150.4 502.3,151.9 503.1,153.4 503.9,154.8 504.6,156.1 505.4,157.4 506.2,158.6 506.9,159.7 507.7,160.8 508.5,161.8 509.2,162.7 510.0,163.5 510.8,164.2 511.5,164.9 512.3,165.5 513.1,166.0 513.8,166.4 514.6,166.8 515.4,167.1 516.1,167.3 516.9,167.4 517.7,167.5 518.4,167.5 519.2,167.4 520.0,167.3 520.7,167.1 521.5,166.8 522.3,166.5 523.0,166.2 523.8,165.7 524.5,165.3 525.3,164.8 526.1,164.2 526.8,163.6 527.6,163.0 528.4,162.3 529.1,161.6 529.9,160.9 530.7,160.1 531.4,159.4 532.2,158.6 533.0,157.8 533.7,156.9 534.5,156.1 535.3,155.3 536.0,154.5 536.8,153.6 537.6,152.8 538.3,152.0 539.1,151.2 539.9,150.4 540.6,149.6 541.4,148.8 542.2,148.1 542.9,147.4 543.7,146.7 544.5,146.0 545.2,145.4 546.0,144.8 546.8,144.2 547.5,143.7 548.3,143.2 549.1,142.7 549.8,142.3 550.6,141.9 551.4,141.6 552.1,141.3 552.9,141.0 553.7,140.8 554.4,140.6 555.2,140.4 556.0,140.3 556.7,140.3 557.5,140.3 558.3,140.3 559.0,140.3 559.8,140.4 560.6,140.6 561.3,140.8 562.1,141.0 562.9,141.2 563.6,141.5 564.4,141.8 565.2,142.1 565.9,142.5 566.7,142.9 567.5,143.3 568.2,143.7 569.0,144.2 569.8,144.6 570.5,145.1 571.3,145.6 572.1,146.1 572.8,146.6 573.6,147.2 574.4,147.7 575.1,148.2 575.9,148.8 576.7,149.3 577.4,149.8 578.2,150.4 579.0,150.9 579.7,151.4 580.5,151.9 581.3,152.4 582.0,152.9 582.8,153.3 583.6,153.8 584.3,154.2 585.1,154.6 585.9,155.0 586.6,155.3 587.4,155.7 588.1,156.0 588.9,156.3 589.7,156.5 590.4,156.7 591.2,157.0 592.0,157.1 592.7,157.3 593.5,157.4 594.3,157.5 595.0,157.5 595.8,157.6 596.6,157.6 597.3,157.5 598.1,157.5 598.9,157.4 599.6,157.3 600.4,157.2 601.2,157.0 601.9,156.8 602.7,156.6 603.5,156.4 604.2,156.1 605.0,155.9 605.8,155.6 606.5,155.3 607.3,154.9 608.1,154.6 608.8,154.3 609.6,153.9 610.4,153.5 611.1,153.1 611.9,152.8 612.7,152.4 613.4,152.0 614.2,151.6 615.0,151.2 615.7,150.8 616.5,150.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="120.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">rectangular pulse, width τ</text>
+<text x="460.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">its spectrum: Aτ sinc(fτ)</text>
+<text x="330.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">first zeros at f = ±1/τ: a narrower pulse has a wider spectrum (time width × bandwidth = constant)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties'), 1, 'Properties of the Fourier transform', '## Properties of the Fourier transform
 
 As with Laplace, we use properties instead of integrating every time.
@@ -2123,7 +2323,7 @@ band now from 0 to $5 + 1$ kHz
 
 $t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,x(t)\,dt$: for an **even** $x(t)$, $\int t\,x(t)\,dt = 0$, hence the slope of $X(\omega)$ at $\omega = 0$ is **zero**.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Delay → phase factor $e^{-j\omega t_0}$; magnitude unchanged.
@@ -2136,6 +2336,8 @@ $t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,
 ```watchout
 - Don''t forget $\frac{1}{|a|}$ in scaling.
 ```
+
+**Typical GATE-style question:** If x(t) has Fourier transform X(f), then x(t − t₀) has transform (A) X(f − t₀) (B) X(f)e^{−j2πft₀} (C) X(f)e^{j2πft₀} (D) X(f)/t₀. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters'), 1, 'Frequency response, filters, distortionless transmission', '## Frequency response
 
@@ -2196,7 +2398,7 @@ $$H(\omega) = Ke^{-j\omega t_d} \quad\Rightarrow\quad |H(\omega)| = K\ \text{(co
 
 The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse response $\dfrac{\sin Wt}{\pi t}$, which starts before $t = 0$: it is **non-causal**. Real filters (Butterworth, Chebyshev) only approximate it.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $H(\omega) = H(s)|_{s=j\omega}$; output amplitude × $|H|$, phase + $\angle H$.
@@ -2208,6 +2410,8 @@ The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse 
 ```watchout
 - A band-pass has gain zero at **both** ends; a notch has gain at both ends and zero in the middle.
 ```
+
+**Typical GATE-style question:** For distortionless transmission, a system''s phase response must be (A) zero (B) constant (C) a linear function of frequency (D) proportional to the square of frequency. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition'), 1, 'Laplace transform: definition and standard pairs', '## Why another transform?
 
@@ -2285,7 +2489,7 @@ From these two, and Euler''s formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^
 - A **delayed step** $u(t-1)$ is $\dfrac{e^{-s}}{s}$; $e^{-s}$ alone would be a delayed impulse $\delta(t-1)$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $F(s) = \int_0^\infty f(t)e^{-st}dt$; $s = \sigma + j\omega$.
@@ -2298,6 +2502,8 @@ From these two, and Euler''s formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^
 - $e^{+at}$ has its pole at $s = +a$ (right half plane): a **growing** signal.
 - $\sin$ has $\omega$ in the numerator; $\cos$ has $s$.
 ```
+
+**Typical GATE-style question:** The Laplace transform of e^{−at}u(t) is (A) 1/(s − a) (B) 1/(s + a) (C) a/(s + a) (D) s/(s + a). Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties'), 1, 'Properties of the Laplace transform', '## Why properties matter
 
@@ -2391,7 +2597,7 @@ $$Y(s) = X(s)\,H(s)$$
 
 This one line is why the Laplace transform is the main tool of system analysis (topic 5).
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Delay $T$ → $e^{-sT}$. Multiply by $e^{-at}$ → $F(s+a)$.
@@ -2404,6 +2610,8 @@ This one line is why the Laplace transform is the main tool of system analysis (
 - Time shift needs the **whole** function shifted: $f(t-T)u(t-T)$, not $f(t)u(t-T)$.
 - Frequency shift sign: $e^{-at}$ → $s + a$; $e^{+at}$ → $s - a$.
 ```
+
+**Typical GATE-style question:** The Laplace transform of t·e^{−2t}u(t) is (A) 1/(s + 2) (B) 1/(s + 2)² (C) 2/(s + 2)² (D) s/(s + 2)². Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse'), 1, 'Inverse Laplace transform by partial fractions', '## Coming back to time
 
@@ -2496,7 +2704,7 @@ $e^{-(t-2)}u(t-2)$
 $f(t) = e^{-(t-2)}u(t-2)$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Partial fractions, then the table.
@@ -2511,6 +2719,8 @@ $f(t) = e^{-(t-2)}u(t-2)$.
 - $\dfrac{1}{(s+a)^2}$ is $te^{-at}$, not $e^{-2at}$.
 - Do the cover-up only for **simple** poles.
 ```
+
+**Typical GATE-style question:** The inverse Laplace transform of 1/(s(s + 1)) is (A) e^{−t} (B) 1 − e^{−t} (C) 1 + e^{−t} (D) te^{−t}. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace'), 1, 'Initial and final value theorems', '## Getting the start and the end without inverting
 
@@ -2611,7 +2821,7 @@ $y = e^t - 1$
 Unbounded. (The formula would wrongly give −1.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $f(0^+) = \lim_{s\to\infty}sF(s)$: always valid; degree gap ≥ 2 → 0; gap 1 → ratio of leading coefficients.
@@ -2623,6 +2833,8 @@ Unbounded. (The formula would wrongly give −1.)
 - Check stability before the final value theorem, never after.
 - The initial value is a limit at $s \to \infty$, not the value at $s = 0$.
 ```
+
+**Typical GATE-style question:** The final value of f(t) whose transform is F(s) = 10/(s(s + 5)) is (A) 10 (B) 0 (C) 2 (D) 5. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response'), 1, 'System response: transfer, impulse and step', '## The transfer function
 
@@ -2756,7 +2968,7 @@ $\dfrac{\pi}{2}$
 90°.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $H = Y/X = \mathcal L\{h\}$ (zero initial conditions).
@@ -2770,8 +2982,12 @@ $\dfrac{\pi}{2}$
 - Do not confuse $H(s)$ with $Y_{step}(s)$; they differ by a factor $s$.
 - Initial conditions must be zero for $H = Y/X$.
 ```
+
+**Typical GATE-style question:** A system has H(s) = 1/(s + 2). Its dc gain is (A) 1 (B) 0.5 (C) 2 (D) 0. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-sampling'), 1, 'Sampling theorem and aliasing', '## Sampling
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-sampling'), 1, 'Sampling theorem and aliasing', 'To put a signal into a computer we only record its value at regular instants, like frames of a film. The big question is how often is often enough. Sample too slowly and a fast signal pretends to be a slow one, the way car wheels in a film seem to turn backwards. That fake is called aliasing, and the sampling theorem tells you exactly how fast you must sample to avoid it.
+
+## Sampling
 
 ```definition
 **Sampling:** taking the values of a continuous signal $x(t)$ at equal intervals $T_s$: $x[n] = x(nT_s)$. **Sampling frequency** $f_s = 1/T_s$.
@@ -2830,6 +3046,8 @@ Nyquist rate.
 - **Time compression** by $a$ multiplies the bandwidth by $a$.
 ```
 
+![Sampling copies the spectrum at every multiple of fs](fig:ss6-alias)
+
 ## Aliasing
 
 ```definition
@@ -2854,8 +3072,58 @@ Prevent aliasing with an **anti-aliasing (low-pass) filter** before the sampler,
 
 - **Natural sampling:** pulses of finite width follow the signal shape.
 - **Flat-top sampling (sample-and-hold):** each pulse holds the sampled value; causes **aperture effect** (high-frequency droop as a $\text{sinc}$), corrected by an equalizer.
+
+## How the exam asks it
+
+```remember
+- Nyquist rate = $2f_m$ (highest frequency); Nyquist interval = $1/(2f_m)$.
+- For $x(t)$ squared or multiplied, the highest frequency adds up: $x^2(t)$ has $2f_m$.
+- A sampled sinusoid of frequency $f$ looks like $|f - kf_s|$ (alias).
+- Anti-aliasing filter: low-pass before the sampler.
+```
+
+**Typical GATE-style question:** The Nyquist rate for x(t) = 5 cos(400πt) + 3 sin(1000πt) is (A) 400 Hz (B) 500 Hz (C) 1000 Hz (D) 1400 Hz. Answer: (C), because the highest frequency is 500 Hz.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-dtft'), 1, 'Discrete-time Fourier transform', '## Discrete-time Fourier transform
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-sampling') AND cs.slug = 'main'), 'ss6-alias', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="163.2" y1="154.0" x2="300.5" y2="154.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.5,154.0 296.5,151.0 296.5,157.0" fill="currentColor"/>
+<line x1="163.2" y1="158.0" x2="163.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="163.2,36.0 160.2,42.0 166.2,42.0" fill="currentColor"/>
+<text x="308.5" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<line x1="163.2" y1="151.0" x2="163.2" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="163.2" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="245.4" y1="151.0" x2="245.4" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="245.4" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fs</text>
+<line x1="81.1" y1="151.0" x2="81.1" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="81.1" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−fs</text>
+<polyline points="53.7,154.0 81.1,72.5 108.5,154.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="135.9,154.0 163.2,72.5 190.6,154.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="218.0,154.0 245.4,72.5 272.8,154.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="503.2" y1="154.0" x2="640.5" y2="154.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,154.0 636.5,151.0 636.5,157.0" fill="currentColor"/>
+<line x1="503.2" y1="158.0" x2="503.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="503.2,36.0 500.2,42.0 506.2,42.0" fill="currentColor"/>
+<text x="648.5" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<line x1="503.2" y1="151.0" x2="503.2" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="503.2" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="547.1" y1="151.0" x2="547.1" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="547.1" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fs</text>
+<line x1="459.4" y1="151.0" x2="459.4" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="459.4" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−fs</text>
+<polyline points="388.2,154.0 415.6,72.5 443.0,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="432.0,154.0 459.4,72.5 486.8,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="475.9,154.0 503.2,72.5 530.6,154.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="519.7,154.0 547.1,72.5 574.5,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="563.5,154.0 590.9,72.5 618.3,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="160.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs &gt; 2fm: copies stay apart</text>
+<text x="500.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fs &lt; 2fm: copies overlap (aliasing)</text>
+<text x="330.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sampling repeats the spectrum at every multiple of fs; a low-pass filter</text>
+<text x="330.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gets the original back only if the copies don''t overlap. Nyquist rate = 2 fm</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-dtft'), 1, 'Discrete-time Fourier transform', 'Once a signal is a list of samples, its spectrum is found with the discrete-time Fourier transform. The one big difference from the continuous case: the spectrum of a sampled signal always repeats every 2π, so you only ever need to look at one stretch, from −π to π.
+
+## Discrete-time Fourier transform
 
 ```formula
 $$X(e^{j\omega}) = \sum_{n=-\infty}^{\infty}x[n]e^{-j\omega n}, \qquad x[n] = \frac{1}{2\pi}\int_{-\pi}^{\pi}X(e^{j\omega})e^{j\omega n}d\omega$$
@@ -2902,8 +3170,21 @@ $2|\cos(\omega/2)|$: 2 at $\omega = 0$, 0 at $\omega = \pi$
 ## DFT in brief
 
 The **DFT** takes $N$ samples of one period of the DTFT: $X[k] = \sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}$. The **FFT** computes it in $\frac N2\log_2N$ complex multiplications instead of $N^2$.
+
+## How the exam asks it
+
+```remember
+- DTFT $X(e^{j\omega})$ is periodic with period $2\pi$.
+- $a^n u[n] \leftrightarrow \dfrac{1}{1 - ae^{-j\omega}}$ for $|a| < 1$.
+- An N-point DFT samples the DTFT at N equally spaced frequencies; frequency spacing $f_s/N$.
+- Direct DFT needs about $N^2$ multiplications; FFT about $(N/2)\log_2 N$.
+```
+
+**Typical GATE-style question:** The DTFT of any discrete-time sequence is periodic with period (A) π (B) 2π (C) N (D) 1. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform'), 1, 'Z-transform, pairs and inverse', '## Definition
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform'), 1, 'Z-transform, pairs and inverse', 'The z-transform does for sampled signals what Laplace does for continuous ones: it turns difference equations into algebra and convolution into multiplication. Think of z⁻¹ as "one sample of delay" and most of the subject falls into place.
+
+## Definition
 
 ```formula
 $$X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n}$$
@@ -2972,8 +3253,21 @@ $x[n] = 2[1 - (0.5)^n]u[n]$
 $y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{b_0}{1 + a_1z^{-1}} = \dfrac{b_0z}{z + a_1}$
 Pole at $z = -a_1$: stable if $|a_1| < 1$.
 ```
+
+## How the exam asks it
+
+```remember
+- $a^n u[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$.
+- Delay by k samples: multiply by $z^{-k}$.
+- $\delta[n] \leftrightarrow 1$; $u[n] \leftrightarrow z/(z - 1)$.
+- Final value: $\lim_{z \to 1}(z - 1)X(z)$.
+```
+
+**Typical GATE-style question:** The z-transform of x[n] = (0.5)^n u[n] is (A) z/(z − 0.5), |z| > 0.5 (B) z/(z − 0.5), |z| < 0.5 (C) 1/(z − 0.5) (D) z/(z + 0.5). Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc'), 1, 'Region of convergence and stability', '## Region of convergence (ROC)
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc'), 1, 'Region of convergence and stability', 'The same formula X(z) can belong to two different signals, one running forward in time and one backward. The region of convergence (ROC) is the tie-breaker, and it also tells you at a glance whether the system is causal and whether it is stable.
+
+## Region of convergence (ROC)
 
 ```definition
 **ROC:** the set of $z$ for which the sum $\sum x[n]z^{-n}$ converges. The same $X(z)$ can belong to different signals; the ROC tells which one.
@@ -3003,6 +3297,8 @@ $0.9 < |z| < 1.11$
 :::answer
 **$0.9 < |z| < 1/0.9$** — a ring containing the unit circle, so the DTFT exists.
 ```
+
+![Region of convergence for a right-sided and a left-sided sequence](fig:ss7-roc)
 
 ## Causality and stability from the ROC
 
@@ -3049,7 +3345,42 @@ $$z = e^{sT}$$
 - $j\omega$ axis → the unit circle.
 - Right half → outside.
 ```
+
+## How the exam asks it
+
+```remember
+- ROC never contains a pole.
+- Right-sided (causal): ROC outside the outermost pole. Left-sided: inside the innermost pole.
+- Stable: ROC includes the unit circle $|z| = 1$.
+- Causal and stable: all poles inside the unit circle.
+- s to z: $z = e^{sT}$; left half of the s-plane maps inside the unit circle.
+```
+
+**Typical GATE-style question:** A causal LTI system has poles at z = 0.5 and z = 2. The system is (A) stable (B) unstable (C) marginally stable (D) non-causal. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-roc', '<svg xmlns="http://www.w3.org/2000/svg" width="630" viewBox="0 0 630 315">
+<path d="M50 40 h220 v220 h-220 Z M120 150 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.12"/>
+<circle cx="160.0" cy="150.0" r="70.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="150.0" x2="270.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="160.0" y1="40.0" x2="160.0" y2="260.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="160.0" cy="150.0" r="40.0" stroke="#1f9d55" fill="none" stroke-width="1.6"/>
+<line x1="194.0" y1="144.0" x2="206.0" y2="156.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="194.0" y1="156.0" x2="206.0" y2="144.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="160.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">right-sided (causal): ROC |z| &gt; |a|</text>
+<text x="214.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<circle cx="470" cy="150" r="40" fill="#8e4ec6" opacity="0.12" stroke="none"/>
+<circle cx="470.0" cy="150.0" r="70.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="360.0" y1="150.0" x2="580.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="470.0" y1="40.0" x2="470.0" y2="260.0" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="470.0" cy="150.0" r="40.0" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<line x1="504.0" y1="144.0" x2="516.0" y2="156.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<line x1="504.0" y1="156.0" x2="516.0" y2="144.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<text x="470.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">left-sided: ROC |z| &lt; |a|</text>
+<text x="524.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<text x="315.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole at z = a (here |a| &lt; 1). Stable means the ROC contains the unit circle (dashed).</text>
+<text x="315.0" y="303.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">causal and stable: every pole inside the unit circle</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg1-kinds-of-signals';

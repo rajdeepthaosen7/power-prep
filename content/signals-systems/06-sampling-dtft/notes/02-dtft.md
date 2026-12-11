@@ -1,3 +1,5 @@
+Once a signal is a list of samples, its spectrum is found with the discrete-time Fourier transform. The one big difference from the continuous case: the spectrum of a sampled signal always repeats every 2π, so you only ever need to look at one stretch, from −π to π.
+
 ## Discrete-time Fourier transform
 
 ```formula
@@ -45,3 +47,14 @@ $2|\cos(\omega/2)|$: 2 at $\omega = 0$, 0 at $\omega = \pi$
 ## DFT in brief
 
 The **DFT** takes $N$ samples of one period of the DTFT: $X[k] = \sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}$. The **FFT** computes it in $\frac N2\log_2N$ complex multiplications instead of $N^2$.
+
+## How the exam asks it
+
+```remember
+- DTFT $X(e^{j\omega})$ is periodic with period $2\pi$.
+- $a^n u[n] \leftrightarrow \dfrac{1}{1 - ae^{-j\omega}}$ for $|a| < 1$.
+- An N-point DFT samples the DTFT at N equally spaced frequencies; frequency spacing $f_s/N$.
+- Direct DFT needs about $N^2$ multiplications; FFT about $(N/2)\log_2 N$.
+```
+
+**Typical GATE-style question:** The DTFT of any discrete-time sequence is periodic with period (A) π (B) 2π (C) N (D) 1. Answer: (B)

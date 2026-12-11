@@ -133,10 +133,12 @@ $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $E = \int x^2\,dt$ (or $\sum x^2[n]$); $P$ = long-time average of $x^2$.
 - Energy signal: $0 < E < \infty$, $P = 0$. Power signal: $0 < P < \infty$, $E = \infty$. Some are neither ($e^{t}u(t)$, $r(t)$, $n\,u[n]$).
 - Periodic signals are power signals: $P = \frac{1}{T_0}\int_{T_0}x^2$; $A\cos(\cdot)$ gives $A^2/2$.
 - $e^{-at}u(t)$: $E = 1/2a$. Pulse: $A^2T$. Ramp to $A$ over $T$: $A^2T/3$.
 - Energy of $A\,x(at + b)$ is $A^2E/|a|$.
+
+**Typical GATE-style question:** If x(t) has energy E, the energy of x(2t) is (A) 2E (B) E (C) E/2 (D) 4E. Answer: (C)

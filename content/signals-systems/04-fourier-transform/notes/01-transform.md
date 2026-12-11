@@ -41,6 +41,8 @@ $\dfrac{2j\sin\omega}{j\omega}$
 $X(\omega) = \dfrac{2\sin\omega}{\omega}$. At $\omega = 0$ it equals 2 = area of the pulse.
 ```
 
+![A rectangular pulse and its sinc-shaped spectrum](fig:ss4-sinc)
+
 ## Time width × bandwidth
 
 ```remember
@@ -71,7 +73,7 @@ If $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi x(-\omega)$
 
 So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $2\pi x(-t)$: the original signal **time-reversed**. It equals $2\pi x(t)$ only for an **even** signal.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $X(\omega) = \int x(t)e^{-j\omega t}dt$; inverse has $\frac{1}{2\pi}$ and $e^{+j\omega t}$.
@@ -83,3 +85,5 @@ So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $
 ```watchout
 - The $2\pi$ sits in the inverse transform (in this ω convention).
 ```
+
+**Typical GATE-style question:** The Fourier transform of a rectangular pulse of height 1 and width τ is (A) τ sinc(fτ) (B) sinc(f) (C) 1/(jω) (D) δ(f). Answer: (A)
