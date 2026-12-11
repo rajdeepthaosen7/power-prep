@@ -4641,262 +4641,591 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="328.7" y="56.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">efficiency η</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections'), 1, 'Three-phase connections and vector groups', '## Three-phase transformation
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections'), 1, 'Three-phase connections and vector groups', '## Three phases, two ways to transform them
 
-Three-phase power can be transformed in two ways:
-- a **bank of three single-phase transformers**, or
-- one **three-phase transformer** (three limbs on one core).
+Power is generated, sent and used in **three phases**. To step it up or down we have two choices:
 
-A 3-phase unit is cheaper, lighter and smaller (about 15 % less iron), but if one phase fails the whole unit must be replaced. A bank allows one spare unit.
+1. a **bank of three single-phase transformers**, one per phase; or
+2. one **three-phase transformer**: a single core with three limbs, one phase wound on each limb.
+
+```remember
+- A **three-phase unit** is cheaper, lighter and smaller (about 15 % less iron) and has a little less loss. But if one phase fails, the **whole unit** must be taken out.
+- A **bank of three single-phase units** costs more, but one spare single-phase unit can replace any failed phase. It is used where transport is difficult or reliability matters most.
+- In a three-limb core-type three-phase transformer, the three fluxes add to zero at every instant (like balanced currents), so **no return limb** is needed.
+```
+
+## Star and delta: the two ways to join three windings
+
+Each side (HV and LV) can be connected in **star (Y)** or **delta (Δ)**. You met these in Circuits ("Three-phase circuits"). Here is the key point for transformers: **each winding sees only its phase values**. The turns ratio relates **phase** voltages; the line voltages then follow from how the windings are joined.
+
+![Star and delta connections](fig:em4-star-delta)
+
+```formula
+- **Star:** $V_L = \sqrt3\,V_{ph}$, $I_L = I_{ph}$
+- **Delta:** $V_L = V_{ph}$, $I_L = \sqrt3\,I_{ph}$
+- Turns ratio $a = N_1/N_2 = V_{ph1}/V_{ph2}$
+```
+
+Why choose one or the other?
+
+- **Star** puts only $V_L/\sqrt3$ across each winding, so fewer turns and **less insulation**. Good for **high voltage**. It also gives a **neutral** point, which can be earthed and can supply single-phase loads (four-wire supply).
+- **Delta** carries only $I_L/\sqrt3$ in each winding, so **thinner** conductors. Good for **large currents** (low voltage). It also provides a closed loop in which **third-harmonic** currents can circulate (see below).
 
 ## The four basic connections
 
-Each side (primary and secondary) can be connected in **star (Y)** or **delta (Δ)**.
-
 ```formula
-Line and phase relations:
-- **Star:** $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$
-- **Delta:** $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$
-Each winding sees its **phase** values; the turns ratio $a = N_1/N_2$ relates phase voltages.
-```
-
-| Connection | Line voltage ratio $V_{L1}/V_{L2}$ | Phase shift | Typical use |
+| Connection (HV–LV) | Line voltage ratio $V_{L1}/V_{L2}$ | Phase shift | Typical use |
 |---|---|---|---|
-| Y–Y | $a$ | 0° | rarely; problems with unbalance and 3rd harmonics |
-| Δ–Δ | $a$ | 0° | LV, large currents; allows open-delta |
-| Y–Δ | $\sqrt3a$ | ±30° | **step-down** at the receiving end of a line |
-| Δ–Y | $a/\sqrt3$ | ±30° | **step-up** at generating stations; **distribution** (gives a neutral for 4-wire supply) |
-
-```example Line voltage of a Δ–Y transformer
-:::given
-Three single-phase transformers, each 11 kV / 400 V, connected Δ–Y. Primary line voltage 11 kV.
-:::find
-Secondary line voltage.
-:::step Primary is delta: phase voltage = line voltage
-$11$ kV
-:::step Secondary phase voltage from the turns ratio
-$400$ V
-:::step Secondary is star: $V_L = \sqrt3V_{ph}$
-$\sqrt3\times400 = 693$ V
-:::answer
-**693 V** line to line.
+| Y–Y | $a$ | 0° | rare; trouble with 3rd harmonics and unbalance |
+| Δ–Δ | $a$ | 0° | LV, high current; can run as **open delta** if one unit fails |
+| Y–Δ | $\sqrt3\,a$ | 30° | **step-down** at the receiving end of a line |
+| Δ–Y | $a/\sqrt3$ | 30° | **step-up** at power stations; **distribution** (gives a neutral for 4-wire supply) |
 ```
 
-## Why the 30° shift?
+```example Worked example 1: line voltage of a Δ–Y bank
+Three single-phase transformers, each $\given{11\ \text{kV}/400\ \text{V}}$, are connected **Δ–Y**. The primary line voltage is $\given{11\ \text{kV}}$. Find the secondary line voltage.
+:::given each unit 11 kV / 400 V; HV in delta, LV in star; $V_{L1} = 11$ kV
+:::find $V_{L2}$
+:::step HV side is delta, so each winding gets the full line voltage.
+$V_{ph1} = 11$ kV
+:::step Each unit steps 11 kV down to 400 V.
+$V_{ph2} = 400$ V
+:::step LV side is star. $\fx{V_L = \sqrt3\,V_{ph}}$
+$1.732 \times 400 = 693$ V
+:::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
+```
+
+## Why some connections shift the phase by 30°
+
+Look at panel (a) of the next figure. In a star, the **line** voltage $V_{AB} = V_A - V_B$ is **30° away** from the **phase** voltage $V_A$.
+
+![The 30° shift and the clock notation](fig:em4-clock)
+
+Now think of a Y–Δ transformer.
+
+- On the **star** side, the line voltage is the difference of two phase voltages, so it is 30° away from a winding''s voltage.
+- On the **delta** side, the line voltage **is** a winding''s (phase) voltage.
+- The voltages of two windings on the same limb are in phase (or opposite).
+
+So the two **line** voltages end up **30° apart**. In Y–Y and Δ–Δ both sides are built the same way, so there is no shift (0°, or 180° if one side''s connections are reversed).
 
 ```remember
-- In **Y–Y** and **Δ–Δ**, the secondary line voltage is built the same way as the primary line voltage, so they are in phase (0°) (or 180° if a winding is reversed).
-- In **Y–Δ** (or Δ–Y), one side''s **line** voltage equals a **phase** voltage, while the other side''s line voltage is the difference of two phase voltages. Line and phase voltages of a 3-phase set are **30° apart**. So there is a **30° shift**.
+- **Y–Δ** and **Δ–Y** give a **30° shift** between HV and LV line voltages.
+- **Y–Y** and **Δ–Δ** give **0°** (or **180°**).
+- A 30° shift is impossible with Y–Y or Δ–Δ alone.
 ```
 
 ## Vector groups and the clock notation
 
-The phase shift is written like a clock. The **HV line voltage** is the minute hand fixed at **12**; the **LV line voltage** is the hour hand. Each hour = 30°.
+The phase shift is written like the hands of a clock (panel b). The **HV line voltage** is the minute hand, fixed at **12**. The **LV line voltage** is the hour hand. Each hour is **30°**. Clockwise means **lagging** (phasors rotate anticlockwise, so a phasor further clockwise is behind).
 
 ```definition
-**Vector group** (IS / IEC): capital letter = HV connection, small letter = LV connection, number = clock position of the LV voltage.
-- **Yy0, Dd0:** 0° shift (group 1).
-- **Yy6, Dd6:** 180° (group 2).
-- **Yd1, Dy1:** LV lags HV by 30° (group 3).
-- **Yd11, Dy11:** LV **leads** HV by 30° (group 4).
+**Vector group** (IS / IEC): a capital letter for the HV connection, a small letter for the LV connection, and the **clock number**. **n** or **N** means the neutral is brought out.
+- **Group I (0°):** Yy0, Dd0, Dz0
+- **Group II (180°):** Yy6, Dd6, Dz6
+- **Group III (−30°, LV lags):** Yd1, Dy1, Yz1
+- **Group IV (+30°, LV leads):** Yd11, Dy11, Yz11
 ```
 
 ```remember
-- **Dyn11** is the standard distribution transformer (n = neutral brought out).
-- Only transformers of the **same vector group** (or groups 3 and 4 after relabelling) can be paralleled.
-- Zigzag (Z) windings are used for **earthing transformers** and to handle unbalanced loads.
+- **Dyn11** is the standard **distribution transformer**: delta HV, star LV with neutral, LV leads HV by 30°.
+- Only transformers of the **same vector group** can be paralleled (groups III and IV can be paralleled with each other only after relabelling the phases).
 ```
 
-## Problems with star–star
+## The third-harmonic problem in star–star
 
-```watchout
-- The magnetising current of a transformer contains a large **third harmonic** (because of the non-linear B–H curve). Third harmonics of the three phases are **in phase** (zero-sequence). In a Y–Y bank with isolated neutral they cannot flow, so the **flux and phase voltages** become distorted (peaky) — especially in a bank of single-phase units or a shell-type core.
-- Unbalanced single-phase loads shift the neutral.
-- Cures: earth the primary neutral, or add a **tertiary delta winding** (stabilising winding). A delta lets the third-harmonic current circulate.
+Topic "Transformer on no load" (Chapter 3) showed that the magnetising current is rich in the **3rd harmonic**. Here is the twist for three phases: the third harmonics of the three phases are **in phase** with each other. (Each phase is shifted by 120°; the third harmonic is shifted by $3 \times 120° = 360°$, i.e. not at all.) So they behave like a **zero-sequence** current.
+
+- In a **delta** winding, these in-phase currents simply **circulate** round the closed delta. The magnetising current gets its third harmonic, the flux stays sinusoidal, and all is well.
+- In a **Y–Y** transformer with an **isolated neutral**, they have **no path** (they would all have to flow into the neutral point at once). So the magnetising current cannot be peaky, and instead the **flux** becomes flat-topped, carrying a third harmonic. This induces a **third-harmonic voltage** in each phase: the phase voltages become **peaky** and the neutral point **oscillates**. It is worst in a **bank of single-phase units** and **shell-type** cores, where the third-harmonic flux has an easy iron path.
+
+```remember
+**Cures for the Y–Y problem:**
+1. Earth the **primary neutral** (gives the third-harmonic current a path through the supply neutral).
+2. Add a **tertiary (stabilising) winding** connected in **delta**: the third-harmonic current circulates in it.
+Delta on either side solves the problem by itself.
 ```
+
+### Three-winding transformers and the tertiary
+
+A transformer with a **third** winding (the **tertiary**) is a three-winding transformer. The tertiary, usually in **delta**, is used:
+
+- to suppress third harmonics in a Y–Y transformer (**stabilising winding**);
+- to reduce the zero-sequence impedance, so that earth faults and unbalanced loads are handled better;
+- to supply a local auxiliary load or connect a synchronous condenser / capacitor bank at a third voltage;
+- to interconnect three systems at different voltages.
 
 ## Open-delta (V–V) connection
 
-If one transformer of a Δ–Δ bank fails, the other two can still supply a 3-phase load.
+![Delta–delta and open delta](fig:em4-open-delta)
+
+If one unit of a Δ–Δ bank fails, take it out. The other two still form a closed path for the **line voltages** and can go on supplying a balanced three-phase load. This is the **open-delta** or **V–V** connection. But it cannot carry the full load.
+
+Why $1/\sqrt3$? In a full delta, each winding carries $I_L/\sqrt3$. In open delta, each of the two remaining windings carries the full **line** current $I_L$. With each winding limited to its rated current $I_{ph}$:
+
+- Δ–Δ: $S = \sqrt3\,V_LI_L = \sqrt3\,V(\sqrt3\,I_{ph}) = 3VI_{ph}$
+- V–V: $S = \sqrt3\,V_LI_L = \sqrt3\,VI_{ph}$
 
 ```formula
-$$\frac{\text{Capacity in V–V}}{\text{Capacity in }\Delta\text{–}\Delta} = \frac{1}{\sqrt3} = 57.7\%$$
-Utilisation of the two remaining units: $\dfrac{\sqrt3}{2} = 86.6\%$.
+$$\frac{\text{V–V capacity}}{\Delta\text{–}\Delta\ \text{capacity}} = \frac{\sqrt3}{3} = \frac{1}{\sqrt3} = 57.7\ \%$$
+$$\text{Utilisation of the two units} = \frac{\sqrt3\,VI}{2VI} = \frac{\sqrt3}{2} = 86.6\ \%$$
 ```
 
-```example Open-delta capacity
-:::given
-A Δ–Δ bank of three 100 kVA transformers; one unit is removed.
-:::find
-Load the V–V bank can supply.
-:::step Full bank capacity
-$300$ kVA
-:::step V–V capacity $= 300/\sqrt3$
-$173.2$ kVA
-:::answer
-**173.2 kVA** (not 200 kVA). Each remaining unit carries 86.6 kVA of useful power at full current.
+```example Worked example 2: open-delta capacity
+A Δ–Δ bank of three $\given{100\ \text{kVA}}$ transformers loses one unit. How much load can the remaining V–V bank supply?
+:::given three units of 100 kVA; one removed
+:::find V–V capacity
+:::step Full bank capacity.
+$3 \times 100 = 300$ kVA
+:::step V–V is $1/\sqrt3$ of it. $\fx{S_{VV} = S_{\Delta\Delta}/\sqrt3}$
+$300 \div 1.732 = 173.2$ kVA
+:::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
 ```
 
-## Scott (T) connection
+## Scott (T) connection: three phases to two
 
-Two single-phase transformers (a main and a **teaser** with $\frac{\sqrt3}{2}$ of the main''s turns, tapped at the centre of the main) convert **3-phase to 2-phase** (or back). Used for electric furnaces and traction supplies.
+Two single-phase transformers: a **main** transformer, centre-tapped on its primary, and a **teaser** transformer whose primary has $\frac{\sqrt3}{2}$ (86.6 %) of the main''s turns, connected from the centre tap to the third line. Their secondaries give **two voltages 90° apart**: a **two-phase** supply. Used for electric **furnaces** and **traction** (to load all three phases evenly from two single-phase loads).
+
+## How the exam asks it
+
+```remember
+**One-liners that keep coming:**
+- Y–Δ and Δ–Y give a **30° shift**; Y–Y and Δ–Δ give 0° or 180°.
+- **Δ–Y**: step-up at generating stations; **Dyn11** for distribution (neutral for 4-wire supply).
+- **Y–Δ**: step-down at the receiving end.
+- Clock notation: HV at 12; each hour = 30°; **Dy11** → LV leads by 30°; **Dy1** → LV lags by 30°.
+- Y–Y with isolated neutral → **third-harmonic** voltages; cure with a **delta tertiary** or an earthed neutral.
+- Open delta: **57.7 %** of Δ–Δ capacity; **86.6 %** utilisation.
+- **Scott connection**: 3-phase to 2-phase; teaser has **86.6 %** of the main''s turns.
+```
+
+```watchout
+- The turns ratio fixes **phase** voltages. Convert to line voltage only at the end.
+- Open-delta capacity is $1/\sqrt3$ of the full bank, **not** two-thirds.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-star-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
+<polyline points="150.0,132.9 156.0,125.1 144.0,117.3 156.0,109.5 144.0,101.7 156.0,94.0 144.0,86.2 156.0,78.4 144.0,70.6 156.0,62.8 150.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="132.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="150.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="150.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<polyline points="135.2,158.6 125.4,157.2 124.7,171.5 112.0,165.0 111.2,179.3 98.5,172.8 97.7,187.1 85.0,180.6 84.2,194.9 71.5,188.4 67.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="135.2" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="67.7" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="48.7" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="164.8,158.6 168.6,167.6 181.3,161.1 182.0,175.4 194.8,168.9 195.5,183.2 208.3,176.7 209.0,191.0 221.8,184.5 222.5,198.8 232.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="164.8" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="232.3" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="251.3" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="150.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="168.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Star (Y): one end of each winding joined</text>
+<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = √3 V_ph,   I_L = I_ph</text>
+<text x="150.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives a neutral; needs fewer turns (less insulation)</text>
+<polyline points="459.1,73.9 448.1,80.9 452.8,96.8 436.6,100.8 441.2,116.8 425.1,120.8 429.7,136.8 413.6,140.7 418.2,156.7 402.1,160.7 406.7,176.7 390.5,180.6 390.0,193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="470.0" y1="55.0" x2="459.1" y2="73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="390.0" y1="193.6" x2="379.1" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="400.9,212.5 412.4,218.5 423.9,206.5 435.4,218.5 447.0,206.5 458.5,218.5 470.0,206.5 481.5,218.5 493.0,206.5 504.6,218.5 516.1,206.5 527.6,218.5 539.1,212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="379.1" y1="212.5" x2="400.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="539.1" y1="212.5" x2="560.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="550.0,193.6 549.5,180.6 533.3,176.7 537.9,160.7 521.8,156.7 526.4,140.7 510.3,136.8 514.9,120.8 498.8,116.8 503.4,100.8 487.2,96.9 491.9,80.9 480.9,73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="560.9" y1="212.5" x2="550.0" y2="193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="480.9" y1="73.9" x2="470.0" y2="55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="470.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="470.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="379.1" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="360.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="560.9" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="580.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="470.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Delta (Δ): windings joined end to end in a loop</text>
+<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = V_ph,   I_L = √3 I_ph</text>
+<text x="470.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no neutral; lets 3rd-harmonic current circulate</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-clock', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 320">
+<line x1="140.0" y1="160.0" x2="140.0" y2="79.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="140.0,70.0 144.1,79.0 135.9,79.0" fill="#e5484d"/>
+<text x="140.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_A</text>
+<line x1="140.0" y1="160.0" x2="69.9" y2="200.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="62.1,205.0 67.8,197.0 71.9,204.0" fill="#d9822b"/>
+<text x="46.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">V_B</text>
+<line x1="140.0" y1="160.0" x2="210.1" y2="200.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="217.9,205.0 208.1,204.0 212.2,197.0" fill="#2f6bff"/>
+<text x="233.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_C</text>
+<line x1="62.1" y1="205.0" x2="135.5" y2="77.8" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="140.0,70.0 139.0,79.8 132.0,75.8" fill="#8e4ec6"/>
+<text x="73.0" y="131.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">V_AB</text>
+<text x="140.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) In a star, the line voltage V_AB</text>
+<text x="140.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is 30° away from the phase voltage V_A</text>
+<circle cx="450.0" cy="160.0" r="100.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<line x1="450.0" y1="60.0" x2="450.0" y2="68.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="500.0" y1="73.4" x2="496.0" y2="80.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="507.0" y="61.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="536.6" y1="110.0" x2="529.7" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="548.7" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="550.0" y1="160.0" x2="542.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="564.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="536.6" y1="210.0" x2="529.7" y2="206.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="548.7" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="500.0" y1="246.6" x2="496.0" y2="239.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="507.0" y="258.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="450.0" y1="260.0" x2="450.0" y2="252.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="400.0" y1="246.6" x2="404.0" y2="239.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.0" y="258.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<line x1="363.4" y1="210.0" x2="370.3" y2="206.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="351.3" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="350.0" y1="160.0" x2="358.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="336.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="363.4" y1="110.0" x2="370.3" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="351.3" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="400.0" y1="73.4" x2="404.0" y2="80.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.0" y="61.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<line x1="450.0" y1="160.0" x2="450.0" y2="83.0" stroke="currentColor" stroke-width="3"/><polygon points="450.0,74.0 454.1,83.0 445.9,83.0" fill="currentColor"/>
+<text x="458.0" y="102.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">HV</text>
+<line x1="450.0" y1="160.0" x2="480.5" y2="107.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="485.0,99.4 484.0,109.2 477.0,105.1" fill="#e5484d"/>
+<line x1="450.0" y1="160.0" x2="419.5" y2="107.2" stroke="#1f9d55" stroke-width="2.4"/><polygon points="415.0,99.4 423.0,105.1 416.0,109.2" fill="#1f9d55"/>
+<text x="512.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1</text>
+<text x="388.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">11</text>
+<text x="450.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Clock notation: HV line voltage at 12,</text>
+<text x="450.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV line voltage is the hour hand (30° per hour)</text>
+<text x="576.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Dy1: LV at 1 o''clock</text>
+<text x="576.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(lags HV by 30°)</text>
+<text x="576.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Dy11: LV at 11 o''clock</text>
+<text x="576.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(leads HV by 30°)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-open-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 305">
+<polyline points="150.1,62.1 139.7,68.1 144.9,83.1 129.3,86.2 134.5,101.2 118.9,104.2 124.1,119.2 108.5,122.3 113.6,137.3 98.0,140.3 103.2,155.4 87.6,158.4 87.6,170.4" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="160.0" y1="45.0" x2="150.1" y2="62.1" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="87.6" y1="170.4" x2="77.7" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="97.5,187.5 107.9,193.5 118.3,181.5 128.7,193.5 139.2,181.5 149.6,193.5 160.0,181.5 170.4,193.5 180.8,181.5 191.3,193.5 201.7,181.5 212.1,193.5 222.5,187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="77.7" y1="187.5" x2="97.5" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="222.5" y1="187.5" x2="242.3" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="232.4,170.4 232.4,158.4 216.8,155.4 222.0,140.3 206.4,137.3 211.5,122.3 195.9,119.3 201.1,104.2 185.5,101.2 190.7,86.2 175.1,83.2 180.3,68.1 169.9,62.1" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="242.3" y1="187.5" x2="232.4" y2="170.4" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="169.9" y1="62.1" x2="160.0" y2="45.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="160.0" cy="45.0" r="3.0" fill="currentColor"/>
+<text x="160.0" y="25.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="77.7" cy="187.5" r="3.0" fill="currentColor"/>
+<text x="60.4" y="197.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="242.3" cy="187.5" r="3.0" fill="currentColor"/>
+<text x="259.6" y="197.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="160.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Delta–delta: 3 units</text>
+<text x="160.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacity 3 × S</text>
+<polyline points="470.1,62.1 459.7,68.1 464.9,83.1 449.3,86.2 454.5,101.2 438.9,104.2 444.1,119.2 428.5,122.3 433.6,137.3 418.0,140.3 423.2,155.4 407.6,158.4 407.6,170.4" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="480.0" y1="45.0" x2="470.1" y2="62.1" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="407.6" y1="170.4" x2="397.7" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="417.5,187.5 427.9,193.5 438.3,181.5 448.7,193.5 459.2,181.5 469.6,193.5 480.0,181.5 490.4,193.5 500.8,181.5 511.3,193.5 521.7,181.5 532.1,193.5 542.5,187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="397.7" y1="187.5" x2="417.5" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="542.5" y1="187.5" x2="562.3" y2="187.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="562.3" y1="187.5" x2="480.0" y2="45.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="529.1" y="130.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit removed</text>
+<circle cx="480.0" cy="45.0" r="3.0" fill="currentColor"/>
+<text x="480.0" y="25.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="397.7" cy="187.5" r="3.0" fill="currentColor"/>
+<text x="380.4" y="197.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="562.3" cy="187.5" r="3.0" fill="currentColor"/>
+<text x="579.6" y="197.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="480.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Open delta (V–V): 2 units</text>
+<text x="480.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacity √3 × S = 57.7 % of (a)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel'), 1, 'Parallel operation', '## Why run transformers in parallel?
 
-- Load has grown beyond one unit''s rating.
-- Better **reliability**: if one fails, the other carries part of the load.
-- One unit can be switched off at light load to save core loss.
-- Spares are smaller and cheaper.
+As a town grows, its substation needs more capacity. Instead of throwing away the old transformer and buying one big new one, we add a second transformer **in parallel**: both primaries on the same supply bus, both secondaries on the same load bus. Other reasons:
+
+- **Reliability:** if one fails or is under maintenance, the other keeps part of the supply going.
+- **Efficiency at light load:** at night one unit can be switched off, saving its iron loss.
+- **Spares:** a spare for a smaller unit is cheaper.
+- **Transport:** two medium units are easier to move than one giant one.
 
 ## Conditions for parallel operation
 
+Think of two batteries connected face to face. If their voltages differ even slightly, a current flows round the loop between them, even with nothing else connected. Two transformers in parallel are just like that. Their secondaries form a closed loop, and their internal impedances are **very small** (a few percent). So any mismatch drives a large **circulating current**.
+
 ```remember
-**Must be satisfied (essential):**
-1. **Same polarity** (single-phase) — otherwise a dead short circuit.
-2. **Same voltage ratio** — otherwise a circulating current flows even at no load.
-3. For three-phase: **same phase sequence** and **same phase shift (vector group)**.
+**Essential (must be met):**
+1. **Same polarity** (single-phase). Wrong polarity puts the two secondary voltages in series round the loop: a **dead short circuit**.
+2. **Same voltage ratio** (same rated primary and secondary voltages). Otherwise a **circulating current** flows even at no load.
+3. For three-phase: **same phase sequence** and **same phase shift (vector group)**. A 30° difference between two line voltages drives a huge circulating current.
 
 **Desirable (for good load sharing):**
-4. **Equal per-unit impedances** — so each shares load in proportion to its kVA rating.
-5. **Same X/R ratio** — so the currents are in phase and the total loss is least.
+4. **Equal per-unit (percentage) impedances.** Then each shares the load in proportion to its **kVA rating**, and both reach full load together.
+5. **Same X/R ratio.** Then their currents are in phase, they add arithmetically, and the total copper loss is least.
 ```
 
-## Load sharing
-
-Two transformers in parallel act like two impedances in parallel feeding the same load. The current divides **inversely** as the impedances:
-
-```formula
-With impedances $Z_1$ and $Z_2$ (in ohms, referred to the same side) and total load $S$:
-$$S_1 = S\frac{Z_2}{Z_1 + Z_2}, \qquad S_2 = S\frac{Z_1}{Z_1 + Z_2}$$
-If **pu impedances** are used, each must be on its own rating; then load shares as $\dfrac{S_{rated}}{Z_{pu}}$.
+```example Worked example 1: circulating current from unequal ratios
+Two transformers in parallel have open-circuit secondary voltages of $\given{440\ \text{V}}$ and $\given{430\ \text{V}}$. Their impedances (referred to the secondary) are $\given{0.05\ \Omega}$ and $\given{0.05\ \Omega}$. Find the circulating current at no load.
+:::given $E_1 = 440$ V, $E_2 = 430$ V, $Z_1 = Z_2 = 0.05\ \Omega$
+:::find $I_c$
+:::step Difference of voltages.
+$440 - 430 = 10$ V
+:::step Total impedance round the loop.
+$0.05 + 0.05 = 0.1\ \Omega$
+:::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
+$10 \div 0.1 = 100$ A
+:::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
 ```
-
-```example Load shared by two transformers
-:::given
-Two 10 kV / 440 V transformers, 600 kVA and 350 kVA, in parallel; load 800 kVA. Reactances referred to the secondary: 0.0198 Ω and 0.0304 Ω (resistance negligible).
-:::find
-Load on each.
-:::step Sum of reactances
-$0.0198 + 0.0304 = 0.0502$ Ω
-:::step $S_1 = 800\times0.0304/0.0502$
-$484.5$ kVA
-:::step $S_2 = 800\times0.0198/0.0502$
-$315.5$ kVA
-:::answer
-**484.5 kVA and 315.5 kVA.** Neither is overloaded (600 and 350 kVA ratings).
-```
-
-```example Equal pu impedance
-:::given
-A 500 kVA and a 250 kVA transformer, both with 5 % impedance (same X/R), share a 600 kVA load.
-:::find
-Load on each.
-:::step Equal pu impedance: load shares in ratio of ratings $500:250$
-$2:1$
-:::step $S_1 = 600\times\dfrac23$
-$400$ kVA
-:::step $S_2 = 600\times\dfrac13$
-$200$ kVA
-:::answer
-**400 kVA and 200 kVA:** both at 80 % of rating — ideal sharing.
-```
-
-## Unequal voltage ratios
-
-If the open-circuit secondary voltages differ by $\Delta E$, a **circulating current** flows round the loop formed by the two secondaries, even with no load:
 
 ```formula
 $$I_c = \frac{E_1 - E_2}{Z_1 + Z_2}$$
 ```
 
-```watchout
-Because transformer impedances are small (a few %), even a 1 % difference in voltage ratio causes a large circulating current, which heats both units and reduces usable capacity.
-```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto'), 1, 'Autotransformer', '## What is an autotransformer?
+## How the load is shared
 
-```definition
-**Autotransformer:** a transformer with **one** winding, part of which is common to both primary and secondary. The primary and secondary are connected **electrically** as well as magnetically.
-```
+![Two transformers in parallel feeding a load](fig:em4-parallel)
 
-Part of the power goes from input to output by **conduction** (directly through the copper) and only the rest is **transformed** (by induction). That is why an autotransformer is smaller and cheaper for the same output, especially when the two voltages are close.
-
-## Copper saving
+On the equivalent circuit, two transformers in parallel are simply **two impedances in parallel** feeding the load (assuming equal voltage ratios). Like any current divider, the current divides **inversely** as the impedances: the transformer with the **lower** impedance takes **more** load.
 
 ```formula
-Let $k = \dfrac{V_{low}}{V_{high}}$ (ratio less than 1).
-$$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transformer}} = 1 - k$$
-$$\text{Saving} = k\times\text{(copper of the two-winding transformer)}$$
-Power transformed (inductively) $= (1 - k)\times$ output; power conducted $= k\times$ output.
+With impedances $Z_1$, $Z_2$ in ohms (referred to the same side) and total load $S$:
+$$S_1 = S\,\frac{Z_2}{Z_1 + Z_2}\qquad S_2 = S\,\frac{Z_1}{Z_1 + Z_2}$$
+With **per-unit** impedances, each on its **own** rating, the load shares in proportion to $\dfrac{S_{rated}}{Z_{pu}}$.
 ```
 
-```example Copper saving
-:::given
-An autotransformer steps 230 V down to 200 V.
-:::find
-Fraction of copper saved compared with a two-winding transformer.
-:::step $k = 200/230$
-$0.87$
-:::step Saving $= k$
-$87\%$
-:::answer
-**87 % saving** — huge, because the two voltages are close.
+```example Worked example 2: load shared by two transformers (APSC-type)
+Two $\given{10\ \text{kV}/440\ \text{V}}$ single-phase transformers of $\given{600\ \text{kVA}}$ and $\given{350\ \text{kVA}}$ are in parallel and share a load of $\given{800\ \text{kVA}}$. Their reactances referred to the secondary are $\given{0.0198\ \Omega}$ and $\given{0.0304\ \Omega}$ (resistances negligible). Find the load on each.
+:::given $X_1 = 0.0198\ \Omega$, $X_2 = 0.0304\ \Omega$, $S = 800$ kVA
+:::find $S_1$, $S_2$
+:::step Sum of reactances.
+$0.0198 + 0.0304 = 0.0502\ \Omega$
+:::step Share of unit 1. $\fx{S_1 = S \times X_2/(X_1 + X_2)}$
+$0.0304 \div 0.0502 = 0.6056$
+$800 \times 0.6056 = 484.5$ kVA
+:::step Share of unit 2. $\fx{S_2 = S \times X_1/(X_1 + X_2)}$
+$0.0198 \div 0.0502 = 0.3944$
+$800 \times 0.3944 = 315.5$ kVA
+:::answer $\ans{S_1 \approx 484.5\ \text{kVA},\ S_2 \approx 315.5\ \text{kVA}}$. Neither is overloaded (ratings 600 and 350 kVA). Check: $484.5 + 315.5 = 800$ ✓
 ```
 
-## Two-winding transformer reconnected as an autotransformer
-
-This is the most asked type. Join the two windings **in series** (additive). Each winding must still carry no more than its **own rated current** and see no more than its **own rated voltage**.
-
-```formula
-Method:
-1. Rated currents: $I_{HV} = S/V_{HV}$, $I_{LV} = S/V_{LV}$ (the LV winding carries the larger current).
-2. The **series** winding (the one not shared with the input) carries the **output line current**.
-3. Auto rating $=$ (output voltage) $\times$ (series winding current).
-Shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{out}}{V_{series\ winding}}$ when the series winding is on the output side.
+```example Worked example 3: equal per-unit impedances
+A $\given{500\ \text{kVA}}$ and a $\given{250\ \text{kVA}}$ transformer, both with $\given{5\ \%}$ impedance and the same X/R ratio, share a $\given{600\ \text{kVA}}$ load. Find the load on each.
+:::given $S_{r1} = 500$ kVA, $S_{r2} = 250$ kVA, equal % impedance, $S = 600$ kVA
+:::find $S_1$, $S_2$
+:::step Equal pu impedance → load shares in the ratio of ratings.
+$500 : 250 = 2 : 1$
+:::step $S_1$.
+$600 \times 2 \div 3 = 400$ kVA
+:::step $S_2$.
+$600 \times 1 \div 3 = 200$ kVA
+:::answer $\ans{400\ \text{kVA and } 200\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
 ```
 
-```example 15 kVA, 1100/220 V as a 1.32 kV/1.1 kV autotransformer
-:::given
-Two-winding transformer: 15 kVA, 1100 V / 220 V. Reconnected so that 1.1 kV input gives 1.32 kV output.
-:::find
-kVA rating as an autotransformer.
-:::step The 1100 V winding is common (across the input); the 220 V winding is in series
-$1100 + 220 = 1320$ V output ✓
-:::step Rated current of the 220 V winding
-$\dfrac{15000}{220} = 68.18$ A
-:::step This current is the output (1320 V side) line current: $S = 1320\times68.18$
-$90\,000$ VA
-:::answer
-**90 kVA** — six times the two-winding rating. Only 15 kVA is transformed; 75 kVA is conducted.
+```example Worked example 4: unequal per-unit impedances
+Two $\given{500\ \text{kVA}}$ transformers have impedances of $\given{4\ \%}$ and $\given{6\ \%}$ (same X/R). They share a $\given{900\ \text{kVA}}$ load. Find the load on each. Is either overloaded?
+:::given $S_r = 500$ kVA each, $Z_1 = 4\ \%$, $Z_2 = 6\ \%$, $S = 900$ kVA
+:::find $S_1$, $S_2$
+:::step Same rating, so shares go inversely as % impedance. Sum.
+$4 + 6 = 10$
+:::step $S_1$ (lower impedance takes more). $\fx{S_1 = S \times Z_2/(Z_1 + Z_2)}$
+$900 \times 6 \div 10 = 540$ kVA
+:::step $S_2$.
+$900 \times 4 \div 10 = 360$ kVA
+:::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. With unequal % impedances, the pair cannot deliver its combined 1000 kVA without overloading one unit.
 ```
 
-```example Supplying 2420 V from 2200 V
-:::given
-22 kVA, 2200/220 V transformer reconnected as an autotransformer, output 2420 V.
-:::find
-Maximum kVA.
-:::step Series winding = 220 V winding, current
-$\dfrac{22000}{220} = 100$ A
-:::step $S = 2420\times100$
-$242\,000$ VA
-:::answer
-**242 kVA.**
-```
-
-```watchout
-- If the series winding is the **HV** winding instead, the gain is much smaller. Always check which winding carries the output current.
-- **Disadvantages:** no electrical isolation (a break in the common winding puts full primary voltage on the secondary); larger short-circuit current (lower impedance).
-```
-
-## Uses
+## How the exam asks it
 
 ```remember
-- Interconnecting systems of nearly equal voltage (e.g. **220 kV / 400 kV** grid ties).
-- **Autotransformer starter** for induction and synchronous motors.
-- Variac (continuously variable AC supply) in labs.
-- Boosting voltage at the end of a feeder.
+**One-liners that keep coming:**
+- Essential: **same polarity**, **same voltage ratio**, and for 3-phase **same phase sequence and vector group**.
+- Desirable: **equal % impedance** (load shared in ratio of kVA ratings) and **equal X/R**.
+- Unequal voltage ratios → **circulating current** even at no load.
+- Load divides **inversely** as the impedances: the **lower-impedance** unit takes more load.
+- Wrong polarity → dead short.
+```
+
+```watchout
+- Divide load **inversely** as impedance: $S_1$ gets $Z_2$ in the numerator.
+- Per-unit impedances must be on each transformer''s **own** rating before using the "ratio of ratings" shortcut.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-parallel', '<svg width="298" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-61.599999999999994 -66.2 259.538 165.84000000000003"><path d="M 0.0,-0.0 L 18,-0 L 36,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-0.0 L 36,-18 L 36,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-36.0 L 54,-36 L 57,-45 L 63,-27 L 69,-45 L 75,-27 L 81,-45 L 87,-27 L 90,-36 L 108,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-36.0 L 108,-18 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-0.0 L 36,18 L 36,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 35.99999999999999,36.0 L 54,36 L 57,27 L 63,45 L 69,27 L 75,45 L 81,27 L 87,45 L 90,36 L 108,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,36.0 L 108,18 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-0.0 L 126,-0 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-0.0 L 144,18 L 153,21 L 135,27 L 153,33 L 135,39 L 153,45 L 135,51 L 144,54 L 144,72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,72.0 L 144,86.4 L 135,86.4 L 153,86.4 M 137.7,90.72 L 150.3,90.72 M 142.2,95.04 L 145.8,95.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="72.0" y="-61.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">Z₁ (transformer 1)</tspan></text><text x="71.99999999999999" y="35.6" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="71.99999999999999" dy="13">Z₂ (transformer 2)</tspan></text><text x="156.6" y="23.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="156.6" dy="13">load S</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-26.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">common</tspan><tspan x="-6.3" dy="13">primary</tspan><tspan x="-6.3" dy="13">voltage</tspan></text><circle cx="36" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="108" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto'), 1, 'Autotransformer', '## One winding instead of two
+
+In an ordinary (two-winding) transformer, all the power passes from primary to secondary **through the core**, by induction. Now suppose you only want to change 230 V to 200 V, a small change. Is it really necessary to build two full windings?
+
+No. Take **one** winding and put a **tap** on it. Feed the whole winding from the supply, and take the output from the tap. Part of the winding is now shared by both input and output. This is an **autotransformer**.
+
+![The autotransformer: one tapped winding](fig:em4-auto)
+
+```definition
+**Autotransformer:** a transformer with **one** winding, part of which is **common** to both primary and secondary. Primary and secondary are connected **electrically** as well as magnetically.
+- **Series part:** the part of the winding between input and output terminals.
+- **Common part:** the part shared by input and output.
+```
+
+## Where does the saving come from?
+
+Look at panel (a). In a step-down autotransformer the input current $I_1$ flows down the series part. At the tap, the output current $I_2$ leaves. In the common part, the input and output currents flow in **opposite** directions, so only their **difference** $I_2 - I_1$ flows there. For a ratio close to 1, $I_1$ and $I_2$ are close, so the common part carries a **small** current and can use **thin** wire.
+
+There is a neater way to see it (panel b). Of the output power $S$:
+
+- a part $kS$ flows **straight through the copper** from input to output, by **conduction**;
+- only the rest, $(1 - k)S$, is **transformed** by induction through the core.
+
+Here $k = V_{low}/V_{high}$. The core and copper only have to handle the transformed part. When $k$ is close to 1, that part is tiny.
+
+```formula
+$$k = \frac{V_{low}}{V_{high}}\quad(k < 1)$$
+$$\text{Power transformed (inductively)} = (1 - k)\,S\qquad\text{Power conducted} = k\,S$$
+$$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transformer}} = 1 - k\qquad\text{Saving} = k \times (\text{copper of two-winding})$$
+```
+
+```example Worked example 1: copper saving
+An autotransformer steps $\given{230\ \text{V}}$ down to $\given{200\ \text{V}}$. What fraction of copper does it save compared with a two-winding transformer?
+:::given $V_{high} = 230$ V, $V_{low} = 200$ V
+:::find copper saving
+:::step $\fx{k = V_{low}/V_{high}}$
+$200 \div 230 = 0.87$
+:::step Saving equals $k$.
+$0.87 = 87\ \%$
+:::answer $\ans{87\ \%\ \text{saving}}$. Only 13 % of the copper is needed, because the two voltages are close.
+```
+
+```remember
+The saving is **large when the ratio is close to 1** and small when the ratio is large. A 2:1 autotransformer saves 50 %; a 10:1 saves only 10 %. So autotransformers are used where the two voltages are **close**.
+```
+
+## A two-winding transformer reconnected as an autotransformer
+
+This is the most asked numerical. Take a two-winding transformer and join its two windings **in series** (additive polarity). Each winding must still carry no more than its **own rated current** and see no more than its **own rated voltage**.
+
+![A 15 kVA two-winding transformer reconnected as an autotransformer](fig:em4-auto-reconnect)
+
+**The method:**
+
+1. Find each winding''s rated current: $I = S/V$ for that winding.
+2. Decide which winding is **common** (across the input or output with the lower voltage) and which is in **series**.
+3. The **series** winding carries the **line current** of the high-voltage side.
+4. Auto rating = (high-side voltage) × (series winding current).
+
+```example Worked example 2: 15 kVA, 1100/220 V as a 1.32/1.1 kV autotransformer (APSC-type)
+A $\given{15\ \text{kVA}}$, $\given{1100/220\ \text{V}}$ two-winding transformer is reconnected as a $\given{1.32\ \text{kV}/1.1\ \text{kV}}$ autotransformer. Find its kVA rating.
+:::given $S = 15$ kVA, windings 1100 V and 220 V
+:::find auto rating
+:::step The 1100 V winding is across the 1.1 kV side (common). The 220 V winding is added in series.
+$1100 + 220 = 1320$ V ✓
+:::step Rated current of the 220 V winding. $\fx{I = S/V}$
+$15{,}000 \div 220 = 68.18$ A
+:::step The series winding carries the 1320 V side line current. $\fx{S_{auto} = V_{high} \times I_{series}}$
+$1320 \times 68.18 = 90{,}000$ VA
+:::answer $\ans{90\ \text{kVA}}$: **six times** the two-winding rating. Only 15 kVA is transformed; 75 kVA is conducted.
+```
+
+```example Worked example 3: 2200 V up to 2420 V (APSC-type)
+A $\given{22\ \text{kVA}}$, $\given{2200/220\ \text{V}}$ transformer is connected as an autotransformer to give $\given{2420\ \text{V}}$ from a 2200 V supply. Find its maximum kVA.
+:::given $S = 22$ kVA, windings 2200 V and 220 V, output 2420 V
+:::find auto rating
+:::step Series winding = 220 V winding. Its rated current.
+$22{,}000 \div 220 = 100$ A
+:::step Output (2420 V) line current = series winding current.
+$100$ A
+:::step $\fx{S_{auto} = V_{out} \times I_{series}}$
+$2420 \times 100 = 242{,}000$ VA
+:::answer $\ans{242\ \text{kVA}}$ (eleven times the two-winding rating)
+```
+
+```formula
+**Shortcut:** when the LV winding is the series winding,
+$$S_{auto} = S_{2w} \times \frac{V_{high}}{V_{series\ winding}}$$
+e.g. $15 \times 1320/220 = 90$ kVA; $22 \times 2420/220 = 242$ kVA.
+```
+
+```watchout
+If the **HV** winding is used as the series winding instead (e.g. 2200 V + 220 V with the 220 V winding common), the gain is small: $S = 22 \times 2420/2200 = 24.2$ kVA. Always check which winding carries the output line current.
+```
+
+## Disadvantages
+
+```remember
+- **No electrical isolation.** If the common part breaks open, the **full primary voltage** appears across the secondary. Dangerous when the ratio is large, so autotransformers are not used where a big step-down is needed (e.g. 11 kV to 230 V).
+- **Lower impedance** (less leakage) → **larger short-circuit currents**.
+- A fault or surge on the HV side passes straight to the LV side.
+```
+
+## Advantages and uses
+
+```remember
+- Less copper, smaller core, **lower losses**, **higher efficiency**, **better regulation** (smaller drops), lower cost, for ratios near 1.
+- **Uses:**
+  - interconnecting grids of close voltages, e.g. **220 kV / 400 kV** (interconnecting transformers);
+  - **autotransformer starters** for induction and synchronous motors;
+  - **variac** (continuously variable AC supply) in laboratories;
+  - boosting the voltage at the end of a long feeder.
+```
+
+## How the exam asks it
+
+```remember
+**One-liners that keep coming:**
+- Autotransformer: **one winding**, primary and secondary connected **electrically** and magnetically.
+- Power conducted $= kS$; transformed $= (1 - k)S$; copper saving $= k$.
+- Saving is greatest when the ratio is **close to 1**.
+- Two-winding reconnected as auto: rating $= V_{high} \times$ (series winding rated current).
+- Main drawback: **no isolation**.
+- Uses: grid interconnection (220/400 kV), motor starting, variac.
+```
+
+```watchout
+- $k$ is always the **smaller** voltage over the **larger**.
+- The series winding''s current, not the common winding''s, sets the auto rating.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto', '<svg xmlns="http://www.w3.org/2000/svg" width="870" viewBox="0 0 870 305">
+<polyline points="240.0,50.0 231.0,59.2 249.0,68.3 231.0,77.5 249.0,86.7 231.0,95.8 249.0,105.0 231.0,114.2 249.0,123.3 231.0,132.5 249.0,141.7 231.0,150.8 240.0,160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="240.0,160.0 231.0,165.6 249.0,171.2 231.0,176.9 249.0,182.5 231.0,188.1 249.0,193.8 231.0,199.4 249.0,205.0 231.0,210.6 249.0,216.2 231.0,221.9 249.0,227.5 231.0,233.1 249.0,238.8 231.0,244.4 240.0,250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="50.0" x2="110.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="250.0" x2="110.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="250.0" x2="390.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="160.0" x2="390.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="110.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="110.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="390.0" cy="160.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="390.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="240.0" cy="160.0" r="3.5" fill="currentColor"/>
+<text x="96.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">V₁ (HV in)</text>
+<text x="404.0" y="205.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V₂ (LV out)</text>
+<line x1="130.0" y1="38.0" x2="181.0" y2="38.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="190.0,38.0 181.0,42.0 181.0,34.0" fill="#2f6bff"/>
+<text x="160.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I₁</text>
+<line x1="310.0" y1="148.0" x2="361.0" y2="148.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="370.0,148.0 361.0,152.1 361.0,143.9" fill="#e5484d"/>
+<text x="340.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I₂</text>
+<text x="258.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">series part (I₁)</text>
+<text x="258.0" y="215.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">common part (I₂ − I₁)</text>
+<text x="250.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) One winding, tapped: part is shared by input and output</text>
+<rect x="580" y="110" width="195.0" height="34" fill="#1f9d55" fill-opacity="0.35" stroke="currentColor"/>
+<rect x="775.0" y="110" width="65.0" height="34" fill="#d9822b" fill-opacity="0.45" stroke="currentColor"/>
+<text x="677.5" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conducted: k × S</text>
+<text x="807.5" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(1−k)S</text>
+<text x="710.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Output power S of an autotransformer</text>
+<text x="710.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only (1 − k)S passes through the iron by induction;</text>
+<text x="710.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the rest flows straight through the copper</text>
+<text x="710.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">k = V(low) / V(high)   (here k = 0.75)</text>
+<text x="710.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Why it is so much smaller</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto-reconnect', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 300">
+<polyline points="260.0,40.0 251.0,48.8 269.0,57.5 251.0,66.2 269.0,75.0 251.0,83.8 269.0,92.5 251.0,101.2 260.0,110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="260.0,110.0 251.0,117.0 269.0,124.0 251.0,131.0 269.0,138.0 251.0,145.0 269.0,152.0 251.0,159.0 269.0,166.0 251.0,173.0 269.0,180.0 251.0,187.0 269.0,194.0 251.0,201.0 269.0,208.0 251.0,215.0 269.0,222.0 251.0,229.0 269.0,236.0 251.0,243.0 260.0,250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="260.0" cy="110.0" r="3.5" fill="currentColor"/>
+<line x1="260.0" y1="40.0" x2="430.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="250.0" x2="430.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="110.0" x2="100.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="250.0" x2="100.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="430.0" cy="40.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="430.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="100.0" cy="110.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="100.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="244.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">220 V winding</text>
+<text x="244.0" y="91.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">(series)</text>
+<text x="278.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">1100 V winding</text>
+<text x="278.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">(common)</text>
+<text x="86.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1100 V in</text>
+<text x="444.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1320 V out</text>
+<line x1="330.0" y1="28.0" x2="391.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="400.0,28.0 391.0,32.0 391.0,23.9" fill="#e5484d"/>
+<text x="365.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">68.2 A (rated current of the 220 V winding)</text>
+<text x="270.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1320 V × 68.2 A = 90 kVA from a 15 kVA two-winding transformer</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings'), 1, 'AC windings, pitch and distribution factors', '## Basic ideas
 
 ```formula

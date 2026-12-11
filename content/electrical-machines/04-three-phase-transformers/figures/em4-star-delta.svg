@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
+<polyline points="150.0,132.9 156.0,125.1 144.0,117.3 156.0,109.5 144.0,101.7 156.0,94.0 144.0,86.2 156.0,78.4 144.0,70.6 156.0,62.8 150.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="132.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="150.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="150.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<polyline points="135.2,158.6 125.4,157.2 124.7,171.5 112.0,165.0 111.2,179.3 98.5,172.8 97.7,187.1 85.0,180.6 84.2,194.9 71.5,188.4 67.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="135.2" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="67.7" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="48.7" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="164.8,158.6 168.6,167.6 181.3,161.1 182.0,175.4 194.8,168.9 195.5,183.2 208.3,176.7 209.0,191.0 221.8,184.5 222.5,198.8 232.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="164.8" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="232.3" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="251.3" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="150.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="168.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Star (Y): one end of each winding joined</text>
+<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = √3 V_ph,   I_L = I_ph</text>
+<text x="150.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives a neutral; needs fewer turns (less insulation)</text>
+<polyline points="459.1,73.9 448.1,80.9 452.8,96.8 436.6,100.8 441.2,116.8 425.1,120.8 429.7,136.8 413.6,140.7 418.2,156.7 402.1,160.7 406.7,176.7 390.5,180.6 390.0,193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="470.0" y1="55.0" x2="459.1" y2="73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="390.0" y1="193.6" x2="379.1" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="400.9,212.5 412.4,218.5 423.9,206.5 435.4,218.5 447.0,206.5 458.5,218.5 470.0,206.5 481.5,218.5 493.0,206.5 504.6,218.5 516.1,206.5 527.6,218.5 539.1,212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="379.1" y1="212.5" x2="400.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="539.1" y1="212.5" x2="560.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="550.0,193.6 549.5,180.6 533.3,176.7 537.9,160.7 521.8,156.7 526.4,140.7 510.3,136.8 514.9,120.8 498.8,116.8 503.4,100.8 487.2,96.9 491.9,80.9 480.9,73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="560.9" y1="212.5" x2="550.0" y2="193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="480.9" y1="73.9" x2="470.0" y2="55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="470.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="470.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="379.1" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="360.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="560.9" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="580.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="470.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Delta (Δ): windings joined end to end in a loop</text>
+<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = V_ph,   I_L = √3 I_ph</text>
+<text x="470.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no neutral; lets 3rd-harmonic current circulate</text>
+</svg>

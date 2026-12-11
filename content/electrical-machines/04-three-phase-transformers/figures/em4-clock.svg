@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 320">
+<line x1="140.0" y1="160.0" x2="140.0" y2="79.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="140.0,70.0 144.1,79.0 135.9,79.0" fill="#e5484d"/>
+<text x="140.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_A</text>
+<line x1="140.0" y1="160.0" x2="69.9" y2="200.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="62.1,205.0 67.8,197.0 71.9,204.0" fill="#d9822b"/>
+<text x="46.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">V_B</text>
+<line x1="140.0" y1="160.0" x2="210.1" y2="200.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="217.9,205.0 208.1,204.0 212.2,197.0" fill="#2f6bff"/>
+<text x="233.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_C</text>
+<line x1="62.1" y1="205.0" x2="135.5" y2="77.8" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="140.0,70.0 139.0,79.8 132.0,75.8" fill="#8e4ec6"/>
+<text x="73.0" y="131.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">V_AB</text>
+<text x="140.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) In a star, the line voltage V_AB</text>
+<text x="140.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is 30° away from the phase voltage V_A</text>
+<circle cx="450.0" cy="160.0" r="100.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<line x1="450.0" y1="60.0" x2="450.0" y2="68.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="500.0" y1="73.4" x2="496.0" y2="80.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="507.0" y="61.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="536.6" y1="110.0" x2="529.7" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="548.7" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="550.0" y1="160.0" x2="542.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="564.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="536.6" y1="210.0" x2="529.7" y2="206.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="548.7" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="500.0" y1="246.6" x2="496.0" y2="239.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="507.0" y="258.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="450.0" y1="260.0" x2="450.0" y2="252.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="400.0" y1="246.6" x2="404.0" y2="239.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.0" y="258.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<line x1="363.4" y1="210.0" x2="370.3" y2="206.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="351.3" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="350.0" y1="160.0" x2="358.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="336.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="363.4" y1="110.0" x2="370.3" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="351.3" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="400.0" y1="73.4" x2="404.0" y2="80.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.0" y="61.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<line x1="450.0" y1="160.0" x2="450.0" y2="83.0" stroke="currentColor" stroke-width="3"/><polygon points="450.0,74.0 454.1,83.0 445.9,83.0" fill="currentColor"/>
+<text x="458.0" y="102.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">HV</text>
+<line x1="450.0" y1="160.0" x2="480.5" y2="107.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="485.0,99.4 484.0,109.2 477.0,105.1" fill="#e5484d"/>
+<line x1="450.0" y1="160.0" x2="419.5" y2="107.2" stroke="#1f9d55" stroke-width="2.4"/><polygon points="415.0,99.4 423.0,105.1 416.0,109.2" fill="#1f9d55"/>
+<text x="512.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1</text>
+<text x="388.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">11</text>
+<text x="450.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Clock notation: HV line voltage at 12,</text>
+<text x="450.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV line voltage is the hour hand (30° per hour)</text>
+<text x="576.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Dy1: LV at 1 o'clock</text>
+<text x="576.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(lags HV by 30°)</text>
+<text x="576.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Dy11: LV at 11 o'clock</text>
+<text x="576.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(leads HV by 30°)</text>
+</svg>
