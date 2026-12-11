@@ -68,8 +68,10 @@ electrical: $Ls^2 + Rs + 1/C = 2s^2 + 4s + 8 = 0$ ✓
 
 A single tank fed with $q_{in}$ and draining through a valve $R$: $C\dfrac{dh}{dt} + \dfrac{h}{R} = q_{in}$, so $\dfrac{H(s)}{Q_{in}(s)} = \dfrac{R}{RCs + 1}$, a first-order system with time constant $RC$, exactly like an RC circuit.
 
-## Summary of this topic
+## How the exam asks it
 
 - $M \leftrightarrow L$ (F–V) or $C$ (F–I); damper $B \leftrightarrow R$ (F–V) or $1/R$ (F–I); spring $K \leftrightarrow 1/C$ (F–V) or $1/L$ (F–I).
 - Force ↔ voltage (loop) or current (node); velocity ↔ current or voltage.
 - Tank = capacitance, pipe/valve = resistance; a tank with a valve is a first-order system $\frac{R}{RCs + 1}$.
+
+**Typical GATE-style question:** In the force–voltage analogy, mass corresponds to (A) capacitance (B) inductance (C) resistance (D) conductance. Answer: (B).

@@ -89,9 +89,11 @@ With two inputs (a reference $R$ and a disturbance $D$), use **superposition**: 
 $$C = \frac{G_1G_2}{1 + G_1G_2}R + \frac{G_2}{1 + G_1G_2}D$$
 A large $G_1$ makes the disturbance term small: feedback rejects disturbances (Topic 6).
 
-## Summary of this topic
+## How the exam asks it
 
 - Series: multiply. Parallel: add. Loop: $\dfrac{G}{1 \pm GH}$ (+ for negative feedback). Error: $\dfrac{E}{R} = \dfrac{1}{1 + GH}$.
 - Moving a summing point past $G$ backwards adds $1/G$; moving a take-off point past $G$ backwards adds $G$ (and the reverse for forwards).
 - Order: series, parallel, inner loops, then move points.
 - Several inputs: superposition.
+
+**Typical GATE-style question:** With $G = 10/(s+1)$ in the forward path and $H = 0.5$ in negative feedback, the closed-loop DC gain is (A) 10 (B) 1.67 (C) 2 (D) 0.5. Answer: (B), $10/(1+5)$.

@@ -90,8 +90,10 @@ $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
 - A signal flow graph is used to find the **transfer function**. It does not by itself tell stability, controllability or observability.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Node = signal (sum of incoming), branch = gain. Paths, loops, non-touching loops.
 - $T = \frac{1}{\Delta}\sum P_k\Delta_k$; $\Delta = 1 - \sum L + \sum(\text{pairs of non-touching}) - \dots$
 - Loop gains carry their signs; negative feedback loops are negative.
+
+**Typical GATE-style question:** A graph has one forward path of gain $G_1G_2$ and two touching loops $-G_1H_1$ and $-G_2H_2$. Mason's formula gives (A) $G_1G_2/(1+G_1H_1+G_2H_2)$ (B) $G_1G_2/(1+G_1H_1+G_2H_2+G_1G_2H_1H_2)$ (C) $G_1G_2$ (D) $G_1G_2/(1-G_1H_1)$. Answer: (A), touching loops give no product term.

@@ -48,8 +48,10 @@ The price of feedback is the risk of **instability**: if the system over-correct
 
 Almost all of this subject treats systems that are **linear** (superposition holds) and **time-invariant** (constant coefficients). For them we can use the Laplace transform and the **transfer function** (Topics 2 and 3). A real system is usually made linear by studying small changes around a working point.
 
-## Summary of this topic
+## How the exam asks it
 
 - Open loop: no feedback; simple but not self-correcting. Closed loop: acts on the error $r - c$; accurate, less sensitive, faster, but may become unstable.
 - Plant, controller, reference, output, error, disturbance.
 - Servomechanism: output follows a moving reference (position/speed). Regulator: output held constant.
+
+**Typical GATE-style question:** Which is an advantage of a closed-loop system over an open-loop one? (A) cheaper (B) always stable (C) less sensitive to parameter changes (D) needs no sensor. Answer: (C).

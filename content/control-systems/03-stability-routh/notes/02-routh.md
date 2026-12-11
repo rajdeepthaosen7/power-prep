@@ -14,6 +14,8 @@ $$b_1 = \frac{a_1a_2 - a_0a_3}{a_1}, \quad b_2 = \frac{a_1a_4 - a_0a_5}{a_1}, \d
 **Routh's criterion:** the number of roots in the right half plane = the number of **sign changes** in the **first column**. The system is stable if and only if the first column has **no sign change** (all elements of the same sign).
 ```
 
+![Count the sign changes down the first column: each one is a right-half-plane root](fig:ct3-routh)
+
 ## The cubic shortcut
 
 For $s^3 + a s^2 + b s + c$ (with all of $a, b, c > 0$):
@@ -115,7 +117,7 @@ $a = 0.75$
 $K = 2$, $a = 0.75$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - First column sign changes = number of RHP roots.
@@ -127,3 +129,5 @@ $K = 2$, $a = 0.75$.
 - Use the cubic shortcut only for cubics; quartics need the full array.
 - Divide by the first element of the row above, not by the element you are computing.
 ```
+
+**Typical GATE-style question:** For $s^3 + 3s^2 + 2s + K = 0$, the range of $K$ for stability is (A) $K>0$ (B) $0<K<6$ (C) $0<K<2$ (D) $K>6$. Answer: (B), from $3\cdot 2 > K$.

@@ -121,7 +121,7 @@ $e_{ss} = \dfrac{a - K}{b}$. (If $K = a$ it becomes zero.)
 
 Steady state is about $t \to \infty$. A **pulse** (a step that switches off after a while) is zero for large $t$, so a **stable** system's output also returns to zero and the steady-state error is **0**, whatever its step error was.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $e_{ss} = \lim_{s\to0} sR(s)/(1 + G(s))$.
@@ -136,3 +136,5 @@ Steady state is about $t \to \infty$. A **pulse** (a step that switches off afte
 - The error-constant formulas need the **open-loop** $G(s)$ of a **unity** feedback system.
 - Check stability first; an unstable system has no steady state.
 ```
+
+**Typical GATE-style question:** A unity-feedback system has $G(s) = 20/(s(s+4))$. The steady-state error for a unit ramp is (A) 0 (B) 0.2 (C) 5 (D) infinite. Answer: (B), $K_v = 20/4 = 5$ and $e_{ss} = 1/K_v$.

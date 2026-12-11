@@ -99,7 +99,9 @@ $s = -\sqrt5$. The complex branches move on a circle of radius $\sqrt5$ round th
 - Adding a **zero** (on the left) pulls the locus to the **left** (more stable) — the idea behind PD and lead compensation.
 ```
 
-## Quick revision
+![Root locus of K/(s(s+1)(s+2)) with all the rules marked](fig:ct4-third)
+
+## How the exam asks it
 
 ```remember
 - Real axis: odd count to the right.
@@ -112,3 +114,5 @@ $s = -\sqrt5$. The complex branches move on a circle of radius $\sqrt5$ round th
 - Count only **real** poles and zeros for the real-axis rule (complex pairs cancel out).
 - A $dK/ds = 0$ root is valid only if it lies on the locus.
 ```
+
+**Typical GATE-style question:** For $G(s)H(s) = K/(s(s+2)(s+4))$, the centroid of the asymptotes is at (A) −1 (B) −2 (C) −3 (D) −6. Answer: (B), $(0-2-4)/3$.

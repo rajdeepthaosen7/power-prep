@@ -6,6 +6,8 @@ For the loop $G(s)H(s) = K\dfrac{N(s)}{D(s)}$, the closed-loop poles satisfy
 
 $$1 + KG_0(s) = 0 \quad\Leftrightarrow\quad D(s) + KN(s) = 0$$
 
+![Root locus of K/(s(s+2)): the two poles meet at −1 and split up and down](fig:ct4-simple)
+
 ## Magnitude and angle conditions
 
 Rewrite as $KG_0(s) = -1$. A complex number equals −1 when its magnitude is 1 and its angle is 180°:
@@ -44,7 +46,7 @@ Yes; $K = 8$ there (closed loop $s^2 + 4s + 8$ has roots $-2 \pm j2$ ✓).
 - The locus is **symmetric about the real axis** (complex roots come in conjugate pairs).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Root locus = closed-loop poles as K: 0 → ∞.
@@ -55,3 +57,5 @@ Yes; $K = 8$ there (closed loop $s^2 + 4s + 8$ has roots $-2 \pm j2$ ✓).
 ```watchout
 - Angles from zeros are **added**, from poles **subtracted**.
 ```
+
+**Typical GATE-style question:** A point $s_0$ lies on the root locus of $G(s)H(s)$ if (A) $|GH| = 1$ at $s_0$ (B) $\angle GH = \pm 180^\circ$ at $s_0$ (C) $GH = 0$ (D) $|GH| = 0$. Answer: (B); the magnitude condition then gives the K.

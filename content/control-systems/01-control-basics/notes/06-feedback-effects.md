@@ -68,8 +68,10 @@ open loop $G(0) = 10$; closed loop $T(0) = 10/11 \approx 0.91$
 Bandwidth (= pole frequency here) rises from 1 to 11 rad/s: gain × bandwidth stays 10 × 1 ≈ 0.91 × 11.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Negative feedback: lowers gain by $1 + GH$; lowers sensitivity ($S_G^T = \frac{1}{1 + GH}$); rejects disturbances; widens bandwidth; may change stability.
 - The feedback element itself must be accurate ($S_H^T \approx -1$).
 - Open-loop sensitivity is 1.
+
+**Typical GATE-style question:** For $T = G/(1+GH)$ with $GH = 99$, the sensitivity of $T$ to $G$ is (A) 1 (B) 0.1 (C) 0.01 (D) 99. Answer: (C), $S = 1/(1+GH)$.
