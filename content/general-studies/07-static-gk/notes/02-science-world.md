@@ -39,3 +39,13 @@
 - **Yellow card** (caution) is used in football, hockey, badminton, table tennis and equestrian events; race-walking judges show a **yellow paddle**.
 - Assam sportspersons: **Hima Das** (athletics, "Dhing Express"), **Lovlina Borgohain** (boxing, Olympic bronze 2020), **Bhogeswar Baruah** (athletics, first Assamese Asian Games gold, 1966), **Shiva Thapa** (boxing), **Ashmita Chaliha** (badminton), **Durga Boro** (football), **Jayanta Talukdar** (archery).
 - India's cultural festival **SARANG** is held in **South Korea**.
+
+## How the exam asks it
+
+```remember
+- Chandrayaan-3 landed near the lunar south pole on 23 August 2023 (now National Space Day).
+- mRNA COVID vaccines: Pfizer-BioNTech and Moderna.
+- Lithium found at Reasi (J&K) and Degana (Rajasthan), 2023.
+```
+
+**Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)

@@ -36,6 +36,8 @@ Later four domains: self-awareness, self-management, social awareness, relations
 Goleman's three-step way to build your EI: **assessment** → find which skill needs work → **training/practice with feedback**.
 ```
 
+![Goleman's five components of emotional intelligence](fig:gs1-goleman)
+
 ## Bar-On model (EQ-i)
 
 ```remember
@@ -57,3 +59,13 @@ Five composite scales: **intrapersonal, interpersonal, stress management, adapta
 ```watchout
 "Emotional intelligence is the best predictor of success in life" is a popular claim, **not** a scientific description of EI.
 ```
+
+## How the exam asks it
+
+```remember
+- EI defined by Salovey and Mayer (1990); made famous by Goleman (1995).
+- Ability model → MSCEIT (right and wrong answers). Trait model → Petrides. Mixed → Goleman, Bar-On.
+- Genos model is built for the workplace.
+```
+
+**Typical APSC question:** The EI test that has right and wrong answers, like an ability test, is (A) EQ-i (B) TEIQue (C) MSCEIT (D) 360-degree rating. Answer: (C)

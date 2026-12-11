@@ -57,3 +57,12 @@
 | Lethargic | sluggish | energetic |
 | Opulent | rich | poor |
 | Vindictive | revengeful | forgiving |
+
+## How the exam asks it
+
+```remember
+- Break unknown words into roots: bene = good, mal = bad, pre = before.
+- For antonyms, think of the synonym first, then its opposite; skip options that are synonyms.
+```
+
+**Typical APSC question:** The antonym of BURGEONING is (A) flourishing (B) dwindling (C) growing (D) spreading. Answer: (B)

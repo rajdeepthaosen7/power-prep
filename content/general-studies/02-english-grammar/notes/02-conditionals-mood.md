@@ -70,3 +70,13 @@ Positive sentence → negative tag; negative sentence → positive tag. The tag 
 | **advice / advise** | noun / verb |
 | **beside / besides** | next to / in addition to |
 | **fewer / less** | countable / uncountable |
+
+## How the exam asks it
+
+```remember
+- If + past perfect → would have + past participle (impossible past).
+- Positive statement → negative tag, and the other way round.
+- An adverb describes a verb ("she sings sweetly"); after linking verbs like look or feel, use an adjective.
+```
+
+**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B)

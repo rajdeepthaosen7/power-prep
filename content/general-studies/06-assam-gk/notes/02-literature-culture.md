@@ -35,3 +35,13 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 - Assam's GI tags include muga silk, Joha rice, Tezpur litchi, Bhut Jolokia, Karbi Anglong ginger, gamosa.
 - Folk theatres of India: Tamasha – Maharashtra; Therukoothu – Tamil Nadu; Theyyam – Kerala; Jatra – West Bengal; **Bhaona – Assam**; Dashavatar – Goa/Konkan.
 ```
+
+## How the exam asks it
+
+```remember
+- Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
+- Sankardev: Ekasarana Dharma, Bhaona, Borgeet, Sattriya.
+- Titles: Rupkonwar (Jyoti Prasad Agarwala), Kalaguru (Bishnu Prasad Rabha), Sudhakantha (Bhupen Hazarika).
+```
+
+**Typical APSC question:** Who is known as Rupkonwar? (A) Bishnu Prasad Rabha (B) Bhupen Hazarika (C) Jyoti Prasad Agarwala (D) Lakshminath Bezbaroa. Answer: (C)

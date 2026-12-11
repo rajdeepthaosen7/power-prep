@@ -53,3 +53,13 @@ should be "would have lost"
 | **raise** | lift something | raise – raised – raised |
 
 *A pair of sharp scissors **is lying** on the table* — singular ("a pair") and *lie* (rest). *Is laying* would mean it is putting something down. *She **laid** the book on the table* (put). *He **lay** down* (rested).
+
+## How the exam asks it
+
+```remember
+- Find the real subject; ignore phrases like "along with", "as well as".
+- "Each", "every", "either", "neither" take a singular verb.
+- Lie (rest) – lay – lain; lay (put) – laid – laid.
+```
+
+**Typical APSC question:** Choose the correct verb: "The captain, along with his players, ___ arrived." (A) have (B) has (C) are (D) were. Answer: (B)

@@ -33,3 +33,13 @@
 - **Validity:** the test measures **what it claims** to measure.
 A test can be **reliable but not valid** (a clock that is always 10 minutes fast) — but it cannot be valid without being reliable.
 ```
+
+## How the exam asks it
+
+```remember
+- Fluid intelligence falls with age; crystallised grows (Cattell).
+- Gardner: eight intelligences (a dancer shows bodily-kinesthetic).
+- Big Five = OCEAN. Reliable = consistent; valid = measures what it claims.
+```
+
+**Typical APSC question:** A test that gives the same result every time but does not measure what it claims to measure is (A) valid but not reliable (B) reliable but not valid (C) both (D) neither. Answer: (B)

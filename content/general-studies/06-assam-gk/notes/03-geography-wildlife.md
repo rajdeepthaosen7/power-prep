@@ -36,3 +36,13 @@
 ```remember
 State symbols: animal **one-horned rhinoceros**, bird **white-winged wood duck (Deo hanh)**, flower **Kopou phool (foxtail orchid)**, tree **Hollong**.
 ```
+
+## How the exam asks it
+
+```remember
+- Majuli: largest river island; Umananda: smallest inhabited river island.
+- Kaziranga and Manas are UNESCO World Heritage Sites.
+- Pobitora (Morigaon): highest density of one-horned rhinos. Hollongapar Gibbon: Jorhat.
+```
+
+**Typical APSC question:** Pobitora Wildlife Sanctuary is in which district? (A) Nagaon (B) Morigaon (C) Jorhat (D) Golaghat. Answer: (B)

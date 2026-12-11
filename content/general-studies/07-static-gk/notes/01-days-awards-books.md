@@ -1,3 +1,5 @@
+Static GK is the one part of Paper II where thinking does not help and memory does. The good news is that the same facts come back year after year. Read the tables a little at a time, more than once, rather than all at once.
+
 ## Important days
 
 | Date | Day |
@@ -62,3 +64,13 @@
 ## Abbreviations often asked
 
 **GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa (expanded); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
+
+## How the exam asks it
+
+```remember
+- 5 June World Environment Day; 21 June Yoga Day; 14 November Children's Day in India.
+- 28 February National Science Day (Raman effect).
+- 16 December Vijay Diwas; 26 July Kargil Vijay Diwas.
+```
+
+**Typical APSC question:** National Science Day in India is celebrated on (A) 11 May (B) 28 February (C) 5 September (D) 14 November. Answer: (B)

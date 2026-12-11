@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 282">
+<circle cx="130.0" cy="140.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="130.0" y1="140.0" x2="130.0" y2="50.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="130.0" y="39.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<line x1="130.0" y1="140.0" x2="220.0" y2="140.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="236.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">E</text>
+<line x1="130.0" y1="140.0" x2="130.0" y2="230.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="130.0" y="251.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<line x1="130.0" y1="140.0" x2="40.0" y2="140.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="24.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">W</text>
+<line x1="130.0" y1="140.0" x2="193.6" y2="76.4" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="205.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NE</text>
+<line x1="130.0" y1="140.0" x2="66.4" y2="76.4" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="55.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NW</text>
+<line x1="130.0" y1="140.0" x2="66.4" y2="203.6" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="55.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SW</text>
+<line x1="130.0" y1="140.0" x2="193.6" y2="203.6" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="205.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SE</text>
+<circle cx="340.0" cy="220.0" r="5.0" fill="#1f9d55" stroke="none"/>
+<text x="332.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">start</text>
+<line x1="340.0" y1="220.0" x2="340.0" y2="121.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="340.0,112.0 344.1,121.0 335.9,121.0" fill="#2f6bff"/>
+<text x="332.0" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">3 km N</text>
+<line x1="340.0" y1="112.0" x2="475.0" y2="112.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="484.0,112.0 475.0,116.0 475.0,108.0" fill="#2f6bff"/>
+<text x="412.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">turn right: 4 km E</text>
+<line x1="340.0" y1="220.0" x2="484.0" y2="112.0" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="426.0" y="184.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">5 km from start, towards NE</text>
+<text x="330.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right turn = clockwise 90°; the straight-line distance comes from Pythagoras (3-4-5)</text>
+</svg>

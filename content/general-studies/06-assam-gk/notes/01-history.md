@@ -34,3 +34,13 @@ In 2023, AEGCL asked about 10 Assam questions and APGCL about 6 (writers, freedo
 - States carved out of Assam: Nagaland (1963), Meghalaya (1972), and Mizoram and Arunachal Pradesh (UTs 1972; states 1987).
 - Capital moved from Shillong to **Dispur** (1972–73).
 ```
+
+## How the exam asks it
+
+```remember
+- Sukaphaa founded the Ahom kingdom (1228); 2 December = Asom Divas.
+- Lachit Borphukan won Saraighat (1671); 24 November = Lachit Divas.
+- Treaty of Yandabo, 1826; Assam Accord, 15 August 1985 (cut-off 25 March 1971).
+```
+
+**Typical APSC question:** The Battle of Saraighat (1671) was won by (A) Sukaphaa (B) Lachit Borphukan (C) Rudra Singha (D) Gadadhar Singha. Answer: (B)
