@@ -1,3 +1,5 @@
+A transistor is a valve where a small current at the base controls a much bigger current at the collector. To use it as an amplifier we park it in the middle of its range (the Q point) so the signal can swing both ways. To use it as a switch we push it fully on (saturation) or fully off (cut-off). Most questions are about finding that Q point.
+
 ## BJT basics
 
 ```formula
@@ -31,6 +33,8 @@ $4.9$ mA < 9.3 mA
 :::answer
 **Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
 ```
+
+![BJT output characteristics with the dc load line and the Q point](fig:ad6-bjt)
 
 ## Biasing
 
@@ -84,3 +88,14 @@ $13.0$
 :::answer
 **13 dB.**
 ```
+
+## How the exam asks it
+
+```remember
+- $I_C = \beta I_B$, $I_E = I_B + I_C$, $\alpha = \beta/(1+\beta)$.
+- Active region: BE forward, BC reverse. Saturation: both forward. Cut-off: both reverse.
+- Voltage-divider bias gives the most stable Q point.
+- CE: high voltage gain with 180° phase shift; CC (emitter follower): gain about 1, high input and low output resistance.
+```
+
+**Typical GATE-style question:** A transistor has β = 99. Its α is (A) 0.99 (B) 0.9 (C) 1.01 (D) 0.5. Answer: (A)

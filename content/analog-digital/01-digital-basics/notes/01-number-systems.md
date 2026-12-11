@@ -89,9 +89,11 @@ Check with weights: $-128 + 64 + 32 + 4 + 1 = -27$. ✓
 - **Parity bit**: added to make the number of 1s even (even parity) or odd (odd parity), to detect single-bit errors.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Place values; conversions by repeated division (integers) and multiplication (fractions).
 - Hex = 4 bits, octal = 3 bits per digit.
 - 2's complement = invert + 1; MSB is the sign; 8 bits: −128 to +127.
 - BCD uses 0000–1001 only; Gray code changes one bit at a time.
+
+**Typical GATE-style question:** The 2's complement of the 8-bit number 0000 0110 (decimal 6) is (A) 1111 1001 (B) 1111 1010 (C) 1000 0110 (D) 0000 0101. Answer: (B)

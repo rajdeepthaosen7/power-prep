@@ -1,3 +1,5 @@
+A gate forgets everything the moment its inputs change. A flip-flop remembers: it holds one bit until the clock tells it to look again. Every counter, register and memory is built from these one-bit memories, and almost every exam question here is just reading a truth table carefully, one clock edge at a time.
+
 ## Combinational versus sequential
 
 ```definition
@@ -103,3 +105,14 @@ Cures: make the clock pulse width shorter than the propagation delay, use **edge
 - **Setup time:** D must be stable for this time **before** the clock edge.
 - **Hold time:** D must stay stable for this time **after** the edge.
 - **Propagation delay:** clock edge to output change.
+
+## How the exam asks it
+
+```remember
+- SR: S = R = 1 is not allowed. JK: J = K = 1 toggles. D: Q follows D. T: T = 1 toggles.
+- Latch is level-triggered; flip-flop is edge-triggered.
+- Race-around happens in a level-triggered JK with J = K = 1 when the clock pulse is longer than the propagation delay; a master-slave or edge-triggered JK cures it.
+- To make a T flip-flop from a JK, tie J = K = T; a D from a JK: J = D, K = D'.
+```
+
+**Typical GATE-style question:** A JK flip-flop with J = K = 1 is clocked. Its output (A) stays the same (B) resets to 0 (C) sets to 1 (D) toggles. Answer: (D)

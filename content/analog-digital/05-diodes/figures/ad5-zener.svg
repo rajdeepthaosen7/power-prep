@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 320">
+<line x1="407.3" y1="156.0" x2="520.5" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="522.5,156.0 516.5,153.0 516.5,159.0" fill="currentColor"/>
+<line x1="407.3" y1="288.0" x2="407.3" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="407.3,16.0 404.3,22.0 410.3,22.0" fill="currentColor"/>
+<text x="528.5" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="413.3" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
+<polyline points="407.3,156.0 437.0,154.1 443.0,137.2 447.0,43.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="407.3,156.0 179.1,157.9 159.2,167.3 151.8,268.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="60.0" y1="156.0" x2="407.3" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="455.4" y="73.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">forward: about 0.7 V</text>
+<text x="159.2" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−Vz</text>
+<text x="146.3" y="171.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">knee: I_ZK</text>
+<text x="143.8" y="261.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">I_Zmax (power limit)</text>
+<text x="164.3" y="216.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">voltage stays near Vz</text>
+<text x="164.3" y="231.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">while current changes a lot</text>
+</svg>

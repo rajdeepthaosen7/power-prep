@@ -51,7 +51,7 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 - A parity checker XORs all received bits: 0 means no (single-bit) error for even parity.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - 1-bit: $A\bar B$, $\bar AB$, XNOR.
@@ -62,3 +62,5 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 ```watchout
 - "A greater than B" for 2 bits is 6, not 10 (10 would be $A \ge B$).
 ```
+
+**Typical GATE-style question:** For one-bit inputs A and B, the output A > B of a comparator is (A) A'B (B) AB' (C) A ⊕ B (D) (A ⊕ B)'. Answer: (B)

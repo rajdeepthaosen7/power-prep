@@ -89,7 +89,7 @@ Name a feedback circuit by two questions:
 - The non-inverting amplifier: divider across the output (voltage sampled), fed-back voltage in series with the input at the − terminal (voltage mixed) → **voltage–voltage**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $A_f = A/(1 + A\beta) \approx 1/\beta$.
@@ -102,3 +102,5 @@ Name a feedback circuit by two questions:
 - Feedback reaching the + input is not always positive: check for an inverter in the loop.
 - Series mixing raises $R_{in}$ — not the other way round.
 ```
+
+**Typical GATE-style question:** An op-amp non-inverting amplifier uses which type of negative feedback? (A) voltage-series (B) current-series (C) voltage-shunt (D) current-shunt. Answer: (A)

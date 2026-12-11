@@ -1,3 +1,5 @@
+A diode is a one-way door for current. Almost every diode question becomes easy if you first guess which diodes are on, replace each one by its model (a short, or a 0.7 V drop), solve the circuit, and then check that your guess was right. Clippers and clampers are just clever ways of using that one-way door to cut or shift a waveform.
+
 ## The p-n junction diode
 
 ```definition
@@ -54,6 +56,8 @@ PIV $= 2V_m = 28.3$ V
 **28.3 V.**
 ```
 
+![Clipper and clamper outputs for a sine input](fig:ad5-clip)
+
 ## Clippers and clampers
 
 ```definition
@@ -66,3 +70,14 @@ PIV $= 2V_m = 28.3$ V
 - Clipper: shape changes, no capacitor (needed).
 - Clamper: shape same, DC level changes; needs $RC \gg T$.
 ```
+
+## How the exam asks it
+
+```remember
+- Silicon diode drop about 0.7 V; germanium about 0.3 V.
+- Clipper: removes the part of the wave beyond a level.
+- Clamper (capacitor + diode): shifts the whole wave so a peak sits at a set level; peak-to-peak stays the same.
+- Assume a state, solve, check the current direction and the voltage across each diode.
+```
+
+**Typical GATE-style question:** A sine wave of 10 V peak is applied to an ideal positive clamper. The output swings between (A) −10 V and +10 V (B) 0 and +20 V (C) 0 and +10 V (D) −20 V and 0. Answer: (B)

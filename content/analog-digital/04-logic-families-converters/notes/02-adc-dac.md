@@ -1,3 +1,5 @@
+The real world is analog and a processor is digital, so every measuring system has a converter at its door. A DAC turns a number into a voltage; an ADC turns a voltage into a number. The exam mostly checks two ideas: the size of one step (resolution) and how fast each type of converter works.
+
 ## Digital-to-analog converter (DAC)
 
 ```formula
@@ -66,3 +68,14 @@ $T_B$
 - Quantisation error: ±½ LSB.
 - Sample-and-hold circuit keeps the input steady during conversion.
 ```
+
+## How the exam asks it
+
+```remember
+- Resolution (step size) of an n-bit DAC = $V_{FS}/(2^n - 1)$ (or $V_{ref}/2^n$, as the question defines).
+- R-2R ladder needs only two resistor values.
+- Flash ADC: fastest, needs $2^n - 1$ comparators. Successive approximation: n clock cycles. Dual slope: slow, accurate, rejects noise.
+- Counter-type ADC: up to $2^n$ clock cycles.
+```
+
+**Typical GATE-style question:** The number of comparators needed in an 8-bit flash ADC is (A) 8 (B) 255 (C) 256 (D) 16. Answer: (B)

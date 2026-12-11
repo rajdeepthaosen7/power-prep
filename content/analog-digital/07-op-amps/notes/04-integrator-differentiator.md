@@ -31,6 +31,8 @@ The output is the (inverted) integral of the input. In plain words: the input cu
 - At DC the gain is infinite (the capacitor is an open circuit), so any DC input or offset drives the output into **saturation**. Practical integrators add a large resistor across $C$.
 ```
 
+![An integrator turns a square wave into a triangle wave](fig:ad7-integ)
+
 ## The differentiator
 
 Input capacitor $C$, feedback resistor $R$.
@@ -84,7 +86,7 @@ $0^\circ$ at $\omega = 0$, $-90^\circ$ at $\omega = 1/RC$, $-180^\circ$ as $\ome
 $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180°). Swapping $R$ and $C$ gives the phase-lead version.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $-Z_f/Z_1$ works with any impedances.
@@ -97,3 +99,5 @@ $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180
 - Do not mix up the two: capacitor in **feedback** = integrator; capacitor at the **input** = differentiator.
 - An all-pass does not change the amplitude at any frequency.
 ```
+
+**Typical GATE-style question:** A square wave is applied to an op-amp integrator. The output is (A) a square wave (B) a triangular wave (C) a sine wave (D) spikes. Answer: (B)

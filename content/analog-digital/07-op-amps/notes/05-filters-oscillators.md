@@ -105,7 +105,7 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 | Crystal | crystal's resonance | | most **stable** |
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Active filters need no inductors; can give gain.
@@ -119,3 +119,5 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 - Cascaded LPF + HPF is band-**pass**, not band-stop.
 - The general Wien frequency has a square root of the product of all four.
 ```
+
+**Typical GATE-style question:** In a Wien-bridge oscillator the frequency of oscillation is (A) 1/(2πRC) (B) 1/(2π√6 RC) (C) 1/(RC) (D) 2πRC. Answer: (A)

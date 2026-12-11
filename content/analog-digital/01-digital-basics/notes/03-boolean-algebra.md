@@ -79,8 +79,10 @@ $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
 :::answer $\ans{F = \prod M(2, 4, 6)}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - De Morgan, absorption, $A + \bar AB = A + B$, $A + BC = (A + B)(A + C)$, consensus.
 - Minterm: product true for one row; maxterm: sum false for one row.
 - $\sum m(\text{ones}) = \prod M(\text{zeros})$.
+
+**Typical GATE-style question:** The expression A + A'B simplifies to (A) A (B) B (C) A + B (D) AB. Answer: (C)
