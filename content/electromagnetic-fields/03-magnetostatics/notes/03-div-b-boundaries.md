@@ -102,7 +102,7 @@ $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 100.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\Phi = \int\mathbf B\cdot d\mathbf S$; $\oint\mathbf B\cdot d\mathbf S = 0$; $\nabla\cdot\mathbf B = 0$ (no monopoles, solenoidal).
@@ -114,3 +114,5 @@ $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 - Normal **B** is continuous, not normal **H**.
 - "Divergence zero" tests a magnetic field; "curl zero" tests an electrostatic field.
 ```
+
+**Typical GATE-style question:** ∇ · B = 0 means (A) B is conservative (B) magnetic monopoles do not exist (C) B is zero everywhere (D) current is zero. Answer: (B)

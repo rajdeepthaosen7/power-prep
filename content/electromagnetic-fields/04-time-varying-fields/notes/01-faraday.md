@@ -59,7 +59,7 @@ $1$ V
 1 V.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $e = -d\psi/dt$; Lenz = the minus sign (opposes the change).
@@ -70,3 +70,5 @@ $1$ V
 ```watchout
 - Use **rms** emf for average power: $P = E_{rms}^2/R$.
 ```
+
+**Typical GATE-style question:** Faraday's law in point form is (A) ∇ × E = −∂B/∂t (B) ∇ · E = ρ/ε (C) ∇ × H = J (D) ∇ · B = 0. Answer: (A)

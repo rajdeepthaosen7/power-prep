@@ -48,3 +48,13 @@ $E_{2y} = 1.6$
 - The **normal** component of $E$ jumps (it is $D_n$ that is continuous); the **tangential** component of $D$ jumps (it is $E_t$ that is continuous).
 - Conductor–dielectric boundary: $E_t = 0$, $D_n = \rho_s$.
 ```
+
+## How the exam asks it
+
+```remember
+- $\mathbf D = \varepsilon_0\varepsilon_r\mathbf E$; polarisation $\mathbf P = \varepsilon_0\chi_e\mathbf E$, $\varepsilon_r = 1 + \chi_e$.
+- At a boundary with no free surface charge: tangential $E$ is continuous, normal $D$ is continuous.
+- $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.
+```
+
+**Typical GATE-style question:** At the boundary between two dielectrics with no free surface charge, which quantity is continuous? (A) normal E (B) tangential D (C) normal D (D) all of E. Answer: (C)

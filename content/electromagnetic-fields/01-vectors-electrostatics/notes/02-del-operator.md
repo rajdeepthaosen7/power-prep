@@ -105,10 +105,12 @@ $5 + c = 0$
 - The field $\vec a_R/R^2$ has zero divergence away from the origin, but its divergence **integrated over a sphere that contains the origin** is $4\pi$ (all the source is at the centre).
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Gradient (of a scalar) → vector, points uphill fastest.
 - Divergence → scalar, outflow per unit volume; divergence theorem turns a closed-surface integral into a volume integral.
 - Curl → vector, swirl; Stokes' theorem turns a closed-path integral into a surface integral.
 - curl grad = 0, div curl = 0.
 - Conservative: curl = 0 (electrostatic $\vec E$). Solenoidal: divergence = 0 ($\vec B$).
+
+**Typical GATE-style question:** A field with zero curl everywhere is called (A) solenoidal (B) conservative (irrotational) (C) rotational (D) harmonic. Answer: (B)

@@ -149,12 +149,14 @@ $\theta = 90°$
 - $\vec a_x \times \vec a_x = 0$, not 1. It is the **dot** product $\vec a_x \cdot \vec a_x$ that equals 1.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - A unit vector = vector ÷ its length; distance vector = end point − start point.
 - Dot product: scalar, $AB\cos\theta$, zero for perpendicular vectors.
 - Cross product: vector, $AB\sin\theta$, zero for parallel vectors, changes sign when the order is changed.
 - Use cylindrical coordinates for lines and wires, spherical for points and spheres.
+
+**Typical GATE-style question:** If A · B = 0 for two non-zero vectors, then A and B are (A) parallel (B) perpendicular (C) equal (D) opposite. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator'), 1, 'Gradient, divergence and curl', '## Gradient
 
@@ -263,13 +265,15 @@ $5 + c = 0$
 - The field $\vec a_R/R^2$ has zero divergence away from the origin, but its divergence **integrated over a sphere that contains the origin** is $4\pi$ (all the source is at the centre).
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Gradient (of a scalar) → vector, points uphill fastest.
 - Divergence → scalar, outflow per unit volume; divergence theorem turns a closed-surface integral into a volume integral.
 - Curl → vector, swirl; Stokes'' theorem turns a closed-path integral into a surface integral.
 - curl grad = 0, div curl = 0.
 - Conservative: curl = 0 (electrostatic $\vec E$). Solenoidal: divergence = 0 ($\vec B$).
+
+**Typical GATE-style question:** A field with zero curl everywhere is called (A) solenoidal (B) conservative (irrotational) (C) rotational (D) harmonic. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field'), 1, 'Coulomb''s law and electric field', '## Coulomb''s law
 
@@ -370,12 +374,14 @@ $0.716 + 0.444\alpha = 0 \Rightarrow \alpha = -1.61$
 - Line charge: $1/r$; point charge: $1/r^2$; infinite sheet: no change with distance.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$; $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$; $\varepsilon$ in F/m.
 - $\vec E = \vec F/q$ in V/m; add fields of many charges as vectors.
 - Point $1/r^2$, line $1/r$, sheet constant, ring centre zero.
 - Forces inside a group of charges add to zero.
+
+**Typical GATE-style question:** If the distance between two point charges is doubled, the force between them becomes (A) double (B) half (C) one-fourth (D) four times. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss'), 1, 'Electric flux and Gauss''s law', '## Electric flux and flux density
 
@@ -454,6 +460,8 @@ $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
 ```
 
+![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)
+
 ## Conductors in electrostatics
 
 ```remember
@@ -471,13 +479,55 @@ $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 - $\oint \vec D \cdot d\vec S = Q$, not $Q/\varepsilon_0$. It is the flux of $\vec E$ that equals $Q/\varepsilon_0$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $\vec D = \varepsilon_0\varepsilon_r\vec E$ (C/m²); flux $\psi = \int\vec D \cdot d\vec S$ (C).
 - Gauss: $\oint\vec D \cdot d\vec S = Q_{\text{enc}}$; point form $\nabla \cdot \vec D = \rho_v$.
 - Charged insulating sphere: $E \propto r$ inside, $E \propto 1/r^2$ outside.
 - Conductors: $E = 0$ inside, charge on the outer surface, field normal at the surface.
+
+**Typical GATE-style question:** The electric field at a distance r from an infinite line charge varies as (A) 1/r² (B) 1/r (C) r (D) independent of r. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss') AND cs.slug = 'main'), 'em1-gauss', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 275">
+<circle cx="110.0" cy="130.0" r="60.0" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="110" cy="130" rx="60" ry="16" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="110.0" cy="130.0" r="5.0" fill="#e5484d" stroke="none"/>
+<line x1="124.0" y1="130.0" x2="186.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="192.0,130.0 186.0,132.7 186.0,127.3" fill="#e5484d"/>
+<line x1="119.9" y1="120.1" x2="163.7" y2="76.3" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,72.0 165.6,78.2 161.8,74.4" fill="#e5484d"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="54.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="110.0,48.0 112.7,54.0 107.3,54.0" fill="#e5484d"/>
+<line x1="100.1" y1="120.1" x2="56.3" y2="76.3" stroke="#e5484d" stroke-width="1.4"/><polygon points="52.0,72.0 58.2,74.4 54.4,78.2" fill="#e5484d"/>
+<line x1="96.0" y1="130.0" x2="34.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="28.0,130.0 34.0,127.3 34.0,132.7" fill="#e5484d"/>
+<line x1="100.1" y1="139.9" x2="56.3" y2="183.7" stroke="#e5484d" stroke-width="1.4"/><polygon points="52.0,188.0 54.4,181.8 58.2,185.6" fill="#e5484d"/>
+<line x1="110.0" y1="144.0" x2="110.0" y2="206.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="110.0,212.0 107.3,206.0 112.7,206.0" fill="#e5484d"/>
+<line x1="119.9" y1="139.9" x2="163.7" y2="183.7" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,188.0 161.8,185.6 165.6,181.8" fill="#e5484d"/>
+<text x="110.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">point charge: sphere</text>
+<text x="110.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = Q / (4πε₀r²)</text>
+<ellipse cx="330" cy="70" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="330" cy="190" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="290.0" y1="70.0" x2="290.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="370.0" y1="70.0" x2="370.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="330.0" y1="45.0" x2="330.0" y2="215.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="334.0" y1="95.0" x2="394.0" y2="95.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,95.0 394.0,97.7 394.0,92.3" fill="#e5484d"/>
+<line x1="326.0" y1="95.0" x2="266.0" y2="95.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,95.0 266.0,92.3 266.0,97.7" fill="#e5484d"/>
+<line x1="334.0" y1="130.0" x2="394.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,130.0 394.0,132.7 394.0,127.3" fill="#e5484d"/>
+<line x1="326.0" y1="130.0" x2="266.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,130.0 266.0,127.3 266.0,132.7" fill="#e5484d"/>
+<line x1="334.0" y1="165.0" x2="394.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,165.0 394.0,167.7 394.0,162.3" fill="#e5484d"/>
+<line x1="326.0" y1="165.0" x2="266.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,165.0 266.0,162.3 266.0,167.7" fill="#e5484d"/>
+<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">line charge: cylinder</text>
+<text x="330.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρL / (2πε₀r)</text>
+<polygon points="500,80 560,60 560,190 500,210" stroke="#e5484d" fill="#e5484d" fill-opacity="0.15" stroke-width="1.6"/>
+<rect x="505" y="118" width="50" height="30" rx="4" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line x1="565.0" y1="100.0" x2="614.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,100.0 614.0,102.7 614.0,97.3" fill="#e5484d"/>
+<line x1="495.0" y1="100.0" x2="446.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,100.0 446.0,97.3 446.0,102.7" fill="#e5484d"/>
+<line x1="565.0" y1="135.0" x2="614.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,135.0 614.0,137.7 614.0,132.3" fill="#e5484d"/>
+<line x1="495.0" y1="135.0" x2="446.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,135.0 446.0,132.3 446.0,137.7" fill="#e5484d"/>
+<line x1="565.0" y1="170.0" x2="614.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,170.0 614.0,172.7 614.0,167.3" fill="#e5484d"/>
+<line x1="495.0" y1="170.0" x2="446.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,170.0 446.0,167.3 446.0,172.7" fill="#e5484d"/>
+<text x="540.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheet: small pillbox</text>
+<text x="540.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρs / (2ε₀), same at any distance</text>
+<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pick a closed surface (dashed) where E is the same everywhere on it; then E × area = charge inside / ε₀</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential'), 1, 'Electric potential', '## Potential and potential difference
 
 ```definition
@@ -558,13 +608,45 @@ $\vec E = -6\vec a_x - \vec a_y + 2\vec a_z$
 - A point can have zero field but non-zero potential (centre of a charged ring), or zero potential but non-zero field (midpoint between $+q$ and $-q$).
 ```
 
-## Summary of this topic
+![Field lines and equipotentials of a point charge cross at right angles](fig:em1-equip)
+
+## How the exam asks it
 
 - $V = \dfrac{Q}{4\pi\varepsilon r}$, a scalar; potentials add directly.
 - Work $= q\,\Delta V$, independent of the path.
 - $\vec E = -\nabla V$; uniform field $E = V/d$.
 - Field lines ⟂ equipotentials; a conductor is an equipotential body.
+
+**Typical GATE-style question:** The potential is V = 2x² + 3y (volts). The electric field at the point (1, 0) is (A) −4ax − 3ay (B) 4ax + 3ay (C) −2ax − 3ay (D) 0. Answer: (A), because E = −∇V.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential') AND cs.slug = 'main'), 'em1-equip', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 300">
+<circle cx="170.0" cy="150.0" r="40.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="70.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="100.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="7.0" fill="#e5484d" stroke="none"/>
+<text x="170.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<line x1="182.0" y1="150.0" x2="289.0" y2="150.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="295.0,150.0 289.0,152.7 289.0,147.3" fill="#e5484d"/>
+<line x1="180.4" y1="144.0" x2="273.1" y2="90.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="278.3,87.5 274.4,92.8 271.7,88.2" fill="#e5484d"/>
+<line x1="176.0" y1="139.6" x2="229.5" y2="46.9" stroke="#e5484d" stroke-width="1.3"/><polygon points="232.5,41.7 231.8,48.3 227.2,45.6" fill="#e5484d"/>
+<line x1="170.0" y1="138.0" x2="170.0" y2="31.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="170.0,25.0 172.7,31.0 167.3,31.0" fill="#e5484d"/>
+<line x1="164.0" y1="139.6" x2="110.5" y2="46.9" stroke="#e5484d" stroke-width="1.3"/><polygon points="107.5,41.7 112.8,45.6 108.2,48.3" fill="#e5484d"/>
+<line x1="159.6" y1="144.0" x2="66.9" y2="90.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="61.7,87.5 68.3,88.2 65.6,92.8" fill="#e5484d"/>
+<line x1="158.0" y1="150.0" x2="51.0" y2="150.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="45.0,150.0 51.0,147.3 51.0,152.7" fill="#e5484d"/>
+<line x1="159.6" y1="156.0" x2="66.9" y2="209.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="61.7,212.5 65.6,207.2 68.3,211.8" fill="#e5484d"/>
+<line x1="164.0" y1="160.4" x2="110.5" y2="253.1" stroke="#e5484d" stroke-width="1.3"/><polygon points="107.5,258.3 108.2,251.7 112.8,254.4" fill="#e5484d"/>
+<line x1="170.0" y1="162.0" x2="170.0" y2="269.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="170.0,275.0 167.3,269.0 172.7,269.0" fill="#e5484d"/>
+<line x1="176.0" y1="160.4" x2="229.5" y2="253.1" stroke="#e5484d" stroke-width="1.3"/><polygon points="232.5,258.3 227.2,254.4 231.8,251.7" fill="#e5484d"/>
+<line x1="180.4" y1="156.0" x2="273.1" y2="209.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="278.3,212.5 271.7,211.8 274.4,207.2" fill="#e5484d"/>
+<text x="274.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V3</text>
+<text x="240.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V2</text>
+<text x="208.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V1</text>
+<text x="330.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: field lines (direction of E)</text>
+<text x="330.0" y="104.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue dashed: equipotential surfaces</text>
+<text x="330.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">they always cross at right angles</text>
+<text x="330.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">moving along an equipotential takes no work</text>
+<text x="330.0" y="188.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">E = −grad V: E points towards falling V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
 ### Formulas
@@ -609,7 +691,9 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Field inside a charged **insulating** sphere is not zero; inside a **conductor** it is.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', '## Current and current density
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', 'In a conductor the charges are free to move, so they keep moving until the field inside is zero. That one fact explains almost everything here: the charge sits on the surface, the whole conductor is at one potential, and the field just outside leaves the surface at right angles. The method of images is a neat trick built on the same idea.
+
+## Current and current density
 
 ```formula
 $$I = \int_S\vec J\cdot d\vec S, \qquad \vec J = \sigma\vec E\ \ \text{(point form of Ohm''s law)}$$
@@ -660,6 +744,8 @@ $-999.1$ V/m
 - Images are why a transmission line''s capacitance to earth is calculated with an image conductor below ground.
 ```
 
+![Method of images: a charge above a grounded plane](fig:em2-images)
+
 ## Poisson''s and Laplace''s equations
 
 ```formula
@@ -682,7 +768,40 @@ $-\dfrac{V_0}{d}\hat a_x$
 :::answer
 **$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
 ```
+
+## How the exam asks it
+
+```remember
+- $\mathbf J = \sigma\mathbf E$; $I = \int \mathbf J\cdot d\mathbf S$.
+- Inside a conductor in equilibrium: $E = 0$, charge only on the surface, whole body equipotential.
+- Just outside: $E$ normal to the surface, $E = \rho_s/\varepsilon$.
+- Poisson: $\nabla^2 V = -\rho_v/\varepsilon$; Laplace (charge-free): $\nabla^2 V = 0$.
+```
+
+**Typical GATE-style question:** Inside a conductor in electrostatic equilibrium, the electric field is (A) maximum (B) zero (C) equal to the surface field (D) infinite. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-images', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<rect x="60" y="160" width="280" height="90" fill="currentColor" opacity="0.07"/>
+<line x1="60.0" y1="160.0" x2="340.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="70.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">grounded plane (V = 0)</text>
+<circle cx="200.0" cy="80.0" r="8.0" fill="#e5484d" stroke="none"/>
+<text x="214.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q at height h</text>
+<circle cx="200.0" cy="240.0" r="8.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="214.0" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">image −Q at depth h</text>
+<path d="M 200 88 Q 150 110 110 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 175 110 155 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 224 110 245 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 249 110 290 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<line x1="200.0" y1="88.0" x2="200.0" y2="152.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="200.0,158.0 197.3,152.0 202.7,152.0" fill="#e5484d"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="230.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the plane can be removed and</text>
+<text x="400.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">replaced by an equal and opposite</text>
+<text x="400.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">charge at the mirror point</text>
+<text x="400.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the field above the plane is</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">unchanged; below it is zero</text>
+<text x="400.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">force on Q = Q² / (4πε₀(2h)²)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics'), 1, 'Dielectrics and boundary conditions', '## Dielectrics and polarisation
 
 A **dielectric** (insulator) has no free charges, but its molecules form tiny **dipoles** when placed in an electric field. This alignment is **polarisation** $\vec P$ (dipole moment per unit volume). It reduces the field inside the material.
@@ -733,8 +852,20 @@ $E_{2y} = 1.6$
 - The **normal** component of $E$ jumps (it is $D_n$ that is continuous); the **tangential** component of $D$ jumps (it is $E_t$ that is continuous).
 - Conductor–dielectric boundary: $E_t = 0$, $D_n = \rho_s$.
 ```
+
+## How the exam asks it
+
+```remember
+- $\mathbf D = \varepsilon_0\varepsilon_r\mathbf E$; polarisation $\mathbf P = \varepsilon_0\chi_e\mathbf E$, $\varepsilon_r = 1 + \chi_e$.
+- At a boundary with no free surface charge: tangential $E$ is continuous, normal $D$ is continuous.
+- $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.
+```
+
+**Typical GATE-style question:** At the boundary between two dielectrics with no free surface charge, which quantity is continuous? (A) normal E (B) tangential D (C) normal D (D) all of E. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance'), 1, 'Capacitance and stored energy', '## Capacitance
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance'), 1, 'Capacitance and stored energy', 'A capacitor is two conductors that hold equal and opposite charge, and its capacitance just says how much charge it holds per volt. Every formula here comes from the same three steps: assume a charge Q, find E with Gauss''s law, then find the voltage between the plates. C = Q / V.
+
+## Capacitance
 
 ```definition
 **Capacitance** of two conductors carrying $+Q$ and $-Q$ with potential difference $V$:
@@ -826,6 +957,16 @@ $\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
 :::answer
 **$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
 ```
+
+## How the exam asks it
+
+```remember
+- Parallel plate: $C = \varepsilon A/d$. Coaxial: $C = 2\pi\varepsilon L/\ln(b/a)$. Isolated sphere: $C = 4\pi\varepsilon_0 R$.
+- Energy $W = \tfrac12 CV^2$; energy density $\tfrac12\varepsilon E^2$.
+- Dielectrics side by side: capacitors in parallel; layered between the plates: in series.
+```
+
+**Typical GATE-style question:** If the plate separation of a parallel-plate capacitor is halved and its area doubled, its capacitance becomes (A) the same (B) double (C) four times (D) half. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## Currents make magnetic fields
 
@@ -913,7 +1054,7 @@ $31.8$ A/m
 31.8 A/m. (Same direction → 0.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m.
@@ -926,6 +1067,8 @@ $31.8$ A/m
 - $I/2\pi\rho$ is only for an **infinite** wire.
 - Loop centre is $I/2a$ (radius $a$), not $I/2\pi a$.
 ```
+
+**Typical GATE-style question:** The magnetic field at the centre of a circular loop of radius a carrying current I is (A) I/(2a) (B) I/(2πa) (C) μ₀I/(2a) (D) μ₀I/(4πa). Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Ampere''s circuital law', '## Ampère''s circuital law
 
@@ -998,6 +1141,8 @@ $H = \dfrac{J_ar^4}{5}$
 $\mathbf H = \dfrac{J_a}{5}r^4\,\hat\phi$. Check: 0 at the centre ✓; check by curl: $\dfrac1r\dfrac{d}{dr}(rH) = \dfrac1r\cdot\dfrac{5J_ar^4}{5} = J_ar^3$ ✓.
 ```
 
+![Magnetic field of a long round wire, inside and outside](fig:em3-wire)
+
 ## Coaxial cable, solenoid and toroid
 
 ```formula
@@ -1021,7 +1166,7 @@ $$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I
 - Capacitance per metre $= \varepsilon w/d$ goes the other way (doubles). Always $LC = \mu\varepsilon$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.
@@ -1036,7 +1181,37 @@ $$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I
 - With non-uniform $J$, do not multiply $J$ by the area; integrate.
 - Only the **enclosed** current counts.
 ```
+
+**Typical GATE-style question:** The magnetic field inside a long solenoid with n turns per metre carrying current I is (A) μ₀nI (B) μ₀I/n (C) μ₀nI/2 (D) zero. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-wire', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
+<circle cx="140.0" cy="140.0" r="35.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
+<polygon points="170,142 180,142 175,132" fill="#2f6bff"/>
+<circle cx="140.0" cy="140.0" r="65.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
+<polygon points="200,142 210,142 205,132" fill="#2f6bff"/>
+<circle cx="140.0" cy="140.0" r="95.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
+<polygon points="230,142 240,142 235,132" fill="#2f6bff"/>
+<circle cx="140.0" cy="140.0" r="12.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="140.0" cy="140.0" r="3.0" fill="currentColor" stroke="none"/>
+<text x="140.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current coming out of the page:</text>
+<text x="140.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">H circles anticlockwise</text>
+<line x1="360.0" y1="234.0" x2="630.5" y2="234.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.5,234.0 626.5,231.0 626.5,237.0" fill="currentColor"/>
+<line x1="360.0" y1="238.0" x2="360.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="360.0,36.0 357.0,42.0 363.0,42.0" fill="currentColor"/>
+<text x="638.5" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
+<text x="366.0" y="38.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<text x="353.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="424.1" y1="231.0" x2="424.1" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="424.1" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="357.0" y1="85.2" x2="363.0" y2="85.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="85.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I / 2πa</text>
+<line x1="424.1" y1="234.0" x2="424.1" y2="85.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="360.0,234.0 361.3,231.0 362.6,228.0 363.8,225.1 365.1,222.1 366.4,219.1 367.7,216.1 369.0,213.2 370.3,210.2 371.5,207.2 372.8,204.2 374.1,201.3 375.4,198.3 376.7,195.3 378.0,192.3 379.2,189.4 380.5,186.4 381.8,183.4 383.1,180.4 384.4,177.5 385.6,174.5 386.9,171.5 388.2,168.5 389.5,165.6 390.8,162.6 392.1,159.6 393.3,156.6 394.6,153.6 395.9,150.7 397.2,147.7 398.5,144.7 399.8,141.7 401.0,138.8 402.3,135.8 403.6,132.8 404.9,129.8 406.2,126.9 407.5,123.9 408.7,120.9 410.0,117.9 411.3,115.0 412.6,112.0 413.9,109.0 415.1,106.0 416.4,103.1 417.7,100.1 419.0,97.1 420.3,94.1 421.6,91.2 422.8,88.2 424.1,85.2 425.4,88.1 426.7,90.9 428.0,93.6 429.3,96.2 430.5,98.7 431.8,101.1 433.1,103.5 434.4,105.7 435.7,107.9 436.9,110.0 438.2,112.0 439.5,114.0 440.8,115.9 442.1,117.8 443.4,119.5 444.6,121.3 445.9,123.0 447.2,124.6 448.5,126.2 449.8,127.7 451.1,129.2 452.3,130.7 453.6,132.1 454.9,133.5 456.2,134.8 457.5,136.1 458.8,137.4 460.0,138.6 461.3,139.8 462.6,141.0 463.9,142.1 465.2,143.3 466.4,144.4 467.7,145.4 469.0,146.5 470.3,147.5 471.6,148.5 472.9,149.5 474.1,150.4 475.4,151.3 476.7,152.2 478.0,153.1 479.3,154.0 480.6,154.9 481.8,155.7 483.1,156.5 484.4,157.3 485.7,158.1 487.0,158.8 488.2,159.6 489.5,160.3 490.8,161.1 492.1,161.8 493.4,162.5 494.7,163.1 495.9,163.8 497.2,164.5 498.5,165.1 499.8,165.7 501.1,166.4 502.4,167.0 503.6,167.6 504.9,168.2 506.2,168.7 507.5,169.3 508.8,169.9 510.1,170.4 511.3,170.9 512.6,171.5 513.9,172.0 515.2,172.5 516.5,173.0 517.7,173.5 519.0,174.0 520.3,174.5 521.6,175.0 522.9,175.4 524.2,175.9 525.4,176.3 526.7,176.8 528.0,177.2 529.3,177.6 530.6,178.1 531.9,178.5 533.1,178.9 534.4,179.3 535.7,179.7 537.0,180.1 538.3,180.5 539.5,180.9 540.8,181.2 542.1,181.6 543.4,182.0 544.7,182.3 546.0,182.7 547.2,183.0 548.5,183.4 549.8,183.7 551.1,184.1 552.4,184.4 553.7,184.7 554.9,185.1 556.2,185.4 557.5,185.7 558.8,186.0 560.1,186.3 561.4,186.6 562.6,186.9 563.9,187.2 565.2,187.5 566.5,187.8 567.8,188.1 569.0,188.4 570.3,188.6 571.6,188.9 572.9,189.2 574.2,189.4 575.5,189.7 576.7,190.0 578.0,190.2 579.3,190.5 580.6,190.7 581.9,191.0 583.2,191.2 584.4,191.5 585.7,191.7 587.0,192.0 588.3,192.2 589.6,192.4 590.9,192.7 592.1,192.9 593.4,193.1 594.7,193.3 596.0,193.6 597.3,193.8 598.5,194.0 599.8,194.2 601.1,194.4 602.4,194.6 603.7,194.8 605.0,195.0 606.2,195.2 607.5,195.5 608.8,195.6 610.1,195.8 611.4,196.0 612.7,196.2 613.9,196.4 615.2,196.6 616.5,196.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="369.6" y="59.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inside: H = Ir / (2πa²)</text>
+<text x="513.9" y="152.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">outside: H = I / (2πr)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Magnetic flux, div B and boundary conditions', '## Magnetic flux
 
 ```definition
@@ -1141,7 +1316,7 @@ $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 100.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\Phi = \int\mathbf B\cdot d\mathbf S$; $\oint\mathbf B\cdot d\mathbf S = 0$; $\nabla\cdot\mathbf B = 0$ (no monopoles, solenoidal).
@@ -1153,6 +1328,8 @@ $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 - Normal **B** is continuous, not normal **H**.
 - "Divergence zero" tests a magnetic field; "curl zero" tests an electrostatic field.
 ```
+
+**Typical GATE-style question:** ∇ · B = 0 means (A) B is conservative (B) magnetic monopoles do not exist (C) B is zero everywhere (D) current is zero. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz'), 1, 'Magnetic force and the Lorentz force', '## Force on a moving charge
 
@@ -1223,7 +1400,7 @@ $0.2\times4\times0.5$
 0.4 N.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; electron: $-e(\mathbf E + \mathbf u\times\mathbf B)$.
@@ -1235,6 +1412,8 @@ $0.2\times4\times0.5$
 - Keep the order $\mathbf v\times\mathbf B$ (not $\mathbf B\times\mathbf v$).
 - Don''t drop the minus sign for an electron.
 ```
+
+**Typical GATE-style question:** Two long parallel wires carry currents in the same direction. They (A) repel (B) attract (C) feel no force (D) twist. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday'), 1, 'Faraday''s law and induced emf', '## From static to time-varying fields
 
@@ -1297,7 +1476,7 @@ $1$ V
 1 V.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $e = -d\psi/dt$; Lenz = the minus sign (opposes the change).
@@ -1308,6 +1487,8 @@ $1$ V
 ```watchout
 - Use **rms** emf for average power: $P = E_{rms}^2/R$.
 ```
+
+**Typical GATE-style question:** Faraday''s law in point form is (A) ∇ × E = −∂B/∂t (B) ∇ · E = ρ/ε (C) ∇ × H = J (D) ∇ · B = 0. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-maxwell'), 1, 'Displacement current and Maxwell''s equations', '## The problem Maxwell found
 
@@ -1371,7 +1552,7 @@ With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J 
 - Sinusoidal steady state (phasors): replace $\partial/\partial t$ by $j\omega$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Continuity: $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$.
@@ -1382,6 +1563,8 @@ With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J 
 ```watchout
 - Faraday''s law is unchanged by Maxwell; only Ampère''s law got the new term.
 ```
+
+**Typical GATE-style question:** Displacement current density is (A) σE (B) ∂D/∂t (C) ∂B/∂t (D) ρv. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves'), 1, 'Electromagnetic waves and skin effect', '## Electromagnetic waves
 
@@ -1419,6 +1602,8 @@ $1$ A/m
 1 A/m.
 ```
 
+![A uniform plane wave: E and H at right angles to each other and to the direction of travel](fig:em4-wave)
+
 ## Power flow: the Poynting vector
 
 ```formula
@@ -1440,7 +1625,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 - That is why AC resistance is higher than DC resistance (current crowds near the surface), why large conductors use stranded or hollow/ACSR construction, and why metal sheets shield high-frequency fields.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $v = 1/\sqrt{\mu\varepsilon}$; $c = 3\times10^8$ m/s.
@@ -1452,7 +1637,24 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 ```watchout
 - $\eta_0 = 120\pi$ Ω (not $120\pi^2$).
 ```
+
+**Typical GATE-style question:** The intrinsic impedance of free space is about (A) 50 Ω (B) 75 Ω (C) 377 Ω (D) 600 Ω. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wave', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 300">
+<line x1="90.0" y1="150.0" x2="562.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/><polygon points="570.0,150.0 562.0,153.6 562.0,146.4" fill="currentColor"/>
+<line x1="90.0" y1="150.0" x2="90.0" y2="48.0" stroke="currentColor" stroke-width="1.4"/><polygon points="90.0,40.0 93.6,48.0 86.4,48.0" fill="currentColor"/>
+<line x1="90.0" y1="150.0" x2="36.4" y2="190.2" stroke="currentColor" stroke-width="1.4"/><polygon points="30.0,195.0 34.2,187.3 38.6,193.1" fill="currentColor"/>
+<text x="578.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">z (travel)</text>
+<text x="96.0" y="38.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="24.0" y="206.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<polyline points="90.0,150.0 92.8,143.7 95.5,137.5 98.2,131.3 101.0,125.3 103.8,119.4 106.5,113.7 109.2,108.2 112.0,103.0 114.8,98.0 117.5,93.4 120.2,89.2 123.0,85.3 125.8,81.8 128.5,78.7 131.2,76.1 134.0,73.9 136.8,72.2 139.5,71.0 142.2,70.2 145.0,70.0 147.8,70.2 150.5,71.0 153.2,72.2 156.0,73.9 158.8,76.1 161.5,78.7 164.2,81.8 167.0,85.3 169.8,89.2 172.5,93.4 175.2,98.0 178.0,103.0 180.8,108.2 183.5,113.7 186.2,119.4 189.0,125.3 191.8,131.3 194.5,137.5 197.2,143.7 200.0,150.0 202.8,156.3 205.5,162.5 208.2,168.7 211.0,174.7 213.8,180.6 216.5,186.3 219.2,191.8 222.0,197.0 224.8,202.0 227.5,206.6 230.2,210.8 233.0,214.7 235.8,218.2 238.5,221.3 241.2,223.9 244.0,226.1 246.8,227.8 249.5,229.0 252.2,229.8 255.0,230.0 257.8,229.8 260.5,229.0 263.2,227.8 266.0,226.1 268.8,223.9 271.5,221.3 274.2,218.2 277.0,214.7 279.8,210.8 282.5,206.6 285.2,202.0 288.0,197.0 290.8,191.8 293.5,186.3 296.2,180.6 299.0,174.7 301.8,168.7 304.5,162.5 307.2,156.3 310.0,150.0 312.8,143.7 315.5,137.5 318.2,131.3 321.0,125.3 323.8,119.4 326.5,113.7 329.2,108.2 332.0,103.0 334.8,98.0 337.5,93.4 340.2,89.2 343.0,85.3 345.8,81.8 348.5,78.7 351.2,76.1 354.0,73.9 356.8,72.2 359.5,71.0 362.2,70.2 365.0,70.0 367.8,70.2 370.5,71.0 373.2,72.2 376.0,73.9 378.8,76.1 381.5,78.7 384.2,81.8 387.0,85.3 389.8,89.2 392.5,93.4 395.2,98.0 398.0,103.0 400.8,108.2 403.5,113.7 406.2,119.4 409.0,125.3 411.8,131.3 414.5,137.5 417.2,143.7 420.0,150.0 422.8,156.3 425.5,162.5 428.2,168.7 431.0,174.7 433.8,180.6 436.5,186.3 439.2,191.8 442.0,197.0 444.8,202.0 447.5,206.6 450.2,210.8 453.0,214.7 455.8,218.2 458.5,221.3 461.2,223.9 464.0,226.1 466.8,227.8 469.5,229.0 472.2,229.8 475.0,230.0 477.8,229.8 480.5,229.0 483.2,227.8 486.0,226.1 488.8,223.9 491.5,221.3 494.2,218.2 497.0,214.7 499.8,210.8 502.5,206.6 505.2,202.0 508.0,197.0 510.8,191.8 513.5,186.3 516.2,180.6 519.0,174.7 521.8,168.7 524.5,162.5 527.2,156.3 530.0,150.0" stroke="#e5484d" fill="none" stroke-width="2.2"/>
+<polyline points="90.0,150.0 90.4,151.9 90.8,153.8 91.2,155.6 91.7,157.4 92.3,159.2 92.9,160.9 93.6,162.5 94.4,164.1 95.3,165.6 96.3,167.0 97.4,168.2 98.7,169.4 100.2,170.5 101.8,171.4 103.5,172.2 105.5,172.8 107.6,173.3 109.9,173.7 112.3,173.9 115.0,174.0 117.8,173.9 120.9,173.7 124.1,173.3 127.5,172.8 131.0,172.2 134.8,171.4 138.7,170.5 142.7,169.4 146.9,168.2 151.3,167.0 155.8,165.6 160.4,164.1 165.1,162.5 169.9,160.9 174.8,159.2 179.7,157.4 184.7,155.6 189.8,153.8 194.9,151.9 200.0,150.0 205.1,148.1 210.2,146.2 215.3,144.4 220.3,142.6 225.2,140.8 230.1,139.1 234.9,137.5 239.6,135.9 244.2,134.4 248.7,133.0 253.1,131.8 257.3,130.6 261.3,129.5 265.2,128.6 269.0,127.8 272.5,127.2 275.9,126.7 279.1,126.3 282.2,126.1 285.0,126.0 287.7,126.1 290.1,126.3 292.4,126.7 294.5,127.2 296.5,127.8 298.2,128.6 299.8,129.5 301.3,130.6 302.6,131.8 303.7,133.0 304.7,134.4 305.6,135.9 306.4,137.5 307.1,139.1 307.7,140.8 308.3,142.6 308.8,144.4 309.2,146.2 309.6,148.1 310.0,150.0 310.4,151.9 310.8,153.8 311.2,155.6 311.7,157.4 312.3,159.2 312.9,160.9 313.6,162.5 314.4,164.1 315.3,165.6 316.3,167.0 317.4,168.2 318.7,169.4 320.2,170.5 321.8,171.4 323.5,172.2 325.5,172.8 327.6,173.3 329.9,173.7 332.3,173.9 335.0,174.0 337.8,173.9 340.9,173.7 344.1,173.3 347.5,172.8 351.0,172.2 354.8,171.4 358.7,170.5 362.7,169.4 366.9,168.2 371.3,167.0 375.8,165.6 380.4,164.1 385.1,162.5 389.9,160.9 394.8,159.2 399.7,157.4 404.7,155.6 409.8,153.8 414.9,151.9 420.0,150.0 425.1,148.1 430.2,146.2 435.3,144.4 440.3,142.6 445.2,140.8 450.1,139.1 454.9,137.5 459.6,135.9 464.2,134.4 468.7,133.0 473.1,131.8 477.3,130.6 481.3,129.5 485.2,128.6 489.0,127.8 492.5,127.2 495.9,126.7 499.1,126.3 502.2,126.1 505.0,126.0 507.7,126.1 510.1,126.3 512.4,126.7 514.5,127.2 516.5,127.8 518.2,128.6 519.8,129.5 521.3,130.6 522.6,131.8 523.7,133.0 524.7,134.4 525.6,135.9 526.4,137.5 527.1,139.1 527.7,140.8 528.3,142.6 528.8,144.4 529.2,146.2 529.6,148.1 530.0,150.0" stroke="#2f6bff" fill="none" stroke-width="2.2"/>
+<text x="180.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E (along x)</text>
+<text x="200.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">H (along y)</text>
+<text x="330.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E, H and the direction of travel are all at right angles; E and H are in phase</text>
+<text x="330.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in free space E / H = η₀ ≈ 377 Ω (120π) and the speed is c = 1 / √(μ₀ε₀)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef1-vectors';

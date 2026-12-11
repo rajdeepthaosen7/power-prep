@@ -84,7 +84,7 @@ $31.8$ A/m
 31.8 A/m. (Same direction → 0.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m.
@@ -97,3 +97,5 @@ $31.8$ A/m
 - $I/2\pi\rho$ is only for an **infinite** wire.
 - Loop centre is $I/2a$ (radius $a$), not $I/2\pi a$.
 ```
+
+**Typical GATE-style question:** The magnetic field at the centre of a circular loop of radius a carrying current I is (A) I/(2a) (B) I/(2πa) (C) μ₀I/(2a) (D) μ₀I/(4πa). Answer: (C)

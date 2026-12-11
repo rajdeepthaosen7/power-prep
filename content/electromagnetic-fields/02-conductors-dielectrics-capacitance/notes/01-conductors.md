@@ -1,3 +1,5 @@
+In a conductor the charges are free to move, so they keep moving until the field inside is zero. That one fact explains almost everything here: the charge sits on the surface, the whole conductor is at one potential, and the field just outside leaves the surface at right angles. The method of images is a neat trick built on the same idea.
+
 ## Current and current density
 
 ```formula
@@ -49,6 +51,8 @@ $-999.1$ V/m
 - Images are why a transmission line's capacitance to earth is calculated with an image conductor below ground.
 ```
 
+![Method of images: a charge above a grounded plane](fig:em2-images)
+
 ## Poisson's and Laplace's equations
 
 ```formula
@@ -71,3 +75,14 @@ $-\dfrac{V_0}{d}\hat a_x$
 :::answer
 **$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
 ```
+
+## How the exam asks it
+
+```remember
+- $\mathbf J = \sigma\mathbf E$; $I = \int \mathbf J\cdot d\mathbf S$.
+- Inside a conductor in equilibrium: $E = 0$, charge only on the surface, whole body equipotential.
+- Just outside: $E$ normal to the surface, $E = \rho_s/\varepsilon$.
+- Poisson: $\nabla^2 V = -\rho_v/\varepsilon$; Laplace (charge-free): $\nabla^2 V = 0$.
+```
+
+**Typical GATE-style question:** Inside a conductor in electrostatic equilibrium, the electric field is (A) maximum (B) zero (C) equal to the surface field (D) infinite. Answer: (B)

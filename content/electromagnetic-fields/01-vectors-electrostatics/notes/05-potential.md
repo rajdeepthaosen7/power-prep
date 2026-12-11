@@ -78,9 +78,13 @@ $\vec E = -6\vec a_x - \vec a_y + 2\vec a_z$
 - A point can have zero field but non-zero potential (centre of a charged ring), or zero potential but non-zero field (midpoint between $+q$ and $-q$).
 ```
 
-## Summary of this topic
+![Field lines and equipotentials of a point charge cross at right angles](fig:em1-equip)
+
+## How the exam asks it
 
 - $V = \dfrac{Q}{4\pi\varepsilon r}$, a scalar; potentials add directly.
 - Work $= q\,\Delta V$, independent of the path.
 - $\vec E = -\nabla V$; uniform field $E = V/d$.
 - Field lines ⟂ equipotentials; a conductor is an equipotential body.
+
+**Typical GATE-style question:** The potential is V = 2x² + 3y (volts). The electric field at the point (1, 0) is (A) −4ax − 3ay (B) 4ax + 3ay (C) −2ax − 3ay (D) 0. Answer: (A), because E = −∇V.

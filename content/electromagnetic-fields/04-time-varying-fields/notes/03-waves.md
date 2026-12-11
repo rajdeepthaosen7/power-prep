@@ -34,6 +34,8 @@ $1$ A/m
 1 A/m.
 ```
 
+![A uniform plane wave: E and H at right angles to each other and to the direction of travel](fig:em4-wave)
+
 ## Power flow: the Poynting vector
 
 ```formula
@@ -55,7 +57,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 - That is why AC resistance is higher than DC resistance (current crowds near the surface), why large conductors use stranded or hollow/ACSR construction, and why metal sheets shield high-frequency fields.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $v = 1/\sqrt{\mu\varepsilon}$; $c = 3\times10^8$ m/s.
@@ -67,3 +69,5 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 ```watchout
 - $\eta_0 = 120\pi$ Ω (not $120\pi^2$).
 ```
+
+**Typical GATE-style question:** The intrinsic impedance of free space is about (A) 50 Ω (B) 75 Ω (C) 377 Ω (D) 600 Ω. Answer: (C)
