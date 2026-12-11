@@ -68,7 +68,7 @@ $$\omega = \frac{1}{\sqrt{R_1R_2C_1C_2}}, \qquad\text{equal parts: } f = \frac{1
 
 So it **measures frequency**; with a known frequency it can find a capacitance.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - AC balance: $Z_1Z_4 = Z_2Z_3$ — magnitudes and angles.
@@ -80,3 +80,5 @@ So it **measures frequency**; with a known frequency it can find a capacitance.
 - Wien's bridge → frequency, not inductance.
 - Hay's bridge → high-Q coils; Maxwell's → medium-Q.
 ```
+
+**Typical GATE-style question:** The Schering bridge is used to measure (A) inductance and Q (B) capacitance and dielectric loss (tan δ) (C) frequency (D) mutual inductance. Answer: (B)

@@ -86,9 +86,11 @@ Induction instruments (a metal disc turned by eddy currents induced by ac fluxes
 - The instrument with a **linear (uniform) scale**: PMMC.
 - **True rms** of any waveform: thermocouple (or a true-rms electronic meter, which uses a thermocouple pair).
 
-## Summary of this topic
+## How the exam asks it
 
 - Dynamometer: $\theta \propto I_1I_2\cos\phi\,dM/d\theta$; ammeter: $I^2$; same calibration on ac and dc; air damping; transfer instrument.
 - Thermocouple: true rms, high frequency, small currents.
 - Electrostatic: voltage only, high voltage, almost no power.
 - Induction: ac only.
+
+**Typical GATE-style question:** Which instrument reads the same on dc and on ac (rms) and is used as a transfer instrument? (A) PMMC (B) electrodynamometer (C) induction (D) rectifier type. Answer: (B)

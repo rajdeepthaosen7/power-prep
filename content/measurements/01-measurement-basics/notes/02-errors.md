@@ -130,10 +130,12 @@ $\sqrt{38} \approx 6.16$
 Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Gross (human), systematic (instrumental, environmental, observational), random (statistics).
 - Limiting error is fixed in volts or amperes ($\%$ × full scale); its percentage grows as the reading falls.
 - Sum/difference: add units; product/quotient: add percentages; power $n$: $n$ times.
 - Same % tolerance in parallel or series gives the same %.
 - Standard deviations add as squares; worst-case errors add directly.
+
+**Typical GATE-style question:** A 0–100 V voltmeter has a guaranteed accuracy of 1% of full scale. When it reads 25 V, the limiting error is (A) 1% (B) 2% (C) 4% (D) 0.25%. Answer: (C), because ±1 V on 25 V is 4%.

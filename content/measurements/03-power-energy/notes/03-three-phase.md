@@ -109,7 +109,9 @@ $\tan\phi = \dfrac{\sqrt3}{3} = \dfrac{1}{\sqrt3}$
 $\phi = 30^\circ$, pf = 0.866.
 ```
 
-## Quick revision
+![Two-wattmeter readings as the power factor angle changes](fig:me3-twowatt)
+
+## How the exam asks it
 
 ```remember
 - Blondel: $n - 1$ wattmeters; 3-phase 3-wire → 2 (balanced or unbalanced).
@@ -121,3 +123,5 @@ $\phi = 30^\circ$, pf = 0.866.
 - Don't forget $\sqrt3$ in $\tan\phi$.
 - Keep the minus sign of a reversed reading when adding.
 ```
+
+**Typical GATE-style question:** In the two-wattmeter method on a balanced load, one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C)

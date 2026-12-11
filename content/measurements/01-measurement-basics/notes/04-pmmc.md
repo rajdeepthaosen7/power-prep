@@ -121,9 +121,11 @@ $20/\sqrt3 \approx 11.5$ V
 Form factor of a triangle $= (V_m/\sqrt3)/(V_m/2) = 2/\sqrt3 = 1.155$, a bit more than a sine's 1.11.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - PMMC: $T_d = NBIA$, $\theta \propto I$, uniform scale, dc only, reads average.
 - Eddy-current damping; springs carry current; manganin swamping resistor for temperature.
 - Pure ac on PMMC: zero. Rectifier meter: reads $1.11 \times$ average; full wave $0.9V_{rms}$, half wave $0.45V_{rms}$.
 - Form factor 1.11 (sine), $2/\sqrt3$ (triangle), 1 (square).
+
+**Typical GATE-style question:** A PMMC ammeter is connected in a circuit carrying a pure 50 Hz sinusoidal current of 5 A rms. It reads (A) 5 A (B) 4.5 A (C) 0 A (D) 7.07 A. Answer: (C), because a PMMC reads the average, which is zero for pure ac.

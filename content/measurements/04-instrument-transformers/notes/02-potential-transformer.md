@@ -1,3 +1,5 @@
+A PT is the voltage version of the same trick. It sits across the line like a voltmeter and steps, say, 33 kV down to 110 V, so ordinary 110 V meters and relays can watch the line safely. Because the meters across it draw almost no current, it runs nearly open-circuited, which is exactly the opposite of a CT.
+
 ## Potential transformer (PT)
 
 A PT is basically a small, very accurate step-down transformer. Its primary is connected **across** (in parallel with) the line, and the secondary (110 V) feeds voltmeters, wattmeter pressure coils and relay voltage coils, which are all **high-impedance** loads.
@@ -51,3 +53,14 @@ $800\,000$ W
 :::answer
 **800 kW.**
 ```
+
+## How the exam asks it
+
+```remember
+- PT: primary **across** the line, secondary **110 V**, works nearly **open-circuited**.
+- **Never short** a PT secondary (opposite of a CT).
+- Line voltage = reading × nominal ratio.
+- Power reading through a CT and a PT: multiply by **both** ratios.
+```
+
+**Typical GATE-style question:** A wattmeter is fed through a 100/5 A CT and a 11000/110 V PT and reads 400 W. The actual power is (A) 8 kW (B) 80 kW (C) 800 kW (D) 40 kW. Answer: (C), because 400 × 20 × 100 = 800 kW.

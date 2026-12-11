@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 265">
+<line x1="40.0" y1="60.0" x2="620.0" y2="60.0" stroke="#e5484d" stroke-width="3"/>
+<text x="40.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">line carrying large current (primary: 1 turn)</text>
+<ellipse cx="300" cy="60" rx="28" ry="40" stroke="currentColor" fill="none" stroke-width="5" stroke-opacity="0.6"/>
+<text x="336.0" y="36.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">core</text>
+<polyline points="285.0,102.0 288.0,108.0 291.0,96.0 294.0,108.0 297.0,96.0 300.0,108.0 303.0,96.0 306.0,108.0 309.0,96.0 312.0,108.0 315.0,102.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="285.0" y1="102.0" x2="250.0" y2="102.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="250.0" y1="102.0" x2="250.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="315.0" y1="102.0" x2="350.0" y2="102.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="350.0" y1="102.0" x2="350.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="250.0" y1="180.0" x2="285.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="315.0" y1="180.0" x2="350.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="300.0" cy="180.0" r="15.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="300.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="300.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">secondary: many turns, 5 A or 1 A full scale</text>
+<text x="470.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">never open the secondary</text>
+<text x="470.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">while primary current flows:</text>
+<text x="470.0" y="168.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">no back mmf → core saturates,</text>
+<text x="470.0" y="186.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">dangerously high voltage appears</text>
+<text x="320.0" y="250.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a CT is a step-up transformer in voltage, step-down in current; its secondary works almost short-circuited</text>
+</svg>

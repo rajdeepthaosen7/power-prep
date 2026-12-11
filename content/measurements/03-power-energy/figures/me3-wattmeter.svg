@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 315">
+<text x="40.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<line x1="90.0" y1="100.0" x2="180.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="180.0" y1="100.0" x2="280.0" y2="100.0" stroke="#e5484d" stroke-width="5"/>
+<text x="230.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current coil (CC)</text>
+<text x="230.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">in SERIES: few thick turns</text>
+<line x1="280.0" y1="100.0" x2="520.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="330.0" cy="100.0" r="3.5" fill="currentColor" stroke="none"/>
+<line x1="330.0" y1="100.0" x2="330.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="330.0,150.0 323.0,157.5 337.0,165.0 323.0,172.5 337.0,180.0 323.0,187.5 337.0,195.0 323.0,202.5 330.0,210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="330.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic"></text>
+<text x="345.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">pressure coil (PC) + series R</text>
+<text x="345.0" y="198.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">across the load: high resistance</text>
+<line x1="330.0" y1="210.0" x2="330.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="330.0" cy="260.0" r="3.5" fill="currentColor" stroke="none"/>
+<rect x="520" y="90" width="70" height="180" rx="6" stroke="currentColor" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.6"/>
+<text x="555.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="90.0" y1="260.0" x2="520.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="320.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reading = average of (current in CC) × (voltage across PC) = V I cos φ</text>
+</svg>

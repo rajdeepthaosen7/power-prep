@@ -68,7 +68,7 @@ A **standard** is a physical copy of a unit used to calibrate other instruments.
 
 When you connect a meter, it draws some power from the circuit and so **changes** the very quantity it is measuring. A voltmeter in parallel takes a small current; this lowers the voltage it is connected across, so it shows **less** than the voltage that existed before it was connected. This is the **loading effect**. A voltmeter must have a **very high** resistance and an ammeter a **very low** resistance to keep loading small. We will put numbers on this in the topic on shunts and multipliers.
 
-## Summary of this topic
+## How the exam asks it
 
 - Accuracy = closeness to the true value; precision = closeness of repeated readings to each other.
 - Calibration improves accuracy, not precision.
@@ -77,3 +77,5 @@ When you connect a meter, it draws some power from the circuit and so **changes*
 - Sensitivity = output/input; deflection factor = 1/sensitivity.
 - Working standards calibrate lab instruments; primary standards are in national labs.
 - Loading: a meter disturbs the circuit; a voltmeter reads low.
+
+**Typical GATE-style question:** A voltmeter of 1000 Ω/V on its 10 V range reads the voltage across a 10 kΩ resistor in a circuit with 10 kΩ Thevenin resistance. The reading will be (A) correct (B) lower than true, because of loading (C) higher than true (D) zero. Answer: (B)

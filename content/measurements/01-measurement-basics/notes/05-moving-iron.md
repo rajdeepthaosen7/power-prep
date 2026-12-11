@@ -122,9 +122,11 @@ $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $T_d = \frac12 I^2\,dL/d\theta$; works on ac and dc; reads rms; non-uniform scale.
 - Attraction and repulsion (radial vane: most sensitive, most linear) types; air-friction damping.
 - rms of dc + sines: $\sqrt{I_0^2 + \sum I_m^2/2}$.
 - Errors: hysteresis (higher on the way down), stray fields, frequency, temperature, self-heating.
+
+**Typical GATE-style question:** The scale of a moving-iron meter is (A) uniform (B) cramped at the start (square law) (C) logarithmic (D) cramped at the end. Answer: (B)

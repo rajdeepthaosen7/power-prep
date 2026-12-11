@@ -1,3 +1,5 @@
+A voltmeter tells you one number. A CRO draws the whole wave as a picture: you can see how tall it is, how long one cycle lasts, whether it is a clean sine or a messy one, and how two waves line up against each other. A beam of electrons is the pen, the screen is the paper, the signal moves the pen up and down, and a steadily rising ramp (the time base) drags it from left to right.
+
 ## What a CRO does
 
 ```definition
@@ -71,6 +73,8 @@ $3\times1.5$
 **4.5 kHz.**
 ```
 
+![Lissajous figures: what you see for different phase angles and frequency ratios](fig:me5-lissajous)
+
 ## Dual-trace CRO
 
 One electron beam shows two signals by switching between them:
@@ -80,3 +84,15 @@ One electron beam shows two signals by switching between them:
 ```watchout
 On a **non-isolated** (earthed) oscilloscope, the probe ground clips of both channels are connected to earth. Clipping a ground lead to a non-earth point of the circuit short-circuits that part of the circuit.
 ```
+
+## How the exam asks it
+
+```remember
+- Signal → **Y (vertical) plates**; sawtooth **time base → X plates**.
+- Delay line lets you see the **leading edge** of a pulse that triggers the sweep.
+- Same frequency: 0° line, 90° (equal amplitude) circle, other angles ellipse; $\sin\phi = y_0/y_{max}$.
+- $f_y/f_x$ = horizontal tangencies ÷ vertical tangencies.
+- **Chopped** mode for low frequencies, **alternate** for high.
+```
+
+**Typical GATE-style question:** A Lissajous figure on a CRO touches the horizontal side twice and the vertical side once. If the horizontal (X) input is 1 kHz, the vertical (Y) input is (A) 500 Hz (B) 1 kHz (C) 2 kHz (D) 4 kHz. Answer: (C)

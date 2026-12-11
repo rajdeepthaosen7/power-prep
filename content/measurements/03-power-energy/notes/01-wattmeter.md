@@ -39,6 +39,8 @@ $$\text{Deflection} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi \quad\text{(av
 - The scale is nearly **uniform** (deflection ∝ power).
 ```
 
+![Dynamometer wattmeter: current coil in series, pressure coil across the load](fig:me3-wattmeter)
+
 ## Why the pressure coil is highly resistive
 
 For the reading to be $VI\cos\phi$, the PC current must be **exactly in phase** with $V$. So the PC circuit should be a pure resistance. A large non-inductive resistance (several kΩ) is put in series with the moving coil. Its small inductance cannot be removed fully, so the PC circuit is **highly resistive, but not purely resistive**. That leftover inductance causes an error at low power factor (topic 2).
@@ -90,7 +92,7 @@ contributes 0
 $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - AC power = average of $vi$ = $VI\cos\phi$; the 100 Hz part averages out.
@@ -105,3 +107,5 @@ $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
 - "Highly inductive" pressure coil is wrong; it is highly **resistive**.
 - Don't add a power term for a current harmonic that has no matching voltage harmonic.
 ```
+
+**Typical GATE-style question:** A dynamometer wattmeter reads V I cos φ where φ is the angle between (A) V and the pressure-coil current (B) the voltage across the pressure coil and the current in the current coil (C) the two coil fluxes in space (D) supply and load voltage. Answer: (B)

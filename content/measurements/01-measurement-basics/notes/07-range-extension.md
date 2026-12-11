@@ -157,10 +157,12 @@ $\approx 45.5$ V
 A higher Ω/V meter (or an electronic voltmeter) loads the circuit less.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Shunt (low R, parallel): $R_{sh} = \dfrac{R_m}{m - 1}$; multiplying power $1 + R_m/R_{sh}$; manganin.
 - Multiplier (high R, series): $R_{se} = \dfrac{V}{I_m} - R_m = (m - 1)R_m$.
 - Ω/V $= 1/I_{fs}$, the same on every range; $R_V = S \times$ range.
 - Meters in parallel: same voltage; meters in series: same current, voltage shared by resistance.
 - MI shunt: same $L/R$ as the meter.
+
+**Typical GATE-style question:** A 1 mA, 100 Ω meter is to read 1 A full scale. The shunt needed is about (A) 0.1 Ω (B) 1 Ω (C) 0.01 Ω (D) 10 Ω. Answer: (A), because R_sh = 100 / 999 ≈ 0.1 Ω.
