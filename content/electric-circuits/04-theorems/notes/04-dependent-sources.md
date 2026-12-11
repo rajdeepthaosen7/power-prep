@@ -62,7 +62,7 @@ $I = \dfrac{V_+}{r} = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$
 The load current does not depend on the load: the circuit is a **current source** of $\dfrac{R_2V}{(R_1+R_2)r}$ (Norton form with $R_N = \infty$).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Never switch off a dependent source.
@@ -75,3 +75,5 @@ The load current does not depend on the load: the circuit is a **current source*
 - With a test source, the controlling variable ($i_1$ here) must be written in terms of the test current.
 - Watch the sign: an opposing dependent source subtracts and can give a negative resistance.
 ```
+
+**Typical GATE-style question:** To find $R_{th}$ of a circuit with only dependent sources, you (A) short all sources (B) apply a test source and find $V_t/I_t$ (C) use $V_{oc}/I_{sc}$, which is always defined (D) open all sources. Answer: (B); here $V_{oc} = I_{sc} = 0$.

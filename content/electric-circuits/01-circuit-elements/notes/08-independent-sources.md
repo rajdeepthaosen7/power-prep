@@ -129,3 +129,7 @@ Always write the rule first, then sketch it; do not guess from the picture.
 - Practical voltage source: $V = E - Ir$; practical current source: $I = I_s - V/r$; equivalent when $E = I_s r$.
 - Equivalent ⇔ same $V_{oc}$ and same $I_{sc}$.
 - $r \ll R_L$ ⇒ constant voltage; $r \gg R_L$ ⇒ constant current.
+
+## How the exam asks it
+
+**Typical GATE-style question:** A practical voltage source of 12 V and 2 Ω internal resistance is equivalent to a current source of (A) 6 A with 2 Ω in parallel (B) 6 A with 2 Ω in series (C) 24 A with 2 Ω in parallel (D) 12 A with 1 Ω in parallel. Answer: (A).

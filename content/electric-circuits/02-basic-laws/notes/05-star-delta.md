@@ -50,3 +50,7 @@ In conductances the star-to-delta rule looks like delta-to-star: $G_{ab} = \dfra
 - Equal resistors: divide or multiply by 3, nothing more.
 - For delta to star, the denominator is the same for all three arms; compute it once.
 - Before converting, check if the bridge is **balanced** (next topic). Then no conversion is needed.
+
+## How the exam asks it
+
+**Typical GATE-style question:** Three 9 Ω resistors in delta are converted to star. Each star arm is (A) 27 Ω (B) 9 Ω (C) 3 Ω (D) 1 Ω. Answer: (C).

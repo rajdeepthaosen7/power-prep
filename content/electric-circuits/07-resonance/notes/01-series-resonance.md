@@ -1,3 +1,5 @@
+Push a swing at just the right rhythm and it goes higher and higher. A circuit with L and C has a rhythm of its own too. At one frequency the inductor's push and the capacitor's push cancel exactly, only R is left, and the current is as large as it can be. That is resonance, and it is how a radio picks one station out of many.
+
 ## Series RLC circuit
 
 ```formula
@@ -65,6 +67,8 @@ $15.9$ Hz
 **$f_0 = 159$ Hz, $Q = 10$, BW = 15.9 Hz.**
 ```
 
+![Series resonance: current peaks at ω0, and the bandwidth sits between the half-power points](fig:ec7-curve)
+
 ## Combining Q of lossy parts
 
 Each part's loss adds to the total loss, so the reciprocals of Q add:
@@ -89,3 +93,13 @@ $48$
 ```watchout
 Series resonance in power systems (e.g. a series capacitor with line inductance) can create dangerous over-voltages across components even though the supply voltage is normal.
 ```
+
+## How the exam asks it
+
+```remember
+- $\omega_0 = 1/\sqrt{LC}$; $Z = R$ (minimum), I maximum, pf = 1.
+- $Q = \omega_0L/R = \dfrac{1}{R}\sqrt{L/C}$; BW $= \omega_0/Q = R/L$.
+- $\omega_0 = \sqrt{\omega_1\omega_2}$; voltage across L or C at resonance $= QV$.
+```
+
+**Typical GATE-style question:** A series RLC has R = 10 Ω, L = 0.1 H, C = 10 µF. The quality factor is (A) 1 (B) 10 (C) 100 (D) 0.1. Answer: (B), $\frac{1}{10}\sqrt{0.1/10^{-5}} = 10$.

@@ -75,3 +75,7 @@ $$w = \int_{t_1}^{t_2} p\,dt$$
 | Absorbed vs delivered | $p_{\text{abs}} = -p_{\text{del}}$ |
 | Power balance | $\sum p_{\text{abs}} = 0$ for a complete circuit |
 | Energy | $w = \int p\,dt$; $1\ \text{kWh} = 3.6\ \text{MJ}$ |
+
+## How the exam asks it
+
+**Typical GATE-style question:** An element has 10 V across it, and 2 A leaves its + terminal. The element (A) absorbs 20 W (B) delivers 20 W (C) absorbs 5 W (D) delivers 5 W. Answer: (B), current leaves the + end, so it is a source.

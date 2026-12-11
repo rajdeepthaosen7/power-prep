@@ -66,3 +66,7 @@ Faster: **test the options.** With $R = 7$: pair voltage 28 V, current in 14 Ω 
 - Divider answers are fractions of the supply: write the ratio first (80 : 20 = 4 : 1, so 4/5 of 25 V).
 - For unknown resistors, put each option back in; one fits in a few seconds.
 - Check: in a voltage divider each part is less than $V$; in a current divider each part is less than $I$.
+
+## How the exam asks it
+
+**Typical GATE-style question:** A 10 A current splits between 4 Ω and 6 Ω in parallel. The current in the 4 Ω resistor is (A) 4 A (B) 6 A (C) 5 A (D) 2.4 A. Answer: (B), the smaller resistor takes the larger share, $10 \times 6/10$.

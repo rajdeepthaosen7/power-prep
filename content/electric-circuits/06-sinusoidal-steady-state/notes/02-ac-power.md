@@ -1,3 +1,5 @@
+With AC, voltage times current does not give the real power. Part of the current just flows into an inductor or a capacitor and back again each cycle, doing no useful work. Power factor tells you how much of the current is really working.
+
 ## Power in AC circuits
 
 For $\mathbf V = V\angle\theta_v$ and $\mathbf I = I\angle\theta_i$ (rms), with $\phi = \theta_v - \theta_i$:
@@ -30,6 +32,8 @@ $0.6$
 - **Power factor correction:** add a shunt capacitor to supply part of the load's reactive power. Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
 - Low power factor → more current for the same power → more losses and bigger equipment.
 ```
+
+![The impedance triangle; scale it by I² and it becomes the power triangle](fig:ec6-triangle)
 
 ## Three-phase power (balanced)
 
@@ -64,3 +68,13 @@ $24$ W
 :::answer
 **The 40 W bulb glows brighter; together they take only 24 W.**
 ```
+
+## How the exam asks it
+
+```remember
+- $P = VI\cos\phi$, $Q = VI\sin\phi$, $S = VI$; $S^2 = P^2 + Q^2$.
+- Only R takes real power; L and C take reactive power.
+- Three-phase: $P = \sqrt3 V_LI_L\cos\phi$.
+```
+
+**Typical GATE-style question:** A load draws 10 A at 230 V with a power factor of 0.8 lagging. The real power is (A) 2300 W (B) 1840 W (C) 1380 W (D) 2875 W. Answer: (B).

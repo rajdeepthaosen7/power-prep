@@ -91,3 +91,7 @@ In every circuit, total power delivered = total power absorbed (Chapter 1). Afte
 - Find a current by KCL on a **big boundary** before writing node equations.
 - For $V_{AB}$, pick the path through **sources and known currents** only.
 - Signs first, numbers later: decide which way current must flow from the physics, then do the arithmetic.
+
+## How the exam asks it
+
+**Typical GATE-style question:** At a node, currents of 3 A and 5 A enter and 2 A leaves through one branch. The current in the fourth branch is (A) 6 A leaving (B) 6 A entering (C) 10 A leaving (D) 0. Answer: (A).

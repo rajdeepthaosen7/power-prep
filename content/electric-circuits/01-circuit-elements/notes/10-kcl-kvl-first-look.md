@@ -79,3 +79,7 @@ Absorbed powers: $+40\times7 = 280$ W; $-20\times4 = -80$ W; $+10\times3 = 30$ W
 | KVL | $\sum v = 0$ round a loop | parallel ⇒ same voltage; voltage across a current source |
 
 Always finish with a power-balance check: total absorbed power of a complete circuit = 0.
+
+## How the exam asks it
+
+**Typical GATE-style question:** KCL is a statement of conservation of (A) energy (B) charge (C) flux (D) momentum. Answer: (B); KVL comes from conservation of energy.

@@ -153,3 +153,7 @@ For a triangular $v$, the first term is a triangle and the second is a square wa
 | Charging from DC | source gives $CV^2$, C stores $\tfrac12CV^2$, half is lost |
 | Parallel / series | $C_1 + C_2$ / $\dfrac{C_1C_2}{C_1+C_2}$ (opposite of R) |
 | Series string | same $Q$; smallest $C$ takes most voltage |
+
+## How the exam asks it
+
+**Typical GATE-style question:** A 2 µF capacitor is charged to 100 V from a DC source through a resistor. The energy lost in the resistor is (A) 0 (B) 5 mJ (C) 10 mJ (D) 20 mJ. Answer: (C), half of $CV^2 = 20$ mJ is lost.

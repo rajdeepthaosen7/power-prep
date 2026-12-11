@@ -25,6 +25,8 @@ $$V_{Th} = I_N\,Z_{Th}, \qquad Z_{Th} = \frac{V_{oc}}{I_{sc}}$$
 - Norton = current source **in parallel** with an impedance.
 ```
 
+![Any linear circuit, seen from two terminals, is one source and one resistor](fig:ec4-thevenin)
+
 ## Method, step by step
 
 1. **Remove the load** from a–b.
@@ -102,7 +104,7 @@ $0.3$ F
 A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacitor**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Thevenin: $V_{oc}$ in series with $Z_{Th}$. Norton: $I_{sc}$ in parallel with $Z_{Th}$.
@@ -115,3 +117,5 @@ A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacito
 - Remove the load before finding $V_{oc}$ and $Z_{Th}$.
 - Never add impedance magnitudes; add complex numbers.
 ```
+
+**Typical GATE-style question:** A circuit gives 12 V on open circuit and 3 A on short circuit at its terminals. $R_{th}$ is (A) 36 Ω (B) 4 Ω (C) 0.25 Ω (D) 9 Ω. Answer: (B), $12/3$.

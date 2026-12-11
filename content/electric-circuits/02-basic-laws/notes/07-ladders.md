@@ -51,3 +51,7 @@ $$R = \frac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$$
 - For an infinite ladder, **do not solve the quadratic**: test the options in $R = R_s + R_p \parallel R$. The right option satisfies it.
 - Bounds: $R_s < R_{in} < R_s + R_p$ for a ladder starting with a series element.
 - For finite ladders, the "assume 1 V at the end" trick needs only additions.
+
+## How the exam asks it
+
+**Typical GATE-style question:** An infinite ladder has 1 Ω in each series arm and 1 Ω in each shunt arm. The input resistance is (A) 1 Ω (B) 2 Ω (C) $(1+\sqrt5)/2$ Ω (D) $\sqrt5$ Ω. Answer: (C), from $R = 1 + R/(1+R)$.

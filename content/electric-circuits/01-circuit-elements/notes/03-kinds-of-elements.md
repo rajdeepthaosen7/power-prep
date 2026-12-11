@@ -90,3 +90,7 @@ So a pure (ideal) inductor or capacitor **never dissipates** energy: it only sto
 - Non-linear elements can be bilateral. Linearity ≠ bilaterality.
 - R dissipates; L and C only store (net zero energy per AC cycle). All three are passive.
 - In "which elements are linear" questions, count R, L, C (not sources, not diodes).
+
+## How the exam asks it
+
+**Typical GATE-style question:** A device has $v = 3i + 2$. It is (A) linear (B) non-linear, since the line does not pass through the origin (C) time-varying (D) active and linear. Answer: (B).

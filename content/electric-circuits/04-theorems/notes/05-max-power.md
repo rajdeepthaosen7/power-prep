@@ -37,6 +37,8 @@ $P = 1\times9 = 9$ W
 Most power (12 W $= 12^2/(4\times3)$ ✓) at $R_L = R_s = 3\ \Omega$.
 ```
 
+![Load power peaks at RL = Rth, where efficiency is only 50 %](fig:ec4-maxpower)
+
 ## Efficiency at maximum power
 
 At $R_L = R_s$, the same current flows through both equal resistances, so they take **equal** power:
@@ -99,7 +101,7 @@ $R = 0$. (Using "$R_L = R_s$" here would be wrong.)
 - As $R$ goes from 0 to ∞, the current phasor $I = V/(R + jX)$ traces a **semicircle** of diameter $V/X$ (at $R = 0$, $I = V/X$ at 90°; at $R = \infty$, $I = 0$).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - DC: $R_L = R_{Th}$, $P_{max} = V_{Th}^2/4R_{Th}$, efficiency 50 %.
@@ -112,3 +114,5 @@ $R = 0$. (Using "$R_L = R_s$" here would be wrong.)
 - Load power at maximum transfer is half of the power **generated**.
 - Resistive load on a complex source: use the magnitude $|Z_s|$.
 ```
+
+**Typical GATE-style question:** A source of 20 V with 5 Ω internal resistance feeds a variable load. The maximum power is (A) 80 W (B) 40 W (C) 20 W (D) 10 W. Answer: (C), $20^2/(4 \times 5)$.
