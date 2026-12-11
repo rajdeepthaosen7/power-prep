@@ -70,3 +70,13 @@ $8.33 \times 10/20$
 - $P_{\text{diel}} = \omega CV^2\tan\delta$.
 - Cross-bonding with transposition removes circulating sheath currents.
 - Current rating is a heat limit; voltage drop scales with current × length.
+
+## How the exam asks it
+
+```remember
+- Dielectric loss $= V^2\omega C\tan\delta$; $\delta$ is the loss angle.
+- Sheath losses are cut by **cross-bonding** the sheaths.
+- Current rating is set by how fast heat leaves the cable.
+```
+
+**Typical GATE-style question:** *"Dielectric loss in a cable is proportional to…"* **The square of the voltage** (and to frequency and $\tan\delta$).

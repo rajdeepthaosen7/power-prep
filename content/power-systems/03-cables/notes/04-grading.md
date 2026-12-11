@@ -49,3 +49,13 @@ $5 \times 1 = 4 \times r_1$
 - Grading evens the stress so the insulation is used better.
 - Capacitance grading: layers with $\varepsilon$ falling outwards; equal $g_{\max}$ needs $\varepsilon_1 r = \varepsilon_2 r_1 = \ldots$
 - Intersheath grading: metal intersheaths at set potentials; costly, rarely used.
+
+## How the exam asks it
+
+```remember
+- Grading makes the stress more even, so a thinner cable can carry the same voltage.
+- Capacitance grading: higher permittivity near the core.
+- Intersheath grading: metal sheaths kept at set voltages.
+```
+
+**Typical GATE-style question:** *"In capacitance grading, the material with the highest permittivity is placed…"* **Nearest the conductor.**

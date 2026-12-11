@@ -134,3 +134,15 @@ The cost of a station has two parts (see *Cost of generation and tariffs*):
 - Energy = area under the load curve; average load = energy ÷ hours.
 - Capacity factor = load factor × utilisation factor.
 - Power factor does not enter the load factor (kW basis).
+
+## How the exam asks it
+
+```remember
+- Demand factor = MD ÷ connected load (≤ 1).
+- Load factor = average load ÷ MD (≤ 1); annual: units ÷ (MD × 8760).
+- Diversity factor = sum of individual MDs ÷ MD of the group (≥ 1).
+- Plant capacity factor = average load ÷ rated capacity; = load factor × (MD ÷ capacity).
+- Area under the load curve = energy; the load duration curve has the same area.
+```
+
+**Typical GATE-style question:** *"A plant of 100 MW maximum demand generates 438 GWh in a year. Its load factor is…"* $438000 / (100 \times 8760) =$ **0.5**.

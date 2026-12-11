@@ -62,3 +62,13 @@ To keep the supply going if a unit trips, extra capacity is kept ready:
 | Capital cost | can be high | must be low |
 | Starting | slow is OK | must be quick |
 | Examples | nuclear, coal, run-of-river, combined cycle | gas turbine, diesel, pumped storage, storage hydro |
+
+## How the exam asks it
+
+```remember
+- Base load: high capital cost, low running cost, runs all the time (nuclear, large thermal, run-of-river hydro).
+- Peak load: low capital cost, quick start, high running cost (gas turbine, diesel, pumped storage, storage hydro).
+- Hydro with storage can do either; pumped storage is a peak load plant.
+```
+
+**Typical GATE-style question:** *"Which of these is best as a peak load plant: nuclear, thermal, pumped storage?"* **Pumped storage.**

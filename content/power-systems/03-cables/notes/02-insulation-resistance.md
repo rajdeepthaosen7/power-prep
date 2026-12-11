@@ -71,3 +71,13 @@ $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
 - Cables in series: conductor resistances add, insulation resistances are in parallel.
 - Measured with a megger; voltmeter readings are worked out as a potential divider.
+
+## How the exam asks it
+
+```remember
+- $R = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$: insulation resistance falls as the cable gets **longer**.
+- Cables joined end to end: their insulation resistances are in **parallel**.
+- Measured with a megger.
+```
+
+**Typical GATE-style question:** *"If the length of a cable is doubled, its insulation resistance…"* **Halves.**

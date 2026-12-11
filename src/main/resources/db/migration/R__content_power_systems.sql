@@ -232,6 +232,16 @@ In the early days every city had its own power station. Today the power stations
 - Line loss $\propto 1/V^2$ for the same power: that is why we transmit at high voltage.
 - Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability.
 - Reliability = supply without failure over long periods.
+
+## How the exam asks it
+
+```remember
+- Higher transmission voltage: same power with less current, so line loss ($I^2R$) and conductor weight both fall as $1/V^2$.
+- Grid interconnection: less reserve needed, cheaper plants run first, better reliability.
+- Reliability = keeps supplying; reserve = spare capacity; quality = steady voltage and frequency.
+```
+
+**Typical GATE-style question:** *"If the transmission voltage is doubled for the same power and loss, the conductor area needed becomes…"* **One quarter.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-power-system-structure') AND cs.slug = 'main'), 'c-ps1-structure', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 344">
 <rect x="20" y="8" width="190" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -398,6 +408,18 @@ The cost of a station has two parts (see *Cost of generation and tariffs*):
 - Energy = area under the load curve; average load = energy ÷ hours.
 - Capacity factor = load factor × utilisation factor.
 - Power factor does not enter the load factor (kW basis).
+
+## How the exam asks it
+
+```remember
+- Demand factor = MD ÷ connected load (≤ 1).
+- Load factor = average load ÷ MD (≤ 1); annual: units ÷ (MD × 8760).
+- Diversity factor = sum of individual MDs ÷ MD of the group (≥ 1).
+- Plant capacity factor = average load ÷ rated capacity; = load factor × (MD ÷ capacity).
+- Area under the load curve = energy; the load duration curve has the same area.
+```
+
+**Typical GATE-style question:** *"A plant of 100 MW maximum demand generates 438 GWh in a year. Its load factor is…"* $438000 / (100 \times 8760) =$ **0.5**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-load-curves-factors') AND cs.slug = 'main'), 'c-ps1-load-curve', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 200">
 <line x1="40.0" y1="164.0" x2="296.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
@@ -580,6 +602,17 @@ Because a big coal unit is slow to start and cheap to run at full load, it is be
 - Economiser: flue gas heats feed water. Air preheater: flue gas heats air. ESP: removes dust (fly ash) from flue gas.
 - Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = thermal η × generator η.
 - Supercritical: above 221 bar, once-through, higher efficiency, lower emissions (not zero).
+
+## How the exam asks it
+
+```remember
+- Rankine cycle: pump → boiler → turbine → condenser.
+- Economiser heats feed water; air preheater heats combustion air (both use flue gas); superheater dries the steam.
+- Condenser lowers back pressure, so the turbine gets more work.
+- Overall efficiency is only about 30 to 40 %; heat rate = heat in ÷ kWh out.
+```
+
+**Typical GATE-style question:** *"In a thermal plant, the economiser uses the heat of the flue gases to heat…"* **The feed water.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-thermal-plants') AND cs.slug = 'main'), 'c-ps1-thermal', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 385">
 <rect x="10" y="10" width="160" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -744,6 +777,17 @@ In Assam, for example, APGCL runs the Karbi Langpi hydro project in Karbi Anglon
 - Reaction turbine: runner fully immersed, driven by pressure drop. Impulse: free jet at atmospheric pressure.
 - $N_s = N\sqrt P / H^{5/4}$.
 - Pondage increases firm capacity. Pumped storage = peak load plant.
+
+## How the exam asks it
+
+```remember
+- $P = \rho g Q H \eta = 9.81\,QH\eta$ kW ($Q$ in m³/s, $H$ in m).
+- Pelton: high head, impulse. Francis: medium head, reaction. Kaplan: low head, reaction, adjustable blades.
+- Surge tank protects the penstock from **water hammer**.
+- Pumped storage: pumps at night, generates at peak.
+```
+
+**Typical GATE-style question:** *"Which turbine suits a head of 400 m?"* **Pelton wheel.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-hydro-plants') AND cs.slug = 'main'), 'c-ps1-hydro', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 350">
 <rect x="20" y="8" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -860,6 +904,17 @@ A diesel engine drives an alternator.
 - Moderator slows neutrons (heavy water, graphite, water); control rods absorb neutrons (boron, cadmium); coolant carries heat (water, CO₂, sodium).
 - India: PHWR (natural uranium + heavy water); FBR has no moderator.
 - Nuclear = base load; gas turbine and diesel = peak load / standby.
+
+## How the exam asks it
+
+```remember
+- Moderator slows neutrons (graphite, heavy water); control rods absorb them (boron, cadmium).
+- Fast breeder reactors need no moderator.
+- Gas turbine: quick start, low efficiency alone, used for peak load; combined cycle uses its exhaust heat.
+- Diesel: small, quick start, standby and emergency use.
+```
+
+**Typical GATE-style question:** *"Control rods in a nuclear reactor are made of…"* **Cadmium or boron** (they absorb neutrons).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-base-peak-plants'), 1, 'Base load and peak load plants', '## Splitting the load curve
 
@@ -925,6 +980,16 @@ To keep the supply going if a unit trips, extra capacity is kept ready:
 | Capital cost | can be high | must be low |
 | Starting | slow is OK | must be quick |
 | Examples | nuclear, coal, run-of-river, combined cycle | gas turbine, diesel, pumped storage, storage hydro |
+
+## How the exam asks it
+
+```remember
+- Base load: high capital cost, low running cost, runs all the time (nuclear, large thermal, run-of-river hydro).
+- Peak load: low capital cost, quick start, high running cost (gas turbine, diesel, pumped storage, storage hydro).
+- Hydro with storage can do either; pumped storage is a peak load plant.
+```
+
+**Typical GATE-style question:** *"Which of these is best as a peak load plant: nuclear, thermal, pumped storage?"* **Pumped storage.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-base-peak-plants') AND cs.slug = 'main'), 'c-ps1-base-peak', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 200">
 <line x1="40.0" y1="164.0" x2="296.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
@@ -1084,6 +1149,16 @@ The **tip speed (tip speed ratio) is the single most important design parameter*
 - $FF = V_{mp}I_{mp}/(V_{oc}I_{sc})$; series cells add voltage, parallel add current.
 - Wind: $P = \tfrac12\rho AV^3$; Betz limit 59.3 %; tip speed ratio is the key design parameter; drag type = low speed, high torque.
 - Wind is the least reliable (least predictable) renewable source.
+
+## How the exam asks it
+
+```remember
+- PV cell: open-circuit voltage about 0.6 V; output falls as temperature rises; MPPT keeps it at the knee of the I-V curve.
+- Wind power $P = \tfrac12\rho A v^3 C_p$; Betz limit $C_p \le 16/27 \approx 0.593$.
+- Double the wind speed and the power becomes 8 times.
+```
+
+**Typical GATE-style question:** *"The maximum fraction of wind power a turbine can extract (Betz limit) is…"* **16/27, about 59.3 %.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-renewables') AND cs.slug = 'main'), 'c-ps1-pv-circuit', '<svg width="384" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-22.6 -116.6 334.1600000000001 127.70000000000002"><circle cx="0" cy="-43.2" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><polygon points="81,-49.5 72,-36.9 63,-49.5 " style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 0,-25.2 L 0,-25.2 M 0,-61.2 L 0,-61.2 L 0,-86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.0941460265419736e-15,-34.199999999999996 L 0,-43.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -50.2 L 2.7 -43.2 L -2.7 -43.2 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 5.290474172316566e-15,-86.39999999999999 L 36,-86.4 L 72,-86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-86.39999999999999 L 72,-49.5 M 81,-36.9 L 63,-36.9 M 72,-36.9 L 72,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 71.99999999999999,-0.0 L 36,-0 L -0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-86.39999999999999 L 108,-86.4 L 144,-86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-86.39999999999999 L 144,-61.2 L 153,-58.2 L 135,-52.2 L 153,-46.2 L 135,-40.2 L 153,-34.2 L 135,-28.2 L 144,-25.2 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,-0.0 L 108,-0 L 72,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-86.39999999999999 L 169.2,-86.4 L 172.2,-95.4 L 178.2,-77.4 L 184.2,-95.4 L 190.2,-77.4 L 196.2,-95.4 L 202.2,-77.4 L 205.2,-86.4 L 230.4,-86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,-0.0 L 187.2,-0 L 230.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.6" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="21.6" dy="13">IL</tspan></text><text x="84.6" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="84.6" dy="13">ID</tspan></text><text x="156.6" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="156.6" dy="13">Rsh</tspan></text><text x="187.20000000000002" y="-112.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="187.20000000000002" dy="13">Rs</tspan></text><text x="266.40000000000003" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="266.40000000000003" dy="13">V (cell output)</tspan></text><circle cx="72" cy="-86.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-86.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="230.4" cy="-86.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="236.70000000000002" y="-99.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="236.70000000000002" dy="13">+</tspan></text><circle cx="230.4" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="236.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="236.7" dy="13">−</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
@@ -1205,6 +1280,16 @@ Average cost per unit $= 9500/1500 = ₹6.33$. If the same 1500 kWh were used wi
 - Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as the load factor rises.
 - Straight-line depreciation = (cost − salvage) ÷ life.
 - Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day.
+
+## How the exam asks it
+
+```remember
+- Annual cost = fixed cost (interest, depreciation) + running cost (fuel). Higher load factor spreads the fixed cost, so cost per unit falls.
+- Two-part tariff: a charge per kW of maximum demand plus a charge per kWh.
+- Straight line depreciation: equal amount each year; sinking fund: equal deposits that earn interest.
+```
+
+**Typical GATE-style question:** *"A two-part tariff charges consumers on…"* **Maximum demand (kW) and energy used (kWh).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
@@ -1324,6 +1409,15 @@ A good line conductor should have **high conductivity**, **high tensile strength
 - ACSR: steel core for strength, aluminium outside for conduction.
 - Steel lattice towers for transmission; wooden, steel or RCC poles for distribution.
 - Larger diameter (aluminium, ACSR, hollow) means less corona.
+
+## How the exam asks it
+
+```remember
+- ACSR: aluminium carries the current, the steel core gives strength. Most used for transmission.
+- Supports: wooden and RCC poles for low voltage; steel towers for high voltage.
+```
+
+**Typical GATE-style question:** *"In an ACSR conductor, the steel core is there to…"* **Give mechanical strength.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag'), 1, 'Sag and tension', '## Why a line sags
 
@@ -1404,6 +1498,16 @@ $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \te
 - Maximum sag decides ground clearance and tower height.
 - Sag rises with temperature, ice and span (as $l^2$).
 - Unequal supports: $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, $S = \dfrac{wx^2}{2T}$.
+
+## How the exam asks it
+
+```remember
+- Equal levels: $S = \dfrac{wl^2}{8T}$ ($l$ = span).
+- Sag ∝ span²: double the span, four times the sag.
+- With wind and ice the effective weight is $\sqrt{(w + w_i)^2 + w_w^2}$; the sag is then slanted.
+```
+
+**Typical GATE-style question:** *"If the span of a line is doubled (same tension), the sag becomes…"* **Four times.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-sag', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 240">
 <line x1="50" y1="30" x2="50" y2="200" stroke="currentColor" stroke-width="1.4"/>
@@ -1485,6 +1589,15 @@ A good insulator should have:
 - Puncture strength ≫ flashover voltage, so failure is a harmless flashover.
 - Porcelain (most common), toughened glass, polymer.
 - Pin (≤ 33 kV), suspension (> 33 kV, ~11 kV per disc), strain (dead ends, turns, crossings), shackle (LT), post (substations).
+
+## How the exam asks it
+
+```remember
+- Pin insulator: up to about 33 kV. Suspension (disc) string: above 33 kV, one disc per about 11 kV. Strain insulators at dead ends and sharp turns.
+- Porcelain is the most used material; toughened glass shows faults easily (shatters).
+```
+
+**Typical GATE-style question:** *"Pin insulators are not used above about…"* **33 kV.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-string-efficiency'), 1, 'Voltage across a string and string efficiency', '## Why the voltage is not shared equally
 
@@ -1551,6 +1664,17 @@ $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 - $m = C_{\text{shunt}}/C_{\text{self}}$; $V_2 = V_1(1 + m)$, $V_3 = V_1(1 + 3m + m^2)$.
 - $\eta = \dfrac{V}{nV_n}$; drops as $n$ rises; 100% for one disc or $m = 0$.
 - Improve by longer cross-arms, capacitance grading, guard ring.
+
+## How the exam asks it
+
+```remember
+- Shunt capacitance to the tower makes the disc **nearest the line** take the most voltage.
+- String efficiency = string voltage ÷ ($n$ × voltage across the line-end disc).
+- Improve it with a longer cross-arm, capacitance grading, or a **guard ring** (static shielding).
+- Efficiency falls as the number of discs rises.
+```
+
+**Typical GATE-style question:** *"In a suspension string, the disc with the highest voltage across it is…"* **The one nearest the line conductor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-string-efficiency') AND cs.slug = 'main'), 'c-ps2-string', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 310">
 <line x1="20" y1="30" x2="200" y2="30" stroke="currentColor" stroke-width="1.4"/>
@@ -1713,6 +1837,17 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 - $V_d = m_0g_0\delta r\ln(d/r)$; max at $r = d/e$; loss $\propto (f + 25)(V - V_d)^2$.
 - More corona: higher voltage, thinner conductor, rough surface, thin or wet air, middle conductor.
 - Remedies: bigger diameter, hollow, bundled conductors, more spacing, smooth hardware.
+
+## How the exam asks it
+
+```remember
+- Corona: air around the conductor ionises, giving a violet glow, hissing, ozone and loss.
+- Disruptive critical voltage $V_c = m_0 g_0 \delta r \ln(d/r)$; visual critical voltage is higher.
+- Peek''s loss $\propto (f + 25)\sqrt{r/d}\,(V - V_c)^2$.
+- Reduce corona with a **larger diameter** or **bundled conductors**; more in bad weather and at high altitude (low air density).
+```
+
+**Typical GATE-style question:** *"Bundled conductors are used in EHV lines mainly to…"* **Reduce corona** (and line reactance).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-chapter-summary'), 1, 'Chapter 2 at a glance', '## The whole chapter on one page
 
@@ -1819,6 +1954,15 @@ From the centre outwards:
 - Layers: core → insulation → metallic sheath → bedding → armouring → serving.
 - Belted (≤ 11 kV), screened H-type and S.L. (22–66 kV), oil-filled and gas-pressure (> 66 kV).
 - Pressure cables exist to stop voids.
+
+## How the exam asks it
+
+```remember
+- Layers from inside: core, insulation, metallic sheath, bedding, armour, serving.
+- Belted cables up to about 11 kV; screened (H-type, SL) up to 66 kV; pressure (oil-filled, gas) above.
+```
+
+**Typical GATE-style question:** *"Belted cables are generally used up to…"* **11 kV.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-construction') AND cs.slug = 'main'), 'c-ps3-layers', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 290">
 <circle cx="140" cy="140" r="118" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -1939,6 +2083,16 @@ $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
 - Cables in series: conductor resistances add, insulation resistances are in parallel.
 - Measured with a megger; voltmeter readings are worked out as a potential divider.
+
+## How the exam asks it
+
+```remember
+- $R = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$: insulation resistance falls as the cable gets **longer**.
+- Cables joined end to end: their insulation resistances are in **parallel**.
+- Measured with a megger.
+```
+
+**Typical GATE-style question:** *"If the length of a cable is doubled, its insulation resistance…"* **Halves.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress'), 1, 'Capacitance and dielectric stress', '## Capacitance of a single-core cable
 
@@ -2020,6 +2174,16 @@ $D = e \times 2.5 = 6.8\ \text{cm}$
 - $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)}$; $I_c = \omega CV$.
 - $g = \dfrac{V}{x\ln(R/r)}$; largest at the core, $g_{\max}/g_{\min} = R/r$.
 - Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.
+
+## How the exam asks it
+
+```remember
+- $C = \dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}$ per metre.
+- Stress $g = \dfrac{V}{x\ln(R/r)}$: highest at the **conductor surface**, lowest at the sheath.
+- Most economical size: $\ln(R/r) = 1$, so $R/r = e = 2.718$.
+```
+
+**Typical GATE-style question:** *"In a single-core cable, the dielectric stress is maximum at…"* **The surface of the conductor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress') AND cs.slug = 'main'), 'c-ps3-stress', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
 <line x1="40.0" y1="124.0" x2="280.5" y2="124.0" stroke="currentColor" stroke-width="1.2"/>
@@ -2091,6 +2255,16 @@ $5 \times 1 = 4 \times r_1$
 - Grading evens the stress so the insulation is used better.
 - Capacitance grading: layers with $\varepsilon$ falling outwards; equal $g_{\max}$ needs $\varepsilon_1 r = \varepsilon_2 r_1 = \ldots$
 - Intersheath grading: metal intersheaths at set potentials; costly, rarely used.
+
+## How the exam asks it
+
+```remember
+- Grading makes the stress more even, so a thinner cable can carry the same voltage.
+- Capacitance grading: higher permittivity near the core.
+- Intersheath grading: metal sheaths kept at set voltages.
+```
+
+**Typical GATE-style question:** *"In capacitance grading, the material with the highest permittivity is placed…"* **Nearest the conductor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core'), 1, 'Three-core cables', '## Capacitances in a three-core cable
 
@@ -2151,6 +2325,16 @@ $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 
 
 - $C_N = C_s + 3C_c$; $I_c = \omega C_N V_L/\sqrt3$.
 - Tests: bunched cores give $3C_s$; two cores to sheath give $C_s + 2C_c$.
+
+## How the exam asks it
+
+```remember
+- Per-phase capacitance to neutral $C_N = C_s + 3C_c$.
+- Charging current $I_c = V_{ph}\,\omega C_N$.
+- Two tests (all cores bunched; two cores bunched with the sheath) give $C_s$ and $C_c$.
+```
+
+**Typical GATE-style question:** *"In a 3-core cable, the effective capacitance per phase is…"* $C_s + 3C_c$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core') AND cs.slug = 'main'), 'c-ps3-three-core', '<svg xmlns="http://www.w3.org/2000/svg" width="330" viewBox="0 0 330 260">
 <circle cx="150" cy="130" r="110" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -2265,6 +2449,16 @@ $8.33 \times 10/20$
 - $P_{\text{diel}} = \omega CV^2\tan\delta$.
 - Cross-bonding with transposition removes circulating sheath currents.
 - Current rating is a heat limit; voltage drop scales with current × length.
+
+## How the exam asks it
+
+```remember
+- Dielectric loss $= V^2\omega C\tan\delta$; $\delta$ is the loss angle.
+- Sheath losses are cut by **cross-bonding** the sheaths.
+- Current rating is set by how fast heat leaves the cable.
+```
+
+**Typical GATE-style question:** *"Dielectric loss in a cable is proportional to…"* **The square of the voltage** (and to frequency and $\tan\delta$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
 
@@ -2304,237 +2498,559 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Longer cable → **less** insulation resistance.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems'), 1, 'Distribution systems', '## Parts of a distribution system
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems'), 1, 'Distribution systems', '## The last mile
+
+Transmission lines bring power at 132 kV or 400 kV to a substation near a town. From there, **distribution** takes it the last few kilometres to every house, shop and factory. This part of the system is huge (it has far more wire than transmission) and it is where most of the losses and most of the complaints about voltage happen. So the questions here are practical: how is the network arranged, and how do we keep the voltage good at the far end?
+
+## Feeder, distributor and service mains
+
+Picture a tree. The trunk carries everything, the branches carry less, and the leaves take what they need.
 
 ```definition
-- **Feeder:** a conductor from the substation to a distribution area. **No tappings** along it, so the current is the same throughout. Designed for **current-carrying capacity**.
-- **Distributor:** a conductor from which consumers are tapped off along its length. Its current changes along it. Designed for **voltage drop** (statutory limit about ±6 %).
-- **Service mains:** the small cable from the distributor to the consumer.
+- **Feeder:** carries power from the substation to an area. **No consumer is tapped from it**, so the current is the same all along. It is sized for **current-carrying capacity** (heating).
+- **Distributor:** runs along the street with consumers tapped off along its length. Its current changes from point to point. It is sized for **voltage drop**: the consumer at the end must still get a voltage within the legal limit (about ±6 %).
+- **Service mains:** the short cable from the distributor into a consumer''s premises.
 ```
+
+The pair "feeder → current, distributor → voltage drop" is asked very often. A feeder never has a far-end customer to worry about; a distributor always does.
+
+## Voltage levels
 
 ```remember
-- **Primary distribution:** 11 kV (or 33 kV), 3-phase, 3-wire.
-- **Secondary distribution:** **400/230 V, 3-phase, 4-wire** — 400 V line for motors, 230 V phase-to-neutral for lights and fans.
+- **Primary distribution:** 11 kV (sometimes 33 kV), 3-phase, 3-wire.
+- **Secondary distribution:** **400/230 V, 3-phase, 4-wire**. 400 V between lines for motors, 230 V line to neutral for lights and fans.
 ```
 
-## Connection schemes
+The 4th wire (neutral) is what lets single-phase houses and 3-phase motors share the same distributor.
 
-| Scheme | Description | Reliability | Cost |
+## How the network is laid out
+
+![Radial and ring main systems](fig:c-ps4-schemes)
+
+**Radial system.** Each distributor is fed from one end only, like the branches of a tree. It is the simplest and cheapest. But it has two weaknesses: a fault anywhere cuts off **every consumer beyond it**, and the consumer at the far end sees the **lowest and most fluctuating voltage**.
+
+**Ring main.** The distributors form a closed loop, so every consumer is fed from **two sides**. If one section fails, it is isolated and the supply comes round the other way. The voltage is also steadier. It costs a little more.
+
+**Interconnected (mesh) system.** A ring fed from more than one substation. The most reliable and the most expensive; used in big cities.
+
+| Scheme | Reliability | Voltage at the far end | Cost |
 |---|---|---|---|
-| **Radial (tree)** | fed from one end only | lowest — a fault cuts off everything beyond it | cheapest |
-| **Ring main** | distributors form a closed loop, fed from one or more points | **high** — each load fed from two sides | moderate |
-| **Interconnected (mesh)** | ring fed from several substations | highest | costly |
+| Radial | lowest | poor, fluctuates | cheapest |
+| Ring main | high | better | moderate |
+| Interconnected | highest | best | highest |
+
+## AC or DC distribution?
+
+AC is used almost everywhere for one reason: a **transformer** can raise or lower its voltage cheaply. DC distribution survives where DC is needed anyway: electric traction, electrolysis, battery charging and, more and more, data centres and solar systems.
+
+## Distribution transformers: built for all-day efficiency
+
+A distribution transformer stays switched on 24 hours a day, but it is fully loaded for only a few evening hours. Its **core loss** goes on all day; its **copper loss** is large only at peak hours. So it is designed with a **small core loss** (smaller than the full-load copper loss), which puts its maximum efficiency at about half to three-quarter load. The figure of merit is the **all-day efficiency** (energy out ÷ energy in over 24 hours).
+
+```example Worked example 1: all-day efficiency (exam type)
+A $\given{100\ \text{kVA}}$ distribution transformer has core loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it supplies full load at unity pf for $\given{6\ \text{h}}$ and half load at unity pf for $\given{10\ \text{h}}$, and no load for the rest. Find the all-day efficiency.
+:::given 100 kVA, $P_i = 1$ kW, $P_{cu,fl} = 2$ kW
+:::find $\eta_{\text{all-day}}$
+:::step Output energy
+$100 \times 6 + 50 \times 10 = 1100$ kWh
+:::step Core loss runs all 24 hours
+$1 \times 24 = 24$ kWh
+:::step Copper loss goes as (load)²: full load $2 \times 6$, half load $2 \times 0.25 \times 10$
+$12 + 5 = 17$ kWh
+:::step $\fx{\eta = \text{out} / (\text{out} + \text{losses})}$
+$1100 \div (1100 + 24 + 17) = 1100 \div 1141$
+:::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
+```
+
+## How the exam asks it
 
 ```remember
-In a **radial** distributor the consumer farthest from the feeding point sees the lowest voltage and big voltage fluctuations with load.
+- Feeder: sized for **current**; distributor: sized for **voltage drop**.
+- Secondary distribution: **3-phase, 4-wire, 400/230 V**.
+- Ring main is more reliable than radial; radial is the cheapest.
+- Distribution transformers: **core loss less than full-load copper loss**; judged by **all-day efficiency**.
 ```
 
-## AC versus DC distribution
-
-AC is used almost everywhere because voltage can be changed easily with transformers. DC distribution is used for traction, electrolysis, battery charging and now some data centres.
-
-## Distribution transformers
-
-They are energised all day but fully loaded only for a few hours, so they are designed for high **all-day efficiency**: small **core loss** (less than full-load copper loss), maximum efficiency at about half to three-quarter load.
+**Typical GATE-style question:** *"The main criterion for choosing the size of a distributor in a radial system is…"* **Voltage drop.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design'), 1, 'Voltage drop and conductor design', '## Voltage drop in a DC distributor fed at one end
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems') AND cs.slug = 'main'), 'c-ps4-schemes', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 225">
+<text x="150.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Radial: fed from one end</text>
+<rect x="20" y="95" width="40" height="30" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SS</text>
+<line x1="60.0" y1="110.0" x2="280.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="110.0" x2="110.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="150.0" x2="110.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="110.0,170.0 106.0,161.0 114.0,161.0" fill="#2f6bff"/>
+<line x1="170.0" y1="110.0" x2="170.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="150.0" x2="170.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="170.0,170.0 165.9,161.0 174.1,161.0" fill="#2f6bff"/>
+<line x1="230.0" y1="110.0" x2="230.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="230.0" y1="150.0" x2="230.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="230.0,170.0 225.9,161.0 234.1,161.0" fill="#2f6bff"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="150.0" x2="280.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="280.0,170.0 275.9,161.0 284.1,161.0" fill="#2f6bff"/>
+<line x1="170.0" y1="110.0" x2="170.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="60.0" x2="240.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="60.0" x2="251.0" y2="60.0" stroke="#2f6bff" stroke-width="2"/><polygon points="260.0,60.0 251.0,64.0 251.0,56.0" fill="#2f6bff"/>
+<line x1="122.0" y1="102.0" x2="138.0" y2="118.0" stroke="#e5484d" stroke-width="2.5"/>
+<line x1="122.0" y1="118.0" x2="138.0" y2="102.0" stroke="#e5484d" stroke-width="2.5"/>
+<text x="205.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a fault here cuts off every load beyond it</text>
+<text x="520.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Ring main: each load fed from two sides</text>
+<rect x="380" y="55" width="280" height="110" rx="6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="350" y="95" width="40" height="30" stroke="currentColor" stroke-width="1.6" fill="white"/>
+<text x="370.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SS</text>
+<line x1="460.0" y1="55.0" x2="460.0" y2="42.0" stroke="#2f6bff" stroke-width="2"/><polygon points="460.0,33.0 464.1,42.0 455.9,42.0" fill="#2f6bff"/>
+<line x1="560.0" y1="55.0" x2="560.0" y2="42.0" stroke="#2f6bff" stroke-width="2"/><polygon points="560.0,33.0 564.0,42.0 556.0,42.0" fill="#2f6bff"/>
+<line x1="660.0" y1="110.0" x2="673.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><polygon points="682.0,110.0 673.0,114.0 673.0,106.0" fill="#2f6bff"/>
+<line x1="560.0" y1="165.0" x2="560.0" y2="178.0" stroke="#2f6bff" stroke-width="2"/><polygon points="560.0,187.0 556.0,178.0 564.0,178.0" fill="#2f6bff"/>
+<line x1="460.0" y1="165.0" x2="460.0" y2="178.0" stroke="#2f6bff" stroke-width="2"/><polygon points="460.0,187.0 455.9,178.0 464.1,178.0" fill="#2f6bff"/>
+<line x1="420.0" y1="70.0" x2="471.0" y2="70.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="480.0,70.0 471.0,74.0 471.0,66.0" fill="#1f9d55"/>
+<line x1="420.0" y1="150.0" x2="471.0" y2="150.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="480.0,150.0 471.0,154.1 471.0,145.9" fill="#1f9d55"/>
+<text x="520.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">any one section can be lost without losing supply</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design'), 1, 'Voltage drop and conductor design', '## The problem: the last house gets the lowest voltage
 
-Loads $I_1, I_2, \ldots$ tapped at distances from the feeding end. The current in each section is the sum of all loads **beyond** it.
+Every metre of a distributor has some resistance, and current flowing through it causes a voltage drop. The consumers near the substation get nearly full voltage; the ones at the end get what is left. The rule of thumb is that the consumer at the far end must still be within about 6 % of the declared voltage. This topic shows how to work out that drop quickly, and how feeding the distributor from both ends helps so much.
+
+## The one rule: a section carries every load beyond it
+
+![The current in each section is the sum of the loads beyond it](fig:c-ps4-one-end)
+
+Walk from the feeding end towards the far end. The first section must carry the current of **every** load after it. After the first tapping, that load has been "dropped off", so the next section carries less, and so on. Then:
 
 ```formula
-Drop $= \sum(\text{section current}\times\text{section resistance})$
-For a **uniformly loaded** distributor ($i$ A per metre, length $\ell$, resistance $r$ Ω per metre of loop):
-$$V_{drop,max} = \frac{ir\ell^2}{2} = \frac{IR}{2}$$
-(half of what it would be if the total load $I = i\ell$ were at the far end).
+$$\fx{\text{Voltage drop} = \sum (\text{section current} \times \text{section resistance})}$$
+Use the **loop** resistance (go and return wire) for a 2-wire DC distributor.
 ```
 
-```example Concentrated loads
-:::given
-DC distributor fed at A; loads 50 A at 100 m and 30 A at 200 m; loop resistance 0.1 Ω per 100 m.
-:::find
-Voltage drop at the far end.
-:::step Section A–1 carries both loads
-$50 + 30 = 80$ A, drop $80\times0.1 = 8$ V
-:::step Section 1–2 carries the far load
-$30$ A, drop $30\times0.1 = 3$ V
-:::step Total
+```example Worked example 1: concentrated loads
+A DC distributor fed at end A has loads of $\given{50\ \text{A}}$ at $\given{100\ \text{m}}$ and $\given{30\ \text{A}}$ at $\given{200\ \text{m}}$. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the voltage drop at the far end.
+:::given loads 50 A and 30 A; 0.1 Ω per 100 m section
+:::find drop at the far end
+:::step First section carries both loads
+$50 + 30 = 80$ A, drop $80 \times 0.1 = 8$ V
+:::step Second section carries only the far load
+$30 \times 0.1 = 3$ V
+:::step $\fx{\text{drop} = \sum IR}$
 $8 + 3 = 11$ V
-:::answer
-**11 V drop at the far end.**
+:::answer $\ans{11\ \text{V}}$
 ```
 
-## Distributor fed at both ends
+## Uniformly loaded distributor
 
-Feeding from both ends (equal voltages) cuts the drop and improves reliability. The point of **minimum voltage** is where the current from both ends meets.
+Sometimes the load is spread evenly along the street (houses all along it): $i$ amperes per metre over a length $\ell$. The current falls steadily from $i\ell$ at the start to zero at the end, so the drop builds up like the area of a triangle.
 
 ```formula
-Uniform loading, fed at both ends at equal voltage: $V_{drop,max} = \dfrac{ir\ell^2}{8}$ at the middle — a quarter of the one-end value.
+Fed at one end (total load $I = i\ell$, total loop resistance $R = r\ell$):
+$$\fx{V_{drop,max} = \frac{ir\ell^2}{2} = \frac{IR}{2}}$$
+That is **half** of the drop you would get with the whole load bunched at the far end.
 ```
 
-## Loss minimisation by reconfiguration
+## Feeding from both ends
 
-In a meshed (ring) network run radially, the open point (tie switch) is chosen to **minimise losses**: open the branch that would naturally carry the **least** current, so the radial currents stay close to the natural (minimum-loss) current split of the closed ring.
+![Voltage along a uniformly loaded distributor, fed at one end and at both ends](fig:c-ps4-profile)
 
-```example Which branch to open
-:::given
-A ring fed at one bus with load currents equal at every bus; branch impedances differ.
-:::find
-How to choose the branch to open.
-:::step Solve the closed ring: currents split inversely as the impedances of the two paths
-find the branch with the smallest current
-:::step Open that branch
-its natural current is near zero, so little changes
-:::answer
-**Open the branch that carries the least current in the closed ring** — the losses then stay close to the ring''s minimum.
-```
-
-## Kelvin''s law (economic size of conductor)
+If the same distributor is fed from **both** ends at equal voltage, each half is fed from its own end. The lowest voltage moves to the **middle**, and each feeding point supplies only half the length.
 
 ```formula
-The most economical conductor size is the one for which the **annual cost of energy lost** equals the **annual interest and depreciation** on the capital cost of the conductor (the part proportional to its cross-section).
+Uniform loading, fed at both ends at equal voltage:
+$$\fx{V_{drop,max} = \frac{ir\ell^2}{8}}\quad\text{at the middle}$$
+That is **one quarter** of the one-end value. Feeding from both ends also means a fault can be isolated without losing supply.
 ```
-It gives the minimum total cost but ignores voltage drop and current rating, so the answer is then checked against both.
+
+```example Worked example 2: one end versus both ends
+A $\given{500\ \text{m}}$ distributor carries a uniform load of $\given{0.4\ \text{A/m}}$. Its loop resistance is $\given{0.05\ \Omega}$ per 100 m. Find the maximum drop when fed (a) at one end, (b) at both ends at equal voltage.
+:::given $i = 0.4$ A/m, $\ell = 500$ m, $r = 0.0005$ Ω/m
+:::find $V_{drop,max}$ for both cases
+:::step Total load and total resistance
+$I = 0.4 \times 500 = 200$ A, $R = 0.0005 \times 500 = 0.25$ Ω
+:::step One end: $\fx{IR/2}$
+$200 \times 0.25 \div 2 = 25$ V
+:::step Both ends: a quarter of that
+$25 \div 4 = 6.25$ V
+:::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
+```
+
+When the two ends are at **different** voltages, the point of minimum voltage shifts towards the lower-voltage end. Find it by letting a current $I_A$ come in from end A, writing the drop from A to B through all the loads, and equating it to $V_A - V_B$. The minimum is where the current from A has "run out" (where the section current changes direction).
+
+## Choosing where to open a ring
+
+A ring main is often **run as a radial system** with one switch left open (the tie point), because radial protection is simpler. Which branch should be opened? The one whose opening disturbs the current pattern least. When the ring is closed, current splits naturally in the way that gives the **least loss**. So:
+
+```remember
+Open the branch that carries the **least current** when the ring is closed. The radial network then stays close to the minimum-loss current pattern.
+```
+
+## Kelvin''s law: the cheapest conductor size
+
+A thicker conductor costs more to buy, but loses less energy every year. Kelvin''s law balances the two:
+
+```formula
+The most economical cross-section is the one for which the **annual cost of energy lost** equals the **annual interest and depreciation** on the part of the capital cost that depends on the cross-section.
+```
+
+It gives the cheapest size, but it ignores voltage drop and heating, so the size is always checked against both afterwards.
+
+## How the exam asks it
+
+```remember
+- Section current = sum of all loads beyond it; drop = $\sum IR$.
+- Uniform load, one end: drop $= IR/2$ (half of the lumped value).
+- Uniform load, both ends equal voltage: drop $= ir\ell^2/8$, **a quarter** of the one-end value, minimum at the middle.
+- To run a ring radially with least loss, open the branch with the **least** current.
+- Kelvin''s law: annual energy-loss cost = annual interest and depreciation.
+```
+
+**Typical GATE-style question:** *"A uniformly loaded distributor fed at one end has a maximum drop of 20 V. If it is fed at both ends at the same voltage, the maximum drop becomes…"* **5 V.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance'), 1, 'Resistance and inductance', '## The four line parameters
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-one-end', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 180">
+<rect x="20" y="55" width="40" height="30" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="60.0" y1="70.0" x2="560.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="200.0" y1="70.0" x2="200.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="200.0,115.0 195.9,106.0 204.1,106.0" fill="#2f6bff"/>
+<text x="200.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">50 A</text>
+<line x1="340.0" y1="70.0" x2="340.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="340.0,115.0 335.9,106.0 344.1,106.0" fill="#2f6bff"/>
+<text x="340.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">30 A</text>
+<line x1="480.0" y1="70.0" x2="480.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="480.0,115.0 475.9,106.0 484.1,106.0" fill="#2f6bff"/>
+<text x="480.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">20 A</text>
+<text x="130.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">100 A</text>
+<text x="270.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">50 A</text>
+<text x="410.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">20 A</text>
+<text x="300.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current in each section = sum of all loads beyond it</text>
+<text x="300.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the first section carries the most current and has the biggest drop</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-profile', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<line x1="60.0" y1="274.0" x2="568.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="570.0,274.0 564.0,271.0 564.0,277.0" fill="currentColor"/>
+<line x1="60.0" y1="278.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="576.0" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">distance</text>
+<text x="66.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<text x="53.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="295.2" y1="271.0" x2="295.2" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="295.2" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">middle</text>
+<line x1="530.5" y1="271.0" x2="530.5" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="530.5" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">far end</text>
+<line x1="57.0" y1="37.7" x2="63.0" y2="37.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="37.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="60.0,37.7 64.7,41.6 69.4,45.5 74.1,49.3 78.8,53.1 83.5,56.9 88.2,60.6 92.9,64.3 97.6,67.9 102.3,71.5 107.0,75.1 111.8,78.6 116.5,82.1 121.2,85.6 125.9,89.0 130.6,92.3 135.3,95.7 140.0,99.0 144.7,102.2 149.4,105.4 154.1,108.6 158.8,111.7 163.5,114.8 168.2,117.9 172.9,120.9 177.6,123.8 182.3,126.8 187.0,129.7 191.7,132.5 196.4,135.3 201.1,138.1 205.8,140.9 210.6,143.6 215.3,146.2 220.0,148.8 224.7,151.4 229.4,154.0 234.1,156.5 238.8,158.9 243.5,161.3 248.2,163.7 252.9,166.1 257.6,168.4 262.3,170.6 267.0,172.9 271.7,175.0 276.4,177.2 281.1,179.3 285.8,181.4 290.5,183.4 295.2,185.4 299.9,187.3 304.6,189.2 309.4,191.1 314.1,192.9 318.8,194.7 323.5,196.5 328.2,198.2 332.9,199.9 337.6,201.5 342.3,203.1 347.0,204.7 351.7,206.2 356.4,207.7 361.1,209.1 365.8,210.5 370.5,211.9 375.2,213.2 379.9,214.5 384.6,215.7 389.3,216.9 394.0,218.1 398.7,219.2 403.4,220.3 408.2,221.3 412.9,222.3 417.6,223.3 422.3,224.2 427.0,225.1 431.7,225.9 436.4,226.7 441.1,227.5 445.8,228.2 450.5,228.9 455.2,229.6 459.9,230.2 464.6,230.8 469.3,231.3 474.0,231.8 478.7,232.2 483.4,232.6 488.1,233.0 492.8,233.4 497.5,233.7 502.2,233.9 507.0,234.1 511.7,234.3 516.4,234.4 521.1,234.5 525.8,234.6 530.5,234.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,37.7 64.7,39.6 69.4,41.6 74.1,43.4 78.8,45.3 83.5,47.0 88.2,48.8 92.9,50.5 97.6,52.2 102.3,53.8 107.0,55.4 111.8,57.0 116.5,58.5 121.2,60.0 125.9,61.4 130.6,62.8 135.3,64.2 140.0,65.5 144.7,66.8 149.4,68.0 154.1,69.2 158.8,70.4 163.5,71.5 168.2,72.6 172.9,73.6 177.6,74.6 182.3,75.6 187.0,76.5 191.7,77.4 196.4,78.2 201.1,79.0 205.8,79.8 210.6,80.5 215.3,81.2 220.0,81.9 224.7,82.5 229.4,83.1 234.1,83.6 238.8,84.1 243.5,84.5 248.2,85.0 252.9,85.3 257.6,85.7 262.3,86.0 267.0,86.2 271.7,86.4 276.4,86.6 281.1,86.7 285.8,86.8 290.5,86.9 295.2,86.9 299.9,86.9 304.6,86.8 309.4,86.7 314.1,86.6 318.8,86.4 323.5,86.2 328.2,86.0 332.9,85.7 337.6,85.3 342.3,85.0 347.0,84.5 351.7,84.1 356.4,83.6 361.1,83.1 365.8,82.5 370.5,81.9 375.2,81.2 379.9,80.5 384.6,79.8 389.3,79.0 394.0,78.2 398.7,77.4 403.4,76.5 408.2,75.6 412.9,74.6 417.6,73.6 422.3,72.6 427.0,71.5 431.7,70.4 436.4,69.2 441.1,68.0 445.8,66.8 450.5,65.5 455.2,64.2 459.9,62.8 464.6,61.4 469.3,60.0 474.0,58.5 478.7,57.0 483.4,55.4 488.1,53.8 492.8,52.2 497.5,50.5 502.2,48.8 507.0,47.0 511.7,45.3 516.4,43.4 521.1,41.6 525.8,39.6 530.5,37.7" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="224.7" y="246.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fed at one end: lowest at the far end</text>
+<text x="201.1" y="104.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fed at both ends: lowest in the middle, drop only a quarter</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance'), 1, 'Resistance and inductance', '## A line is not just a wire
 
-A transmission line has **resistance** R, **inductance** L (series), **capacitance** C and **conductance** G (shunt), spread evenly along its length. This chapter finds L and C from the conductor size and spacing.
+To us a transmission line looks like three wires on towers. To the power flowing through it, it is a long circuit with four properties spread evenly along every kilometre:
 
-## Resistance in brief
+- **Resistance R** (series): turns some power into heat.
+- **Inductance L** (series): the magnetic field round the conductors; it causes most of the voltage drop.
+- **Capacitance C** (shunt): the conductors and the ground act like the plates of a long capacitor.
+- **Conductance G** (shunt): leakage over insulators; so small that it is ignored.
+
+Every later chapter (line performance, power flow, stability) uses these numbers. This topic finds R and L; the next finds C.
+
+## Resistance and the skin effect
 
 ```formula
 $$R_{dc} = \frac{\rho\ell}{A}$$
-AC resistance is a little higher because of the **skin effect**: alternating current crowds towards the surface of the conductor, so the effective area falls. It grows with frequency, conductor size and permeability. The **proximity effect** (nearby conductors pushing current to one side) adds a little more.
 ```
 
-## Inductance of a single conductor
+With AC the resistance is a little higher. Current near the centre of a conductor is linked by more flux than current near the surface, so the centre has more "inductive opposition" and the current crowds towards the **surface**. This is the **skin effect**: less effective area, more resistance. It grows with **frequency**, conductor **size** and **permeability**. Nearby conductors push the current to one side as well (**proximity effect**).
 
-Flux links the conductor''s current both **inside** the conductor and **outside** it.
+```remember
+Skin effect is negligible at 50 Hz for normal sizes, but is why large conductors are made **stranded** or hollow, and why ACSR has its steel (which carries little current) at the centre.
+```
+
+## Where the inductance comes from
+
+![Flux inside and outside a conductor](fig:c-ps5-flux)
+
+Inductance is flux linkage per ampere. A current in a round conductor makes circular flux lines both **inside** and **outside** it.
+
+- The flux **outside**, out to a distance $D$, links the whole current: it gives $2\times10^{-7}\ln(D/r)$ H/m.
+- The flux **inside** links only the part of the current inside each circle: it adds a fixed $\mu_0/8\pi = 0.5\times10^{-7}$ H/m, whatever the radius.
+
+Carrying two terms is clumsy, so we use a trick: pretend the conductor is a thin tube with no flux inside, but of a slightly **smaller** radius $r''$, chosen so that the extra outside flux makes up for the missing inside flux.
 
 ```formula
-- Internal: $L_{int} = \dfrac{\mu_0}{8\pi} = 0.5\times10^{-7}$ H/m (independent of radius).
-- External (between radius $r$ and distance $D$): $2\times10^{-7}\ln\dfrac{D}{r}$ H/m.
-Combine both by using a fictitious radius:
-$$r'' = re^{-1/4} = 0.7788r$$
-Then $L = 2\times10^{-7}\ln\dfrac{D}{r''}$ H/m per conductor.
+$$\fx{r'' = re^{-1/4} = 0.7788\,r}$$
+$$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m per conductor}$$
 ```
 
-## Single-phase two-wire line
+## Single-phase line
+
+The two wires carry equal and opposite currents. Each has $2\times10^{-7}\ln(D/r'')$; the loop has twice that.
 
 ```formula
-Per conductor: $$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m}$$
-Loop (both conductors): $$L_{loop} = 4\times10^{-7}\ln\frac{D}{r''}\ \text{H/m}$$
+$$\fx{L_{loop} = 4\times10^{-7}\ln\frac{D}{r''}}\ \text{H/m}$$
 ```
 
-```example Loop inductance
-:::given
-Single-phase line, 10 km, spacing 1.5 m, conductor diameter 1 cm.
-:::find
-Loop inductance.
-:::step $r = 0.5$ cm; $r'' = 0.7788\times0.5$
-$0.389$ cm
-:::step $\ln(D/r'') = \ln(150/0.389)$
-$\ln385.6 = 5.955$
-:::step Per metre: $4\times10^{-7}\times5.955$
-$2.38\times10^{-6}$ H/m
-:::step For $10^4$ m
-$23.8\times10^{-3}$ H
-:::answer
-**23.8 mH.**
+```example Worked example 1: loop inductance
+A single-phase line is $\given{10\ \text{km}}$ long. The conductors are $\given{1\ \text{cm}}$ in diameter and $\given{1.5\ \text{m}}$ apart. Find the loop inductance.
+:::given $r = 0.5$ cm, $D = 150$ cm, length $10^4$ m
+:::find $L_{loop}$
+:::step $\fx{r'' = 0.7788r}$
+$0.7788 \times 0.5 = 0.389$ cm
+:::step $\ln(D/r'')$
+$\ln(150 / 0.389) = \ln 385.6 = 5.955$
+:::step $\fx{L_{loop} = 4\times10^{-7}\ln(D/r'')}$ per metre
+$4\times10^{-7} \times 5.955 = 2.38\times10^{-6}$ H/m
+:::step Multiply by the length
+$2.38\times10^{-6} \times 10^4 = 0.0238$ H
+:::answer $\ans{23.8\ \text{mH}}$
 ```
 
 ## Three-phase line
 
+If the three conductors sit at the corners of an equilateral triangle of side $D$, each phase gets the same formula as one wire:
+
 ```formula
-Symmetrical spacing (equilateral, side $D$): $$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m per phase}$$
-Unsymmetrical spacing, **transposed**: use the geometric mean distance
-$$D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}, \qquad L = 2\times10^{-7}\ln\frac{D_{eq}}{r''}$$
+$$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m per phase}$$
 ```
 
+Real towers usually put the conductors in a row or in some uneven shape. Then each phase would see a different inductance, and the phase voltages would come out unequal. The cure is **transposition**.
+
+![Transposition: each phase takes each position for a third of the length](fig:c-ps5-transposition)
+
 ```definition
-**Transposition:** exchanging the positions of the three phase conductors at regular intervals (each occupies each position for one-third of the length). It makes the average inductance and capacitance of all three phases **equal**, keeping the system balanced and reducing interference with nearby telephone lines.
+**Transposition:** swapping the positions of the three conductors at intervals so that each one occupies each position for one-third of the length. The average L and C of the three phases become **equal**, the system stays balanced, and interference with nearby telephone lines falls.
+```
+
+For a transposed line, replace $D$ by the **geometric mean** of the three spacings:
+
+```formula
+$$\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}, \qquad L = 2\times10^{-7}\ln\frac{D_{eq}}{r''}\ \text{H/m per phase}$$
+```
+
+```example Worked example 2: unsymmetrical spacing
+A transposed 3-phase line has conductors of radius $\given{1\ \text{cm}}$ with spacings $\given{2\ \text{m}}$, $\given{2.5\ \text{m}}$ and $\given{4.5\ \text{m}}$. Find the inductance per km per phase.
+:::given $r = 1$ cm; spacings 2, 2.5, 4.5 m
+:::find $L$ per km
+:::step $\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}$
+$\sqrt[3]{2 \times 2.5 \times 4.5} = \sqrt[3]{22.5} = 2.823$ m
+:::step $r'' = 0.7788$ cm; ratio $D_{eq}/r''$
+$282.3 \div 0.7788 = 362.5$, $\ln 362.5 = 5.893$
+:::step $\fx{L = 2\times10^{-7}\ln(D_{eq}/r'')}$ per metre, × 1000
+$2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
+:::answer $\ans{1.18\ \text{mH/km per phase}}$, the typical "about 1 mH/km" of an overhead line
 ```
 
 ```remember
-- $L$ **increases** with spacing $D$ and with line length; it **decreases** with larger conductor radius.
-- Typical overhead line: about 1 mH/km per phase ($X \approx 0.3$–$0.4$ Ω/km at 50 Hz).
-- Cables have much **smaller** inductance (conductors close) and much **larger** capacitance than overhead lines.
+- $L$ **rises** with spacing and **falls** with conductor radius (but only as a logarithm, so slowly).
+- Overhead line: about 1 mH/km per phase, $X \approx 0.3$ to $0.4$ Ω/km at 50 Hz.
+- Cables: conductors very close, so **much smaller L** and **much larger C** than overhead lines.
 ```
+
+## How the exam asks it
+
+```remember
+- $r'' = 0.7788r$ (used for inductance only).
+- Single phase loop: $4\times10^{-7}\ln(D/r'')$; per phase (3-phase): $2\times10^{-7}\ln(D_{eq}/r'')$.
+- $D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}$.
+- Transposition balances the phases and reduces telephone interference.
+- Skin effect: AC resistance > DC resistance; rises with frequency.
+```
+
+**Typical GATE-style question:** *"Transposition of a transmission line is done to…"* **Balance the inductance and capacitance of the three phases** (and reduce interference with communication lines).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd'), 1, 'GMD, bundling and capacitance', '## Geometric mean distances
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-flux', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 265">
+<circle cx="170.0" cy="130.0" r="55.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="170.0" cy="130.0" r="80.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="170.0" cy="130.0" r="105.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="170.0" cy="130.0" r="30.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.25" stroke-width="1.8"/>
+<circle cx="170.0" cy="130.0" r="12.0" stroke="#e5484d" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="170.0" cy="130.0" r="22.0" stroke="#e5484d" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="170.0" cy="130.0" r="3.0" fill="currentColor" stroke="none"/>
+<text x="170.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current out of the page</text>
+<text x="330.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">flux inside the conductor (red):</text>
+<text x="330.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">links only part of the current; adds μ0/8π</text>
+<text x="330.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">flux outside (blue): links all of it;</text>
+<text x="330.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">adds 2×10⁻⁷ ln(D/r)</text>
+<text x="330.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Both together = a hollow tube of radius</text>
+<text x="330.0" y="215.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">r′ = 0.7788 r with no inside flux</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-transposition', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 230">
+<line x1="40.0" y1="50.0" x2="180.0" y2="50.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="110.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a</text>
+<line x1="40.0" y1="100.0" x2="180.0" y2="100.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="110.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b</text>
+<line x1="40.0" y1="150.0" x2="180.0" y2="150.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="110.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c</text>
+<line x1="180.0" y1="50.0" x2="200.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="180.0" y1="100.0" x2="200.0" y2="150.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="180.0" y1="150.0" x2="200.0" y2="50.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="200.0" y1="50.0" x2="340.0" y2="50.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="270.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c</text>
+<line x1="200.0" y1="100.0" x2="340.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="270.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a</text>
+<line x1="200.0" y1="150.0" x2="340.0" y2="150.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="270.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b</text>
+<line x1="340.0" y1="50.0" x2="360.0" y2="100.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="340.0" y1="100.0" x2="360.0" y2="150.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="340.0" y1="150.0" x2="360.0" y2="50.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="360.0" y1="50.0" x2="500.0" y2="50.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="430.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">b</text>
+<line x1="360.0" y1="100.0" x2="500.0" y2="100.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="430.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">c</text>
+<line x1="360.0" y1="150.0" x2="500.0" y2="150.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="430.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a</text>
+<text x="110.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one third of the length</text>
+<text x="270.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one third of the length</text>
+<text x="430.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one third of the length</text>
+<text x="290.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each phase sits in each position for a third of the line, so all three see the same L and C</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd'), 1, 'GMD, bundling and capacitance', '## Real conductors are made of strands
 
-For conductors made of strands, or for bundles, we replace the real arrangement with an equivalent single conductor.
+A transmission conductor is not a solid rod; it is many strands twisted together, and on EHV lines each phase is two to four separate conductors held apart by spacers. We do not want a new formula for every shape. So we replace any arrangement by one **equivalent round conductor** and one **equivalent spacing**, and keep the same simple formula.
+
+## Geometric mean distances
 
 ```definition
-- **Self-GMD (GMR, $D_s$):** the geometric mean of all distances between the strands of **one** conductor, taking each strand''s own "distance to itself" as $r'' = 0.7788r$. For $n$ strands it is the $n^2$-th root of $n^2$ distances.
-- **Mutual GMD ($D_m$):** the geometric mean of all distances from strands of one conductor to strands of the other.
-$$L = 2\times10^{-7}\ln\frac{D_m}{D_s}\ \text{H/m}$$
+- **Self-GMD (GMR), $D_s$:** the geometric mean of all distances between the strands of **one** conductor, counting each strand''s "distance to itself" as $r'' = 0.7788r$. It is the radius of the equivalent conductor.
+- **Mutual GMD, $D_m$:** the geometric mean of all distances from the strands of one conductor to the strands of the other. It is the equivalent spacing.
+$$\fx{L = 2\times10^{-7}\ln\frac{D_m}{D_s}}\ \text{H/m}$$
 ```
 
-```example GMR of four strands
-:::given
-Four equal strands of radius $r$, touching, centres on the corners of a square (side $2r$).
-:::find
-GMR.
-:::step For one strand: self $0.7788r$, two neighbours $2r$ each, diagonal $2\sqrt2r$; product
-$0.7788r\times2r\times2r\times2.828r = 8.81r^4$
-:::step All four strands give the same product; GMR $= (8.81r^4)^{4/16}$
-$(8.81)^{1/4}r$
-:::step Evaluate
+Why a **geometric** mean? Because inductance depends on the **logarithm** of distance, and the average of logarithms is the logarithm of the geometric mean.
+
+```example Worked example 1: GMR of four strands
+Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
+:::given 4 strands, side $2r$, diagonal $2\sqrt2 r$
+:::find $D_s$
+:::step From one strand: itself $0.7788r$, two neighbours $2r$ each, the diagonal $2.828r$; product
+$0.7788 \times 2 \times 2 \times 2.828\ r^4 = 8.81r^4$
+:::step All four strands give the same product, so take the 16th root of $(8.81r^4)^4$
+$(8.81)^{1/4}\,r$
+:::step Work it out
 $1.723r$
-:::answer
-**GMR = 1.723r.**
+:::answer $\ans{D_s = 1.723r}$
 ```
 
 ```remember
-- Seven-strand conductor (one centre, six around): GMR $= 2.177r$.
-- Self-GMD is used **only for inductance** (it carries the internal flux). For **capacitance**, use the **actual outer radius** $r$.
+- Seven-strand conductor (one in the centre, six round it): GMR $= 2.177r$.
+- Self-GMD uses $r''$ and is **only for inductance**. For **capacitance** use the **actual outer radius** $r$: the electric field has no "inside" part.
 ```
 
 ## Bundled conductors
 
-EHV lines use 2, 3 or 4 sub-conductors per phase (a **bundle**).
+![Bundled conductors behave like one conductor of a larger radius](fig:c-ps5-bundle)
+
+At 400 kV and above each phase is a **bundle** of 2, 3 or 4 sub-conductors, a few tens of centimetres apart. The bundle behaves like a single conductor of much **larger** radius.
 
 ```formula
-For 2 sub-conductors at spacing $d$: $D_s = \sqrt{r''d}$ (for L) and $\sqrt{rd}$ (for C).
-For 3 (triangle): $D_s = \sqrt[3]{r''d^2}$; for 4 (square): $D_s = 1.09\sqrt[4]{r''d^3}$.
+Spacing between sub-conductors $d$:
+- 2 sub-conductors: $D_s = \sqrt{r''d}$
+- 3 (triangle): $D_s = \sqrt[3]{r''d^2}$
+- 4 (square): $D_s = 1.09\sqrt[4]{r''d^3}$
+For capacitance, use $r$ in place of $r''$.
+```
+
+```example Worked example 2: what a twin bundle gains
+Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. Find the equivalent radius for inductance.
+:::given $r'' = 0.7788$ cm, $d = 40$ cm
+:::find $D_s$
+:::step $\fx{D_s = \sqrt{r''d}}$
+$\sqrt{0.7788 \times 40} = \sqrt{31.15}$
+:::step Work it out
+$5.58$ cm
+:::answer $\ans{D_s = 5.58\ \text{cm}}$, about seven times the single conductor''s 0.78 cm. So $\ln(D/D_s)$ is smaller and the inductance falls (by roughly 30 % on a typical line).
 ```
 
 ```remember
 Bundling **increases** the effective radius, so:
-- inductance falls and capacitance rises → **surge impedance falls** → SIL and power capacity rise;
-- surface voltage gradient falls → **less corona loss and radio interference**.
+- **L falls, C rises** → surge impedance $\sqrt{L/C}$ falls → **SIL and power capacity rise**;
+- the **surface voltage gradient falls** → **less corona loss and radio interference**.
 ```
 
 ## Capacitance
 
+The conductors carry charge, and the air between them is the dielectric, so the line is a long capacitor. The electric field lines run from one conductor to the other (or to the neutral).
+
 ```formula
-Single-phase line (line-to-line): $$C_{ab} = \frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
-Line to neutral (each conductor): $$C_n = \frac{2\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
-Three-phase transposed: $$C_n = \frac{2\pi\varepsilon_0}{\ln(D_{eq}/r)}\ \text{F/m per phase}$$
-Charging current per phase: $I_c = \dfrac{V_{ph}}{X_c} = V_{ph}\,\omega C_n\ell$.
+Single-phase line:
+$$C_{ab} = \frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{(line to line)}, \qquad \fx{C_n = \frac{2\pi\varepsilon_0}{\ln(D/r)}}\ \text{(line to neutral)}$$
+Three-phase, transposed:
+$$C_n = \frac{2\pi\varepsilon_0}{\ln(D_{eq}/r)}\ \text{F/m per phase}$$
+Useful number: $2\pi\varepsilon_0 = 55.6\times10^{-12}$ F/m.
 ```
 
-```example Charging current
-:::given
-3-phase, 132 kV, 50 Hz line, 100 km, $C_n = 0.01$ µF/km.
-:::find
-Charging current per phase.
-:::step $C = 0.01\times100$
-$1$ µF
-:::step $V_{ph} = 132/\sqrt3$
-$76.2$ kV
-:::step $I_c = V\omega C = 76200\times314.16\times10^{-6}$
+Line-to-neutral capacitance is **twice** the line-to-line value, because the neutral plane sits halfway between the conductors (two equal capacitors in series make the line-to-line value).
+
+```example Worked example 3: capacitance per phase
+For the line of the previous topic ($\given{r = 1\ \text{cm}}$, $\given{D_{eq} = 2.823\ \text{m}}$), find the capacitance to neutral per km.
+:::given $r = 1$ cm, $D_{eq} = 282.3$ cm
+:::find $C_n$ per km
+:::step $\ln(D_{eq}/r)$ (actual radius, not $r''$)
+$\ln 282.3 = 5.643$
+:::step $\fx{C_n = 2\pi\varepsilon_0 / \ln(D_{eq}/r)}$
+$55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
+:::step Per km
+$9.86\times10^{-9}$ F
+:::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+```
+
+## Charging current
+
+Even with no load connected, the line capacitance draws a leading current from the sending end.
+
+```formula
+$$\fx{I_c = V_{ph}\,\omega C_n\ell}\ \text{per phase}$$
+```
+
+```example Worked example 4: charging current
+A $\given{132\ \text{kV}}$, 50 Hz, 3-phase line is $\given{100\ \text{km}}$ long with $\given{C_n = 0.01\ \mu\text{F/km}}$. Find the charging current per phase.
+:::given $V_L = 132$ kV, $C = 0.01 \times 100 = 1\ \mu$F
+:::find $I_c$
+:::step $V_{ph} = V_L/\sqrt3$
+$132 \div 1.732 = 76.2$ kV
+:::step $\fx{I_c = V_{ph}\omega C}$
+$76200 \times 314.16 \times 10^{-6}$
+:::step Work it out
 $23.9$ A
-:::answer
-**About 24 A per phase.**
+:::answer $\ans{\approx 24\ \text{A per phase}}$
 ```
 
 ```remember
-- Effect of the **earth** on capacitance: the ground acts like an image conductor below; it slightly **increases** the capacitance (more so for low lines).
-- $LC = \mu_0\varepsilon_0$ (for $D \gg r$, ignoring internal flux) → waves travel at nearly the speed of light on overhead lines.
-- Capacitance **decreases** with spacing; inductance increases with spacing.
+- The **earth** acts like an image conductor below the line; it slightly **increases** C.
+- $LC \approx \mu_0\varepsilon_0$, so waves on an overhead line travel at nearly the **speed of light**.
+- C **falls** with spacing; L **rises** with spacing.
 ```
+
+## How the exam asks it
+
+```remember
+- Inductance uses $r''$ (or GMR); capacitance uses the actual $r$.
+- $C_n = 2\pi\varepsilon_0/\ln(D/r)$; line-to-neutral = 2 × line-to-line.
+- Bundling: lower L, higher C, lower surge impedance, higher SIL, less corona.
+- Charging current $I_c = V_{ph}\omega C$, leading.
+- $v = 1/\sqrt{LC} \approx 3\times10^8$ m/s on overhead lines.
+```
+
+**Typical GATE-style question:** *"Bundled conductors in EHV lines reduce…"* **Corona loss and line inductance** (and raise the capacitance and SIL).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-bundle', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 210">
+<circle cx="70.0" cy="100.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<text x="70.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">single conductor</text>
+<circle cx="190.0" cy="100.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="250.0" cy="100.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<line x1="199.0" y1="100.0" x2="241.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="220.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">d</text>
+<text x="220.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2-bundle: Ds = √(r′d)</text>
+<circle cx="360.0" cy="75.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="335.0" cy="118.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="385.0" cy="118.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<text x="360.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-bundle: (r′d²)^(1/3)</text>
+<circle cx="480.0" cy="75.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="530.0" cy="75.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="480.0" cy="125.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<circle cx="530.0" cy="125.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
+<text x="550.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4-bundle: 1.09 (r′d³)^(1/4)</text>
+<text x="300.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Bundling makes the phase look like one fat conductor</text>
+<text x="300.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bigger effective radius → lower L, higher C, lower surge impedance, less corona</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line constants and the short line', '## What "performance of a line" means
 
 A transmission line takes power from a **sending end** (S, the power station side) to a **receiving end** (R, the load side). When we say "performance", we ask three questions:

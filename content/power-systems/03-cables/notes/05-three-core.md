@@ -57,3 +57,13 @@ $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 
 
 - $C_N = C_s + 3C_c$; $I_c = \omega C_N V_L/\sqrt3$.
 - Tests: bunched cores give $3C_s$; two cores to sheath give $C_s + 2C_c$.
+
+## How the exam asks it
+
+```remember
+- Per-phase capacitance to neutral $C_N = C_s + 3C_c$.
+- Charging current $I_c = V_{ph}\,\omega C_N$.
+- Two tests (all cores bunched; two cores bunched with the sheath) give $C_s$ and $C_c$.
+```
+
+**Typical GATE-style question:** *"In a 3-core cable, the effective capacitance per phase is…"* $C_s + 3C_c$.

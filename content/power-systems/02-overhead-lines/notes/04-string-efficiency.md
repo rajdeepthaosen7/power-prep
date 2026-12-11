@@ -63,3 +63,14 @@ $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 - $m = C_{\text{shunt}}/C_{\text{self}}$; $V_2 = V_1(1 + m)$, $V_3 = V_1(1 + 3m + m^2)$.
 - $\eta = \dfrac{V}{nV_n}$; drops as $n$ rises; 100% for one disc or $m = 0$.
 - Improve by longer cross-arms, capacitance grading, guard ring.
+
+## How the exam asks it
+
+```remember
+- Shunt capacitance to the tower makes the disc **nearest the line** take the most voltage.
+- String efficiency = string voltage ÷ ($n$ × voltage across the line-end disc).
+- Improve it with a longer cross-arm, capacitance grading, or a **guard ring** (static shielding).
+- Efficiency falls as the number of discs rises.
+```
+
+**Typical GATE-style question:** *"In a suspension string, the disc with the highest voltage across it is…"* **The one nearest the line conductor.**

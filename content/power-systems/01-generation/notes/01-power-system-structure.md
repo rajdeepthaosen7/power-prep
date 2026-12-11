@@ -86,3 +86,13 @@ In the early days every city had its own power station. Today the power stations
 - Line loss $\propto 1/V^2$ for the same power: that is why we transmit at high voltage.
 - Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability.
 - Reliability = supply without failure over long periods.
+
+## How the exam asks it
+
+```remember
+- Higher transmission voltage: same power with less current, so line loss ($I^2R$) and conductor weight both fall as $1/V^2$.
+- Grid interconnection: less reserve needed, cheaper plants run first, better reliability.
+- Reliability = keeps supplying; reserve = spare capacity; quality = steady voltage and frequency.
+```
+
+**Typical GATE-style question:** *"If the transmission voltage is doubled for the same power and loss, the conductor area needed becomes…"* **One quarter.**

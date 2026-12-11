@@ -88,3 +88,14 @@ A diesel engine drives an alternator.
 - Moderator slows neutrons (heavy water, graphite, water); control rods absorb neutrons (boron, cadmium); coolant carries heat (water, CO₂, sodium).
 - India: PHWR (natural uranium + heavy water); FBR has no moderator.
 - Nuclear = base load; gas turbine and diesel = peak load / standby.
+
+## How the exam asks it
+
+```remember
+- Moderator slows neutrons (graphite, heavy water); control rods absorb them (boron, cadmium).
+- Fast breeder reactors need no moderator.
+- Gas turbine: quick start, low efficiency alone, used for peak load; combined cycle uses its exhaust heat.
+- Diesel: small, quick start, standby and emergency use.
+```
+
+**Typical GATE-style question:** *"Control rods in a nuclear reactor are made of…"* **Cadmium or boron** (they absorb neutrons).

@@ -61,3 +61,12 @@ A good line conductor should have **high conductivity**, **high tensile strength
 - ACSR: steel core for strength, aluminium outside for conduction.
 - Steel lattice towers for transmission; wooden, steel or RCC poles for distribution.
 - Larger diameter (aluminium, ACSR, hollow) means less corona.
+
+## How the exam asks it
+
+```remember
+- ACSR: aluminium carries the current, the steel core gives strength. Most used for transmission.
+- Supports: wooden and RCC poles for low voltage; steel towers for high voltage.
+```
+
+**Typical GATE-style question:** *"In an ACSR conductor, the steel core is there to…"* **Give mechanical strength.**

@@ -78,3 +78,13 @@ $D = e \times 2.5 = 6.8\ \text{cm}$
 - $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)}$; $I_c = \omega CV$.
 - $g = \dfrac{V}{x\ln(R/r)}$; largest at the core, $g_{\max}/g_{\min} = R/r$.
 - Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.
+
+## How the exam asks it
+
+```remember
+- $C = \dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}$ per metre.
+- Stress $g = \dfrac{V}{x\ln(R/r)}$: highest at the **conductor surface**, lowest at the sheath.
+- Most economical size: $\ln(R/r) = 1$, so $R/r = e = 2.718$.
+```
+
+**Typical GATE-style question:** *"In a single-core cable, the dielectric stress is maximum at…"* **The surface of the conductor.**
