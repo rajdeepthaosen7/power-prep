@@ -1,0 +1,52 @@
+# GATE EE paper totals: the source of truth for "in paper" on the Dashboard.
+# One row per paper (and per set). Technical questions only: General Aptitude is not counted.
+# one_mark / two_mark = the questions in the paper, counted the way the portal stores them:
+#   - a matching set counts as ONE question, in the one-mark column (the portal stores each set as one 1-mark question);
+#   - a fill-in-the-blank or true/false item counts as one question;
+#   - descriptive questions (sketch, derive, 5-mark Section B) are not counted.
+# set: "S1".."S3" = the q_no prefix in question_source (2014-2016); empty when the paper has one set
+#   (2017 has two sources, GATE-2017_1 and GATE-2017_2, each a one-set paper).
+# basis: how the count was made. Counted 11 Dec 2026 from the papers in sources-public/ (and examside.com where noted).
+# The build check (content/tools/check_paper_totals.py and PaperTotalsIT) fails when the portal has more questions than
+# a paper, or a question whose marks do not fit the paper.
+papers:
+  - {source: GATE-1992, one_mark: 38, two_mark: 0, basis: "Our copy (Part A only). Q1 1.1-1.25 MCQ (25), Q2 short-answer parts 2.1-2.12 without 2.3 and 2.5 which ask for a sketch (10; marks not printed, stored as 1), Q3 matching 3.1-3.3 (3 sets). Partial copy: the rest of the paper is missing."}
+  - {source: GATE-1993, one_mark: 25, two_mark: 0, basis: "Our copy has only Part II Q6 (6.1-6.25). Marks not printed; examside.com gives +1. Partial copy."}
+  - {source: GATE-1994, one_mark: 58, two_mark: 0, basis: "Section A: Q1 1.1-1.20 MCQ (1 x 20), Q2 2.1-2.15 true/false (1 x 15), Q3 3.1-3.5 matching (5 sets), Q4 4.1-4.18 fill in the blanks (marks per blank not printed, stored as 1)."}
+  - {source: GATE-1995, one_mark: 55, two_mark: 0, basis: "Section A: Q1 1.1-1.25 MCQ (ONE mark each), Q2 2.1-2.25 fill in the blanks (ONE mark each), Q3 3.1-3.5 matching (5 sets)."}
+  - {source: GATE-1996, one_mark: 53, two_mark: 6, basis: "Section A: Q1 1.1-1.48 MCQ (48 x 1), Q3 3.1-3.5 matching (5 sets of 3 x 1), Q2 2.1-2.6 MCQ (6 x 2)."}
+  - {source: GATE-1997, one_mark: 25, two_mark: 25, basis: "Section A: Q1 1.1-1.25 MCQ (one mark), Q2 2.1-2.25 fill in the blanks (two marks)."}
+  - {source: GATE-1998, one_mark: 25, two_mark: 25, basis: "Section A: Q1 1.1-1.25 (one mark), Q2 2.1-2.25 (two marks)."}
+  - {source: GATE-1999, one_mark: 25, two_mark: 25, basis: "Section A: Q1 1.1-1.25 (ONE mark), Q2 2.1-2.25 (TWO marks)."}
+  - {source: GATE-2000, one_mark: 25, two_mark: 25, basis: "Section A: Q1 1.1-1.25 (ONE mark), Q2 2.1-2.25 (TWO marks)."}
+  - {source: GATE-2001, one_mark: 25, two_mark: 25, basis: "Section A: TWENTY-FIVE sub-questions 1.1-1.25 of ONE mark, 2.1-2.25 of TWO marks."}
+  - {source: GATE-2002, one_mark: 25, two_mark: 25, basis: "Section A: TWENTY-FIVE sub-questions 1.1-1.25 of ONE mark, 2.1-2.25 of TWO marks."}
+  - {source: GATE-2003, one_mark: 30, two_mark: 60, basis: "Q.1-Q.30 carry one mark, Q.31-Q.90 carry two marks."}
+  - {source: GATE-2004, one_mark: 30, two_mark: 60, basis: "Q.1-Q.30 one mark, Q.31-Q.90 two marks."}
+  - {source: GATE-2005, one_mark: 30, two_mark: 60, basis: "Q.1-Q.30 one mark, Q.31-Q.80 two marks, linked answer questions 81a-85b two marks each (10)."}
+  - {source: GATE-2006, one_mark: 20, two_mark: 65, basis: "Q.1-Q.20 one mark, Q.21-Q.85 two marks (answer list 1-85)."}
+  - {source: GATE-2007, one_mark: 20, two_mark: 65, basis: "Q.1-Q.20 one mark, Q.21-Q.85 two marks."}
+  - {source: GATE-2008, one_mark: 20, two_mark: 65, basis: "Q.1-Q.20 one mark, Q.21-Q.85 two marks."}
+  - {source: GATE-2009, one_mark: 20, two_mark: 40, basis: "Q.1-Q.20 one mark, Q.21-Q.60 two marks."}
+  - {source: GATE-2010, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude Q.56-Q.65 not counted)."}
+  - {source: GATE-2011, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
+  - {source: GATE-2012, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
+  - {source: GATE-2013, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
+  - {source: GATE-2014, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2014, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2014, set: S3, one_mark: 25, two_mark: 30, basis: "Set 3: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2015, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: Q.11-Q.35 one mark, Q.36-Q.65 two marks."}
+  - {source: GATE-2015, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: Q.11-Q.35 one mark, Q.36-Q.65 two marks."}
+  - {source: GATE-2016, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2016, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2017_1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2017_2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2018, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2019, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2020, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2021, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2022, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2023, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2024, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2025, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2026, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
