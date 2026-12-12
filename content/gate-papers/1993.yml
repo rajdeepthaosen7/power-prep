@@ -10,6 +10,7 @@
 #   the printed options).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 6.9.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 6.14.
+# Figures are drawn from the original paper (figures/build_1993.py); each keeps its old word description as alt text.
 paper: {source: GATE-1993, q_prefix: "", key_prefix: gate1993, title: "GATE EE 1993"}
 questions:
   - n: "6.1"
@@ -19,8 +20,9 @@ questions:
     topic: ec6-phasors
     status: REVIEWED
     stem: |
-      In a series circuit, a 5 V dc source and a $10\sin t$ V ac source (in series with each other) drive a 1 Ω resistor,
-      a 2 H inductor and a 1 F capacitor, all in series. The current $i(t)$ under steady state is
+      In the following circuit (see the figure), the current $i(t)$ under steady state is
+
+      ![A 5 V dc cell and a 10 sin t V ac source in series drive a 1 ohm resistor, a 2 H inductor and a 1 F capacitor, all in series; i(t) is the loop current](fig:q-gate1993-6-1)
     options:
       - {label: A, md: 'zero'}
       - {label: B, md: '5'}
@@ -41,9 +43,9 @@ questions:
     topic: ec7-parallel-q
     status: REVIEWED
     stem: |
-      A 10 Ω resistor is in series with a parallel combination of two branches: one branch is a 4 H inductor in series
-      with a 1 F capacitor, the other is a 1 F capacitor. The circuit, fed from an ac source, resonates (its input
-      impedance becomes purely resistive, 10 Ω) at
+      The following circuit (see the figure) resonates at
+
+      ![A 10 ohm resistor in series with two parallel branches, one a 4 H inductor in series with a 1 F capacitor, the other a 1 F capacitor; fed from an ac source](fig:q-gate1993-6-2)
     options:
       - {label: A, md: 'all frequencies'}
       - {label: B, md: '0.5 rad/sec', correct: true}

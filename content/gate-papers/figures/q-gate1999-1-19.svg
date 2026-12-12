@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 85">
+<g transform="translate(0,5)">
+<line x1="40.0" y1="26.0" x2="40.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<line x1="220.0" y1="26.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<rect x="53.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="70.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB1</text>
+<rect x="173.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="190.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB2</text>
+<line x1="40.0" y1="40.0" x2="53.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="87.0" y1="40.0" x2="173.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="207.0" y1="40.0" x2="220.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="26.0" x2="240.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<rect x="253.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="270.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB3</text>
+<rect x="373.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="390.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB4</text>
+<line x1="240.0" y1="40.0" x2="253.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="287.0" y1="40.0" x2="373.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="407.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="440.0" y1="26.0" x2="440.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<rect x="453.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="470.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB5</text>
+<rect x="593.0" y="29.0" width="34.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="610.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CB6</text>
+<line x1="440.0" y1="40.0" x2="453.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="487.0" y1="40.0" x2="593.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="627.0" y1="40.0" x2="640.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="26.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<line x1="420.0" y1="26.0" x2="420.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<line x1="640.0" y1="26.0" x2="640.0" y2="54.0" stroke="currentColor" stroke-width="2"/>
+<line x1="220.0" y1="40.0" x2="240.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="40.0" x2="440.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="530.0" y1="56.0" x2="552.0" y2="24.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="526.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">F</text>
+</g>
+</svg>

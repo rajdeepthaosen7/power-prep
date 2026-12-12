@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 215">
+<circle cx="40.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="43.5" y1="40.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="40.0" cy="150.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Y</text>
+<line x1="43.5" y1="150.0" x2="170.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="150.0" r="3" fill="currentColor"/>
+<circle cx="40.0" cy="195.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="195.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="43.5" y1="195.0" x2="290.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="195.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="150.0" r="3" fill="currentColor"/>
+<text x="70.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">400 V</text>
+<text x="70.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3-phase</text>
+<polyline points="230.0,40.0 215.0,67.5 207.2,69.2 212.8,84.1 197.2,87.5 202.8,102.5 187.2,105.9 192.8,120.8 185.0,122.5 170.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="186.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 Ω</text>
+<g transform="rotate(-28.61 260.0 95.0)"><line x1="260.0" y1="32.4" x2="260.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/><path d="M 260.0 65.0 C 272.0 66.5, 272.0 78.5, 260.0 80.0 C 272.0 81.5, 272.0 93.5, 260.0 95.0 C 272.0 96.5, 272.0 108.5, 260.0 110.0 C 272.0 111.5, 272.0 123.5, 260.0 125.0 " fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="260.0" y1="125.0" x2="260.0" y2="157.6" stroke="currentColor" stroke-width="1.5"/></g>
+<text x="276.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">j50 Ω</text>
+<line x1="170.0" y1="150.0" x2="226.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="226.0" y1="139.0" x2="226.0" y2="161.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="234.0" y1="139.0" x2="234.0" y2="161.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="234.0" y1="150.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−j50 Ω</text>
+</svg>

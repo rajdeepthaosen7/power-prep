@@ -10,6 +10,7 @@
 #   than one fitting item); 4.9, 4.11 (mathematics); 4.15 (where the grounded resistor connects is unclear).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.18, 4.16.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.16.
+# Figures are drawn from the original paper (figures/build_1994.py); each keeps its old word description as alt text.
 paper: {source: GATE-1994, q_prefix: "", key_prefix: gate1994, title: "GATE EE 1994"}
 questions:
   - n: "1.2"
@@ -162,9 +163,10 @@ questions:
     topic: ct7-model
     status: REVIEWED
     stem: |
-      The input R(s) passes through a gain block of 3 to a summing junction; the junction output goes through an integrator
-      $1/s$ to give C(s), and C(s) is fed back (unity, negative) to the summing junction. The matrix A of any state-space
-      equations for the transfer function C(s)/R(s) of this system is
+      The matrix A of any state-space equations for the transfer function C(s)/R(s) of the system shown below in the
+      figure is
+
+      ![R(s) passes through a gain block of 3 to a summing junction; the junction output goes through an integrator 1/s to give C(s), and C(s) is fed back (unity, negative) to the summing junction](fig:q-gate1994-1-10)
     options:
       - {label: A, md: '$\begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$'}
       - {label: B, md: '$\begin{bmatrix} 0 & 1 \\ 0 & -1 \end{bmatrix}$'}
@@ -184,9 +186,10 @@ questions:
     topic: ad6-bjt
     status: REVIEWED
     stem: |
-      In a transistor circuit, the base is driven from +10 V through 47 kΩ, the collector goes to +20 V through 10 kΩ and
-      the emitter is grounded. The collector-to-ground voltage is measured as +20 V. Which of the following is the probable
-      cause of error?
+      In the transistor circuit shown in the figure, the collector-to-ground voltage is +20 V. Which of the following is
+      the probable cause of error?
+
+      ![An npn transistor: the base is driven from +10 V through 47 kilo-ohm, the collector goes to +20 V through 10 kilo-ohm and the emitter is grounded](fig:q-gate1994-1-17)
     options:
       - {label: A, md: 'Collector-emitter terminals shorted'}
       - {label: B, md: 'Emitter to ground connection open', correct: true}
@@ -253,8 +256,9 @@ questions:
     topic: ec6-phasors
     status: REVIEWED
     stem: |
-      A source $\bar V_s$ drives a 17.32 Ω resistor in series with a $j10$ Ω inductor. The voltage $\bar V_L$ across the inductor has a
-      phase angle of ______ degrees with respect to $\bar V_s$.
+      In the given circuit, the voltage $\bar V_L$ has a phase angle of ______ degrees with respect to $\bar V_s$.
+
+      ![A source Vs drives a 17.32 ohm resistor in series with a j10 ohm inductor; VL is the voltage across the inductor](fig:q-gate1994-4-1)
     nat: {min: 60, max: 60}
     options:
       - {label: A, md: '30'}
@@ -275,9 +279,10 @@ questions:
     topic: ec11-unbalanced
     status: REVIEWED
     stem: |
-      An unbalanced delta-connected load on a 400 V, 3-phase supply (RYB) has a 100 Ω resistor in one arm, a $j50$ Ω inductor in
-      another and a $-j50$ Ω capacitor in the third. A set of 3 equal resistors, each of value $R_x$, connected in star across
-      RYB consumes the same power as this unbalanced delta-connected load. The value of $R_x$ is ______ Ω.
+      A set of 3 equal resistors, each of value $R_x$, connected in star across RYB of the given figure, consumes the same
+      power as the unbalanced delta-connected load shown. The value of $R_x$ is ______ Ω.
+
+      ![An unbalanced delta-connected load on a 400 V, 3-phase supply (RYB): 100 ohm between lines R and Y, j50 ohm between R and B, and -j50 ohm between Y and B](fig:q-gate1994-4-2)
     nat: {min: 100, max: 100}
     options:
       - {label: A, md: '40'}
