@@ -547,3 +547,642 @@
     **Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
 
     **Also remember:** Kargil Vijay Diwas: 26 July.
+- key: apdcl-gs-2023-17
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement/statements and select the answer using the code:
+
+    I. The full form of SIM is Subscriber Identity Module.
+    II. A SIM card is a smart card.
+    III. A SIM card stores certain information that pinpoints a mobile phone to a specific mobile network.
+    IV. A SIM card is an integrated circuit.
+  options:
+  - label: A
+    md: I and III only
+  - label: B
+    md: III only
+  - label: C
+    md: I, III and IV only
+  - label: D
+    md: All statements are correct
+    correct: true
+  solution: |
+    **Idea:** all four are true. **SIM = Subscriber Identity Module**; it is a **smart card** carrying an **integrated circuit** (chip) that stores the IMSI number and keys which tie the phone to one subscriber on one mobile network.
+- key: apdcl-gs-2023-18
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The computer-assisted method that helps in recording and analysis of a hypothetical or an existing system is known as
+  options:
+  - label: A
+    md: data processing
+  - label: B
+    md: data capture
+  - label: C
+    md: data flow
+    correct: true
+  - label: D
+    md: data transmission
+  solution: |
+    **Idea:** APSC's key gives **data flow**: the computer-assisted method of recording and analysing how data moves through an existing or planned system (drawn as a *data flow diagram*, DFD, in systems analysis).
+
+    **Also remember:** data capture = collecting data; data processing = working on it; data transmission = sending it.
+- key: apdcl-gs-2023-19
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following parts would interpret a program's instructions to initiate the control operation?
+  options:
+  - label: A
+    md: Logic unit
+  - label: B
+    md: Control unit
+    correct: true
+  - label: C
+    md: Storage unit
+  - label: D
+    md: Input
+  solution: |
+    **Idea:** the **control unit** (part of the CPU) fetches and interprets (decodes) each instruction and sends the control signals that start the operation. The ALU (logic unit) does the arithmetic and logic.
+- key: apdcl-gs-2023-20
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    One packet on any data link is called
+  options:
+  - label: A
+    md: group
+  - label: B
+    md: block
+  - label: C
+    md: frame
+    correct: true
+  - label: D
+    md: path
+  solution: |
+    **Idea:** at the **data link layer** (layer 2 of the OSI model) a packet is called a **frame**.
+
+    **Also remember:** network layer = packet, transport layer = segment, physical layer = bits.
+- key: apdcl-gs-2023-21
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    ___ refers to the datum that would indicate the important state in an input or an output content.
+  options:
+  - label: A
+    md: Sentinel
+    correct: true
+  - label: B
+    md: Sequence
+  - label: C
+    md: Sibling
+  - label: D
+    md: SIO
+  solution: |
+    **Idea:** a **sentinel** (flag value) is a special datum that marks a state, such as the end of input (e.g. -1 or 9999 to stop a loop).
+- key: apdcl-gs-2023-22
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The 1's complement of 10 is
+  options:
+  - label: A
+    md: '10'
+  - label: B
+    md: '11'
+  - label: C
+    md: '110'
+  - label: D
+    md: '01'
+    correct: true
+  solution: |
+    **Idea:** 1's complement = **flip every bit** (0 becomes 1, 1 becomes 0). 10 → **01**.
+
+    **Also remember:** 2's complement = 1's complement + 1.
+- key: apdcl-gs-2023-23
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A total of how many bit codes are used for teleprinter machines by the 'Murray code'?
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '9'
+  - label: C
+    md: '5'
+    correct: true
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** the **Murray code** (Baudot-Murray, International Telegraph Alphabet No. 2) used for teleprinters is a **5-bit code**: 2^5 = 32 combinations, with letter/figure shift keys for more characters.
+- key: apdcl-gs-2023-25
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    What is the name of renewable natural energy resource that is exhaustible?
+  options:
+  - label: A
+    md: Biomass
+    correct: true
+  - label: B
+    md: Kerosene
+  - label: C
+    md: Petroleum
+  - label: D
+    md: Coal
+  solution: |
+    **Idea:** **biomass** (wood, crop waste, dung) is renewable because it regrows, yet it can be **exhausted** if used faster than it is replaced. Kerosene, petroleum and coal are fossil fuels: non-renewable.
+- key: apdcl-gs-2023-26
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Allelopathy is used to describe which of the following?
+  options:
+  - label: A
+    md: The generation of toxins by one species which inhibits the development of another
+    correct: true
+  - label: B
+    md: The pathogen's sporulation is inhibited by the host
+  - label: C
+    md: Changing the reproductive cycle of one organism by changing the reproductive cycle of another
+  - label: D
+    md: By suppressing the reproduction, one species might stifle the expansion of another
+  solution: |
+    **Idea:** **allelopathy** = one plant releases chemicals (allelochemicals, toxins) that **inhibit the growth of another**. Example: juglone from the black walnut tree.
+- key: apdcl-gs-2023-27
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    As per Kyoto Protocol on Climate Change, 1997, a new concept has been developed from 2002 in regards to reducing carbon in the atmosphere for the industrially developed nations. What is this concept?
+  options:
+  - label: A
+    md: Carbon reduction
+  - label: B
+    md: Carbon trading
+    correct: true
+  - label: C
+    md: Carbon net zero
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the Kyoto Protocol (1997) created **carbon trading** (emissions trading): developed countries with emission caps can buy and sell carbon credits.
+
+    **Also remember:** Kyoto's other market tools: Clean Development Mechanism (CDM) and Joint Implementation.
+- key: apdcl-gs-2023-28
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Near-Earth Objects (NEOs) are small solar system bodies that have been nudged by the gravitational attraction of nearby planets into orbits that allow them to enter the earth's neighbourhood. Which of the following falls under NEO?
+  options:
+  - label: A
+    md: Asteroids
+  - label: B
+    md: Comets
+  - label: C
+    md: Meteoroids
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** Near-Earth Objects are mainly **asteroids and comets**; small ones (meteoroids) are also tracked. APSC's key: **All of the above**.
+- key: apdcl-gs-2023-29
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    What is 'galinstan'?
+  options:
+  - label: A
+    md: It is the name of one of the provinces of Pakistan
+  - label: B
+    md: It is an alloy made from gallium, indium and tin metal and remains liquid at room temperature
+    correct: true
+  - label: C
+    md: It is the capital of Tajikistan
+  - label: D
+    md: It is an alloy made from gallium, indium and thallium metal and is used in making computer parts
+  solution: |
+    **Idea:** **Galinstan** = **gal**lium + **in**dium + **stan**num (tin). It is **liquid at room temperature** (melts about -19 °C) and replaces toxic mercury in thermometers.
+- key: apdcl-gs-2023-30
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni, Balaghat district of Madhya Pradesh. What new product was launched?
+  options:
+  - label: A
+    md: Amul honey
+  - label: B
+    md: Amul curd
+  - label: C
+    md: Purabi honey
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** **WAMUL** = West Assam Milk Union Ltd (Purabi Dairy, Guwahati). On World Bee Day (20 May 2023) the Union Agriculture Minister launched **Purabi honey**, its new product.
+
+    **Also remember:** World Bee Day is 20 May (birthday of Anton Janša, Slovenian beekeeping pioneer).
+- key: apdcl-gs-2023-31
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statements and select the answer using the code:
+
+    I. Lactose is a sugar found in milk and milk products.
+    II. Lactose is a fat found in milk and milk products.
+    III. Lactose intolerance means body's inability to break down or digest lactose.
+    IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the body called lactase.
+  options:
+  - label: A
+    md: I and III
+  - label: B
+    md: I and IV
+  - label: C
+    md: I, III and IV
+    correct: true
+  - label: D
+    md: II, III and IV
+  solution: |
+    **Idea:** lactose is the **sugar** of milk (a disaccharide), not a fat, so II is false. Lactose intolerance = the body cannot digest lactose (III), usually because the enzyme **lactase** is lacking (IV). So **I, III and IV**.
+- key: apdcl-gs-2023-32
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Physics.
+  - label: B
+    md: Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Mathematics.
+    correct: true
+  - label: C
+    md: Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Heredity.
+  - label: D
+    md: Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Medicine.
+  solution: |
+    **Idea:** **Srinivasa Ramanujan** (1887–1920) was a **mathematician** (number theory, infinite series); elected FRS in 1918.
+
+    **Also remember:** National Mathematics Day = 22 December, his birthday.
+- key: apdcl-gs-2023-33
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement/statements and select the answer using the code:
+
+    I. The class of particles that obeys Bose-Einstein statistics is called boson.
+    II. The term 'boson' was coined by Paul Dirac.
+    III. The term 'boson' was named after Satyendra Nath Bose.
+    IV. The term 'boson' was named after Jagadish Chandra Bose.
+  options:
+  - label: A
+    md: I
+  - label: B
+    md: I and II
+  - label: C
+    md: I, II and III
+    correct: true
+  - label: D
+    md: I, II and IV
+  solution: |
+    **Idea:** particles obeying Bose-Einstein statistics are **bosons** (I). The word was coined by **Paul Dirac** (II) in honour of **Satyendra Nath Bose** (III). Jagadish Chandra Bose is a different scientist (radio waves, plant physiology). So **I, II and III**.
+- key: apdcl-gs-2023-34
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: In the Chandrayaan-2 mission, Pragyan was the lander and Vikram was the rover.
+  - label: B
+    md: In the Chandrayaan-2 mission, Pragyan was the rover and Vikram was the lander.
+    correct: true
+  - label: C
+    md: In the Chandrayaan-2 mission, Pragyan was the orbiter.
+  - label: D
+    md: In the Chandrayaan-2 mission, Vikram was the orbiter.
+  solution: |
+    **Idea:** in Chandrayaan-2 (2019) and Chandrayaan-3 (2023), **Vikram was the lander and Pragyan the rover**; the orbiter was a separate module.
+- key: apdcl-gs-2023-35
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: The Kanchan armour of the main battle tank Arjun was developed by Israel.
+  - label: B
+    md: The Kanchan armour of the main battle tank Arjun was developed by Russia.
+  - label: C
+    md: The Kanchan armour of the main battle tank Arjun was developed by France.
+  - label: D
+    md: The Kanchan armour of the main battle tank Arjun was developed by India.
+    correct: true
+  solution: |
+    **Idea:** **Kanchan armour** was developed in **India** by DRDO's Defence Metallurgical Research Laboratory (DMRL), Hyderabad; it is named after Kanchanbagh, where DMRL is.
+- key: apdcl-gs-2023-36
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: Raman effect is the elastic scattering of photons with matter.
+  - label: B
+    md: Raman effect is the inelastic scattering of photons with matter.
+    correct: true
+  - label: C
+    md: Raman effect is the elastic scattering between two neutrons.
+  - label: D
+    md: Raman effect is the inelastic scattering between two neutrons.
+  solution: |
+    **Idea:** the **Raman effect** is the **inelastic scattering of light (photons) by matter**: the scattered light has a slightly changed wavelength. Discovered by C.V. Raman on 28 February 1928 (National Science Day); Nobel Prize 1930.
+- key: apdcl-gs-2023-37
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement/statements and select the answer using the code:
+
+    I. India's manned ocean mission is named as Mahasagaryaan.
+    II. India's manned ocean mission is named as Samudrayaan.
+    III. National Institute of Ocean Technology (NIOT) will be undertaking India's manned ocean mission.
+    IV. Matsya 6000 is a part of the India's manned ocean mission.
+  options:
+  - label: A
+    md: I
+  - label: B
+    md: II
+  - label: C
+    md: II and III
+  - label: D
+    md: II, III and IV
+    correct: true
+  solution: |
+    **Idea:** India's manned ocean mission is **Samudrayaan** (II), under the Deep Ocean Mission, run by the **National Institute of Ocean Technology, Chennai** (III), using the submersible **Matsya 6000** to reach 6,000 m depth (IV). *Mahasagaryaan* is not a real name. So **II, III and IV**.
+- key: apdcl-gs-2023-38
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: India's first 3-D printed post office is located at New Delhi.
+  - label: B
+    md: India's first 3-D printed post office is located at Mumbai.
+  - label: C
+    md: India's first 3-D printed post office is located at Bengaluru.
+    correct: true
+  - label: D
+    md: India's first 3-D printed post office is located at Chennai.
+  solution: |
+    **Idea:** India's first **3-D printed post office** opened in **Bengaluru** (Cambridge Layout, Ulsoor) in August 2023, built by L&T with IIT Madras.
+- key: apdcl-gs-2023-39
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statements and select the answer using the code:
+
+    I. Ozone layer exists in the lower portion of the earth's stratosphere.
+    II. Ozone layer acts as sunscreens against the sun's ultraviolet radiations.
+    III. The first ozone layer was discovered over Antarctica in 1985.
+    IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone depleting substances.
+  options:
+  - label: A
+    md: I and II
+  - label: B
+    md: II and III
+  - label: C
+    md: I, II and IV
+  - label: D
+    md: All statements are correct
+    correct: true
+  solution: |
+    **Idea:** APSC's key: **all statements correct**. The ozone layer lies in the **lower stratosphere** (about 15–35 km) (I) and screens out the sun's **ultraviolet** rays (II). In 1985 scientists reported the **ozone hole over Antarctica** (III). **CFCs, halons, carbon tetrachloride** destroy ozone (IV).
+
+    **Watch out:** statement III really describes the discovery of the ozone *hole* (Farman, Gardiner and Shanklin, 1985); the ozone *layer* itself was found in 1913 by Fabry and Buisson.
+- key: apdcl-gs-2023-40
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: Water hardness is generally the amount of dissolved minerals, mainly calcium and magnesium.
+    correct: true
+  - label: B
+    md: Water hardness is generally the amount of dissolved minerals, mainly iron.
+  - label: C
+    md: Water hardness is generally the amount of dissolved minerals, mainly iron and zinc.
+  - label: D
+    md: Water hardness is generally the amount of dissolved minerals, mainly sodium chloride.
+  solution: |
+    **Idea:** hardness of water comes mainly from dissolved **calcium and magnesium** salts (bicarbonates give temporary hardness; chlorides and sulphates give permanent hardness).
+- key: apdcl-gs-2023-41
+  topic: gs-st-science
+  sources:
+  - code: APDCLGS-2023
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Identify the correct statement:
+  options:
+  - label: A
+    md: The purest form of iron is stainless steel.
+  - label: B
+    md: The purest form of iron is wrought iron.
+    correct: true
+  - label: C
+    md: The purest form of iron is cast iron.
+  - label: D
+    md: The purest form of iron is pig iron.
+  solution: |
+    **Idea:** **wrought iron** is the purest commercial form of iron (carbon below about 0.1 %). Cast iron and pig iron carry 2–4 % carbon; stainless steel is an alloy (iron + chromium + nickel).

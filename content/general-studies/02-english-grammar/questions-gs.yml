@@ -621,3 +621,1579 @@
     **Idea:** Positive sentence, verb 'sings' (does) → **doesn't she**.
 
     **Also remember:** negative sentence → positive tag.
+- key: apdcl-gs-2023-1
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Improve the italicised part of the sentence:
+
+    I have come to *request* your help.
+  options:
+  - label: A
+    md: make a request for
+  - label: B
+    md: ask
+    correct: true
+  - label: C
+    md: kindly provide
+  - label: D
+    md: please extend
+  solution: |
+    **Idea:** *request your help* means *ask (for) your help*. The one-word verb **ask** keeps the meaning and is the simplest form.
+
+    **Trap:** *make a request for your help* is wordy; *kindly provide* / *please extend* change the sentence's tone and grammar.
+- key: apdcl-gs-2023-2
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Improve the italicised part of the sentence:
+
+    He *took a critical position on* the government's stand.
+  options:
+  - label: A
+    md: took a critical view on
+  - label: B
+    md: critically viewed
+  - label: C
+    md: criticised
+    correct: true
+  - label: D
+    md: took a negative stand on
+  solution: |
+    **Idea:** *took a critical position on* is a roundabout way of saying **criticised**. Sentence improvement prefers the short, exact verb.
+- key: apdcl-gs-2023-3
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APDCLGS-2023
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Improve the italicised part of the sentence:
+
+    She felt exhausted as she *was working* since 5 am in the morning.
+  options:
+  - label: A
+    md: has been working
+  - label: B
+    md: had been working
+    correct: true
+  - label: C
+    md: is working
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** an action that started in the past (5 am) and went on up to another past moment (when she *felt* exhausted) takes the **past perfect continuous**: *had been working*.
+
+    **Trap:** *has been working* is for an action continuing up to *now*; the sentence is in the past (*felt*).
+- key: apdcl-gs-2023-4
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Improve the italicised part of the sentence:
+
+    Most people in the world like to give a lot of *advice*.
+  options:
+  - label: A
+    md: invoices
+  - label: B
+    md: advices
+  - label: C
+    md: advises
+  - label: D
+    md: None of the above
+    correct: true
+  solution: |
+    **Idea:** *advice* is an **uncountable noun**, so *a lot of advice* is already correct. *advices* does not exist in this sense, *advises* is the verb, *invoices* means bills. So **None of the above**.
+- key: apdcl-gs-2023-5
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Join the two sentences using an infinitive:
+
+    She wants to rise high in life. She is working hard.
+  options:
+  - label: A
+    md: She wants to rise high in life by working hard.
+    correct: true
+  - label: B
+    md: She is working hard to rise high in life.
+  - label: C
+    md: She works hard for rising high in life.
+  - label: D
+    md: She wants to rise high in life to work hard.
+  solution: |
+    **Idea:** an **infinitive** (*to* + verb) can join two sentences by showing purpose. Options A and B both use the infinitive *to rise*; APSC's key gives **(A)** *She wants to rise high in life by working hard.*
+
+    **Watch out:** the textbook (Wren & Martin type) answer to this exercise is usually (B) *She is working hard to rise high in life*, where the infinitive of purpose does the joining. In the exam, mark the key's (A) if it appears in this exact form.
+- key: apdcl-gs-2023-6
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Combine using a noun clause:
+
+    Where do you live? Tell me.
+  options:
+  - label: A
+    md: Tell me where do you live.
+  - label: B
+    md: Tell me where you live.
+    correct: true
+  - label: C
+    md: Where you live, tell me.
+  - label: D
+    md: Where you are living, please tell me.
+  solution: |
+    **Idea:** when a question becomes a **noun clause** (object of *tell*), it takes **statement word order**: *where you live*, not *where do you live*.
+- key: apdcl-gs-2023-7
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Combine using an adverb clause:
+
+    He goes home; he takes a taxi.
+  options:
+  - label: A
+    md: When he goes home, he takes a taxi.
+    correct: true
+  - label: B
+    md: When going home, he takes a taxi.
+  - label: C
+    md: He takes a taxi while going home.
+  - label: D
+    md: He would be take a taxi going home.
+  solution: |
+    **Idea:** an **adverb clause of time** begins with *when*: *When he goes home, he takes a taxi.*
+
+    **Trap:** (B) and (C) use a participle phrase (*going home*), not a clause (a clause has its own subject and verb).
+- key: apdcl-gs-2023-8
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Combine into a complex sentence:
+
+    I gave you a pen yesterday. Please return it.
+  options:
+  - label: A
+    md: I gave you a pen yesterday and now please return it.
+  - label: B
+    md: I gave you a pen yesterday to return it.
+  - label: C
+    md: Please return the pen given to you.
+  - label: D
+    md: Please return the pen that I gave you.
+    correct: true
+  solution: |
+    **Idea:** a **complex sentence** = one main clause + one subordinate clause. *Please return the pen* (main) + *that I gave you* (relative clause).
+
+    **Trap:** (A) joins with *and*: that makes a compound sentence.
+- key: apdcl-gs-2023-9
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Replace the part in bold with the appropriate option:
+
+    The Indian Meteorological Department aims **to providing with** satellite-based data on climate change with the highest possible accuracy.
+  options:
+  - label: A
+    md: to provided
+  - label: B
+    md: at providing with
+  - label: C
+    md: to provide
+    correct: true
+  - label: D
+    md: No correction is required
+  solution: |
+    **Idea:** *aim* takes **to + base verb** (*aims to provide*) or **at + -ing** (*aims at providing*). *provide* needs no *with* when the thing given (data) follows directly.
+- key: apdcl-gs-2023-10
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Replace the part in bold with the appropriate option:
+
+    They **were all shell-shocked at** his failure in the competition.
+  options:
+  - label: A
+    md: were shocked at all
+  - label: B
+    md: had all shocked at
+  - label: C
+    md: No correction is required
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the sentence is correct: *shell-shocked* means stunned; *were all shocked at* is the right order and preposition. **No correction is required**.
+- key: apdcl-gs-2023-11
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Replace the part in bold with the appropriate option:
+
+    English today is **closer to been** a world language than any other has been in history.
+  options:
+  - label: A
+    md: closer for been
+  - label: B
+    md: closer upon been
+  - label: C
+    md: closer to being
+    correct: true
+  - label: D
+    md: No correction is required
+  solution: |
+    **Idea:** in *closer to*, **to** is a preposition, and a verb after a preposition takes the **-ing form**: *closer to being* a world language.
+- key: apdcl-gs-2023-12
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APDCLGS-2023
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
+
+    The prices of essential commodities **has risen** unprecedentedly, causing a lot of hardship to the common man.
+  options:
+  - label: A
+    md: has rosen
+  - label: B
+    md: has rising
+  - label: C
+    md: have risen
+    correct: true
+  - label: D
+    md: have rose
+  solution: |
+    **Idea:** the subject is *The prices* (plural), so the verb is plural: **have risen**. *Risen* is the past participle of *rise* (rise, rose, risen).
+
+    **Trap:** *of essential commodities* sits between subject and verb; do not let it decide the verb.
+- key: apdcl-gs-2023-13
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
+
+    We **discussed on** her project.
+  options:
+  - label: A
+    md: discussed about
+  - label: B
+    md: discussed
+    correct: true
+  - label: C
+    md: had discussed on
+  - label: D
+    md: have discussed on
+  solution: |
+    **Idea:** *discuss* is a **transitive verb**: it takes its object directly. *We discussed her project* (no *on*, no *about*).
+- key: apdcl-gs-2023-14
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
+
+    He asked **had we taken** our tea.
+  options:
+  - label: A
+    md: whether we taken
+  - label: B
+    md: whether we took
+  - label: C
+    md: whether we have taken
+  - label: D
+    md: whether we had taken
+    correct: true
+  solution: |
+    **Idea:** a reported yes/no question uses **whether/if + statement order**, with the tense moved back: *He asked whether we had taken our tea.*
+- key: apdcl-gs-2023-15
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank:
+
+    It is bad to hanker ___ wealth.
+  options:
+  - label: A
+    md: for
+  - label: B
+    md: after
+    correct: true
+  - label: C
+    md: in
+  - label: D
+    md: of
+  solution: |
+    **Idea:** *hanker* (to long for) is followed by **after** or **for**; APSC's key gives **after**: *It is bad to hanker after wealth.*
+
+    **Watch out:** dictionaries accept both *hanker after* and *hanker for*; if both appear, the older textbook form *after* is the safer choice.
+- key: apdcl-gs-2023-16
+  topic: gs-en-agreement-tense
+  sources:
+  - code: APDCLGS-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank:
+
+    ___ of us is late today.
+  options:
+  - label: A
+    md: No one
+  - label: B
+    md: Nobody
+  - label: C
+    md: None
+    correct: true
+  - label: D
+    md: None any
+  solution: |
+    **Idea:** only **None** can be followed by *of us*: *None of us is late today.* *No one* and *Nobody* are never followed by *of*. (Formal grammar takes *None ... is*.)
+- key: apdcl-gs-2023-50
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    The teacher was angry ___ his misconduct.
+  options:
+  - label: A
+    md: with
+  - label: B
+    md: in
+  - label: C
+    md: for
+  - label: D
+    md: at
+    correct: true
+  solution: |
+    **Idea:** angry **with** a person, angry **at** a thing or an action. *Misconduct* is an action: *angry at his misconduct*.
+- key: apdcl-gs-2023-51
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    He died ___ cholera.
+  options:
+  - label: A
+    md: from
+  - label: B
+    md: for
+  - label: C
+    md: of
+    correct: true
+  - label: D
+    md: in
+  solution: |
+    **Idea:** die **of** a disease (*of cholera*, *of fever*); die **from** a cause such as a wound or overwork.
+- key: apdcl-gs-2023-52
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    You should put ___ something for the rainy days.
+  options:
+  - label: A
+    md: by
+    correct: true
+  - label: B
+    md: in
+  - label: C
+    md: 'off'
+  - label: D
+    md: up
+  solution: |
+    **Idea:** **put by** = save for later use: *You should put by something for a rainy day.* Other phrasal verbs: *put off* = postpone, *put up* = give someone a place to stay, *put in* = spend (time or effort) or install.
+
+    **Official key:** APSC's provisional key gives (B) *in*. *Put in something for the rainy days* does not mean saving; the standard idiom (Wren & Martin, Oxford) is *put by*, so we keep (A).
+- key: apdcl-gs-2023-53
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    He has no confidence ___ his friends.
+  options:
+  - label: A
+    md: for
+  - label: B
+    md: with
+  - label: C
+    md: in
+    correct: true
+  - label: D
+    md: at
+  solution: |
+    **Idea:** confidence **in** a person or thing: *He has no confidence in his friends.*
+- key: apdcl-gs-2023-54
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    He has no pity ___ the poor.
+  options:
+  - label: A
+    md: 'on'
+  - label: B
+    md: in
+  - label: C
+    md: at
+  - label: D
+    md: for
+    correct: true
+  solution: |
+    **Idea:** APSC's key gives **for**: *He has no pity for the poor.*
+
+    **Watch out:** *have pity on* (the most common idiom, especially with *take/have pity*) and *pity for* (the feeling towards someone) are both correct English. In this paper the answer is **for**.
+- key: apdcl-gs-2023-55
+  topic: gs-en-prepositions
+  sources:
+  - code: APDCLGS-2023
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate preposition:
+
+    Your face is familiar ___ me.
+  options:
+  - label: A
+    md: to
+    correct: true
+  - label: B
+    md: for
+  - label: C
+    md: with
+  - label: D
+    md: in
+  solution: |
+    **Idea:** something is familiar **to** a person; a person is familiar **with** a thing. *Your face is familiar to me.*
+- key: apdcl-gs-2023-56
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    They exchanged ___ on how India and the US could co-operate to mitigate, address and deal with these pressing issues.
+  options:
+  - label: A
+    md: views
+    correct: true
+  - label: B
+    md: opinions
+  - label: C
+    md: ideas
+  - label: D
+    md: words
+  solution: |
+    **Idea:** the fixed collocation is **exchange views** (share opinions in a discussion).
+- key: apdcl-gs-2023-57
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    After several ___ attempts to send the missile into space, the spacecraft was finally launched successfully.
+  options:
+  - label: A
+    md: successful
+  - label: B
+    md: abortive
+    correct: true
+  - label: C
+    md: difficult
+  - label: D
+    md: excellent
+  solution: |
+    **Idea:** **abortive** = failed, unsuccessful. *After several abortive attempts ... was finally launched successfully*: the word *finally* tells you the earlier attempts failed.
+- key: apdcl-gs-2023-58
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    Since you have failed in three of the last four tests, you cannot afford to be ___ about passing the term.
+  options:
+  - label: A
+    md: relevant
+  - label: B
+    md: sanguine
+    correct: true
+  - label: C
+    md: intolerance
+  - label: D
+    md: passive
+  solution: |
+    **Idea:** **sanguine** = cheerfully confident or optimistic. Having failed three of four tests, you cannot afford to be sanguine (over-confident) about passing.
+- key: apdcl-gs-2023-59
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    Because I find the hot summer weather ___ me and leaves me very tired, I will try to leave the city in August.
+  options:
+  - label: A
+    md: disturbs
+    correct: true
+  - label: B
+    md: angers
+  - label: C
+    md: bores
+  - label: D
+    md: boils
+  solution: |
+    **Idea:** APSC's key gives **disturbs**: the hot weather disturbs me and leaves me tired, so I leave the city.
+
+    **Trap:** *bores* means makes bored; *boils* does not take a person as object; *angers* does not match *leaves me very tired*.
+- key: apdcl-gs-2023-60
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    The decision will have a ___ effect on the economy.
+  options:
+  - label: A
+    md: neglect
+  - label: B
+    md: salutary
+    correct: true
+  - label: C
+    md: select
+  - label: D
+    md: lesson
+  solution: |
+    **Idea:** **salutary** = producing a good effect, beneficial. *A salutary effect on the economy.* The other words are not adjectives.
+- key: apdcl-gs-2023-61
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Fill in the blank with the appropriate option:
+
+    In the early 20th century, Indian nationalists began to ___ newspapers explicitly to advocate their cause.
+  options:
+  - label: A
+    md: publish
+  - label: B
+    md: bring out
+    correct: true
+  - label: C
+    md: promote
+  - label: D
+    md: establish
+  solution: |
+    **Idea:** **bring out** a newspaper = start publishing it. Early 20th-century nationalists brought out newspapers (*Kesari*, *Yugantar*, *Bande Mataram*) to spread their cause.
+- key: apdcl-gs-2023-62
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    Someone has picked my pocket.
+  options:
+  - label: A
+    md: My pocket was picked.
+  - label: B
+    md: My pocket has been picked.
+    correct: true
+  - label: C
+    md: My pocket had been picked.
+  - label: D
+    md: Someone had picked my pocket.
+  solution: |
+    **Idea:** present perfect active (*has picked*) → present perfect passive **has been + past participle**: *My pocket has been picked.* The doer (*someone*) is dropped.
+- key: apdcl-gs-2023-63
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    Alas! We shall hear his voice no more.
+  options:
+  - label: A
+    md: Alas! We will hear his voice no more.
+  - label: B
+    md: Alas! We will heard his voice no more.
+  - label: C
+    md: Alas! His voice will not be hear anymore.
+  - label: D
+    md: Alas! His voice will be heard no more.
+    correct: true
+  solution: |
+    **Idea:** future active (*shall hear*) → future passive **will be + past participle**: *His voice will be heard no more.* The exclamation *Alas!* stays.
+- key: apdcl-gs-2023-64
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    All desire wealth and some acquire it.
+  options:
+  - label: A
+    md: Wealth is desired by all and (is) acquired by few.
+  - label: B
+    md: Wealth is desired by all and (is) acquired by some.
+    correct: true
+  - label: C
+    md: Wealth is a desire of all and (is) acquired by some.
+  - label: D
+    md: Wealth is a desire of some and (is) acquired by some.
+  solution: |
+    **Idea:** each part keeps its own subject: *All desire wealth* → *Wealth is desired by all*; *some acquire it* → *(is) acquired by some*. *Some* stays *some* (not *few*).
+- key: apdcl-gs-2023-65
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    He was refused admittance.
+  options:
+  - label: A
+    md: Admittance was refused to him.
+  - label: B
+    md: He was refused admittance.
+  - label: C
+    md: They refused to admit him.
+  - label: D
+    md: They refused him admittance.
+    correct: true
+  solution: |
+    **Idea:** the given sentence is already **passive** (*He was refused admittance*), so the change of voice gives the **active**: *They refused him admittance.*
+
+    **Trap:** (A) is another passive (the direct object made the subject).
+- key: apdcl-gs-2023-66
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    A dog bit her on her left leg.
+  options:
+  - label: A
+    md: She was bit by a dog on her left leg.
+  - label: B
+    md: Her left leg was bit by dog.
+  - label: C
+    md: Her left leg was being bit by a dog.
+  - label: D
+    md: She was bitten by a dog on her left leg.
+    correct: true
+  solution: |
+    **Idea:** the past participle of *bite* is **bitten**: *She was bitten by a dog on her left leg.*
+- key: apdcl-gs-2023-67
+  topic: gs-en-conditionals
+  sources:
+  - code: APDCLGS-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Change the voice:
+
+    Who taught her to dance?
+  options:
+  - label: A
+    md: Who was she taught to dance?
+  - label: B
+    md: By whom was she taught to dance?
+    correct: true
+  - label: C
+    md: By whom she was taught to dance?
+  - label: D
+    md: She was taught to dance by who?
+  solution: |
+    **Idea:** in the passive of a *who* question, *who* becomes **by whom**, with question order (auxiliary before subject): *By whom was she taught to dance?*
+- key: apdcl-gs-2023-71
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '71'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    They spent **(A)** / the whole night **(B)** / fighting against **(C)** / the fire. **(D)**
+  options:
+  - label: A
+    md: They spent
+  - label: B
+    md: the whole night
+  - label: C
+    md: fighting against
+    correct: true
+  - label: D
+    md: the fire.
+  solution: |
+    **Idea:** *fight* takes the fire as a direct object: **fighting the fire**. *Fighting against* is used for causes or people (*fight against injustice*). APSC marks part (C).
+- key: apdcl-gs-2023-72
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    The government **(A)** / has embarked on **(B)** / a intense **(C)** / industrialization programme. **(D)**
+  options:
+  - label: A
+    md: The government
+  - label: B
+    md: has embarked on
+  - label: C
+    md: a intense
+    correct: true
+  - label: D
+    md: industrialization programme.
+  solution: |
+    **Idea:** *intense* begins with a vowel sound, so the article is **an**: *an intense industrialization programme*.
+- key: apdcl-gs-2023-73
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    At a time which most firms **(A)** / were finding it difficult **(B)** / to raise money, we succeeded **(C)** / in raising the necessary funds. **(D)**
+  options:
+  - label: A
+    md: At a time which most firms
+    correct: true
+  - label: B
+    md: were finding it difficult
+  - label: C
+    md: to raise money, we succeeded
+  - label: D
+    md: in raising the necessary funds.
+  solution: |
+    **Idea:** after a noun of time, the relative word is **when**: *At a time when most firms were finding it difficult ...* So the error is in (A).
+- key: apdcl-gs-2023-74
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    He sent me twenty invites **(A)** / in the last six months, **(B)** / until I agreed to come. **(C)** / No error **(D)**
+  options:
+  - label: A
+    md: He sent me twenty invites
+    correct: true
+  - label: B
+    md: in the last six months,
+  - label: C
+    md: until I agreed to come.
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *invite* is a verb; the noun is **invitation**: *He sent me twenty invitations.* (*Invites* as a noun is informal.)
+- key: apdcl-gs-2023-75
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    He was tired **(A)** / of people **(B)** / saying him **(C)** / what to do. **(D)**
+  options:
+  - label: A
+    md: He was tired
+  - label: B
+    md: of people
+  - label: C
+    md: saying him
+    correct: true
+  - label: D
+    md: what to do.
+  solution: |
+    **Idea:** *say* does not take a person as its object; **tell** does: *people telling him what to do*.
+- key: apdcl-gs-2023-76
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Spot the part of the sentence that has a grammatical error:
+
+    He hadn't taken **(A)** / any warm clothes **(B)** / with him **(C)** / so that he felt cold. **(D)**
+  options:
+  - label: A
+    md: He hadn't taken
+  - label: B
+    md: any warm clothes
+  - label: C
+    md: with him
+  - label: D
+    md: so that he felt cold.
+    correct: true
+  solution: |
+    **Idea:** **so that** expresses purpose (*He left early so that he could catch the bus*). Here the cold is a **result**, so the sentence needs **so** or **and so**: *He hadn't taken any warm clothes with him, so he felt cold.*
+- key: apdcl-gs-2023-77
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '77'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (77):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: folk literature
+  - label: B
+    md: folk belief
+  - label: C
+    md: folklore
+    correct: true
+  - label: D
+    md: folktale
+  solution: |
+    **Idea:** the passage is about **folklore**, and the next sentence starts *Folklore pervades ...*: India's oral traditions, of which folklore is an important part.
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-78
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (78):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: childhood
+    correct: true
+  - label: B
+    md: infancy
+  - label: C
+    md: playgrounds
+  - label: D
+    md: nurseries
+  solution: |
+    **Idea:** folklore pervades **childhood** and families (nursery rhymes, lullabies, tales told to children).
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-79
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Passage completion. Choose the word that fits blank (79):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: non-literate
+    correct: true
+  - label: B
+    md: primitive
+  - label: C
+    md: basic
+  - label: D
+    md: early
+  solution: |
+    **Idea:** folklore is the symbolic language of the **non-literate** parts of the people (those who pass knowledge by word of mouth, not writing).
+
+    **Official key:** APSC's provisional key gives (B) *primitive*. The passage is quoted from A.K. Ramanujan, whose text reads *non-literate*; *primitive* is also a loaded word that the passage avoids. We keep (A).
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-80
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (80):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: grows
+    correct: true
+  - label: B
+    md: exists
+  - label: C
+    md: develops
+  - label: D
+    md: conceives
+  solution: |
+    **Idea:** wherever people live, folklore **grows**: new jokes and songs keep being made.
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-81
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '81'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (81):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: spread
+  - label: B
+    md: grow
+  - label: C
+    md: circulate
+    correct: true
+  - label: D
+    md: exist
+  solution: |
+    **Idea:** jokes, proverbs, rhymes and songs **circulate** (pass from person to person) in the oral tradition.
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-82
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (82):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: ideas
+  - label: B
+    md: genres
+    correct: true
+  - label: C
+    md: actions
+  - label: D
+    md: views
+  solution: |
+    **Idea:** proverbs, riddles, tales and songs are **genres** (kinds, forms) of verbal folklore.
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-83
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '83'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (83):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: have
+  - label: B
+    md: include
+    correct: true
+  - label: C
+    md: take
+  - label: D
+    md: use
+  solution: |
+    **Idea:** non-verbal modes **include** dances, games and floor or wall designs (e.g. rangoli, alpana).
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-84
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '84'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Passage completion. Choose the word that fits blank (84):
+
+    > Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
+  options:
+  - label: A
+    md: performance
+    correct: true
+  - label: B
+    md: programme
+  - label: C
+    md: belief
+  - label: D
+    md: tradition
+  solution: |
+    **Idea:** every kind of Indian cultural **performance** (music, dance, drama) is indebted to oral traditions.
+
+    **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+- key: apdcl-gs-2023-89
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Arrange the parts P, Q, R, S to complete the sentence:
+
+    Just as lightning accompanies thunder
+
+    P. was mingled with
+    Q. so in my character
+    R. the mutterings of my wrath
+    S. a flash of humour
+  options:
+  - label: A
+    md: QSPR
+    correct: true
+  - label: B
+    md: PRSQ
+  - label: C
+    md: QPRS
+  - label: D
+    md: QRPS
+  solution: |
+    **Idea:** the comparison is *Just as lightning accompanies thunder, **so** in my character ...* (Q first). Then the subject and verb must agree: ***a flash of humour** (S) **was mingled with** (P) **the mutterings of my wrath** (R)*: **QSPR**. The flash of humour matches the lightning, the mutterings of wrath the thunder.
+
+    **Official key:** APSC's provisional key gives (D) QRPS, which makes *the mutterings of my wrath was mingled with a flash of humour*: a plural subject with *was*. We keep (A).
+- key: apdcl-gs-2023-90
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Arrange the parts P, Q, R, S to complete the sentence:
+
+    All religions are
+
+    P. to advance the cause of peace
+    Q. in a holy partnership
+    R. justice and freedom
+    S. bound together
+  options:
+  - label: A
+    md: PQRS
+  - label: B
+    md: SQPR
+    correct: true
+  - label: C
+    md: SPQR
+  - label: D
+    md: PRQS
+  solution: |
+    **Idea:** *All religions are* **bound together** (S) **in a holy partnership** (Q) **to advance the cause of peace** (P), **justice and freedom** (R): **SQPR**.
+- key: apdcl-gs-2023-91
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Arrange the parts P, Q, R, S to complete the sentence:
+
+    Tagore was a poet
+
+    P. he was a versatile writer who
+    Q. that are all considered the best in their spheres
+    R. before everything else but
+    S. wrote novels, plays, essays and short stories
+  options:
+  - label: A
+    md: RPQS
+  - label: B
+    md: PQSR
+  - label: C
+    md: QSRP
+  - label: D
+    md: RPSQ
+    correct: true
+  solution: |
+    **Idea:** *Tagore was a poet* **before everything else but** (R) **he was a versatile writer who** (P) **wrote novels, plays, essays and short stories** (S) **that are all considered the best in their spheres** (Q): **RPSQ**.
+- key: apdcl-gs-2023-92
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Arrange the parts P, Q, R, S to complete the sentence:
+
+    Divide and rule has always been
+
+    P. the motto
+    Q. by consensus
+    R. who never govern
+    S. of imperial rulers
+  options:
+  - label: A
+    md: PSRQ
+    correct: true
+  - label: B
+    md: SPQR
+  - label: C
+    md: SRQP
+  - label: D
+    md: PQRS
+  solution: |
+    **Idea:** *Divide and rule has always been* **the motto** (P) **of imperial rulers** (S) **who never govern** (R) **by consensus** (Q): **PSRQ**.
+- key: apdcl-gs-2023-93
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct transformation:
+
+    This car is not as big as my old car. (Change to comparative degree)
+  options:
+  - label: A
+    md: This car is not as bigger as my old car.
+  - label: B
+    md: This car is not as bigger than my old car.
+  - label: C
+    md: This car is not so bigger than my old car.
+  - label: D
+    md: This car is not bigger than my old car.
+    correct: true
+  solution: |
+    **Idea:** *not as big as* (positive degree) becomes the comparative with *bigger than*; among the options only **This car is not bigger than my old car** is grammatical. (*as ... as* never takes *bigger*; *not so bigger than* mixes two forms.)
+
+    **Also remember:** the full textbook transformation is *My old car is bigger than this car.*
+- key: apdcl-gs-2023-94
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct transformation:
+
+    She is declared innocent. (Change from affirmative to negative without changing its meaning)
+  options:
+  - label: A
+    md: She is not declared innocent.
+  - label: B
+    md: She is declared not innocent.
+  - label: C
+    md: She is declared guilty.
+  - label: D
+    md: She is not declared guilty.
+    correct: true
+  solution: |
+    **Idea:** affirmative to negative without changing the meaning: use the **opposite word with not**: innocent = **not guilty**. *She is not declared guilty.*
+- key: apdcl-gs-2023-95
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct transformation:
+
+    It is a very lonely house. (Change from statement to exclamation)
+  options:
+  - label: A
+    md: What a lonely house it is!
+    correct: true
+  - label: B
+    md: What a lonely house is it!
+  - label: C
+    md: What lonely is this house!
+  - label: D
+    md: How lonely is this house!
+  solution: |
+    **Idea:** exclamation pattern **What a + adjective + noun + subject + verb!** *What a lonely house it is!* (statement order after the noun).
+- key: apdcl-gs-2023-96
+  topic: gs-en-sentence
+  sources:
+  - code: APDCLGS-2023
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct transformation:
+
+    "If only I were a bit taller." (Make it a statement)
+  options:
+  - label: A
+    md: I wish I was a bit taller.
+  - label: B
+    md: I wish I was a bit tall.
+  - label: C
+    md: I wish I were a bit taller.
+    correct: true
+  - label: D
+    md: I wish I had been a bit tall.
+  solution: |
+    **Idea:** *If only I were ...* becomes *I wish I were a bit taller.* An unreal wish takes the subjunctive **were** for every person.

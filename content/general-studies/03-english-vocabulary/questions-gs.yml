@@ -706,3 +706,522 @@
     **Idea:** Wolves come in a **pack**; flock is for sheep and birds.
 
     **Also remember:** pride – lions; parliament – owls; dray – squirrels.
+- key: apdcl-gs-2023-42
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct antonym:
+
+    **Stupor**
+  options:
+  - label: A
+    md: Energy
+  - label: B
+    md: Lethargy
+  - label: C
+    md: Vigour
+    correct: true
+  - label: D
+    md: Active
+  solution: |
+    **Idea:** **stupor** = a dazed state with almost no energy. Opposite: **vigour** (energy and strength).
+
+    **Trap:** *Lethargy* is a synonym; *Active* is an adjective, but the word asked is a noun.
+- key: apdcl-gs-2023-43
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct antonym:
+
+    **Amicable**
+  options:
+  - label: A
+    md: Friendly
+  - label: B
+    md: Hostile
+    correct: true
+  - label: C
+    md: Crazy
+  - label: D
+    md: Foolish
+  solution: |
+    **Idea:** **amicable** = friendly, peaceful. Opposite: **hostile**.
+- key: apdcl-gs-2023-44
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct antonym:
+
+    **Impeccable**
+  options:
+  - label: A
+    md: Imperfect
+    correct: true
+  - label: B
+    md: Perfect
+  - label: C
+    md: Polished
+  - label: D
+    md: Refined
+  solution: |
+    **Idea:** **impeccable** = faultless, perfect. Opposite: **imperfect**.
+- key: apdcl-gs-2023-45
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct antonym:
+
+    **Defy**
+  options:
+  - label: A
+    md: Deny
+  - label: B
+    md: Submit
+    correct: true
+  - label: C
+    md: Inhibit
+  - label: D
+    md: Classify
+  solution: |
+    **Idea:** **defy** = openly resist or refuse to obey. Opposite: **submit** (give in, obey).
+- key: apdcl-gs-2023-46
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct synonym:
+
+    **Impediment**
+  options:
+  - label: A
+    md: Inform
+  - label: B
+    md: Confirm
+  - label: C
+    md: Impairment
+  - label: D
+    md: Hindrance
+    correct: true
+  solution: |
+    **Idea:** **impediment** = something that blocks progress. Synonym: **hindrance** (obstacle).
+
+    **Trap:** *Impairment* (damage, weakening) only looks similar.
+- key: apdcl-gs-2023-47
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct synonym:
+
+    **Menagerie**
+  options:
+  - label: A
+    md: Old people's home
+  - label: B
+    md: A senior executive
+  - label: C
+    md: Collection of animals
+    correct: true
+  - label: D
+    md: The managing committee
+  solution: |
+    **Idea:** **menagerie** = a **collection of wild animals** kept for show. It has nothing to do with *manager*.
+- key: apdcl-gs-2023-48
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct synonym:
+
+    **Conjecture**
+  options:
+  - label: A
+    md: Guess
+    correct: true
+  - label: B
+    md: Knowledge
+  - label: C
+    md: Measurement
+  - label: D
+    md: Experience
+  solution: |
+    **Idea:** **conjecture** = an opinion formed without full proof, a **guess**.
+- key: apdcl-gs-2023-49
+  topic: gs-en-words
+  sources:
+  - code: APDCLGS-2023
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct synonym:
+
+    **Glean**
+  options:
+  - label: A
+    md: Distribute something
+  - label: B
+    md: To cultivate
+  - label: C
+    md: Make a guess
+  - label: D
+    md: Obtain something
+    correct: true
+  solution: |
+    **Idea:** **glean** = **obtain** (information) bit by bit; originally, to gather leftover grain after the harvest.
+- key: apdcl-gs-2023-68
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Benefeted
+  - label: B
+    md: Benefitted
+    correct: true
+  - label: C
+    md: Benifited
+  - label: D
+    md: Benifiited
+  solution: |
+    **Idea:** **Benefitted** (British spelling doubles the *t*; American English writes *benefited*).
+- key: apdcl-gs-2023-69
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Fahrenheit
+    correct: true
+  - label: B
+    md: Fahrenhit
+  - label: C
+    md: Fahrnheit
+  - label: D
+    md: Farenhiet
+  solution: |
+    **Idea:** **Fahrenheit**: the temperature scale named after Daniel Gabriel Fahrenheit (the *h* comes after *a* and after *r*: Fa-h-ren-h-eit).
+- key: apdcl-gs-2023-70
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Tatitive
+  - label: B
+    md: Tentitive
+  - label: C
+    md: Tentaitive
+  - label: D
+    md: Tentative
+    correct: true
+  solution: |
+    **Idea:** **Tentative** (provisional, not certain): ten-ta-tive.
+- key: apdcl-gs-2023-85
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the one word for the expression:
+
+    Excessive love for money
+  options:
+  - label: A
+    md: Avarice
+    correct: true
+  - label: B
+    md: Berserk
+  - label: C
+    md: Begotten
+  - label: D
+    md: Greedy
+  solution: |
+    **Idea:** **avarice** = excessive love of money, greed for wealth.
+
+    **Trap:** *greedy* is an adjective; the expression asks for a noun. *Berserk* = wildly violent; *begotten* = fathered.
+- key: apdcl-gs-2023-86
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the one word for the expression:
+
+    Repetition of the same sounds at the beginning of words close to each other
+  options:
+  - label: A
+    md: Pun
+  - label: B
+    md: Rhyme
+  - label: C
+    md: Alliteration
+    correct: true
+  - label: D
+    md: Oxymoron
+  solution: |
+    **Idea:** **alliteration** = the same sound repeated at the start of nearby words (*Peter Piper picked a peck*).
+
+    **Also remember:** rhyme = same sound at the end; pun = play on words; oxymoron = contradictory words together (*deafening silence*).
+- key: apdcl-gs-2023-87
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the one word for the expression:
+
+    Going out or leaving by a large number of people
+  options:
+  - label: A
+    md: Exodus
+    correct: true
+  - label: B
+    md: Migration
+  - label: C
+    md: Immigration
+  - label: D
+    md: Emigration
+  solution: |
+    **Idea:** **exodus** = mass departure of people.
+
+    **Trap:** emigration = leaving one's own country to live abroad; immigration = coming into a country.
+- key: apdcl-gs-2023-88
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the one word for the expression:
+
+    People attending a public meeting
+  options:
+  - label: A
+    md: Audience
+    correct: true
+  - label: B
+    md: Spectator
+  - label: C
+    md: Congregation
+  - label: D
+    md: Mob
+  solution: |
+    **Idea:** people gathered to hear a speech or public meeting = an **audience**.
+
+    **Trap:** congregation = people gathered for worship; spectators = those who watch a show or match; mob = a disorderly crowd.
+- key: apdcl-gs-2023-97
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct meaning of the idiom/phrase:
+
+    To wear your heart on your sleeve
+  options:
+  - label: A
+    md: Show other people your emotions
+    correct: true
+  - label: B
+    md: Make somebody feel very unhappy
+  - label: C
+    md: To have a kind and helpful nature
+  - label: D
+    md: To show one's concern
+  solution: |
+    **Idea:** **wear your heart on your sleeve** = show your feelings openly to other people.
+- key: apdcl-gs-2023-98
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct meaning of the idiom/phrase:
+
+    To save one's face
+  options:
+  - label: A
+    md: To hide oneself
+  - label: B
+    md: To oppose
+  - label: C
+    md: To evade disgrace
+    correct: true
+  - label: D
+    md: To say plainly
+  solution: |
+    **Idea:** **save one's face** = avoid disgrace or humiliation, keep one's dignity.
+- key: apdcl-gs-2023-99
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct meaning of the idiom/phrase:
+
+    To nail your colours to the mast
+  options:
+  - label: A
+    md: To refuse to admit defeat
+    correct: true
+  - label: B
+    md: To announce a policy formally
+  - label: C
+    md: To make a weak statement
+  - label: D
+    md: To weaken one's position
+  solution: |
+    **Idea:** **nail one's colours to the mast** = declare your position openly and **refuse to give in / admit defeat** (a ship that nailed its flag to the mast could not lower it to surrender).
+- key: apdcl-gs-2023-100
+  topic: gs-en-idioms
+  sources:
+  - code: APDCLGS-2023
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Choose the correct meaning of the idiom/phrase:
+
+    A lady's man
+  options:
+  - label: A
+    md: Domestic help
+  - label: B
+    md: A man who enjoys the company of women
+    correct: true
+  - label: C
+    md: A man working under a woman's direction
+  - label: D
+    md: A timid husband
+  solution: |
+    **Idea:** **a lady's man** (ladies' man) = a man who enjoys, and seeks, the company of women.
