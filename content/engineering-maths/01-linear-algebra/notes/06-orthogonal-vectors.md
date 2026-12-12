@@ -1,0 +1,141 @@
+This topic collects the smaller ideas GATE asks about: vectors and their dot product, orthogonal matrices and rotations, LU decomposition and the pseudo-inverse. Each one is short, and each has come in GATE at least once.
+
+## Vectors and the dot product
+
+```definition
+- **Vector** with $n$ real entries: a column $x = [x_1, x_2, \dots, x_n]^T$. The set of all of them is called $\mathbb{R}^n$.
+- **Dot (inner) product:** $x \cdot y = x^Ty = x_1y_1 + x_2y_2 + \dots + x_ny_n$, a number.
+- **Length (Euclidean norm):** $\|x\| = \sqrt{x^Tx} = \sqrt{x_1^2 + \dots + x_n^2}$. A **unit vector** has length 1.
+- **Orthogonal vectors:** $x^Ty = 0$ (at right angles). **Orthonormal:** orthogonal **and** each of length 1.
+- For complex vectors the inner product is $\bar x^T y$ (conjugate the first one).
+```
+
+```formula
+- $x^Ty = \|x\|\,\|y\|\cos\theta$, where $\theta$ is the angle between them.
+- The plane $w^Tx = c$ (all points $x$ with $w_1x_1 + w_2x_2 + w_3x_3 = c$) has **normal vector $w$**: $w$ is at right angles to the plane.
+- Gram determinant: $\begin{vmatrix} x^Tx & x^Ty \\ y^Tx & y^Ty \end{vmatrix} = \|x\|^2\|y\|^2 - (x^Ty)^2 = \|x\|^2\|y\|^2\sin^2\theta \ge 0$. It is 0 when $x, y$ are dependent (parallel) and **positive** when they are independent.
+- Cross product as a matrix: $b \times x = \begin{bmatrix} 0 & -b_3 & b_2 \\ b_3 & 0 & -b_1 \\ -b_2 & b_1 & 0 \end{bmatrix}x$, a skew-symmetric matrix.
+```
+
+```example Worked example 1: orthogonal or not?
+Are $u = [1, 1, 1]$ and $v = [1, a, a^2]$ orthogonal, where $a = -\tfrac12 + j\tfrac{\sqrt3}{2}$?
+:::given $\given{a}$ is a cube root of unity: $a^3 = 1$ and $1 + a + a^2 = 0$
+:::find whether $u \perp v$
+:::step Inner product (the entries of $u$ are real, so conjugating $u$ changes nothing).
+$1 + a + a^2$
+:::step Use $1 + a + a^2 = 0$.
+$0$
+:::step Lengths: $\|u\| = \sqrt3$, not 1.
+not orthonormal
+:::answer $\ans{\text{Orthogonal (but not orthonormal)}}$
+```
+
+```example Worked example 2: the normal to a plane (GATE 2023 style)
+$w = [1, 2, 3]^T$. Which vector is normal to the plane $w^Tx = 1$?
+:::given the plane $\given{x_1 + 2x_2 + 3x_3 = 1}$
+:::find a normal vector
+:::step The coefficients of the plane's equation form the normal.
+$w = [1, 2, 3]^T$
+:::step Any non-zero multiple also works, for example $[2, 4, 6]^T$.
+same direction
+:::answer $\ans{[1, 2, 3]^T}$ (or any multiple of it).
+```
+
+## Orthogonal matrices
+
+```definition
+- **Orthogonal matrix:** a real square $Q$ with $Q^TQ = QQ^T = I$, so $Q^{-1} = Q^T$.
+- Its columns are orthonormal (each of length 1, each pair at right angles), and so are its rows.
+```
+
+```formula
+- $|Q| = +1$ or $-1$.
+- Every eigenvalue has $|\lambda| = 1$ (it may be complex, like $\cos\theta \pm j\sin\theta$).
+- Lengths and angles are kept: $\|Qx\| = \|x\|$ and $(Qx)^T(Qy) = x^Ty$ for all $x, y$.
+- Product of two orthogonal matrices is orthogonal.
+- Rotation by angle $\theta$ in the plane: $R = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ ($|R| = +1$). Rotation **clockwise** by $\theta$: $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$.
+```
+
+```example Worked example 3: a rotation that maps one vector to another (GATE 2023 style)
+$u = [4, 3]^T$ and $v = [5, 0]^T$ have the same length 5. Find the rotation $A$ with $Au = v$.
+:::given $\given{u}$ makes angle $\theta$ with the x-axis: $\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$
+:::find $\find{A}$
+:::step $v$ lies on the x-axis, so $u$ must turn **clockwise** by $\theta$.
+clockwise rotation
+:::step $\fx{A = \begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}}$
+$\begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}$
+:::step Check: row 1 times $u$: $\tfrac{16}{5} + \tfrac{9}{5}$; row 2: $-\tfrac{12}{5} + \tfrac{12}{5}$.
+$[5, 0]^T$
+:::answer $\ans{A = \begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}}$
+```
+
+## A matrix as a transformation: circles and ellipses
+
+A matrix $P$ moves each point $x$ to $Px$. A symmetric $P$ stretches the plane along its eigenvectors by its eigenvalues.
+
+```example Worked example 4: which points map onto the unit circle? (GATE 2016 style)
+$P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Describe the set of points $x$ for which $Px$ lies on the circle of radius 1.
+:::given $\given{\|Px\| = 1}$
+:::find the shape of the set of $x$
+:::step Eigenvalues: trace 6, determinant 8.
+$\lambda^2 - 6\lambda + 8 = 0$, $\lambda = 4, 2$
+:::step Eigenvectors: $\lambda = 4$ along $[1, 1]^T$; $\lambda = 2$ along $[1, -1]^T$.
+two perpendicular directions
+:::step Along $[1, 1]$ distances are stretched 4 times, so $x$ needs length $\tfrac14$; along $[1, -1]$, length $\tfrac12$.
+semi-axes $\tfrac14$ and $\tfrac12$
+:::answer $\ans{\text{An ellipse with its minor axis along } (1, 1)}$ and its major axis along $(1, -1)$.
+```
+
+## LU decomposition
+
+```definition
+**LU decomposition:** writing a square matrix as $A = LU$, where $L$ is **lower** triangular and $U$ is **upper** triangular. It is used to solve $Ax = b$ in two easy steps ($Ly = b$, then $Ux = y$).
+- Doolittle form: $L$ has 1s on its diagonal. Crout form: $U$ has 1s on its diagonal.
+```
+
+```example Worked example 5: checking an LU option (GATE 2011 style)
+Is $L = \begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$, $U = \begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$ a correct decomposition of $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$?
+:::given $\given{L}$ and $\given{U}$
+:::find whether $LU = A$
+:::step Row 1 of $L$ times $U$.
+$[2, \; 1]$
+:::step Row 2: $[4 \cdot 1 + (-3) \cdot 0, \;\; 4 \cdot 0.5 + (-3) \cdot 1]$.
+$[4, \; -1]$
+:::answer $\ans{LU = A}$: yes (this is the Crout form). In an exam, multiply each option out; only the right one gives back $A$.
+```
+
+## Pseudo-inverse (for a tall full-rank matrix)
+
+```definition
+For an $m \times n$ matrix $A$ with $m > n$ and full column rank, the (left) **pseudo-inverse** is $A^+ = (A^TA)^{-1}A^T$. It gives the least-squares answer to $Ax = b$.
+```
+
+```formula
+- $A^+A = I$ ($n \times n$), $\quad AA^+A = A$, $\quad (AA^+)^2 = AA^+$.
+- But $AA^+ \ne I$ when $m > n$, and $AA^+A \ne A^+$ (the sizes do not even match).
+```
+
+```remember
+- Orthogonal: $Q^{-1} = Q^T$, $|Q| = \pm1$, $|\lambda| = 1$, lengths and angles kept.
+- The normal to the plane $w^Tx = c$ is $w$.
+- Gram determinant is 0 for dependent vectors and positive for independent ones.
+- LU: multiply the options out.
+- Pseudo-inverse: $A^+ = (A^TA)^{-1}A^T$ and $A^+A = I$.
+```
+
+```watchout
+- An orthogonal matrix's eigenvalues need not be real; only their size is 1.
+- Orthogonal vectors are not orthonormal unless each has length 1.
+```
+
+## Exercise 1F
+
+1. Find the angle between $[1, 0, 1]^T$ and $[0, 1, 1]^T$.
+2. For what $k$ are $[2, k, 1]^T$ and $[3, -1, 4]^T$ orthogonal?
+3. Show that $\tfrac{1}{3}\begin{bmatrix} 1 & 2 & 2 \\ 2 & 1 & -2 \\ 2 & -2 & 1 \end{bmatrix}$ is orthogonal, and write its inverse.
+4. Find the matrix that rotates every vector in the plane by $90°$ anticlockwise. What are its eigenvalues?
+5. Write a normal vector to the plane $2x - y + 5z = 7$.
+6. Find the LU decomposition (Doolittle, 1s on the diagonal of $L$) of $\begin{bmatrix} 2 & 3 \\ 6 & 5 \end{bmatrix}$.
+7. $Q$ is a $3 \times 3$ orthogonal matrix and $x = [1, 2, 2]^T$. Find $\|Qx\|$.
+
+**Answers:** 1. $60°$ ($\cos\theta = \tfrac12$) 2. $k = 10$ 3. $Q^TQ = I$; $Q^{-1} = Q^T = Q$ (it is symmetric) 4. $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$; $\pm j$ 5. $[2, -1, 5]^T$ 6. $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$, $U = \begin{bmatrix} 2 & 3 \\ 0 & -4 \end{bmatrix}$ 7. 3

@@ -5,7 +5,7 @@
 # Q2 had blanks and no options. Number answers are NAT (with four options we added, for APSC-style practice); word answers
 # are MCQ with four options we added. Q3.3 is a matching set; the four options are ours too.
 # Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 1.12, 1.14, 1.15, 1.16, 1.17, 1.18, 2.17.
-# Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics); 2.5, 2.16,
+# Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1); 2.5, 2.16,
 #   2.21, 2.25 (need the figure); 2.6 (C printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.12
 #   (wording garbled); 2.20 (complement bars lost, so J and K connections are unclear); 3.1, 3.2, 3.5 (matching with
 #   drawings); 3.4 (two items can be argued for "Anderson bridge").
