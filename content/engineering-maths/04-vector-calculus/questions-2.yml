@@ -69,7 +69,7 @@
 
     The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
 
-    *(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+    ![The parabola y = x^2 from the point (-1, 1) through the origin to the point (2, 4).](fig:q-gate2020-44)
   options:
     - {label: A, md: '$-3$', correct: true}
     - {label: B, md: '3'}
@@ -152,7 +152,7 @@
 
     is __________ (up to 2 decimal places).
 
-    *(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+    ![The quarter circle of radius 3 in the first quadrant, from (3, 0) to (0, 3).](fig:q-gate2018-42)
   options:
     - {label: A, md: '0', correct: true}
     - {label: B, md: '9'}

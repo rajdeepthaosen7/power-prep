@@ -81,9 +81,7 @@
     Find the transformer ratios a and b such that the impedance ($Z_{in}$) is resistive and equals 2.5 Ω when the network is
     excited with a sine wave voltage of angular frequency of 5000 rad/s.
 
-    (Circuit in words: from the input, a capacitor C = 10 μF in series with the primary of an ideal transformer of ratio
-    1 : b. Its secondary feeds an inductor L = 1 mH in series with the primary of a second ideal transformer of ratio 1 : a,
-    whose secondary is loaded by R = 2.5 Ω.)
+    ![From the input, a capacitor C = 10 μF in series with the primary of an ideal transformer of ratio 1 : b. Its secondary feeds an inductor L = 1 mH in series with the primary of a second ideal transformer of ratio 1 : a, whose secondary is loaded by R = 2.5 Ω.](fig:q-gate2015-s2-30)
   options:
   - label: A
     md: a = 0.5, b = 2.0

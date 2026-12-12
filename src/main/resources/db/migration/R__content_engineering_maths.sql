@@ -7755,9 +7755,9 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is (Figure in words: $u$ goes from...', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
+    VALUES (subj, tid, 'NUMERICAL', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
 
-(Figure in words: $u$ goes from the origin to the point $(4, 3)$; $v$ goes from the origin to the point $(5, 0)$.)
+![u goes from the origin to the point (4, 3); v goes from the origin to the point (5, 0).](fig:q-gate2023-24)
 ', '**Idea:** just multiply each option by $u = [4, 3]^T$ and look for $[5, 0]^T$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 3*.
 
 **Steps:**
@@ -7769,9 +7769,9 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
 **(A)**: a clockwise rotation by the angle of $u$ ($\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$).
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is (Figure in words: $u$ goes from...'), stem_md = 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is'), stem_md = 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
 
-(Figure in words: $u$ goes from the origin to the point $(4, 3)$; $v$ goes from the origin to the point $(5, 0)$.)
+![u goes from the origin to the point (4, 3); v goes from the origin to the point (5, 0).](fig:q-gate2023-24)
 ', solution_md = '**Idea:** just multiply each option by $u = [4, 3]^T$ and look for $[5, 0]^T$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 3*.
 
 **Steps:**
@@ -7791,6 +7791,18 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix} \frac45 & \frac35 \\ \frac35 & \frac45 \end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix} \frac45 & -\frac35 \\ \frac35 & -\frac45 \end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-24', '<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 205">
+<line x1="25.0" y1="170.0" x2="270.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="270.0,170.0 263.6,172.9 263.6,167.1" fill="currentColor"/><line x1="40.0" y1="190.0" x2="40.0" y2="20.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,20.0 42.9,26.4 37.1,26.4" fill="currentColor"/><text x="276.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="48.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="40.0" y1="170.0" x2="200.0" y2="50.0" stroke="currentColor" stroke-width="2"/><polygon points="200.0,50.0 195.6,57.9 191.2,52.0" fill="currentColor"/>
+<line x1="40.0" y1="170.5" x2="240.0" y2="170.5" stroke="currentColor" stroke-width="2.4"/><polygon points="240.0,170.5 231.8,174.2 231.8,166.8" fill="currentColor"/>
+<line x1="200.0" y1="170.0" x2="200.0" y2="50.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="40.0" y1="50.0" x2="200.0" y2="50.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="112.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">u</text>
+<text x="140.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="208.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(4, 3)</text>
+<text x="244.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(5, 0)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-orthogonal-vectors');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -8997,7 +9009,7 @@ $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\si
 
 The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
 
-(The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+![A heart-shaped curve, a cardioid, with its point at the origin and reaching out to x = 2.](fig:q-gate2023-62)
 ', '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
 
 **Steps:**
@@ -9013,7 +9025,7 @@ $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\si
 
 The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
 
-(The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+![A heart-shaped curve, a cardioid, with its point at the origin and reaching out to x = 2.](fig:q-gate2023-62)
 ', solution_md = '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
 
 **Steps:**
@@ -9031,6 +9043,13 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.28', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-62', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 255">
+<line x1="20.0" y1="130.0" x2="210.0" y2="130.0" stroke="currentColor" stroke-width="1.3"/><polygon points="210.0,130.0 203.6,132.9 203.6,127.1" fill="currentColor"/><line x1="60.0" y1="245.0" x2="60.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,15.0 62.9,21.4 57.1,21.4" fill="currentColor"/><text x="216.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="68.0" y="19.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<polyline points="200.0,130.0 199.7,122.7 198.9,115.4 197.4,108.2 195.4,101.2 192.9,94.4 189.9,87.8 186.4,81.5 182.4,75.5 177.9,69.9 173.1,64.7 167.9,59.9 162.4,55.6 156.7,51.7 150.7,48.4 144.5,45.5 138.2,43.2 131.8,41.4 125.3,40.1 118.9,39.3 112.5,39.1 106.2,39.3 100.1,40.0 94.1,41.2 88.3,42.9 82.8,44.9 77.6,47.3 72.7,50.0 68.1,53.1 63.9,56.4 60.0,60.0 56.5,63.8 53.4,67.7 50.8,71.7 48.5,75.8 46.6,79.9 45.1,84.0 43.9,88.1 43.1,92.1 42.6,95.9 42.5,99.7 42.6,103.3 43.0,106.7 43.7,109.8 44.5,112.8 45.5,115.5 46.6,118.0 47.9,120.2 49.2,122.1 50.5,123.8 51.9,125.3 53.2,126.5 54.5,127.5 55.7,128.3 56.7,128.9 57.7,129.4 58.5,129.7 59.1,129.9 59.6,130.0 59.9,130.0 60.0,130.0 59.9,130.0 59.6,130.0 59.1,130.1 58.5,130.3 57.7,130.6 56.7,131.1 55.7,131.7 54.5,132.5 53.2,133.5 51.9,134.7 50.5,136.2 49.2,137.9 47.9,139.8 46.6,142.0 45.5,144.5 44.5,147.2 43.7,150.2 43.0,153.3 42.6,156.7 42.5,160.3 42.6,164.1 43.1,167.9 43.9,171.9 45.1,176.0 46.6,180.1 48.5,184.2 50.8,188.3 53.4,192.3 56.5,196.2 60.0,200.0 63.9,203.6 68.1,206.9 72.7,210.0 77.6,212.7 82.8,215.1 88.3,217.1 94.1,218.8 100.1,220.0 106.2,220.7 112.5,220.9 118.9,220.7 125.3,219.9 131.8,218.6 138.2,216.8 144.5,214.5 150.7,211.6 156.7,208.3 162.4,204.4 167.9,200.1 173.1,195.3 177.9,190.1 182.4,184.5 186.4,178.5 189.9,172.2 192.9,165.6 195.4,158.8 197.4,151.8 198.9,144.6 199.7,137.3 200.0,130.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="204.0" y="144.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="54.0" y="144.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">O</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -9251,7 +9270,7 @@ Official key: 0.70 to 0.76.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...', 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
 
-(The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+![R: the region between the lines x = 1 and x = 5, above the x-axis and below the line y = 2x, which runs from (1, 2) to (5, 10).](fig:q-gate2017-1-17)
 ', '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
 
 **Steps:**
@@ -9264,7 +9283,7 @@ Official key: 0.99 to 1.01.
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...'), stem_md = 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
 
-(The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+![R: the region between the lines x = 1 and x = 5, above the x-axis and below the line y = 2x, which runs from (1, 2) to (5, 10).](fig:q-gate2017-1-17)
 ', solution_md = '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
 
 **Steps:**
@@ -9283,6 +9302,18 @@ Official key: 0.99 to 1.01.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-17', '<svg xmlns="http://www.w3.org/2000/svg" width="310" viewBox="0 0 310 255">
+<line x1="30.0" y1="230.0" x2="290.0" y2="230.0" stroke="currentColor" stroke-width="1.3"/><polygon points="290.0,230.0 283.6,232.9 283.6,227.1" fill="currentColor"/><line x1="50.0" y1="245.0" x2="50.0" y2="10.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,10.0 52.9,16.4 47.1,16.4" fill="currentColor"/><text x="296.0" y="232.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="58.0" y="14.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<polyline points="90.0,230.0 90.0,190.0 250.0,30.0 250.0,230.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="50.0" y1="190.0" x2="90.0" y2="190.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="30.0" x2="250.0" y2="30.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="90.0" y="245.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="250.0" y="245.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="42.0" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="42.0" y="30.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="186.0" y="170.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-multiple-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -11527,7 +11558,7 @@ $$\vec F = \vec a_x\,y - \vec a_y\,x$$
 
 The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
 
-*(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+![The parabola y = x^2 from the point (-1, 1) through the origin to the point (2, 4).](fig:q-gate2020-44)
 ', '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
 
 **Steps:**
@@ -11543,7 +11574,7 @@ $$\vec F = \vec a_x\,y - \vec a_y\,x$$
 
 The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
 
-*(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+![The parabola y = x^2 from the point (-1, 1) through the origin to the point (2, 4).](fig:q-gate2020-44)
 ', solution_md = '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
 
 **Steps:**
@@ -11561,6 +11592,26 @@ The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the c
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-44', '<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 230">
+<line x1="30.0" y1="200.0" x2="270.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="270.0,200.0 263.6,202.9 263.6,197.1" fill="currentColor"/><line x1="110.0" y1="215.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/><text x="276.0" y="202.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="118.0" y="19.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<polyline points="50.0,160.0 53.0,163.9 56.0,167.6 59.0,171.1 62.0,174.4 65.0,177.5 68.0,180.4 71.0,183.1 74.0,185.6 77.0,187.9 80.0,190.0 83.0,191.9 86.0,193.6 89.0,195.1 92.0,196.4 95.0,197.5 98.0,198.4 101.0,199.1 104.0,199.6 107.0,199.9 110.0,200.0 113.0,199.9 116.0,199.6 119.0,199.1 122.0,198.4 125.0,197.5 128.0,196.4 131.0,195.1 134.0,193.6 137.0,191.9 140.0,190.0 143.0,187.9 146.0,185.6 149.0,183.1 152.0,180.4 155.0,177.5 158.0,174.4 161.0,171.1 164.0,167.6 167.0,163.9 170.0,160.0 173.0,155.9 176.0,151.6 179.0,147.1 182.0,142.4 185.0,137.5 188.0,132.4 191.0,127.1 194.0,121.6 197.0,115.9 200.0,110.0 203.0,103.9 206.0,97.6 209.0,91.1 212.0,84.4 215.0,77.5 218.0,70.4 221.0,63.1 224.0,55.6 227.0,47.9 230.0,40.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="160.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="160.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="230.0" y1="200.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="40.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="44.0" y="148.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(−1, 1)</text>
+<text x="236.0" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(2, 4)</text>
+<text x="50.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="230.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="102.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="50.0" y1="160.0" x2="110.0" y2="160.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="118.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="72.2" y1="184.1" x2="81.8" y2="191.2" stroke="currentColor" stroke-width="1.3"/><polygon points="81.8,191.2 74.0,189.5 77.8,184.2" fill="currentColor"/>
+<line x1="186.2" y1="135.5" x2="195.8" y2="118.2" stroke="currentColor" stroke-width="1.3"/><polygon points="195.8,118.2 195.1,126.2 189.4,123.0" fill="currentColor"/>
+<text x="175.0" y="121.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -11677,7 +11728,7 @@ $$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
 
 is __________ (up to 2 decimal places).
 
-*(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+![The quarter circle of radius 3 in the first quadrant, from (3, 0) to (0, 3).](fig:q-gate2018-42)
 ', '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
 
 **Steps:**
@@ -11693,7 +11744,7 @@ $$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
 
 is __________ (up to 2 decimal places).
 
-*(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+![The quarter circle of radius 3 in the first quadrant, from (3, 0) to (0, 3).](fig:q-gate2018-42)
 ', solution_md = '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
 
 **Steps:**
@@ -11711,6 +11762,18 @@ is __________ (up to 2 decimal places).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2018-42', '<svg xmlns="http://www.w3.org/2000/svg" width="290" viewBox="0 0 290 215">
+<line x1="40.0" y1="190.0" x2="260.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,190.0 254.5,192.4 254.5,187.6" fill="currentColor"/>
+<line x1="60.0" y1="205.0" x2="60.0" y2="20.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,20.0 62.4,25.5 57.6,25.5" fill="currentColor"/>
+<text x="265.0" y="194.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="70.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<path d="M 195 190 A 135 135 0 0 0 60 55" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(3, 0)</text>
+<text x="54.0" y="55.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(0, 3)</text>
+<line x1="144.0" y1="84.0" x2="135.8" y2="78.3" stroke="currentColor" stroke-width="1.3"/><polygon points="135.8,78.3 143.6,79.8 139.9,85.1" fill="currentColor"/>
+<text x="153.4" y="71.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -12171,13 +12234,11 @@ Official key: C.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A point $z$ has been plotted in the complex plane, as shown in figure below. (Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)...', 'A point $z$ has been plotted in the complex plane, as shown in figure below.
+    VALUES (subj, tid, 'THEORY', 'A point $z$ has been plotted in the complex plane, as shown in figure below. The plot of the complex number $y = \dfrac{1}{z}$ is', 'A point $z$ has been plotted in the complex plane, as shown in figure below.
 
-*(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-
-*(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
 ', '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
 
 **Steps:**
@@ -12187,13 +12248,11 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
 **Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-14', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A point $z$ has been plotted in the complex plane, as shown in figure below. (Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)...'), stem_md = 'A point $z$ has been plotted in the complex plane, as shown in figure below.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A point $z$ has been plotted in the complex plane, as shown in figure below. The plot of the complex number $y = \dfrac{1}{z}$ is'), stem_md = 'A point $z$ has been plotted in the complex plane, as shown in figure below.
 
-*(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-
-*(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
 ', solution_md = '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
 
 **Steps:**
@@ -12206,11 +12265,63 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$y$ inside the unit circle, in the fourth quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$y$ outside the unit circle, in the third quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$y$ inside the unit circle, in the second quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$y$ outside the unit circle, in the fourth quadrant', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '![Option A: Y inside the unit circle, in the fourth quadrant](fig:q-gate2011-14-a)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '![Option B: Y outside the unit circle, in the third quadrant](fig:q-gate2011-14-b)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '![Option C: Y inside the unit circle, in the second quadrant](fig:q-gate2011-14-c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '![Option D: Y outside the unit circle, in the fourth quadrant](fig:q-gate2011-14-d)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-14', '<svg xmlns="http://www.w3.org/2000/svg" width="260" viewBox="0 0 260 220">
+<line x1="20.0" y1="110.0" x2="205.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="205.0,110.0 198.6,112.9 198.6,107.1" fill="currentColor"/>
+<line x1="110.0" y1="205.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/>
+<text x="210.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="118.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="142.2" cy="83.0" r="3.5" fill="currentColor"/>
+<text x="150.2" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<line x1="159.5" y1="159.5" x2="189.5" y2="189.5" stroke="currentColor" stroke-width="1.1"/>
+<text x="191.5" y="199.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Unit circle</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-14-a', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 220">
+<line x1="20.0" y1="110.0" x2="205.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="205.0,110.0 198.6,112.9 198.6,107.1" fill="currentColor"/>
+<line x1="110.0" y1="205.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/>
+<text x="210.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="118.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="142.2" cy="137.0" r="3.5" fill="currentColor"/>
+<text x="150.2" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-14-b', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 220">
+<line x1="20.0" y1="110.0" x2="205.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="205.0,110.0 198.6,112.9 198.6,107.1" fill="currentColor"/>
+<line x1="110.0" y1="205.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/>
+<text x="210.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="118.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="34.9" cy="173.0" r="3.5" fill="currentColor"/>
+<text x="42.9" y="163.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-14-c', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 220">
+<line x1="20.0" y1="110.0" x2="205.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="205.0,110.0 198.6,112.9 198.6,107.1" fill="currentColor"/>
+<line x1="110.0" y1="205.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/>
+<text x="210.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="118.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="77.8" cy="83.0" r="3.5" fill="currentColor"/>
+<text x="85.8" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-14-d', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 220">
+<line x1="20.0" y1="110.0" x2="205.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="205.0,110.0 198.6,112.9 198.6,107.1" fill="currentColor"/>
+<line x1="110.0" y1="205.0" x2="110.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,15.0 112.9,21.4 107.1,21.4" fill="currentColor"/>
+<text x="210.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="118.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="185.1" cy="173.0" r="3.5" fill="currentColor"/>
+<text x="193.1" y="163.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -12449,9 +12560,9 @@ Official key: B.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. (Figure: the straight...', 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. The value of $I$ is', 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
 
-*(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+![The straight line C from (0, 0) to the point (1, i), that is from z = 0 to z = 1 + i.](fig:q-gate2017-1-28)
 
 The value of $I$ is
 ', '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
@@ -12464,9 +12575,9 @@ The value of $I$ is
 **Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-28', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. (Figure: the straight...'), stem_md = 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. The value of $I$ is'), stem_md = 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
 
-*(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+![The straight line C from (0, 0) to the point (1, i), that is from z = 0 to z = 1 + i.](fig:q-gate2017-1-28)
 
 The value of $I$ is
 ', solution_md = '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
@@ -12487,6 +12598,19 @@ The value of $I$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac34 i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac45 i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-28', '<svg xmlns="http://www.w3.org/2000/svg" width="270" viewBox="0 0 270 215">
+<line x1="30.0" y1="180.0" x2="240.0" y2="180.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,180.0 233.6,182.9 233.6,177.1" fill="currentColor"/><line x1="50.0" y1="200.0" x2="50.0" y2="20.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 52.9,26.4 47.1,26.4" fill="currentColor"/><text x="246.0" y="182.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="58.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="50.0" y1="180.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="190.0" y1="180.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="190.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="42.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="44.0" y="194.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(0, 0)</text>
+<text x="196.0" y="28.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(1, i)</text>
+<line x1="113.0" y1="117.0" x2="134.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="134.0,96.0 131.1,103.5 126.5,98.9" fill="currentColor"/>
+<text x="101.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-cauchy-theorem');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';

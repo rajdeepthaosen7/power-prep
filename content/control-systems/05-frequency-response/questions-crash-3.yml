@@ -580,8 +580,9 @@
   difficulty: 1
   status: UNVERIFIED
   stem: |
-    The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency,
-    reaches 0 dB at $\omega_0$, and stays flat at 0 dB for all $\omega > \omega_0$.
+    The asymptotic Bode magnitude plot of a system is shown.
+
+    ![The magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at omega_0, and stays flat at 0 dB for all omega > omega_0.](fig:q-gate2026-29)
 
     Which one of the following options best represents the transfer function of the system?
   options:

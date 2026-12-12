@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 110">
+<text x="22.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="28.0" y1="50.0" x2="50.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="30.0" x2="154.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="90.0" x2="80.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="80.0,80.0 80.0,100.0 104.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="108.0" cy="90.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="112.0" y1="90.0" x2="140.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="90.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="50.0" x2="154.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 23.0 Q 161.2 40 150 57.0 Q 174.8 57.0 190 40 Q 174.8 23.0 150 23.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 144 23.0 Q 155.2 40 144 57.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="190.0" y1="40.0" x2="215.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="222.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+</svg>

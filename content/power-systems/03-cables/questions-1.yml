@@ -154,7 +154,7 @@
   stem: |
     A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
 
-    *(Figure, in words: the 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.)*
+    ![The 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.](fig:q-gate2005-67)
   options:
     - {label: A, md: "8 V", correct: true}
     - {label: B, md: "16 V"}

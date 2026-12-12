@@ -299,7 +299,7 @@
   stem: |
     The system shown in the figure is
 
-    In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+    ![Input u_1 enters summer 1 with a + sign. The output of summer 1 passes through the block (s - 1)/(s + 2) and enters summer 2 with a + sign, where a second input u_2 is also added (+). The output of summer 2 passes through the block (1)/(s - 1) and is fed back to summer 1 with a − sign.](fig:q-gate2007-8)
   options:
   - label: A
     md: stable

@@ -109,16 +109,14 @@
   stem: |
     A point $z$ has been plotted in the complex plane, as shown in figure below.
 
-    *(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+    ![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
     The plot of the complex number $y = \dfrac{1}{z}$ is
-
-    *(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
   options:
-    - {label: A, md: '$y$ inside the unit circle, in the fourth quadrant'}
-    - {label: B, md: '$y$ outside the unit circle, in the third quadrant'}
-    - {label: C, md: '$y$ inside the unit circle, in the second quadrant'}
-    - {label: D, md: '$y$ outside the unit circle, in the fourth quadrant', correct: true}
+    - {label: A, md: "![Option A: Y inside the unit circle, in the fourth quadrant](fig:q-gate2011-14-a)"}
+    - {label: B, md: "![Option B: Y outside the unit circle, in the third quadrant](fig:q-gate2011-14-b)"}
+    - {label: C, md: "![Option C: Y inside the unit circle, in the second quadrant](fig:q-gate2011-14-c)"}
+    - {label: D, md: "![Option D: Y outside the unit circle, in the fourth quadrant](fig:q-gate2011-14-d)", correct: true}
   solution: |
     **Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
 

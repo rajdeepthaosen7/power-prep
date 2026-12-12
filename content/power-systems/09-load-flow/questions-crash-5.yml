@@ -445,7 +445,7 @@
     A 3-bus power system is shown in the figure below, where the diagonal elements of Y-bus matrix are: $Y_{11} = -j12$ pu,
     $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reactances p, q and r shown in the figure are
 
-    (Figure in words: three lines, no shunt elements. Bus 1–Bus 2 has reactance jq, Bus 2–Bus 3 has jp, Bus 1–Bus 3 has jr.)
+    ![Three lines, no shunt elements. Bus 1–Bus 2 has reactance jq, Bus 2–Bus 3 has jp, Bus 1–Bus 3 has jr.](fig:q-gate2017-1-10)
   options:
   - label: A
     md: p = −0.2, q = −0.1, r = −0.5
@@ -479,9 +479,10 @@
   status: UNVERIFIED
   stem: |
     The figure shows the per-phase representation of a phase-shifting transformer connected between buses 1 and 2, where α is
-    a complex number with non-zero real and imaginary parts. (Figure in words: bus 1, a series impedance Z, then an ideal
-    transformer of ratio 1 : α, then bus 2.) For the given circuit, $Y_{bus}$ and $Z_{bus}$ are bus admittance matrix and bus
+    a complex number with non-zero real and imaginary parts. For the given circuit, $Y_{bus}$ and $Z_{bus}$ are bus admittance matrix and bus
     impedance matrix, respectively, each of size 2 × 2. Which one of the following statements is true?
+
+    ![Bus 1, a series impedance Z, then an ideal transformer of ratio 1 : α, then bus 2.](fig:q-gate2017-2-15)
   options:
   - label: A
     md: Both $Y_{bus}$ and $Z_{bus}$ are symmetric

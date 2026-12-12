@@ -369,10 +369,11 @@
   difficulty: 2
   status: UNVERIFIED
   stem: |
-    A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the
-    generator feeds the infinite bus; $\bar{I}_s$ is the stator current phasor). If the field excitation is increased, which
+    A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which
     one of the following options correctly describes its effect on the stator current, power factor, and load angle of the
     machine?
+
+    ![Single-line diagram: the generator feeds the infinite bus; I-bar_s is the stator current phasor](fig:q-gate2026-22)
   options:
   - label: A
     md: Stator current increases, power factor becomes lagging, load angle remains the same

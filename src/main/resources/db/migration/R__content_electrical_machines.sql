@@ -20318,10 +20318,11 @@ gradually. Then the armature current
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the generator feeds the infinite bus;...', 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the
-generator feeds the infinite bus; $\bar{I}_s$ is the stator current phasor). If the field excitation is increased, which
+    VALUES (subj, tid, 'THEORY', 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which one of the...', 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which
 one of the following options correctly describes its effect on the stator current, power factor, and load angle of the
 machine?
+
+![Single-line diagram: the generator feeds the infinite bus; I-bar_s is the stator current phasor](fig:q-gate2026-22)
 ', '**Idea:** The turbine power is unchanged, so $P = \dfrac{EV}{X_s}\sin\delta$ stays 50 MW. Raising the field only adds reactive power.
 
 **Steps:**
@@ -20335,10 +20336,11 @@ machine?
 **Also remember:** the V-curve: armature current is least at unity power factor; the V gets higher for higher load.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-22', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the generator feeds the infinite bus;...'), stem_md = 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus (single-line diagram: the
-generator feeds the infinite bus; $\bar{I}_s$ is the stator current phasor). If the field excitation is increased, which
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which one of the...'), stem_md = 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which
 one of the following options correctly describes its effect on the stator current, power factor, and load angle of the
 machine?
+
+![Single-line diagram: the generator feeds the infinite bus; I-bar_s is the stator current phasor](fig:q-gate2026-22)
 ', solution_md = '**Idea:** The turbine power is unchanged, so $P = \dfrac{EV}{X_s}\sin\delta$ stays 50 MW. Raising the field only adds reactive power.
 
 **Steps:**
@@ -20360,6 +20362,20 @@ machine?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Stator current increases, power factor becomes lagging, load angle decreases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Stator current increases, power factor becomes leading, load angle increases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-22', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 160">
+<circle cx="60" cy="80" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 47.9 80 q 6.16 -12.100000000000001 12.100000000000001 0 t 12.100000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="82.0" y1="80.0" x2="300.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="108.0" y1="88.0" x2="116.0" y2="72.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="114.0" y1="88.0" x2="122.0" y2="72.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="120.0" y1="88.0" x2="128.0" y2="72.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="300.0" y1="35.0" x2="300.0" y2="125.0" stroke="currentColor" stroke-width="4"/>
+<text x="300.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Infinite bus</text>
+<line x1="150.0" y1="58.0" x2="240.0" y2="58.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,58.0 233.6,60.9 233.6,55.1" fill="currentColor"/>
+<text x="195.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = 50 MW</text>
+<line x1="150.0" y1="100.0" x2="210.0" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="210.0,100.0 203.6,102.9 203.6,97.1" fill="currentColor"/>
+<text x="225.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Ī<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';

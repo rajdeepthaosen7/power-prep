@@ -161,13 +161,11 @@
     A Boolean function is given as
     $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
     The simplified form of this function is represented by
-
-    *(The options are gate drawings; in words:)*
   options:
-    - {label: A, md: "an OR gate whose inputs are u and w, each through a NOT gate", correct: true}
-    - {label: B, md: "an OR gate whose inputs are u and w"}
-    - {label: C, md: "an OR gate whose inputs are v and x, each through a NOT gate"}
-    - {label: D, md: "an OR gate whose inputs are v and x"}
+    - {label: A, md: "![Option A: An OR gate whose inputs are u and w, each through a NOT gate](fig:q-gate2025-37-a)", correct: true}
+    - {label: B, md: "![Option B: An OR gate whose inputs are u and w](fig:q-gate2025-37-b)"}
+    - {label: C, md: "![Option C: An OR gate whose inputs are v and x, each through a NOT gate](fig:q-gate2025-37-c)"}
+    - {label: D, md: "![Option D: An OR gate whose inputs are v and x](fig:q-gate2025-37-d)"}
   solution: |
     **Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
 
@@ -378,7 +376,7 @@
   stem: |
     For a 3-input logic circuit shown below, the output Z can be expressed as
 
-    *(Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.)*
+    ![A NAND gate gets P and Q-bar (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.](fig:q-gate2017-2-10)
   options:
     - {label: A, md: '$Q + \bar R$'}
     - {label: B, md: '$P\bar Q + R$'}

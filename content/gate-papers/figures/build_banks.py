@@ -1,0 +1,895 @@
+"""Figures for the GATE questions in the chapter question banks (SVG), drawn from the original papers.
+Run: python3 build_banks.py [key ...]  (writes each SVG into its chapter's figures/ folder).
+Sources: the official GATE EE papers (2009 to 2026) and the GATE solved-paper copies (2003 to 2005).
+Lines and text use currentColor, so each figure works in light and dark mode."""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+from svgkit import svg  # noqa: E402
+from handkit import (ln, poly, path, dot, odot, coil, label, zig, bumps, gnd, arrowto, box, diode, battery_v,  # noqa: E402,F401
+                     battery_h, csrc, vsrc, nmos, opamp, switch, scr, cap_h, cap_v, npn, and_right, or_right)
+
+CONTENT = os.path.normpath(os.path.join(HERE, "..", ".."))
+CH = {}      # figure key -> chapter folder (relative to content/)
+FIGS = {}    # figure key -> function
+
+
+def fig(key, chapter):
+    def deco(fn):
+        CH[key], FIGS[key] = chapter, fn
+        return fn
+    return deco
+
+
+def save(key, d):
+    out = os.path.join(CONTENT, CH[key], "figures")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, key + ".svg"), "w") as f:
+        f.write(d)
+
+
+def circ(x, y, r):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+
+
+def dcsrc(x, y, r=14, plus_top=True):
+    """DC voltage source: a circle with + and - inside."""
+    a, b = ("+", "−") if plus_top else ("−", "+")
+    return circ(x, y, r) + label(x, y - r * 0.42, a, size=12) + label(x, y + r * 0.5, b, size=12)
+
+
+def diamond(x, y, r=16, kind="v", up=True):
+    """Dependent source: a diamond with + and - (kind v) or an arrow (kind i) inside."""
+    g = [poly([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], close=True, w=1.6)]
+    if kind == "v":
+        g += [label(x, y - r * 0.4, "+" if up else "−", size=11), label(x, y + r * 0.55, "−" if up else "+", size=11)]
+    else:
+        g += [arrowto(x, y + r * 0.55, x, y - r * 0.6, size=5) if up else arrowto(x, y - r * 0.55, x, y + r * 0.6, size=5)]
+    return "\n".join(g)
+
+
+def diamond_h(x, y, r=16, right=True):
+    """Dependent current source on a horizontal wire, arrow pointing right (or left)."""
+    g = [poly([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], close=True, w=1.6)]
+    g += [arrowto(x - r * 0.55, y, x + r * 0.6, y, size=5) if right else arrowto(x + r * 0.55, y, x - r * 0.6, y, size=5)]
+    return "\n".join(g)
+
+
+def nand(x, cy, h=34):
+    return and_right(x, cy, h=h, bubble=True)
+
+
+# ---------------------------------------------------------------- GATE 2018
+@fig("q-gate2018-4", "power-electronics/01-power-devices")
+def g2018_4():
+    """Thyristor, triac, GTO and MOSFET, each with the dc current I drawn entering at the bottom terminal."""
+    g = []
+    def cur(x, y):
+        return arrowto(x, y + 26, x, y + 4, size=6) + label(x - 9, y + 18, "I", italic=True, anchor="end", size=12)
+    # thyristor
+    x = 60
+    g += [ln(x, 20, x, 35), scr(x, 35, x, 75, gate_side=1), ln(x - 13, 67, x - 26, 67), ln(x, 75, x, 95), label(x + 8, 22, "A", anchor="start"),
+          label(x + 10, 80, "K", anchor="start"), label(x - 30, 67, "G", anchor="end"), cur(x, 95), label(x, 150, "Thyristor", size=12)]
+    # triac
+    x = 175
+    s = 9
+    g += [ln(x, 20, x, 38), ln(x - 16, 38, x + 16, 38, w=1.8), ln(x - 16, 62, x + 16, 62, w=1.8),
+          poly([(x - 16, 38), (x - 2, 38), (x - 9, 62)], close=True, w=1.5), poly([(x + 2, 62), (x + 16, 62), (x + 9, 38)], close=True, w=1.5),
+          ln(x, 62, x, 95), ln(x - 9, 62, x - 22, 74), ln(x - 22, 74, x - 30, 74), label(x - 34, 78, "G", anchor="end"),
+          label(x + 8, 22, "MT_1", anchor="start"), label(x + 10, 82, "MT_2", anchor="start"), cur(x, 95), label(x, 150, "Triac", size=12)]
+    # GTO
+    x = 290
+    g += [ln(x, 20, x, 35), scr(x, 35, x, 75, gate_side=1), ln(x, 75, x, 95), label(x + 8, 22, "A", anchor="start"),
+          ln(x - 13, 67, x - 26, 67), label(x + 10, 80, "K", anchor="start"), label(x - 30, 67, "G", anchor="end"),
+          ln(x - 22, 62, x - 16, 72, w=1.4), ln(x - 22, 72, x - 16, 62, w=1.4), cur(x, 95), label(x, 150, "GTO", size=12)]
+    # MOSFET
+    a, p = nmos(410, 55)
+    xs = p["s"][0]
+    g += [a, ln(xs, 29, xs, 20), label(xs + 8, 22, "D", anchor="start"), ln(xs, 81, xs, 95), label(xs + 8, 88, "S", anchor="start"),
+          label(p["g"][0] - 6, 55, "G", anchor="end"), cur(xs, 95), label(415, 150, "MOSFET", size=12)]
+    save("q-gate2018-4", svg(470, 165, *g))
+
+
+@fig("q-gate2018-14", "analog-digital/01-digital-basics")
+def g2018_14():
+    """NAND(A, B) and NAND(C, D) feed a third NAND gate whose output is Y."""
+    g = [nand(60, 40), nand(60, 120), nand(170, 80)]
+    for yy, s in [(30, "A"), (50, "B"), (110, "C"), (130, "D")]:
+        g += [ln(30, yy, 60, yy), label(24, yy, s, anchor="end")]
+    g += [ln(104, 40, 135, 40), ln(135, 40, 135, 70), ln(135, 70, 170, 70), ln(104, 120, 135, 120), ln(135, 120, 135, 90),
+          ln(135, 90, 170, 90), ln(214, 80, 245, 80), label(252, 80, "Y", anchor="start")]
+    save("q-gate2018-14", svg(275, 160, *g))
+
+
+@fig("q-gate2018-19", "electric-circuits/10-two-port")
+def g2018_19():
+    """Port 1 + through 1 ohm (current I1) to node X; 1 ohm from X to the bottom wire; 1 ohm from X to port 2 +;
+    a current source 2 I1 across that last 1 ohm, pushing current from X towards port 2."""
+    yt, yb, xx = 110, 200, 170
+    g = [dot(50, yt), dot(50, yb), label(40, yt, "+", anchor="end"), label(40, yb, "−", anchor="end"), label(38, 155, "V_1", anchor="end"),
+         ln(50, yt, 80, yt), zig(80, yt, 140, yt), ln(140, yt, xx, yt), label(110, yt - 18, "1 Ω"), arrowto(100, yt + 16, 124, yt + 16),
+         label(112, yt + 32, "I_1", italic=True), dot(xx, yt), zig(xx, yt, xx, yb), label(xx + 12, 155, "1 Ω", anchor="start"),
+         ln(xx, yt, 200, yt), zig(200, yt, 260, yt), label(230, yt - 18, "1 Ω"), ln(260, yt, 290, yt), dot(290, yt),
+         label(300, yt, "+", anchor="start"), label(302, 155, "V_2", anchor="start"), dot(290, yb), label(300, yb, "−", anchor="start"),
+         ln(50, yb, 290, yb), dot(xx, yb),
+         ln(185, yt, 185, 60), ln(185, 60, 212, 60), diamond_h(230, 60), ln(248, 60, 275, 60), ln(275, 60, 275, yt), dot(185, yt), dot(275, yt),
+         label(230, 30, "2I_1", italic=True)]
+    save("q-gate2018-19", svg(340, 220, *g))
+
+
+@fig("q-gate2018-42", "engineering-maths/04-vector-calculus")
+def g2018_42():
+    """The arc C of the circle x^2 + y^2 = 9 from (3, 0) to (0, 3), traced anticlockwise."""
+    ox, oy, r = 60, 190, 135
+    g = [arrowto(40, oy, 260, oy), arrowto(ox, oy + 15, ox, 20), label(265, oy + 4, "x", italic=True, anchor="start"),
+         label(ox + 10, 24, "y", italic=True, anchor="start"),
+         path(f"M {ox + r} {oy} A {r} {r} 0 0 0 {ox} {oy - r}", w=2), label(ox + r, oy + 18, "(3, 0)", size=12),
+         label(ox - 6, oy - r, "(0, 3)", anchor="end", size=12)]
+    a = math.radians(55)
+    px, py = ox + r * math.cos(a), oy - r * math.sin(a)
+    tx, ty = -math.sin(a), -math.cos(a)
+    g += [arrowto(px - tx * 8, py - ty * 8, px + tx * 2, py + ty * 2, size=8), label(px + 16, py - 8, "C", italic=True, anchor="start")]
+    save("q-gate2018-42", svg(290, 215, *g))
+
+
+def inv(x, y, w=24, h=20):
+    """NOT gate pointing right with its input at (x, y); output at x + w + 8."""
+    return poly([(x, y - h / 2), (x, y + h / 2), (x + w, y)], close=True, w=1.6) + odot(x + w + 4, y, 4)
+
+
+def xor_box(cx, cy, w=56, h=44):
+    return box(cx, cy, w, h, w_=1.6) + label(cx, cy, "XOR", size=12)
+
+
+def term(x, y, s, side="left"):
+    return odot(x, y) + label(x - 8 if side == "left" else x + 8, y, s, anchor="end" if side == "left" else "start")
+
+
+# ---------------------------------------------------------------- electric circuits
+@fig("q-gate2008-1", "electric-circuits/03-node-mesh")
+def g2008_1():
+    """Inductor across the top; two resistors along a middle line with node M between them; a voltage source on the
+    left side, a capacitor from M down to the bottom wire and a current source on the right side."""
+    l, r, t, m, b, mx = 50, 290, 40, 110, 200, 170
+    g = [ln(l, t, 120, t), bumps(120, t, 220, n=4), ln(220, t, r, t), label(170, t - 18, "L", italic=True),
+         ln(l, t, l, 140), dcsrc(l, 155), ln(l, 169, l, b), ln(l, m, 75, m), zig(75, m, 145, m), ln(145, m, mx, m), dot(l, m),
+         label(110, m - 17, "R", italic=True), dot(mx, m), label(mx, m - 14, "M", size=12), ln(mx, m, 195, m), zig(195, m, 265, m),
+         ln(265, m, r, m), label(230, m - 17, "R", italic=True), dot(r, m), cap_v(mx, m, b), label(mx + 16, 155, "C", italic=True, anchor="start"),
+         ln(r, t, r, 140), csrc(r, 155), ln(r, 169, r, b), ln(l, b, r, b), dot(mx, b), dot(l, t), dot(r, t)]
+    save("q-gate2008-1", svg(330, 220, *g))
+
+
+@fig("q-gate2019-19", "electric-circuits/03-node-mesh")
+def g2019_19():
+    """20 V source feeds node X through 2 ohm (current I towards X); 2 A source up into X; 3 ohm from X to a 5I source."""
+    t, b = 50, 200
+    g = [ln(50, t, 50, 110), battery_v(50, 110, 140), ln(50, 140, 50, b), label(36, 125, "20 V", anchor="end"),
+         ln(50, t, 80, t), zig(80, t, 150, t), label(115, t - 18, "2 Ω"), ln(150, t, 190, t), arrowto(60, t + 14, 84, t + 14, size=6),
+         label(72, t + 28, "I", italic=True), dot(190, t), ln(190, t, 190, 110), csrc(190, 125, up=True), ln(190, 139, 190, b),
+         label(208, 125, "2 A", anchor="start"), ln(190, t, 230, t), zig(230, t, 300, t), label(265, t - 18, "3 Ω"), ln(300, t, 340, t),
+         ln(340, t, 340, 109), diamond(340, 125), ln(340, 141, 340, b), label(362, 125, "5I", italic=True, anchor="start"),
+         ln(50, b, 340, b), dot(190, b)]
+    save("q-gate2019-19", svg(400, 220, *g))
+
+
+@fig("q-gate2021-16", "electric-circuits/03-node-mesh")
+def g2021_16():
+    """6 V source - 1 ohm - node Vx; 4 ohm Vx to ground; 2 ohm Vx to Vy; 2 A source up into Vy; 3 ohm Vy to the source beta Vx."""
+    t, b = 60, 210
+    g = [ln(40, t, 40, 120), battery_v(40, 120, 150), ln(40, 150, 40, b), label(26, 135, "6 V", anchor="end"),
+         ln(40, t, 65, t), zig(65, t, 125, t), label(95, t - 18, "1 Ω"), ln(125, t, 150, t), dot(150, t), label(150, t - 16, "V_x", italic=True),
+         zig(150, t, 150, b), label(162, 135, "4 Ω", anchor="start"), ln(150, t, 180, t), zig(180, t, 240, t), label(210, t - 18, "2 Ω"),
+         ln(240, t, 270, t), dot(270, t), label(270, t - 16, "V_y", italic=True), ln(270, t, 270, 120), csrc(270, 135, up=True),
+         ln(270, 149, 270, b), label(288, 135, "2 A", anchor="start"), ln(270, t, 300, t), zig(300, t, 360, t), label(330, t - 18, "3 Ω"),
+         ln(360, t, 390, t), ln(390, t, 390, 119), diamond(390, 135), ln(390, 151, 390, b), label(412, 135, "βV_x", italic=True, anchor="start"),
+         ln(40, b, 390, b), dot(150, b), dot(270, b), gnd(215, b)]
+    save("q-gate2021-16", svg(460, 240, *g))
+
+
+@fig("q-gate2017-2-21", "electric-circuits/10-two-port")
+def g2017_2_21():
+    """Bridged T: 1 - 4 ohm - N - 2 ohm - 2, 2 ohm from N to the common wire, and 2 ohm from 1 straight across to 2."""
+    t, m, b = 40, 110, 210
+    g = [ln(80, m, 80, t), ln(80, t, 145, t), zig(145, t, 215, t), ln(215, t, 280, t), ln(280, t, 280, m), label(180, t - 18, "2 Ω"),
+         term(50, m, "1"), ln(53, m, 80, m), dot(80, m), ln(80, m, 100, m), zig(100, m, 160, m), ln(160, m, 180, m), label(130, m + 20, "4 Ω"),
+         dot(180, m), ln(180, m, 200, m), zig(200, m, 260, m), ln(260, m, 280, m), label(230, m + 20, "2 Ω"), dot(280, m),
+         ln(280, m, 307, m), term(310, m, "2", side="right"), zig(180, m, 180, b), label(194, 160, "2 Ω", anchor="start"),
+         term(50, b, "1′"), ln(53, b, 307, b), dot(180, b), term(310, b, "2′", side="right")]
+    save("q-gate2017-2-21", svg(345, 230, *g))
+
+
+@fig("q-gate2020-25", "analog-digital/06-transistors-amplifiers")
+def g2020_25():
+    """MOS stack: gate metal, silicon dioxide, silicon and the body contact, all inside a dashed box."""
+    x, w = 70, 200
+    g = [box(x + w / 2, 40, w, 20), label(x + w / 2, 40, "GATE", size=12), box(x + w / 2, 70, w, 40), label(x + w / 2, 70, "Silicon Dioxide", size=12),
+         box(x + w / 2, 140, w, 100), label(x + w / 2, 140, "Si", size=14), box(x + w / 2, 205, w, 30), label(x + w / 2, 205, "BODY", size=12),
+         box(x + w / 2, 122, w + 40, 222, w_=1.4, dash=True)]
+    save("q-gate2020-25", svg(340, 245, *g))
+
+
+# ---------------------------------------------------------------- digital
+def _or_option(key, a, b, nots):
+    g = []
+    for yy, s in [(40, a), (80, b)]:
+        g += [label(22, yy, s, italic=True, anchor="end")]
+        if nots:
+            g += [ln(28, yy, 50, yy), inv(50, yy), ln(82, yy, 104, yy)]
+        else:
+            g += [ln(28, yy, 104, yy)]
+        g += [ln(104, yy, 104, 60 + (yy - 60) * 0.25), ln(104, 60 + (yy - 60) * 0.25, 124, 60 + (yy - 60) * 0.25)]
+    g += [or_right(120, 60), ln(160, 60, 185, 60), label(192, 60, "f", italic=True, anchor="start")]
+    save(key, svg(210, 100, *g))
+
+
+for _k, _a, _b, _n in [("a", "u", "w", True), ("b", "u", "w", False), ("c", "v", "x", True), ("d", "v", "x", False)]:
+    fig("q-gate2025-37-" + _k, "analog-digital/01-digital-basics")(lambda k=_k, a=_a, b=_b, n=_n: _or_option("q-gate2025-37-" + k, a, b, n))
+
+
+@fig("q-gate2017-2-10", "analog-digital/01-digital-basics")
+def g2017_2_10():
+    """NAND(P, NOT Q) and NAND(Q, R) feed a 3-input NAND together with Q itself; its output is Z."""
+    g = [label(22, 40, "P", italic=True, anchor="end"), ln(28, 40, 150, 40), label(22, 100, "Q", italic=True, anchor="end"),
+         ln(28, 100, 60, 100), dot(60, 100), ln(60, 100, 60, 60), ln(60, 60, 80, 60), inv(80, 60), ln(112, 60, 150, 60),
+         nand(150, 50, h=40), ln(60, 100, 230, 100), ln(60, 100, 60, 140), dot(60, 140), ln(60, 140, 150, 140),
+         label(22, 160, "R", italic=True, anchor="end"), ln(28, 160, 150, 160), nand(150, 150, h=40),
+         ln(194, 50, 210, 50), ln(210, 50, 210, 88), ln(210, 88, 230, 88), ln(194, 150, 210, 150), ln(210, 150, 210, 112), ln(210, 112, 230, 112),
+         nand(230, 100, h=44), ln(274, 100, 300, 100), label(307, 100, "Z", italic=True, anchor="start")]
+    save("q-gate2017-2-10", svg(325, 180, *g))
+
+
+@fig("q-gate2014-s3-q21", "analog-digital/01-digital-basics")
+def g2014_s3_q21():
+    """Two states. Q = 0 stays on 11/0 and goes to Q = 1 on 0X/1 or 10/1; Q = 1 stays on 0X/1 or 10/1 and goes back on 11/0."""
+    r = 32
+    g = [circ(90, 110, r), label(90, 110, "Q = 0", size=12), circ(290, 110, r), label(290, 110, "Q = 1", size=12),
+         path("M 74 82 C 50 20, 130 20, 106 82"), arrowto(112, 70, 106, 82, size=7), label(90, 22, "11/0", size=12),
+         path("M 274 82 C 250 20, 330 20, 306 82"), arrowto(312, 70, 306, 82, size=7), label(290, 14, "0X/1, 10/1", size=12),
+         path("M 120 98 Q 190 70 260 98"), arrowto(250, 94, 260, 98, size=7), label(190, 66, "0X/1, 10/1", size=12),
+         path("M 260 122 Q 190 150 120 122"), arrowto(130, 126, 120, 122, size=7), label(190, 156, "11/0", size=12)]
+    save("q-gate2014-s3-q21", svg(380, 175, *g))
+
+
+@fig("q-gate2011-24", "analog-digital/01-digital-basics")
+def g2011_24():
+    """X goes straight into one XOR input and through a NOT gate into the other; the XOR output is Y."""
+    g = [label(22, 50, "X", italic=True, anchor="end"), ln(28, 50, 50, 50), dot(50, 50), ln(50, 50, 50, 30), ln(50, 30, 154, 30),
+         ln(50, 50, 50, 90), ln(50, 90, 80, 90), inv(80, 90), ln(112, 90, 140, 90), ln(140, 90, 140, 50), ln(140, 50, 154, 50),
+         or_right(150, 40, xor=True), ln(190, 40, 215, 40), label(222, 40, "Y", italic=True, anchor="start")]
+    save("q-gate2011-24", svg(240, 110, *g))
+
+
+@fig("q-gate2007-22", "analog-digital/01-digital-basics")
+def g2007_22():
+    """A XOR B and C XOR D feed a third XOR whose output is Y."""
+    g = [xor_box(90, 50), xor_box(90, 140), xor_box(210, 95)]
+    for yy, s in [(38, "A"), (62, "B"), (128, "C"), (152, "D")]:
+        g += [ln(30, yy, 62, yy), label(24, yy, s, italic=True, anchor="end")]
+    g += [ln(118, 50, 150, 50), ln(150, 50, 150, 83), ln(150, 83, 182, 83), ln(118, 140, 150, 140), ln(150, 140, 150, 107),
+          ln(150, 107, 182, 107), ln(238, 95, 268, 95), label(275, 95, "Y", italic=True, anchor="start")]
+    save("q-gate2007-22", svg(295, 180, *g))
+
+
+@fig("q-gate2019-36", "analog-digital/01-digital-basics")
+def g2019_36():
+    """AND(NOT X, Y) and AND(X, NOT Y) feed an OR gate whose output is Z."""
+    g = [label(22, 30, "X", italic=True, anchor="end"), ln(28, 30, 60, 30), dot(40, 30), inv(60, 30), ln(92, 30, 150, 30),
+         label(22, 70, "Y", italic=True, anchor="end"), ln(28, 70, 150, 70), dot(55, 70),
+         ln(40, 30, 40, 130), ln(40, 130, 150, 130), ln(55, 70, 55, 170), ln(55, 170, 90, 170), inv(90, 170), ln(122, 170, 150, 170),
+         and_right(150, 50, h=56), and_right(150, 150, h=56), ln(186, 50, 210, 50), ln(210, 50, 210, 90), ln(210, 90, 234, 90),
+         ln(186, 150, 210, 150), ln(210, 150, 210, 110), ln(210, 110, 234, 110), or_right(230, 100), ln(270, 100, 295, 100),
+         label(302, 100, "Z", italic=True, anchor="start")]
+    save("q-gate2019-36", svg(320, 195, *g))
+
+
+@fig("q-gate2026-45", "analog-digital/01-digital-basics")
+def g2026_45():
+    """NOR(x, y, z); NOT y; AND(NOT y, x) and AND(NOT y, z) into an OR; a last AND of the NOR and OR outputs gives OUT."""
+    g = []
+    for s, yy in [("x", 30), ("y", 60), ("z", 90)]:
+        g += [label(16, yy, s, italic=True, anchor="end"), ln(22, yy, 194, yy)]
+    g += [or_right(190, 60, h=76, bubble=True),
+          dot(40, 30), ln(40, 30, 40, 119), ln(40, 119, 200, 119),
+          dot(60, 60), ln(60, 60, 60, 163), ln(60, 163, 80, 163), inv(80, 163), ln(112, 163, 140, 163), dot(140, 163),
+          ln(140, 163, 140, 137), ln(140, 137, 200, 137), ln(140, 163, 140, 189), ln(140, 189, 200, 189),
+          dot(50, 90), ln(50, 90, 50, 207), ln(50, 207, 200, 207),
+          and_right(200, 128), and_right(200, 198),
+          ln(236, 128, 255, 128), ln(255, 128, 255, 154), ln(255, 154, 274, 154),
+          ln(236, 198, 255, 198), ln(255, 198, 255, 172), ln(255, 172, 274, 172), or_right(270, 163),
+          ln(238, 60, 330, 60), ln(330, 60, 330, 100), ln(330, 100, 360, 100),
+          ln(310, 163, 340, 163), ln(340, 163, 340, 118), ln(340, 118, 360, 118), and_right(360, 109),
+          ln(396, 109, 420, 109), label(426, 109, "OUT", anchor="start", size=12)]
+    save("q-gate2026-45", svg(470, 228, *g))
+
+
+def frac(cx, cy, num, den, size=13):
+    w = max(len(num), len(den)) * size * 0.55
+    return label(cx, cy - 10, num, size=size) + ln(cx - w / 2, cy, cx + w / 2, cy, w=1.2) + label(cx, cy + 11, den, size=size)
+
+
+def axes(ox, oy, x0, x1, y0, y1, xl="x", yl="y"):
+    """Arrowed axes through (ox, oy); x from x0 to x1, y from y0 (bottom) to y1 (top), in pixels."""
+    return (arrowto(x0, oy, x1, oy, size=7) + arrowto(ox, y0, ox, y1, size=7) + label(x1 + 6, oy + 2, xl, italic=True, anchor="start") +
+            label(ox + 8, y1 + 4, yl, italic=True, anchor="start"))
+
+
+def sumj(x, y, r=12):
+    return circ(x, y, r) + ln(x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7, w=1.2) + ln(x - r * 0.7, y + r * 0.7, x + r * 0.7, y - r * 0.7, w=1.2)
+
+
+# ---------------------------------------------------------------- machines, control, measurements
+@fig("q-gate2026-22", "electrical-machines/09-synchronous-machines-grid")
+def g2026_22():
+    """Single-line diagram: a synchronous generator feeds an infinite bus; P = 50 MW flows to the bus; the stator current is I_s."""
+    y = 80
+    g = [vsrc(60, y, r=22), ln(82, y, 300, y), ln(108, y + 8, 116, y - 8, w=1.3), ln(114, y + 8, 122, y - 8, w=1.3), ln(120, y + 8, 128, y - 8, w=1.3),
+         ln(300, 35, 300, 125, w=4), label(300, 145, "Infinite bus", size=12), arrowto(150, y - 22, 240, y - 22, size=7),
+         label(195, y - 38, "P = 50 MW", size=12), arrowto(150, y + 20, 210, y + 20, size=7), label(225, y + 22, "Ī_s", italic=True, anchor="start")]
+    save("q-gate2026-22", svg(360, 160, *g))
+
+
+@fig("q-gate2007-8", "control-systems/03-stability-routh")
+def g2007_8():
+    """u1 into summer 1 (+); block (s - 1)/(s + 2) down into summer 2 (+); u2 into summer 2 (+); summer 2 output goes back
+    through 1/(s - 1) to summer 1 (-)."""
+    y1, y2 = 50, 140
+    g = [label(4, y1, "u_1", italic=True, anchor="start"), arrowto(28, y1, 68, y1), sumj(80, y1), label(60, y1 - 12, "+", size=12),
+         arrowto(92, y1, 135, y1), box(180, y1, 90, 46), frac(180, y1, "s − 1", "s + 2"), ln(225, y1, 280, y1), arrowto(280, y1, 280, y2 - 12),
+         label(290, y2 - 22, "+", size=12, anchor="start"), sumj(280, y2), arrowto(350, y2, 292, y2), label(356, y2, "u_2", italic=True, anchor="start"),
+         label(300, y2 + 14, "+", size=12, anchor="start"), arrowto(268, y2, 225, y2), box(180, y2, 90, 46), frac(180, y2, "1", "s − 1"),
+         ln(135, y2, 80, y2), arrowto(80, y2, 80, y1 + 12), label(90, y1 + 24, "−", size=13, anchor="start")]
+    save("q-gate2007-8", svg(390, 175, *g))
+
+
+@fig("q-gate2026-29", "control-systems/05-frequency-response")
+def g2026_29():
+    """Asymptotic Bode magnitude: a -20 dB/decade line meets 0 dB at w0 and then stays flat at 0 dB."""
+    ox, oy, w0 = 60, 150, 210
+    g = [arrowto(ox, oy, 360, oy, size=7), arrowto(ox, 200, ox, 25, size=7), label(366, oy + 2, "ω", italic=True, anchor="start"),
+         label(ox, 15, "|G(jω)| (dB)", size=12), label(ox - 8, oy, "0 dB", anchor="end", size=12),
+         ln(ox + 10, oy - 110, w0, oy, w=2.4), ln(w0, oy, 345, oy, w=2.4), ln(w0, oy - 4, w0, oy + 4), label(w0, oy + 18, "ω_0", italic=True),
+         label(160, 62, "−20 dB/decade", anchor="start", size=12)]
+    save("q-gate2026-29", svg(390, 215, *g))
+
+
+@fig("q-gate2009-2", "measurements/01-measurement-basics")
+def g2009_2():
+    """Input -> G1 -> G2 -> 1/G3 -> Output."""
+    y = 40
+    g = [label(10, y, "Input", anchor="start", size=12), arrowto(52, y, 80, y), box(110, y, 60, 40), label(110, y, "G_1", italic=True),
+         arrowto(140, y, 170, y), box(200, y, 60, 40), label(200, y, "G_2", italic=True), arrowto(230, y, 260, y), box(290, y, 60, 40),
+         frac(290, y, "1", "G_3"), arrowto(320, y, 350, y), label(356, y, "Output", anchor="start", size=12)]
+    save("q-gate2009-2", svg(410, 80, *g))
+
+
+# ---------------------------------------------------------------- engineering maths
+@fig("q-gate2017-1-28", "engineering-maths/05-complex-variables")
+def g2017_1_28():
+    """The straight line C from (0, 0) to (1, i)."""
+    ox, oy, u = 50, 180, 140
+    g = [axes(ox, oy, 30, 240, 200, 20), ln(ox, oy, ox + u, oy - u, w=2), ln(ox + u, oy, ox + u, oy - u, dash=True),
+         ln(ox, oy - u, ox + u, oy - u, dash=True), label(ox + u, oy + 16, "1"), label(ox - 8, oy - u, "i", italic=True, anchor="end"),
+         label(ox - 6, oy + 14, "(0, 0)", anchor="end", size=12), label(ox + u + 6, oy - u - 12, "(1, i)", anchor="start", size=12),
+         arrowto(ox + u * 0.45, oy - u * 0.45, ox + u * 0.6, oy - u * 0.6, size=8), label(ox + u * 0.45 - 12, oy - u * 0.6, "C", italic=True)]
+    save("q-gate2017-1-28", svg(270, 215, *g))
+
+
+def _unit(key, r, ang, name, pointer=False):
+    ox, oy, R = 110, 110, 70
+    a = math.radians(ang)
+    px, py = ox + R * r * math.cos(a), oy - R * r * math.sin(a)
+    g = [arrowto(20, oy, 205, oy, size=7), arrowto(ox, 205, ox, 15, size=7), label(210, oy + 2, "Re", anchor="start", size=12),
+         label(ox + 8, 18, "Im", anchor="start", size=12), circ(ox, oy, R), dot(px, py, 3.5), label(px + 8, py - 10, name, italic=True, anchor="start")]
+    if pointer:
+        b = math.radians(-45)
+        cx, cy = ox + R * math.cos(b), oy - R * math.sin(b)
+        g += [ln(cx, cy, cx + 30, cy + 30, w=1.1), label(cx + 32, cy + 40, "Unit circle", anchor="start", size=12)]
+    save(key, svg(260 if pointer else 240, 220, *g))
+
+
+fig("q-gate2011-14", "engineering-maths/05-complex-variables")(lambda: _unit("q-gate2011-14", 0.6, 40, "z", pointer=True))
+for _k, _r, _a in [("a", 0.6, -40), ("b", 1.4, -140), ("c", 0.6, 140), ("d", 1.4, -40)]:
+    fig("q-gate2011-14-" + _k, "engineering-maths/05-complex-variables")(lambda k=_k, r=_r, a=_a: _unit("q-gate2011-14-" + k, r, a, "y"))
+
+
+@fig("q-gate2023-62", "engineering-maths/02-calculus")
+def g2023_62():
+    """The cardioid r = 1 + cos(theta): its point at the origin, reaching x = 2 on the right."""
+    ox, oy, u = 60, 130, 70
+    pts = []
+    for i in range(0, 361, 3):
+        t = math.radians(i)
+        r = 1 + math.cos(t)
+        pts.append((ox + u * r * math.cos(t), oy - u * r * math.sin(t)))
+    g = [axes(ox, oy, 20, 210, 245, 15), poly(pts, w=2), label(ox + 2 * u + 4, oy + 14, "2", anchor="start"), label(ox - 6, oy + 14, "O", anchor="end")]
+    save("q-gate2023-62", svg(240, 255, *g))
+
+
+@fig("q-gate2017-1-17", "engineering-maths/02-calculus")
+def g2017_1_17():
+    """Region R between x = 1 and x = 5, above the x-axis and below y = 2x (from (1, 2) to (5, 10))."""
+    ox, oy, sx, sy = 50, 230, 40, 20
+    X = lambda v: ox + v * sx
+    Y = lambda v: oy - v * sy
+    g = [axes(ox, oy, 30, 290, 245, 10), poly([(X(1), Y(0)), (X(1), Y(2)), (X(5), Y(10)), (X(5), Y(0))], w=2),
+         ln(ox, Y(2), X(1), Y(2), dash=True), ln(ox, Y(10), X(5), Y(10), dash=True), label(X(1), oy + 15, "1"), label(X(5), oy + 15, "5"),
+         label(ox - 8, Y(2), "2", anchor="end"), label(ox - 8, Y(10), "10", anchor="end"), label(X(3.4), Y(3), "R", italic=True, size=15)]
+    save("q-gate2017-1-17", svg(310, 255, *g))
+
+
+@fig("q-gate2020-44", "engineering-maths/04-vector-calculus")
+def g2020_44():
+    """The parabola y = x^2 from (-1, 1) through the origin to (2, 4), traced in that direction."""
+    ox, oy, sx, sy = 110, 200, 60, 40
+    X = lambda v: ox + v * sx
+    Y = lambda v: oy - v * sy
+    pts = [(X(-1 + i * 0.05), Y((-1 + i * 0.05) ** 2)) for i in range(61)]
+    g = [axes(ox, oy, 30, 270, 215, 15), poly(pts, w=2), dot(X(-1), Y(1)), dot(X(2), Y(4)),
+         ln(X(-1), oy, X(-1), Y(1), dash=True), ln(X(2), oy, X(2), Y(4), dash=True), ln(ox, Y(4), X(2), Y(4), dash=True),
+         label(X(-1) - 6, Y(1) - 12, "(−1, 1)", anchor="end", size=12), label(X(2) + 6, Y(4) - 4, "(2, 4)", anchor="start", size=12),
+         label(X(-1), oy + 15, "−1"), label(X(2), oy + 15, "2"), label(ox - 8, Y(4), "4", anchor="end"), ln(X(-1), Y(1), ox, Y(1), dash=True),
+         label(ox + 8, Y(1), "1", anchor="start")]
+    for v in (-0.55, 1.35):
+        d = 0.08
+        g += [arrowto(X(v - d), Y((v - d) ** 2), X(v + d), Y((v + d) ** 2), size=8)]
+    g += [label(X(1.35) - 16, Y(1.35 ** 2) - 6, "C", italic=True, anchor="end")]
+    save("q-gate2020-44", svg(300, 230, *g))
+
+
+@fig("q-gate2023-24", "engineering-maths/01-linear-algebra")
+def g2023_24():
+    """Vector u from the origin to (4, 3) and vector v from the origin to (5, 0)."""
+    ox, oy, s = 40, 170, 40
+    X = lambda v: ox + v * s
+    Y = lambda v: oy - v * s
+    g = [axes(ox, oy, 25, 270, 190, 20), arrowto(ox, oy, X(4), Y(3), w=2, size=9), arrowto(ox, oy + 0.5, X(5), oy + 0.5, w=2.4, size=9),
+         ln(X(4), oy, X(4), Y(3), dash=True), ln(ox, Y(3), X(4), Y(3), dash=True), label(X(2) - 8, Y(1.5) - 10, "u", italic=True, anchor="end"),
+         label(X(2.5), oy + 16, "v", italic=True), label(X(4) + 8, Y(3) - 8, "(4, 3)", anchor="start", size=12),
+         label(X(5) + 4, oy - 14, "(5, 0)", anchor="start", size=12)]
+    save("q-gate2023-24", svg(300, 205, *g))
+
+
+
+def hatch(x1, y1, x2, y2, dx, dy, step=8):
+    """Short slanted hatch strokes along the line (x1, y1)-(x2, y2), each going (dx, dy) from it."""
+    L = math.hypot(x2 - x1, y2 - y1)
+    n = int(L // step)
+    return "\n".join(ln(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n, x1 + (x2 - x1) * i / n + dx, y1 + (y2 - y1) * i / n + dy, w=1.1)
+                     for i in range(n + 1))
+
+
+def zbox(cx, cy, w=36, h=14, vertical=False):
+    return box(cx, cy, h if vertical else w, w if vertical else h, w_=1.5)
+
+
+def xfmr(x1, x2, y0, y1, turns=4):
+    """Two facing coils (primary at x1 bulging right, secondary at x2 bulging left) with a two-line core between."""
+    m = (x1 + x2) / 2
+    return coil(x1, y0, y1, turns, side=1) + coil(x2, y0, y1, turns, side=-1) + ln(m - 2, y0 + 2, m - 2, y1 - 2, w=1.3) + ln(m + 2, y0 + 2, m + 2, y1 - 2, w=1.3)
+
+
+# ---------------------------------------------------------------- 2015 coupled circuits
+@fig("q-gate2015-s2-30", "electric-circuits/09-coupled-circuits")
+def g2015_s2_30():
+    """Input; C = 10 uF in series with the primary of a 1 : b ideal transformer; its secondary feeds L = 1 mH in series with
+    the primary of a 1 : a ideal transformer, whose secondary is loaded by R = 2.5 ohm."""
+    t, b = 50, 140
+    g = [arrowto(10, t, 34, t, size=7), label(22, t - 26, "Z_in", italic=True), ln(34, t, 50, t), cap_h(50, 100, t), label(75, t - 22, "C = 10 μF", size=12),
+         ln(100, t, 130, t), ln(130, t, 130, 60), xfmr(130, 162, 60, 130), ln(130, 130, 130, b), ln(10, b, 130, b),
+         ln(162, 60, 162, t), ln(162, t, 190, t), bumps(190, t, 250, n=4), label(220, t - 22, "L = 1 mH", size=12), ln(250, t, 280, t),
+         ln(280, t, 280, 60), xfmr(280, 312, 60, 130), ln(280, 130, 280, b), ln(162, 130, 162, b), ln(162, b, 280, b),
+         ln(312, 60, 312, t), ln(312, t, 360, t), zig(360, t, 360, b), ln(312, 130, 312, b), ln(312, b, 360, b),
+         label(372, 95, "R = 2.5 Ω", anchor="start", size=12), label(146, b + 18, "1 : b", size=12), label(296, b + 18, "1 : a", size=12)]
+    save("q-gate2015-s2-30", svg(440, 170, *g))
+
+
+# ---------------------------------------------------------------- power systems
+@fig("q-gate2024-19", "power-systems/04-distribution")
+def g2024_19():
+    """Ring of four buses: source bus at the top; b1 to the left bus, b2 to the right bus, b3 left to bottom, b4 right to bottom;
+    each load bus draws I."""
+    g = [vsrc(200, 28, r=14), ln(200, 42, 200, 62), ln(170, 62, 230, 62, w=4),
+         ln(60, 150, 120, 150, w=4), ln(280, 150, 340, 150, w=4), ln(170, 238, 230, 238, w=4),
+         ln(185, 62, 105, 150), ln(215, 62, 295, 150), ln(105, 150, 185, 238), ln(295, 150, 215, 238),
+         label(130, 95, "b_1", italic=True), label(270, 95, "b_2", italic=True), label(130, 205, "b_3", italic=True), label(270, 205, "b_4", italic=True),
+         arrowto(75, 150, 75, 185, size=7), label(68, 180, "I", italic=True, anchor="end"), arrowto(325, 150, 325, 185, size=7),
+         label(333, 180, "I", italic=True, anchor="start"), arrowto(200, 238, 200, 272, size=7), label(208, 266, "I", italic=True, anchor="start")]
+    save("q-gate2024-19", svg(400, 285, *g))
+
+
+@fig("q-gate2010-14", "power-systems/17-hvdc-facts")
+def g2010_14():
+    """HVDC link: AC system A, rectifier (dc terminals A over B), top line A - L - R - I - L - C, inverter (C over D), AC system B."""
+    t, b = 70, 150
+    def thy(cx, cy):
+        return scr(cx - 14, cy, cx + 14, cy, size=10)
+    g = [box(45, 110, 70, 60), label(45, 100, "AC", size=12), label(45, 118, "System A", size=11), ln(80, 110, 130, 110),
+         box(160, 110, 60, 90), thy(160, 110), label(160, 170, "Rectifier", size=12), ln(190, t, 230, t), ln(190, b, 470, b),
+         dot(205, t), dot(205, b), label(205, t - 14, "A"), label(205, b + 14, "B"), arrowto(218, b - 8, 218, t + 8, size=7), label(224, 110, "V_AB", italic=True, anchor="start", size=12),
+         bumps(240, t, 280, n=3), ln(230, t, 240, t), ln(280, t, 290, t), zig(290, t, 340, t), ln(340, t, 400, t), arrowto(350, t - 12, 380, t - 12, size=6),
+         label(365, t - 25, "I", italic=True), bumps(400, t, 440, n=3), ln(440, t, 470, t), dot(455, t), dot(455, b), label(455, t - 14, "C"), label(455, b + 14, "D"),
+         arrowto(442, b - 8, 442, t + 8, size=7), label(436, 110, "V_CD", italic=True, anchor="end", size=12), label(265, t - 22, "L", italic=True),
+         label(315, t - 22, "R", italic=True), label(420, t - 22, "L", italic=True),
+         box(500, 110, 60, 90), scr(514, 110, 486, 110, size=10), label(500, 170, "Inverter", size=12), ln(530, 110, 580, 110), box(615, 110, 70, 60),
+         label(615, 100, "AC", size=12), label(615, 118, "System B", size=11), arrowto(250, 22, 420, 22, size=8), label(335, 10, "Power Flow", size=12)]
+    save("q-gate2010-14", svg(665, 190, *g))
+
+
+@fig("q-gate2010-20", "power-systems/14-unsymmetrical-faults")
+def g2010_20():
+    """Three-phase transformer: primary R, Y, B in star with the star point not earthed; secondary r, y, b in delta."""
+    cx, cy = 90, 110
+    g = []
+    for ang, name in [(90, "R"), (210, "Y"), (330, "B")]:
+        a = math.radians(ang)
+        x0, y0 = cx + 12 * math.cos(a), cy - 12 * math.sin(a)
+        x1, y1 = cx + 70 * math.cos(a), cy - 70 * math.sin(a)
+        g += [ln(cx, cy, x0, y0), zig(x0, y0, x1, y1, n=6, amp=6, lead=0.05), odot(x1 + 6 * math.cos(a), y1 - 6 * math.sin(a)),
+              label(x1 + 20 * math.cos(a), y1 - 20 * math.sin(a), name)]
+    g += [dot(cx, cy), label(cx, cy + 34, "N (not earthed)", size=11)]
+    px, py = 300, 110
+    pts = [(px + 70 * math.cos(math.radians(a)), py - 70 * math.sin(math.radians(a))) for a in (90, 210, 330)]
+    for i in range(3):
+        (xa, ya), (xb, yb) = pts[i], pts[(i + 1) % 3]
+        g += [zig(xa, ya, xb, yb, n=8, amp=6, lead=0.15)]
+    for (x, y), name in zip(pts, ["r", "y", "b"]):
+        g += [dot(x, y), label(x + (12 if x >= px else -12), y - 10, name, anchor="start" if x >= px else "end")]
+    g += [label(cx, 215, "Primary: star", size=12), label(px, 215, "Secondary: delta", size=12)]
+    save("q-gate2010-20", svg(400, 230, *g))
+
+
+def _zero_seq(key):
+    """Zero-sequence option: terminals R (left) and r (right) over the reference bus G, with Z0 joined as the option says."""
+    y, gy = 40, 120
+    g = [odot(30, y), label(20, y, "R", anchor="end"), odot(270, y), label(280, y, "r", anchor="start"), ln(30, gy, 270, gy, w=3),
+         label(150, gy + 18, "G", size=12)]
+    if key.endswith("-a"):
+        g += [ln(34, y, 120, y), zbox(150, y, w=60), label(150, y - 18, "Z_0", italic=True), ln(180, y, 266, y)]
+    elif key.endswith("-b"):
+        g += [ln(34, y, 120, y), zbox(150, y, w=60), label(150, y - 18, "Z_0", italic=True), ln(180, y, 200, y), odot(203, y)]
+    elif key.endswith("-c"):
+        g += [ln(34, y, 120, y), zbox(150, y, w=60), label(150, y - 18, "Z_0", italic=True), ln(180, y, 200, y), ln(200, y, 200, gy), dot(200, gy)]
+    else:
+        g += [ln(266, y, 180, y), zbox(150, y, w=60), label(150, y - 18, "Z_0", italic=True), ln(120, y, 100, y), ln(100, y, 100, gy), dot(100, gy)]
+    save(key, svg(300, 145, *g))
+
+
+for _k in "abcd":
+    fig("q-gate2010-20-" + _k, "power-systems/14-unsymmetrical-faults")(lambda k=_k: _zero_seq("q-gate2010-20-" + k))
+
+
+@fig("q-gate2010-42", "power-systems/02-overhead-lines")
+def g2010_42():
+    """Earthed cross-arm at the top and tower on the left; two 5C discs in series from the cross-arm down to the conductor,
+    a capacitance C from the link between them to the tower; e2 across the upper disc, e1 across the lower."""
+    sx = 200
+    g = [ln(50, 30, 260, 30, w=2.5), hatch(50, 30, 260, 30, 8, -8), ln(50, 30, 50, 260, w=2.5), hatch(50, 40, 50, 260, -8, 8),
+         label(155, 12, "Cross-arm", size=11), label(32, 270, "Tower", size=11),
+         cap_v(sx, 30, 120), label(sx - 16, 75, "5C", anchor="end"), dot(sx, 120), label(sx + 10, 128, "Link", anchor="start", size=11),
+         cap_v(sx, 120, 210), label(sx - 16, 165, "5C", anchor="end"), ln(sx, 210, sx, 225), box(sx, 235, 30, 20), label(sx, 262, "Conductor", size=11),
+         cap_h(50, sx, 120), label(125, 100, "C"),
+         arrowto(240, 112, 240, 40, size=7), label(248, 76, "e_2", italic=True, anchor="start"),
+         arrowto(240, 202, 240, 128, size=7), label(248, 165, "e_1", italic=True, anchor="start")]
+    save("q-gate2010-42", svg(290, 280, *g))
+
+
+@fig("q-gate2017-1-10", "power-systems/09-load-flow")
+def g2017_1_10():
+    """Bus-1 (generator) to Bus-2 through jq; Bus-1 to Bus-3 through jr; Bus-2 to Bus-3 through jp; loads at Bus-2 and Bus-3."""
+    g = [vsrc(30, 75, r=16), ln(46, 75, 80, 75), ln(80, 40, 80, 110, w=4), label(80, 28, "Bus-1", size=12),
+         ln(300, 40, 300, 110, w=4), label(300, 28, "Bus-2", size=12), ln(80, 55, 300, 55), label(190, 42, "jq", italic=True),
+         ln(300, 100, 330, 100), arrowto(330, 100, 330, 140, size=7),
+         ln(150, 220, 230, 220, w=4), label(140, 222, "Bus-3", size=12, anchor="end"),
+         ln(80, 95, 165, 220), label(112, 165, "jr", italic=True, anchor="end"), ln(300, 95, 215, 220), label(268, 165, "jp", italic=True, anchor="start"),
+         ln(205, 220, 205, 235), arrowto(205, 235, 205, 262, size=7)]
+    save("q-gate2017-1-10", svg(370, 275, *g))
+
+
+@fig("q-gate2017-2-15", "power-systems/09-load-flow")
+def g2017_2_15():
+    """Bus 1 - series impedance Z - ideal phase-shifting transformer 1 : alpha (dashed box) - Bus 2; common lower wire earthed."""
+    t, b = 70, 170
+    g = [label(30, t - 14, "Bus 1", anchor="start", size=12), ln(20, t, 90, t), zbox(115, t, w=50, h=16), label(115, t - 20, "Z", italic=True),
+         ln(140, t, 200, t), ln(200, t, 200, 85), xfmr(200, 232, 85, 155), ln(200, 155, 200, b), ln(232, 85, 232, t), ln(232, t, 320, t),
+         label(310, t - 14, "Bus 2", anchor="end", size=12), ln(232, 155, 232, b), ln(20, b, 200, b), ln(232, b, 320, b),
+         box(216, 118, 70, 100, dash=True), label(216, 80, "1 : α", italic=True, size=12), label(216, 34, "Ideal", size=12), label(216, 50, "transformer", size=12),
+         ln(185, b, 185, 182), ln(185, 182, 247, 182), ln(247, 182, 247, b), gnd(216, 182)]
+    g = [x for x in g if x != ln(200, 155, 200, b) and x != ln(232, 155, 232, b)]
+    g += [ln(200, 155, 200, b), ln(232, 155, 232, b)]
+    save("q-gate2017-2-15", svg(340, 210, *g))
+
+
+def _ic_panel(ox, oy, w, h, pmax, cmin, cmax, p1, c1, p2, c2, title, caption, solid=True):
+    """One incremental-cost panel with axes, the line from (p1, c1) to (p2, c2) and dashed guides."""
+    X = lambda p: ox + p / pmax * w
+    Y = lambda c: oy - (c - cmin) / (cmax - cmin) * h
+    return [arrowto(ox, oy, ox + w + 20, oy, size=6), arrowto(ox, oy, ox, oy - h - 30, size=6), label(ox + w + 26, oy, "P", italic=True, anchor="start"),
+            label(ox + 6, oy - h - 34, title, anchor="start", size=11), ln(X(p1), Y(c1), X(p2), Y(c2), w=2),
+            ln(ox, Y(c1), X(p1), Y(c1), dash=True), ln(ox, Y(c2), X(p2), Y(c2), dash=True), ln(X(p1), oy, X(p1), Y(c1), dash=True),
+            ln(X(p2), oy, X(p2), Y(c2), dash=True), label(ox - 5, Y(c1), str(c1), anchor="end", size=11), label(ox - 5, Y(c2), str(c2), anchor="end", size=11),
+            label(X(p1), oy + 13, f"{p1} MW", size=11), label(X(p2), oy + 13, f"{p2} MW", size=11), label(ox + w / 2, oy + 32, caption, size=12)]
+
+
+@fig("q-gate2007-4", "power-systems/10-economic-dispatch")
+def g2007_4():
+    """Incremental cost (Rs/MWhr) against P. Generator A: 450 at 200 MW (minimum) to 600 at 450 MW (maximum).
+    Generator B: 650 at 150 MW (minimum) to 800 at 400 MW (maximum)."""
+    g = _ic_panel(45, 190, 190, 120, 520, 300, 820, 200, 450, 450, 600, "Incremental cost Rs/MWhr", "Generator A")
+    g += _ic_panel(330, 190, 190, 120, 520, 300, 820, 150, 650, 400, 800, "Incremental cost Rs/MWhr", "Generator B")
+    save("q-gate2007-4", svg(580, 235, *g))
+
+
+@fig("q-gate2012-21", "power-systems/10-economic-dispatch")
+def g2012_21():
+    """G1 at bus 1 feeds bus 2 through a line; G2 at bus 2; the load P_D = 40 MW is at bus 2."""
+    g = [vsrc(40, 80, r=18), ln(58, 80, 110, 80), ln(110, 40, 110, 120, w=4), label(110, 28, "Bus 1", size=12), arrowto(64, 100, 100, 100, size=6),
+         label(82, 114, "P_G1", italic=True, size=12), label(40, 112, "G_1", size=12), ln(110, 60, 290, 60), ln(290, 40, 290, 120, w=4),
+         label(290, 28, "Bus 2", size=12), ln(290, 80, 342, 80), vsrc(360, 80, r=18), arrowto(336, 100, 300, 100, size=6),
+         label(318, 114, "P_G2", italic=True, size=12), label(360, 112, "G_2", size=12), ln(290, 110, 250, 110), arrowto(250, 110, 250, 150, size=7),
+         label(250, 166, "P_D = 40 MW", size=12)]
+    save("q-gate2012-21", svg(400, 180, *g))
+
+
+@fig("q-gate2024-34", "power-systems/10-economic-dispatch")
+def g2024_34():
+    """Incremental cost (Rs/MWh) against power (MW), 0 to 160 MW. Gen A: 8000 at 0 to 11200 at 160 (solid).
+    Gen B: 6000 at 0 to 12400 at 160 (dashed). They cross at 100 MW, 10000 Rs/MWh."""
+    ox, oy, w, h = 80, 210, 320, 180
+    X = lambda p: ox + p / 160 * w
+    Y = lambda c: oy - (c - 5000) / 8000 * h
+    g = []
+    for p in range(0, 161, 20):
+        g += [f'<line x1="{X(p):.1f}" y1="{oy}" x2="{X(p):.1f}" y2="{Y(13000):.1f}" stroke="currentColor" stroke-width="0.6" opacity="0.35"/>',
+              label(X(p), oy + 13, str(p), size=11)]
+    for c in range(5000, 13001, 1000):
+        g += [f'<line x1="{ox}" y1="{Y(c):.1f}" x2="{X(160):.1f}" y2="{Y(c):.1f}" stroke="currentColor" stroke-width="0.6" opacity="0.35"/>',
+              label(ox - 5, Y(c), str(c), anchor="end", size=11)]
+    g += [ln(ox, oy, X(160), oy, w=1.4), ln(ox, oy, ox, Y(13000), w=1.4), ln(X(0), Y(8000), X(160), Y(11200), w=2.2),
+          ln(X(0), Y(6000), X(160), Y(12400), w=2.2, dash=True), label(X(150), Y(10600) + 18, "Gen A", size=12),
+          label(X(140), Y(12000) - 12, "Gen B", size=12, anchor="end"), label(ox + w / 2, oy + 32, "Power (MW)", size=12),
+          f'<text x="16" y="{oy - h / 2:.1f}" font-size="12" text-anchor="middle" fill="currentColor" transform="rotate(-90 16 {oy - h / 2:.1f})">Incremental cost (Rs/MWh)</text>']
+    save("q-gate2024-34", svg(420, 255, *g))
+
+
+# ---------------------------------------------------------------- power electronics
+def igbt(x, y):
+    """IGBT with a vertical gate plate at x, collector up, emitter down, gate lead to the left. Returns (svg, pins)."""
+    g = [ln(x, y - 13, x, y + 13, w=2.2), ln(x - 6, y - 10, x - 6, y + 10, w=1.6), ln(x - 6, y, x - 22, y), ln(x, y - 6, x + 16, y - 16),
+         ln(x + 16, y - 16, x + 16, y - 28), arrowto(x, y + 6, x + 16, y + 16, size=6), ln(x + 16, y + 16, x + 16, y + 28)]
+    return "\n".join(g), {"c": (x + 16, y - 28), "e": (x + 16, y + 28), "g": (x - 22, y)}
+
+
+def mosfet_bd(x, y):
+    """n-MOSFET with its body diode (anode at the source). Returns (svg, pins d, s)."""
+    a, p = nmos(x, y)
+    dx = p["d"][0]
+    return a + ln(dx, y - 20, dx + 22, y - 20) + diode(dx + 22, y + 20, dx + 22, y - 20, size=9) + ln(dx, y + 20, dx + 22, y + 20), p
+
+
+@fig("q-gate2014-s1-q25", "power-electronics/01-power-devices")
+def g2014_s1_q25():
+    """Four switches between terminals a (top) and b (bottom): (i) IGBT with an anti-parallel diode; (ii) IGBT with a series
+    diode pointing the same way; (iii) thyristor; (iv) thyristor with an anti-parallel diode."""
+    g = []
+    def ends(x, s):
+        return [odot(x, 20), label(x + 9, 20, "a", anchor="start", italic=True), odot(x, 190), label(x + 9, 190, "b", anchor="start", italic=True),
+                label(x, 214, s, size=12)]
+    a, p = igbt(54, 105)
+    cx = p["c"][0]
+    g += [a, ln(cx, 24, cx, 77), ln(cx, 133, cx, 186), ln(cx, 60, cx + 28, 60), diode(cx + 28, 150, cx + 28, 60, size=9), ln(cx, 150, cx + 28, 150)] + ends(cx, "(i)")
+    a, p = igbt(164, 85)
+    cx = p["c"][0]
+    g += [a, ln(cx, 24, cx, 57), diode(cx, 113, cx, 186, size=10)] + ends(cx, "(ii)")
+    x = 270
+    g += [scr(x, 24, x, 186, size=11), ln(x - 14, 120, x - 26, 120)] + ends(x, "(iii)")
+    g = [s for s in g if s != ln(x - 14, 120, x - 26, 120)]
+    x = 370
+    g += [scr(x, 24, x, 186, size=11), ln(x, 60, x + 30, 60), diode(x + 30, 150, x + 30, 60, size=9), ln(x, 150, x + 30, 150)] + ends(x, "(iv)")
+    save("q-gate2014-s1-q25", svg(430, 225, *g))
+
+
+@fig("q-gate2014-s2-q55", "power-electronics/01-power-devices")
+def g2014_s2_q55():
+    """100 V dc source; the SCR on the top wire; then 500 ohm in series with 200 mH down the middle, and R on the far right."""
+    t, b = 40, 220
+    g = [ln(40, t, 40, 115), battery_v(40, 115, 145), ln(40, 145, 40, b), label(54, 130, "100 V", anchor="start"), ln(40, t, 80, t),
+         scr(80, t, 150, t, size=12, gate_side=-1), label(115, t + 24, "SCR", size=12), ln(150, t, 300, t), dot(210, t),
+         zig(210, t, 210, 120), label(222, 85, "500 Ω", anchor="start"), coil(210, 130, 200, turns=4, side=1), ln(210, 120, 210, 130),
+         ln(210, 200, 210, b), label(228, 165, "200 mH", anchor="start"), zig(300, t, 300, b), label(312, 130, "R", italic=True, anchor="start"),
+         ln(40, b, 300, b), dot(210, b)]
+    save("q-gate2014-s2-q55", svg(345, 240, *g))
+
+
+@fig("q-gate2013-44", "power-electronics/01-power-devices")
+def g2013_44():
+    """15 V dc source, thyristor T and inductor L on the top wire, capacitor C down the right side."""
+    t, b = 40, 170
+    g = [ln(40, t, 40, 90), battery_v(40, 90, 120), ln(40, 120, 40, b), label(26, 105, "15 V", anchor="end"), ln(40, t, 70, t),
+         scr(70, t, 130, t, size=12, gate_side=-1), label(100, t + 24, "T", italic=True), ln(130, t, 160, t), bumps(160, t, 230, n=4),
+         label(195, t - 18, "L", italic=True), ln(230, t, 260, t), cap_v(260, t, b), label(276, 105, "C", italic=True, anchor="start"), ln(40, b, 260, b)]
+    save("q-gate2013-44", svg(300, 190, *g))
+
+
+@fig("q-gate2007-74", "power-electronics/01-power-devices")
+def g2007_74():
+    """+10 V feeds the pulse transformer primary (with a resistor and diode across it), switched by a transistor driven by pulses.
+    The secondary feeds the gate through a series diode, a diode across, R and a capacitor; the SCR is in series with 1 ohm,
+    L and the 200 V dc supply."""
+    g = [ln(40, 90, 100, 90), arrowto(70, 90, 70, 66, size=6), label(70, 56, "+10 V", size=12),
+         ln(40, 90, 40, 100), zig(40, 100, 40, 140), diode(40, 180, 40, 142, size=9), ln(40, 180, 40, 190),
+         ln(100, 90, 100, 100), coil(100, 100, 180, turns=4, side=1), ln(100, 180, 100, 190), ln(40, 190, 100, 190), dot(100, 190)]
+    a, p = npn(84, 218)
+    g += [a, gnd(100, 246), path("M 12 228 L 12 208 L 22 208 L 22 228 L 32 228 L 32 208 L 42 208 L 42 228 L 52 228", w=1.4), ln(52, 218, 64, 218)]
+    g += [coil(132, 100, 180, turns=4, side=-1), ln(114, 102, 114, 178, w=1.3), ln(118, 102, 118, 178, w=1.3), label(116, 205, "PT", size=11),
+          ln(132, 100, 132, 90), diode(132, 90, 200, 90, size=10), ln(200, 90, 210, 90), dot(210, 90), ln(210, 90, 210, 100),
+          diode(210, 190, 210, 100, size=9), zig(210, 90, 270, 90), label(240, 72, "R", italic=True), ln(270, 90, 280, 90), dot(280, 90),
+          cap_v(280, 90, 190), ln(132, 180, 132, 190), ln(132, 190, 480, 190), dot(210, 190), dot(280, 190),
+          scr(320, 48, 320, 108, size=10, gate_side=1), ln(280, 90, 307, 90), ln(320, 108, 320, 190), dot(320, 190), label(332, 72, "SCR", anchor="start", size=11),
+          ln(320, 48, 320, 30), ln(320, 30, 340, 30), zig(340, 30, 390, 30), label(365, 14, "1 Ω"), ln(390, 30, 400, 30), bumps(400, 30, 450, n=4),
+          label(425, 12, "L", italic=True), ln(450, 30, 480, 30), ln(480, 30, 480, 95), battery_v(480, 95, 125), ln(480, 125, 480, 190),
+          label(496, 110, "200 V", anchor="start")]
+    save("q-gate2007-74", svg(545, 260, *g))
+
+
+@fig("q-gate2010-24", "power-electronics/01-power-devices")
+def g2010_24():
+    """Composite switch: from the + terminal, a BJT (base at the bottom), then current I, then a diode to the - terminal."""
+    y = 50
+    g = [odot(20, y), label(20, y - 16, "+"), ln(24, y, 62, y), ln(62, y, 74, y + 14), ln(74, y + 14 - 0, 74, y + 14)]
+    g = [odot(20, y), label(20, y - 16, "+"), ln(24, y, 70, y), ln(70, y, 82, y + 16), ln(80, y + 16, 108, y + 16, w=2.2),
+         arrowto(106, y + 16, 118, y, size=6), ln(118, y, 150, y), ln(94, y + 16, 94, y + 38), label(94, y + 50, "base", size=10),
+         arrowto(150, y - 14, 178, y - 14, size=6), label(164, y - 28, "I", italic=True), ln(150, y, 170, y), diode(170, y, 230, y, size=12),
+         ln(230, y, 266, y), odot(270, y), label(270, y - 16, "−"), label(145, 12, "V", italic=True)]
+    save("q-gate2010-24", svg(295, 110, *g))
+
+
+def _iv(key, segs):
+    """I-V option: axes with thick lines on the given half-axes: 'V+', 'V-', 'I+', 'I-'."""
+    ox, oy, L = 90, 80, 60
+    g = [arrowto(ox - L - 10, oy, ox + L + 10, oy, size=6), arrowto(ox, oy + L + 5, ox, oy - L - 10, size=6),
+         label(ox + L + 16, oy, "V", italic=True, anchor="start"), label(ox + 8, oy - L - 12, "I", italic=True, anchor="start")]
+    ends = {"V+": (ox + L, oy), "V-": (ox - L, oy), "I+": (ox, oy - L), "I-": (ox, oy + L)}
+    for s in segs:
+        g += [ln(ox, oy, *ends[s], w=5)]
+    save(key, svg(180, 160, *g))
+
+
+for _k, _s in [("a", ["I+", "I-"]), ("b", ["V+", "I-"]), ("c", ["V+", "V-", "I+"]), ("d", ["I+", "I-", "V+"])]:
+    fig("q-gate2010-24-" + _k, "power-electronics/01-power-devices")(lambda k=_k, s=_s: _iv("q-gate2010-24-" + k, s))
+
+
+def _sw_option(key):
+    """Switch for the current source inverter, between terminal A (top) and B (bottom)."""
+    a, p = mosfet_bd(60, 120)
+    dx = p["d"][0]
+    g = [odot(dx, 20), label(dx - 10, 20, "A", anchor="end"), odot(dx, 200), label(dx - 10, 200, "B", anchor="end"), a, ln(dx, p["s"][1], dx, 196)]
+    k = key[-1]
+    if k == "a":
+        g += [diode(dx, 24, dx, 94, size=10)]
+    elif k == "b":
+        g += [diode(dx, 94, dx, 24, size=10)]
+    else:
+        g += [ln(dx, 24, dx, 94)]
+    if k == "d":
+        g += [ln(dx, 50, dx - 50, 50), diode(dx - 50, 50, dx - 50, 170, size=10), ln(dx - 50, 170, dx, 170), dot(dx, 50), dot(dx, 170)]
+    save(key, svg(140, 215, *g))
+
+
+for _k in "abcd":
+    fig("q-gate2011-13-" + _k, "power-electronics/01-power-devices")(lambda k=_k: _sw_option("q-gate2011-13-" + k))
+
+
+@fig("q-gate2011-13", "power-electronics/01-power-devices")
+def g2011_13():
+    """Current source inverter: dc link current Id through an inductor; legs S1/S4, S3/S6, S5/S2 (each switch from A to B);
+    three capacitors across the motor lines; induction motor I.M."""
+    t, b = 40, 240
+    g = [ln(10, t, 30, t), bumps(30, t, 80, n=4), ln(80, t, 300, t), arrowto(30, t - 16, 66, t - 16, size=6), label(48, t - 28, "I_d", italic=True),
+         ln(10, b, 300, b)]
+    taps = [116, 140, 164]
+    for i, (x, top, bot) in enumerate([(140, "S_1", "S_4"), (220, "S_3", "S_6"), (300, "S_5", "S_2")]):
+        g += [ln(x, t, x, 70), box(x, 90, 26, 40), label(x + 18, 90, top, anchor="start", size=12), ln(x, 110, x, 170), box(x, 190, 26, 40),
+              label(x + 18, 190, bot, anchor="start", size=12), ln(x, 210, x, b), dot(x, taps[i]), ln(x, taps[i], 445, taps[i]), dot(x, t), dot(x, b)]
+    g += [label(122, 70, "A", anchor="end", size=11), label(122, 110, "B", anchor="end", size=11), label(122, 170, "A", anchor="end", size=11),
+          label(122, 210, "B", anchor="end", size=11)]
+    # three capacitors in delta across the lines, right of the S5/S2 leg
+    g += [dot(360, 116), dot(360, 140), cap_v(360, 116, 140), dot(385, 140), dot(385, 164), cap_v(385, 140, 164),
+          dot(410, 116), ln(410, 116, 410, 133), path("M410 133 A7 7 0 0 1 410 147"), cap_v(410, 147, 164), dot(410, 164)]
+    g += [circ(485, 140, 38), label(485, 140, "I.M.", size=12)]
+    g = [x.replace('x2="445.0"', 'x2="447.0"') for x in g]
+    save("q-gate2011-13", svg(535, 255, *g))
+
+
+@fig("q-gate2026-27", "power-electronics/01-power-devices")
+def g2026_27():
+    """Diode forward characteristic: zero current up to 1.0 V, then a straight line to 50 A at 1.8 V."""
+    ox, oy, sx, sy = 60, 190, 120, 3
+    X = lambda v: ox + v * sx
+    Y = lambda i: oy - i * sy
+    g = [arrowto(ox, oy, X(2.2), oy, size=7), arrowto(ox, oy, ox, Y(58), size=7), label(X(2.2) + 6, oy, "V (V)", anchor="start", size=12),
+         label(ox, Y(58) - 10, "I (A)", size=12), ln(ox, oy, X(1.0), oy, w=2.4), ln(X(1.0), oy, X(1.8), Y(50), w=2.4),
+         ln(X(1.8), oy, X(1.8), Y(50), dash=True), ln(ox, Y(50), X(1.8), Y(50), dash=True), label(X(1.0), oy + 14, "1.0", size=12),
+         label(X(1.8), oy + 14, "1.8", size=12), label(ox - 6, Y(50), "50", anchor="end", size=12), label(ox - 6, oy + 12, "0", anchor="end", size=12)]
+    save("q-gate2026-27", svg(400, 225, *g))
+
+
+@fig("q-gate2003-38", "electromagnetic-fields/01-vectors-electrostatics")
+def g2003_38():
+    """+1 nC charge; Q 20 mm away up and to the right; P 40 mm away to the right."""
+    cx, cy = 70, 110
+    g = [circ(cx, cy, 7), label(cx - 12, cy, "+1 nC", anchor="end", size=12),
+         ln(cx + 7, cy, 230, cy), dot(230, cy), label(240, cy, "P", anchor="start", italic=True),
+         label(150, cy + 16, "40 mm", size=12),
+         ln(cx + 6, cy - 4, 160, cy - 55), dot(160, cy - 55), label(168, cy - 62, "Q", anchor="start", italic=True),
+         label(105, cy - 44, "20 mm", size=12)]
+    save("q-gate2003-38", svg(270, 140, *g))
+
+
+@fig("q-gate2003-27", "power-electronics/01-power-devices")
+def g2003_27():
+    """Thyristor as four layers, top to bottom P, N, P, N; anode A on top, cathode K at the bottom, gate G on the
+    lower P layer; junctions J3 (top), J2 (middle), J1 (bottom) marked on the right."""
+    x, w, h, top = 110, 44, 30, 40
+    g = [odot(x, top - 22), label(x + 10, top - 26, "A", anchor="start"), ln(x, top - 18, x, top)]
+    for i, layer in enumerate("PNPN"):
+        y = top + i * h
+        g += [box(x, y + h / 2, w, h), label(x, y + h / 2, layer, size=13)]
+    b = top + 4 * h
+    g += [ln(x, b, x, b + 18), odot(x, b + 22), label(x + 10, b + 26, "K", anchor="start")]
+    gy = top + 2.5 * h
+    g += [ln(x - w / 2, gy, x - 70, gy), odot(x - 73, gy), label(x - 73, gy - 12, "G")]
+    for j, name in [(1, "J3"), (2, "J2"), (3, "J1")]:
+        y = top + j * h
+        g += [arrowto(x + w / 2 + 36, y, x + w / 2 + 2, y, size=6), label(x + w / 2 + 42, y, name, anchor="start", size=12)]
+    save("q-gate2003-27", svg(230, b + 40, *g))
+
+
+@fig("q-gate2004-29", "power-electronics/01-power-devices")
+def g2004_29():
+    """Gate circuit: V_b = 12 plus or minus 4 V, a switch and R to the gate; the thyristor's anode goes through the
+    LOAD to a 100 V supply; the cathode, V_b and the 100 V supply share the bottom wire."""
+    b, y, sx = 200, 102, 230
+    g = [battery_v(40, 125, 175, plus_top=True), ln(40, 175, 40, b), ln(40, 125, 40, y), label(24, 150, "V_b", anchor="end", italic=True),
+         ln(40, y, 70, y), switch(70, y, 100, y), label(40, 70, "V_b = 12 ± 4 V", anchor="start", size=12),
+         ln(103, y, 120, y), zig(120, y, 180, y), label(150, y - 16, "R", italic=True), ln(180, y, 217, y),
+         scr(sx, 75, sx, 105), ln(sx, 75, sx, 40), ln(sx, 40, 270, 40), box(300, 40, 60, 24), label(300, 40, "LOAD", size=12),
+         ln(330, 40, 350, 40), ln(350, 40, 350, 120), battery_v(350, 120, 160, plus_top=True), label(366, 140, "100 V", anchor="start", size=12),
+         ln(350, 160, 350, b), ln(sx, 105, sx, b), ln(40, b, 350, b), dot(sx, b)]
+    save("q-gate2004-29", svg(420, 225, *g))
+
+
+@fig("q-gate2004-85", "power-electronics/01-power-devices")
+def g2004_85():
+    """MOSFET current: 10 A from 0 to pi, zero from pi to 2 pi, 10 A again from 2 pi to 3 pi."""
+    ox, oy, u, hh = 50, 120, 60, 60
+    X = lambda k: ox + k * u
+    g = [arrowto(ox - 10, oy, X(4) + 10, oy, size=7), label(X(4) + 16, oy, "ωt", anchor="start", italic=True),
+         arrowto(ox, oy + 20, ox, oy - hh - 25, size=7), label(ox + 8, oy - hh - 26, "i (A)", anchor="start", size=12),
+         poly([(X(0), oy - hh), (X(1), oy - hh), (X(1), oy)], w=2.2), poly([(X(2), oy), (X(2), oy - hh), (X(3), oy - hh), (X(3), oy)], w=2.2),
+         label(ox - 6, oy - hh, "10", anchor="end", size=12), label(ox - 6, oy + 13, "0", anchor="end", size=12),
+         label(X(1), oy + 16, "π", size=13), label(X(2), oy + 16, "2π", size=13), label(X(3), oy + 16, "3π", size=13)]
+    save("q-gate2004-85", svg(330, 155, *g))
+
+
+@fig("q-gate2005-67", "power-systems/03-cables")
+def g2005_67():
+    """1000 V between the positive core (left terminal) and the negative core (right terminal); 4 Mohm from the
+    positive core to earth, 6 Mohm from earth to the negative core; the voltmeter V between the positive core and earth."""
+    l, r, t, m, e = 40, 340, 40, 95, 150
+    g = [odot(l, t), odot(r, t), label(l, t - 14, "+"), label(r, t - 14, "−"),
+         arrowto(l + 50, t, l + 6, t, size=6), arrowto(r - 50, t, r - 6, t, size=6), label((l + r) / 2, t, "1000 V", size=13),
+         ln(l, t + 4, l, e), ln(l, m, 90, m), zig(90, m, 160, m), label(125, m - 18, "4 MΩ", size=12), ln(160, m, 190, m),
+         dot(190, m), ln(190, m, 230, m), zig(230, m, 300, m), label(265, m - 18, "6 MΩ", size=12), ln(300, m, r, m), ln(r, m, r, t + 4),
+         ln(l, e, 101, e), circ(115, e, 14), label(115, e, "V", size=13), ln(129, e, 190, e), ln(190, m, 190, e + 4), gnd(190, e + 4)]
+    g[4:6] = [ln(l + 4, t, (l + r) / 2 - 32, t), arrowto(l + 40, t, l + 5, t, size=6), ln((l + r) / 2 + 32, t, r - 4, t), arrowto(r - 40, t, r - 5, t, size=6)]
+    save("q-gate2005-67", svg(380, 185, *g))
+
+
+if __name__ == "__main__":
+    keys = sys.argv[1:] or list(FIGS)
+    for k in keys:
+        FIGS[k]()
+    print("wrote", len(keys))

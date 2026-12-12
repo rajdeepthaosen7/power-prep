@@ -569,7 +569,7 @@
   stem: |
     A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
 
-    *(Figure, in words: the 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.)*
+    ![The 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.](fig:q-gate2003-38)
   options:
     - {label: A, md: "0.22 kV"}
     - {label: B, md: "−225 V", correct: true}
