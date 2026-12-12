@@ -108,7 +108,17 @@ chapters:
     name: Differential equations
     sort: 6
     description: First-order equations, linear equations with constant coefficients, Cauchy-Euler equations, initial value problems, and the heat, wave and Laplace equations.
-    legacy_topics: [differential-equations-27]
+    dir: 06-differential-equations
+    topics:
+      - {slug: de-basics, name: "What a differential equation is", note: 01-basics.md}
+      - {slug: de-first-order-linear, name: "Linear first-order equations", note: 02-linear-first-order.md}
+      - {slug: de-constant-coefficients, name: "Linear equations with constant coefficients", note: 03-constant-coefficients.md}
+      - {slug: de-particular-integrals, name: "Non-homogeneous equations and the particular integral", note: 04-particular-integrals.md}
+      - {slug: de-cauchy-euler, name: "Cauchy-Euler equations", note: 05-cauchy-euler.md}
+      - {slug: de-pde, name: "Partial differential equations", note: 06-pde.md}
+      - {slug: de-chapter-summary, name: "Differential equations at a glance", note: 07-chapter-summary.md}
+    # the earlier tagging topic is fully replaced by the topics above; its questions are re-tagged by the content files
+    retire_legacy_topics: [differential-equations-27]
 
   - slug: numerical-methods
     name: Numerical methods
@@ -141,3 +151,5 @@ fixes:
   # APDCL 2023 Q33 (an analytic function) and Q34 (a residue): paper text not in this repo yet, so tagged skeletons
   - {source: APDCL-2023, q: "33", topic: cv-analytic-functions}
   - {source: APDCL-2023, q: "34", topic: cv-residues}
+  # APDCL 2023 Q31 (a differential equation): paper text not in this repo yet, so a tagged skeleton
+  - {source: APDCL-2023, q: "31", topic: de-basics}

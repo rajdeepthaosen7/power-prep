@@ -9,6 +9,7 @@
 # Q1 and Q27 are written in Engineering Maths Ch2 (questions-1.yml, questions-3.yml), so they are not here.
 # Q26 is written in Engineering Maths Ch3 (questions-1.yml), so it is not here.
 # Q5 is written in Engineering Maths Ch5 (questions-2.yml), so it is not here.
+# Q4 is written in Engineering Maths Ch6 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 3
@@ -36,32 +37,6 @@ questions:
       show up as $-4s$ in the bottom, so (B) and (D) are out.
 
       **Answer: (A).**
-  - n: 4
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    topic: differential-equations-27
-    stem: |
-      A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation
-      $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-    options:
-      - {label: A, md: "$5e^{-1}$"}
-      - {label: B, md: "$5e^{-2}$", correct: true}
-      - {label: C, md: "$7e^{-1}$"}
-      - {label: D, md: "$7e^{-2}$"}
-    solution: |
-      **Idea used:** for $y'' + 2y' + y = 0$ the characteristic equation is $m^2 + 2m + 1 = 0$, i.e. $(m + 1)^2 = 0$.
-      A repeated root $m = -1$ gives $y = (C_1 + C_2 t)e^{-t}$.
-
-      1. $y(0) = (C_1 + 0) \times 1 = 1$, so $C_1 = 1$.
-      2. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $1 + C_2 = 3$ and $C_2 = 2$.
-      3. $y(t) = (1 + 2t)e^{-t}$.
-      4. $y(2) = (1 + 2 \times 2)e^{-2} = 5e^{-2}$.
-
-      **Without a calculator:** the answer must carry $e^{-2}$ at $t = 2$ (the solution decays as $e^{-t}$), so only (B) or (D).
-      The bracket grows by 2 for each unit of $t$: $1, 3, 5$. So $5e^{-2}$.
-
-      **Answer: (B) $5e^{-2}$.**
   - n: 6
     marks: 1
     type: MCQ
