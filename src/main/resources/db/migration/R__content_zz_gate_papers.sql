@@ -10237,10 +10237,7 @@ time duration of conduction of each feedback diode in a cycle?
     VALUES (subj, tid, 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed characteristic of this motor will be...', 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
 characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
 
-Fig. 1.7 (speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point):
-Curve A: speed **rises** steeply as torque increases. Curve B: a straight line, speed **falls slightly** as torque
-increases. Curve C: speed **falls steeply** along a curve as torque increases. Curve D: a vertical line (torque fixed,
-speed falls to zero).
+![Fig. 1.7: speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point. Curve A: speed rises steeply as torque increases. Curve B: a straight line, speed falls slightly as torque increases. Curve C: speed falls along a curve as torque increases. Curve D: a vertical line (torque fixed, speed falls to zero).](fig:q-gate2002-1-7)
 ', '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
 $N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
 
@@ -10257,10 +10254,7 @@ $N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constan
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed characteristic of this motor will be...'), stem_md = 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
 characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
 
-Fig. 1.7 (speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point):
-Curve A: speed **rises** steeply as torque increases. Curve B: a straight line, speed **falls slightly** as torque
-increases. Curve C: speed **falls steeply** along a curve as torque increases. Curve D: a vertical line (torque fixed,
-speed falls to zero).
+![Fig. 1.7: speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point. Curve A: speed rises steeply as torque increases. Curve B: a straight line, speed falls slightly as torque increases. Curve C: speed falls along a curve as torque increases. Curve D: a vertical line (torque fixed, speed falls to zero).](fig:q-gate2002-1-7)
 ', solution_md = '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
 $N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
 
@@ -10281,6 +10275,23 @@ $N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constan
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Curve C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Curve D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2002-1-7', '<svg xmlns="http://www.w3.org/2000/svg" width="290" viewBox="0 0 290 190">
+<line x1="60" y1="160" x2="262" y2="160" stroke="currentColor" stroke-width="1.3"/>
+<polygon points="266.0,160.0 260.0,157.0 260.0,163.0" fill="currentColor"/>
+<line x1="60" y1="160" x2="60" y2="22" stroke="currentColor" stroke-width="1.3"/>
+<polygon points="60.0,18.0 57.0,24.0 63.0,24.0" fill="currentColor"/>
+<text x="54.0" y="26.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Speed</text>
+<text x="266.0" y="178.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Torque</text>
+<path d="M 135 92 Q 170 84 192 46" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="199.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<path d="M 135 92 L 205 104" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="214.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">B</text>
+<path d="M 135 92 Q 158 128 205 130" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="214.0" y="131.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+<path d="M 135 92 L 135 160" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">D</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q1.11';
   IF qid IS NULL THEN
