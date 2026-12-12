@@ -36,12 +36,24 @@ chapters:
   - slug: calculus
     name: Calculus
     sort: 2
-    description: Limits, continuity and differentiability, mean value theorems, maxima and minima, definite integrals and areas, partial derivatives, double integrals, series and Taylor expansion; roots of polynomials.
-    legacy_topics: [calculus-maxima-minima-205, calculus-definite-integral-25, calculus-continuity-differentiability-299,
-                    calculus-differentiability-360, calculus-mean-value-theorem-247, calculus-area-350, calculus-chain-rule-28,
-                    calculus-partial-derivatives-303, calculus-double-integral-222, calculus-series-292, series-expansions-taylor-358,
-                    algebra-roots-of-polynomial-227, algebra-roots-of-polynomials-324, algebra-simultaneous-equations-304,
-                    coordinate-geometry-circles-330]
+    description: Limits, continuity and differentiability, mean value theorems, maxima and minima, definite integrals and areas, partial derivatives, double integrals, series and Taylor expansion; roots of polynomials, equations and circles.
+    dir: 02-calculus
+    topics:
+      - {slug: cal-limits-continuity, name: "Limits, continuity and differentiability", note: 01-limits-continuity.md}
+      - {slug: cal-mean-value, name: "Mean value theorems", note: 02-mean-value.md}
+      - {slug: cal-maxima-minima, name: "Maxima and minima", note: 03-maxima-minima.md}
+      - {slug: cal-definite-integrals, name: "Definite integrals and area", note: 04-definite-integrals.md}
+      - {slug: cal-partial-derivatives, name: "Partial derivatives", note: 05-partial-derivatives.md}
+      - {slug: cal-multiple-integrals, name: "Double integrals and volume", note: 06-multiple-integrals.md}
+      - {slug: cal-series, name: "Series and Taylor expansion", note: 07-series-taylor.md}
+      - {slug: cal-algebra-tools, name: "Algebra toolkit: polynomials, equations and circles", note: 08-algebra-toolkit.md}
+      - {slug: cal-chapter-summary, name: "Calculus at a glance", note: 09-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [calculus-maxima-minima-205, calculus-definite-integral-25, calculus-continuity-differentiability-299,
+                           calculus-differentiability-360, calculus-mean-value-theorem-247, calculus-area-350, calculus-chain-rule-28,
+                           calculus-partial-derivatives-303, calculus-double-integral-222, calculus-series-292, series-expansions-taylor-358,
+                           algebra-roots-of-polynomial-227, algebra-roots-of-polynomials-324, algebra-simultaneous-equations-304,
+                           coordinate-geometry-circles-330]
 
   - slug: probability-statistics
     name: Probability and statistics
@@ -87,3 +99,6 @@ fixes:
   # GATE 2007 Q78 (Cayley-Hamilton) is left out of the question files because two options are true and our copy has no
   # key; it is tagged here so it sits under the right topic
   - {source: GATE-2007, q: "78", topic: la-cayley-hamilton}
+  # APDCL 2023 Q29 (a definite integral) and Q32 (the chain rule): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "29", topic: cal-definite-integrals}
+  - {source: APDCL-2023, q: "32", topic: cal-limits-continuity}
