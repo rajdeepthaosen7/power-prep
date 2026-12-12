@@ -121,3 +121,81 @@ def arrowto(x1, y1, x2, y2, w=1.3, size=6):
     p2 = (x2 - size * math.cos(a + 0.42), y2 - size * math.sin(a + 0.42))
     return (ln(x1, y1, x2, y2, w=w) +
             f'<polygon points="{x2:.1f},{y2:.1f} {p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}" fill="currentColor"/>')
+
+
+def box(cx, cy, w, h, w_=1.5, dash=False):
+    """Rectangle centred at (cx, cy)."""
+    da = ' stroke-dasharray="5 4"' if dash else ""
+    return (f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" fill="none" '
+            f'stroke="currentColor" stroke-width="{w_}"{da}/>')
+
+
+def diode(x1, y1, x2, y2, size=10):
+    """Diode on the straight line from (x1, y1) to (x2, y2), conducting towards (x2, y2) (triangle points that way)."""
+    import math
+    L = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    nx, ny = -uy, ux
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    a = (mx - ux * size * 0.6, my - uy * size * 0.6)       # base of the triangle
+    k = (mx + ux * size * 0.6, my + uy * size * 0.6)       # tip / bar
+    tri = [(a[0] + nx * size * 0.7, a[1] + ny * size * 0.7), (a[0] - nx * size * 0.7, a[1] - ny * size * 0.7), k]
+    return "\n".join([ln(x1, y1, a[0], a[1]), ln(k[0], k[1], x2, y2), poly(tri, w=1.5, close=True),
+                      ln(k[0] + nx * size * 0.7, k[1] + ny * size * 0.7, k[0] - nx * size * 0.7, k[1] - ny * size * 0.7, w=1.8)])
+
+
+def battery_v(x, y1, y2, plus_top=True):
+    """Vertical cell between y1 (top) and y2 (bottom): long plate is the + side."""
+    m = (y1 + y2) / 2
+    lt, lb = (m - 4, m + 4)
+    long_y, short_y = (lt, lb) if plus_top else (lb, lt)
+    return "\n".join([ln(x, y1, x, lt), ln(x, lb, x, y2), ln(x - 13, long_y, x + 13, long_y, w=1.8),
+                      ln(x - 7, short_y, x + 7, short_y, w=3)])
+
+
+def battery_h(x1, x2, y, plus_left=True):
+    """Horizontal cell between x1 and x2: long plate is the + side."""
+    m = (x1 + x2) / 2
+    ll, lr = (m - 4, m + 4)
+    long_x, short_x = (ll, lr) if plus_left else (lr, ll)
+    return "\n".join([ln(x1, y, ll, y), ln(lr, y, x2, y), ln(long_x, y - 13, long_x, y + 13, w=1.8),
+                      ln(short_x, y - 7, short_x, y + 7, w=3)])
+
+
+def csrc(x, y, r=14, up=True):
+    """Current source: circle with an arrow inside."""
+    s = -1 if up else 1
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+            arrowto(x, y - s * r * 0.6, x, y + s * r * 0.65))
+
+
+def vsrc(x, y, r=14):
+    """Sinusoidal voltage source: circle with a sine inside."""
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+            path(f"M {x - r * 0.55} {y} q {r * 0.28} {-r * 0.55} {r * 0.55} 0 t {r * 0.55} 0", w=1.4))
+
+
+def nmos(x, y):
+    """Enhancement n-channel MOSFET, channel at x, centre y; gate lead to the left. Returns (svg, pins)."""
+    g = [ln(x, y - 15, x, y + 15, w=2), ln(x - 6, y - 12, x - 6, y + 12, w=1.6), ln(x - 6, y, x - 26, y),
+         ln(x, y - 10, x + 16, y - 10), ln(x + 16, y - 10, x + 16, y - 26),
+         ln(x + 16, y + 10, x + 16, y + 26), arrowto(x + 16, y + 10, x + 2, y + 10, size=5)]
+    return "\n".join(g), {"d": (x + 16, y - 26), "s": (x + 16, y + 26), "g": (x - 26, y)}
+
+
+def opamp(x, y, w=60, h=60, plus_top=False):
+    """Op-amp triangle with its left edge at x, centre y. Returns (svg, pins): inv, non, out."""
+    yi, yn = (y - h / 4, y + h / 4) if not plus_top else (y + h / 4, y - h / 4)
+    g = [poly([(x, y - h / 2), (x, y + h / 2), (x + w, y)], close=True, w=1.6),
+         label(x + 9, yi, "−", size=14), label(x + 9, yn, "+", size=14)]
+    return "\n".join(g), {"inv": (x, yi), "non": (x, yn), "out": (x + w, y)}
+
+
+def switch(x1, y1, x2, y2):
+    """Open switch between two terminals (small circles), drawn as a slanted blade from the first."""
+    import math
+    L = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    nx, ny = -uy, ux
+    bx, by = x2 - ux * 4 + nx * 12, y2 - uy * 4 + ny * 12
+    return "\n".join([odot(x1, y1, 3), odot(x2, y2, 3), ln(x1 + ux * 3, y1 + uy * 3, bx, by)])

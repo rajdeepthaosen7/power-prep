@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 130">
+<text x="28.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<circle cx="80.0" cy="50.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="63.0" y="41.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="89.0" y="69.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="20.0,50.0 69.0,50.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="69.0,50.0 62.6,52.9 62.6,47.1" fill="currentColor"/>
+<rect x="130.0" y="33.0" width="110.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="185.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">K + 0.366s</text>
+<polyline points="91.0,50.0 130.0,50.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="130.0,50.0 123.6,52.9 123.6,47.1" fill="currentColor"/>
+<rect x="275.0" y="33.0" width="110.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="330.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 / s(s + 1)</text>
+<polyline points="240.0,50.0 275.0,50.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="275.0,50.0 268.6,52.9 268.6,47.1" fill="currentColor"/>
+<polyline points="385.0,50.0 450.0,50.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,50.0 443.6,52.9 443.6,47.1" fill="currentColor"/>
+<text x="456.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Y(s)</text>
+<circle cx="415.0" cy="50.0" r="2.8" fill="currentColor"/>
+<polyline points="415.0,50.0 415.0,105.0 80.0,105.0 80.0,61.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="80.0,61.0 82.9,67.4 77.1,67.4" fill="currentColor"/>
+</svg>

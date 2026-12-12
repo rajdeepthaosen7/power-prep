@@ -1,6 +1,7 @@
 # GATE EE 2005. Source: EE-2005.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
 # IIT did not publish an answer key for GATE 2005, so every answer here was solved by us (status REVIEWED).
-# Figures are described in words in the stem; where the options were drawings, they are described in words too.
+# Figures are drawn from the original paper (figures/build_2005.py); each keeps its old word description as alt text.
+#   Where the options were drawings, they are described in words. Q38's gain follows the GATE solved-paper copy (3; the gatehelp copy prints 3/s).
 # Already written in chapter files, so not here: Q1, Q2, Q4, Q5, Q18, Q26, Q30, Q33, Q65, Q67.
 # Engineering mathematics Q9, Q41 and Q42 are in the GATE maths book (Engineering Maths Ch1). Left out: maths Q10-Q12 and
 #   Q43-Q46 (not yet written in the maths book);
@@ -20,8 +21,9 @@ questions:
     topic: ec10-parameters
     status: REVIEWED
     stem: |
-      In a two-port network, $Z_1$ is a shunt element across port 1, and $Z_2$ is a series element from the top of port 1
-      to the top of port 2 (port 2 has nothing across it). The Z-matrix is given by
+      For the two port network shown in the figure the Z-matrix is given by
+
+      ![Two-port network: Z1 is a shunt element across port 1, and Z2 is a series element from the top of port 1 to the top of port 2; currents I1 and I2 flow into the ports](fig:q-gate2005-3)
     options:
       - {label: A, md: '$\begin{bmatrix} Z_1 & Z_1 + Z_2 \\ Z_1 + Z_2 & Z_2 \end{bmatrix}$'}
       - {label: B, md: '$\begin{bmatrix} Z_1 & Z_1 \\ Z_1 + Z_2 & Z_2 \end{bmatrix}$'}
@@ -64,9 +66,10 @@ questions:
     topic: ct4-rules
     status: REVIEWED
     stem: |
-      The root locus plot of a third order system (location of poles not given) consists of three straight lines starting
-      at the origin: one along the negative real axis, and two going out at ±60° through the points $1 \pm j\sqrt3$ and
-      $2 \pm j2\sqrt3$. The open loop transfer function is
+      Figure shows the root locus plot (location of poles not given) of a third order system whose open loop transfer
+      function is
+
+      ![Root locus of three straight lines starting at the origin: one along the negative real axis, and two at plus and minus 60 degrees through 1 plus or minus j root 3 and 2 plus or minus j 2 root 3](fig:q-gate2005-7)
     options:
       - {label: A, md: '$\dfrac{K}{s^3}$', correct: true}
       - {label: B, md: '$\dfrac{K}{s^2(s + 1)}$'}
@@ -129,9 +132,10 @@ questions:
     topic: em6-equivalent-torque
     status: REVIEWED
     stem: |
-      On the torque/speed curve of an induction motor, four points of operation are marked: W at a negative speed with
-      positive torque, X and Y at positive speeds below synchronous speed (X before and Y after the peak torque), and Z just
-      above synchronous speed with negative torque. Which one of them represents operation at a slip greater than 1?
+      On the torque/speed curve of the induction motor shown in the figure four points of operation are marked as W, X, Y
+      and Z. Which one of them represents the operation at a slip greater than 1?
+
+      ![Induction motor torque against speed: W at a negative speed with positive torque, X before and Y after the peak torque at positive speeds, Z just above synchronous speed with negative torque](fig:q-gate2005-15)
     options:
       - {label: A, md: 'W', correct: true}
       - {label: B, md: 'X'}
@@ -280,10 +284,9 @@ questions:
     topic: ad5-diode-circuits
     status: REVIEWED
     stem: |
-      Assume that $D_1$ and $D_2$ are ideal diodes. A 1 mA dc current source pushes current up into the top node T and takes
-      it back from the bottom node G. Between T and G there are two 2 kΩ resistors in series, with middle node M. Diode
-      $D_1$ goes from T (anode) to M (cathode). Diode $D_2$ goes from G (anode) to M (cathode); its current is $I$. The value
-      of current $I$ is
+      Assume that $D_1$ and $D_2$ in figure are ideal diodes. The value of current $I$ is
+
+      ![A 1 mA source pushes current up into the top node. Between the top and bottom nodes are two 2 kilo-ohm resistors in series with a middle node. Diode D1 goes from the top node (anode) to the middle node; diode D2 goes from the bottom node (anode) to the middle node, and I is the current in the D2 branch](fig:q-gate2005-23)
     options:
       - {label: A, md: '0 mA', correct: true}
       - {label: B, md: '0.5 mA'}
@@ -305,9 +308,10 @@ questions:
     topic: ad6-mosfet-feedback
     status: REVIEWED
     stem: |
-      A 10 V source feeds, through 1 kΩ, a node D. An ideal N-channel MOSFET (threshold +1.0 V) has its drain at D, source
-      at the negative rail (node b), and gate held at +2 V above the source by a 2 V cell. From D, a further 1 kΩ goes to
-      node a, and a 2 kΩ resistor is connected between a and b. The voltage $V_{ab}$ between nodes a and b is
+      Assume that the N-channel MOSFET shown in the figure is ideal, and that its threshold voltage is +1.0 V. The voltage
+      $V_{ab}$ between nodes a and b is
+
+      ![A 10 V source feeds node D through 1 kilo-ohm. An ideal N-channel MOSFET has its drain at D, source on the bottom rail (node b) and gate held 2 V above the source by a 2 V cell. From D a further 1 kilo-ohm goes to node a, and 2 kilo-ohm is connected from a to b](fig:q-gate2005-25)
     options:
       - {label: A, md: '5 V'}
       - {label: B, md: '2 V'}
@@ -418,8 +422,9 @@ questions:
     topic: ec11-unbalanced
     status: REVIEWED
     stem: |
-      Two equal resistors $R_1$ are connected in series between lines R and Y of a balanced three-phase supply, and line B
-      is connected to their middle point. The ratio of the line currents $I_R : I_Y : I_B$ is given by
+      For the three-phase circuit shown in the figure the ratio of the currents $I_R : I_Y : I_B$ is given by
+
+      ![Two equal resistors R1 in series between lines R and Y of a three-phase supply, with line B connected to their middle point; line currents IR, IB and IY](fig:q-gate2005-32)
     options:
       - {label: A, md: '$1 : 1 : \sqrt3$', correct: true}
       - {label: B, md: '1 : 1 : 2'}
@@ -440,9 +445,10 @@ questions:
     topic: ec5-initial-final
     status: REVIEWED
     stem: |
-      A 10 V dc source feeds, through 10 Ω, an ideal 10 mH inductor. A switch is connected directly across the inductor.
-      The circuit is in steady state with the switch open, and the switch is closed at $t = 0$. The current through the
-      inductor at $t = 0^+$ equals
+      The circuit shown in the figure is in steady state, when the switch is closed at $t = 0$. Assuming that the inductance
+      is ideal, the current through the inductor at $t = 0^+$ equals
+
+      ![A 10 V source feeds a 10 mH inductor through 10 ohm; a switch that closes at t = 0 is connected directly across the inductor](fig:q-gate2005-34)
     options:
       - {label: A, md: '0 A'}
       - {label: B, md: '0.5 A'}
@@ -487,9 +493,9 @@ questions:
     topic: ec4-thevenin-norton
     status: REVIEWED
     stem: |
-      A 4 V ideal voltage source has a 20 Ω resistor across it. From the source's top a 10 Ω resistor goes to terminal P,
-      and a second 10 Ω resistor is connected between P and Q (Q is the source's bottom). An unknown network is connected at
-      P-Q. The Thevenin equivalent pair (voltage, impedance) seen at the terminals P-Q is
+      In the given figure, the Thevenin's equivalent pair (voltage, impedance), as seen at the terminals P-Q, is given by
+
+      ![A 4 V source with 20 ohm across it; from its top, 10 ohm in series to terminal P; a second 10 ohm from P to Q (the source's bottom); an unknown network is connected at P-Q](fig:q-gate2005-36)
     options:
       - {label: A, md: '(2 V, 5 Ω)', correct: true}
       - {label: B, md: '(2 V, 7.5 Ω)'}
@@ -533,9 +539,9 @@ questions:
     topic: ct2-steady-state-error
     status: REVIEWED
     stem: |
-      In a closed loop system, the error $R - Y$ goes through a gain of 3. The result enters a second summing point, where
-      $R(s)$ itself is **subtracted**, and the output of that summer drives $\dfrac{2}{s + 2}$, whose output is $Y(s)$.
-      When subjected to a unit step input, the system will have a steady state error of
+      When subject to a unit step input, the closed loop control system shown in the figure will have a steady state error of
+
+      ![The error R minus Y goes through a gain of 3 into a second summing point, where R(s) itself is subtracted; that summer drives 2/(s + 2), whose output is Y(s), fed back with a minus sign to the first summer](fig:q-gate2005-38)
     options:
       - {label: A, md: '-1.0'}
       - {label: B, md: '-0.5'}
@@ -557,8 +563,10 @@ questions:
     topic: ct6-pid
     status: REVIEWED
     stem: |
-      A unity feedback system has a controller $K + 0.366s$ in series with the plant $\dfrac{1}{s(s + 1)}$. If the
-      compensated system has a phase margin of 60° at the crossover frequency of 1 rad/s, the value of the gain $K$ is
+      If the compensated system shown in the figure has a phase margin of 60° at the crossover frequency of 1 rad/sec, then
+      value of the gain $K$ is
+
+      ![Unity feedback system: controller K + 0.366s in series with the plant 1/(s(s + 1))](fig:q-gate2005-40)
     options:
       - {label: A, md: '0.366'}
       - {label: B, md: '0.732'}
@@ -832,9 +840,10 @@ questions:
     topic: ps9-ybus
     status: REVIEWED
     stem: |
-      Three buses are connected in a chain: bus 1 to bus 2 by a line of impedance $j0.1$ p.u., and bus 2 to bus 3 by a line
-      of $j0.1$ p.u. Each bus has a shunt capacitor to ground: $-j20.0$ p.u. at bus 1, $-j20.0$ p.u. at bus 2 and $-j10.0$ p.u.
-      at bus 3 (these are impedances). The diagonal element $Y_{22}$ of the bus admittance matrix is
+      The network shown in the given figure has impedances in p.u. as indicated. The diagonal element $Y_{22}$ of the bus
+      admittance matrix $Y_{BUS}$ of the network is
+
+      ![Buses 1, 2 and 3 in a chain joined by lines of +j0.1 p.u.; shunt capacitors to ground of -j20.0 at bus 1, -j20.0 at bus 2 and -j10.0 at bus 3 (impedances)](fig:q-gate2005-60)
     options:
       - {label: A, md: '$-j19.8$'}
       - {label: B, md: '$+j20.0$'}
@@ -879,9 +888,10 @@ questions:
     topic: ec10-parameters
     status: REVIEWED
     stem: |
-      Two networks are connected in cascade: first a series impedance $Z_1 = 10\angle30°$ Ω, then a shunt impedance $Z_2$.
-      With the usual notations, the equivalent A, B, C, D constants are obtained. Given that $C = 0.025\angle45°$, the value
-      of $Z_2$ is
+      Two networks are connected in cascade as shown in the figure. With usual notations the equivalent A, B, C and D
+      constants are obtained. Given that, $C = 0.025\angle45°$, the value of $Z_2$ is
+
+      ![Two networks in cascade: first a series impedance Z1 = 10 at 30 degrees ohm, then a shunt impedance Z2](fig:q-gate2005-62)
     options:
       - {label: A, md: '$10\angle30°$ Ω'}
       - {label: B, md: '$40\angle-45°$ Ω', correct: true}
@@ -1067,9 +1077,9 @@ questions:
     topic: ad7-basics
     status: REVIEWED
     stem: |
-      A sinusoidal input $v_{in}$ is applied through a resistor R to the inverting input of an op-amp with no feedback (supply
-      ±V); the non-inverting input goes to ground through a resistor, and two diodes in antiparallel are connected between the
-      two inputs. The output $v_{out}$ across $R_L$ will appear as
+      In the given figure, if the input is a sinusoidal signal, the output will appear as shown
+
+      ![A sinusoidal input goes through R to the inverting input of an op-amp with no feedback (supply plus and minus V); the non-inverting input goes to ground through R; two diodes in antiparallel are connected between the two inputs; the output is taken across RL](fig:q-gate2005-72)
     options:
       - {label: A, md: 'a full-wave rectified sine'}
       - {label: B, md: 'a sine wave inverted with respect to the input'}
@@ -1090,9 +1100,9 @@ questions:
     topic: ad4-logic-families
     status: REVIEWED
     stem: |
-      In an NMOS circuit, input $X_1$ drives a transistor with a depletion load to $V_{DD}$; its drain (node A) drives a
-      second transistor. That second transistor and a third transistor driven by $X_2$ are in parallel from the output node Q
-      to ground, with one depletion load from Q to $V_{DD}$. The output Q is
+      If $X_1$ and $X_2$ are the inputs to the circuit shown in the figure, the output $Q$ is
+
+      ![NMOS logic: X1 drives a transistor with a load transistor to VDD; its drain drives a second transistor. That transistor and a third transistor driven by X2 are in parallel from the output Q to ground, with one load transistor from Q to VDD](fig:q-gate2005-74)
     options:
       - {label: A, md: '$\overline{X_1 + X_2}$'}
       - {label: B, md: '$\overline{X_1 \cdot X_2}$'}
@@ -1113,8 +1123,9 @@ questions:
     topic: ad1-logic-gates
     status: REVIEWED
     stem: |
-      $X_2$ and the output Q go into a NAND gate; $X_1$ and the NAND output go into an AND gate whose output is Q. As long as
-      $X_1 = 1$ and $X_2 = 1$, the output Q remains
+      In the figure, as long as $X_1 = 1$ and $X_2 = 1$, the output $Q$ remains
+
+      ![X2 and the output Q go into a NAND gate; X1 and the NAND output go into an AND gate whose output is Q](fig:q-gate2005-75)
     options:
       - {label: A, md: 'at 1'}
       - {label: B, md: 'at 0'}
@@ -1134,9 +1145,11 @@ questions:
     topic: pe1-intro-devices
     status: REVIEWED
     stem: |
-      During a switching transition of a power semiconductor device: for time $t_1$ the voltage across it stays at V while
-      the current rises in a straight line from 0 to I; then for time $t_2$ the current stays at I while the voltage falls in
-      a straight line from V to 0. Is the transition turn ON or turn OFF, and what is the energy lost during it?
+      The figure shows the voltage across a power semiconductor device and the current through the device during a
+      switching transition. Is the transition a turn ON transition or a turn OFF transition? What is the energy lost
+      during the transition?
+
+      ![For time t1 the voltage across the device stays at V while the current rises in a straight line from 0 to I; then for time t2 the current stays at I while the voltage falls in a straight line from V to 0](fig:q-gate2005-76)
     options:
       - {label: A, md: 'Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$', correct: true}
       - {label: B, md: 'Turn OFF, $VI(t_1 + t_2)$'}
@@ -1229,9 +1242,11 @@ questions:
     topic: ec5-first-order
     status: REVIEWED
     stem: |
-      A coil of inductance 10 H and resistance 40 Ω is in series with a 20 Ω resistor. Switch S has been at point 1 (which
-      connects a 120 V dc source across the 20 Ω + coil) for a very long time; at $t = 0$ it is moved to point 2, which
-      replaces the source by a resistor R. If, at $t = 0^+$, the voltage across the coil is 120 V, the value of R is
+      A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in
+      contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. If, at $t = 0^+$, the voltage across
+      the coil is 120 V, the value of resistance $R$ is
+
+      ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a)
     options:
       - {label: A, md: '0 Ω'}
       - {label: B, md: '20 Ω'}
@@ -1252,8 +1267,10 @@ questions:
     topic: ec5-first-order
     status: REVIEWED
     stem: |
-      (Continuing the previous question: coil 10 H, 40 Ω, discharging through 20 Ω and R = 40 Ω.) The time taken for 95% of
-      the stored energy to be dissipated is close to
+      (Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
+      energy to be dissipated is close to
+
+      ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a)
     options:
       - {label: A, md: '0.10 s'}
       - {label: B, md: '0.15 s', correct: true}

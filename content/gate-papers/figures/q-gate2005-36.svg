@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 200">
+<line x1="40.0" y1="40.0" x2="160.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="180.0" x2="250.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="40.0,40.0 40.0,75.0 35.0,80.8 45.0,92.5 35.0,104.2 45.0,115.8 35.0,127.5 45.0,139.2 40.0,145.0 40.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="52.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">20 Ω</text>
+<circle cx="120.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="180.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="114.0" x2="120.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="107.0" y1="106.0" x2="133.0" y2="106.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="113.0" y1="114.0" x2="127.0" y2="114.0" stroke="currentColor" stroke-width="3"/>
+<text x="138.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 V</text>
+<polyline points="160.0,40.0 175.0,40.0 177.5,45.0 182.5,35.0 187.5,45.0 192.5,35.0 197.5,45.0 202.5,35.0 205.0,40.0 220.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<circle cx="250.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="180.0" r="3" fill="currentColor"/>
+<polyline points="250.0,40.0 250.0,75.0 245.0,80.8 255.0,92.5 245.0,104.2 255.0,115.8 245.0,127.5 255.0,139.2 250.0,145.0 250.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="238.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="250.0" y1="40.0" x2="316.5" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="180.0" x2="316.5" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="180.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="320.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P</text>
+<text x="320.0" y="194.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q</text>
+<line x1="323.5" y1="40.0" x2="360.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="323.5" y1="180.0" x2="360.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="360.0" y="30.0" width="100.0" height="160.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="410.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Unknown</text>
+<text x="410.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network</text>
+</svg>
