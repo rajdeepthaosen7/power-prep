@@ -23,6 +23,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_1', 'GATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2017_2', 'GATE', 'GATE', 2017, 'GATE EE 2017') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2018', 'GATE', 'GATE', 2018, 'GATE EE 2018') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2019', 'GATE', 'GATE', 2019, 'GATE EE 2019') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2020', 'GATE', 'GATE', 2020, 'GATE EE 2020') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2021', 'GATE', 'GATE', 2021, 'GATE EE 2021') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2022', 'GATE', 'GATE', 2022, 'GATE EE 2022') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', 'GATE', 2023, 'GATE EE 2023') ON CONFLICT (code) DO NOTHING;
@@ -31,7 +32,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Linear algebra', 'linear-algebra', 1, 'Matrices and their types, determinants and the inverse, rank and systems of linear equations, eigenvalues and eigenvectors, the Cayley-Hamilton theorem, orthogonal matrices, LU decomposition and vectors.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Calculus', 'calculus', 2, 'Limits, continuity and differentiability, mean value theorems, maxima and minima, definite integrals and areas, partial derivatives, double integrals, series and Taylor expansion; roots of polynomials.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Calculus', 'calculus', 2, 'Limits, continuity and differentiability, mean value theorems, maxima and minima, definite integrals and areas, partial derivatives, double integrals, series and Taylor expansion; roots of polynomials, equations and circles.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Probability and statistics', 'probability-statistics', 3, 'Counting and probability, conditional probability and Bayes, random variables, mean and variance, binomial, Poisson, uniform, exponential and normal distributions, estimators.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Vector calculus', 'vector-calculus', 4, 'Gradient and directional derivative, divergence and curl, line integrals, and the theorems of Gauss, Stokes and Green.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), 'Complex variables', 'complex-variables', 5, 'Complex numbers and the complex plane, analytic functions and the Cauchy-Riemann equations, Cauchy''s theorem and integral formula, Taylor and Laurent series, residues.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -45,7 +46,15 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'linear-algebra'), 'The Cayley-Hamilton theorem', 'la-cayley-hamilton', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'linear-algebra'), 'Orthogonal matrices, transformations, LU and vectors', 'la-orthogonal-vectors', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'linear-algebra'), 'Linear algebra at a glance', 'la-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Limits, continuity and differentiability', 'cal-limits-continuity', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Mean value theorems', 'cal-mean-value', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Maxima and minima', 'cal-maxima-minima', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Definite integrals and area', 'cal-definite-integrals', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Partial derivatives', 'cal-partial-derivatives', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Double integrals and volume', 'cal-multiple-integrals', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Series and Taylor expansion', 'cal-series', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Algebra toolkit: polynomials, equations and circles', 'cal-algebra-tools', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Calculus at a glance', 'cal-chapter-summary', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
@@ -1017,6 +1026,1043 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How the marks have come
 
 Linear algebra carries about 3 to 4 marks in a GATE EE paper. Eigenvalues (with trace and determinant) are the most common, then systems of equations and rank, then Cayley-Hamilton. Since 2022 the paper also asks MSQs (more than one correct option) on properties: orthogonal matrices, unique solutions, common eigenvectors. For those, test each option on its own with a small $2 \times 2$ example.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity'), 1, 'Limits, continuity and differentiability', 'Calculus starts with one question: what value does $f(x)$ get close to as $x$ gets close to a point? That value is the **limit**. Continuity and the derivative are both built on it. GATE asks about this almost every year, usually as "is this function continuous / differentiable at $x = 0$?".
+
+## Limits
+
+```definition
+- **Limit:** $\lim_{x \to a} f(x) = L$ means $f(x)$ gets as close to $L$ as we like when $x$ is close enough to $a$ (but not equal to $a$).
+- **Left-hand limit (LHL):** $\lim_{x \to a^-} f(x)$, coming from values smaller than $a$. **Right-hand limit (RHL):** $\lim_{x \to a^+} f(x)$, coming from bigger values.
+- The limit exists **only when LHL = RHL**.
+```
+
+```formula
+- $\lim_{x \to 0} \dfrac{\sin x}{x} = 1$, $\quad \lim_{x \to 0} \dfrac{\tan x}{x} = 1$, $\quad \lim_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac12$.
+- $\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1$, $\quad \lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln a$, $\quad \lim_{x \to 0} \dfrac{\ln(1 + x)}{x} = 1$.
+- $\lim_{x \to 0} (1 + x)^{1/x} = e$, $\quad \lim_{x \to \infty} \left(1 + \dfrac{k}{x}\right)^{x} = e^{k}$.
+- $\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = na^{n-1}$.
+- **L''Hospital''s rule:** if putting $x = a$ gives $\dfrac00$ or $\dfrac{\infty}{\infty}$, then $\lim \dfrac{f}{g} = \lim \dfrac{f''}{g''}$. Repeat while the form stays $\dfrac00$.
+```
+
+```example Worked example 1: a standard limit
+Find $\lim_{x \to 0} \dfrac{\sin 3x}{x}$.
+:::given $\given{\dfrac{\sin 3x}{x}}$ as $x \to 0$
+:::find the limit
+:::step Make the angle and the denominator match: multiply and divide by 3.
+$\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x}$
+:::step As $x \to 0$, $3x \to 0$ too, so $\dfrac{\sin 3x}{3x} \to 1$.
+$3 \times 1$
+:::answer $\ans{3}$
+```
+
+```example Worked example 2: L''Hospital''s rule used three times
+Find $\lim_{x \to 0} \dfrac{x - \sin x}{x^3}$.
+:::given putting $x = 0$ gives $\dfrac00$
+:::find the limit
+:::step Differentiate top and bottom.
+$\dfrac{1 - \cos x}{3x^2}$, still $\dfrac00$
+:::step Again.
+$\dfrac{\sin x}{6x}$, still $\dfrac00$
+:::step Again.
+$\dfrac{\cos x}{6} \to \dfrac16$
+:::answer $\ans{\dfrac16}$
+```
+
+## Continuity
+
+```definition
+- $f$ is **continuous at $x = a$** when three things agree: LHL $=$ RHL $= f(a)$.
+- Polynomials, $\sin$, $\cos$, $e^x$ are continuous everywhere. $\ln x$ is continuous for $x > 0$. A fraction is continuous wherever its denominator is not zero.
+- Sums, products and compositions of continuous functions are continuous.
+```
+
+```example Worked example 3: making a piecewise function continuous
+$f(x) = \begin{cases} kx + 1, & x \le 2 \\ x^2 - 1, & x > 2 \end{cases}$. Find $k$ so that $f$ is continuous at $x = 2$.
+:::given the two pieces meet at $x = 2$
+:::find $\find{k}$
+:::step LHL $= f(2)$ from the first piece.
+$2k + 1$
+:::step RHL from the second piece.
+$4 - 1 = 3$
+:::step Set them equal.
+$2k + 1 = 3$
+:::answer $\ans{k = 1}$
+```
+
+## Differentiability
+
+```definition
+- **Derivative at $a$:** $f''(a) = \lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}$.
+- **Left derivative (LHD)** uses $h \to 0^-$, **right derivative (RHD)** uses $h \to 0^+$. $f$ is **differentiable at $a$** when LHD $=$ RHD.
+- A graph with a sharp corner or a cusp at $a$ is **not** differentiable there.
+```
+
+```formula
+- Differentiable $\Rightarrow$ continuous. The reverse is **not** true ($|x|$ is continuous at 0 but has a corner).
+- For a piecewise function at the joining point $a$: (1) values must match (continuity), (2) slopes of the two pieces at $a$ must match (differentiability).
+- $|x|$: continuous everywhere, not differentiable at 0. $\quad x|x|$: differentiable everywhere, its derivative $2|x|$ is continuous but not differentiable at 0.
+- $(\max(0, x))^2$: differentiable, derivative $2\max(0, x)$ is continuous.
+```
+
+```example Worked example 4: |x| at x = 0
+Is $f(x) = |x|$ differentiable at $x = 0$?
+:::given $f(x) = -x$ for $x < 0$ and $f(x) = x$ for $x \ge 0$
+:::find LHD and RHD at 0
+:::step Left piece $-x$ has slope $-1$.
+LHD $= -1$
+:::step Right piece $x$ has slope $+1$.
+RHD $= +1$
+:::answer $\ans{\text{Not differentiable at } 0}$ (a corner). It is still continuous: both pieces give 0 at $x = 0$.
+```
+
+```example Worked example 5: finding two constants (GATE 2017 style)
+$f(x) = \begin{cases} x^2, & x < 1 \\ ax + b, & x \ge 1 \end{cases}$ is differentiable at $x = 1$. Find $a$ and $b$.
+:::given two pieces that must join smoothly at $x = 1$
+:::find $\find{a, b}$
+:::step Values match: $1^2 = a + b$.
+$a + b = 1$
+:::step Slopes match: derivative of $x^2$ at 1 is $2$; derivative of $ax + b$ is $a$.
+$a = 2$
+:::step Put $a = 2$ in the first equation.
+$b = -1$
+:::answer $\ans{a = 2, \; b = -1}$, one unique pair.
+```
+
+## Rules of differentiation and the chain rule
+
+```formula
+- $\dfrac{d}{dx}x^n = nx^{n-1}$, $\;(e^x)'' = e^x$, $\;(\ln x)'' = \dfrac1x$, $\;(\sin x)'' = \cos x$, $\;(\cos x)'' = -\sin x$, $\;(\tan x)'' = \sec^2 x$, $\;(a^x)'' = a^x \ln a$.
+- Product: $(uv)'' = u''v + uv''$. Quotient: $\left(\dfrac uv\right)'' = \dfrac{u''v - uv''}{v^2}$.
+- **Chain rule:** $\dfrac{d}{dx} f(g(x)) = f''(g(x)) \cdot g''(x)$. Work from the outside in.
+```
+
+```example Worked example 6: chain rule
+Find $\dfrac{dy}{dx}$ for $y = \sin(x^2 + 1)$ and for $y = e^{\cos x}$.
+:::given two composite functions
+:::find their derivatives
+:::step First: outside is $\sin$, inside is $x^2 + 1$.
+$\cos(x^2 + 1) \cdot 2x$
+:::step Second: outside is $e^{(\,)}$, inside is $\cos x$.
+$e^{\cos x} \cdot (-\sin x)$
+:::answer $\ans{2x\cos(x^2 + 1)}$ and $\ans{-\sin x \, e^{\cos x}}$
+```
+
+```example Worked example 7: continuity of a composite function
+$g(x) = x + 1$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$. Where can $f(g(x))$ be discontinuous?
+:::given $f$ has its only joint at input 0
+:::find the points where $f(g(x))$ may break
+:::step $f(g(x))$ can only break where $g(x)$ passes through 0.
+$x + 1 = 0$, so $x = -1$
+:::step Check $f$ at 0: left piece gives $1 - 0 = 1$, right piece gives $0^2 = 0$. They differ.
+$f$ jumps at input 0
+:::answer $\ans{\text{one discontinuity, at } x = -1}$. Only look where the inside function hits a joint of the outside function.
+```
+
+```remember
+- Limit exists $\iff$ LHL $=$ RHL. Continuous $\iff$ LHL $=$ RHL $= f(a)$. Differentiable $\iff$ LHD $=$ RHD.
+- Differentiable $\Rightarrow$ continuous, never the other way round.
+- Piecewise at a joint: match values, then match slopes.
+```
+
+```watchout
+- L''Hospital''s rule works only for $\dfrac00$ or $\dfrac\infty\infty$. Check the form first.
+- In L''Hospital''s rule, differentiate top and bottom **separately**, not with the quotient rule.
+- A function like $\dfrac{\sin t}{t}$ is not defined at $t = 0$ by itself; GATE usually means the value 1 there (its limit).
+```
+
+## Exercise 2A
+
+1. Find $\lim_{x \to 0} \dfrac{\sin 5x}{\sin 2x}$.
+2. Find $\lim_{x \to 0} \dfrac{e^{2x} - 1}{x}$.
+3. Find $\lim_{x \to 0} \dfrac{1 - \cos 4x}{x^2}$.
+4. Find $\lim_{x \to 2} \dfrac{x^3 - 8}{x - 2}$.
+5. Find $\lim_{x \to \infty} \left(1 + \dfrac{3}{x}\right)^{x}$.
+6. Find $k$ so that $f(x) = \dfrac{x^2 - 9}{x - 3}$ for $x \ne 3$ and $f(3) = k$ is continuous at 3.
+7. Is $f(x) = |x - 2|$ differentiable at $x = 2$?
+8. $f(x) = x^3$ for $x < 1$ and $f(x) = ax + b$ for $x \ge 1$ is differentiable at 1. Find $a$ and $b$.
+9. Find $\dfrac{d}{dx}\ln(\sin x)$.
+10. Find $\dfrac{d}{dx}e^{x^2}$ at $x = 1$.
+
+**Answers:** 1. $\tfrac52$ 2. 2 3. 8 4. 12 5. $e^3$ 6. $k = 6$ 7. No (corner; LHD $= -1$, RHD $= 1$) 8. $a = 3$, $b = -2$ 9. $\cot x$ 10. $2e$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-mean-value'), 1, 'Mean value theorems', 'The mean value theorems say that a smooth curve must, somewhere, have a slope equal to its **average** slope. They are short to learn, and GATE asks them as "at least at one point in this interval, $dy/dx$ is exactly ..." or "find $c$".
+
+## Rolle''s theorem
+
+```definition
+- **Rolle''s theorem:** if $f$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then there is at least one $c$ in $(a, b)$ with $f''(c) = 0$.
+- In pictures: a smooth curve that starts and ends at the same height has a flat point (a top or a bottom) in between.
+```
+
+```example Worked example 1: Rolle''s theorem
+Verify Rolle''s theorem for $f(x) = x^2 - 4x + 3$ on $[1, 3]$ and find $c$.
+:::given $\given{f(1) = 1 - 4 + 3 = 0, \; f(3) = 9 - 12 + 3 = 0}$
+:::find $\find{c}$ with $f''(c) = 0$
+:::step $f$ is a polynomial, so it is continuous and differentiable. The end values are equal.
+the conditions hold
+:::step $f''(x) = 2x - 4 = 0$.
+$x = 2$
+:::answer $\ans{c = 2}$, which lies inside $(1, 3)$.
+```
+
+## Lagrange''s mean value theorem (MVT)
+
+```formula
+- If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is at least one $c$ in $(a, b)$ with
+$$f''(c) = \frac{f(b) - f(a)}{b - a}$$
+- Left side: slope of the curve at $c$. Right side: slope of the straight line (chord) joining the two ends.
+- For a **quadratic** $f(x) = px^2 + qx + r$, the point $c$ is always the **midpoint** $\dfrac{a + b}{2}$.
+- **Cauchy''s MVT:** for two such functions $f$ and $g$ (with $g'' \ne 0$), $\dfrac{f''(c)}{g''(c)} = \dfrac{f(b) - f(a)}{g(b) - g(a)}$.
+```
+
+```example Worked example 2: MVT for a cubic
+Find $c$ for $f(x) = x^3$ on $[0, 2]$.
+:::given $\given{f(0) = 0, \; f(2) = 8}$
+:::find $\find{c}$
+:::step Chord slope.
+$\dfrac{8 - 0}{2 - 0} = 4$
+:::step Set $f''(c) = 3c^2$ equal to it.
+$3c^2 = 4$, $c^2 = \tfrac43$
+:::answer $\ans{c = \tfrac{2}{\sqrt3} \approx 1.155}$ (the negative root is outside $(0, 2)$).
+```
+
+```example Worked example 3: the exact slope that must occur (GATE 2013 style)
+$y = 3x^2 + 2x$ on the interval $(1, 3)$. What value must $dy/dx$ take at least once?
+:::given $\given{y(1) = 5, \; y(3) = 33}$
+:::find the guaranteed slope
+:::step Chord slope.
+$\dfrac{33 - 5}{3 - 1} = 14$
+:::step Check with the midpoint rule for a quadratic: $c = 2$, $y''(2) = 6(2) + 2$.
+$14$
+:::answer $\ans{\dfrac{dy}{dx} = 14}$ somewhere in $(1, 3)$.
+```
+
+```example Worked example 4: Cauchy''s mean value theorem
+Find $c$ for $f(x) = x^2$ and $g(x) = x^3$ on $[1, 2]$.
+:::given $\given{f(2) - f(1) = 3, \; g(2) - g(1) = 7}$
+:::find $\find{c}$
+:::step Ratio of derivatives.
+$\dfrac{f''(c)}{g''(c)} = \dfrac{2c}{3c^2} = \dfrac{2}{3c}$
+:::step Set it equal to $\dfrac37$.
+$\dfrac{2}{3c} = \dfrac37$, $9c = 14$
+:::answer $\ans{c = \tfrac{14}{9} \approx 1.56}$, inside $(1, 2)$.
+```
+
+```remember
+- Rolle: equal end values $\Rightarrow$ a flat point inside.
+- MVT: some slope inside equals (change in $f$) / (change in $x$).
+- Quadratic: $c$ is the midpoint of the interval.
+```
+
+```watchout
+- The theorems need continuity on the closed interval **and** differentiability inside. $|x|$ on $[-1, 1]$ has equal end values but no flat point, because of the corner at 0.
+- The theorem promises **at least one** $c$, not exactly one.
+```
+
+## Exercise 2B
+
+1. Find $c$ in Rolle''s theorem for $f(x) = x^2 - 6x + 8$ on $[2, 4]$.
+2. Find $c$ in the MVT for $f(x) = x^2 + 2x$ on $[0, 4]$.
+3. Find $c$ in the MVT for $f(x) = \ln x$ on $[1, e]$.
+4. Find $c$ in the MVT for $f(x) = \sqrt{x}$ on $[1, 4]$.
+5. Why does Rolle''s theorem not apply to $f(x) = |x|$ on $[-2, 2]$?
+6. $y = 4x^2 - x$ on $(2, 5)$. What value must $dy/dx$ take at least once?
+
+**Answers:** 1. 3 2. 2 3. $e - 1 \approx 1.72$ 4. $\tfrac94$ 5. $|x|$ is not differentiable at 0 6. 27
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-maxima-minima'), 1, 'Maxima and minima', 'Maxima and minima is the most asked calculus topic in GATE EE: about one question every year. The method is always the same three steps: find where the slope is zero, test each point, and on a closed interval also check the two ends.
+
+## Increasing, decreasing and critical points
+
+```definition
+- $f$ is **increasing** where $f''(x) > 0$ and **decreasing** where $f''(x) < 0$.
+- **Critical point:** a point where $f''(x) = 0$ or $f''(x)$ does not exist (a corner or a cusp).
+- **Local maximum:** higher than all nearby points. **Local minimum:** lower than all nearby points.
+- **Absolute (global) maximum / minimum:** the highest / lowest value over the whole interval asked about.
+- **Point of inflection:** where the curve changes from bending up to bending down ($f''''$ changes sign).
+```
+
+```formula
+- **First derivative test:** at a critical point, $f''$ changes $+ \to -$: maximum; $- \to +$: minimum; no change: neither.
+- **Second derivative test:** $f''(c) = 0$ and $f''''(c) < 0$: maximum; $f''''(c) > 0$: minimum; $f''''(c) = 0$: test fails, use the first derivative test.
+- **Closed interval $[a, b]$:** absolute max/min is the biggest/smallest of $f(a)$, $f(b)$ and $f$ at the critical points **inside** $[a, b]$.
+- **If $f'''' > 0$ everywhere** (convex, bowl shape): $f$ has **at most one** local minimum and **no** local maximum. It may have no minimum at all ($e^x$).
+- A **cubic** has at most 2 turning points and at least 1 real root. A polynomial of degree $n$ has at most $n - 1$ turning points.
+- **Derivative of an integral:** $\dfrac{d}{dx}\displaystyle\int_a^x g(t)\,dt = g(x)$.
+```
+
+```example Worked example 1: increasing and decreasing
+Where is $f(x) = x^3 - 3x^2 - 9x + 4$ decreasing?
+:::given $\given{f''(x) = 3x^2 - 6x - 9}$
+:::find the interval where $f''(x) < 0$
+:::step Factor.
+$3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$
+:::step The product is negative between the roots.
+$-1 < x < 3$
+:::answer $\ans{f \text{ decreases on } (-1, 3)}$ and increases outside it.
+```
+
+```example Worked example 2: local maximum and minimum
+Find the local maximum and minimum of $f(x) = x^3 - 6x^2 + 9x + 1$.
+:::given $\given{f''(x) = 3x^2 - 12x + 9, \; f''''(x) = 6x - 12}$
+:::find the turning points and their type
+:::step $f''(x) = 3(x - 1)(x - 3) = 0$.
+$x = 1, \; x = 3$
+:::step $f''''(1) = -6 < 0$: maximum. $f(1) = 1 - 6 + 9 + 1$.
+local max $= 5$ at $x = 1$
+:::step $f''''(3) = 6 > 0$: minimum. $f(3) = 27 - 54 + 27 + 1$.
+local min $= 1$ at $x = 3$
+:::answer $\ans{\text{max } 5 \text{ at } x = 1; \; \text{min } 1 \text{ at } x = 3}$
+```
+
+```example Worked example 3: absolute maximum on a closed interval
+Find the largest value of $f(x) = x^3 - 6x^2 + 9x + 1$ on $[0, 5]$.
+:::given the turning points $x = 1, 3$ from Worked example 2, both inside $[0, 5]$
+:::find the absolute maximum
+:::step Values at the turning points.
+$f(1) = 5, \; f(3) = 1$
+:::step Values at the ends.
+$f(0) = 1, \; f(5) = 125 - 150 + 45 + 1 = 21$
+:::answer $\ans{\text{absolute max} = 21 \text{ at } x = 5}$. The end point beats the local maximum. Always check the ends.
+```
+
+```example Worked example 4: a maximum on an open interval
+Find the maximum of $f(x) = x^2e^{-x}$ for $x > 0$.
+:::given $\given{f''(x) = 2xe^{-x} - x^2e^{-x} = xe^{-x}(2 - x)}$
+:::find the maximum value
+:::step For $x > 0$, $f'' = 0$ only at $x = 2$. Before 2, $f'' > 0$; after 2, $f'' < 0$.
+maximum at $x = 2$
+:::step Value.
+$f(2) = 4e^{-2}$
+:::answer $\ans{4e^{-2} \approx 0.54}$
+```
+
+```example Worked example 5: a minimum where the derivative does not exist
+Find the minimum of $f(x) = (x + 2)^{2/3}$.
+:::given $\given{f''(x) = \tfrac23 (x + 2)^{-1/3}}$
+:::find where the minimum is
+:::step $f''$ is never 0, but it does not exist at $x = -2$ (a cusp).
+critical point $x = -2$
+:::step $f(x) \ge 0$ always, and $f(-2) = 0$.
+lowest value 0
+:::answer $\ans{\text{minimum at } x = -2}$. A critical point can be where $f''$ does not exist.
+```
+
+```example Worked example 6: a function defined by an integral (GATE 2022 style)
+$f(x) = \displaystyle\int_0^x (t - 1)(t - 4)\,dt$. Where is $f$ decreasing?
+:::given the integrand $(t - 1)(t - 4)$
+:::find where $f''(x) < 0$
+:::step Derivative of an integral with upper limit $x$ is the integrand at $x$.
+$f''(x) = (x - 1)(x - 4)$
+:::step Negative between the roots.
+$1 < x < 4$
+:::answer $\ans{f \text{ decreases on } (1, 4)}$. No need to do the integration.
+```
+
+```example Worked example 7: counting minima of a squared function
+How many local minima does $f(x) = (x^2 - 1)^2$ have?
+:::given $\given{f''(x) = 2(x^2 - 1) \cdot 2x = 4x(x - 1)(x + 1)}$
+:::find the type of each critical point
+:::step Critical points.
+$x = -1, 0, 1$
+:::step $f(\pm1) = 0$ and $f \ge 0$ everywhere, so $\pm1$ are minima. $f(0) = 1$ is higher than its neighbours.
+two minima, one maximum
+:::answer $\ans{2 \text{ minima } (x = \pm1), \; 1 \text{ maximum } (x = 0)}$
+```
+
+```remember
+- Closed interval: compare $f$ at the ends and at the critical points inside. The answer is often at an end.
+- A critical point outside the interval does not count.
+- $f'''' > 0$ everywhere: at most one minimum, no maximum.
+- A downward parabola $-x^2 + \dots$ has only a maximum; an upward one only a minimum.
+```
+
+```watchout
+- $f''(c) = 0$ does not by itself mean a max or min: $x^3$ at 0 is a point of inflection.
+- Do not forget points where $f''$ does not exist.
+- "Maximum value" asks for $f(c)$, not $c$.
+```
+
+## Exercise 2C
+
+1. Where is $f(x) = 2x^3 - 9x^2 + 12x$ increasing?
+2. Find the local maximum and minimum values of $f(x) = 2x^3 - 9x^2 + 12x$.
+3. Find the absolute maximum and minimum of $f(x) = x^2 - 4x + 5$ on $[0, 5]$.
+4. Find the maximum of $f(x) = xe^{-2x}$ for $x > 0$.
+5. Find the minimum value of $f(x) = x + \dfrac1x$ for $x > 0$.
+6. $f(x) = \displaystyle\int_0^x t(t - 2)\,dt$. Where is $f$ decreasing?
+7. How many turning points can a polynomial of degree 4 have, at most?
+8. Find the maximum of $f(x) = 4 + 2x - x^2$.
+9. Is $x = 0$ a maximum, a minimum or neither for $f(x) = x^3$?
+10. Find the absolute maximum of $f(x) = x^3 - 3x$ on $[-2, 3]$.
+
+**Answers:** 1. $x < 1$ and $x > 2$ 2. max $5$ at $x = 1$, min $4$ at $x = 2$ 3. max $10$ (at 5), min $1$ (at 2) 4. $\tfrac{1}{2e} \approx 0.184$ (at $x = \tfrac12$) 5. 2 (at $x = 1$) 6. $(0, 2)$ 7. 3 8. 5 (at $x = 1$) 9. neither (inflection) 10. 18 (at $x = 3$)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals'), 1, 'Definite integrals and area', 'A definite integral $\int_a^b f(x)\,dx$ is the signed area under the curve from $a$ to $b$. GATE rarely asks for long integration. It asks for **short cuts**: odd functions, symmetry, integration by parts, and areas.
+
+## Standard integrals and integration by parts
+
+```formula
+- $\int x^n dx = \dfrac{x^{n+1}}{n+1}$ $(n \ne -1)$, $\;\int \dfrac1x dx = \ln|x|$, $\;\int e^{ax} dx = \dfrac{e^{ax}}{a}$.
+- $\int \sin ax\, dx = -\dfrac{\cos ax}{a}$, $\;\int \cos ax\, dx = \dfrac{\sin ax}{a}$, $\;\int \dfrac{dx}{1 + x^2} = \tan^{-1}x$.
+- **By parts:** $\int u\,v\,dx = u\int v\,dx - \int\left(u''\int v\,dx\right)dx$. Choose $u$ in the order **LIATE**: Log, Inverse trig, Algebraic, Trig, Exponential.
+- Product to sum: $\sin A\cos B = \tfrac12[\sin(A + B) + \sin(A - B)]$, $\;\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$.
+```
+
+```example Worked example 1: integration by parts
+Find $\displaystyle\int_0^1 x e^{2x}\,dx$.
+:::given $u = x$ (algebraic), $v = e^{2x}$ (exponential)
+:::find the value
+:::step By parts.
+$\left[x\dfrac{e^{2x}}{2}\right]_0^1 - \displaystyle\int_0^1 \dfrac{e^{2x}}{2}dx$
+:::step First part: $\dfrac{e^2}{2}$. Second part: $\left[\dfrac{e^{2x}}{4}\right]_0^1 = \dfrac{e^2 - 1}{4}$.
+$\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
+:::answer $\ans{\dfrac{e^2 + 1}{4} \approx 2.10}$
+```
+
+## Properties that save time
+
+```formula
+- **Odd function** ($f(-x) = -f(x)$): $\int_{-a}^{a} f(x)\,dx = 0$. **Even function**: $\int_{-a}^{a} f\,dx = 2\int_0^a f\,dx$.
+- Odd $\times$ even = odd; odd $\times$ odd = even. $\sin$ is odd, $\cos$ is even.
+- $\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx$ (the "$a + b - x$" trick).
+- **Orthogonality** (integers $m \ne n$, both positive): $\int_0^{2\pi} \sin mx\sin nx\,dx = 0$, $\int_0^{2\pi} \cos mx\cos nx\,dx = 0$, and $\int_0^{2\pi} \sin mx\cos nx\,dx = 0$ for all integers. For $m = n \ne 0$: $\int_0^{2\pi} \sin^2 mx\,dx = \pi$.
+- $\displaystyle\int_0^{\infty} \dfrac{\sin ax}{x}dx = \dfrac{\pi}{2}$ $(a > 0)$, so $\displaystyle\int_{-\infty}^{\infty} \dfrac{\sin ax}{x}dx = \pi$.
+- $\displaystyle\int_0^{\infty} \dfrac{dx}{1 + x^2} = \dfrac{\pi}{2}$, $\;\displaystyle\int_0^{\infty} e^{-ax}dx = \dfrac1a$.
+- **Wallis:** $\int_0^{\pi/2} \sin^2 x\,dx = \int_0^{\pi/2}\cos^2 x\,dx = \dfrac\pi4$.
+```
+
+```example Worked example 2: an odd integrand
+Find $\displaystyle\int_{-\pi}^{\pi} x^2\sin x\,dx$.
+:::given $x^2$ is even, $\sin x$ is odd
+:::find the value
+:::step Even $\times$ odd is odd, and the limits are symmetric.
+the area left of 0 cancels the area right of 0
+:::answer $\ans{0}$, without integrating.
+```
+
+```example Worked example 3: the a + b − x trick
+Find $I = \displaystyle\int_0^{\pi/2} \dfrac{\sin x}{\sin x + \cos x}dx$.
+:::given $a + b - x = \tfrac\pi2 - x$ turns $\sin$ into $\cos$
+:::find $\find{I}$
+:::step Replace $x$ by $\tfrac\pi2 - x$.
+$I = \displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\cos x + \sin x}dx$
+:::step Add the two forms of $I$.
+$2I = \displaystyle\int_0^{\pi/2} 1\,dx = \dfrac\pi2$
+:::answer $\ans{I = \dfrac\pi4}$
+```
+
+```example Worked example 4: an average with product-to-sum
+Find $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ for a fixed $t$.
+:::given $\given{\sin A\cos B = \tfrac12[\sin(A + B) + \sin(A - B)]}$ with $A = t - \tau$, $B = \tau$
+:::find the value
+:::step Rewrite the integrand.
+$\tfrac12[\sin t + \sin(t - 2\tau)]$
+:::step Over a full period of $\tau$, $\sin(t - 2\tau)$ averages to 0; $\sin t$ is a constant.
+$\dfrac{1}{2\pi} \cdot \tfrac12 \cdot 2\pi\sin t$
+:::answer $\ans{\tfrac12\sin t}$
+```
+
+```example Worked example 5: the integral of the fractional part
+$[x]$ is the largest integer $\le x$. Find $\displaystyle\int_{0}^{2} (x - [x])\,dx$.
+:::given $x - [x]$ is a sawtooth: it rises from 0 to 1 on each unit interval, then drops
+:::find the area
+:::step Each unit interval is a triangle of base 1 and height 1.
+area $\tfrac12$ each
+:::step Two such intervals.
+$2 \times \tfrac12$
+:::answer $\ans{1}$. Any interval of length 1 gives $\tfrac12$, wherever it starts.
+```
+
+```example Worked example 6: distance and displacement
+A particle moves with velocity $v = \cos t$ m/s from $t = 0$. Find the displacement and the distance covered by $t = \pi$.
+:::given displacement $= \int v\,dt$, distance $= \int |v|\,dt$
+:::find both
+:::step Displacement.
+$\int_0^{\pi}\cos t\,dt = [\sin t]_0^\pi = 0$
+:::step Distance: $v > 0$ up to $\tfrac\pi2$, then $v < 0$. Split.
+$\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
+:::answer $\ans{\text{displacement } 0 \text{ m, distance } 2 \text{ m}}$. The particle went 1 m out and came back.
+```
+
+## Area
+
+```formula
+- Area between $y = f(x)$ (upper) and $y = g(x)$ (lower) from $a$ to $b$: $\int_a^b [f(x) - g(x)]\,dx$. Find $a$, $b$ where the curves meet.
+- Area in polar form $r = r(\theta)$: $A = \dfrac12\displaystyle\int r^2\,d\theta$.
+- Circle of radius $a$: $\pi a^2$. Ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$: $\pi ab$. The square $|x| + |y| = 1$ (a diamond): area 2.
+- Cardioid $r = a(1 + \cos\theta)$: area $\dfrac{3\pi a^2}{2}$.
+- The line integral $\oint(-y\,dx + x\,dy)$ around a closed curve equals **twice the area** inside it (Green''s theorem, Chapter 4).
+```
+
+```example Worked example 7: area between two curves
+Find the area between $y = x$ and $y = x^2$.
+:::given the curves meet where $x = x^2$
+:::find the area
+:::step Meeting points.
+$x = 0, \; x = 1$
+:::step Between them $x > x^2$ (try $x = 0.5$: $0.5 > 0.25$).
+$\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13$
+:::answer $\ans{\tfrac16}$
+```
+
+```example Worked example 8: area of a cardioid
+Find the area inside $r = 1 + \cos\theta$.
+:::given $\given{A = \tfrac12\int_0^{2\pi} r^2\,d\theta}$
+:::find $\find{A}$
+:::step Expand $r^2$.
+$1 + 2\cos\theta + \cos^2\theta$
+:::step Over $0$ to $2\pi$: $\int 1 = 2\pi$, $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$.
+$2\pi + 0 + \pi = 3\pi$
+:::answer $\ans{A = \tfrac12 \times 3\pi = \tfrac{3\pi}{2} \approx 4.71}$
+```
+
+```remember
+- Symmetric limits: check odd/even first. Odd integrand gives 0.
+- Distance uses $|v|$; split where $v$ changes sign.
+- Polar area $\tfrac12\int r^2 d\theta$.
+```
+
+```watchout
+- Orthogonality of $\sin mx\sin nx$ needs **integers** and a **full period**; it fails for $n = -m$ (then the product is $-\sin^2 mx$).
+- For area, do not let positive and negative parts cancel: split at the crossing points.
+```
+
+## Exercise 2D
+
+1. Find $\displaystyle\int_0^{1} xe^{x}\,dx$.
+2. Find $\displaystyle\int_{-1}^{1} x^3\cos x\,dx$.
+3. Find $\displaystyle\int_0^{\pi} \sin^2 x\,dx$.
+4. Find $\displaystyle\int_0^{2\pi} \sin 2x\sin 3x\,dx$.
+5. Find $\displaystyle\int_{-\infty}^{\infty} \dfrac{\sin 4x}{x}dx$.
+6. Find $\displaystyle\int_{0.5}^{1.5} (x - [x])\,dx$.
+7. Find the area between $y = x^2$ and $y = 4$.
+8. Find the area inside $r = 2(1 + \cos\theta)$.
+9. Velocity $v = \sin t$ m/s. Find the distance covered from $t = 0$ to $t = 2\pi$.
+10. Find $\displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\sin x + \cos x}dx$.
+
+**Answers:** 1. 1 2. 0 3. $\tfrac\pi2$ 4. 0 5. $\pi$ 6. $\tfrac12$ 7. $\tfrac{32}{3}$ 8. $6\pi$ 9. 4 m 10. $\tfrac\pi4$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-partial-derivatives'), 1, 'Partial derivatives', 'When a function has two or more inputs, like $f(x, y)$, we can change one input at a time. The rate of change with respect to one input, holding the others fixed, is a **partial derivative**. GATE asks for simple partial derivatives and for maxima and minima of $f(x, y)$.
+
+## Partial derivatives
+
+```definition
+- $\dfrac{\partial f}{\partial x}$ (also $f_x$): differentiate with respect to $x$, treating $y$ (and $z$) as constants.
+- Second order: $f_{xx} = \dfrac{\partial^2 f}{\partial x^2}$, $f_{yy}$, and the mixed $f_{xy} = \dfrac{\partial^2 f}{\partial y\,\partial x}$. For smooth functions $f_{xy} = f_{yx}$.
+```
+
+```formula
+- **Total differential:** $df = f_x\,dx + f_y\,dy$.
+- **Chain rule:** if $x = x(t)$ and $y = y(t)$, then $\dfrac{df}{dt} = f_x\dfrac{dx}{dt} + f_y\dfrac{dy}{dt}$.
+- **Euler''s theorem:** if $f$ is homogeneous of degree $n$ (every term has total power $n$), then $x f_x + y f_y = n f$.
+```
+
+```example Worked example 1: first and second partial derivatives
+$f(x, y) = x^3y^2 + 4xy$. Find $f_x$, $f_y$ and $f_{xy}$.
+:::given $\given{f = x^3y^2 + 4xy}$
+:::find the partial derivatives
+:::step $y$ constant.
+$f_x = 3x^2y^2 + 4y$
+:::step $x$ constant.
+$f_y = 2x^3y + 4x$
+:::step Differentiate $f_x$ with respect to $y$.
+$f_{xy} = 6x^2y + 4$
+:::answer $\ans{f_x = 3x^2y^2 + 4y, \; f_y = 2x^3y + 4x, \; f_{xy} = 6x^2y + 4}$ (and $f_{yx}$ from $f_y$ is the same).
+```
+
+```example Worked example 2: a partial derivative at a point (GATE 2017 style)
+$f(x, y, z) = (x^2 + 3y)(y + z^2)$. Find $\dfrac{\partial f}{\partial x}$ at $(1, 2, 1)$.
+:::given only the first bracket contains $x$
+:::find $f_x(1, 2, 1)$
+:::step Treat $(y + z^2)$ as a constant.
+$f_x = 2x(y + z^2)$
+:::step Put in the point.
+$2(1)(2 + 1) = 6$
+:::answer $\ans{6}$. Expanding the product first only wastes time.
+```
+
+```example Worked example 3: Euler''s theorem
+Verify Euler''s theorem for $f = x^2 + 3xy + y^2$.
+:::given every term has degree 2, so $n = 2$
+:::find $\find{xf_x + yf_y}$
+:::step $f_x = 2x + 3y$, $f_y = 3x + 2y$.
+$x(2x + 3y) + y(3x + 2y)$
+:::step Expand.
+$2x^2 + 6xy + 2y^2 = 2f$
+:::answer $\ans{xf_x + yf_y = 2f}$
+```
+
+## Maxima and minima of f(x, y)
+
+```formula
+- Step 1: solve $f_x = 0$ and $f_y = 0$ together (stationary points).
+- Step 2: at each point find $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$.
+- $rt - s^2 > 0$ and $r > 0$: **minimum**. $rt - s^2 > 0$ and $r < 0$: **maximum**. $rt - s^2 < 0$: **saddle point** (neither). $rt - s^2 = 0$: test fails.
+- If $f$ depends only on $u = x + y$, then $f$ has the same value all along each line $x + y = $ constant, so a minimum is reached on a **whole line** (infinitely many points).
+```
+
+```example Worked example 4: a minimum of two variables
+Find the minimum of $f(x, y) = x^2 + y^2 - 4x + 6y + 15$.
+:::given $\given{f_x = 2x - 4, \; f_y = 2y + 6}$
+:::find the minimum value
+:::step Stationary point.
+$x = 2, \; y = -3$
+:::step $r = 2$, $s = 0$, $t = 2$: $rt - s^2 = 4 > 0$ and $r > 0$.
+minimum
+:::step Value: $4 + 9 - 8 - 18 + 15$.
+$2$
+:::answer $\ans{\text{min } 2 \text{ at } (2, -3)}$. Check by completing squares: $(x - 2)^2 + (y + 3)^2 + 2$.
+```
+
+```example Worked example 5: a saddle point
+Classify the stationary point of $f(x, y) = xy$.
+:::given $\given{f_x = y, \; f_y = x}$
+:::find its type
+:::step Stationary point.
+$(0, 0)$
+:::step $r = 0$, $s = 1$, $t = 0$: $rt - s^2 = -1 < 0$.
+saddle point
+:::answer $\ans{\text{saddle point at } (0, 0)}$: $f$ is positive in two quarters and negative in the other two.
+```
+
+```example Worked example 6: a whole line of minimizers (GATE 2025 style)
+Find all points where $f(x, y) = (x - y)^2 + (x - y - 2)^2$ is smallest.
+:::given $f$ depends only on $u = x - y$
+:::find the set of minimizers
+:::step Write $g(u) = u^2 + (u - 2)^2$. $g''(u) = 2u + 2(u - 2) = 0$.
+$u = 1$
+:::step Every point with $x - y = 1$ gives the same smallest value $g(1) = 2$.
+a straight line
+:::answer $\ans{\text{infinitely many minimizers: the line } x - y = 1}$. Here $rt - s^2 = 4 \cdot 4 - (-4)^2 = 0$, so the test would have failed.
+```
+
+```remember
+- Partial derivative: hold the other variables fixed.
+- $rt - s^2 > 0$: max or min (sign of $r$ decides). $< 0$: saddle.
+- Euler: $xf_x + yf_y = nf$ for a homogeneous function of degree $n$.
+```
+
+```watchout
+- In $f_x$, a term with no $x$ in it differentiates to 0, even if it has $y$ in it.
+- $rt - s^2 = 0$ does not mean "no minimum"; look at the function itself.
+```
+
+## Exercise 2E
+
+1. $f = x^2y + \sin y$. Find $f_x$ and $f_y$.
+2. $f = e^{xy}$. Find $f_x$ and $f_{xy}$.
+3. $f(x, y, z) = xyz + x^2$. Find $f_x$ at $(1, 2, 3)$.
+4. $f = x^3 + y^3$, homogeneous of degree 3. Find $xf_x + yf_y$ in terms of $f$.
+5. $f = x^2y$, $x = t$, $y = t^2$. Find $\dfrac{df}{dt}$.
+6. Find the minimum of $f = x^2 + y^2 + 2x - 2y$.
+7. Classify the stationary point of $f = x^2 - y^2$.
+8. Find the maximum of $f = 10 - x^2 - 2y^2$.
+9. How many points minimize $f = (x + 2y)^2$?
+
+**Answers:** 1. $f_x = 2xy$, $f_y = x^2 + \cos y$ 2. $f_x = ye^{xy}$, $f_{xy} = e^{xy}(1 + xy)$ 3. 8 4. $3f$ 5. $4t^3$ 6. $-2$ at $(-1, 1)$ 7. saddle point at $(0, 0)$ 8. 10 at $(0, 0)$ 9. infinitely many (the line $x + 2y = 0$)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-multiple-integrals'), 1, 'Double integrals and volume', 'A double integral $\iint_R f(x, y)\,dx\,dy$ adds up $f$ over a region $R$ of the $xy$ plane. If $f$ is a height, the answer is the **volume** under the surface; if $f = 1$, it is the **area** of $R$. GATE asks you to set up the limits, change the order, or work out a small volume.
+
+## Working out a double integral
+
+```formula
+- Do the **inner** integral first, holding the outer variable fixed, then the outer one.
+- Rectangle $a \le x \le b$, $c \le y \le d$: limits are all constants, and the order does not matter.
+- If $f(x, y) = g(x)h(y)$ on a rectangle: $\iint f = \left(\int g\,dx\right)\left(\int h\,dy\right)$.
+- Region between curves: for each fixed $x$ from $a$ to $b$, $y$ runs from the lower curve $y_1(x)$ to the upper curve $y_2(x)$:
+$$\int_{x=a}^{b}\int_{y = y_1(x)}^{y_2(x)} f(x, y)\,dy\,dx$$
+- **Volume** under $z = f(x, y)$ over $R$: $\iint_R f\,dA$. **Area** of $R$: $\iint_R 1\,dA$.
+```
+
+```example Worked example 1: a rectangle
+Find $\displaystyle\int_0^1\int_0^2 xy^2\,dy\,dx$.
+:::given a rectangle and a product $x \cdot y^2$
+:::find the value
+:::step Split into two single integrals.
+$\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
+:::step Each one.
+$\tfrac12 \times \tfrac83$
+:::answer $\ans{\tfrac43}$
+```
+
+```example Worked example 2: volume over a triangle (GATE 2015 style)
+Find the volume under $z = e^{y}$ over the triangle bounded by $y = x$, $y = 0$ and $x = 1$.
+:::given the triangle: for each $x$ from 0 to 1, $y$ goes from 0 up to $x$
+:::find the volume
+:::step Inner integral in $y$.
+$\int_0^x e^y\,dy = e^x - 1$
+:::step Outer integral in $x$.
+$\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
+:::answer $\ans{e - 2 \approx 0.718}$
+```
+
+```example Worked example 3: a region between two curves
+Set up and find the area of the region where $y > x^2$ and $x > y^2$ (inside the unit square).
+:::given the curves $y = x^2$ and $x = y^2$ (that is $y = \sqrt x$) meet at $(0, 0)$ and $(1, 1)$
+:::find the area
+:::step For each $x$ from 0 to 1, $y$ runs from $x^2$ (lower) to $\sqrt{x}$ (upper).
+$\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
+:::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
+$\tfrac13$
+:::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+```
+
+## Changing the order of integration
+
+```example Worked example 4: reversing the order
+Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
+:::given for each $x$ in $[0, 1]$, $y$ runs from $x$ to 1: the triangle above the line $y = x$
+:::find the same region with $x$ inside
+:::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
+$\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
+:::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+```
+
+## Change of variables and polar form
+
+```formula
+- New variables $u(x, y)$, $v(x, y)$: $dx\,dy = |J|\,du\,dv$, where $J = \dfrac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix}$.
+- Polar: $x = r\cos\theta$, $y = r\sin\theta$, $\;dx\,dy = r\,dr\,d\theta$.
+- Change the **limits** too: find where the old boundaries go in the new variables.
+```
+
+```example Worked example 5: change of variables
+Rewrite $\displaystyle\int_0^4\int_{y}^{y + 2} (x - y)\,dx\,dy$ using $u = x - y$, $v = y$.
+:::given $\given{x = u + v, \; y = v}$
+:::find the new integral
+:::step Jacobian: $x_u = 1$, $x_v = 1$, $y_u = 0$, $y_v = 1$.
+$J = 1 \cdot 1 - 1 \cdot 0 = 1$
+:::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
+$u: 0 \to 2, \; v: 0 \to 4$
+:::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+```
+
+```example Worked example 6: polar form
+Find $\displaystyle\iint_R (x^2 + y^2)\,dx\,dy$ over the disc $x^2 + y^2 \le 4$.
+:::given $x^2 + y^2 = r^2$, $r$ from 0 to 2, $\theta$ from 0 to $2\pi$
+:::find the value
+:::step Change to polar, remembering the extra $r$.
+$\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
+:::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
+$8\pi$
+:::answer $\ans{8\pi \approx 25.1}$
+```
+
+```remember
+- Draw the region before writing limits.
+- Inner limits may depend on the outer variable, never the other way round.
+- Polar: $dx\,dy = r\,dr\,d\theta$. Change of variables: multiply by $|J|$.
+```
+
+```watchout
+- The outer limits must be **numbers**. An answer like $\int_{y = x^2}^{1}\int_{x = y^2}^{1}$ has variables outside, so it cannot be right.
+- Do not forget the $r$ in polar form, or the Jacobian when you substitute.
+```
+
+## Exercise 2F
+
+1. Find $\displaystyle\int_0^2\int_0^3 (x + y)\,dy\,dx$.
+2. Find $\displaystyle\int_0^1\int_0^x y\,dy\,dx$.
+3. Find the volume under $z = x + y$ over the square $0 \le x \le 1$, $0 \le y \le 1$.
+4. Reverse the order of $\displaystyle\int_0^2\int_0^{x} f\,dy\,dx$.
+5. Find the area between $y = x$ and $y = x^2$ as a double integral.
+6. Find $\displaystyle\iint dx\,dy$ over the disc $x^2 + y^2 \le 9$ using polar form.
+7. With $u = x + y$, $v = x - y$, find $|J| = \left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|$.
+8. Find $\displaystyle\int_0^1\int_0^1 e^{x + y}\,dx\,dy$.
+
+**Answers:** 1. 15 2. $\tfrac16$ 3. 1 4. $\int_0^2\int_y^2 f\,dx\,dy$ 5. $\int_0^1\int_{x^2}^{x} dy\,dx = \tfrac16$ 6. $9\pi$ 7. $\tfrac12$ 8. $(e - 1)^2 \approx 2.95$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-series'), 1, 'Series and Taylor expansion', 'A **series** adds up infinitely many terms. Some sums have a finite value (they **converge**). A **Taylor series** writes a function as an endless polynomial, which lets us read off one coefficient without heavy work. GATE asks for a sum like $\sum n\alpha^n$ or for one coefficient of a Taylor series.
+
+## Sums worth knowing
+
+```formula
+- Geometric series ($|r| < 1$): $\displaystyle\sum_{n=0}^{\infty} r^n = 1 + r + r^2 + \dots = \frac{1}{1 - r}$, and $a + ar + ar^2 + \dots = \dfrac{a}{1 - r}$.
+- Differentiate it and multiply by $r$: $\displaystyle\sum_{n=0}^{\infty} n r^n = \frac{r}{(1 - r)^2}$ for $|r| < 1$.
+- $1 + 2 + \dots + n = \dfrac{n(n + 1)}{2}$, $\;1^2 + 2^2 + \dots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
+- **p-series:** $\sum \dfrac{1}{n^p}$ converges for $p > 1$ and diverges for $p \le 1$ ($\sum\frac1n$ diverges).
+- **Ratio test:** if $\left|\dfrac{a_{n+1}}{a_n}\right| \to L$, the series converges for $L < 1$ and diverges for $L > 1$.
+```
+
+```example Worked example 1: a geometric series
+Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \dots$
+:::given first term $a = 1$, ratio $r = \tfrac13$
+:::find the sum
+:::step $|r| < 1$, so it converges.
+$\dfrac{1}{1 - \frac13}$
+:::answer $\ans{\tfrac32}$
+```
+
+```example Worked example 2: the sum of n r^n
+Find $\displaystyle\sum_{n=0}^{\infty} \frac{n}{2^n}$.
+:::given $\given{r = \tfrac12}$
+:::find the sum
+:::step Use $\dfrac{r}{(1 - r)^2}$.
+$\dfrac{1/2}{(1/2)^2}$
+:::answer $\ans{2}$
+```
+
+```example Worked example 3: the ratio test
+Does $\displaystyle\sum_{n=1}^{\infty} \frac{n^2}{3^n}$ converge?
+:::given $\given{a_n = \dfrac{n^2}{3^n}}$
+:::find $\find{L}$
+:::step Ratio.
+$\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^2}{n^2} \cdot \dfrac13$
+:::step As $n \to \infty$, $\dfrac{(n + 1)^2}{n^2} \to 1$.
+$L = \tfrac13 < 1$
+:::answer $\ans{\text{converges}}$
+```
+
+## Taylor and Maclaurin series
+
+```formula
+- **Taylor series about $x = a$:** $f(x) = f(a) + f''(a)(x - a) + \dfrac{f''''(a)}{2!}(x - a)^2 + \dfrac{f''''''(a)}{3!}(x - a)^3 + \dots$
+- **Maclaurin series** is the Taylor series about $a = 0$. The coefficient of $x^n$ is $\dfrac{f^{(n)}(0)}{n!}$.
+- $e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dots$ $\qquad \sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dots$ $\qquad \cos x = 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dots$
+- $\ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dots$ $(|x| < 1)$ $\qquad \dfrac{1}{1 - x} = 1 + x + x^2 + \dots$ $(|x| < 1)$
+- $(1 + x)^n = 1 + nx + \dfrac{n(n - 1)}{2!}x^2 + \dots$
+- **Even** functions ($\cos x$, $e^{x^2}$) have only even powers; **odd** functions ($\sin x$, $\tan x$) only odd powers.
+- Replace $x$ by $2x$, $-x$, $x^2$ inside a known series to get a new one.
+```
+
+```example Worked example 4: one coefficient
+Find the coefficient of $x^3$ in the Maclaurin series of $e^{2x}$.
+:::given $\given{e^u = \sum \dfrac{u^n}{n!}}$ with $u = 2x$
+:::find the $x^3$ coefficient
+:::step The $n = 3$ term.
+$\dfrac{(2x)^3}{3!} = \dfrac{8x^3}{6}$
+:::answer $\ans{\tfrac43}$
+```
+
+```example Worked example 5: substituting x²
+Find the first three non-zero terms of $e^{x^2}$, and the coefficient of $x^5$.
+:::given replace $x$ by $x^2$ in $e^x$
+:::find the series
+:::step Substitute.
+$1 + x^2 + \dfrac{x^4}{2!} + \dfrac{x^6}{3!} + \dots$
+:::step Only even powers appear.
+coefficient of $x^5$ is 0
+:::answer $\ans{1 + x^2 + \tfrac{x^4}{2}; \; x^5 \text{ coefficient } = 0}$
+```
+
+```example Worked example 6: Taylor series about a point other than 0
+Find the Taylor series of $\ln x$ about $x = 1$ up to $(x - 1)^3$.
+:::given $\given{f(1) = 0, \; f'' = \tfrac1x, \; f'''' = -\tfrac1{x^2}, \; f'''''' = \tfrac{2}{x^3}}$
+:::find the first terms
+:::step At $x = 1$: $f'' = 1$, $f'''' = -1$, $f'''''' = 2$.
+$0 + 1(x - 1) - \dfrac{1}{2!}(x - 1)^2 + \dfrac{2}{3!}(x - 1)^3$
+:::answer $\ans{(x - 1) - \tfrac12(x - 1)^2 + \tfrac13(x - 1)^3 - \dots}$
+```
+
+```remember
+- $\sum r^n = \dfrac{1}{1 - r}$, $\;\sum nr^n = \dfrac{r}{(1 - r)^2}$, both for $|r| < 1$.
+- Coefficient of $x^n$ in Maclaurin: $\dfrac{f^{(n)}(0)}{n!}$.
+- Even function: odd-power coefficients are 0.
+```
+
+```watchout
+- A geometric series converges only for $|r| < 1$.
+- Terms going to 0 do not prove convergence: $\sum\frac1n$ diverges.
+```
+
+## Exercise 2G
+
+1. Find $2 + 1 + \tfrac12 + \tfrac14 + \dots$
+2. Find $\displaystyle\sum_{n=0}^{\infty} \frac{n}{3^n}$.
+3. Does $\displaystyle\sum \frac{1}{n^{1.5}}$ converge?
+4. Find the coefficient of $x^4$ in $\cos x$.
+5. Find the coefficient of $x^3$ in $\sin 2x$.
+6. Find the coefficient of $x^6$ in $e^{x^2}$.
+7. Find the first three terms of $\dfrac{1}{1 + x}$.
+8. Find $\alpha$ in $(0, 1)$ with $\displaystyle\sum_{n=0}^{\infty} \alpha^n = 4$.
+
+**Answers:** 1. 4 2. $\tfrac34$ 3. Yes ($p = 1.5 > 1$) 4. $\tfrac1{24}$ 5. $-\tfrac43$ 6. $\tfrac16$ 7. $1 - x + x^2$ 8. $\tfrac34$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-algebra-tools'), 1, 'Algebra toolkit: polynomials, equations and circles', 'A few GATE maths questions are plain algebra: the roots of a polynomial, a pair of equations to solve, or two circles. They are quick marks if you know a handful of facts. This lesson collects them.
+
+## Roots of a polynomial
+
+```formula
+- A polynomial of degree $n$ has exactly $n$ roots (counting repeats and complex roots).
+- **Real coefficients:** complex roots come in **conjugate pairs** $a \pm jb$. So an **odd**-degree real polynomial has **at least one real root**.
+- **Sum and product (cubic $ax^3 + bx^2 + cx + d$):** sum of roots $= -\dfrac{b}{a}$, sum of products two at a time $= \dfrac{c}{a}$, product $= -\dfrac{d}{a}$. Quadratic $ax^2 + bx + c$: sum $-\dfrac ba$, product $\dfrac ca$.
+- If $d = 0$, then $x = 0$ is a root.
+- **Root in an interval:** if $p(a)$ and $p(b)$ have opposite signs, there is at least one root between $a$ and $b$. If $p$ is also only increasing (or only decreasing) there, there is **exactly one**.
+- Factor by grouping: $x^3 + x^2 + x + 1 = x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1)$.
+```
+
+```example Worked example 1: factor by grouping
+Find the roots of $x^3 - 2x^2 + 4x - 8 = 0$.
+:::given four terms, try grouping in pairs
+:::find the three roots
+:::step Group.
+$x^2(x - 2) + 4(x - 2) = (x - 2)(x^2 + 4)$
+:::step Solve each factor.
+$x = 2$, $\;x^2 = -4 \Rightarrow x = \pm 2j$
+:::answer $\ans{2, \; 2j, \; -2j}$. The complex roots come as a conjugate pair, as they must with real coefficients.
+```
+
+```example Worked example 2: sum and product of roots
+For $2x^3 - 6x^2 + 5x - 4 = 0$, find the sum and the product of the roots.
+:::given $\given{a = 2, b = -6, c = 5, d = -4}$
+:::find sum and product
+:::step Sum $= -\dfrac{b}{a}$.
+$\dfrac{6}{2} = 3$
+:::step Product $= -\dfrac{d}{a}$.
+$\dfrac{4}{2} = 2$
+:::answer $\ans{\text{sum } 3, \; \text{product } 2}$
+```
+
+```example Worked example 3: counting roots in an interval
+How many roots does $p(x) = x^3 - 6x + 2$ have in $(0, 1)$?
+:::given $\given{p(0) = 2, \; p(1) = 1 - 6 + 2 = -3}$
+:::find the number of roots
+:::step Opposite signs: at least one root.
+at least 1
+:::step $p''(x) = 3x^2 - 6 < 0$ for $0 < x < 1$, so $p$ only falls there.
+it crosses zero once
+:::answer $\ans{\text{exactly one root in } (0, 1)}$
+```
+
+```example Worked example 4: complex coefficients
+$p(z) = z^2 + (1 + j)z + 1$. Can both roots be real?
+:::given the sum of the roots is $-(1 + j)$
+:::find whether both can be real
+:::step Two real numbers always add up to a real number.
+but $-(1 + j)$ is not real
+:::answer $\ans{\text{No, the roots cannot all be real}}$. With complex coefficients the conjugate-pair rule does **not** apply.
+```
+
+## Simultaneous equations
+
+```formula
+- Make one variable the subject from the simpler (linear) equation and substitute in the other.
+- Check every answer in **both** original equations, and against conditions in the question ("integers", "$\sqrt{x}$ is defined", and so on).
+```
+
+```example Worked example 5: one linear and one quadratic equation
+Solve $x + y = 5$ and $x^2 + y^2 = 13$.
+:::given $\given{y = 5 - x}$
+:::find $\find{x, y}$
+:::step Substitute.
+$x^2 + (5 - x)^2 = 13 \Rightarrow 2x^2 - 10x + 12 = 0$
+:::step Divide by 2 and factor.
+$(x - 2)(x - 3) = 0$
+:::answer $\ans{(2, 3) \text{ or } (3, 2)}$. Both give $x + y = 5$ and $4 + 9 = 13$.
+```
+
+```example Worked example 6: a hidden square
+Solve $y^2 - 4y + 4 = x$ and $\sqrt x + y = 6$, with $y \ge 2$.
+:::given $\given{y^2 - 4y + 4 = (y - 2)^2}$
+:::find $\find{x, y}$
+:::step So $\sqrt x = |y - 2| = y - 2$ (as $y \ge 2$).
+$(y - 2) + y = 6$
+:::step Solve.
+$y = 4$, $\sqrt x = 2$, $x = 4$
+:::answer $\ans{x = 4, \; y = 4}$
+```
+
+## Circles
+
+```formula
+- Circle with centre $(h, k)$ and radius $r$: $(x - h)^2 + (y - k)^2 = r^2$.
+- General form $x^2 + y^2 + 2gx + 2fy + c = 0$: centre $(-g, -f)$, radius $\sqrt{g^2 + f^2 - c}$.
+- Two circles cut **orthogonally** (their tangents at a meeting point are at right angles) when $d^2 = r_1^2 + r_2^2$, where $d$ is the distance between the centres. Same thing: $2g_1g_2 + 2f_1f_2 = c_1 + c_2$.
+- Subtracting the equations of two meeting circles gives the straight line through their meeting points.
+```
+
+```example Worked example 7: orthogonal circles
+The circles $x^2 + y^2 = 4$ and $(x - 3)^2 + y^2 = r^2$ cut orthogonally. Find $r$.
+:::given centres $(0, 0)$ and $(3, 0)$, so $d = 3$; $r_1 = 2$
+:::find $\find{r}$
+:::step Orthogonal: $d^2 = r_1^2 + r^2$.
+$9 = 4 + r^2$
+:::answer $\ans{r = \sqrt5}$
+```
+
+```example Worked example 8: the line through the meeting points
+Find the line through the meeting points of $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2 = 1$.
+:::given two circles of radius 1
+:::find the common line
+:::step Expand the second: $x^2 - 2x + 1 + y^2 = 1$. Subtract the first.
+$-2x + 1 = 0$
+:::answer $\ans{x = \tfrac12}$. Both meeting points lie on it: $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$.
+```
+
+```remember
+- Real coefficients: complex roots in conjugate pairs; odd degree has a real root.
+- Sign change plus only-increasing (or only-decreasing) means exactly one root.
+- Orthogonal circles: $d^2 = r_1^2 + r_2^2$.
+```
+
+```watchout
+- With **complex** coefficients, roots need not come in conjugate pairs.
+- A polynomial with real coefficients can have all roots equal: $(x - 1)^3$.
+```
+
+## Exercise 2H
+
+1. Find the roots of $x^3 + 2x^2 + x + 2 = 0$.
+2. Find the sum and product of the roots of $x^3 - 7x + 6 = 0$.
+3. How many real roots must a real cubic have at least?
+4. How many roots does $x^3 + x - 1$ have in $(0, 1)$?
+5. Solve $x - y = 1$ and $xy = 6$ for positive $x, y$.
+6. Find the centre and radius of $x^2 + y^2 - 4x + 6y - 3 = 0$.
+7. Do $x^2 + y^2 = 9$ and $(x - 5)^2 + y^2 = 16$ cut orthogonally?
+8. Integers $x, y$ satisfy $x + y = 7$ and $x^2 + y^2 = 25$. Find $|x - y|$.
+
+**Answers:** 1. $-2, \; j, \; -j$ 2. sum 0, product $-6$ 3. one 4. exactly one 5. $x = 3$, $y = 2$ 6. centre $(2, -3)$, radius 4 7. Yes ($25 = 9 + 16$) 8. 1
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-chapter-summary'), 1, 'Calculus at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- $\lim_{x\to0}\dfrac{\sin x}{x} = 1$, $\lim_{x\to0}\dfrac{1 - \cos x}{x^2} = \tfrac12$, $\lim_{x\to0}\dfrac{e^x - 1}{x} = 1$, $\lim(1 + x)^{1/x} = e$. L''Hospital for $\tfrac00$, $\tfrac\infty\infty$.
+- Continuous: LHL $=$ RHL $= f(a)$. Differentiable: LHD $=$ RHD. Piecewise joint: match values, then slopes.
+- Chain rule: $\dfrac{d}{dx}f(g(x)) = f''(g(x))\,g''(x)$.
+- MVT: $f''(c) = \dfrac{f(b) - f(a)}{b - a}$; quadratic: $c$ = midpoint. Rolle: $f(a) = f(b) \Rightarrow f''(c) = 0$.
+- Max/min: $f'' = 0$; $f'''' < 0$ max, $f'''' > 0$ min. Closed interval: also check both ends.
+- $\dfrac{d}{dx}\displaystyle\int_a^x g(t)\,dt = g(x)$.
+- By parts (LIATE): $\int uv = u\int v - \int u''\left(\int v\right)$.
+- Odd integrand on $[-a, a]$: 0. $\int_a^b f(x)dx = \int_a^b f(a + b - x)dx$.
+- $\int_{-\infty}^{\infty}\dfrac{\sin ax}{x}dx = \pi$, $\int_0^\infty\dfrac{dx}{1 + x^2} = \dfrac\pi2$.
+- Polar area $\tfrac12\int r^2 d\theta$; cardioid $r = a(1 + \cos\theta)$: $\tfrac32\pi a^2$; $\oint(-y\,dx + x\,dy) = 2 \times$ area.
+- Two variables: $rt - s^2 > 0$ (min if $r > 0$, max if $r < 0$), $< 0$ saddle. Euler: $xf_x + yf_y = nf$.
+- Polar: $dx\,dy = r\,dr\,d\theta$. Change of variables: $dx\,dy = |J|\,du\,dv$.
+- $\sum r^n = \dfrac1{1 - r}$, $\sum nr^n = \dfrac{r}{(1 - r)^2}$ ($|r| < 1$). Maclaurin coefficient of $x^n$: $\dfrac{f^{(n)}(0)}{n!}$.
+- Cubic $ax^3 + bx^2 + cx + d$: sum of roots $-\tfrac ba$, product $-\tfrac da$. Orthogonal circles: $d^2 = r_1^2 + r_2^2$.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- $|x|$: continuous, not differentiable at 0. $x|x|$: differentiable, $f'' = 2|x|$ not differentiable at 0. $(\max(0, x))^2$: differentiable with continuous derivative.
+- The answer to "maximum on $[a, b]$" is very often at an end point.
+- $f'''' > 0$ everywhere: at most one local minimum, no local maximum (and maybe no minimum, like $e^x$).
+- A cubic: at most two turning points, at most three real roots, at least one real root.
+- $\int(x - [x])dx$ over any length-1 interval $= \tfrac12$.
+- Distance $= \int|v|\,dt$, displacement $= \int v\,dt$.
+- $f(x + y)$ type functions are minimized on a whole line.
+- Even functions have only even powers in their Maclaurin series.
+- Real coefficients: complex roots in conjugate pairs. Complex coefficients: no such rule.
+```
+
+### Traps
+
+```watchout
+- A critical point outside the interval does not count.
+- "Maximum value" means $f(c)$, not $c$.
+- Do not cancel positive and negative areas when the question asks for area or distance.
+- Outer limits of a double integral must be numbers.
+- In polar form, remember the extra $r$.
+```
+
+### How marks are spread
+
+Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes almost every year; definite integrals and continuity or differentiability come most years; double integrals, series and roots of polynomials come now and then.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -3589,16 +4635,1856 @@ Answer: **A, B and D**.
   INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(D) only', FALSE);
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-orthogonal-vectors');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-limits-continuity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is...', 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is TRUE?
+', '**Idea:** at the joint, match the values and then the slopes. See *Limits, continuity and differentiability → Worked example 5*.
+
+**Steps:**
+- Values at $x = 1$: $e^1 = \ln 1 + a + b$, so $a + b = e$.
+- Slopes at $x = 1$: $(e^x)'' = e$ and $(\ln x + ax^2 + bx)'' = \tfrac1x + 2ax + b = 1 + 2a + b$. So $2a + b = e - 1$.
+- Subtract: $a = -1$, then $b = e + 1$. One pair only: **(B)**.
+
+**Trap:** (C) uses only the continuity condition. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is...'), stem_md = 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is TRUE?
+', solution_md = '**Idea:** at the joint, match the values and then the slopes. See *Limits, continuity and differentiability → Worked example 5*.
+
+**Steps:**
+- Values at $x = 1$: $e^1 = \ln 1 + a + b$, so $a + b = e$.
+- Slopes at $x = 1$: $(e^x)'' = e$ and $(\ln x + ax^2 + bx)'' = \tfrac1x + 2ax + b = 1 + 2a + b$. So $2a + b = e - 1$.
+- Subtract: $a = -1$, then $b = e + 1$. One pair only: **(B)**.
+
+**Trap:** (C) uses only the continuity condition. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(x)$ is NOT differentiable at $x = 1$ for any values of $a$ and $b$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(x)$ is differentiable at $x = 1$ for all values of $a$ and $b$ such that $a + b = e$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(x)$ is differentiable at $x = 1$ for all values of $a$ and $b$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-limits-continuity');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-limits-continuity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x 0 \end{cases}$. Consider the...', 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$.
+
+Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The number of discontinuities in $(f \circ g)(x)$ present in the interval $(-\infty, 0)$ is:
+', '**Idea:** $f(g(x))$ can only break where the inside $g$ breaks, or where $g(x)$ hits a joint of $f$. See *Limits, continuity and differentiability → Worked example 7*.
+
+**Steps:**
+- For $x < 0$: $g(x) = -x$, which is continuous and **positive**.
+- So $f(g(x))$ always uses the piece $x^2$: $f(g(x)) = (-x)^2 = x^2$, a smooth function.
+- The joint of $f$ (input 0) is never reached, and $g$ has no break for $x < 0$. Number of discontinuities: **0 (A)**.
+
+Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_2-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x 0 \end{cases}$. Consider the...'), stem_md = 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$.
+
+Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The number of discontinuities in $(f \circ g)(x)$ present in the interval $(-\infty, 0)$ is:
+', solution_md = '**Idea:** $f(g(x))$ can only break where the inside $g$ breaks, or where $g(x)$ hits a joint of $f$. See *Limits, continuity and differentiability → Worked example 7*.
+
+**Steps:**
+- For $x < 0$: $g(x) = -x$, which is continuous and **positive**.
+- So $f(g(x))$ always uses the piece $x^2$: $f(g(x)) = (-x)^2 = x^2$, a smooth function.
+- The joint of $f$ (input 0) is never reached, and $g$ has no break for $x < 0$. Number of discontinuities: **0 (A)**.
+
+Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-limits-continuity');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-limits-continuity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following...', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following statements is true?
+', '**Idea:** this $f$ is $x|x|$. Test $f$, then $f''$, at the joint. See *Limits, continuity and differentiability → Worked example 4*.
+
+**Steps:**
+- Both pieces give 0 at $x = 0$: continuous.
+- Slopes: $(x^2)'' = 2x \to 0$ and $(-x^2)'' = -2x \to 0$. Equal, so $f$ is differentiable and $f''(x) = 2|x|$.
+- $f''(x) = 2|x|$ is continuous but has a corner at 0, so $f''$ is **not differentiable** there: **(D)**.
+
+Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following...'), stem_md = 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following statements is true?
+', solution_md = '**Idea:** this $f$ is $x|x|$. Test $f$, then $f''$, at the joint. See *Limits, continuity and differentiability → Worked example 4*.
+
+**Steps:**
+- Both pieces give 0 at $x = 0$: continuous.
+- Slopes: $(x^2)'' = 2x \to 0$ and $(-x^2)'' = -2x \to 0$. Equal, so $f$ is differentiable and $f''(x) = 2|x|$.
+- $f''(x) = 2|x|$ is continuous but has a corner at 0, so $f''$ is **not differentiable** there: **(D)**.
+
+Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(x)$ is discontinuous at $x = 0$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(x)$ is continuous but not differentiable at $x = 0$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(x)$ is differentiable but its first derivative is not continuous at $x = 0$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-limits-continuity');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-limits-continuity';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following...', 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following statements is/are true?
+', '**Idea:** write it in pieces: $f(t) = 0$ for $t < 0$ and $f(t) = t^2$ for $t \ge 0$. See *Limits, continuity and differentiability → Worked example 5*.
+
+**Steps:**
+- Values at 0: both pieces give 0. Slopes at 0: $0$ and $2t = 0$. Equal, so $f$ is differentiable, with $f''(t) = 2\max(0, t)$.
+- $f''(t)$ is $0$ then $2t$: continuous, so (B) is true and (A), (C) are false.
+- $f''$ has slope 0 on the left and 2 on the right at $t = 0$: a corner. So $f''$ is not differentiable and (D) is false.
+
+Answer: **B only**.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following...'), stem_md = 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following statements is/are true?
+', solution_md = '**Idea:** write it in pieces: $f(t) = 0$ for $t < 0$ and $f(t) = t^2$ for $t \ge 0$. See *Limits, continuity and differentiability → Worked example 5*.
+
+**Steps:**
+- Values at 0: both pieces give 0. Slopes at 0: $0$ and $2t = 0$. Equal, so $f$ is differentiable, with $f''(t) = 2\max(0, t)$.
+- $f''(t)$ is $0$ then $2t$: continuous, so (B) is true and (A), (C) are false.
+- $f''$ has slope 0 on the left and 2 on the right at $t = 0$: a corner. So $f''$ is not differentiable and (D) is false.
+
+Answer: **B only**.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(t)$ is not differentiable.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(t)$ is differentiable and its derivative is continuous.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(t)$ is differentiable but its derivative is not continuous.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(t)$ and its derivative are differentiable.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(B) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(B) and (D) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(A) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(C) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-limits-continuity');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-mean-value';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-46';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '46')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly', 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly
+', '**Idea:** Lagrange''s mean value theorem. See *Mean value theorems → Worked example 3*.
+
+**Steps:** $y(1) = 15$, $y(2) = 40$. Chord slope $= \dfrac{40 - 15}{2 - 1} = 25$, so $\dfrac{dy}{dx} = 25$ somewhere in $(1, 2)$. Check: for a quadratic this is at the midpoint, $y''(1.5) = 10(1.5) + 10 = 25$. **(B)**.
+
+**Trap:** 20 and 30 are only the slopes at the two ends.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-46', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly'), stem_md = 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly
+', solution_md = '**Idea:** Lagrange''s mean value theorem. See *Mean value theorems → Worked example 3*.
+
+**Steps:** $y(1) = 15$, $y(2) = 40$. Chord slope $= \dfrac{40 - 15}{2 - 1} = 25$, so $\dfrac{dy}{dx} = 25$ somewhere in $(1, 2)$. Check: for a quadratic this is at the midpoint, $y''(1.5) = 10(1.5) + 10 = 25$. **(B)**.
+
+**Trap:** 20 and 30 are only the slopes at the two ends.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '30', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '35', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-mean-value');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has', 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has
+', '**Idea:** find the critical points and test each. See *Maxima and minima → Worked example 7*.
+
+**Steps:** $f''(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$, so $x = -2, 0, 2$. $f(\pm2) = 0$ and $f \ge 0$ always, so $\pm2$ are minima. $f(0) = 16$ is a local maximum. **Two minima (B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has'), stem_md = 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has
+', solution_md = '**Idea:** find the critical points and test each. See *Maxima and minima → Worked example 7*.
+
+**Steps:** $f''(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$, so $x = -2, 0, 2$. $f(\pm2) = 0$ and $f \ge 0$ always, so $\pm2$ are minima. $f(0) = 16$ is a local maximum. **Two minima (B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'only one minimum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'only two minima', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'three minima', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'three maxima', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-38';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '38')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A cubic polynomial with real coefficients', 'A cubic polynomial with real coefficients
+', '**Idea:** the derivative of a cubic is a quadratic, and a real cubic always has a real root. See *Maxima and minima* (formula box) and *Algebra toolkit*.
+
+**Steps:**
+- $p''(x)$ is a quadratic, so it has at most 2 roots: **at most two extrema**.
+- A cubic has at most 3 roots: **at most three zero crossings**. So (C) is true.
+- (A) is false: a real cubic always crosses zero at least once. (B) is false: three extrema is impossible. (D) is false: $x^3$ has no extremum but one zero crossing.
+
+**(C)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-38', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A cubic polynomial with real coefficients'), stem_md = 'A cubic polynomial with real coefficients
+', solution_md = '**Idea:** the derivative of a cubic is a quadratic, and a real cubic always has a real root. See *Maxima and minima* (formula box) and *Algebra toolkit*.
+
+**Steps:**
+- $p''(x)$ is a quadratic, so it has at most 2 roots: **at most two extrema**.
+- A cubic has at most 3 roots: **at most three zero crossings**. So (C) is true.
+- (A) is false: a real cubic always crosses zero at least once. (B) is false: three extrema is impossible. (D) is false: $x^3$ has no extremum but one zero crossing.
+
+**(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'can possibly have no extrema and no zero crossings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'may have up to three extrema and upto 2 zero crossings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cannot have more than two extrema and more than three zero crossings', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'will always have an equal number of extrema and zero crossings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has', 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has
+', '**Idea:** take the value at $t = 0$ as the limit, $\lim_{t \to 0}\frac{\sin t}{t} = 1$, and compare with nearby values. See *Limits, continuity and differentiability → Watch out*.
+
+**Steps:**
+- Near 0: $\dfrac{\sin t}{t} \approx 1 - \dfrac{t^2}{6}$ (from $\sin t = t - \frac{t^3}{6} + \dots$).
+- This is less than 1 on both sides, so $t = 0$ is a **maximum** with value 1. Also $f''(0) = 0$ and $f''''(0) = -\tfrac13 < 0$.
+
+**(D)**, the answer given in the published keys.
+
+**Trap:** strictly, the formula alone is not defined at $t = 0$, which is why (B) tempts. The question means the smooth function whose value at 0 is 1.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has'), stem_md = 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has
+', solution_md = '**Idea:** take the value at $t = 0$ as the limit, $\lim_{t \to 0}\frac{\sin t}{t} = 1$, and compare with nearby values. See *Limits, continuity and differentiability → Watch out*.
+
+**Steps:**
+- Near 0: $\dfrac{\sin t}{t} \approx 1 - \dfrac{t^2}{6}$ (from $\sin t = t - \frac{t^3}{6} + \dots$).
+- This is less than 1 on both sides, so $t = 0$ is a **maximum** with value 1. Also $f''(0) = 0$ and $f''''(0) = -\tfrac13 < 0$.
+
+**(D)**, the answer given in the published keys.
+
+**Trap:** strictly, the formula alone is not defined at $t = 0$, which is why (B) tempts. The question means the smooth function whose value at 0 is 1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a minimum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a discontinuity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a point of inflection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a maximum', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The function $f(x) = 2x - x^2 + 3$ has', 'The function $f(x) = 2x - x^2 + 3$ has
+', '**Idea:** a downward parabola has a top and no bottom. See *Maxima and minima → Remember*.
+
+**Steps:** $f''(x) = 2 - 2x = 0$ at $x = 1$, and $f''''(x) = -2 < 0$. One critical point, a maximum ($f(1) = 4$). **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The function $f(x) = 2x - x^2 + 3$ has'), stem_md = 'The function $f(x) = 2x - x^2 + 3$ has
+', solution_md = '**Idea:** a downward parabola has a top and no bottom. See *Maxima and minima → Remember*.
+
+**Steps:** $f''(x) = 2 - 2x = 0$ at $x = 1$, and $f''''(x) = -2 < 0$. One critical point, a maximum ($f(1) = 4$). **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a *maxima* at $x = 1$ and a *minima* at $x = 5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a *maxima* at $x = 1$ and a *minima* at $x = -5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only a *maxima* at $x = 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only a *minima* at $x = 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is', 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is
+', '**Idea:** on a closed interval, compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$: turning points $x = 2, 4$.
+- $f(1) = 21$, $f(2) = 25$, $f(4) = 21$, $f(6) = 216 - 324 + 144 + 5 = 41$.
+- Largest: **41 (C)**, at the end $x = 6$.
+
+**Trap:** 25 is only the local maximum. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is'), stem_md = 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is
+', solution_md = '**Idea:** on a closed interval, compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$: turning points $x = 2, 4$.
+- $f(1) = 21$, $f(2) = 25$, $f(4) = 21$, $f(6) = 216 - 324 + 144 + 5 = 41$.
+- Largest: **41 (C)**, at the end $x = 6$.
+
+**Trap:** 25 is only the local maximum. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '21', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '41', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '46', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-q2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is', 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is
+', '**Idea:** set $f'' = 0$ and check the sign change. See *Maxima and minima → Worked example 4*.
+
+**Steps:** $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x) = 0$ at $x = 1$; $f''$ goes from $+$ to $-$ there. Maximum $f(1) = e^{-1}$. **(A)**.
+
+Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is'), stem_md = 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is
+', solution_md = '**Idea:** set $f'' = 0$ and check the sign change. See *Maxima and minima → Worked example 4*.
+
+**Steps:** $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x) = 0$ at $x = 1$; $f''$ goes from $+$ to $-$ there. Maximum $f(1) = e^{-1}$. **(A)**.
+
+Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{-1}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1 - e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1 + e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to', 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to
+', '**Idea:** a critical point can be where $f''$ does not exist. See *Maxima and minima → Worked example 5*.
+
+**Steps:** $f(x) = \left((x - 1)^2\right)^{1/3} \ge 0$, and it is 0 only at $x = 1$. There $f''(x) = \tfrac23(x - 1)^{-1/3}$ does not exist (a cusp). Minimum at **$x = 1$ (C)**.
+
+Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to'), stem_md = 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to
+', solution_md = '**Idea:** a critical point can be where $f''$ does not exist. See *Maxima and minima → Worked example 5*.
+
+**Steps:** $f(x) = \left((x - 1)^2\right)^{1/3} \ge 0$, and it is 0 only at $x = 1$. There $f''(x) = \tfrac23(x - 1)^{-1/3}$ does not exist (a cusp). Minimum at **$x = 1$ (C)**.
+
+Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is', 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is
+', '**Idea:** compare the ends and the turning points inside the interval. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$: turning points $x = 4$ (outside) and $x = -2$ (inside, a maximum).
+- $f(-3) = -27 - 27 + 72 + 100 = 118$, $f(-2) = -8 - 12 + 48 + 100 = 128$, $f(3) = 27 - 27 - 72 + 100 = 28$.
+- Smallest: **28 (B)**, at the end $x = 3$.
+
+**Trap:** $f(4) = 20$ (option A) is the local minimum, but $x = 4$ is outside $[-3, 3]$. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is'), stem_md = 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is
+', solution_md = '**Idea:** compare the ends and the turning points inside the interval. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$: turning points $x = 4$ (outside) and $x = -2$ (inside, a maximum).
+- $f(-3) = -27 - 27 + 72 + 100 = 118$, $f(-2) = -8 - 12 + 48 + 100 = 128$, $f(3) = 27 - 27 - 72 + 100 = 28$.
+- Smallest: **28 (B)**, at the end $x = 3$.
+
+**Trap:** $f(4) = 20$ (option A) is the local minimum, but $x = 4$ is outside $[-3, 3]$. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '28', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is .', 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
+', '**Idea:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
+- Between 1 and 2: $x > 0$, $(x - 1) > 0$ and $(x - 2) < 0$, so $f(x)$ is **negative** there.
+- Nothing inside beats the ends. The maximum is **0**.
+
+**Trap:** $f''(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at $x \approx 0.42$, **outside** $[1, 2]$. Option (B) is that value. Official key: 0.
+', 'READY', 'NAT', 0, 0, 1, 'OFFICIAL_KEY', 'gate2016-s1-q1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is .'), stem_md = 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
+', solution_md = '**Idea:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
+- Between 1 and 2: $x > 0$, $(x - 1) > 0$ and $(x - 2) < 0$, so $f(x)$ is **negative** there.
+- Nothing inside beats the ends. The maximum is **0**.
+
+**Trap:** $f''(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at $x \approx 0.42$, **outside** $[1, 2]$. Option (B) is that value. Official key: 0.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.385$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-0.385$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is (up to 1 decimal place).', 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is _______ (up to 1 decimal place).
+', '**Idea:** compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$: turning points $x = \tfrac59$ and $x = 1$.
+- $f(0) = 6$, $f(\tfrac59) \approx 7.13$ (local max), $f(1) = 7$ (local min), $f(2) = 24 - 28 + 10 + 6 = 12$.
+- Largest: **12.0**, at the end $x = 2$.
+
+**Trap:** 7.13 is only the local maximum. Official key: 11.5 to 12.5.
+', 'READY', 'NAT', 11.5, 12.5, 2, 'OFFICIAL_KEY', 'gate-2018-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is (up to 1 decimal place).'), stem_md = 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is _______ (up to 1 decimal place).
+', solution_md = '**Idea:** compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+**Steps:**
+- $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$: turning points $x = \tfrac59$ and $x = 1$.
+- $f(0) = 6$, $f(\tfrac59) \approx 7.13$ (local max), $f(1) = 7$ (local min), $f(2) = 24 - 28 + 10 + 6 = 12$.
+- Largest: **12.0**, at the end $x = 2$.
+
+**Trap:** 7.13 is only the local maximum. Official key: 11.5 to 12.5.
+', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 12.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, .', 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, ______.
+', '**Idea:** an upward parabola: the minimum is at the vertex (if inside), the maximum at an end. See *Maxima and minima → Worked example 3*.
+
+**Steps:** $y'' = 6x + 3 = 0$ at $x = -\tfrac12$ (inside): $y = \tfrac34 - \tfrac32 + 1 = \tfrac14$. Ends: $y(-2) = 12 - 6 + 1 = 7$, $y(0) = 1$. Max 7, min $\tfrac14$: **(A)**.
+
+Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2020-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, .'), stem_md = 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, ______.
+', solution_md = '**Idea:** an upward parabola: the minimum is at the vertex (if inside), the maximum at an end. See *Maxima and minima → Worked example 3*.
+
+**Steps:** $y'' = 6x + 3 = 0$ at $x = -\tfrac12$ (inside): $y = \tfrac34 - \tfrac32 + 1 = \tfrac14$. Ends: $y(-2) = 12 - 6 + 1 = 7$, $y(0) = 1$. Max 7, min $\tfrac14$: **(A)**.
+
+Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7 and 1/4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7 and 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-2$ and $-1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 and 1/4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $f(x)$ be a real-valued function such that $f''(x0) = 0$ for some $x0 \in (0, 1)$, and $f''''(x) 0$ for all $x \in (0, 1)$. Then $f(x)$ has', 'Let $f(x)$ be a real-valued function such that $f''(x_0) = 0$ for some $x_0 \in (0, 1)$, and $f''''(x) > 0$ for all $x \in (0, 1)$. Then $f(x)$ has
+', '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f''$ can be zero only once. See *Maxima and minima* (formula box).
+
+**Steps:** $f''$ is increasing, so it is negative before $x_0$ and positive after: a minimum at $x_0$, and no other critical point. **Exactly one local minimum (C)**.
+
+Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2021-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x)$ be a real-valued function such that $f''(x0) = 0$ for some $x0 \in (0, 1)$, and $f''''(x) 0$ for all $x \in (0, 1)$. Then $f(x)$ has'), stem_md = 'Let $f(x)$ be a real-valued function such that $f''(x_0) = 0$ for some $x_0 \in (0, 1)$, and $f''''(x) > 0$ for all $x \in (0, 1)$. Then $f(x)$ has
+', solution_md = '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f''$ can be zero only once. See *Maxima and minima* (formula box).
+
+**Steps:** $f''$ is increasing, so it is negative before $x_0$ and positive after: a minimum at $x_0$, and no other critical point. **Exactly one local minimum (C)**.
+
+Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'no local minimum in $(0, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'one local maximum in $(0, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'exactly one local minimum in $(0, 1)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two distinct local minima in $(0, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-41';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = \displaystyle\int0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval', 'Let $f(x) = \displaystyle\int_0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval
+', '**Idea:** the derivative of an integral with upper limit $x$ is the integrand at $x$. See *Maxima and minima → Worked example 6*.
+
+**Steps:** $f''(x) = e^x(x - 1)(x - 2)$. $e^x > 0$ always, and $(x - 1)(x - 2) < 0$ only between 1 and 2. So $f$ decreases on **$(1, 2)$ (A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-41', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = \displaystyle\int0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval'), stem_md = 'Let $f(x) = \displaystyle\int_0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval
+', solution_md = '**Idea:** the derivative of an integral with upper limit $x$ is the integrand at $x$. See *Maxima and minima → Worked example 6*.
+
+**Steps:** $f''(x) = e^x(x - 1)(x - 2)$. $e^x > 0$ always, and $(x - 1)(x - 2) < 0$ only between 1 and 2. So $f$ decreases on **$(1, 2)$ (A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x \in (1, 2)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x \in (2, 3)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x \in (0, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x \in (0.5, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-maxima-minima';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?', 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?
+', '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f'' = 0$ can happen at most once. See *Maxima and minima* (formula box).
+
+**Steps:**
+- (B) true: two local minima would need $f'' = 0$ twice (with a maximum between them).
+- (A) false: $f(t) = e^t$ has $f'''' > 0$ and no minimum at all.
+- (C) false: a local maximum needs $f'''' \le 0$ there.
+- (D) false: $f(t) = t^2 - 5$ has minimum $-5$.
+
+Answer: **B only**.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?'), stem_md = 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?
+', solution_md = '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f'' = 0$ can happen at most once. See *Maxima and minima* (formula box).
+
+**Steps:**
+- (B) true: two local minima would need $f'' = 0$ twice (with a maximum between them).
+- (A) false: $f(t) = e^t$ has $f'''' > 0$ and no minimum at all.
+- (C) false: a local maximum needs $f'''' \le 0$ there.
+- (D) false: $f(t) = t^2 - 5$ has minimum $-5$.
+
+Answer: **B only**.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(t)$ has at least one local minimum.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(t)$ cannot have two distinct local minima.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(t)$ has at least one local maximum.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The minimum value of $f(t)$ cannot be negative.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(B) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(A) and (B) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(A), (B) and (D) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(C) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-maxima-minima');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the quantity $P$, where $P = \displaystyle\int0^1 xe^x\,dx$, is equal to', 'The value of the quantity $P$, where $P = \displaystyle\int_0^1 xe^x\,dx$, is equal to
+', '**Idea:** integration by parts with $u = x$. See *Definite integrals and area → Worked example 1*.
+
+**Steps:** $\int xe^x dx = xe^x - e^x$. From 0 to 1: $(e - e) - (0 - 1) = 1$. **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the quantity $P$, where $P = \displaystyle\int0^1 xe^x\,dx$, is equal to'), stem_md = 'The value of the quantity $P$, where $P = \displaystyle\int_0^1 xe^x\,dx$, is equal to
+', solution_md = '**Idea:** integration by parts with $u = x$. See *Definite integrals and area → Worked example 1*.
+
+**Steps:** $\int xe^x dx = xe^x - e^x$. From 0 to 1: $(e - e) - (0 - 1) = 1$. **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/e$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-52';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '52')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The integral $\dfrac{1}{2\pi}\displaystyle\int0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals', 'The integral $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals
+', '**Idea:** product to sum, then a full period of a sine averages to 0. See *Definite integrals and area → Worked example 4*.
+
+**Steps:** $\sin(t - \tau)\cos\tau = \tfrac12[\sin t + \sin(t - 2\tau)]$. Over $\tau$ from 0 to $2\pi$ the second part integrates to 0, the first gives $\tfrac12\sin t \cdot 2\pi$. Divide by $2\pi$: **$\tfrac12\sin t$ (D)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-52', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The integral $\dfrac{1}{2\pi}\displaystyle\int0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals'), stem_md = 'The integral $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals
+', solution_md = '**Idea:** product to sum, then a full period of a sine averages to 0. See *Definite integrals and area → Worked example 4*.
+
+**Steps:** $\sin(t - \tau)\cos\tau = \tfrac12[\sin t + \sin(t - 2\tau)]$. Over $\tau$ from 0 to $2\pi$ the second part integrates to 0, the first gives $\tfrac12\sin t \cdot 2\pi$. Divide by $2\pi$: **$\tfrac12\sin t$ (D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\sin t\cos t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(1/2)\cos t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(1/2)\sin t$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-q2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t =...', 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t = 3$ s, the difference between the distance covered by the particle and the magnitude of displacement from the origin is _________.
+', '**Idea:** displacement uses $v$, distance uses $|v|$. See *Definite integrals and area → Worked example 6*.
+
+**Steps:**
+- Position: $x(t) = \int_0^t v\,dt = \sin\left(\tfrac\pi2 t\right)$. At $t = 3$: $x = \sin\tfrac{3\pi}{2} = -1$, so the displacement magnitude is 1 m.
+- $v$ changes sign at $t = 1$. From $t = 0$ to 1 the particle goes from 0 to 1 (1 m); from $t = 1$ to 3 it goes from 1 to $-1$ (2 m). Distance $= 3$ m.
+- Difference $= 3 - 1 =$ **2**.
+
+Official key: 2.
+', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t =...'), stem_md = 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t = 3$ s, the difference between the distance covered by the particle and the magnitude of displacement from the origin is _________.
+', solution_md = '**Idea:** displacement uses $v$, distance uses $|v|$. See *Definite integrals and area → Worked example 6*.
+
+**Steps:**
+- Position: $x(t) = \int_0^t v\,dt = \sin\left(\tfrac\pi2 t\right)$. At $t = 3$: $x = \sin\tfrac{3\pi}{2} = -1$, so the displacement magnitude is 1 m.
+- $v$ changes sign at $t = 1$. From $t = 0$ to 1 the particle goes from 0 to 1 (1 m); from $t = 1$ to 3 it goes from 1 to $-1$ (2 m). Distance $= 3$ m.
+- Difference $= 3 - 1 =$ **2**.
+
+Official key: 2.
+', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the integral $2\displaystyle\int{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to', 'The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
+', '**Idea:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$. See *Definite integrals and area* (formula box).
+
+**Steps:**
+- $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt = \frac{1}{\pi} \times \pi = 1$.
+- Times 2: the value is **2 (D)**.
+
+**Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a signal equals its transform at $\omega = 0$, which is 1.
+
+**Trap:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets the factor 2 in front. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $2\displaystyle\int{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to'), stem_md = 'The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
+', solution_md = '**Idea:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$. See *Definite integrals and area* (formula box).
+
+**Steps:**
+- $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt = \frac{1}{\pi} \times \pi = 1$.
+- Times 2: the value is **2 (D)**.
+
+**Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a signal equals its transform at $\omega = 0$, which is 1.
+
+**Trap:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets the factor 2 in front. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The...', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The value of $\displaystyle\int_{0.25}^{1.25} f(x)\,dx$ is _______ (up to 2 decimal places).
+', '**Idea:** $x - [x]$ is a sawtooth of period 1; over any interval of length 1 its area is $\tfrac12$. See *Definite integrals and area → Worked example 5*.
+
+**Steps:** $\int_{0.25}^{1} x\,dx + \int_{1}^{1.25} (x - 1)\,dx = (0.5 - 0.03125) + 0.03125 =$ **0.50**.
+
+Official key: 0.49 to 0.51.
+', 'READY', 'NAT', 0.49, 0.51, 1, 'OFFICIAL_KEY', 'gate-2018-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The...'), stem_md = 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The value of $\displaystyle\int_{0.25}^{1.25} f(x)\,dx$ is _______ (up to 2 decimal places).
+', solution_md = '**Idea:** $x - [x]$ is a sawtooth of period 1; over any interval of length 1 its area is $\tfrac12$. See *Definite integrals and area → Worked example 5*.
+
+**Steps:** $\int_{0.25}^{1} x\,dx + \int_{1}^{1.25} (x - 1)\,dx = (0.5 - 0.03125) + 0.03125 =$ **0.50**.
+
+Official key: 0.49 to 0.51.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.75', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
+', '**Idea:** look for a statement that holds for **every** allowed choice; one counter-example kills the others. See *Definite integrals and area → Worked example 2* and *Watch out*.
+
+**Steps:**
+- (C): $\sin p\theta$ is odd and $\cos q\theta$ is even, so the product is odd. Over $[-\pi, \pi]$ it integrates to 0 for **any** real $p, q$. True.
+- (A) fails for $n = -m$ (non-zero and $m \ne n$): $\sin m\theta\sin(-m\theta) = -\sin^2 m\theta$, which integrates to $-\tfrac\pi2$.
+- (D) fails for $q = -p$ in the same way: the average of $-\sin^2 p\theta$ is $-\tfrac12$.
+- (B) fails for general reals, for example $p = 1$, $q = 2$ gives a non-zero value over a half period.
+
+**(C)**. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2020-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...'), stem_md = 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
+', solution_md = '**Idea:** look for a statement that holds for **every** allowed choice; one counter-example kills the others. See *Definite integrals and area → Worked example 2* and *Watch out*.
+
+**Steps:**
+- (C): $\sin p\theta$ is odd and $\cos q\theta$ is even, so the product is odd. Over $[-\pi, \pi]$ it integrates to 0 for **any** real $p, q$. True.
+- (A) fails for $n = -m$ (non-zero and $m \ne n$): $\sin m\theta\sin(-m\theta) = -\sin^2 m\theta$, which integrates to $-\tfrac\pi2$.
+- (D) fails for $q = -p$ in the same way: the average of $-\sin^2 p\theta$ is $-\tfrac12$.
+- (B) fails for general reals, for example $p = 1$, $q = 2$ gives a non-zero value over a half period.
+
+**(C)**. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{\pi}\displaystyle\int_0^{\pi} \sin m\theta \sin n\theta\, d\theta = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{1}{2\pi}\displaystyle\int_{-\pi/2}^{\pi/2} \sin p\theta \sin q\theta\, d\theta = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\lim_{\alpha \to \infty}\dfrac{1}{2\alpha}\displaystyle\int_{-\alpha}^{\alpha} \sin p\theta \sin q\theta\, d\theta = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-65';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '65')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The integral $\dfrac{1}{\pi}\displaystyle\int0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to (Round off to two decimal places)', 'The integral $\dfrac{1}{\pi}\displaystyle\int_0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to _________ (Round off to two decimal places)
+', '**Idea:** the substitution $x = 1/u$ swaps the integral with its partner, and the two add up to $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. See *Definite integrals and area → Worked example 3* (the same pairing idea).
+
+**Steps:** write $n = 2026$, $I = \displaystyle\int_0^\infty \frac{x^n\,dx}{(1 + x^n)(1 + x^2)}$ and $J = \displaystyle\int_0^\infty \frac{dx}{(1 + x^n)(1 + x^2)}$.
+- Put $x = 1/u$ in $J$: $dx = -du/u^2$, $1 + x^n = \dfrac{1 + u^n}{u^n}$, $1 + x^2 = \dfrac{1 + u^2}{u^2}$. The $u^2$ cancels and $J$ becomes $\displaystyle\int_0^\infty \frac{u^n\,du}{(1 + u^n)(1 + u^2)} = I$.
+- $I + J = \displaystyle\int_0^\infty \frac{1 + x^n}{(1 + x^n)(1 + x^2)}dx = \int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. So $I = \dfrac\pi4$.
+- $\dfrac1\pi \times \dfrac\pi4 =$ **0.25**.
+
+**Trap:** the large power 2026 is there to scare; the answer is the same for any power.
+', 'READY', 'NAT', 0.24, 0.26, 3, 'UNVERIFIED', 'gate-2026-65', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The integral $\dfrac{1}{\pi}\displaystyle\int0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to (Round off to two decimal places)'), stem_md = 'The integral $\dfrac{1}{\pi}\displaystyle\int_0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to _________ (Round off to two decimal places)
+', solution_md = '**Idea:** the substitution $x = 1/u$ swaps the integral with its partner, and the two add up to $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. See *Definite integrals and area → Worked example 3* (the same pairing idea).
+
+**Steps:** write $n = 2026$, $I = \displaystyle\int_0^\infty \frac{x^n\,dx}{(1 + x^n)(1 + x^2)}$ and $J = \displaystyle\int_0^\infty \frac{dx}{(1 + x^n)(1 + x^2)}$.
+- Put $x = 1/u$ in $J$: $dx = -du/u^2$, $1 + x^n = \dfrac{1 + u^n}{u^n}$, $1 + x^2 = \dfrac{1 + u^2}{u^2}$. The $u^2$ cancels and $J$ becomes $\displaystyle\int_0^\infty \frac{u^n\,du}{(1 + u^n)(1 + u^2)} = I$.
+- $I + J = \displaystyle\int_0^\infty \frac{1 + x^n}{(1 + x^n)(1 + x^2)}dx = \int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. So $I = \dfrac\pi4$.
+- $\dfrac1\pi \times \dfrac\pi4 =$ **0.25**.
+
+**Trap:** the large power 2026 is there to scare; the answer is the same for any power.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.24, nat_max = 0.26, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.25', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-42';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following equation in a 2-D real-space. $$|x1|^p + |x2|^p = 1 \text{ for } p 0$$ Which of the following statement(s) is/are true.', 'Consider the following equation in a 2-D real-space.
+
+$$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
+
+Which of the following statement(s) is/are true.
+', '**Idea:** draw the curve for each $p$. See *Definite integrals and area* (formula box: circle and diamond).
+
+**Steps:**
+- $p = 2$: $x_1^2 + x_2^2 = 1$, the unit circle, area $\pi$. True.
+- $p = 1$: $|x_1| + |x_2| = 1$, a diamond with corners $(\pm1, 0)$, $(0, \pm1)$; diagonals 2 and 2, area $\tfrac12 \times 2 \times 2 = 2$. True.
+- $p \to \infty$: the curve fills out to the square $|x_1| \le 1$, $|x_2| \le 1$, area 4. True.
+- $p \to 0$: the curve shrinks onto the two axes (a thin cross), area $\to 0$, not 1. False.
+
+Answer: **A, B and D**.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-42', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following equation in a 2-D real-space. $$|x1|^p + |x2|^p = 1 \text{ for } p 0$$ Which of the following statement(s) is/are true.'), stem_md = 'Consider the following equation in a 2-D real-space.
+
+$$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
+
+Which of the following statement(s) is/are true.
+', solution_md = '**Idea:** draw the curve for each $p$. See *Definite integrals and area* (formula box: circle and diamond).
+
+**Steps:**
+- $p = 2$: $x_1^2 + x_2^2 = 1$, the unit circle, area $\pi$. True.
+- $p = 1$: $|x_1| + |x_2| = 1$, a diamond with corners $(\pm1, 0)$, $(0, \pm1)$; diagonals 2 and 2, area $\tfrac12 \times 2 \times 2 = 2$. True.
+- $p \to \infty$: the curve fills out to the square $|x_1| \le 1$, $|x_2| \le 1$, area 4. True.
+- $p \to 0$: the curve shrinks onto the two axes (a thin cross), area $\to 0$, not 1. False.
+
+Answer: **A, B and D**.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'When $p = 2$, the area enclosed by the curve is $\pi$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'When $p$ tends to $\infty$, the area enclosed by the curve tends to 4.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'When $p$ tends to 0, the area enclosed by the curve is 1.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'When $p = 1$, the area enclosed by the curve is 2.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(A), (B) and (D) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(A) and (D) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(A), (B), (C) and (D)', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(B) and (C) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-62';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '62')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The closed curve shown in the figure is described by $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$ The magnitude...', 'The closed curve shown in the figure is described by
+
+$r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$
+
+The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
+
+(The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+', '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
+
+**Steps:**
+- Area $= \tfrac12\displaystyle\int_0^{2\pi}(1 + \cos\theta)^2 d\theta = \tfrac12(2\pi + 0 + \pi) = \tfrac{3\pi}{2}$.
+- Line integral $= 2 \times \tfrac{3\pi}{2} = 3\pi \approx$ **9.42**.
+
+**Trap:** 4.71 is the area itself; the line integral is twice the area (Green''s theorem, Chapter 4).
+', 'READY', 'NAT', 9.4, 9.44, 3, 'UNVERIFIED', 'gate-2023-62', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed curve shown in the figure is described by $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$ The magnitude...'), stem_md = 'The closed curve shown in the figure is described by
+
+$r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$
+
+The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
+
+(The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+', solution_md = '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
+
+**Steps:**
+- Area $= \tfrac12\displaystyle\int_0^{2\pi}(1 + \cos\theta)^2 d\theta = \tfrac12(2\pi + 0 + \pi) = \tfrac{3\pi}{2}$.
+- Line integral $= 2 \times \tfrac{3\pi}{2} = 3\pi \approx$ **9.42**.
+
+**Trap:** 4.71 is the area itself; the line integral is twice the area (Green''s theorem, Chapter 4).
+', status = 'READY', answer_type = 'NAT', nat_min = 9.4, nat_max = 9.44, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.71', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9.42', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.28', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-partial-derivatives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is .', 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is _______.
+', '**Idea:** only the first bracket contains $x$; the second is a constant. See *Partial derivatives → Worked example 2*.
+
+**Steps:** $f_x = 2x(y^2 + z^2) = 2(2)(1 + 9) =$ **40**.
+
+Official key: 40.
+', 'READY', 'NAT', 40, 40, 1, 'OFFICIAL_KEY', 'gate-2017_2-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is .'), stem_md = 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is _______.
+', solution_md = '**Idea:** only the first bracket contains $x$; the second is a constant. See *Partial derivatives → Worked example 2*.
+
+**Steps:** $f_x = 2x(y^2 + z^2) = 2(2)(1 + 9) =$ **40**.
+
+Official key: 40.
+', status = 'READY', answer_type = 'NAT', nat_min = 40, nat_max = 40, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '-130', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-partial-derivatives');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-partial-derivatives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$ Which of the following...', 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function
+
+$$f(x, y) = (x + y - 1)^2 + (x + y)^2$$
+
+Which of the following statements is true about the set $S$?
+', '**Idea:** $f$ depends only on $u = x + y$. See *Partial derivatives → Worked example 6*.
+
+**Steps:** $g(u) = (u - 1)^2 + u^2$, $g''(u) = 2(u - 1) + 2u = 0$ at $u = \tfrac12$. Every point on the line $x + y = \tfrac12$ gives the smallest value $\tfrac12$. **Infinitely many (B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$ Which of the following...'), stem_md = 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function
+
+$$f(x, y) = (x + y - 1)^2 + (x + y)^2$$
+
+Which of the following statements is true about the set $S$?
+', solution_md = '**Idea:** $f$ depends only on $u = x + y$. See *Partial derivatives → Worked example 6*.
+
+**Steps:** $g(u) = (u - 1)^2 + u^2$, $g''(u) = 2(u - 1) + 2u = 0$ at $u = \tfrac12$. Every point on the line $x + y = \tfrac12$ gives the smallest value $\tfrac12$. **Infinitely many (B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The number of elements in the set $S$ is finite and more than one.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The number of elements in the set $S$ is infinite.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The set $S$ is empty.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The number of elements in the set $S$ is exactly one.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-partial-derivatives');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-multiple-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
+', '**Idea:** draw the region; outer limits must be numbers. See *Double integrals and volume → Worked example 3*.
+
+**Steps:**
+- $y > x^2$ means $x < \sqrt y$; $x > y^2$. So for each $y$ from 0 to 1, $x$ runs from $y^2$ to $\sqrt y$. That is **(A)**.
+- (B) and (D) have variables in the outer limits, so they cannot be right. (C) is the whole square.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is'), stem_md = '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
+', solution_md = '**Idea:** draw the region; outer limits must be numbers. See *Double integrals and volume → Worked example 3*.
+
+**Steps:**
+- $y > x^2$ means $x < \sqrt y$; $x > y^2$. So for each $y$ from 0 to 1, $x$ runs from $y^2$ to $\sqrt y$. That is **(A)**.
+- (B) and (D) have variables in the outer limits, so they cannot be right. (C) is the whole square.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\displaystyle\int_{y=0}^{y=1}\int_{x=y^2}^{x=\sqrt{y}} f(x, y)\,dx\,dy$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\displaystyle\int_{y=x^2}^{y=1}\int_{x=y^2}^{x=1} f(x, y)\,dx\,dy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\displaystyle\int_{y=0}^{y=1}\int_{x=0}^{x=1} f(x, y)\,dx\,dy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\displaystyle\int_{y=0}^{y=\sqrt{x}}\int_{x=0}^{x=\sqrt{y}} f(x, y)\,dx\,dy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-multiple-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-multiple-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...', 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
+', '**Idea:** change the limits and multiply by the Jacobian. See *Double integrals and volume → Worked example 5*.
+
+**Steps:**
+- Back-substitute: $y = 2v$, $x = u + v$. Jacobian $\begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 1 & 1 \\ 0 & 2 \end{vmatrix} = 2$, so $dx\,dy = 2\,du\,dv$.
+- Limits: $x = \tfrac y2$ gives $u = 0$; $x = \tfrac y2 + 1$ gives $u = 1$; $y$ from 0 to 8 gives $v$ from 0 to 4.
+- Integrand $\dfrac{2x - y}{2} = u$. So the integral is $\displaystyle\int_0^4\int_0^1 2u\,du\,dv$: **(B)**.
+
+**Trap:** (C) forgets the Jacobian. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...'), stem_md = 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
+', solution_md = '**Idea:** change the limits and multiply by the Jacobian. See *Double integrals and volume → Worked example 5*.
+
+**Steps:**
+- Back-substitute: $y = 2v$, $x = u + v$. Jacobian $\begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 1 & 1 \\ 0 & 2 \end{vmatrix} = 2$, so $dx\,dy = 2\,du\,dv$.
+- Limits: $x = \tfrac y2$ gives $u = 0$; $x = \tfrac y2 + 1$ gives $u = 1$; $y$ from 0 to 8 gives $v$ from 0 to 4.
+- Integrand $\dfrac{2x - y}{2} = u$. So the integral is $\displaystyle\int_0^4\int_0^1 2u\,du\,dv$: **(B)**.
+
+**Trap:** (C) forgets the Jacobian. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\displaystyle\int_0^4\left(\int_0^2 2u\,du\right)dv$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\displaystyle\int_0^4\left(\int_0^1 u\,du\right)dv$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\displaystyle\int_0^4\left(\int_0^2 u\,du\right)dv$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-multiple-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-multiple-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-q36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is .', 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is ________.
+', '**Idea:** for each $y$, $x$ runs across the triangle from 0 to $y$. See *Double integrals and volume → Worked example 2*.
+
+**Steps:**
+- The triangle has corners $(0, 0)$, $(0, 1)$, $(1, 1)$: $0 \le x \le y$, $0 \le y \le 1$.
+- Inner: $\int_0^y e^x dx = e^y - 1$. Outer: $\int_0^1 (e^y - 1)dy = (e - 1) - 1 = e - 2 \approx$ **0.72**.
+
+Official key: 0.70 to 0.76.
+', 'READY', 'NAT', 0.7, 0.76, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is .'), stem_md = 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is ________.
+', solution_md = '**Idea:** for each $y$, $x$ runs across the triangle from 0 to $y$. See *Double integrals and volume → Worked example 2*.
+
+**Steps:**
+- The triangle has corners $(0, 0)$, $(0, 1)$, $(1, 1)$: $0 \le x \le y$, $0 \le y \le 1$.
+- Inner: $\int_0^y e^x dx = e^y - 1$. Outer: $\int_0^1 (e^y - 1)dy = (e - 1) - 1 = e - 2 \approx$ **0.72**.
+
+Official key: 0.70 to 0.76.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.7, nat_max = 0.76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.72', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.72', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.72', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-multiple-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-multiple-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...', 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
+
+(The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+', '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
+
+**Steps:**
+- Inner: $\int_0^{2x} xy^2\,dy = x \cdot \dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
+- Outer: $\int_1^5 \dfrac{8x^4}{3}dx = \dfrac83 \cdot \dfrac{5^5 - 1}{5} = \dfrac83 \times 624.8 \approx 1666.1$.
+- $I = 6 \times 10^{-4} \times 1666.1 \approx$ **1.00**.
+
+Official key: 0.99 to 1.01.
+', 'READY', 'NAT', 0.99, 1.01, 2, 'OFFICIAL_KEY', 'gate-2017_1-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...'), stem_md = 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
+
+(The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+', solution_md = '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
+
+**Steps:**
+- Inner: $\int_0^{2x} xy^2\,dy = x \cdot \dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
+- Outer: $\int_1^5 \dfrac{8x^4}{3}dx = \dfrac83 \cdot \dfrac{5^5 - 1}{5} = \dfrac83 \times 624.8 \approx 1666.1$.
+- $I = 6 \times 10^{-4} \times 1666.1 \approx$ **1.00**.
+
+Official key: 0.99 to 1.01.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.99, nat_max = 1.01, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-multiple-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $S = \displaystyle\sum{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is .', 'Let $S = \displaystyle\sum_{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is _______.
+', '**Idea:** the standard sum $\displaystyle\sum_{n=0}^{\infty} n\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$ for $|\alpha| < 1$. See *Series and Taylor expansion → Worked example 2*.
+
+**Where it comes from:** $\sum \alpha^n = \dfrac{1}{1 - \alpha}$. Differentiate with respect to $\alpha$: $\sum n\alpha^{n-1} = \dfrac{1}{(1 - \alpha)^2}$. Multiply by $\alpha$.
+
+**Steps:**
+- Set $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$. Since $\alpha \ne 0$, divide by $\alpha$: $(1 - \alpha)^2 = \dfrac12$.
+- $1 - \alpha = \dfrac{1}{\sqrt2} \approx 0.707$ (the positive root, because $0 < \alpha < 1$).
+- $\alpha = 1 - 0.707 \approx$ **0.29**.
+
+**Trap:** option C (0.71) is $1 - \alpha$, not $\alpha$. Official key: 0.28 to 0.31.
+', 'READY', 'NAT', 0.28, 0.31, 3, 'OFFICIAL_KEY', 'gate2016-s1-q27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $S = \displaystyle\sum{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is .'), stem_md = 'Let $S = \displaystyle\sum_{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is _______.
+', solution_md = '**Idea:** the standard sum $\displaystyle\sum_{n=0}^{\infty} n\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$ for $|\alpha| < 1$. See *Series and Taylor expansion → Worked example 2*.
+
+**Where it comes from:** $\sum \alpha^n = \dfrac{1}{1 - \alpha}$. Differentiate with respect to $\alpha$: $\sum n\alpha^{n-1} = \dfrac{1}{(1 - \alpha)^2}$. Multiply by $\alpha$.
+
+**Steps:**
+- Set $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$. Since $\alpha \ne 0$, divide by $\alpha$: $(1 - \alpha)^2 = \dfrac12$.
+- $1 - \alpha = \dfrac{1}{\sqrt2} \approx 0.707$ (the positive root, because $0 < \alpha < 1$).
+- $\alpha = 1 - 0.707 \approx$ **0.29**.
+
+**Trap:** option C (0.71) is $1 - \alpha$, not $\alpha$. Official key: 0.28 to 0.31.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.28, nat_max = 0.31, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.29', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.71', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.41', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is (rounded off...', 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is ______ (rounded off to 1 decimal place).
+', '**Idea:** even functions have only even powers. See *Series and Taylor expansion → Worked example 5*.
+
+**Steps:** $\cos z = 1 - \frac{z^2}{2} + \frac{z^4}{24} - \dots$ and $e^{z^2} = 1 + z^2 + \frac{z^4}{2} + \dots$ have only even powers of $z$. So the coefficient of $z^5$ is **0.0**.
+
+**Trap:** misreading $e^{z^2}$ as $e^z$ gives $\frac{1}{5!} \approx 0.008$, which also rounds to 0.0, but for the wrong reason.
+', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is (rounded off...'), stem_md = 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is ______ (rounded off to 1 decimal place).
+', solution_md = '**Idea:** even functions have only even powers. See *Series and Taylor expansion → Worked example 5*.
+
+**Steps:** $\cos z = 1 - \frac{z^2}{2} + \frac{z^4}{24} - \dots$ and $e^{z^2} = 1 + z^2 + \frac{z^4}{2} + \dots$ have only even powers of $z$. So the coefficient of $z^5$ is **0.0**.
+
+**Trap:** misreading $e^{z^2}$ as $e^z$ gives $\frac{1}{5!} \approx 0.008$, which also rounds to 0.0, but for the wrong reason.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '-0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are', 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are
+', '**Idea:** factor by grouping. See *Algebra toolkit → Worked example 1*.
+
+**Steps:** $x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1) = 0$. So $x = -1$ or $x^2 = -1$, $x = \pm j$. **(D)**.
+
+**Quick check:** the sum of the roots must be $-\tfrac ba = -1$: only (D) gives $-1 + j - j = -1$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are'), stem_md = 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are
+', solution_md = '**Idea:** factor by grouping. See *Algebra toolkit → Worked example 1*.
+
+**Steps:** $x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1) = 0$. So $x = -1$ or $x^2 = -1$, $x = \pm j$. **(D)**.
+
+**Quick check:** the sum of the roots must be $-\tfrac ba = -1$: only (D) gives $-1 + j - j = -1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$(+1, +j, -j)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(+1, -1, +1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(0, 0, 0)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(-1, +j, -j)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?', '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?
+', '**Idea:** test each statement with a quick example. See *Algebra toolkit* (formula box).
+
+**Steps:**
+- (A): choose $d = 0$; then $x = 0$ is a root whatever $a, b, c$ are. True.
+- (B): false. $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ has all three roots equal.
+- (C): false. A real cubic always has at least one real root.
+- (D): for fixed $a, b, d$, a large enough negative $c$ (with $a > 0$) gives two turning points far apart and three real roots, so read plainly (D) is false.
+
+**(A)**. The official key reads "A or D": marks were given for either, probably because (D) can be read in more than one way. (A) is the safe answer.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2020-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?'), stem_md = '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?
+', solution_md = '**Idea:** test each statement with a quick example. See *Algebra toolkit* (formula box).
+
+**Steps:**
+- (A): choose $d = 0$; then $x = 0$ is a root whatever $a, b, c$ are. True.
+- (B): false. $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ has all three roots equal.
+- (C): false. A real cubic always has at least one real root.
+- (D): for fixed $a, b, d$, a large enough negative $c$ (with $a > 0$) gives two turning points far apart and three real roots, so read plainly (D) is false.
+
+**(A)**. The official key reads "A or D": marks were given for either, probably because (D) can be read in more than one way. (A) is the safe answer.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$d$ can be chosen to ensure that $x = 0$ is a root for any given set $a, b, c$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'No choice of coefficients can make all roots identical.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$a, b, c, d$ can be chosen to ensure that all roots are complex.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$c$ alone cannot ensure that all roots are real.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?', 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?
+', '**Idea:** with complex coefficients the conjugate-pair rule fails; use the sum of the roots. See *Algebra toolkit → Worked example 4*.
+
+**Steps:**
+- Sum of the roots $= -(1 + j)$, which is not real. So (B) is false, and the roots cannot all be real (three real numbers add up to a real number): (D) is true.
+- (A) and (C) need real coefficients, which $p$ does not have. For example $\overline{p(z)}$ has $(1 - j)$ where $p(\bar z)$ has $(1 + j)$.
+
+**(D)**. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?'), stem_md = 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?
+', solution_md = '**Idea:** with complex coefficients the conjugate-pair rule fails; use the sum of the roots. See *Algebra toolkit → Worked example 4*.
+
+**Steps:**
+- Sum of the roots $= -(1 + j)$, which is not real. So (B) is false, and the roots cannot all be real (three real numbers add up to a real number): (D) is true.
+- (A) and (C) need real coefficients, which $p$ does not have. For example $\overline{p(z)}$ has $(1 - j)$ where $p(\bar z)$ has $(1 + j)$.
+
+**(D)**. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\text{conjugate}\{p(z)\} = p(\text{conjugate}\{z\})$ for all $z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The sum of the roots of $p(z) = 0$ is a real number', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The complex roots of the equation $p(z) = 0$ come in conjugate pairs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All the roots cannot be real', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has', 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has
+', '**Idea:** a sign change gives at least one root; a function that only falls gives at most one. See *Algebra toolkit → Worked example 3*.
+
+**Steps:**
+- $p(0) = 2 > 0$, $p(1) = 1 - 4 + 2 = -1 < 0$: at least one root in $(0, 1)$.
+- $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3) < 0$ for $0 < x < 1$: $p$ only falls there, so it crosses zero once.
+
+**One real root (B)**. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has'), stem_md = 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has
+', solution_md = '**Idea:** a sign change gives at least one root; a function that only falls gives at most one. See *Algebra toolkit → Worked example 3*.
+
+**Steps:**
+- $p(0) = 2 > 0$, $p(1) = 1 - 4 + 2 = -1 < 0$: at least one root in $(0, 1)$.
+- $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3) < 0$ for $0 < x < 1$: $p$ only falls there, so it crosses zero once.
+
+**One real root (B)**. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'two real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'one real root', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'three real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'no real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $x$ and $y$ be integers satisfying the following equations $$2x^2 + y^2 = 34$$ $$x + 2y = 11$$ The value of $(x + y)$ is .', 'Let $x$ and $y$ be integers satisfying the following equations
+
+$$2x^2 + y^2 = 34$$
+$$x + 2y = 11$$
+
+The value of $(x + y)$ is _______.
+', '**Idea:** substitute from the linear equation. See *Algebra toolkit → Worked example 5*.
+
+**Steps:**
+- $x = 11 - 2y$. Then $2(11 - 2y)^2 + y^2 = 34$ gives $9y^2 - 88y + 208 = 0$.
+- $y = \dfrac{88 \pm 16}{18}$: $y = 4$ (an integer) or $y = \tfrac{52}{9}$ (not an integer).
+- $y = 4$, $x = 3$. Check: $18 + 16 = 34$. So $x + y =$ **7**.
+
+**Faster:** try small integers: $y^2 \le 34$ and $34 - y^2$ must be twice a square: $y = 4$ gives $2x^2 = 18$, $x = \pm3$; only $x = 3$ fits $x + 2y = 11$. Official key: 7.
+', 'READY', 'NAT', 7, 7, 1, 'OFFICIAL_KEY', 'gate-2017_2-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $x$ and $y$ be integers satisfying the following equations $$2x^2 + y^2 = 34$$ $$x + 2y = 11$$ The value of $(x + y)$ is .'), stem_md = 'Let $x$ and $y$ be integers satisfying the following equations
+
+$$2x^2 + y^2 = 34$$
+$$x + 2y = 11$$
+
+The value of $(x + y)$ is _______.
+', solution_md = '**Idea:** substitute from the linear equation. See *Algebra toolkit → Worked example 5*.
+
+**Steps:**
+- $x = 11 - 2y$. Then $2(11 - 2y)^2 + y^2 = 34$ gives $9y^2 - 88y + 208 = 0$.
+- $y = \dfrac{88 \pm 16}{18}$: $y = 4$ (an integer) or $y = \tfrac{52}{9}$ (not an integer).
+- $y = 4$, $x = 3$. Check: $18 + 16 = 34$. So $x + y =$ **7**.
+
+**Faster:** try small integers: $y^2 \le 34$ and $34 - y^2$ must be twice a square: $y = 4$ gives $2x^2 = 18$, $x = \pm3$; only $x = 3$ fits $x + 2y = 11$. Official key: 7.
+', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals . (Give the answer up to three decimal places)', 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals _______. (Give the answer up to three decimal places)
+', '**Idea:** the left side of the first equation is a perfect square. See *Algebra toolkit → Worked example 6*.
+
+**Steps:**
+- $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
+- If $y \ge 1$: $(y - 1) + y = 5$, so $y = 3$ and $x = 4$. (If $y < 1$: $(1 - y) + y = 1 \ne 5$, no solution.)
+- $x + \sqrt y = 4 + \sqrt3 \approx$ **5.732**.
+
+Official key: 5.7 to 5.8.
+', 'READY', 'NAT', 5.7, 5.8, 2, 'OFFICIAL_KEY', 'gate-2017_2-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals . (Give the answer up to three decimal places)'), stem_md = 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals _______. (Give the answer up to three decimal places)
+', solution_md = '**Idea:** the left side of the first equation is a perfect square. See *Algebra toolkit → Worked example 6*.
+
+**Steps:**
+- $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
+- If $y \ge 1$: $(y - 1) + y = 5$, so $y = 3$ and $x = 4$. (If $y < 1$: $(1 - y) + y = 1 \ne 5$, no solution.)
+- $x + \sqrt y = 4 + \sqrt3 \approx$ **5.732**.
+
+Official key: 5.7 to 5.8.
+', status = 'READY', answer_type = 'NAT', nat_min = 5.7, nat_max = 5.8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.732', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6.000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.732', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5.000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-algebra-tools';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ .', 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ ________.
+', '**Idea:** orthogonal circles: $d^2 = r_1^2 + r_2^2$; then subtract the equations to get the line through the meeting points. See *Algebra toolkit → Worked examples 7 and 8*.
+
+**Steps:**
+- Centres $(0, 0)$ and $(1, 1)$: $d^2 = 2$. So $2 = 1 + r^2$ and $r = 1$.
+- Second circle: $x^2 - 2x + 1 + y^2 - 2y + 1 = 1$. Subtract $x^2 + y^2 = 1$: $-2x - 2y + 2 = 0$, so $x + y = 1$.
+- The meeting point $(u, v)$ lies on this line: $u + v =$ **1**.
+
+Official key: 1.
+', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate-2021-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ .'), stem_md = 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ ________.
+', solution_md = '**Idea:** orthogonal circles: $d^2 = r_1^2 + r_2^2$; then subtract the equations to get the line through the meeting points. See *Algebra toolkit → Worked examples 7 and 8*.
+
+**Steps:**
+- Centres $(0, 0)$ and $(1, 1)$: $d^2 = 2$. So $2 = 1 + r^2$ and $r = 1$.
+- Second circle: $x^2 - 2x + 1 + y^2 - 2y + 1 = 1$. Subtract $x^2 + y^2 = 1$: $-2x - 2y + 2 = 0$, so $x + y = 1$.
+- The meeting point $(u, v)$ lies on this line: $u + v =$ **1**.
+
+Official key: 1.
+', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.41', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '28') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2020' AND qs.q_no = '42') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2007' AND qs.q_no = '78') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '29') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '32') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

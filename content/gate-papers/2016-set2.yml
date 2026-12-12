@@ -4,6 +4,7 @@
 # Q1 and Q26 are written in Analog & Digital Ch1 (questions-2.yml), so they are not here.
 # Q25 is written in EMF Ch1 (questions-2.yml), so it is not here.
 # Q7 and Q32 are written in Engineering Maths Ch1 (questions-2.yml, questions-3.yml), so they are not here.
+# Q29 is written in Engineering Maths Ch2 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -600,32 +601,6 @@ questions:
       band-limited, but that does not matter after multiplying.
 
       **Answer: (B).**
-  - n: 29
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: calculus-definite-integral-25
-    stem: |
-      The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
-    options:
-      - {label: A, md: "0"}
-      - {label: B, md: "0.5"}
-      - {label: C, md: "1"}
-      - {label: D, md: "2", correct: true}
-    solution: |
-      **Idea used:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$.
-
-      1. $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt
-         = \frac{1}{\pi} \times \pi = 1$.
-      2. Times 2: the value is $2$.
-
-      **Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a
-      signal equals its transform at $\omega = 0$, which is 1. So the integral is 1, and $2 \times 1 = 2$.
-
-      **Without a calculator:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets
-      the factor 2 in front.
-
-      **Answer: (D).**
   - n: 30
     marks: 2
     type: NAT

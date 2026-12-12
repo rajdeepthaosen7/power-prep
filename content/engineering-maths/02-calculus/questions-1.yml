@@ -1,0 +1,455 @@
+# Calculus PYQs, part 1: limits, continuity and differentiability, mean value theorems, maxima and minima (Dec 2026).
+# GATE EE 2008-2024. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# Solutions: Idea / Steps / Trap. Edit here and re-run content/tools/build_sql.py.
+# NAT questions carry 4 options and MSQs carry mcq_options so they can be used in the APSC-style mock (one answer only).
+# GATE 2016 S1-Q1 moved here from content/gate-papers/2016-set1.yml (same key), now that its chapter is written.
+
+# ---------------- Limits, continuity and differentiability ----------------
+
+- key: gate-2017_1-26
+  topic: cal-limits-continuity
+  sources: [{code: GATE-2017_1, q: "26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is TRUE?
+  options:
+    - {label: A, md: '$f(x)$ is NOT differentiable at $x = 1$ for any values of $a$ and $b$.'}
+    - {label: B, md: '$f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.', correct: true}
+    - {label: C, md: '$f(x)$ is differentiable at $x = 1$ for all values of $a$ and $b$ such that $a + b = e$.'}
+    - {label: D, md: '$f(x)$ is differentiable at $x = 1$ for all values of $a$ and $b$.'}
+  solution: |
+    **Idea:** at the joint, match the values and then the slopes. See *Limits, continuity and differentiability → Worked example 5*.
+
+    **Steps:**
+    - Values at $x = 1$: $e^1 = \ln 1 + a + b$, so $a + b = e$.
+    - Slopes at $x = 1$: $(e^x)' = e$ and $(\ln x + ax^2 + bx)' = \tfrac1x + 2ax + b = 1 + 2a + b$. So $2a + b = e - 1$.
+    - Subtract: $a = -1$, then $b = e + 1$. One pair only: **(B)**.
+
+    **Trap:** (C) uses only the continuity condition. Official key: B.
+
+- key: gate-2017_2-26
+  topic: cal-limits-continuity
+  sources: [{code: GATE-2017_2, q: "26", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$.
+
+    Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The number of discontinuities in $(f \circ g)(x)$ present in the interval $(-\infty, 0)$ is:
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '1'}
+    - {label: C, md: '2'}
+    - {label: D, md: '4'}
+  solution: |
+    **Idea:** $f(g(x))$ can only break where the inside $g$ breaks, or where $g(x)$ hits a joint of $f$. See *Limits, continuity and differentiability → Worked example 7*.
+
+    **Steps:**
+    - For $x < 0$: $g(x) = -x$, which is continuous and **positive**.
+    - So $f(g(x))$ always uses the piece $x^2$: $f(g(x)) = (-x)^2 = x^2$, a smooth function.
+    - The joint of $f$ (input 0) is never reached, and $g$ has no break for $x < 0$. Number of discontinuities: **0 (A)**.
+
+    Official key: A.
+
+- key: gate-2018-11
+  topic: cal-limits-continuity
+  sources: [{code: GATE-2018, q: "11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following statements is true?
+  options:
+    - {label: A, md: '$f(x)$ is discontinuous at $x = 0$.'}
+    - {label: B, md: '$f(x)$ is continuous but not differentiable at $x = 0$.'}
+    - {label: C, md: '$f(x)$ is differentiable but its first derivative is not continuous at $x = 0$.'}
+    - {label: D, md: '$f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.', correct: true}
+  solution: |
+    **Idea:** this $f$ is $x|x|$. Test $f$, then $f'$, at the joint. See *Limits, continuity and differentiability → Worked example 4*.
+
+    **Steps:**
+    - Both pieces give 0 at $x = 0$: continuous.
+    - Slopes: $(x^2)' = 2x \to 0$ and $(-x^2)' = -2x \to 0$. Equal, so $f$ is differentiable and $f'(x) = 2|x|$.
+    - $f'(x) = 2|x|$ is continuous but has a corner at 0, so $f'$ is **not differentiable** there: **(D)**.
+
+    Official key: D.
+
+- key: gate-2024-44
+  topic: cal-limits-continuity
+  sources: [{code: GATE-2024, q: "44", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following statements is/are true?
+  options:
+    - {label: A, md: '$f(t)$ is not differentiable.'}
+    - {label: B, md: '$f(t)$ is differentiable and its derivative is continuous.', correct: true}
+    - {label: C, md: '$f(t)$ is differentiable but its derivative is not continuous.'}
+    - {label: D, md: '$f(t)$ and its derivative are differentiable.'}
+  mcq_options:
+    - {label: A, md: '(B) only', correct: true}
+    - {label: B, md: '(B) and (D) only'}
+    - {label: C, md: '(A) only'}
+    - {label: D, md: '(C) only'}
+  solution: |
+    **Idea:** write it in pieces: $f(t) = 0$ for $t < 0$ and $f(t) = t^2$ for $t \ge 0$. See *Limits, continuity and differentiability → Worked example 5*.
+
+    **Steps:**
+    - Values at 0: both pieces give 0. Slopes at 0: $0$ and $2t = 0$. Equal, so $f$ is differentiable, with $f'(t) = 2\max(0, t)$.
+    - $f'(t)$ is $0$ then $2t$: continuous, so (B) is true and (A), (C) are false.
+    - $f'$ has slope 0 on the left and 2 on the right at $t = 0$: a corner. So $f'$ is not differentiable and (D) is false.
+
+    Answer: **B only**.
+
+# ---------------- Mean value theorems ----------------
+
+- key: gate-2013-46
+  topic: cal-mean-value
+  sources: [{code: GATE-2013, q: "46", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly
+  options:
+    - {label: A, md: '20'}
+    - {label: B, md: '25', correct: true}
+    - {label: C, md: '30'}
+    - {label: D, md: '35'}
+  solution: |
+    **Idea:** Lagrange's mean value theorem. See *Mean value theorems → Worked example 3*.
+
+    **Steps:** $y(1) = 15$, $y(2) = 40$. Chord slope $= \dfrac{40 - 15}{2 - 1} = 25$, so $\dfrac{dy}{dx} = 25$ somewhere in $(1, 2)$. Check: for a quadratic this is at the midpoint, $y'(1.5) = 10(1.5) + 10 = 25$. **(B)**.
+
+    **Trap:** 20 and 30 are only the slopes at the two ends.
+
+# ---------------- Maxima and minima ----------------
+
+- key: gate-2008-34
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2008, q: "34", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has
+  options:
+    - {label: A, md: 'only one minimum'}
+    - {label: B, md: 'only two minima', correct: true}
+    - {label: C, md: 'three minima'}
+    - {label: D, md: 'three maxima'}
+  solution: |
+    **Idea:** find the critical points and test each. See *Maxima and minima → Worked example 7*.
+
+    **Steps:** $f'(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$, so $x = -2, 0, 2$. $f(\pm2) = 0$ and $f \ge 0$ always, so $\pm2$ are minima. $f(0) = 16$ is a local maximum. **Two minima (B)**.
+
+- key: gate-2009-38
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2009, q: "38", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A cubic polynomial with real coefficients
+  options:
+    - {label: A, md: 'can possibly have no extrema and no zero crossings'}
+    - {label: B, md: 'may have up to three extrema and upto 2 zero crossings'}
+    - {label: C, md: 'cannot have more than two extrema and more than three zero crossings', correct: true}
+    - {label: D, md: 'will always have an equal number of extrema and zero crossings'}
+  solution: |
+    **Idea:** the derivative of a cubic is a quadratic, and a real cubic always has a real root. See *Maxima and minima* (formula box) and *Algebra toolkit*.
+
+    **Steps:**
+    - $p'(x)$ is a quadratic, so it has at most 2 roots: **at most two extrema**.
+    - A cubic has at most 3 roots: **at most three zero crossings**. So (C) is true.
+    - (A) is false: a real cubic always crosses zero at least once. (B) is false: three extrema is impossible. (D) is false: $x^3$ has no extremum but one zero crossing.
+
+    **(C)**.
+
+- key: gate-2010-26
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2010, q: "26", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has
+  options:
+    - {label: A, md: 'a minimum'}
+    - {label: B, md: 'a discontinuity'}
+    - {label: C, md: 'a point of inflection'}
+    - {label: D, md: 'a maximum', correct: true}
+  solution: |
+    **Idea:** take the value at $t = 0$ as the limit, $\lim_{t \to 0}\frac{\sin t}{t} = 1$, and compare with nearby values. See *Limits, continuity and differentiability → Watch out*.
+
+    **Steps:**
+    - Near 0: $\dfrac{\sin t}{t} \approx 1 - \dfrac{t^2}{6}$ (from $\sin t = t - \frac{t^3}{6} + \dots$).
+    - This is less than 1 on both sides, so $t = 0$ is a **maximum** with value 1. Also $f'(0) = 0$ and $f''(0) = -\tfrac13 < 0$.
+
+    **(D)**, the answer given in the published keys.
+
+    **Trap:** strictly, the formula alone is not defined at $t = 0$, which is why (B) tempts. The question means the smooth function whose value at 0 is 1.
+
+- key: gate-2011-27
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2011, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The function $f(x) = 2x - x^2 + 3$ has
+  options:
+    - {label: A, md: 'a *maxima* at $x = 1$ and a *minima* at $x = 5$'}
+    - {label: B, md: 'a *maxima* at $x = 1$ and a *minima* at $x = -5$'}
+    - {label: C, md: 'only a *maxima* at $x = 1$', correct: true}
+    - {label: D, md: 'only a *minima* at $x = 1$'}
+  solution: |
+    **Idea:** a downward parabola has a top and no bottom. See *Maxima and minima → Remember*.
+
+    **Steps:** $f'(x) = 2 - 2x = 0$ at $x = 1$, and $f''(x) = -2 < 0$. One critical point, a maximum ($f(1) = 4$). **(C)**.
+
+- key: gate-2012-27
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2012, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is
+  options:
+    - {label: A, md: '21'}
+    - {label: B, md: '25'}
+    - {label: C, md: '41', correct: true}
+    - {label: D, md: '46'}
+  solution: |
+    **Idea:** on a closed interval, compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+    **Steps:**
+    - $f'(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$: turning points $x = 2, 4$.
+    - $f(1) = 21$, $f(2) = 25$, $f(4) = 21$, $f(6) = 216 - 324 + 144 + 5 = 41$.
+    - Largest: **41 (C)**, at the end $x = 6$.
+
+    **Trap:** 25 is only the local maximum. Official key: C.
+
+- key: gate-2014-s1-q2
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2014, q: "S1-Q2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is
+  options:
+    - {label: A, md: '$e^{-1}$', correct: true}
+    - {label: B, md: '$e$'}
+    - {label: C, md: '$1 - e^{-1}$'}
+    - {label: D, md: '$1 + e^{-1}$'}
+  solution: |
+    **Idea:** set $f' = 0$ and check the sign change. See *Maxima and minima → Worked example 4*.
+
+    **Steps:** $f'(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x) = 0$ at $x = 1$; $f'$ goes from $+$ to $-$ there. Maximum $f(1) = e^{-1}$. **(A)**.
+
+    Official key: A.
+
+- key: gate-2014-s2-q3
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2014, q: "S2-Q3", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to
+  options:
+    - {label: A, md: '$-\infty$'}
+    - {label: B, md: '0'}
+    - {label: C, md: '1', correct: true}
+    - {label: D, md: '$\infty$'}
+  solution: |
+    **Idea:** a critical point can be where $f'$ does not exist. See *Maxima and minima → Worked example 5*.
+
+    **Steps:** $f(x) = \left((x - 1)^2\right)^{1/3} \ge 0$, and it is 0 only at $x = 1$. There $f'(x) = \tfrac23(x - 1)^{-1/3}$ does not exist (a cusp). Minimum at **$x = 1$ (C)**.
+
+    Official key: C.
+
+- key: gate-2014-s2-q28
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2014, q: "S2-Q28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is
+  options:
+    - {label: A, md: '20'}
+    - {label: B, md: '28', correct: true}
+    - {label: C, md: '16'}
+    - {label: D, md: '32'}
+  solution: |
+    **Idea:** compare the ends and the turning points inside the interval. See *Maxima and minima → Worked example 3*.
+
+    **Steps:**
+    - $f'(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$: turning points $x = 4$ (outside) and $x = -2$ (inside, a maximum).
+    - $f(-3) = -27 - 27 + 72 + 100 = 118$, $f(-2) = -8 - 12 + 48 + 100 = 128$, $f(3) = 27 - 27 - 72 + 100 = 28$.
+    - Smallest: **28 (B)**, at the end $x = 3$.
+
+    **Trap:** $f(4) = 20$ (option A) is the local minimum, but $x = 4$ is outside $[-3, 3]$. Official key: B.
+
+- key: gate2016-s1-q1
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2016, q: "S1-Q1", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 0, max: 0}
+  stem: |
+    The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
+  options:
+    - {label: A, md: "$0$", correct: true}
+    - {label: B, md: "$0.385$"}
+    - {label: C, md: "$-0.385$"}
+    - {label: D, md: "$1$"}
+  solution: |
+    **Idea:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval. See *Maxima and minima → Worked example 3*.
+
+    **Steps:**
+    - Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
+    - Between 1 and 2: $x > 0$, $(x - 1) > 0$ and $(x - 2) < 0$, so $f(x)$ is **negative** there.
+    - Nothing inside beats the ends. The maximum is **0**.
+
+    **Trap:** $f'(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at $x \approx 0.42$, **outside** $[1, 2]$. Option (B) is that value. Official key: 0.
+
+- key: gate-2018-43
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2018, q: "43", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 11.5, max: 12.5}
+  stem: |
+    Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is _______ (up to 1 decimal place).
+  options:
+    - {label: A, md: '7.1'}
+    - {label: B, md: '6.0'}
+    - {label: C, md: '12.0', correct: true}
+    - {label: D, md: '16.0'}
+  solution: |
+    **Idea:** compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+
+    **Steps:**
+    - $f'(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$: turning points $x = \tfrac59$ and $x = 1$.
+    - $f(0) = 6$, $f(\tfrac59) \approx 7.13$ (local max), $f(1) = 7$ (local min), $f(2) = 24 - 28 + 10 + 6 = 12$.
+    - Largest: **12.0**, at the end $x = 2$.
+
+    **Trap:** 7.13 is only the local maximum. Official key: 11.5 to 12.5.
+
+- key: gate-2020-26
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2020, q: "26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, ______.
+  options:
+    - {label: A, md: '7 and 1/4', correct: true}
+    - {label: B, md: '7 and 1'}
+    - {label: C, md: '$-2$ and $-1/2$'}
+    - {label: D, md: '1 and 1/4'}
+  solution: |
+    **Idea:** an upward parabola: the minimum is at the vertex (if inside), the maximum at an end. See *Maxima and minima → Worked example 3*.
+
+    **Steps:** $y' = 6x + 3 = 0$ at $x = -\tfrac12$ (inside): $y = \tfrac34 - \tfrac32 + 1 = \tfrac14$. Ends: $y(-2) = 12 - 6 + 1 = 7$, $y(0) = 1$. Max 7, min $\tfrac14$: **(A)**.
+
+    Official key: A.
+
+- key: gate-2021-3
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2021, q: "3", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Let $f(x)$ be a real-valued function such that $f'(x_0) = 0$ for some $x_0 \in (0, 1)$, and $f''(x) > 0$ for all $x \in (0, 1)$. Then $f(x)$ has
+  options:
+    - {label: A, md: 'no local minimum in $(0, 1)$'}
+    - {label: B, md: 'one local maximum in $(0, 1)$'}
+    - {label: C, md: 'exactly one local minimum in $(0, 1)$', correct: true}
+    - {label: D, md: 'two distinct local minima in $(0, 1)$'}
+  solution: |
+    **Idea:** $f'' > 0$ means $f'$ only increases, so $f'$ can be zero only once. See *Maxima and minima* (formula box).
+
+    **Steps:** $f'$ is increasing, so it is negative before $x_0$ and positive after: a minimum at $x_0$, and no other critical point. **Exactly one local minimum (C)**.
+
+    Official key: C.
+
+- key: gate-2022-41
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2022, q: "41", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $f(x) = \displaystyle\int_0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval
+  options:
+    - {label: A, md: '$x \in (1, 2)$', correct: true}
+    - {label: B, md: '$x \in (2, 3)$'}
+    - {label: C, md: '$x \in (0, 1)$'}
+    - {label: D, md: '$x \in (0.5, 1)$'}
+  solution: |
+    **Idea:** the derivative of an integral with upper limit $x$ is the integrand at $x$. See *Maxima and minima → Worked example 6*.
+
+    **Steps:** $f'(x) = e^x(x - 1)(x - 2)$. $e^x > 0$ always, and $(x - 1)(x - 2) < 0$ only between 1 and 2. So $f$ decreases on **$(1, 2)$ (A)**.
+
+- key: gate-2024-43
+  topic: cal-maxima-minima
+  sources: [{code: GATE-2024, q: "43", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?
+  options:
+    - {label: A, md: '$f(t)$ has at least one local minimum.'}
+    - {label: B, md: '$f(t)$ cannot have two distinct local minima.', correct: true}
+    - {label: C, md: '$f(t)$ has at least one local maximum.'}
+    - {label: D, md: 'The minimum value of $f(t)$ cannot be negative.'}
+  mcq_options:
+    - {label: A, md: '(B) only', correct: true}
+    - {label: B, md: '(A) and (B) only'}
+    - {label: C, md: '(A), (B) and (D) only'}
+    - {label: D, md: '(C) only'}
+  solution: |
+    **Idea:** $f'' > 0$ means $f'$ only increases, so $f' = 0$ can happen at most once. See *Maxima and minima* (formula box).
+
+    **Steps:**
+    - (B) true: two local minima would need $f' = 0$ twice (with a maximum between them).
+    - (A) false: $f(t) = e^t$ has $f'' > 0$ and no minimum at all.
+    - (C) false: a local maximum needs $f'' \le 0$ there.
+    - (D) false: $f(t) = t^2 - 5$ has minimum $-5$.
+
+    Answer: **B only**.
