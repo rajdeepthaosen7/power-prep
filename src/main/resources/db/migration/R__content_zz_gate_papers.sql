@@ -5,6 +5,8 @@
 DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
+INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1992', 'GATE', 'GATE', 1992, 'GATE EE 1992') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1993', 'GATE', 'GATE', 1993, 'GATE EE 1993') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
@@ -1475,7 +1477,7 @@ figure is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.17'), ('AEPHE-2024', '46'), ('EIPED-2024', '67')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.17: unknown topic ad6-bjt'; END IF;
@@ -1510,6 +1512,8 @@ the probable cause of error?
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '46', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '67', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Collector-emitter terminals shorted', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Emitter to ground connection open', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

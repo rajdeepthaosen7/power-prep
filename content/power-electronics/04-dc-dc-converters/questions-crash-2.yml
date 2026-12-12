@@ -96,6 +96,8 @@
     **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
 
     **Also remember:** boost output rises steeply as $D \to 1$.
+
+    **Asked before:** DFCCIL Junior Executive (Electrical) 2021, the same question.
 - key: gate-2014-s2-24
   topic: pe4-buck-boost
   sources:

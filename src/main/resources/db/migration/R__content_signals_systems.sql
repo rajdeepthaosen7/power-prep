@@ -8837,7 +8837,7 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '4')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '4'), ('GATE-2013', '41')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -8864,7 +8864,8 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '4', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '41', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4', '41');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -9771,6 +9772,8 @@ If the LTI system is causal and unstable, then
 **Trap:** Mixing up which basic function is even.
 
 **Also remember:** half-wave symmetry → only odd harmonics.
+
+**Asked before:** GATE EC 2009 (1 mark), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...'), stem_md = 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
@@ -9781,6 +9784,8 @@ If the LTI system is causal and unstable, then
 **Trap:** Mixing up which basic function is even.
 
 **Also remember:** half-wave symmetry → only odd harmonics.
+
+**Asked before:** GATE EC 2009 (1 mark), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '3', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10233,7 +10238,7 @@ certainly wrong. In the exam, mark the key''s answer (A); for learning, remember
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '58')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '58'), ('GATE-2014', 'S1-Q35')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -10260,7 +10265,8 @@ certainly wrong. In the exam, mark the key''s answer (A); for learning, remember
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q35', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58', 'S1-Q35');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$g(t)$ would always be proportional to $f(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$g(t)$ would be proportional to $f(t)$ if $f(t)$ is an even function', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -11262,6 +11268,8 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 **Trap:** 150 Hz is $f_{max}$ itself.
 
 **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+
+**Asked before:** Proakis and Manolakis, Digital Signal Processing, Chapter 1 (sampling example), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is'), stem_md = 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
@@ -11272,6 +11280,8 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 **Trap:** 150 Hz is $f_{max}$ itself.
 
 **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+
+**Asked before:** Proakis and Manolakis, Digital Signal Processing, Chapter 1 (sampling example), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '64', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11304,6 +11314,8 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 **Trap:** Taking the larger input frequency (700 Hz).
 
 **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+
+**Asked before:** GATE EC 2010, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by'), stem_md = 'The Nyquist sampling rate for the signal $s(t) = \sin(500\pi t)\sin(700\pi t)$ is given by
@@ -11314,6 +11326,8 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 **Trap:** Taking the larger input frequency (700 Hz).
 
 **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+
+**Asked before:** GATE EC 2010, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '6', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

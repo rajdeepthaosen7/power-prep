@@ -31,6 +31,8 @@
     **Trap:** Reading only the numerator.
 
     **Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+
+    **Asked before:** BSNL JE (TTA) 2016, the same question.
 - key: apgcl-2023-61
   topic: ct6-lead-lag
   sources:

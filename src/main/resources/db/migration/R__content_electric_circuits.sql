@@ -17927,6 +17927,8 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
 **Trap:** Treating 10 kW and 10 kVA alike.
 
 **Also remember:** apparent powers do not add arithmetically.
+
+**Asked before:** GATE EC 2014 (Set 1), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8...'), stem_md = 'A 230 V source supplies power to two loads connected in parallel. The first load draws 10 kW at 0.8 leading p.f. and the second load draws 10 kVA at 0.8 lagging p.f. The complex power delivered by the source is
@@ -17937,6 +17939,8 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
 **Trap:** Treating 10 kW and 10 kVA alike.
 
 **Also remember:** apparent powers do not add arithmetically.
+
+**Asked before:** GATE EC 2014 (Set 1), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '85', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

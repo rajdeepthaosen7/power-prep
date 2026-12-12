@@ -16191,6 +16191,8 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
 
 **Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+
+**Asked before:** WBPSC JE (Electrical) 2018, 18 Feb, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following distribution systems is more reliable?'), stem_md = 'Which of the following distribution systems is more reliable?
@@ -16201,6 +16203,8 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
 
 **Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+
+**Asked before:** WBPSC JE (Electrical) 2018, 18 Feb, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16233,6 +16237,8 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
 
 **Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+
+**Asked before:** CSPHCL JE (Electrical) 2022, 6 Jan, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 4-wire system is commonly used for'), stem_md = 'A 3-phase, 4-wire system is commonly used for
@@ -16243,6 +16249,8 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
 **Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
 
 **Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+
+**Asked before:** CSPHCL JE (Electrical) 2022, 6 Jan, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17307,6 +17315,8 @@ that should be opened is
 **Trap:** Forgetting the 3 gives 24.2 Ω.
 
 **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
+
+**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question with different numbers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is'), stem_md = 'A 100 km long transmission line is loaded at 110 kV. If the loss of the line is 15 MW and the load is 150 MVA, the resistance of the line is
@@ -17317,6 +17327,8 @@ that should be opened is
 **Trap:** Forgetting the 3 gives 24.2 Ω.
 
 **Also remember:** shortcut: $R = P_{loss}V_L^2/S^2 = 15\times110^2/150^2 = 8.07$ Ω.
+
+**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question with different numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '44', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17698,6 +17710,8 @@ that should be opened is
 **Also remember:** a shunt capacitor''s output also falls as $V^2$ — just when it is needed most.
 
 **Official key:** APSC''s provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor''s MVAR goes as $V^2$, so we keep (D).
+
+**Asked before:** GATE EE 1994 (1 mark), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is'), stem_md = 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
@@ -17710,6 +17724,8 @@ that should be opened is
 **Also remember:** a shunt capacitor''s output also falls as $V^2$ — just when it is needed most.
 
 **Official key:** APSC''s provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor''s MVAR goes as $V^2$, so we keep (D).
+
+**Asked before:** GATE EE 1994 (1 mark), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '39', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18063,6 +18079,8 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
 **Trap:** Counting the slack (398 = 2 × 199).
 
 **Also remember:** PV bus: P equation only (|V| is known).
+
+**Asked before:** GATE EE 2014, Set 3, Q16 (1 mark), the same question with different numbers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...'), stem_md = 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
@@ -18073,6 +18091,8 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
 **Trap:** Counting the slack (398 = 2 × 199).
 
 **Also remember:** PV bus: P equation only (|V| is known).
+
+**Asked before:** GATE EE 2014, Set 3, Q16 (1 mark), the same question with different numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '83', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19332,6 +19352,8 @@ off to the nearest integer).
 **Trap:** Adding R values.
 
 **Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+
+**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...'), stem_md = 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
@@ -19342,6 +19364,8 @@ off to the nearest integer).
 **Trap:** Adding R values.
 
 **Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+
+**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19374,6 +19398,8 @@ off to the nearest integer).
 **Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
 
 **Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
+
+**Asked before:** ESE EE 2022, Paper 2, Q95, the same question with a different rating.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is'), stem_md = 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is
@@ -19384,6 +19410,8 @@ off to the nearest integer).
 **Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
 
 **Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
+
+**Asked before:** ESE EE 2022, Paper 2, Q95, the same question with a different rating.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '85', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19416,6 +19444,8 @@ off to the nearest integer).
 **Trap:** Keeping 5 (that would be on the 700 MVA base).
 
 **Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
+
+**Asked before:** GATE EE 1998 (2 marks), the same question with different ratings.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H...'), stem_md = 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H constant of the two units on a 100 MVA base is
@@ -19426,6 +19456,8 @@ off to the nearest integer).
 **Trap:** Keeping 5 (that would be on the 700 MVA base).
 
 **Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
+
+**Asked before:** GATE EE 1998 (2 marks), the same question with different ratings.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19546,6 +19578,8 @@ off to the nearest integer).
 **Trap:** Opening the turbine valve **adds** accelerating power.
 
 **Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
+
+**Asked before:** GATE EE 1993 (1 mark), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transient stability of the power system can be effectively improved by'), stem_md = 'The transient stability of the power system can be effectively improved by
@@ -19556,6 +19590,8 @@ off to the nearest integer).
 **Trap:** Opening the turbine valve **adds** accelerating power.
 
 **Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
+
+**Asked before:** GATE EE 1993 (1 mark), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21099,6 +21135,8 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
 **Trap:** Dielectric strength is about insulation, not heat transfer.
 
 **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SF$6$ gas has excellent heat transfer properties because of'), stem_md = 'SF$_6$ gas has excellent heat transfer properties because of
@@ -21109,6 +21147,8 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
 **Trap:** Dielectric strength is about insulation, not heat transfer.
 
 **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

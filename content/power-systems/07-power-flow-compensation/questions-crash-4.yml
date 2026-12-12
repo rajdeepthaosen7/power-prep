@@ -232,6 +232,8 @@
     **Also remember:** a shunt capacitor's output also falls as $V^2$ — just when it is needed most.
 
     **Official key:** APSC's provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor's MVAR goes as $V^2$, so we keep (D).
+
+    **Asked before:** GATE EE 1994 (1 mark), the same question.
 - key: uto-2025-32
   topic: ps7-compensation
   sources:

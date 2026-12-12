@@ -646,6 +646,8 @@
     **Trap:** 230 V is the rms ac, not the dc output.
 
     **Also remember:** 3-phase bridge: $1.35V_L$.
+
+    **Asked before:** MPSC Assistant Engineer (Electrical) Mains 2018, Paper 1, the same question.
 - key: apdcl-2023-19
   topic: pe3-converters
   sources:

@@ -501,6 +501,8 @@
     **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
 
     **Also remember:** a compensated wattmeter removes the pressure-coil error.
+
+    **Asked before:** BSNL JE (TTA) 2016, the same question.
 - key: apdcl-2023-2
   topic: me3-wattmeter-errors
   sources:
@@ -563,6 +565,8 @@
     **Trap:** Indicating instruments have springs and cannot creep.
 
     **Also remember:** cure: two holes drilled on opposite sides of the disc.
+
+    **Asked before:** PSPCL JE (Electrical) 2012, the same question.
 - key: jephe-2025-35
   topic: me3-three-phase
   sources:

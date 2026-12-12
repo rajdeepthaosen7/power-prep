@@ -5,8 +5,16 @@ Files in this folder:
   source_year, match, gate_marks (1 or 2 in GATE, for GATE EE sources), note.
 - `chapter-map.csv`: the same 300 questions placed in portal chapters: chapter, chapter_written, paper, q, topic, source,
   match, gate_marks, in_portal (the content key, if the question is already in the portal).
+- `apsc-newer-sources.csv`: the 7 newer APSC electrical papers (JM APGCL 2023, JM AEGCL 2023, AE PHE 2024, Electrical
+  Inspector PED 2024, UTO 2025, Forest Ranger 2025, JE PHE 2025), one row per question (700 rows): paper, q, source,
+  source_family, match, confidence (sure / likely), how_found, also_in_apsc (the same question in another APSC paper).
+  Built 13 Dec 2026 from a check against GATE EE and ESE EE, then a web search of other exams and question banks.
+  `q` is the number printed in the scanned paper in Drive. For some JM APGCL and JM AEGCL questions the portal's
+  `sources` use a different number (e.g. "two SCRs" is Q73 in the scan, JMAPGCL-2023 Q76 in the portal).
+  "likely" rows are not checked word for word: check one before you add it to the portal.
 
-Published doc: see CLAUDE.md ("Analysis 1-to-1"). Built 27 Nov 2026.
+Published doc: see CLAUDE.md ("Analysis 1-to-1"). Built 27 Nov 2026. The analysis of all 10 papers (13 Dec 2026):
+https://claude.ai/artifact/6ZY19s8oW5fe12CuT7GCLa
 
 **When writing a chapter:** take its rows from `chapter-map.csv`. Every APSC 2023 question in the chapter goes in, with
 its earlier source from `apsc-2023-sources.csv` (as a `sources` entry for GATE EE / ESE EE, or an "Asked before" line in

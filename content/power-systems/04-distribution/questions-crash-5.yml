@@ -31,6 +31,8 @@
     **Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
 
     **Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+
+    **Asked before:** WBPSC JE (Electrical) 2018, 18 Feb, the same question.
 - key: jmapgcl-2023-7
   topic: ps4-systems
   sources:
@@ -62,6 +64,8 @@
     **Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
 
     **Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+
+    **Asked before:** CSPHCL JE (Electrical) 2022, 6 Jan, the same question.
 - key: gate-1995-1-15
   topic: ps4-design
   sources:
