@@ -38,10 +38,7 @@ questions:
       A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
       characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
 
-      Fig. 1.7 (speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point):
-      Curve A: speed **rises** steeply as torque increases. Curve B: a straight line, speed **falls slightly** as torque
-      increases. Curve C: speed **falls steeply** along a curve as torque increases. Curve D: a vertical line (torque fixed,
-      speed falls to zero).
+      ![Fig. 1.7: speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point. Curve A: speed rises steeply as torque increases. Curve B: a straight line, speed falls slightly as torque increases. Curve C: speed falls along a curve as torque increases. Curve D: a vertical line (torque fixed, speed falls to zero).](fig:q-gate2002-1-7)
     options:
       - {label: A, md: 'Curve A'}
       - {label: B, md: 'Curve B', correct: true}
