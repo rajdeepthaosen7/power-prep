@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 175">
+<circle cx="110.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="110.0" cy="150.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="113.5" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="150.0,50.0 163.8,50.0 166.0,55.0 170.6,45.0 175.2,55.0 179.8,45.0 184.4,55.0 189.0,45.0 191.2,50.0 205.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="178.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="205.0" y1="50.0" x2="300.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="50.0" r="3" fill="currentColor"/>
+<polyline points="230.0,50.0 230.0,75.0 225.0,79.2 235.0,87.5 225.0,95.8 235.0,104.2 225.0,112.5 235.0,120.8 230.0,125.0 230.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="218.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<circle cx="230.0" cy="150.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="94.0" x2="300.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="289.0" y1="96.0" x2="311.0" y2="96.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="289.0" y1="104.0" x2="311.0" y2="104.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="300.0" y1="104.0" x2="300.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="106.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="314.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">11 nF</text>
+<line x1="113.5" y1="150.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="28.0,112.0 48.0,112.0 48.0,82.0 80.0,82.0 80.0,112.0 96.0,112.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="44.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">11 V</text>
+<text x="22.0" y="112.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="64.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 μs</text>
+</svg>

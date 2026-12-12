@@ -10593,9 +10593,15 @@ input $u(t)$ is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.1: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A two port T network has 2 Ω in series from port 1, 2 Ω in series to port 2, and 2 Ω in the shunt arm between them. It is described by $I1 = Y{11}E1 +...', 'A two port T network has 2 Ω in series from port 1, 2 Ω in series to port 2, and 2 Ω in the shunt arm between them.
-It is described by $I_1 = Y_{11}E_1 + Y_{12}E_2$ and $I_2 = Y_{21}E_1 + Y_{22}E_2$. The admittance parameters
-$Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$ for the network are
+    VALUES (subj, tid, 'A two port network shown in the figure is described by the following equations $I1 = Y{11}E1 + Y{12}E2$ $I2 = Y{21}E1 + Y{22}E2$ The admittance parameters...', 'A two port network shown in the figure is described by the following equations
+
+$I_1 = Y_{11}E_1 + Y_{12}E_2$
+
+$I_2 = Y_{21}E_1 + Y_{22}E_2$
+
+The admittance parameters $Y_{11}$, $Y_{12}$, $Y_{21}$ and $Y_{22}$ for the network shown are
+
+![A two port T network in a dashed box: 2 ohm in series from port 1, 2 ohm in series to port 2, and 2 ohm in the shunt arm between them; currents I1 and I2 flow into the two ports, with voltages E1 and E2](fig:q-gate2002-2-1)
 ', '**Idea used:** find z-parameters of the T first, then invert.
 
 1. $Z_{11} = 2 + 2 = 4$, $Z_{22} = 4$, $Z_{12} = Z_{21} = 2$; $\Delta Z = 16 - 4 = 12$.
@@ -10606,9 +10612,15 @@ $Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$ for the network are
 **Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two port T network has 2 Ω in series from port 1, 2 Ω in series to port 2, and 2 Ω in the shunt arm between them. It is described by $I1 = Y{11}E1 +...'), stem_md = 'A two port T network has 2 Ω in series from port 1, 2 Ω in series to port 2, and 2 Ω in the shunt arm between them.
-It is described by $I_1 = Y_{11}E_1 + Y_{12}E_2$ and $I_2 = Y_{21}E_1 + Y_{22}E_2$. The admittance parameters
-$Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$ for the network are
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two port network shown in the figure is described by the following equations $I1 = Y{11}E1 + Y{12}E2$ $I2 = Y{21}E1 + Y{22}E2$ The admittance parameters...'), stem_md = 'A two port network shown in the figure is described by the following equations
+
+$I_1 = Y_{11}E_1 + Y_{12}E_2$
+
+$I_2 = Y_{21}E_1 + Y_{22}E_2$
+
+The admittance parameters $Y_{11}$, $Y_{12}$, $Y_{21}$ and $Y_{22}$ for the network shown are
+
+![A two port T network in a dashed box: 2 ohm in series from port 1, 2 ohm in series to port 2, and 2 ohm in the shunt arm between them; currents I1 and I2 flow into the two ports, with voltages E1 and E2](fig:q-gate2002-2-1)
 ', solution_md = '**Idea used:** find z-parameters of the T first, then invert.
 
 1. $Z_{11} = 2 + 2 = 4$, $Z_{22} = 4$, $Z_{12} = Z_{21} = 2$; $\Delta Z = 16 - 4 = 12$.
@@ -10626,6 +10638,34 @@ $Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$ for the network are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5, 0.5, 1.5 and 2 mho respectively', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-\tfrac25$, $-\tfrac37$, $\tfrac37$ and $\tfrac25$ mho respectively', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2002-2-1', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 190">
+<circle cx="40.0" cy="60.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="160.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="60.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="160.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="90.0" y="30.0" width="200.0" height="140.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="43.5" y1="60.0" x2="105.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="105.0,60.0 118.8,60.0 121.0,65.0 125.6,55.0 130.2,65.0 134.8,55.0 139.4,65.0 144.0,55.0 146.2,60.0 160.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="132.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="160.0" y1="60.0" x2="220.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="220.0,60.0 233.8,60.0 236.0,65.0 240.6,55.0 245.2,65.0 249.8,55.0 254.4,65.0 259.0,55.0 261.2,60.0 275.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="248.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="275.0" y1="60.0" x2="336.5" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="190.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="190.0,60.0 190.0,85.0 185.0,89.2 195.0,97.5 185.0,105.8 195.0,114.2 185.0,122.5 195.0,130.8 190.0,135.0 190.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="204.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<circle cx="190.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="43.5" y1="160.0" x2="336.5" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="52.0" y1="60.0" x2="80.0" y2="60.0" stroke="currentColor" stroke-width="1.3"/><polygon points="80.0,60.0 74.5,62.4 74.5,57.6" fill="currentColor"/>
+<text x="64.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="328.0" y1="60.0" x2="300.0" y2="60.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,60.0 305.5,57.6 305.5,62.4" fill="currentColor"/>
+<text x="316.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<line x1="40.0" y1="148.0" x2="40.0" y2="80.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,80.0 42.4,85.5 37.6,85.5" fill="currentColor"/>
+<text x="32.0" y="112.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">E<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="340.0" y1="148.0" x2="340.0" y2="80.0" stroke="currentColor" stroke-width="1.3"/><polygon points="340.0,80.0 342.4,85.5 337.6,85.5" fill="currentColor"/>
+<text x="348.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.2';
   IF qid IS NULL THEN
@@ -10907,9 +10947,10 @@ the no load current drawn by the motor from the supply
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.8: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'An 11 V pulse of 10 μs duration is applied through a 1 kΩ series resistor to a 10 kΩ resistor and an 11 nF capacitor, both connected across the output....', 'An 11 V pulse of 10 μs duration is applied through a 1 kΩ series resistor to a 10 kΩ resistor and an 11 nF capacitor,
-both connected across the output. Assuming that the capacitor is completely discharged before the pulse, the peak value
-of the capacitor voltage is
+    VALUES (subj, tid, 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is completely discharged prior to applying the...', 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is
+completely discharged prior to applying the pulse, the peak value of the capacitor voltage is
+
+![An 11 V pulse of 10 microseconds applied through a 1 kilo-ohm series resistor to a 10 kilo-ohm resistor and an 11 nF capacitor, both connected across the output](fig:q-gate2002-2-8)
 ', '**Idea used:** replace the source, 1 kΩ and 10 kΩ by their Thevenin equivalent across the capacitor.
 
 1. $V_{th} = 11 \times \dfrac{10}{11} = 10$ V; $R_{th} = 1 \parallel 10 = 0.909$ kΩ.
@@ -10919,9 +10960,10 @@ of the capacitor voltage is
 **Answer: (C) 6.32 V.**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 11 V pulse of 10 μs duration is applied through a 1 kΩ series resistor to a 10 kΩ resistor and an 11 nF capacitor, both connected across the output....'), stem_md = 'An 11 V pulse of 10 μs duration is applied through a 1 kΩ series resistor to a 10 kΩ resistor and an 11 nF capacitor,
-both connected across the output. Assuming that the capacitor is completely discharged before the pulse, the peak value
-of the capacitor voltage is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is completely discharged prior to applying the...'), stem_md = 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is
+completely discharged prior to applying the pulse, the peak value of the capacitor voltage is
+
+![An 11 V pulse of 10 microseconds applied through a 1 kilo-ohm series resistor to a 10 kilo-ohm resistor and an 11 nF capacitor, both connected across the output](fig:q-gate2002-2-8)
 ', solution_md = '**Idea used:** replace the source, 1 kΩ and 10 kΩ by their Thevenin equivalent across the capacitor.
 
 1. $V_{th} = 11 \times \dfrac{10}{11} = 10$ V; $R_{th} = 1 \parallel 10 = 0.909$ kΩ.
@@ -10938,6 +10980,31 @@ of the capacitor voltage is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.32 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.96 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2002-2-8', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 175">
+<circle cx="110.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="110.0" cy="150.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="113.5" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="150.0,50.0 163.8,50.0 166.0,55.0 170.6,45.0 175.2,55.0 179.8,45.0 184.4,55.0 189.0,45.0 191.2,50.0 205.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="178.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="205.0" y1="50.0" x2="300.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="50.0" r="3" fill="currentColor"/>
+<polyline points="230.0,50.0 230.0,75.0 225.0,79.2 235.0,87.5 225.0,95.8 235.0,104.2 225.0,112.5 235.0,120.8 230.0,125.0 230.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="218.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<circle cx="230.0" cy="150.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="94.0" x2="300.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="289.0" y1="96.0" x2="311.0" y2="96.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="289.0" y1="104.0" x2="311.0" y2="104.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="300.0" y1="104.0" x2="300.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="106.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="314.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">11 nF</text>
+<line x1="113.5" y1="150.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="28.0,112.0 48.0,112.0 48.0,82.0 80.0,82.0 80.0,112.0 96.0,112.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="44.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">11 V</text>
+<text x="22.0" y="112.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="64.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 μs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.9';
   IF qid IS NULL THEN
@@ -10951,9 +11018,11 @@ of the capacitor voltage is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.9: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In a Schmitt trigger, the input $10\sin\omega t$ goes through 10 kΩ to the inverting input of an ideal op-amp. The non-inverting input is joined to the...', 'In a Schmitt trigger, the input $10\sin\omega t$ goes through 10 kΩ to the inverting input of an ideal op-amp. The
-non-inverting input is joined to the output through 10 kΩ and to a +2 V source through 3 kΩ. The output swings between
-+15 V and −15 V. The output will change from +15 V to −15 V when the instantaneous value of the input sine wave is
+    VALUES (subj, tid, 'The output voltage ($v0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume that the operational amplifier is ideal. The...', 'The output voltage ($v_0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume
+that the operational amplifier is ideal. The output will change from +15 V to −15 V when the instantaneous value
+of the input sine wave is
+
+![Input 10 sin of omega t through 10 kilo-ohm to the inverting input of an op-amp; the non-inverting input is joined to the output through 10 kilo-ohm and to a +2 V source through 3 kilo-ohm](fig:q-gate2002-2-9)
 ', '**Idea used:** the output flips when the inverting input crosses the non-inverting input''s voltage, which depends on the present output.
 
 1. With $V_o = +15$ V, by superposition: $V_+ = \dfrac{15 \times 3 + 2 \times 10}{3 + 10} = \dfrac{65}{13} = 5$ V.
@@ -10963,9 +11032,11 @@ non-inverting input is joined to the output through 10 kΩ and to a +2 V source 
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a Schmitt trigger, the input $10\sin\omega t$ goes through 10 kΩ to the inverting input of an ideal op-amp. The non-inverting input is joined to the...'), stem_md = 'In a Schmitt trigger, the input $10\sin\omega t$ goes through 10 kΩ to the inverting input of an ideal op-amp. The
-non-inverting input is joined to the output through 10 kΩ and to a +2 V source through 3 kΩ. The output swings between
-+15 V and −15 V. The output will change from +15 V to −15 V when the instantaneous value of the input sine wave is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output voltage ($v0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume that the operational amplifier is ideal. The...'), stem_md = 'The output voltage ($v_0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume
+that the operational amplifier is ideal. The output will change from +15 V to −15 V when the instantaneous value
+of the input sine wave is
+
+![Input 10 sin of omega t through 10 kilo-ohm to the inverting input of an op-amp; the non-inverting input is joined to the output through 10 kilo-ohm and to a +2 V source through 3 kilo-ohm](fig:q-gate2002-2-9)
 ', solution_md = '**Idea used:** the output flips when the inverting input crosses the non-inverting input''s voltage, which depends on the present output.
 
 1. With $V_o = +15$ V, by superposition: $V_+ = \dfrac{15 \times 3 + 2 \times 10}{3 + 10} = \dfrac{65}{13} = 5$ V.
@@ -10982,6 +11053,35 @@ non-inverting input is joined to the output through 10 kΩ and to a +2 V source 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 V in the positive and negative slopes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3 V in the positive and negative slopes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2002-2-9', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 262">
+<g transform="translate(60,0)">
+<polygon points="150.0,35.0 150.0,105.0 220.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="159.0" y="52.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="159.0" y="87.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<circle cx="40.0" cy="52.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="32.0" y="52.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 sin(ωt)</text>
+<line x1="43.5" y1="52.5" x2="70.0" y2="52.5" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,52.5 83.8,52.5 86.0,57.5 90.6,47.5 95.2,57.5 99.8,47.5 104.4,57.5 109.0,47.5 111.2,52.5 125.0,52.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="98.0" y="34.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<line x1="125.0" y1="52.5" x2="150.0" y2="52.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="70.0" x2="286.5" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="70.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="298.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<circle cx="250.0" cy="70.0" r="3" fill="currentColor"/>
+<polyline points="250.0,70.0 250.0,90.0 245.0,93.3 255.0,100.0 245.0,106.7 255.0,113.3 245.0,120.0 255.0,126.7 250.0,130.0 250.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="262.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<circle cx="250.0" cy="150.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="87.5" x2="120.0" y2="87.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="87.5" x2="120.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="150.0" x2="250.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="250.0,150.0 250.0,167.5 245.0,170.4 255.0,176.2 245.0,182.1 255.0,187.9 245.0,193.8 255.0,199.6 250.0,202.5 250.0,220.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="262.0" y="185.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3 kΩ</text>
+<line x1="250.0" y1="220.0" x2="250.0" y2="226.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="230.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="250.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+2 V</text>
+</g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.12';
   IF qid IS NULL THEN
