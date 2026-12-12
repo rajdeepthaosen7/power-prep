@@ -59,7 +59,17 @@ chapters:
     name: Probability and statistics
     sort: 3
     description: Counting and probability, conditional probability and Bayes, random variables, mean and variance, binomial, Poisson, uniform, exponential and normal distributions, estimators.
-    legacy_topics: [probability-31, probability-binomial-32, probability-statistics-estimators-347]
+    dir: 03-probability
+    topics:
+      - {slug: prob-counting-basics, name: "Counting and basic probability", note: 01-counting-basics.md}
+      - {slug: prob-conditional-bayes, name: "Conditional probability, independence and Bayes", note: 02-conditional-bayes.md}
+      - {slug: prob-random-variables, name: "Random variables, mean and variance", note: 03-random-variables.md}
+      - {slug: prob-discrete-distributions, name: "Binomial, geometric and Poisson", note: 04-discrete-distributions.md}
+      - {slug: prob-continuous-distributions, name: "Uniform, exponential and normal", note: 05-continuous-distributions.md}
+      - {slug: prob-statistics, name: "Statistics: averages, spread and estimates", note: 06-statistics.md}
+      - {slug: prob-chapter-summary, name: "Probability and statistics at a glance", note: 07-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [probability-31, probability-binomial-32, probability-statistics-estimators-347]
 
   - slug: vector-calculus
     name: Vector calculus
@@ -102,3 +112,9 @@ fixes:
   # APDCL 2023 Q29 (a definite integral) and Q32 (the chain rule): paper text not in this repo yet, so tagged skeletons
   - {source: APDCL-2023, q: "29", topic: cal-definite-integrals}
   - {source: APDCL-2023, q: "32", topic: cal-limits-continuity}
+  # APDCL 2023 Q35 (probability) and Q36 (binomial): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "35", topic: prob-counting-basics}
+  - {source: APDCL-2023, q: "36", topic: prob-discrete-distributions}
+  # GATE 2014 S3-Q27 (stacked laminations, mean and variance of the core thickness) is left out of the question files:
+  # the official key's variance does not follow from the numbers given; it is tagged here so it sits under the right topic
+  - {source: GATE-2014, q: "S3-Q27", topic: prob-statistics}

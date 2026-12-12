@@ -1,0 +1,314 @@
+# Probability PYQs, part 2: discrete distributions, continuous distributions, statistics (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S2-Q33 moved here from content/gate-papers/2016-set2.yml (same key), now that its chapter is written.
+
+# ---------------- Binomial, geometric and Poisson ----------------
+
+- key: gate-2014-s1-q27
+  topic: prob-discrete-distributions
+  sources: [{code: GATE-2014, q: "S1-Q27", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is
+  options:
+    - {label: A, md: '$2^{-n}$'}
+    - {label: B, md: '0', correct: true}
+    - {label: C, md: '$\binom{n}{n-3}\,2^{-n}$'}
+    - {label: D, md: '$2^{-n+3}$'}
+  solution: |
+    **Idea:** with $h$ heads and $t$ tails, $h + t = n$, so $h - t = 2h - n$. See *Binomial, geometric and Poisson → Worked example 3*.
+
+    **Steps:** set $2h - n = n - 3$, so $h = n - \tfrac32$. That is not a whole number, so this can never happen. Probability $= 0$. **(B)**.
+
+    **Check the other sign too:** $t - h = n - 3$ gives $h = \tfrac32$, also not whole. Rule: $h - t$ always has the same parity (odd or even) as $n$, and $n - 3$ has the opposite parity. Official key: B.
+
+- key: gate-2019-40
+  topic: prob-discrete-distributions
+  sources: [{code: GATE-2019, q: "40", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.25, max: 0.27}
+  stem: |
+    The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the circuit (round off to two decimal places) is __________.
+  options:
+    - {label: A, md: '$0.26$', correct: true}
+    - {label: B, md: '$0.74$'}
+    - {label: C, md: '$0.36$'}
+    - {label: D, md: '$0.18$'}
+  solution: |
+    **Idea:** "two or more" $= 1 - P(0) - P(1)$. See *Binomial, geometric and Poisson → Worked example 2*.
+
+    **Steps (binomial, $n = 50$, $p = 0.02$):**
+    - $P(0) = 0.98^{50} \approx 0.364$.
+    - $P(1) = 50 \times 0.02 \times 0.98^{49} \approx 0.372$.
+    - $P(\ge 2) = 1 - 0.364 - 0.372 \approx 0.264 \approx 0.26$.
+
+    **Poisson check:** $\lambda = np = 1$: $1 - e^{-1} - e^{-1} = 1 - 0.736 = 0.264$. Same answer.
+
+    **Trap:** 0.74 (B) is $P(0) + P(1)$, the chance of *at most one*; 0.36 (C) is just $P(0)$. Official key: 0.25 to 0.27.
+
+- key: gate-2021-27
+  topic: prob-discrete-distributions
+  sources: [{code: GATE-2021, q: "27", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected number of tosses required is
+  options:
+    - {label: A, md: '$p/(1-p)$'}
+    - {label: B, md: '$(1-p)/p$'}
+    - {label: C, md: '$1/p$', correct: true}
+    - {label: D, md: '$1/p^2$'}
+  solution: |
+    **Idea:** the number of tosses up to and including the first head is geometric, with mean $\tfrac1p$. See *Binomial, geometric and Poisson → Worked example 4*.
+
+    **Steps:** $E[N] = \displaystyle\sum_{k\ge1} k(1-p)^{k-1}p = \dfrac{p}{p^2} = \dfrac1p$. **(C)**.
+
+    **Check:** a fair coin ($p = \tfrac12$) needs 2 tosses on average. **Trap:** $(1-p)/p$ (B) counts only the tails *before* the head. Official key: C.
+
+- key: gate-2023-45
+  topic: prob-discrete-distributions
+  sources: [{code: GATE-2023, q: "45", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 0.187, max: 0.188}
+  stem: |
+    The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the second trial is __________ (Round off to 3 decimal places).
+  options:
+    - {label: A, md: '$0.188$', correct: true}
+    - {label: B, md: '$0.250$'}
+    - {label: C, md: '$0.141$'}
+    - {label: D, md: '$0.063$'}
+  solution: |
+    **Idea:** geometric mean $= \tfrac1p = 4$, so $p = \tfrac14$. See *Binomial, geometric and Poisson → Worked example 5*.
+
+    **Steps:** first head on trial 2 means tail then head: $(1 - p)p = \tfrac34 \times \tfrac14 = \tfrac{3}{16} = 0.1875 \approx 0.188$.
+
+    **Trap:** 0.250 (B) is the head on the first trial; 0.141 (C) is the head on the third trial, $\left(\tfrac34\right)^2\tfrac14$.
+
+# ---------------- Uniform, exponential and normal ----------------
+
+- key: gate-2012-1
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2012, q: "1", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is
+  options:
+    - {label: A, md: '$3/4$'}
+    - {label: B, md: '$9/16$', correct: true}
+    - {label: C, md: '$1/4$'}
+    - {label: D, md: '$2/3$'}
+  solution: |
+    **Idea:** the larger one is below $\tfrac12$ only if *both* are below $\tfrac12$. See *Uniform, exponential and normal → Worked example 2*.
+
+    **Steps:** $P(X < \tfrac12) = \dfrac{\tfrac12 - (-1)}{2} = \tfrac34$. Same for $Y$. Independent, so $P = \tfrac34 \times \tfrac34 = \tfrac{9}{16}$. **(B)**.
+
+    **Trap:** (A) is the chance for one variable alone. Official key: B.
+
+- key: gate-2013-11
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2013, q: "11", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X > 1\}$ is
+  options:
+    - {label: A, md: '0.368', correct: true}
+    - {label: B, md: '0.5'}
+    - {label: C, md: '0.632'}
+    - {label: D, md: '1.0'}
+  solution: |
+    **Idea:** for an exponential, $P(X > a) = e^{-\lambda a}$. See *Uniform, exponential and normal → Worked example 4*.
+
+    **Steps:** $P(X > 1) = \displaystyle\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.368$. **(A)**.
+
+    **Trap:** 0.632 (C) is $P(X < 1) = 1 - e^{-1}$.
+
+- key: gate-2014-s2-q27
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2014, q: "S2-Q27", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.35, max: 0.45}
+  stem: |
+    Let $X$ be a random variable with probability density function
+
+    $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0, & \text{otherwise} \end{cases}$$
+
+    The probability $P(0.5 < X < 5)$ is __________.
+  options:
+    - {label: A, md: '$0.4$', correct: true}
+    - {label: B, md: '$0.5$'}
+    - {label: C, md: '$0.3$'}
+    - {label: D, md: '$0.45$'}
+  solution: |
+    **Idea:** probability = area under the pdf; add the pieces, and stop where $f$ becomes 0. See *Uniform, exponential and normal → Worked example 3*.
+
+    **Steps:**
+    - From 0.5 to 1: $0.2 \times 0.5 = 0.1$.
+    - From 1 to 4: $0.1 \times 3 = 0.3$.
+    - From 4 to 5: $f = 0$, nothing.
+    - Total $= 0.4$.
+
+    **Check the pdf is valid:** $0.2 \times 2 + 0.1 \times 6 = 1$. **Trap:** 0.5 (B) runs the 0.1 strip on to 5. Official key: 0.35 to 0.45.
+
+- key: gate-2014-s3-q4
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2014, q: "S3-Q4", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 0.4, max: 0.5}
+  stem: |
+    Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb are 1 and 2 years respectively, then the value of $k$ is __________.
+  options:
+    - {label: A, md: '$0.43$', correct: true}
+    - {label: B, md: '$0.375$'}
+    - {label: C, md: '$3$'}
+    - {label: D, md: '$0.33$'}
+  solution: |
+    **Idea:** total area under the pdf, from the minimum to the maximum lifetime, is 1. See *Random variables, mean and variance → Worked example 2*.
+
+    **Steps:** $\displaystyle\int_1^2 kx^2\,dx = k\cdot\dfrac{8 - 1}{3} = \dfrac{7k}{3} = 1$, so $k = \dfrac37 \approx 0.43$.
+
+    **Trap:** integrating from 0 to 2 gives $k = \tfrac38 = 0.375$ (B). The bulb never fails before 1 year, so the lower limit is 1. Official key: 0.4 to 0.5.
+
+- key: gate-2015-s1-q11
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2015, q: "S1-Q11", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.25, max: 0.25}
+  stem: |
+    A random variable $X$ has probability density function $f(x)$ as given below:
+
+    $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$$
+
+    If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
+  options:
+    - {label: A, md: '$0.25$', correct: true}
+    - {label: B, md: '$0.5$'}
+    - {label: C, md: '$0.75$'}
+    - {label: D, md: '$0.375$'}
+  solution: |
+    **Idea:** two unknowns, two facts: area = 1 and mean = $\tfrac23$. See *Random variables, mean and variance → Worked example 2*.
+
+    **Steps:**
+    - Area: $a + \tfrac{b}{2} = 1$.
+    - Mean: $\displaystyle\int_0^1 x(a + bx)\,dx = \tfrac{a}{2} + \tfrac{b}{3} = \tfrac23$.
+    - From the first, $a = 1 - \tfrac b2$. Put in the second: $\tfrac12 - \tfrac b4 + \tfrac b3 = \tfrac23$, so $\tfrac{b}{12} = \tfrac16$, $b = 2$, $a = 0$.
+    - $f(x) = 2x$. $\Pr[X < 0.5] = \displaystyle\int_0^{0.5} 2x\,dx = 0.25$.
+
+    Official key: 0.25.
+
+- key: gate2016-s2-q33
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2016, q: "S2-Q33", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let the probability density function of a random variable, $X$, be given as:
+
+    $$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
+
+    where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
+  options:
+    - {label: A, md: '$2,\ \dfrac{1}{2}$', correct: true}
+    - {label: B, md: '$4,\ \dfrac{1}{2}$'}
+    - {label: C, md: '$2,\ \dfrac{1}{4}$'}
+    - {label: D, md: '$4,\ \dfrac{1}{4}$'}
+  solution: |
+    **Idea:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$. See *Uniform, exponential and normal → Worked example 5*.
+
+    **Steps:**
+    1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
+    2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
+    3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
+    4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
+
+    **Without a calculator:** the right half already has area $\tfrac12$, so the left half must have $\tfrac12$ too; that is both answers at once.
+
+    **Trap:** option B sets $a/4 = 1$, forgetting the right half. Official key: A.
+
+- key: gate-2022-54
+  topic: prob-continuous-distributions
+  sources: [{code: GATE-2022, q: "54", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 1, max: 1}
+  stem: |
+    Let the probability density function of a random variable $x$ be given as
+
+    $$f(x) = a\,e^{-2|x|}$$
+
+    The value of '$a$' is __________.
+  options:
+    - {label: A, md: '$1$', correct: true}
+    - {label: B, md: '$2$'}
+    - {label: C, md: '$0.5$'}
+    - {label: D, md: '$4$'}
+  solution: |
+    **Idea:** $f$ is even, so the area is twice the area on $x > 0$. See *Uniform, exponential and normal → Worked example 5*.
+
+    **Steps:** $2\displaystyle\int_0^\infty a e^{-2x}\,dx = 2 \cdot \dfrac{a}{2} = a = 1$.
+
+    **Rule:** for $a e^{-c|x|}$, $a = \tfrac{c}{2}$. **Trap:** forgetting the left half gives $a = 2$ (B).
+
+# ---------------- Statistics: averages, spread and estimates ----------------
+
+- key: gate-2023-25
+  topic: prob-statistics
+  sources: [{code: GATE-2023, q: "25", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation $\sigma_0$.
+
+    The $\sigma_0$ is estimated by randomly drawing out 10,000 numbers of samples ($x_n$). The estimates $\hat\sigma_1, \hat\sigma_2$ are computed in the following two ways.
+
+    $$\hat\sigma_1^2 = \frac{1}{10000}\sum_{n=1}^{10000} x_n^2 \qquad \hat\sigma_2^2 = \frac{1}{9999}\sum_{n=1}^{10000} x_n^2$$
+
+    Which of the following statements is true?
+  options:
+    - {label: A, md: '$E(\hat\sigma_2^2) = \sigma_0^2$'}
+    - {label: B, md: '$E(\hat\sigma_2) = \sigma_0$'}
+    - {label: C, md: '$E(\hat\sigma_1^2) = \sigma_0^2$', correct: true}
+    - {label: D, md: '$E(\hat\sigma_1) = E(\hat\sigma_2)$'}
+  solution: |
+    **Idea:** the mean is *known* to be 0 and is not estimated from the data, so dividing by $n$ is already unbiased. See *Statistics: averages, spread and estimates → Worked example 4*.
+
+    **Steps:**
+    - $E(x_n^2) = \sigma_0^2$ for each sample (mean 0).
+    - $E(\hat\sigma_1^2) = \dfrac{1}{10000}\cdot 10000\,\sigma_0^2 = \sigma_0^2$. **(C)** is true.
+    - $E(\hat\sigma_2^2) = \dfrac{10000}{9999}\sigma_0^2 \ne \sigma_0^2$, so (A) is false. $\hat\sigma_2$ is always a little bigger than $\hat\sigma_1$, so (D) is false.
+    - (B): a square root does not pass through an expectation, so even an unbiased variance gives a slightly low $E(\hat\sigma)$.
+
+    **Trap:** "divide by $n - 1$" is only right when the mean is worked out from the same samples.

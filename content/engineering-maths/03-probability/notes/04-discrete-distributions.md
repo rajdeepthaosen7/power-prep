@@ -1,0 +1,120 @@
+Some random variables come up so often that they have names. This lesson covers three counting ones: the **binomial** (how many successes in $n$ tries), the **geometric** (how many tries until the first success) and the **Poisson** (how many rare events). For each one, learn the formula, the mean and the variance. GATE often asks only for the mean.
+
+## Binomial distribution
+
+```definition
+- **Bernoulli trial:** one try with two results, success (chance $p$) or failure (chance $q = 1 - p$).
+- **Binomial:** $X$ = number of successes in $n$ independent Bernoulli trials with the same $p$. Written $X \sim B(n, p)$.
+```
+
+```formula
+- $P(X = k) = \dbinom{n}{k} p^k q^{\,n - k}$, $\quad k = 0, 1, \dots, n$.
+- Mean $E[X] = np$, $\quad$ Variance $= npq$.
+- $P(X \ge 1) = 1 - q^n$, $\quad P(X \ge 2) = 1 - q^n - npq^{\,n - 1}$.
+- With $n$ tosses of a fair coin, heads $-$ tails $= 2(\text{heads}) - n$, so the difference always has the **same parity** (odd or even) as $n$.
+```
+
+```example Worked example 1: exactly $k$ successes
+A fair die is rolled 4 times. Find the probability of exactly two sixes.
+:::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
+:::find $P(X = 2)$
+:::step Formula.
+$\dbinom42\left(\tfrac16\right)^2\left(\tfrac56\right)^2 = 6 \cdot \dfrac{1}{36}\cdot\dfrac{25}{36}$
+:::answer $\ans{P = \dfrac{150}{1296} \approx 0.116}$
+```
+
+```example Worked example 2: two or more faulty items
+Each fuse is faulty with probability 0.1. In a pack of 10, find the probability of two or more faulty fuses.
+:::given $n = 10$, $p = 0.1$, $q = 0.9$
+:::find $P(X \ge 2)$
+:::step Zero and one faulty.
+$P(0) = 0.9^{10} \approx 0.349$, $\quad P(1) = 10(0.1)(0.9)^9 \approx 0.387$
+:::answer $\ans{P(X \ge 2) \approx 1 - 0.349 - 0.387 = 0.264}$
+```
+
+```example Worked example 3: a difference that cannot happen
+A fair coin is tossed 6 times. Find the probability that heads $-$ tails $= 3$.
+:::given heads $+$ tails $= 6$
+:::find $P(\text{heads} - \text{tails} = 3)$
+:::step Add the two equations: $2(\text{heads}) = 9$.
+heads $= 4.5$, not a whole number
+:::answer $\ans{P = 0}$
+```
+
+## Geometric distribution
+
+```definition
+- $X$ = number of the trial on which the **first** success comes, when trials are independent with success chance $p$.
+```
+
+```formula
+- $P(X = k) = q^{\,k - 1}p$, $\quad k = 1, 2, 3, \dots$
+- Mean $E[X] = \dfrac1p$, $\quad$ Variance $= \dfrac{q}{p^2}$.
+- $P(X > k) = q^k$ (the first $k$ tries all fail).
+- Fair coin, first head on an odd toss: $\dfrac{1/2}{1 - 1/4} = \dfrac23$.
+```
+
+```example Worked example 4: expected number of tries
+A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
+:::given $p = 0.2$
+:::find $E[X]$
+:::answer $\ans{E[X] = \dfrac{1}{0.2} = 5 \text{ tries}}$
+```
+
+```example Worked example 5: from the mean back to a chance
+The expected number of tosses for the first head of a coin is 5. Find the chance that the first head comes on the third toss.
+:::given $\dfrac1p = 5$, so $p = 0.2$, $q = 0.8$
+:::find $P(X = 3)$
+:::step Two tails, then a head.
+$q^2p = 0.64 \times 0.2$
+:::answer $\ans{P(X = 3) = 0.128}$
+```
+
+## Poisson distribution
+
+```definition
+- Counts events that happen at random at an average rate $\lambda$ in a fixed time or space: calls per minute, faults per km of cable.
+- **Poisson approximation:** a binomial with large $n$ and small $p$ is close to a Poisson with $\lambda = np$.
+```
+
+```formula
+- $P(X = k) = \dfrac{e^{-\lambda}\lambda^k}{k!}$, $\quad k = 0, 1, 2, \dots$
+- Mean $= \lambda$, $\quad$ Variance $= \lambda$ (mean and variance are equal).
+- $P(X \ge 1) = 1 - e^{-\lambda}$, $\quad P(X \ge 2) = 1 - e^{-\lambda}(1 + \lambda)$.
+```
+
+```example Worked example 6: Poisson in place of binomial
+1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
+:::given $\lambda = np = 200 \times 0.01 = 2$
+:::find $P(X \ge 1)$
+:::step None faulty.
+$P(0) = e^{-2} \approx 0.135$
+:::answer $\ans{P(X \ge 1) \approx 0.865}$
+```
+
+```remember
+- Fixed number of tries, count the successes: binomial. Count tries until the first success: geometric. Rare events at a rate: Poisson.
+- Means: binomial $np$, geometric $\tfrac1p$, Poisson $\lambda$.
+- "At least two" $= 1 - P(0) - P(1)$.
+```
+
+```watchout
+- The geometric mean $\tfrac1p$ counts the successful try too. "Failures before the first success" has mean $\tfrac{q}{p}$.
+- A quantity that must be a whole number (like a count of heads) makes some events impossible. Check this before calculating.
+- If the number of tries is capped (for example "at most 3 tosses"), it is no longer a plain geometric: write the few cases out.
+```
+
+## Exercise 3D
+
+1. A fair coin is tossed 5 times. Find $P(\text{exactly 3 heads})$.
+2. $X \sim B(10, 0.3)$. Find the mean and variance.
+3. Each bulb fails in a year with probability 0.05. Of 20 bulbs, find $P(\text{none fails})$ (3 decimals).
+4. In question 3, find $P(\text{two or more fail})$ (3 decimals).
+5. A fair die is rolled until the first six. Find the expected number of rolls.
+6. In question 5, find the probability that the first six comes after the third roll.
+7. The mean of a binomial is 4 and its variance is 3. Find $n$ and $p$.
+8. Calls come at an average of 3 per minute (Poisson). Find $P(\text{no call in a minute})$.
+9. In question 8, find $P(\text{at most one call})$.
+10. A fair coin is tossed 7 times. Find $P(\text{heads} - \text{tails} = 2)$.
+
+**Answers:** 1. $\tfrac{5}{16}$ 2. 3, $2.1$ 3. $0.358$ 4. $0.264$ 5. 6 6. $\tfrac{125}{216}$ 7. $n = 16$, $p = \tfrac14$ 8. $e^{-3} \approx 0.050$ 9. $4e^{-3} \approx 0.199$ 10. 0

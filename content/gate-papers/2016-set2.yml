@@ -5,6 +5,7 @@
 # Q25 is written in EMF Ch1 (questions-2.yml), so it is not here.
 # Q7 and Q32 are written in Engineering Maths Ch1 (questions-2.yml, questions-3.yml), so they are not here.
 # Q29 is written in Engineering Maths Ch2 (questions-2.yml), so it is not here.
+# Q33 is written in Engineering Maths Ch3 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -654,34 +655,6 @@ questions:
       $x$ term; 2.75 keeps only the $t^3$ part.
 
       **Answer: 4.42.**
-  - n: 33
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: probability-31
-    stem: |
-      Let the probability density function of a random variable, $X$, be given as:
-
-      $$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
-
-      where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
-    options:
-      - {label: A, md: "$2,\\ \\dfrac{1}{2}$", correct: true}
-      - {label: B, md: "$4,\\ \\dfrac{1}{2}$"}
-      - {label: C, md: "$2,\\ \\dfrac{1}{4}$"}
-      - {label: D, md: "$4,\\ \\dfrac{1}{4}$"}
-    solution: |
-      **Idea used:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$.
-
-      1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
-      2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
-      3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
-      4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
-
-      **Without a calculator:** the right half already has area 1/2, so the left half must have 1/2 too; that is both answers at once.
-      Option B sets $a/4 = 1$, forgetting the right half.
-
-      **Answer: (A).**
   - n: 34
     marks: 2
     type: NAT
