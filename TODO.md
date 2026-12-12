@@ -33,6 +33,8 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   affairs 2026 (needs the SPM Academy national magazines or web search), the 2025 Assam Baibhav/Saurav/Gaurav winners, December 2026 news.
 - [ ] **Paper II (GS) crash course** (started 7 Dec 2026, owner's focus now): new subject `general-studies`; EI, English,
   aptitude, static GK (Assam first), current affairs 2026; 2023 GS PYQs + our questions; full 100-Q Paper II mocks.
+  2023 GS PYQs in the portal: APGCL, AEGCL, APDCL (all 100, 12 Dec 2026). Still out: APDCL-HR GS 2023 (paper in dump/, but no
+  answer key: owner to find APSC's key for Advt. 07/2023, 21.09.2023); the 35 APGCL/AEGCL questions PR #8 lists as left out.
 - [ ] **GATE PYQ plan** (added 27 Nov 2026): practise every GATE EE paper 1992-2026 (prepare and test mode, retest list).
   Plan and progress: `docs/pyq-plan.md`. Next: phase 1 (backend), then a UI mockup for the owner.
 - [ ] **Dump GATE EC papers** (added 27 Nov 2026, optional): second source after GATE EE (10 APSC 2023 questions, GATE EC 2002-2017,

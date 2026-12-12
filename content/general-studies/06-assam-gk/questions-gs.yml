@@ -264,3 +264,28 @@
     **Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
 
     **Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.
+- key: apdcl-gs-2023-24
+  topic: gs-as-geography
+  sources:
+  - code: APDCLGS-2023
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The State of Assam is said to be a constituent unit of the Eastern Himalayan Biodiversity Region. In which transitional zone is it located?
+  options:
+  - label: A
+    md: Indian
+  - label: B
+    md: Indo-Malaysian
+  - label: C
+    md: Indo-Chinese
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** Assam lies where three biogeographic realms meet: the **Indian**, the **Indo-Malayan** and the **Indo-Chinese**. Hence **All of the above** and its very rich biodiversity (part of the Eastern Himalaya and Indo-Burma hotspots).
