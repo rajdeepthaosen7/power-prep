@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<circle cx="60" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="60.0" y="31.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="60.0" y1="40.0" x2="60.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="80.0" x2="74.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="74.0" y1="80.0" x2="74.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="63.0" y1="111.0" x2="85.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="119.0" x2="85.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="74.0" y1="119.0" x2="74.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="74.0" y1="150.0" x2="74.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="65.0" y1="158.0" x2="83.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="68.0" y1="162.0" x2="80.0" y2="162.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="71.0" y1="166.0" x2="77.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−j20.0</text>
+<circle cx="200" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="200.0" y="31.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="200.0" y1="40.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="200.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="200.0" y1="60.0" x2="200.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="80.0" x2="214.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="214.0" y1="80.0" x2="214.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="203.0" y1="111.0" x2="225.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="203.0" y1="119.0" x2="225.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="214.0" y1="119.0" x2="214.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="214.0" y1="150.0" x2="214.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="205.0" y1="158.0" x2="223.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="208.0" y1="162.0" x2="220.0" y2="162.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="211.0" y1="166.0" x2="217.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−j20.0</text>
+<circle cx="340" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="340.0" y="31.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="80.0" x2="354.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="80.0" x2="354.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="343.0" y1="111.0" x2="365.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="343.0" y1="119.0" x2="365.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="354.0" y1="119.0" x2="354.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="150.0" x2="354.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="345.0" y1="158.0" x2="363.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="348.0" y1="162.0" x2="360.0" y2="162.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="351.0" y1="166.0" x2="357.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="370.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−j10.0</text>
+<line x1="60.0" y1="60.0" x2="105.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 105.0 60 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="155.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="130.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+j0.1</text>
+<line x1="200.0" y1="60.0" x2="245.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 245.0 60 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="295.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="270.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+j0.1</text>
+</svg>

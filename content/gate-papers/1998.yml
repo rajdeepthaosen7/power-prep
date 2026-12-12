@@ -10,6 +10,8 @@
 #   cannot be read); 2.17 (with the printed resistor values no option is right).
 # 2.21 to 2.25 were matching questions with no options in the paper; we added four options (the right match plus three
 #   wrong ones) so they can be asked as MCQ.
+# Figures are drawn from the original paper (figures/build_1998.py); each keeps its old word description as alt text.
+#   In Q2.23 the scan does not show clearly which op-amp input some wires reach; those joins follow the old word description.
 paper: {source: GATE-1998, q_prefix: "", key_prefix: gate1998, title: "GATE EE 1998"}
 questions:
   - n: "1.2"
@@ -282,10 +284,10 @@ questions:
     topic: ps14-sequence-impedances
     status: REVIEWED
     stem: |
-      In a network, generator 1 (star, solidly grounded, $x_{g0} = 0.1$) feeds bus 1; a transformer ($x_{t0} = 0.15$) with
-      its delta winding on bus 1 and its solidly grounded star winding on bus 2 connects bus 1 to bus 2; a line
-      ($x_{l0} = 0.05$) connects bus 2 to bus 3; and generator 2 (star, solidly grounded, $x_{g0} = 0.2$) is at bus 3. All
-      values are zero sequence reactances in p.u. The zero sequence driving point reactance of node 3 is
+      For the network shown in the figure, the zero sequence reactances in p.u. are indicated. The zero sequence driving
+      point reactance of node 3 is
+
+      ![Generator 1 (star, solidly grounded, zero sequence reactance 0.1) at bus 1; a transformer (reactance 0.15) with its delta winding on bus 1 and its solidly grounded star winding on bus 2; a line (0.05) from bus 2 to bus 3; generator 2 (star, solidly grounded, 0.2) at bus 3](fig:q-gate1998-2-11)
     options:
       - {label: A, md: '0.12'}
       - {label: B, md: '0.30'}
@@ -471,15 +473,11 @@ questions:
     topic: ad7-circuits
     status: REVIEWED
     stem: |
-      Match the op-amp circuit with its function.
-
-      (a) The input goes through a resistor to the inverting input; the non-inverting input is held at a fixed voltage by a
-      resistor divider from $V_{CC}$; there is no feedback. (b) The input goes through a resistor to the inverting input; a
-      resistor and a capacitor in parallel are connected from the output back to the inverting input. (c) The input goes
-      through two capacitors in series to the non-inverting input, which goes to ground through a resistor; a resistor goes
-      from the junction of the capacitors to the output; the output is tied to the inverting input.
-
+      Match each op-amp circuit (a), (b), (c) in the figure with its function.
+      
       Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass filter.
+
+      ![(a) The input goes through a resistor to the inverting input; the non-inverting input is held at a fixed voltage by a resistor divider from Vcc; there is no feedback. (b) The input goes through a resistor to the inverting input; a resistor and a capacitor in parallel are connected from the output back to the inverting input. (c) The input goes through two capacitors in series to the non-inverting input, which goes to ground through a resistor; a resistor goes from the junction of the capacitors to the output; the output is tied to the inverting input](fig:q-gate1998-2-23)
     options:
       - {label: A, md: 'a-Q, b-S, c-P'}
       - {label: B, md: 'a-R, b-P, c-S'}

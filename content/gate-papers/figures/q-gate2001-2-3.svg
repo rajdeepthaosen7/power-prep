@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" viewBox="0 0 270 205">
+<circle cx="40.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="43.5" y1="40.0" x2="160.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="160.0,40.0 160.0,58.8 155.0,62.5 165.0,70.0 155.0,77.5 165.0,85.0 155.0,92.5 160.0,96.2 160.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="172.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<circle cx="40.0" cy="150.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="43.5" y1="150.0" x2="95.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="95.0,150.0 111.2,141.2 116.9,143.9 118.6,131.6 129.9,136.9 131.6,124.6 142.9,129.9 143.8,123.8 160.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="112.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="10">B</tspan></text>
+<polyline points="160.0,115.0 176.2,123.8 177.1,129.9 188.4,124.6 190.1,136.9 201.4,131.6 203.1,143.9 208.8,141.2 225.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="208.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<line x1="225.0" y1="150.0" x2="225.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="185.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="185.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">C</text>
+<line x1="43.5" y1="185.0" x2="225.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="160.0" cy="115.0" r="3" fill="currentColor"/>
+</svg>

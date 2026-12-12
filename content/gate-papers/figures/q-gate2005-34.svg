@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 210">
+<line x1="50.0" y1="40.0" x2="50.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="119.0" x2="50.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="111.0" x2="63.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="43.0" y1="119.0" x2="57.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<text x="32.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 V</text>
+<line x1="50.0" y1="40.0" x2="90.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="90.0,40.0 107.5,40.0 110.4,45.0 116.2,35.0 122.1,45.0 127.9,35.0 133.8,45.0 139.6,35.0 142.5,40.0 160.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="125.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="160.0" y1="40.0" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="200.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="200.0" y1="40.0" x2="200.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 200 80 C 188 81.8, 188 95.8, 200 97.5 C 188 99.2, 188 113.2, 200 115.0 C 188 116.8, 188 130.8, 200 132.5 C 188 134.2, 188 148.2, 200 150.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="150.0" x2="200.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="210.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 mH</text>
+<line x1="50.0" y1="190.0" x2="280.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="200.0" cy="190.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="93.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="140.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="96.0" x2="268.0" y2="136.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="143.0" x2="280.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="298.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t = 0</text>
+</svg>

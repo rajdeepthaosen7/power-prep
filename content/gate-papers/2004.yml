@@ -1,6 +1,6 @@
 # GATE EE 2004. Source: EE-2004.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
 # IIT did not publish an answer key for GATE 2004, so every answer here was solved by us (status REVIEWED).
-# Figures are described in words in the stem.
+# Figures are drawn from the original paper (figures/build_2004.py); each keeps its old word description as alt text.
 # Already written in chapter files, so not here: Q3, Q9, Q13, Q14, Q15, Q19, Q20, Q22, Q24, Q25, Q26, Q28, Q29, Q30,
 #   Q31, Q32, Q33, Q35, Q37, Q52, Q66, Q72, Q79, Q81, Q85.
 # Left out: Q12 (the figure shows no source voltages, so the sequence cannot be read from it), Q68 (the options are
@@ -18,8 +18,9 @@ questions:
     topic: ec7-parallel-q
     status: REVIEWED
     stem: |
-      A sinusoidal source feeds a 5 Ω resistor in series with a parallel combination of a 2 H inductor and an element Z.
-      The value of Z which is most appropriate to cause parallel resonance at 500 Hz is
+      The value of Z in the figure which is most appropriate to cause parallel resonance at 500 Hz is
+
+      ![A sinusoidal source feeds a 5 ohm resistor in series with a 2 H inductor in parallel with an element Z](fig:q-gate2004-1)
     options:
       - {label: A, md: '125.00 mH'}
       - {label: B, md: '304.20 μF'}
@@ -226,8 +227,9 @@ questions:
     topic: ad5-zener
     status: REVIEWED
     stem: |
-      A 10 V dc source feeds, through a 2.2 kΩ resistor, a Zener diode ($V_Z = 3.3$ V, Zener resistance $R_Z = 0.1$ kΩ)
-      connected in parallel with a load resistor $R_1$. The voltage across $R_1$ is 3.5 V. The current through the Zener diode is
+      The current through the Zener diode in the figure is
+
+      ![A 10 V dc source feeds, through 2.2 kilo-ohm, a Zener diode (V_Z = 3.3 V, Zener resistance R_Z = 0.1 kilo-ohm) in parallel with a load R1; the voltage across R1 is 3.5 V](fig:q-gate2004-16)
     options:
       - {label: A, md: '33 mA'}
       - {label: B, md: '3.3 mA'}
@@ -272,9 +274,9 @@ questions:
     topic: ad6-mosfet-feedback
     status: REVIEWED
     stem: |
-      A common-emitter amplifier is driven by a current source with source resistance $R_S$. A resistor $R_F$ is connected
-      from the collector to the base, the emitter resistor $R_E$ is bypassed by a large capacitor, and the load $R_1$ is
-      capacitor-coupled to the collector. The feedback used in this circuit can be classified as
+      The feedback used in the circuit shown in the figure can be classified as
+
+      ![Common-emitter amplifier driven by a current source with source resistance R_S; R_F from collector to base, R_B base to ground, R_C to Vcc, emitter resistor R_E bypassed by a large capacitor, load R1 capacitor-coupled to the collector](fig:q-gate2004-18)
     options:
       - {label: A, md: 'shunt-series feedback'}
       - {label: B, md: 'shunt-shunt feedback', correct: true}
@@ -365,9 +367,10 @@ questions:
     topic: ec6-phasors
     status: REVIEWED
     stem: |
-      A current source $I$ feeds three elements in parallel, whose admittances in siemens are
-      $Y_R = 0.5 + j0$, $Y_L = 0 - j1.5$ and $Y_C = 0 + j0.3$. The voltage $E$ across the elements is $10\angle0°$ V.
-      The value of $I$ as a phasor is
+      In the figure, the admittance values of the elements in siemens are $Y_R = 0.5 + j0$, $Y_L = 0 - j1.5$ and
+      $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$ across the elements is $10\angle0°$ V is
+
+      ![A current source I feeds three elements Y_R, Y_L and Y_C in parallel; E is the voltage across them](fig:q-gate2004-34)
     options:
       - {label: A, md: '$1.5 + j0.5$'}
       - {label: B, md: '$5 - j18$'}
@@ -389,9 +392,10 @@ questions:
     topic: ec5-first-order
     status: REVIEWED
     stem: |
-      A 100 V dc source, a switch S, a 2 Ω resistor and a 0.5 F capacitor are in series. The capacitor initially has a
-      charge of 10 coulomb, with its positive plate facing the source's positive terminal (so its voltage opposes the
-      source). The current in the circuit one second after the switch S is closed will be
+      In the figure, the capacitor initially has a charge of 10 coulomb. The current in the circuit one second after the
+      switch S is closed will be
+
+      ![A 100 V dc source, a switch S, a 2 ohm resistor and a 0.5 F capacitor in series; the capacitor's positive plate faces the source's positive terminal, so its voltage opposes the source](fig:q-gate2004-36)
     options:
       - {label: A, md: '14.7 A', correct: true}
       - {label: B, md: '18.5 A'}
@@ -487,9 +491,10 @@ questions:
     topic: em4-auto
     status: REVIEWED
     stem: |
-      A 50 kVA, 3300/230 V single-phase transformer is connected as an autotransformer: the 3300 V winding ($N_1$) is
-      connected across the 3300 V input, and the 230 V winding ($N_2$) is connected in series with it so that the two
-      voltages add at the output. The nominal rating of the autotransformer will be
+      A 50 kVA, 3300/230 V single-phase transformer is connected as an autotransformer as shown in the figure. The nominal
+      rating of the autotransformer will be
+
+      ![The 3300 V winding N1 is connected across the 3300 V input, and the 230 V winding N2 is in series with it so the two voltages add at the output](fig:q-gate2004-42)
     options:
       - {label: A, md: '50.0 kVA'}
       - {label: B, md: '53.5 kVA'}
@@ -902,9 +907,9 @@ questions:
     topic: ad5-diode-circuits
     status: REVIEWED
     stem: |
-      Assume the diodes are ideal. A 5 V source (positive terminal at the top) feeds node X through 1 kΩ. Diode $D_1$ goes
-      from X (anode) to ground (cathode). From X a second 1 kΩ resistor goes to the anode of diode $D_2$; the cathode of
-      $D_2$ goes to the negative terminal of an 8 V battery whose positive terminal is grounded. The current in $D_1$ is
+      Assuming that the diodes are ideal in the figure, the current in diode $D_1$ is
+
+      ![A 5 V source (positive at the top) feeds node X through 1 kilo-ohm; D1 from X (anode) to ground; from X another 1 kilo-ohm to the anode of D2, whose cathode goes to the negative terminal of an 8 V battery with its positive terminal grounded](fig:q-gate2004-61)
     options:
       - {label: A, md: '8 mA'}
       - {label: B, md: '5 mA'}
@@ -954,9 +959,9 @@ questions:
     topic: ad6-mosfet-feedback
     status: REVIEWED
     stem: |
-      A PMOS transistor ($V_T = -1$ V) has its source at +4 V and its gate grounded; its drain goes to ground through a
-      resistor R, and the drain current is 1 mA. The value of R for which the PMOS transistor will be biased in the linear
-      region is
+      The value of R for which the PMOS transistor in the figure will be biased in the linear region is
+
+      ![PMOS transistor with V_T = -1 V, source at +4 V, gate grounded, drain to ground through R; drain current 1 mA](fig:q-gate2004-63)
     options:
       - {label: A, md: '220 Ω'}
       - {label: B, md: '470 Ω'}
@@ -978,9 +983,9 @@ questions:
     topic: ad7-filters-oscillators
     status: REVIEWED
     stem: |
-      In an active filter, the op-amp's non-inverting input is grounded. Two 1 nF capacitors are in series between the
-      inverting input and the output; their junction goes to ground through $R_2$. A resistor $R_1 = 200$ kΩ is connected
-      from the inverting input to the output. If $Q = 1$, a pair of poles will be realized with $\omega_0$ equal to
+      In the active filter circuit shown in the figure, if Q = 1, a pair of poles will be realized with $\omega_0$ equal to
+
+      ![Op-amp with the non-inverting input grounded; two 1 nF capacitors in series from the inverting input to the output, their junction to ground through R2; R1 = 200 kilo-ohm from the inverting input to the output](fig:q-gate2004-64)
     options:
       - {label: A, md: '10000 rad/s', correct: true}
       - {label: B, md: '100 rad/s'}
@@ -1005,10 +1010,9 @@ questions:
     topic: ad7-circuits
     status: REVIEWED
     stem: |
-      An op-amp is wired as a non-inverting amplifier: $R_1 = 10$ kΩ from the inverting input to ground and
-      $R_2 = 100$ kΩ from the output to the inverting input. A test voltage $V_x$ drives the non-inverting input, which is
-      also joined to the output through $R_3 = 1$ MΩ. The current $I_x$ flows into the non-inverting input node. The input
-      resistance $R_{IN} = V_x/I_x$ of the circuit is
+      The input resistance $R_{IN} = v_x/i_x$ of the circuit in the figure is
+
+      ![Non-inverting op-amp amplifier: 10 kilo-ohm from the inverting input to ground, 100 kilo-ohm from the output to the inverting input; v_x drives the non-inverting input, which is also joined to the output through 1 mega-ohm; i_x flows into that input](fig:q-gate2004-65)
     options:
       - {label: A, md: '+100 kΩ'}
       - {label: B, md: '-100 kΩ', correct: true}
@@ -1029,9 +1033,10 @@ questions:
     topic: ad2-comparator
     status: REVIEWED
     stem: |
-      A digital circuit compares two numbers $A_3A_2A_1A_0$ and $B_3B_2B_1B_0$. Each bit pair ($A_i$, $B_i$) goes into an
-      XOR gate, and the four XOR outputs go into a 4-input NOR gate whose output is Y. To get output Y = 0, choose one pair of
-      correct input numbers.
+      A digital circuit which compares two numbers $A_3A_2A_1A_0$ and $B_3B_2B_1B_0$ is shown in the figure. To get output
+      Y = 0, choose one pair of correct input numbers.
+
+      ![Each bit pair A_i, B_i goes into an XOR gate, and the four XOR outputs go into a 4-input NOR gate whose output is Y](fig:q-gate2004-67)
     options:
       - {label: A, md: '1010, 1010'}
       - {label: B, md: '0101, 0101'}
@@ -1127,9 +1132,10 @@ questions:
     topic: ct2-second-order
     status: REVIEWED
     stem: |
-      A closed loop control system has forward path $G(s) = \dfrac{K}{s(s + 2)}$ and feedback path $H(s) = 1 + sP$
-      (negative feedback). The values of $K$ and $P$ such that the system has a damping ratio of 0.7 and an undamped natural
-      frequency $\omega_n$ of 5 rad/s are respectively equal to
+      The block diagram of a closed loop control system is given in the figure. The values of $K$ and $P$ such that the
+      system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ of 5 rad/s are respectively equal to
+
+      ![Forward path K/(s(s + 2)) from R(s) to C(s); feedback path 1 + sP from C(s) back to the summing point with a minus sign](fig:q-gate2004-74)
     options:
       - {label: A, md: '20 and 0.3'}
       - {label: B, md: '20 and 0.2'}
@@ -1219,9 +1225,10 @@ questions:
     topic: me5-cro
     status: REVIEWED
     stem: |
-      A CRO probe has an impedance of 500 kΩ in parallel with a capacitance of 10 pF. A 10 V rms, 100 kHz source feeds two
-      100 kΩ resistors in series, and the probe is used to measure the voltage across the lower resistor (between P and Q).
-      The measured voltage will be
+      A CRO probe has an impedance of 500 kΩ in parallel with a capacitance of 10 pF. The probe is used to measure the
+      voltage between P and Q as shown in the figure. The measured voltage will be
+
+      ![A 10 V rms, 100 kHz source feeds two 100 kilo-ohm resistors in series; P and Q are across the lower resistor and go to the CRO through the probe](fig:q-gate2004-78)
     options:
       - {label: A, md: '3.53 V'}
       - {label: B, md: '4.37 V', correct: true}
@@ -1266,9 +1273,11 @@ questions:
     topic: me3-wattmeter
     status: REVIEWED
     stem: |
-      A single-phase load ($Z = 100$ Ω, 0.8 pf lagging) is connected between the R and Y terminals of a 415 V, symmetrical,
-      3-phase, 4-wire system with phase sequence RYB. A wattmeter has its current coil in line R and its pressure coil
-      connected between line B and the neutral N. The wattmeter will read
+      A single-phase load is connected between the R and Y terminals of a 415 V, symmetrical, 3-phase, 4-wire system with
+      phase sequence RYB. A wattmeter is connected in the system as shown in the figure. The power factor of the load is
+      0.8 lagging. The wattmeter will read
+
+      ![Load Z = 100 ohm, 0.8 pf lagging, between lines R and Y; the wattmeter's current coil is in line R and its pressure coil is between line B and the neutral N](fig:q-gate2004-82)
     options:
       - {label: A, md: '-795 W'}
       - {label: B, md: '-597 W', correct: true}
@@ -1360,10 +1369,11 @@ questions:
     topic: pe4-buck-boost
     status: REVIEWED
     stem: |
-      A step-down chopper operates from a 100 V dc input: the switch S is in series with the supply, a freewheeling diode D
-      is across the load, and the load is an inductor in series with 10 Ω. The duty ratio of S is 0.8. The load is
+      The figure shows a chopper operating from a 100 V dc input. The duty ratio of the main switch S is 0.8. The load is
       sufficiently inductive so that the load current is ripple free. The average current through the diode D under steady
       state is
+
+      ![Step-down chopper: switch S in series with the supply, freewheeling diode D across the load, load is an inductor L in series with 10 ohm](fig:q-gate2004-87)
     options:
       - {label: A, md: '1.6 A', correct: true}
       - {label: B, md: '6.4 A'}
