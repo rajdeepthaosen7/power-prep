@@ -1298,7 +1298,7 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 
 | Writer | Work |
 |---|---|
-| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (first Sahitya Akademi for Assamese, 1961) |
+| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (Sahitya Akademi 1961: the first Assamese **novel** to win it; the first Assamese winner of all was Jatindranath Duwara''s poems *Bana Phul*, 1955) |
 | Homen Borgohain | *Pita Putra*, *Aatmanusandhan* |
 | Syed Abdul Malik | *Aghari Atmar Kahini*, *Dhanya Nara Tanu Bhal* |
 | Debendranath Acharya | *Jangam* |
@@ -1320,7 +1320,8 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 - **Kirtan Ghosha** (Sankardev) — first retrieved and printed by **Haribilash Agarwala** from the original written on **sanchipat** (bark of the agarwood tree).
 - **Majuli**: river island, the centre of satras (monasteries).
 - Festivals: **Bihu** (Rongali/Bohag in April, Kongali/Kati in October, Bhogali/Magh in January); **Ambubachi Mela** at **Kamakhya** (June); **Ali-Aye-Ligang** (Mising); **Baishagu** (Bodo); **Me-Dam-Me-Phi** (Ahom, 31 Jan).
-- Assam''s GI tags include muga silk, Joha rice, Tezpur litchi, Bhut Jolokia, Karbi Anglong ginger, gamosa.
+- Assam''s GI tags include Assam tea (logo), muga silk, Joha rice, Tezpur litchi, Karbi Anglong ginger, Kaji Nemu, Boka Chaul, Chokuwa rice, gamosa, Majuli masks and Majuli manuscript painting.
+- Trap: the GI for **Bhut Jolokia** ("Naga Mircha", 2008) belongs to **Nagaland**, not Assam.
 - Folk theatres of India: Tamasha – Maharashtra; Therukoothu – Tamil Nadu; Theyyam – Kerala; Jatra – West Bengal; **Bhaona – Assam**; Dashavatar – Goa/Konkan.
 ```
 
@@ -1345,7 +1346,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Digboi**: Asia''s oldest oil refinery (1901); Assam''s refineries: Digboi, Guwahati (Noonmati, 1962), Bongaigaon, Numaligarh.
 ```
 
-## National parks (7)
+## National parks (8)
 
 | National park | District(s) | Known for |
 |---|---|---|
@@ -1356,6 +1357,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Dibru-Saikhowa** | Tinsukia, Dibrugarh | feral horses |
 | **Raimona** | **Kokrajhar** | golden langur (2021) |
 | **Dehing Patkai** | Dibrugarh, Tinsukia | "Amazon of the East"; rainforest (2021) |
+| **Sikhna Jwhwlao** | **Chirang**, Kokrajhar (BTR) | golden langur; Assam''s **8th** national park (Feb 2025), links Raimona and Manas |
 
 ## Wildlife sanctuaries to know
 
@@ -1378,6 +1380,7 @@ State symbols: animal **one-horned rhinoceros**, bird **white-winged wood duck (
 ```remember
 - Majuli: largest river island; Umananda: smallest inhabited river island.
 - Kaziranga and Manas are UNESCO World Heritage Sites.
+- Assam has **8** national parks; the newest is Sikhna Jwhwlao (2025). Older books say 7, and before 2021 they said 5.
 - Pobitora (Morigaon): highest density of one-horned rhinos. Hollongapar Gibbon: Jorhat.
 ```
 
@@ -1448,7 +1451,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 ## Abbreviations often asked
 
-**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa (expanded); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
+**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa, joined by Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (January 2025); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
 
 ## How the exam asks it
 
@@ -1466,7 +1469,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - The part of the Sun we see is the **photosphere**; the corona is seen only during a total eclipse.
 - **mRNA vaccines** for COVID-19: **Pfizer-BioNTech and Moderna** (Sinovac uses inactivated virus; Sputnik V and Covishield use viral vectors; Novavax uses protein).
 - **J. Robert Oppenheimer** — "father of the atomic bomb"; he quoted the **Bhagavad Gita** ("Now I am become Death, the destroyer of worlds").
-- **Lithium** finds in India: **Reasi (Jammu and Kashmir)** and **Degana (Rajasthan)** in 2023.
+- **Lithium** in India: the Geological Survey of India (GSI) found **5.9 million tonnes** (inferred) at **Salal-Haimana, Reasi (Jammu and Kashmir)** in February 2023. News in May 2023 also named **Degana (Rajasthan)**, and APSC''s 2023 key accepts both, but GSI called the Degana reports "baseless" (9 May 2023): it is still exploring there.
 - **Puri** (Odisha) — first Indian city with 24×7 **drink-from-tap** water.
 - **Chandrayaan-3** (ISRO alone, launched 14 July 2023 from Sriharikota; landed near the lunar south pole 23 August 2023, now **National Space Day**).
 ```
@@ -1507,7 +1510,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```remember
 - Chandrayaan-3 landed near the lunar south pole on 23 August 2023 (now National Space Day).
 - mRNA COVID vaccines: Pfizer-BioNTech and Moderna.
-- Lithium found at Reasi (J&K) and Degana (Rajasthan), 2023.
+- Lithium: Reasi (J&K) is GSI''s confirmed find (2023). Degana (Rajasthan) was in the news and in APSC''s 2023 key, but GSI denied it.
 ```
 
 **Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)
@@ -6890,13 +6893,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
+', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+
+**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
 
 **Also remember:** Domiasiat is known for uranium.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...'), stem_md = 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
+', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+
+**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
 
 **Also remember:** Domiasiat is known for uranium.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;

@@ -9,7 +9,7 @@
 - **Digboi**: Asia's oldest oil refinery (1901); Assam's refineries: Digboi, Guwahati (Noonmati, 1962), Bongaigaon, Numaligarh.
 ```
 
-## National parks (7)
+## National parks (8)
 
 | National park | District(s) | Known for |
 |---|---|---|
@@ -20,6 +20,7 @@
 | **Dibru-Saikhowa** | Tinsukia, Dibrugarh | feral horses |
 | **Raimona** | **Kokrajhar** | golden langur (2021) |
 | **Dehing Patkai** | Dibrugarh, Tinsukia | "Amazon of the East"; rainforest (2021) |
+| **Sikhna Jwhwlao** | **Chirang**, Kokrajhar (BTR) | golden langur; Assam's **8th** national park (Feb 2025), links Raimona and Manas |
 
 ## Wildlife sanctuaries to know
 
@@ -42,6 +43,7 @@ State symbols: animal **one-horned rhinoceros**, bird **white-winged wood duck (
 ```remember
 - Majuli: largest river island; Umananda: smallest inhabited river island.
 - Kaziranga and Manas are UNESCO World Heritage Sites.
+- Assam has **8** national parks; the newest is Sikhna Jwhwlao (2025). Older books say 7, and before 2021 they said 5.
 - Pobitora (Morigaon): highest density of one-horned rhinos. Hollongapar Gibbon: Jorhat.
 ```
 
