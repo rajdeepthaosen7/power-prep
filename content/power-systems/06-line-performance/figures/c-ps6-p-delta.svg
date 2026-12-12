@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 276">
+<text x="590.0" y="220.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="70.0" y1="220.0" x2="580.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,220.0 576.0,217.0 576.0,223.0" fill="currentColor"/>
+<line x1="70.0" y1="220.0" x2="70.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,40.0 67.0,46.0 73.0,46.0" fill="currentColor"/>
+<text x="76.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<polyline points="70.0,220.0 75.3,214.8 80.5,209.7 85.8,204.5 91.1,199.4 96.3,194.3 101.6,189.3 106.8,184.2 112.1,179.3 117.4,174.3 122.6,169.4 127.9,164.6 133.2,159.9 138.4,155.2 143.7,150.6 148.9,146.1 154.2,141.7 159.5,137.3 164.7,133.1 170.0,129.0 175.3,125.0 180.5,121.1 185.8,117.3 191.1,113.7 196.3,110.1 201.6,106.8 206.8,103.5 212.1,100.4 217.4,97.4 222.6,94.6 227.9,92.0 233.2,89.5 238.4,87.1 243.7,85.0 248.9,82.9 254.2,81.1 259.5,79.4 264.7,77.9 270.0,76.6 275.3,75.4 280.5,74.4 285.8,73.6 291.1,73.0 296.3,72.5 301.6,72.3 306.8,72.2 312.1,72.3 317.4,72.5 322.6,73.0 327.9,73.6 333.2,74.4 338.4,75.4 343.7,76.6 348.9,77.9 354.2,79.4 359.5,81.1 364.7,82.9 370.0,85.0 375.3,87.1 380.5,89.5 385.8,92.0 391.1,94.6 396.3,97.4 401.6,100.4 406.8,103.5 412.1,106.8 417.4,110.1 422.6,113.7 427.9,117.3 433.2,121.1 438.4,125.0 443.7,129.0 448.9,133.1 454.2,137.3 459.5,141.7 464.7,146.1 470.0,150.6 475.3,155.2 480.5,159.9 485.8,164.6 491.1,169.4 496.3,174.3 501.6,179.3 506.8,184.2 512.1,189.3 517.4,194.3 522.6,199.4 527.9,204.5 533.2,209.7 538.4,214.8 543.7,220.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="306.8" y1="72.2" x2="306.8" y2="220.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="72.2" x2="306.8" y2="72.2" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="306.8" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<text x="543.7" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="64.0" y="72.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">P_max</text>
+<circle cx="148.9" cy="146.1" r="4.5" fill="#1f9d55"/>
+<text x="156.9" y="160.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">normal working point (δ ≈ 30°)</text>
+<text x="188.4" y="60.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable side: more δ gives more P</text>
+<text x="438.4" y="60.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">unstable side: more δ gives less P</text>
+<text x="345.0" y="262.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">P = (V_S · V_R / X) · sin δ ,  P_max = V_S · V_R / X  at δ = 90°</text>
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Power sent over a line against the angle δ between V_S and V_R</text>
+</svg>

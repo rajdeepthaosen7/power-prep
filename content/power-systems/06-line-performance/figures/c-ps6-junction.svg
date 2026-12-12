@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 258">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A wave reaches a junction where the surge impedance changes</text>
+<line x1="40.0" y1="70.0" x2="350.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="130.0" x2="350.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="350" y="80" width="300" height="40" fill="#8a8f98" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
+<line x1="350.0" y1="50.0" x2="350.0" y2="150.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="190.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">overhead line, Z₁</text>
+<text x="500.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cable, Z₂</text>
+<line x1="120.0" y1="48.0" x2="292.0" y2="48.0" stroke="#2f6bff" stroke-width="2"/><polygon points="300.0,48.0 292.0,51.6 292.0,44.4" fill="#2f6bff"/>
+<text x="210.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V</text>
+<line x1="300.0" y1="152.0" x2="128.0" y2="152.0" stroke="#e5484d" stroke-width="2"/><polygon points="120.0,152.0 128.0,148.4 128.0,155.6" fill="#e5484d"/>
+<text x="210.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reflected Γ·V</text>
+<line x1="400.0" y1="60.0" x2="592.0" y2="60.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,60.0 592.0,63.6 592.0,56.4" fill="#1f9d55"/>
+<text x="500.0" y="47.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">transmitted τ·V</text>
+<text x="345.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rule 1: at the joint there is only one voltage:  V + ΓV = τV</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rule 2: current in = current out:  V/Z₁ − ΓV/Z₁ = τV/Z₂</text>
+<text x="345.0" y="244.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Γ = (Z₂ − Z₁)/(Z₂ + Z₁),    τ = 2Z₂/(Z₁ + Z₂) = 1 + Γ</text>
+</svg>

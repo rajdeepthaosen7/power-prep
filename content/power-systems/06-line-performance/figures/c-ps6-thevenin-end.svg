@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The handy trick: at the end, the arriving wave acts like a source 2V behind Z₁</text>
+<line x1="40.0" y1="70.0" x2="230.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="140.0" x2="230.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230.0" y="60.0" width="70.0" height="90.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="265.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z₂</text>
+<line x1="70.0" y1="55.0" x2="182.0" y2="55.0" stroke="#2f6bff" stroke-width="2"/><polygon points="190.0,55.0 182.0,58.6 182.0,51.4" fill="#2f6bff"/>
+<text x="130.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V on line Z₁</text>
+<text x="345.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">same as</text>
+<circle cx="430.0" cy="105.0" r="22" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 420.0 105.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="400.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2V</text>
+<line x1="430.0" y1="70.0" x2="430.0" y2="83.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="127.0" x2="430.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="480.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="480.0" y="61.0" width="70.0" height="18.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="515.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Z₁</text>
+<line x1="550.0" y1="70.0" x2="620.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="140.0" x2="620.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="605.0" y="85.0" width="30.0" height="40.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="648.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Z₂</text>
+<line x1="620.0" y1="70.0" x2="620.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="620.0" y1="125.0" x2="620.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Voltage at the end = 2V × Z₂/(Z₁ + Z₂) = τV  (a simple potential divider)</text>
+<text x="345.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Open end (Z₂ = ∞): 2V.    Short (Z₂ = 0): 0.    Matched (Z₂ = Z₁): V.</text>
+<text x="345.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Put an L or a C in place of Z₂ and it is a simple RL or RC circuit with resistance Z₁.</text>
+</svg>

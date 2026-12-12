@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 212">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lightning strikes the middle of a line</text>
+<line x1="40.0" y1="110.0" x2="650.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="352,34 330,72 345,72 325,106 362,62 346,62 366,34" fill="#d9822b" stroke="#d9822b"/>
+<text x="380.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">current I</text>
+<line x1="320.0" y1="124.0" x2="188.0" y2="124.0" stroke="#e5484d" stroke-width="2"/><polygon points="180.0,124.0 188.0,120.4 188.0,127.6" fill="#e5484d"/>
+<text x="250.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I/2</text>
+<line x1="370.0" y1="124.0" x2="502.0" y2="124.0" stroke="#e5484d" stroke-width="2"/><polygon points="510.0,124.0 502.0,127.6 502.0,120.4" fill="#e5484d"/>
+<text x="440.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I/2</text>
+<text x="120.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">this side looks like Z_c</text>
+<text x="570.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">this side looks like Z_c</text>
+<text x="345.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The stroke sees two Z_c in parallel = Z_c / 2,</text>
+<text x="345.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">so the voltage of the waves is V = I × Z_c / 2  (each wave carries I/2).</text>
+</svg>

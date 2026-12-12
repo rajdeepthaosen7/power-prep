@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 252">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Charging current is drawn little by little along the WHOLE line</text>
+<circle cx="40.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="40.0" cy="170.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="170.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<line x1="44.0" y1="80.0" x2="636.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="44.0" y1="170.0" x2="636.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="80.0" x2="110.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="98.0" y1="120.0" x2="122.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="98.0" y1="130.0" x2="122.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="110.0" y1="130.0" x2="110.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="126.0" y1="98.0" x2="126.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="126.0,118.0 123.3,112.0 128.7,112.0" fill="#2f6bff"/>
+<text x="132.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="200.0" y1="80.0" x2="200.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="188.0" y1="120.0" x2="212.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="188.0" y1="130.0" x2="212.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="200.0" y1="130.0" x2="200.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="216.0" y1="98.0" x2="216.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="216.0,118.0 213.3,112.0 218.7,112.0" fill="#2f6bff"/>
+<text x="222.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="290.0" y1="80.0" x2="290.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="278.0" y1="120.0" x2="302.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="278.0" y1="130.0" x2="302.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="306.0" y1="98.0" x2="306.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="306.0,118.0 303.3,112.0 308.7,112.0" fill="#2f6bff"/>
+<text x="312.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="380.0" y1="80.0" x2="380.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="368.0" y1="120.0" x2="392.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="368.0" y1="130.0" x2="392.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="380.0" y1="130.0" x2="380.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="396.0" y1="98.0" x2="396.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="396.0,118.0 393.3,112.0 398.7,112.0" fill="#2f6bff"/>
+<text x="402.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="470.0" y1="80.0" x2="470.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="458.0" y1="120.0" x2="482.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="458.0" y1="130.0" x2="482.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="470.0" y1="130.0" x2="470.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="486.0" y1="98.0" x2="486.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="486.0,118.0 483.3,112.0 488.7,112.0" fill="#2f6bff"/>
+<text x="492.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="560.0" y1="80.0" x2="560.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="548.0" y1="120.0" x2="572.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="548.0" y1="130.0" x2="572.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="560.0" y1="130.0" x2="560.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="576.0" y1="98.0" x2="576.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="576.0,118.0 573.3,112.0 578.7,112.0" fill="#2f6bff"/>
+<text x="582.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<text x="75.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 6i</text>
+<text x="155.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 5i</text>
+<text x="245.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 4i</text>
+<text x="335.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 3i</text>
+<text x="425.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 2i</text>
+<text x="515.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + i</text>
+<text x="600.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<text x="40.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<text x="640.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">R</text>
+<text x="345.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Like a long garden hose with tiny holes all along it: more water goes in at the tap than comes out at the nozzle.</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Medium-line models replace the many small leaks by one or two big ones:</text>
+<text x="345.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">π model: half of all the C at each end.    T model: all of the C in the middle.</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 268">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A switched-on voltage moves along the line as a wave front</text>
+<rect x="40" y="70" width="340" height="70" fill="#2f6bff" fill-opacity="0.15" stroke="none"/>
+<line x1="40.0" y1="70.0" x2="640.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="140.0" x2="640.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="64.0" x2="380.0" y2="146.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="210.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">already reached: voltage V,</text>
+<text x="210.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current I</text>
+<text x="520.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">not reached yet: 0 V, 0 A</text>
+<line x1="386.0" y1="55.0" x2="442.0" y2="55.0" stroke="#e5484d" stroke-width="2"/><polygon points="450.0,55.0 442.0,58.6 442.0,51.4" fill="#e5484d"/>
+<text x="420.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">speed v</text>
+<rect x="380" y="70" width="50" height="70" fill="#d9822b" fill-opacity="0.18" stroke="#d9822b" stroke-dasharray="3 3"/>
+<text x="405.0" y="156.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">v·dt</text>
+<text x="345.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">In a small time dt the front moves on by v·dt. That new piece of line must be filled:</text>
+<text x="345.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">charge it gets = (c·v·dt)·V   →   current I = c·v·V</text>
+<text x="345.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">magnetic flux it gets = (l·v·dt)·I   →   voltage V = l·v·I</text>
+<text x="345.0" y="252.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Multiply the two: v = 1/√(lc).   Divide them: V/I = √(l/c) = Z_c.</text>
+</svg>

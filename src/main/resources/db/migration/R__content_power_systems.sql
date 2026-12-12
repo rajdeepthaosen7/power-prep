@@ -3053,213 +3053,373 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="300.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bigger effective radius → lower L, higher C, lower surge impedance, less corona</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line constants and the short line', '## What "performance of a line" means
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line constants and the short line', '## The story of this chapter
 
-A transmission line takes power from a **sending end** (S, the power station side) to a **receiving end** (R, the load side). When we say "performance", we ask three questions:
+Picture a power station at one end of a line and a town at the other end. The station is the **sending end** (S). The town is the **receiving end** (R). Between them is a few kilometres, or a few hundred kilometres, of aluminium wire hung on towers.
 
-1. **Voltage:** how much does the voltage change from no load to full load at the receiving end? (voltage regulation)
-2. **Losses:** how much power is lost as heat in the line? (efficiency)
-3. **Limits:** how much power can the line carry?
+The town does not care about the wire. It cares about three things, and these three things are what "performance of a line" means:
 
-To answer them we need a **model** (an equivalent circuit) of the line. Let us first meet the four things a line has.
+1. **Steady voltage.** When the evening load comes on, does the town''s voltage fall a lot? (This is **voltage regulation**.)
+2. **Little waste.** How much of the station''s power is lost as heat in the wire on the way? (This is **efficiency**.)
+3. **Enough power.** How much power can the line carry at all? (This is the **power limit**, in topic 4.)
+
+To answer these, we cannot work with towers and wires. We need a **circuit** that behaves like the line. So the first job is to ask: electrically, what is a line made of?
+
+## What a line is made of: the four line constants
+
+Take one wire of the line and look at it carefully. Four things happen in it.
+
+**1. The wire heats up: resistance $R$.** Aluminium is a good conductor, but not a perfect one. Current pushing through it loses some energy as heat, like water losing pressure to friction in a long pipe. That loss is $I^2R$. The resistance sits **in the path of the current**, so it is in **series**.
+
+**2. The wire has a magnetic field around it: inductance $L$.** Any current makes a magnetic field around the wire. With AC this field grows and shrinks 50 times a second, and a changing field induces a voltage that opposes the current. So the wire behaves like a coil. Its opposition is the reactance $X_L = 2\pi fL$ ($f$ = 50 Hz). The load current flows through it, so it is also in **series**. On an overhead line $X_L$ is usually several times $R$, so **inductance causes most of the voltage drop**.
+
+**3. Two wires with air between them: capacitance $C$.** A capacitor is just two conductors with an insulator between them. A line has exactly that: two conductors (or a conductor and the earth) with air between them. So the whole line is a very long, thin capacitor. Under AC this capacitor keeps charging and discharging, and that needs a current, called the **charging current**. It flows **across the air, from the wire to the other wire (or to earth)**, not along the wire. So $C$ is in **shunt**.
+
+**4. A little current leaks over the insulators: conductance $G$.** Dirty or wet insulators, and corona on very high voltage lines, let a tiny current leak to the tower. This also goes from the wire to earth, so it is in **shunt** too. It is so small that we almost always drop it.
+
+![The four line constants for one small piece of line: R and L in series, C and G in shunt](fig:c-ps6-four-constants)
 
 ```definition
-Every line has four **line constants**, spread evenly along its whole length (per km):
-- **Resistance $R$** (Ω): the conductor''s resistance. Causes $I^2R$ loss.
-- **Inductance $L$** (H): from the magnetic field around the conductors. Its reactance $X_L = 2\pi fL$ causes most of the voltage drop.
-- **Capacitance $C$** (F): the two conductors (or a conductor and earth) with air between them form a capacitor. It draws a **charging current** even at no load.
-- **Conductance $G$** (S): leakage over insulators and corona. Very small; almost always neglected.
+The **line constants** are $R$, $L$, $C$ and $G$, given **per km of line, per phase**:
+- **Series:** resistance $R$ (Ω) and inductance $L$ (H). The load current flows through them.
+- **Shunt:** capacitance $C$ (F) and conductance $G$ (S). They connect the wire to neutral and let a current flow across.
+They are spread evenly along the whole length: every kilometre has its own small share of all four.
 ```
 
-$R$ and $L$ are in **series** with the line (the load current flows through them). $C$ and $G$ are in **shunt** (they sit between the conductor and the neutral).
+Why do we care whether a part is "series" or "shunt"? Because it decides **which current flows through it**. A series part carries the load current, so its effect grows with the load. A shunt part feels the voltage, so its effect is there even at no load. Keep this in mind: the whole chapter grows out of it.
 
-## Short, medium and long lines
+## Why the length of the line matters
 
-The capacitance matters only when the line is long, because the charging current grows with length (and with voltage). So lines are put in three classes:
+If the capacitance is always there, why do we sometimes ignore it? Because what matters is **how big the charging current is compared with the load current**. Let us actually measure it on two lines.
+
+The charging current of a capacitor is $I_C = V/X_C = V\cdot 2\pi f C$. So it grows with the **voltage** $V$, and with the **total capacitance** $C$, which grows with the **length**. A typical overhead line has about 0.01 µF per km.
+
+```example Charging current: a short line and a long line
+:::given
+Line A: 33 kV, 30 km. Line B: 400 kV, 300 km. Both about 0.01 µF/km, 50 Hz ($2\pi f \approx 314$).
+:::find
+The charging current of each line, compared with a normal load current.
+:::step Line A total capacitance
+$0.01\times30 = 0.3\ \mu\text{F}$
+:::step Line A: $2\pi fC = 314\times0.3\times10^{-6}$
+$9.4\times10^{-5}$ S
+:::step Line A phase voltage $= 33/\sqrt3$
+$19$ kV
+:::step Line A: $I_C = 19000\times9.4\times10^{-5}$
+$1.8$ A
+:::step Line B total capacitance
+$0.01\times300 = 3\ \mu\text{F}$
+:::step Line B: $2\pi fC = 314\times3\times10^{-6}$
+$9.4\times10^{-4}$ S
+:::step Line B phase voltage $= 400/\sqrt3$
+$231$ kV
+:::step Line B: $I_C = 231000\times9.4\times10^{-4}$
+$217$ A
+:::answer
+Line A: about 2 A, while its load current is a few hundred amperes. Ignoring it changes nothing.
+Line B: about 220 A, the same size as a real load current. Ignoring it would be a big mistake.
+The reason: line B has 10 times the length **and** 12 times the voltage, so about 120 times the charging current.
+```
+
+So the rule is not about kilometres for their own sake. **Longer and higher-voltage lines have more charging current, so their capacitance matters more.** That gives three classes of line:
 
 ```formula
-| Class | Length (approx.) | Voltage | Capacitance | Model used |
+| Class | Length (approx.) | Voltage (approx.) | Capacitance | Model used |
 |---|---|---|---|---|
-| **Short** | up to 80 km | up to about 20 kV | neglected | series $R + jX$ only |
-| **Medium** | 80 km to 250 km | 20 kV to 100 kV | lumped at one or two points | nominal T or nominal π |
-| **Long** | above 250 km | above 100 kV | spread along the line | exact (distributed) equations |
+| **Short** | up to 80 km | up to 20 kV | so small we drop it | only $R + jX$ in series |
+| **Medium** | 80 km to 250 km | 20 kV to 100 kV | matters, but can be lumped at one or two points | nominal π or nominal T (topic 2) |
+| **Long** | above 250 km | above 100 kV | must be taken as spread along the line | exact equations (topic 3) |
 ```
 
-These limits are rough; books differ a little (some say 50 km and 150 km). The idea matters more: **the longer the line, the more the capacitance matters.**
+Books give slightly different limits (some say 50 km and 150 km). Do not learn the numbers alone; remember **why** the classes exist: the longer the line, the more its capacitance matters.
 
-## The short line model
+## The short-line circuit
 
-In a short line we neglect $C$ and $G$. What remains is just a series impedance:
+In a short line we drop $C$ and $G$. Only the series part is left: $R$ and $X$ in series between the station and the load.
+
+![The short-line circuit: a source, R and X in series, and the load](fig:c-ps6-short-circuit)
+
+Two facts follow straight from the picture, so there is nothing to memorise:
+
+- **The same current flows at both ends.** There is no side path for current to leave the wire, just as water in a single pipe with no taps comes out at the same flow that went in. So $I_S = I_R = I$.
+- **The sending voltage is the receiving voltage plus the drop in the wire.** That is Kirchhoff''s voltage law around the loop.
 
 ```formula
-$$Z = R + jX_L \quad\text{(for the whole line, per phase)}, \qquad I_S = I_R = I$$
-$$V_S = V_R + I\,Z$$
+$$Z = R + jX \quad(\text{whole line, one phase}), \qquad I_S = I_R = I, \qquad V_S = V_R + I\,Z$$
 ```
 
-$V_S$, $V_R$ = sending- and receiving-end **phase** voltages; $I$ = line current. The same current flows at both ends because there is no shunt branch to take any current away.
+**Why we always work "per phase".** A balanced three-phase line is really three identical single-phase circuits, 120° apart, sharing a neutral that carries no current. So we solve **one** phase (phase voltage = line voltage ÷ $\sqrt3$ in star) and multiply the power by 3 at the end. Mixing a line voltage with a per-phase impedance is the most common mistake in this chapter.
 
-Always work **per phase** (phase voltage = line voltage ÷ $\sqrt3$ for a star system), then multiply power by 3 at the end.
+## Drawing the phasor diagram, one arrow at a time
 
-## The phasor picture and the approximate drop
+$V_S = V_R + IR + jIX$ is an addition of arrows (phasors), so let us draw it. Take $V_R$ as the reference, pointing to the right.
 
-Take $V_R$ as the reference (along the real axis). The load draws $I$ lagging $V_R$ by $\phi_R$ (the load power factor angle). Then:
-- The drop $IR$ is **in phase with $I$**.
-- The drop $IX$ is **90° ahead of $I$**.
-- $V_S$ is the phasor sum $V_R + IR + jIX$.
+1. **The current $I$.** A normal load (motors, fans) takes a lagging current, so $I$ is drawn **below** $V_R$, at the power factor angle $\phi_R$.
+2. **The drop $IR$.** In a resistor, voltage and current are in step. So $IR$ points **the same way as $I$**. Draw it starting from the tip of $V_R$.
+3. **The drop $jIX$.** In an inductor the voltage is 90° **ahead** of the current (the "j" means "turn 90° forward"). So draw $jIX$ at the tip of $IR$, at right angles to $I$.
+4. **$V_S$** is the arrow from the origin to the end of the last drop.
 
-Breaking $I$ into $I\cos\phi_R$ (in phase with $V_R$) and $I\sin\phi_R$ (lagging by 90°), the part of $IZ$ **along** $V_R$ is $IR\cos\phi_R + IX\sin\phi_R$. Since the angle between $V_S$ and $V_R$ is small, $|V_S|$ is almost $V_R$ plus this part:
+![Phasor diagram of a short line at lagging power factor](fig:c-ps6-short-phasor)
+
+## Why the drop is $I(R\cos\phi + X\sin\phi)$
+
+The exact $V_S$ needs complex numbers. In an exam without a calculator we want a shortcut, and the picture gives it.
+
+Split the total drop $IZ$ into two parts:
+- the part **along** $V_R$ (it makes $V_S$ longer), and
+- the part **at right angles** to $V_R$ (it only tilts $V_S$ a little).
+
+Now find the "along" part. Split $I$ into $I\cos\phi_R$ (along $V_R$) and $I\sin\phi_R$ (90° behind $V_R$).
+- $IR$ points along $I$, so its part along $V_R$ is $IR\cos\phi_R$.
+- $jIX$ is $I$ turned 90° forward. Turning the piece $I\sin\phi_R$ (which is 90° behind $V_R$) forward by 90° puts it exactly on $V_R$. So $jIX$ adds $IX\sin\phi_R$ along $V_R$.
+
+Total part along $V_R$: $\;I(R\cos\phi_R + X\sin\phi_R)$.
+
+**Why can we ignore the sideways part?** Walk 100 m east and then 5 m north. You are $\sqrt{100^2 + 5^2} = 100.12$ m from the start. The 5 m sideways step added only 0.12 m. A small sideways step hardly changes a long distance. Here $V_S$ is long and the sideways part of $IZ$ is small, so
 
 ```formula
-$$V_S \approx V_R + I(R\cos\phi_R + X\sin\phi_R) \qquad (\text{lagging pf})$$
-$$V_S \approx V_R + I(R\cos\phi_R - X\sin\phi_R) \qquad (\text{leading pf})$$
+$$|V_S| \approx V_R + I(R\cos\phi_R + X\sin\phi_R) \qquad (\text{lagging pf})$$
+$$|V_S| \approx V_R + I(R\cos\phi_R - X\sin\phi_R) \qquad (\text{leading pf: } I \text{ is above } V_R, \text{ so the } X \text{ part points backwards})$$
 ```
 
 ```example Sending-end voltage
 :::given
-Short line per phase: $R = 3\ \Omega$, $X = 4\ \Omega$. Load: $V_R = 6000$ V (phase), $I = 100$ A at pf 0.8 lagging.
+Short line, per phase: $R = 3\ \Omega$, $X = 4\ \Omega$. Load: $V_R = 6000$ V (phase), $I = 100$ A at pf 0.8 lagging.
 :::find
-$V_S$ (approximate).
-:::step $\sin\phi_R$ for pf 0.8 (3-4-5 triangle)
+$V_S$ by the shortcut, and how good the shortcut is.
+:::step $\sin\phi_R$ for pf 0.8 (the 3-4-5 triangle)
 $\sin\phi_R = 0.6$
 :::step $R\cos\phi_R$
-$3\times0.8 = 2.4$
+$3\times0.8 = 2.4\ \Omega$
 :::step $X\sin\phi_R$
-$4\times0.6 = 2.4$
+$4\times0.6 = 2.4\ \Omega$
 :::step Add
 $2.4 + 2.4 = 4.8\ \Omega$
-:::step Drop
+:::step Drop along $V_R$
 $100\times4.8 = 480$ V
-:::step $V_S$
+:::step $V_S$ by the shortcut
 $6000 + 480 = 6480$ V
+:::step Sideways part $= I(X\cos\phi_R - R\sin\phi_R)$
+$100\times(3.2 - 1.8) = 140$ V
+:::step Extra length it adds, about $(\text{sideways})^2/(2V)$
+$140^2/(2\times6480) = 19600/12960 \approx 1.5$ V
 :::answer
-$V_S \approx 6480$ V. The exact phasor sum is $6480 + j140$, magnitude 6481.5 V, so the shortcut is very good.
+$V_S \approx 6480$ V. The exact answer is 6481.5 V: the sideways 140 V added only 1.5 V, just like the 5 m step in the walk.
 ```
 
-![Phasor diagram of a short line at lagging power factor](fig:c-ps6-short-phasor)
+## Voltage regulation: how much the town''s voltage moves
 
-## Voltage regulation
+Think of the water pressure at a house at the end of a long pipe. At night, when nobody uses water, the pressure is high. In the morning every house opens its taps, the flow through the pipe rises, friction in the pipe eats more pressure, and the pressure at your tap falls. **The bigger that change, the worse the supply.**
+
+A line behaves the same way. At no load there is no current, so no drop. At full load the drop is largest. Regulation measures this change.
 
 ```definition
-**Voltage regulation** is the rise in receiving-end voltage when full load is removed (sending-end voltage kept constant), as a fraction of the full-load voltage:
+**Voltage regulation** is the rise in the receiving-end voltage when the full load is removed (sending-end voltage kept the same), as a fraction of the full-load receiving voltage:
 $$\text{Regulation} = \frac{V_{R,\text{no load}} - V_{R,\text{full load}}}{V_{R,\text{full load}}}\times100\%$$
+A **small** regulation is good: the consumer''s voltage hardly changes as the load changes.
 ```
 
-For a short line at no load there is no current, so $V_{R,\text{no load}} = V_S$. Therefore
+For a short line, at no load the current is zero, so the drop $IZ$ is zero and $V_{R,\text{no load}} = V_S$. Put that into the definition:
 
 ```formula
 $$\text{Regulation (short line)} = \frac{V_S - V_R}{V_R}\times100\% \approx \frac{I(R\cos\phi_R \pm X\sin\phi_R)}{V_R}\times100\%$$
-(+ for lagging, − for leading pf)
+(+ for lagging, − for leading power factor)
 ```
 
-In the example above: regulation $= 480/6000 = 8\%$. A **smaller** regulation is better: the consumer''s voltage hardly changes with load.
+In the example above, regulation $= 480/6000 = 8\%$.
 
-### How power factor changes regulation
+## How the power factor changes regulation
 
-- **Lagging pf:** both terms add → regulation is **positive and large**. The more lagging, the worse (as long as $X > R$).
-- **Unity pf:** only $IR$ remains → small positive regulation.
-- **Leading pf:** the $X\sin\phi_R$ term subtracts → regulation can become **zero or even negative** (receiving voltage higher than sending voltage).
+The shortcut tells us everything. The drop along $V_R$ is $I(R\cos\phi \pm X\sin\phi)$. Watch what the $X$ part does as the current swings from lagging to leading:
 
-### Zero regulation
+![How the power factor of the load changes V_S compared with V_R](fig:c-ps6-pf-phasors)
 
-Regulation is zero when the bracket is zero (leading pf):
+- **Lagging pf.** Both terms add. Since $X$ is bigger than $R$ on most lines, $X\sin\phi$ is the big one. Regulation is **large and positive**.
+- **Unity pf.** $\sin\phi = 0$, so only $IR$ is left. Regulation is **small and positive**.
+- **Leading pf.** The current is now **ahead** of $V_R$, so the drop $jIX$ is turned backwards and partly **subtracts**. Regulation becomes **smaller, zero, or even negative**. Negative means the receiving voltage is **higher** than the sending voltage.
+
+This is why capacitors at the load improve regulation: they make the total current less lagging, and the big $X\sin\phi$ term shrinks.
+
+### Zero regulation: when does the drop vanish?
+
+Regulation is zero when the drop along $V_R$ is zero (leading pf):
+
+$$R\cos\phi_R - X\sin\phi_R = 0 \ \Rightarrow\ X\sin\phi_R = R\cos\phi_R \ \Rightarrow\ \tan\phi_R = \frac{R}{X}$$
+
+**What it means in the picture:** the whole drop arrow $IZ$ stands at right angles to $V_R$ (third panel above). An arrow at right angles only tilts $V_S$; it does not make it longer.
 
 ```formula
-$$R\cos\phi_R - X\sin\phi_R = 0 \ \Rightarrow\ \tan\phi_R = \frac{R}{X}\ \text{(leading)}$$
-Equivalently the load power factor $\cos\phi_R = \dfrac{X}{\sqrt{R^2+X^2}} = \dfrac{X}{Z}$, and $\phi_R = 90^\circ - \theta$ where $\theta = \tan^{-1}(X/R)$ is the line impedance angle.
+$$\text{Zero regulation: } \tan\phi_R = \frac{R}{X}\ \text{(leading)}, \qquad \cos\phi_R = \frac{X}{\sqrt{R^2+X^2}} = \frac{X}{Z}$$
+If $\theta = \tan^{-1}(X/R)$ is the line''s impedance angle, then $\phi_R = 90^\circ - \theta$.
 ```
 
-### Maximum regulation
+(Strictly, the tilt makes $V_S$ a hair longer, as in the walk, so for exactly zero the current must lead a little more. Exams always use the simple rule above.)
 
-Regulation is largest when $R\cos\phi + X\sin\phi$ is largest. Differentiate and set to zero: $-R\sin\phi + X\cos\phi = 0$, so
+### Maximum regulation: when is the drop biggest?
+
+The drop along $V_R$ is the **shadow** of the arrow $IZ$ on $V_R$. When is a shadow longest? When the arrow lies **flat along** that direction, not tilted. So the drop is largest when $IZ$ points exactly along $V_R$.
+
+The direction of $IZ$ is the angle of $I$ plus the angle $\theta$ of $Z$. For a lagging current at $-\phi_R$, $IZ$ points at $\theta - \phi_R$. That is zero when $\phi_R = \theta$.
 
 ```formula
-$$\tan\phi_R = \frac{X}{R}\ \text{(lagging)} \quad\Leftrightarrow\quad \phi_R = \theta \ \ (\text{load angle = line impedance angle})$$
-Then the drop is $IZ$ itself (all of $IZ$ lies along $V_R$).
+$$\text{Maximum regulation: } \phi_R = \theta \quad\Leftrightarrow\quad \tan\phi_R = \frac{X}{R}\ \text{(lagging)}$$
+Then the whole of $IZ$ lies along $V_R$, so the drop is simply $IZ$.
 ```
+
+Calculus gives the same answer: differentiate $R\cos\phi + X\sin\phi$ and set it to zero, $-R\sin\phi + X\cos\phi = 0$, so $\tan\phi = X/R$. The shadow picture gets there with no calculation.
 
 ```example Feeder with R/X = 5
 :::given
-A distribution feeder has $R/X = 5$.
+A distribution feeder has $R/X = 5$ (mostly resistance, as low-voltage cables are).
 :::find
-Load pf for the **maximum** voltage drop.
+The load power factor that gives the **maximum** voltage drop.
 :::step Maximum drop when $\tan\phi = X/R$
 $\tan\phi = 1/5 = 0.2$
-:::step Small angle: $\cos\phi = 1/\sqrt{1 + 0.2^2}$
+:::step $\cos\phi = 1/\sqrt{1 + \tan^2\phi}$
 $1/\sqrt{1.04}$
-:::step $\sqrt{1.04} \approx 1.02$
-$\cos\phi \approx 0.98$ lagging
+:::step $\sqrt{1.04} \approx 1.02$ (for small $a$, $\sqrt{1+a} \approx 1 + a/2$)
+$\cos\phi \approx 1/1.02 = 0.98$
 :::answer
-pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance ($R \gg X$) has its worst drop at a pf close to unity ✓.
+pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance has the angle of its $Z$ close to 0°, so its worst load is one close to unity pf ✓.
 ```
 
 ## Line losses and efficiency
 
-```formula
-$$\text{Loss (3-phase)} = 3I^2R, \qquad \eta = \frac{P_R}{P_R + 3I^2R}\times100\%$$
-$R$ = resistance per phase; $P_R$ = power delivered at the receiving end.
-```
-
-Write the current in terms of the load. For a 3-phase load of $S$ VA at line voltage $V_L$: $I = S/(\sqrt3V_L)$. So
+Each of the three phase wires carries current $I$ and has resistance $R$, so each heats up by $I^2R$. The total heat lost is three times that.
 
 ```formula
-$$\text{Loss} = 3\left(\frac{S}{\sqrt3V_L}\right)^2R = \frac{S^2R}{V_L^2} = \frac{P^2R}{V_L^2\cos^2\phi}$$
+$$\text{Loss (3-phase)} = 3I^2R, \qquad \eta = \frac{\text{power received}}{\text{power sent}} = \frac{P_R}{P_R + 3I^2R}\times100\%$$
+$R$ = resistance of one phase wire; $P_R$ = power delivered at the receiving end.
 ```
 
-This one line explains three exam favourites:
-- For fixed **complex power** $S$, loss $\propto 1/V^2$: double the voltage, quarter the loss.
-- For fixed real power $P$, loss $\propto 1/\cos^2\phi$: a poor power factor raises loss.
-- Loss is the same whether you use per-phase or 3-phase values, as long as you are consistent.
+Now let us see **what the loss depends on**. For a 3-phase load of $S$ volt-amperes at line voltage $V_L$, the current is $I = S/(\sqrt3V_L)$. Put it in:
 
-```example Resistance from loss
+$$\text{Loss} = 3\left(\frac{S}{\sqrt3V_L}\right)^2R = 3\cdot\frac{S^2}{3V_L^2}\cdot R = \frac{S^2R}{V_L^2}$$
+
+and since $S = P/\cos\phi$:
+
+```formula
+$$\text{Loss} = \frac{S^2R}{V_L^2} = \frac{P^2R}{V_L^2\cos^2\phi}$$
+```
+
+Read this one formula slowly. Three exam facts come out of it, each with its reason:
+- **Loss falls as $1/V^2$.** At double the voltage the same power needs half the current, and loss goes with current squared, so it becomes one quarter. This is the whole reason for high-voltage transmission.
+- **Loss rises as $1/\cos^2\phi$.** At a poor power factor the line carries extra current that does no useful work, and that current still heats the wire.
+- The 3 and the $\sqrt3$ cancel, so here you use the line voltage and the resistance of one wire, with no extra "per phase" care.
+
+```example Resistance from the loss
 :::given
 110 kV line, load 150 MVA, line loss 15 MW.
 :::find
 Resistance per phase.
 :::step Rearrange $\text{Loss} = S^2R/V_L^2$
 $R = \text{Loss}\times V_L^2/S^2$
-:::step $V_L^2/S^2$ in easy units: $(110/150)^2$
+:::step Use kV and MVA directly (kV²/MVA² × MW comes out in Ω): $(110/150)^2$
 $(0.7333)^2 = 0.5378$
-:::step Units: kV²/MVA² × MW gives Ω
-$R = 15\times0.5378$
-:::step Multiply
+:::step $R = 15\times0.5378$
 $8.07\ \Omega$
 :::answer
-About 8.06 Ω. Sense check: current $= 150\text{M}/(1.732\times110\text{k}) = 787$ A; $3\times787^2\times8.07 = 15$ MW ✓.
+About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, and $3\times787^2\times8.07 \approx 15$ MW ✓.
 ```
 
 ```example Efficiency
 :::given
-Line delivers 30 MW; current 200 A; $R = 10\ \Omega$ per phase.
+A line delivers 30 MW; current 200 A; $R = 10\ \Omega$ per phase.
 :::find
 Efficiency.
-:::step Loss
-$3\times200^2\times10 = 3\times40000\times10 = 1.2$ MW
-:::step Input
+:::step Loss $= 3I^2R$
+$3\times200^2\times10 = 3\times40000\times10$
+:::step Multiply
+$1\,200\,000$ W $= 1.2$ MW
+:::step Power sent
 $30 + 1.2 = 31.2$ MW
 :::step Efficiency
 $30/31.2 = 0.9615$
 :::answer
-96.2 %.
+96.2 %. Hand trick: $1.2/31.2 \approx 0.04$, so about 4 % is lost and 96 % arrives.
 ```
 
 ## How the exam asks it
 
 ```remember
-- Short line: only series $R + jX$; $I_S = I_R$; regulation $= (V_S - V_R)/V_R$.
-- Approximate drop $= I(R\cos\phi \pm X\sin\phi)$; + lagging, − leading.
-- Zero regulation: leading pf with $\tan\phi = R/X$. Maximum regulation: lagging pf with $\tan\phi = X/R$ (pf angle = impedance angle).
-- Negative regulation only at leading pf.
-- Loss $= S^2R/V_L^2$; loss ∝ $1/V^2$ and ∝ $1/\cos^2\phi$.
+- Line constants: $R$, $L$ in series (carry the load current); $C$, $G$ in shunt (feel the voltage). $G$ is neglected.
+- Capacitance matters more on longer and higher-voltage lines, because the charging current grows with both.
+- Short line: only series $R + jX$; $I_S = I_R$; $V_S = V_R + IZ$; regulation $= (V_S - V_R)/V_R$.
+- Drop along $V_R$ $= I(R\cos\phi \pm X\sin\phi)$; + lagging, − leading.
+- Zero regulation: leading pf, $\tan\phi = R/X$ ($IZ$ at right angles to $V_R$).
+- Maximum regulation: lagging pf, $\tan\phi = X/R$ (load angle = line impedance angle; $IZ$ along $V_R$).
+- Negative regulation is possible only at leading pf.
+- Loss $= S^2R/V_L^2$: falls as $1/V^2$, rises as $1/\cos^2\phi$.
 ```
 
 ```watchout
-- Use **phase** voltage with per-phase impedance. Using line voltage with per-phase $Z$ gives $\sqrt3$ errors.
+- Use **phase** voltage with per-phase impedance. A line voltage with per-phase $Z$ gives a $\sqrt3$ error.
 - Zero regulation needs **leading** pf; maximum regulation needs **lagging** pf. Do not swap $R/X$ and $X/R$.
 - Regulation is divided by the **full-load** receiving voltage, not by $V_S$.
 ```
 
-**Typical GATE-style question:** *"A short line has $R = X$. The load power factor for zero voltage regulation is…"* $\tan\phi = R/X = 1$, so **0.707 leading**.
+**Typical GATE-style question:** *"A short line has $R = X$. The load power factor for zero voltage regulation is…"* $\tan\phi = R/X = 1$, so $\phi = 45^\circ$ and the pf is **0.707 leading**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models') AND cs.slug = 'main'), 'c-ps6-four-constants', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 280">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The four line constants, drawn for one small piece of one phase</text>
+<circle cx="30.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="30.0" cy="190.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="190.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">towards sending end</text>
+<text x="640.0" y="44.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">towards receiving end</text>
+<line x1="34.0" y1="80.0" x2="110.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="110.0" y="71.0" width="70.0" height="18.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="180.0" y1="80.0" x2="220.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M 220.0 80.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<line x1="300.0" y1="80.0" x2="636.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="34.0" y1="190.0" x2="636.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="145.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">R</text>
+<text x="260.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">L</text>
+<line x1="420.0" y1="80.0" x2="420.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="408.0" y1="130.0" x2="432.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/><line x1="408.0" y1="140.0" x2="432.0" y2="140.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="420.0" y1="140.0" x2="420.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="442.0" y="135.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">C</text>
+<line x1="530.0" y1="80.0" x2="530.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="521.0" y="110.0" width="18.0" height="50.0" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<line x1="530.0" y1="160.0" x2="530.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="548.0" y="135.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="600">G</text>
+<line x1="330.0" y1="68.0" x2="383.0" y2="68.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="390.0,68.0 383.0,71.2 383.0,64.8" fill="#1f9d55"/>
+<text x="360.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">load current</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R and L are in SERIES: the load current flows THROUGH them, along the wire.</text>
+<text x="345.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C and G are in SHUNT: they sit ACROSS, from the wire to neutral, and let a small current leak across.</text>
+<text x="345.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">R: heating loss  ·  L: most of the voltage drop  ·  C: charging current  ·  G: leakage, tiny, neglected</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models') AND cs.slug = 'main'), 'c-ps6-short-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Short line: only R and X in series, nothing in shunt</text>
+<circle cx="70.0" cy="125.0" r="20" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 60.0 125.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="70.0" x2="70.0" y2="105.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="145.0" x2="70.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="70.0" x2="150.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="150.0" y="61.0" width="70.0" height="18.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="185.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">R</text>
+<line x1="220.0" y1="70.0" x2="260.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M 260.0 70.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="300.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">X = 2πfL</text>
+<line x1="340.0" y1="70.0" x2="560.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="180.0" x2="560.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="560.0" y1="70.0" x2="560.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="545.0" y="100.0" width="30.0" height="50.0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.12"/>
+<line x1="560.0" y1="150.0" x2="560.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="590.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">load</text>
+<line x1="400.0" y1="58.0" x2="463.0" y2="58.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="470.0,58.0 463.0,61.1 463.0,54.9" fill="#1f9d55"/>
+<text x="435.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I</text>
+<text x="112.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="112.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="112.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="515.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<text x="515.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="515.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="345.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">There is no side path for current, so the same I flows from end to end: I_S = I_R.</text>
+<text x="345.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S = V_R + I·R + j·I·X   (one phase; the other two phases are the same, 120° apart)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models') AND cs.slug = 'main'), 'c-ps6-short-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
 <line x1="60.0" y1="190.0" x2="351.0" y2="190.0" stroke="currentColor" stroke-width="2.4"/><polygon points="360.0,190.0 351.0,194.1 351.0,185.9" fill="currentColor"/>
 <text x="210.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V_R (reference)</text>
@@ -3275,65 +3435,177 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="360.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The part of IZ along V_R is I(R cos φ + X sin φ):</text>
 <text x="360.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">that is almost the whole rise from V_R to V_S</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models') AND cs.slug = 'main'), 'c-ps6-pf-phasors', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 245">
+<text x="92.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lagging pf</text>
+<polyline points="127.6,172.9 128.3,169.1 128.9,165.3 129.4,161.5 129.7,157.7 129.9,153.8 130.0,150.0 129.9,146.2 129.7,142.3 129.4,138.5 128.9,134.7 128.3,130.9 127.6,127.1 126.7,123.4 125.7,119.7 124.6,116.0 123.4,112.4 122.0,108.8 120.5,105.3 118.9,101.8 117.1,98.4 115.3,95.0 113.3,91.7 111.2,88.5 109.0,85.3 106.7,82.3 104.3,79.3 101.7,76.4 99.1,73.6 96.4,70.9" fill="none" stroke="#8a8f98" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<line x1="20.0" y1="150.0" x2="122.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="130.0,150.0 122.0,153.6 122.0,146.4" fill="#2f6bff"/>
+<text x="105.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<line x1="20.0" y1="150.0" x2="49.5" y2="172.3" stroke="#1f9d55" stroke-width="1.8"/><polygon points="55.1,176.5 47.7,174.8 51.4,169.8" fill="#1f9d55"/>
+<text x="63.1" y="176.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="130.0" y1="150.0" x2="168.5" y2="130.9" stroke="#d9822b" stroke-width="2"/><polygon points="174.8,127.7 169.9,133.7 167.1,128.0" fill="#d9822b"/>
+<text x="164.4" y="138.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IZ</text>
+<line x1="20.0" y1="150.0" x2="166.9" y2="128.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="174.8,127.7 167.4,132.4 166.3,125.3" fill="#e5484d"/>
+<text x="123.4" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="92.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S much longer than V_R</text>
+<text x="92.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">regulation large, +</text>
+<text x="264.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Unity pf</text>
+<polyline points="299.6,172.9 300.3,169.1 300.9,165.3 301.4,161.5 301.7,157.7 301.9,153.8 302.0,150.0 301.9,146.2 301.7,142.3 301.4,138.5 300.9,134.7 300.3,130.9 299.6,127.1 298.7,123.4 297.7,119.7 296.6,116.0 295.4,112.4 294.0,108.8 292.5,105.3 290.9,101.8 289.1,98.4 287.3,95.0 285.3,91.7 283.2,88.5 281.0,85.3 278.7,82.3 276.3,79.3 273.7,76.4 271.1,73.6 268.4,70.9" fill="none" stroke="#8a8f98" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<line x1="192.0" y1="150.0" x2="294.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="302.0,150.0 294.0,153.6 294.0,146.4" fill="#2f6bff"/>
+<text x="277.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<line x1="192.0" y1="150.0" x2="229.0" y2="150.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="236.0,150.0 229.0,153.2 229.0,146.8" fill="#1f9d55"/>
+<text x="238.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="302.0" y1="150.0" x2="321.2" y2="111.5" stroke="#d9822b" stroke-width="2"/><polygon points="324.4,105.3 324.0,112.9 318.4,110.1" fill="#d9822b"/>
+<text x="325.2" y="127.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IZ</text>
+<line x1="192.0" y1="150.0" x2="316.8" y2="107.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="324.4,105.3 317.9,111.3 315.6,104.4" fill="#e5484d"/>
+<text x="279.3" y="105.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="264.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S a little longer</text>
+<text x="264.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">regulation small, +</text>
+<text x="436.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Leading: IZ at 90° to V_R</text>
+<polyline points="471.6,172.9 472.3,169.1 472.9,165.3 473.4,161.5 473.7,157.7 473.9,153.8 474.0,150.0 473.9,146.2 473.7,142.3 473.4,138.5 472.9,134.7 472.3,130.9 471.6,127.1 470.7,123.4 469.7,119.7 468.6,116.0 467.4,112.4 466.0,108.8 464.5,105.3 462.9,101.8 461.1,98.4 459.3,95.0 457.3,91.7 455.2,88.5 453.0,85.3 450.7,82.3 448.3,79.3 445.7,76.4 443.1,73.6 440.4,70.9" fill="none" stroke="#8a8f98" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<line x1="364.0" y1="150.0" x2="466.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="474.0,150.0 466.0,153.6 466.0,146.4" fill="#2f6bff"/>
+<text x="449.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<line x1="364.0" y1="150.0" x2="397.1" y2="133.5" stroke="#1f9d55" stroke-width="1.8"/><polygon points="403.4,130.3 398.5,136.3 395.7,130.6" fill="#1f9d55"/>
+<text x="411.4" y="142.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="474.0" y1="150.0" x2="474.0" y2="107.0" stroke="#d9822b" stroke-width="2"/><polygon points="474.0,100.0 477.1,107.0 470.9,107.0" fill="#d9822b"/>
+<text x="486.0" y="125.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IZ</text>
+<line x1="364.0" y1="150.0" x2="466.7" y2="103.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="474.0,100.0 468.2,106.6 465.2,100.0" fill="#e5484d"/>
+<text x="435.2" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="436.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S about as long as V_R</text>
+<text x="436.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">regulation ≈ 0</text>
+<text x="608.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">More leading</text>
+<polyline points="643.6,172.9 644.3,169.1 644.9,165.3 645.4,161.5 645.7,157.7 645.9,153.8 646.0,150.0 645.9,146.2 645.7,142.3 645.4,138.5 644.9,134.7 644.3,130.9 643.6,127.1 642.7,123.4 641.7,119.7 640.6,116.0 639.4,112.4 638.0,108.8 636.5,105.3 634.9,101.8 633.1,98.4 631.3,95.0 629.3,91.7 627.2,88.5 625.0,85.3 622.7,82.3 620.3,79.3 617.7,76.4 615.1,73.6 612.4,70.9" fill="none" stroke="#8a8f98" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<line x1="536.0" y1="150.0" x2="638.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="646.0,150.0 638.0,153.6 638.0,146.4" fill="#2f6bff"/>
+<text x="621.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<line x1="536.0" y1="150.0" x2="554.5" y2="118.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="558.0,111.9 557.2,119.5 551.8,116.4" fill="#1f9d55"/>
+<text x="552.0" y="109.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="646.0" y1="150.0" x2="622.3" y2="114.1" stroke="#d9822b" stroke-width="2"/><polygon points="618.5,108.3 624.9,112.4 619.7,115.9" fill="#d9822b"/>
+<text x="644.2" y="129.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IZ</text>
+<line x1="536.0" y1="150.0" x2="611.3" y2="111.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="618.5,108.3 612.9,115.1 609.7,108.7" fill="#e5484d"/>
+<text x="587.4" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="608.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S shorter than V_R</text>
+<text x="608.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">regulation negative</text>
+<text x="345.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Dashed arc: a circle as long as V_R. If the tip of V_S is outside it, V_S &gt; V_R; inside it, V_S &lt; V_R.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line'), 1, 'Medium lines and ABCD constants', '## Why a medium line needs a new model
 
-In a line longer than about 80 km, the **capacitance** between the conductors can no longer be ignored. It draws a **charging current** $I_C$ that flows even when no load is connected. So now the sending-end current is **not** equal to the receiving-end current:
+In topic 1 we saw that a 30 km, 33 kV line has a charging current of only about 2 A, so we could drop the capacitance. On a line of 100 to 250 km at 66 or 132 kV, the charging current is a few tens of amperes. That is no longer small next to a load current of a few hundred amperes, so we must keep it.
+
+Once the capacitance is in, one thing changes at once: **the current is not the same at both ends any more.** The charging current leaves the wire on the way, so
 
 $$I_S = I_R + I_C$$
 
-The capacitance is really spread along the whole line. In a medium line we make life simple: we **lump** it at one or two points. That gives two standard models.
+where $I_C$ is the total charging current of the line.
+
+## Where does the charging current really flow?
+
+The capacitance is not at one spot. Every kilometre of the line is a small capacitor of its own, and each one takes a small charging current. So the current in the wire is largest at the sending end and falls little by little towards the receiving end.
+
+![Charging current is drawn little by little along the whole line](fig:c-ps6-charging-spread)
+
+Think of a long garden hose with tiny holes all along it. More water goes in at the tap than comes out at the nozzle, and the flow inside the hose falls bit by bit along its length.
+
+Working with hundreds of tiny leaks is hard. For a medium line we use a simpler idea: **replace the many small leaks by one or two big ones** placed sensibly. Two sensible choices give the two standard models.
+
+- **Nominal π:** put **half** the total capacitance at **each end**. Like carrying a long, evenly loaded plank on two shoulders, one at each end, each taking half the weight.
+- **Nominal T:** put **all** the capacitance in the **middle**. Like carrying the same plank on one shoulder at its middle, its balance point.
+
+Both choices are "balanced": the capacitance is placed symmetrically about the middle of the line, just as the real, spread-out capacitance is. That is why both work well for medium lengths.
 
 ```definition
-- $Y$ = total shunt admittance of the line per phase $= j\omega C\times$ length (siemens). For a lossless shunt, $Y = j/X_C$.
-- $Z$ = total series impedance per phase $= R + jX_L$.
+For the whole line, per phase:
+- $Z$ = total series impedance $= R + jX_L$ (Ω).
+- $Y$ = total shunt admittance $= j\omega C$, where $C$ is the **whole** line''s capacitance (S). (Admittance is 1/impedance: for a capacitor, $Y = j\omega C = j/X_C$.)
 ```
 
-## Nominal-π model
+![Nominal π and nominal T models of a medium line](fig:c-ps6-pi-t)
 
-Put **half** the capacitance at each end ($Y/2$ at S and $Y/2$ at R), and the full $Z$ in the middle. It looks like the Greek letter π.
+## The nominal-π model, worked out step by step
 
-Let us find $V_S$ and $I_S$ step by step.
-1. Current in the receiving-end capacitor: $\dfrac{Y}{2}V_R$.
-2. Current through $Z$: $I_R + \dfrac{Y}{2}V_R$.
-3. Sending voltage: $V_S = V_R + Z\left(I_R + \dfrac{Y}{2}V_R\right) = \left(1 + \dfrac{YZ}{2}\right)V_R + Z\,I_R$.
-4. Sending current = current through $Z$ + current in the sending-end capacitor $\dfrac{Y}{2}V_S$.
+We know the receiving end ($V_R$, $I_R$) and want the sending end ($V_S$, $I_S$). Walk from the receiving end back to the sending end, one branch at a time.
+
+1. **Receiving-end capacitor.** It has $V_R$ across it, so it takes $\dfrac{Y}{2}V_R$.
+2. **Current in $Z$.** Kirchhoff''s current law at the receiving node: the current coming through $Z$ feeds the load and this capacitor. So $I_{Z} = I_R + \dfrac{Y}{2}V_R$.
+3. **Sending voltage.** Add the drop in $Z$ to $V_R$:
+$$V_S = V_R + Z\left(I_R + \frac{Y}{2}V_R\right) = \left(1 + \frac{YZ}{2}\right)V_R + Z\,I_R$$
+4. **Sending-end capacitor.** It has $V_S$ across it, so it takes $\dfrac{Y}{2}V_S$.
+5. **Sending current.** $I_S = I_Z + \dfrac{Y}{2}V_S$. Put in steps 2 and 3:
+$$I_S = I_R + \frac{Y}{2}V_R + \frac{Y}{2}\left[\left(1 + \frac{YZ}{2}\right)V_R + Z I_R\right]$$
+Collect the $V_R$ terms: $\dfrac{Y}{2} + \dfrac{Y}{2} + \dfrac{Y^2Z}{4} = Y\left(1 + \dfrac{YZ}{4}\right)$. Collect the $I_R$ terms: $1 + \dfrac{YZ}{2}$.
 
 ```formula
+**Nominal π:**
 $$V_S = \left(1 + \frac{YZ}{2}\right)V_R + Z\,I_R$$
 $$I_S = Y\left(1 + \frac{YZ}{4}\right)V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
 ```
 
-## Nominal-T model
+The phasor diagram shows the same steps as arrows. The receiving-end charging current $I_{C1}$ is 90° ahead of $V_R$. Adding it to $I_R$ pulls the line current forward, so the current in $Z$ is **less lagging** than the load current. After that, the drops are added just as in the short line.
 
-Put **all** the capacitance $Y$ at the middle, with $Z/2$ on each side. It looks like the letter T.
+![Phasor diagram of the nominal π for a lagging load](fig:c-ps6-pi-phasor)
+
+## The nominal-T model, worked out step by step
+
+Now all the capacitance $Y$ sits at the middle node M, with $Z/2$ on each side. Again walk from the receiving end.
+
+1. **Middle voltage.** The load current $I_R$ flows through the right-hand $Z/2$: $\;V_M = V_R + \dfrac{Z}{2}I_R$.
+2. **Middle capacitor.** It takes $Y V_M$.
+3. **Sending current.** It feeds the load and the capacitor: $\;I_S = I_R + YV_M = YV_R + \left(1 + \dfrac{YZ}{2}\right)I_R$.
+4. **Sending voltage.** Add the drop in the left-hand $Z/2$, which carries $I_S$:
+$$V_S = V_M + \frac{Z}{2}I_S = V_R + \frac{Z}{2}I_R + \frac{Z}{2}\left[YV_R + \left(1 + \frac{YZ}{2}\right)I_R\right]$$
+Collect the $V_R$ terms: $1 + \dfrac{YZ}{2}$. Collect the $I_R$ terms: $\dfrac{Z}{2} + \dfrac{Z}{2} + \dfrac{YZ^2}{4} = Z\left(1 + \dfrac{YZ}{4}\right)$.
 
 ```formula
+**Nominal T:**
 $$V_S = \left(1 + \frac{YZ}{2}\right)V_R + Z\left(1 + \frac{YZ}{4}\right)I_R$$
 $$I_S = Y\,V_R + \left(1 + \frac{YZ}{2}\right)I_R$$
 ```
 
-Compare: the two models share the same $A$ and $D$; they differ in where the extra factor $\left(1 + YZ/4\right)$ appears.
+Compare the two. The $(1 + YZ/2)$ terms are the same in both. The extra factor $(1 + YZ/4)$ goes with the current term $Z$ in the T, and with the admittance term $Y$ in the π. This is easy to see from the circuits: in the π, the full $Z$ is in one piece, so the "$Z$" term comes out clean; in the T, the full $Y$ is in one piece, so the "$Y$" term comes out clean.
 
-![Nominal π and nominal T models of a medium line](fig:c-ps6-pi-t)
+## One pattern for every line: the ABCD constants
 
-## ABCD (transmission) constants
+Look at all the results so far (short line, π, T). Each time:
 
-Every line model above has the same shape: $V_S$ and $I_S$ are each a straight combination of $V_R$ and $I_R$. So we can write **any** line, short or long, as a two-port network:
+- $V_S$ = (some number) × $V_R$ + (some number) × $I_R$
+- $I_S$ = (some number) × $V_R$ + (some number) × $I_R$
+
+This is no accident. A line is made only of $R$, $L$ and $C$, and these are **linear** parts: double the voltage and every current doubles. In a linear circuit, the outputs are always plain sums of the inputs, each multiplied by a fixed number. So we can describe **any** line, short, medium or long, by just four numbers, without caring what is inside the box.
+
+![Any line seen from outside: a box with two terminals at each end](fig:c-ps6-two-port)
 
 ```formula
 $$V_S = A\,V_R + B\,I_R$$
 $$I_S = C\,V_R + D\,I_R$$
 ```
 
-What each constant means, found by opening or shorting the receiving end:
+### What each constant means: two simple tests
+
+To find what each constant is, do two imaginary tests at the receiving end. Each test makes one term vanish.
+
+![The open test gives A and C; the short test gives B and D](fig:c-ps6-abcd-tests)
+
+**Test 1: receiving end open** (no load, $I_R = 0$). The equations become $V_S = AV_R$ and $I_S = CV_R$. So:
+- $A = V_S/V_R$ at no load. A ratio of two voltages, so **no unit**.
+- $C = I_S/V_R$ at no load: the current the line draws per volt even with no load connected. A current over a voltage, so **siemens**. In plain words, $C$ tells you the line''s charging current.
+
+**Test 2: receiving end shorted** ($V_R = 0$). Now $V_S = BI_R$ and $I_S = DI_R$. So:
+- $B = V_S/I_R$ with the end shorted: the impedance the source pushes current through. **Ohm**.
+- $D = I_S/I_R$ with the end shorted: a ratio of two currents, so **no unit**.
 
 ```definition
-- $A = \dfrac{V_S}{V_R}$ with the receiving end **open** ($I_R = 0$). No unit. So the **no-load** receiving voltage is $V_{R0} = V_S/A$.
-- $B = \dfrac{V_S}{I_R}$ with the receiving end **shorted** ($V_R = 0$). Unit: ohm.
-- $C = \dfrac{I_S}{V_R}$ with the receiving end open. Unit: siemens.
-- $D = \dfrac{I_S}{I_R}$ with the receiving end shorted. No unit.
+**ABCD (transmission) constants** of a line:
+- $A = \dfrac{V_S}{V_R}\Big|_{I_R = 0}$ (no unit). So the **no-load** receiving voltage is $V_{R0} = V_S/A$.
+- $B = \dfrac{V_S}{I_R}\Big|_{V_R = 0}$ (ohm).
+- $C = \dfrac{I_S}{V_R}\Big|_{I_R = 0}$ (siemens).
+- $D = \dfrac{I_S}{I_R}\Big|_{V_R = 0}$ (no unit).
 ```
+
+### Finding the short line''s ABCD by the two tests
+
+Do not memorise the short line''s constants; get them from the tests in a few seconds.
+- **Open the end.** No current flows, so no drop: $V_S = V_R$, giving $A = 1$. And no current at all: $I_S = 0$, giving $C = 0$.
+- **Short the end.** The source drives current through $Z$ alone: $V_S = ZI_R$, giving $B = Z$. The same current flows everywhere: $I_S = I_R$, giving $D = 1$.
 
 ```formula
 | Model | $A$ | $B$ | $C$ | $D$ |
@@ -3341,16 +3613,20 @@ What each constant means, found by opening or shorting the receiving end:
 | Short line | 1 | $Z$ | 0 | 1 |
 | Nominal π | $1 + \dfrac{YZ}{2}$ | $Z$ | $Y\left(1 + \dfrac{YZ}{4}\right)$ | $1 + \dfrac{YZ}{2}$ |
 | Nominal T | $1 + \dfrac{YZ}{2}$ | $Z\left(1 + \dfrac{YZ}{4}\right)$ | $Y$ | $1 + \dfrac{YZ}{2}$ |
-| Long line | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ | $\cosh\gamma l$ |
+| Long line (topic 3) | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ | $\cosh\gamma l$ |
 ```
 
-```remember
-- For every passive line: $AD - BC = 1$ (the network is **reciprocal**).
-- For a line that looks the same from both ends (symmetrical): $A = D$.
-- Check with the short line: $1\times1 - Z\times0 = 1$ ✓.
-```
+### Two checks every line passes: $AD - BC = 1$ and $A = D$
 
-```example Check AD − BC for nominal π
+**$AD - BC = 1$ (reciprocity).** A line is made of $R$, $L$ and $C$ only. None of these is "one-way" (unlike a diode or a transistor). Such a network obeys the **reciprocity theorem**: if a source at one end gives a certain current at the other end, the same source moved to the other end gives the same current back at the first end. In ABCD language this always comes out as $AD - BC = 1$. It is a quick way to check your working.
+
+**$A = D$ (symmetry).** The π and T circuits look the same from both ends. To see what that means, turn the equations around and solve for the receiving end (using $AD - BC = 1$):
+
+$$V_R = D\,V_S - B\,I_S, \qquad I_R = -C\,V_S + A\,I_S$$
+
+So if power is fed from the other end, $A$ and $D$ swap places. For a line that looks the same from both ends, swapping must change nothing, so $A = D$.
+
+```example Check AD − BC for the nominal π
 :::given
 Nominal π: $A = D = 1 + \dfrac{YZ}{2}$, $B = Z$, $C = Y\left(1 + \dfrac{YZ}{4}\right)$.
 :::find
@@ -3362,24 +3638,53 @@ $YZ + \dfrac{Y^2Z^2}{4}$
 :::step Subtract
 $1$
 :::answer
-$AD - BC = 1$ ✓.
+$AD - BC = 1$ ✓. For the short line: $1\times1 - Z\times0 = 1$ ✓.
 ```
 
-### Lines in cascade
+### Networks in a row (cascade)
 
-Two lines (or a line and a transformer) one after the other: multiply their ABCD matrices **in order**:
+Often a line is joined to a transformer, or two lines are joined end to end. Each has its own ABCD. How do we get the ABCD of the whole chain?
+
+![Two networks in a row: the output of one is the input of the next](fig:c-ps6-cascade)
+
+Follow the power backwards from the load. Network 2 turns $(V_R, I_R)$ into the middle values $(V_M, I_M)$:
+$$V_M = A_2V_R + B_2I_R, \qquad I_M = C_2V_R + D_2I_R$$
+Network 1 then turns $(V_M, I_M)$ into $(V_S, I_S)$: $\;V_S = A_1V_M + B_1I_M$. Put the first pair in:
+$$V_S = (A_1A_2 + B_1C_2)\,V_R + (A_1B_2 + B_1D_2)\,I_R$$
+
+That is exactly how two matrices multiply (row of the first × column of the second). So:
 
 ```formula
-$$\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D_1\end{bmatrix}\begin{bmatrix}A_2 & B_2\\ C_2 & D_2\end{bmatrix}$$
+$$\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D_1\end{bmatrix}\begin{bmatrix}A_2 & B_2\\ C_2 & D_2\end{bmatrix}\qquad(\text{sending side first})$$
 ```
 
-## Using A: no-load voltage and regulation
+```example Two short lines in a row
+:::given
+Two short lines with impedances $Z_1$ and $Z_2$, joined end to end.
+:::find
+The ABCD of the pair.
+:::step $A = A_1A_2 + B_1C_2 = 1\times1 + Z_1\times0$
+$1$
+:::step $B = A_1B_2 + B_1D_2 = 1\times Z_2 + Z_1\times1$
+$Z_1 + Z_2$
+:::step $C = C_1A_2 + D_1C_2 = 0 + 0$
+$0$
+:::step $D = C_1B_2 + D_1D_2 = 0 + 1$
+$1$
+:::answer
+A short line of impedance $Z_1 + Z_2$, exactly as common sense says for two impedances in series ✓.
+```
 
-At no load ($I_R = 0$): $V_S = A\,V_{R0}$, so $V_{R0} = V_S/|A|$. The general regulation formula is then
+## Using A: the no-load voltage and regulation
+
+At no load $I_R = 0$, so $V_S = A\,V_{R0}$ and the no-load receiving voltage is $V_{R0} = V_S/|A|$. This is the general way to find regulation for **any** line model:
 
 ```formula
 $$\text{Regulation} = \frac{V_S/|A| - V_{R,\text{FL}}}{V_{R,\text{FL}}}\times100\%$$
+For a short line $A = 1$, and this becomes $(V_S - V_R)/V_R$ from topic 1.
 ```
+
+Notice something new: in a medium line $A = 1 + YZ/2$. With $Y$ positive-imaginary (capacitor) and $Z$ mostly positive-imaginary (inductor), the product $YZ$ is close to a **negative** real number, so $|A|$ is a little **less than 1**. Then $V_{R0} = V_S/|A|$ is **more** than $V_S$: at no load, the receiving voltage rises above the sending voltage. Keep this in mind; it is the Ferranti effect of topic 4.
 
 ```example Receiving voltage at no load (nominal π)
 :::given
@@ -3389,21 +3694,42 @@ $V_R$ at no load.
 :::step Each shunt admittance $Y/2 = 1/(-j3300)$
 $j\,3.03\times10^{-4}$ S
 :::step $YZ/2 = (Y/2)\times Z = j3.03\times10^{-4}\times j100$
-$-0.0303$
+$-0.0303$ (since $j\times j = -1$)
 :::step $A = 1 + YZ/2$
 $1 - 0.0303 = 0.9697$
 :::step $V_{R0} = V_S/A = 400/0.9697$
 $412.5$ kV
 :::answer
-About 412 kV: **higher** than the sending voltage. This rise at light load is the Ferranti effect (topic 4).
-Simpler view: at no load the circuit is just $Z$ in series with $-j3300$; the divider gives $400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓.
+About 412 kV: **higher** than the sending voltage.
+A second way, by plain circuit sense: at no load the circuit is just $j100$ in series with $-j3300$ (the receiving capacitor). By the potential divider, $V_R = 400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓. The capacitor''s voltage is bigger than the source''s because the inductor and the capacitor partly cancel, leaving a smaller total impedance.
 ```
 
-```example Charging current
+```example Regulation from A
 :::given
-132 kV, 3-phase, 100 km line; capacitance $0.01\ \mu$F/km per phase; 50 Hz.
+A medium line has $|A| = 0.96$. At full load $V_S = 138$ kV and $V_R = 132$ kV (line values).
 :::find
-Charging current per phase (whole capacitance taken at the sending end, a rough value).
+Voltage regulation.
+:::step No-load receiving voltage $= V_S/|A| = 138/0.96$
+$13800/96 = 143.75$ kV
+:::step Rise when the load is removed
+$143.75 - 132 = 11.75$ kV
+:::step Divide by the full-load voltage
+$11.75/132 = 0.089$
+:::answer
+About 8.9 %. Notice: using $(V_S - V_R)/V_R = 6/132 = 4.5\ \%$ would be wrong here, because at no load the receiving voltage is not $V_S$ but $V_S/A$.
+```
+
+## Efficiency of a medium line
+
+Efficiency is still power received ÷ power sent, $\eta = P_R/P_S$. Now $P_S$ is worked out from the sending-end values, $P_S = 3V_SI_S\cos\phi_S$ (per-phase $V_S$, $I_S$). A capacitor itself uses no real power, but the **charging current flows through the line resistance** and heats it. So the loss is a little different from $3I_R^2R$, and the safe way is always $P_S - P_R$.
+
+## How big is the charging current?
+
+```example Charging current and charging VAR
+:::given
+132 kV, 3-phase, 100 km line; capacitance 0.01 µF/km per phase; 50 Hz.
+:::find
+Charging current per phase, and the reactive power the line makes (whole capacitance taken at full voltage, a rough value).
 :::step Total $C$
 $0.01\times100 = 1\ \mu\text{F}$
 :::step $X_C = 1/(2\pi fC) = 1/(314\times10^{-6})$
@@ -3412,27 +3738,86 @@ $3183\ \Omega$
 $76.2$ kV
 :::step $I_C = 76200/3183$
 $23.9$ A
+:::step Charging VAR $= 3\times V_{ph}\times I_C = 3\times76.2\text{ kV}\times23.9$ A
+$5.5$ MVAr
 :::answer
-About 24 A. It flows even at no load, and it grows with **voltage** and **length**.
+About 24 A per phase, and the line makes about 5.5 MVAr all by itself, even at no load. It grows with **voltage** (both $V$ and $I_C$ rise) and with **length**. Topic 4 builds on this VAR.
 ```
 
 ## How the exam asks it
 
 ```remember
-- Medium line: capacitance lumped; nominal π (half $Y$ at each end) or nominal T (all $Y$ in the middle).
-- $V_S = AV_R + BI_R$, $I_S = CV_R + DI_R$; $AD - BC = 1$; symmetrical line: $A = D$.
+- Medium line: capacitance lumped. Nominal π = half $Y$ at each end; nominal T = all $Y$ in the middle.
+- With capacitance, $I_S \ne I_R$: $I_S = I_R + I_C$.
+- $V_S = AV_R + BI_R$, $I_S = CV_R + DI_R$. $A$, $D$ no unit; $B$ ohm; $C$ siemens.
+- Open test ($I_R = 0$) gives $A$, $C$; short test ($V_R = 0$) gives $B$, $D$.
 - Short line: $A = D = 1$, $B = Z$, $C = 0$.
-- $A$ and $D$ have no unit, $B$ is in ohm, $C$ in siemens.
-- No-load receiving voltage $= V_S/|A|$; with shunt capacitance $|A| < 1$, so it is above $V_S$.
+- Nominal π: $B = Z$ exactly. Nominal T: $C = Y$ exactly. Both: $A = D = 1 + YZ/2$.
+- Every line: $AD - BC = 1$ (reciprocal). Symmetrical line: $A = D$.
+- Cascade: multiply the matrices, sending side first.
+- No-load receiving voltage $= V_S/|A|$; with capacitance $|A| < 1$, so it is above $V_S$.
 ```
 
 ```watchout
-- In nominal π, $B = Z$ exactly; in nominal T, $C = Y$ exactly. Do not swap them.
-- Cascade: multiply matrices in the order the power flows (S side first).
+- In nominal π, $B = Z$; in nominal T, $C = Y$. Do not swap them.
+- For a medium or long line, regulation uses $V_S/|A|$, not $V_S$, as the no-load voltage.
+- $Y$ in these formulas is the **whole** line''s admittance; each π branch has only $Y/2$.
 ```
 
-**Typical GATE-style question:** *"For a short transmission line, the ABCD constants are…"* $A = D = 1$, $B = Z$, $C = 0$.
+**Typical GATE-style question:** *"For a short transmission line, the ABCD constants are…"* Open the end: $A = 1$, $C = 0$. Short the end: $B = Z$, $D = 1$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-charging-spread', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 252">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Charging current is drawn little by little along the WHOLE line</text>
+<circle cx="40.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="40.0" cy="170.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="640.0" cy="170.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<line x1="44.0" y1="80.0" x2="636.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="44.0" y1="170.0" x2="636.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="80.0" x2="110.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="98.0" y1="120.0" x2="122.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="98.0" y1="130.0" x2="122.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="110.0" y1="130.0" x2="110.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="126.0" y1="98.0" x2="126.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="126.0,118.0 123.3,112.0 128.7,112.0" fill="#2f6bff"/>
+<text x="132.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="200.0" y1="80.0" x2="200.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="188.0" y1="120.0" x2="212.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="188.0" y1="130.0" x2="212.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="200.0" y1="130.0" x2="200.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="216.0" y1="98.0" x2="216.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="216.0,118.0 213.3,112.0 218.7,112.0" fill="#2f6bff"/>
+<text x="222.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="290.0" y1="80.0" x2="290.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="278.0" y1="120.0" x2="302.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="278.0" y1="130.0" x2="302.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="306.0" y1="98.0" x2="306.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="306.0,118.0 303.3,112.0 308.7,112.0" fill="#2f6bff"/>
+<text x="312.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="380.0" y1="80.0" x2="380.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="368.0" y1="120.0" x2="392.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="368.0" y1="130.0" x2="392.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="380.0" y1="130.0" x2="380.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="396.0" y1="98.0" x2="396.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="396.0,118.0 393.3,112.0 398.7,112.0" fill="#2f6bff"/>
+<text x="402.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="470.0" y1="80.0" x2="470.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="458.0" y1="120.0" x2="482.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="458.0" y1="130.0" x2="482.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="470.0" y1="130.0" x2="470.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="486.0" y1="98.0" x2="486.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="486.0,118.0 483.3,112.0 488.7,112.0" fill="#2f6bff"/>
+<text x="492.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<line x1="560.0" y1="80.0" x2="560.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="548.0" y1="120.0" x2="572.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="548.0" y1="130.0" x2="572.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="560.0" y1="130.0" x2="560.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="576.0" y1="98.0" x2="576.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="576.0,118.0 573.3,112.0 578.7,112.0" fill="#2f6bff"/>
+<text x="582.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i</text>
+<text x="75.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 6i</text>
+<text x="155.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 5i</text>
+<text x="245.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 4i</text>
+<text x="335.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 3i</text>
+<text x="425.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + 2i</text>
+<text x="515.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R + i</text>
+<text x="600.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<text x="40.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<text x="640.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">R</text>
+<text x="345.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Like a long garden hose with tiny holes all along it: more water goes in at the tap than comes out at the nozzle.</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Medium-line models replace the many small leaks by one or two big ones:</text>
+<text x="345.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">π model: half of all the C at each end.    T model: all of the C in the middle.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-pi-t', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 200">
 <text x="170.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Nominal π: C split, half at each end</text>
 <line x1="20.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -3462,40 +3847,226 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="538.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Y</text>
 <text x="335.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y = jωCl, the whole line''s shunt admittance; Z = the whole line''s series impedance</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line'), 1, 'Long lines: surge impedance and propagation', '## Why a long line is different
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-pi-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 302">
+<text x="350.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Phasor diagram of the nominal π (lagging load)</text>
+<line x1="50.0" y1="170.0" x2="371.0" y2="170.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="380.0,170.0 371.0,174.1 371.0,165.9" fill="#2f6bff"/>
+<text x="250.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R (reference)</text>
+<line x1="50.0" y1="170.0" x2="145.8" y2="229.9" stroke="#1f9d55" stroke-width="1.8"/><polygon points="151.8,233.6 144.2,232.6 147.5,227.2" fill="#1f9d55"/>
+<text x="141.8" y="243.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<line x1="151.8" y1="233.6" x2="151.8" y2="194.6" stroke="#0f9d9a" stroke-width="1.8"/><polygon points="151.8,187.6 154.9,194.6 148.6,194.6" fill="#0f9d9a"/>
+<text x="159.8" y="214.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C1 = (Y/2)·V_R, 90° ahead of V_R</text>
+<line x1="50.0" y1="170.0" x2="143.9" y2="186.2" stroke="#d9822b" stroke-width="2.0"/><polygon points="151.8,187.6 143.3,189.8 144.5,182.7" fill="#d9822b"/>
+<text x="118.9" y="194.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">I</text>
+<line x1="380.0" y1="170.0" x2="422.4" y2="177.3" stroke="#d9822b" stroke-width="1.8"/><polygon points="429.3,178.5 421.8,180.4 422.9,174.2" fill="#d9822b"/>
+<text x="435.3" y="190.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IR</text>
+<line x1="429.3" y1="178.5" x2="448.5" y2="67.2" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="449.7,60.3 451.6,67.7 445.4,66.6" fill="#8e4ec6"/>
+<text x="439.3" y="119.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">jIX</text>
+<line x1="50.0" y1="170.0" x2="441.0" y2="62.7" stroke="#e5484d" stroke-width="2.4"/><polygon points="449.7,60.3 442.1,66.6 440.0,58.7" fill="#e5484d"/>
+<text x="229.9" y="99.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="350.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_R + I_C1 = I, the current in Z. The charging current pulls I forward, so I lags less than I_R.</text>
+<text x="350.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Then the drops IR and jIX are added to V_R exactly as in the short line.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-two-port', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 258">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Any line seen from outside: a box with two terminals at each end</text>
+<rect x="250.0" y="50.0" width="190.0" height="110.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="345.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">the line</text>
+<text x="345.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">(short, π, T or long)</text>
+<line x1="110.0" y1="70.0" x2="250.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="440.0" y1="70.0" x2="580.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="140.0" x2="250.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="440.0" y1="140.0" x2="580.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="110.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="110.0" cy="140.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="580.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="580.0" cy="140.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<line x1="150.0" y1="58.0" x2="203.0" y2="58.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="210.0,58.0 203.0,61.1 203.0,54.9" fill="#1f9d55"/>
+<text x="180.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_S</text>
+<line x1="480.0" y1="58.0" x2="533.0" y2="58.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="540.0,58.0 533.0,61.1 533.0,54.9" fill="#1f9d55"/>
+<text x="510.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<text x="90.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="600.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<text x="345.0" y="192.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">V_S = A·V_R + B·I_R</text>
+<text x="345.0" y="216.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">I_S = C·V_R + D·I_R</text>
+<text x="345.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Know the receiving end (V_R, I_R) → the four constants give the sending end (V_S, I_S).</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-abcd-tests', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="175.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Test 1: receiving end OPEN (I_R = 0)</text>
+<rect x="120.0" y="50.0" width="110.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="175.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<line x1="50.0" y1="65.0" x2="120.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="50.0" y1="115.0" x2="120.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="50.0" cy="90.0" r="16" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 40.0 90.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="50.0" y1="65.0" x2="50.0" y2="74.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="50.0" y1="106.0" x2="50.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="230.0" y1="65.0" x2="280.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="230.0" y1="115.0" x2="280.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="280.0" cy="65.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="280.0" cy="115.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="296.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V_R</text>
+<text x="175.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">A = V_S / V_R   (no unit)</text>
+<text x="175.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">C = I_S / V_R   (siemens)</text>
+<text x="175.0" y="212.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C is the charging current</text>
+<text x="175.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">per volt at no load.</text>
+<text x="520.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Test 2: receiving end SHORTED (V_R = 0)</text>
+<rect x="465.0" y="50.0" width="110.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="520.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<line x1="395.0" y1="65.0" x2="465.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="395.0" y1="115.0" x2="465.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="395.0" cy="90.0" r="16" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 385.0 90.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="395.0" y1="65.0" x2="395.0" y2="74.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="395.0" y1="106.0" x2="395.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="575.0" y1="65.0" x2="625.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="575.0" y1="115.0" x2="625.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="625.0" y1="65.0" x2="625.0" y2="115.0" stroke="#e5484d" stroke-width="3"/>
+<text x="635.0" y="90.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">short</text>
+<line x1="583.0" y1="55.0" x2="611.0" y2="55.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="617.0,55.0 611.0,57.7 611.0,52.3" fill="#1f9d55"/>
+<text x="600.0" y="42.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<text x="520.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">B = V_S / I_R   (ohm)</text>
+<text x="520.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">D = I_S / I_R   (no unit)</text>
+<text x="520.0" y="212.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B is the impedance the source</text>
+<text x="520.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pushes current through.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-medium-line') AND cs.slug = 'main'), 'c-ps6-cascade', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 200">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two networks in a row (cascade)</text>
+<rect x="150.0" y="50.0" width="160.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="230.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">network 1</text>
+<text x="230.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A1  B1  C1  D1</text>
+<rect x="380.0" y="50.0" width="160.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="460.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">network 2</text>
+<text x="460.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A2  B2  C2  D2</text>
+<line x1="90.0" y1="65.0" x2="150.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="65.0" x2="380.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="65.0" x2="600.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="115.0" x2="150.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="115.0" x2="380.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="115.0" x2="600.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="78.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V_S, I_S</text>
+<text x="345.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">V_M, I_M</text>
+<text x="612.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V_R, I_R</text>
+<text x="345.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network 2 turns (V_R, I_R) into (V_M, I_M); network 1 then turns (V_M, I_M) into (V_S, I_S).</text>
+<text x="345.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">So the whole thing = [matrix 1] × [matrix 2], in the order the power flows (S side first).</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line'), 1, 'Long lines: surge impedance and propagation', '## Why a long line needs a new way of thinking
 
-In a long line (above about 250 km) the series impedance and the shunt capacitance are **both spread evenly** along the whole length. Every small piece of line has a little series drop and a little charging current. Lumping them at one or two points (like the π or T model) is no longer accurate enough.
+In topic 2 we squeezed all the line''s capacitance into one or two lumps. That trick works when the line is "short" compared with the distance an electrical wave travels in one cycle. At 50 Hz that distance (the **wavelength**) is about 6000 km, as we will prove below. A 100 km line is only 1/60 of a wavelength, so lumping hardly matters. But on a 300 to 500 km line the voltage and current change noticeably from one end to the other, in size and in angle. Lumping then gives wrong answers.
 
-So we study a tiny piece of line of length $dx$ and see how voltage and current change along it.
-
-```definition
-Per unit length (per km, per phase):
-- $z = r + j\omega l$ = series impedance (Ω/km), $r$ = resistance, $l$ = inductance.
-- $y = g + j\omega c$ = shunt admittance (S/km), $g$ = leakage conductance, $c$ = capacitance.
-```
-
-Over the small piece $dx$:
-- the voltage changes by the series drop: $dV = I\,z\,dx$
-- the current changes by the shunt current: $dI = V\,y\,dx$
-
-Combining these two gives a wave equation. Its solution brings in two new constants of the line.
+So for a line longer than about 250 km we stop lumping. We treat $R$, $L$, $C$ and $G$ as **spread evenly along the whole length**, exactly as they really are.
 
 ![A long line has its series and shunt parameters spread all along it](fig:c-ps6-distributed)
 
-## Characteristic (surge) impedance $Z_c$
+```definition
+Per unit length (per km, per phase):
+- $z = r + j\omega l$: series impedance (Ω/km). $r$ = resistance, $l$ = inductance per km.
+- $y = g + j\omega c$: shunt admittance (S/km). $g$ = leakage conductance, $c$ = capacitance per km.
+Whole line of length $\ell$: $Z = z\ell$, $Y = y\ell$.
+```
+
+## Look at one tiny slice of the line
+
+The idea is the same one used in calculus everywhere: if a thing changes smoothly, look at a piece so small that inside it nothing changes, write the law for that piece, and then add up all the pieces.
+
+Measure the distance $x$ **from the receiving end** back towards the sending end. Take a thin slice of length $dx$ at distance $x$. Let the voltage and current there be $V$ and $I$.
+
+![One tiny slice of the line, of length dx](fig:c-ps6-slice)
+
+The slice has a small series impedance $z\,dx$ and a small shunt admittance $y\,dx$. Two facts follow at once.
+
+1. **Voltage.** The current $I$ flows through $z\,dx$ and drops a voltage $I\,z\,dx$. So, moving one slice towards the sending end, the voltage goes up by that much:
+$$dV = I\,z\,dx \quad\Rightarrow\quad \frac{dV}{dx} = z\,I$$
+2. **Current.** The slice''s shunt admittance leaks a current $V\,y\,dx$. So, moving one slice towards the sending end, the current goes up by that much (the sending end has to supply this leak too):
+$$dI = V\,y\,dx \quad\Rightarrow\quad \frac{dI}{dx} = y\,V$$
+
+That is all the physics. Everything else is careful algebra.
+
+## Turning the two facts into one equation
+
+Each equation has both $V$ and $I$ in it. To get one equation in $V$ alone, differentiate the first one again and put in the second:
+
+$$\frac{d^2V}{dx^2} = z\,\frac{dI}{dx} = z\,(y\,V) = zy\,V$$
+
+Give the constant $zy$ a name: $\gamma^2 = zy$, so $\gamma = \sqrt{zy}$.
 
 ```formula
-$$Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{r + j\omega l}{g + j\omega c}}\ \ \Omega \qquad\text{Lossless line } (r = g = 0):\ \ Z_c = \sqrt{\frac{l}{c}}$$
+$$\frac{d^2V}{dx^2} = \gamma^2 V,\qquad \gamma = \sqrt{zy}\ \ (\text{per km})$$
 ```
 
-Meaning: a voltage wave travelling along the line is always accompanied by a current wave with $V/I = Z_c$. If the line were infinitely long, this is the impedance you would see looking into it. That is why it is also called the **surge impedance**.
+In words: **the voltage is a function whose second derivative is just $\gamma^2$ times itself.** Which function behaves like that? The exponential. If $V = e^{\gamma x}$, then $\dfrac{dV}{dx} = \gamma e^{\gamma x}$ and $\dfrac{d^2V}{dx^2} = \gamma^2e^{\gamma x}$ ✓. The same works for $e^{-\gamma x}$. A second-order equation needs two constants, so the full answer is
 
-```remember
-- $Z_c$ uses $l$ and $c$ **per unit length**. Both scale with length in the same way, so **$Z_c$ does not depend on line length**. A 400 km line and a 200 km piece of it have the same $Z_c$.
-- Typical values: overhead line 300–500 Ω (about 400 Ω); underground cable 30–60 Ω (cables have much higher capacitance and lower inductance).
-- $Z_c$ is purely resistive for a lossless line.
+$$V(x) = V_1\,e^{\gamma x} + V_2\,e^{-\gamma x}$$
+
+## Where the characteristic impedance comes from
+
+Now find the current from fact 1: $I = \dfrac{1}{z}\dfrac{dV}{dx}$.
+
+$$I(x) = \frac{\gamma}{z}\left(V_1e^{\gamma x} - V_2e^{-\gamma x}\right)$$
+
+Look at the number $\gamma/z$:
+$$\frac{\gamma}{z} = \frac{\sqrt{zy}}{z} = \sqrt{\frac{y}{z}}$$
+That is one over an impedance. We call that impedance the **characteristic impedance**:
+
+```formula
+$$Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{r + j\omega l}{g + j\omega c}}\ \ \Omega,\qquad I(x) = \frac{V_1e^{\gamma x} - V_2e^{-\gamma x}}{Z_c}$$
 ```
+
+Nobody invented $Z_c$ to make life harder; it simply drops out of the slice equations. Notice that in $z/y$ the "per km" cancels, so **$Z_c$ does not depend on the length of the line**. A 100 km line and a 1000 km line of the same build have the same $Z_c$.
+
+```definition
+**Characteristic (surge) impedance** $Z_c = \sqrt{z/y}$: for a lossless line ($r = g = 0$), $Z_c = \sqrt{l/c}$, a pure resistance. It is the ratio of voltage to current in a single wave running along the line (topic 5 shows this directly).
+```
+
+## Fitting the two constants to the receiving end
+
+At the receiving end $x = 0$, and $e^0 = 1$. So:
+- $V_R = V_1 + V_2$
+- $I_R Z_c = V_1 - V_2$
+
+Add and subtract these two lines:
+$$V_1 = \frac{V_R + I_RZ_c}{2},\qquad V_2 = \frac{V_R - I_RZ_c}{2}$$
+
+Put them back into $V(x)$ and collect the $V_R$ terms and the $I_R$ terms:
+$$V(x) = V_R\,\frac{e^{\gamma x} + e^{-\gamma x}}{2} + I_RZ_c\,\frac{e^{\gamma x} - e^{-\gamma x}}{2}$$
+
+### What cosh and sinh are
+
+Those two fractions appear so often that they have names:
+$$\cosh u = \frac{e^{u} + e^{-u}}{2}\ (\text{the average of } e^u \text{ and } e^{-u}),\qquad \sinh u = \frac{e^{u} - e^{-u}}{2}\ (\text{half their difference})$$
+They are called the **hyperbolic cosine** and **hyperbolic sine**. For a small $u$: $\cosh u \approx 1 + \dfrac{u^2}{2}$ and $\sinh u \approx u$, just like $\cos$ and $\sin$ but with a plus sign.
+
+So $V(x) = V_R\cosh\gamma x + I_RZ_c\sinh\gamma x$. Doing the same for the current gives $I(x) = \dfrac{V_R}{Z_c}\sinh\gamma x + I_R\cosh\gamma x$. At the sending end $x = \ell$:
+
+```formula
+**Long-line equations:**
+$$V_S = \cosh(\gamma\ell)\,V_R + Z_c\sinh(\gamma\ell)\,I_R$$
+$$I_S = \frac{\sinh(\gamma\ell)}{Z_c}\,V_R + \cosh(\gamma\ell)\,I_R$$
+So $A = D = \cosh\gamma\ell$, $B = Z_c\sinh\gamma\ell$, $C = \dfrac{\sinh\gamma\ell}{Z_c}$.
+Check: $AD - BC = \cosh^2 - \sinh^2 = 1$ ✓ (since $\cosh^2u - \sinh^2u = 1$, just as $\cos^2 + \sin^2 = 1$).
+```
+
+### The lossless line: back to ordinary cos and sin
+
+For a lossless line $\gamma = \sqrt{(j\omega l)(j\omega c)} = j\omega\sqrt{lc} = j\beta$. Using Euler''s formula $e^{j\theta} = \cos\theta + j\sin\theta$:
+$$\cosh(j\theta) = \frac{e^{j\theta} + e^{-j\theta}}{2} = \cos\theta,\qquad \sinh(j\theta) = \frac{e^{j\theta} - e^{-j\theta}}{2} = j\sin\theta$$
+
+```formula
+**Lossless line:** $A = D = \cos\beta\ell$, $\;B = jZ_c\sin\beta\ell$, $\;C = \dfrac{j\sin\beta\ell}{Z_c}$.
+```
+
+## Why an overhead line has about 400 Ω, and a cable much less
+
+For a single-circuit overhead line (conductor radius $r$, spacing $D$):
+$$l = 2\times10^{-7}\ln\frac{D}{r}\ \text{H/m},\qquad c = \frac{2\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
+(using $r$ in place of the slightly smaller $r''$ for $l$, to keep it simple).
+
+Divide: $\dfrac{l}{c} = \dfrac{2\times10^{-7}}{2\pi\varepsilon_0}\left(\ln\dfrac{D}{r}\right)^2$, so
+$$Z_c = \sqrt{\frac{l}{c}} \approx 60\,\ln\frac{D}{r}\ \Omega$$
+(The number 60 is $\sqrt{2\times10^{-7}/(2\pi\times8.85\times10^{-12})}$.) For a real line $D/r$ is a few hundred, so $\ln(D/r)$ is about 6 to 7 and $Z_c$ is roughly **360 to 420 Ω**: the familiar 400 Ω.
+
+A **cable** has its conductors very close together (small $D/r$, small log) and an insulation with relative permittivity 3 to 4 (more $c$). Both make $Z_c$ small: typically **30 to 60 Ω**.
 
 ```example Surge impedance from l and c
 :::given
@@ -3510,7 +4081,7 @@ $\sqrt{16\times10^4} = 4\times10^2$
 $Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
 ```
 
-The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = total series impedance and $Y$ = **total** shunt admittance (length cancels in the ratio).
+The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = total series impedance and $Y$ = **total** shunt admittance. The length cancels in the ratio, so you get the same answer.
 
 ```example Surge impedance from a nominal-π circuit
 :::given
@@ -3529,97 +4100,140 @@ $\sqrt{165000} \approx 406$
 $|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
 ```
 
-## Propagation constant $\gamma$
+## The propagation constant: how waves move along the line
 
-```formula
-$$\gamma = \sqrt{z\,y} = \alpha + j\beta \quad\text{(per km)}$$
-- $\alpha$ = **attenuation constant** (neper/km): how fast the wave shrinks. Lossless line: $\alpha = 0$.
-- $\beta$ = **phase constant** (rad/km): how fast the phase turns along the line. Lossless: $\beta = \omega\sqrt{lc}$.
+Go back to $V(x) = V_1e^{\gamma x} + V_2e^{-\gamma x}$ and split $\gamma$ into real and imaginary parts, $\gamma = \alpha + j\beta$:
+$$V_1e^{\gamma x} = V_1\,e^{\alpha x}\,e^{j\beta x}$$
+- $e^{\alpha x}$ changes the **size**: this wave is bigger towards the sending end and shrinks as it travels towards the receiving end. It is the **incident (forward) wave**, sent from the sending end.
+- $e^{j\beta x}$ changes only the **angle**: every km adds an angle $\beta$.
+- The second term $V_2e^{-\gamma x}$ behaves the other way round: it is the **reflected (backward) wave**, coming back from the receiving end.
+
+So the voltage you measure at any point is the sum of two waves running in opposite directions.
+
+```definition
+**Propagation constant** $\gamma = \sqrt{zy} = \alpha + j\beta$ per km.
+- $\alpha$ = **attenuation constant** (neper/km): how fast a wave shrinks. After one km its size is multiplied by $e^{-\alpha}$. A neper is just the natural-log unit of a ratio: a drop of 1 neper means "divided by $e$".
+- $\beta$ = **phase constant** (rad/km): how much angle the wave gains per km.
 ```
 
+![A snapshot of a wave along the line: one wavelength is the distance for 2π of angle](fig:c-ps6-wave-snapshot)
+
+One full cycle of angle is $2\pi$, so the distance for one cycle (the **wavelength**) is $\lambda = 2\pi/\beta$. In one second the wave goes through $f$ cycles, each one wavelength long, so its **speed** is $v = f\lambda = \omega/\beta$.
+
+For a lossless line $\beta = \omega\sqrt{lc}$, so $v = \dfrac{1}{\sqrt{lc}}$. Put in the overhead-line $l$ and $c$ from above: the $\ln(D/r)$ cancels in the product $lc = \mu_0\varepsilon_0$, so $v = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8$ m/s, **the speed of light**. A wave on an overhead line travels at almost the speed of light because the field around the wires is in air.
+
 ```formula
-$$\text{Wavelength } \lambda = \frac{2\pi}{\beta}, \qquad \text{speed } v = \frac{\omega}{\beta} = \frac{1}{\sqrt{lc}} \approx 3\times10^5\ \text{km/s for an overhead line}$$
-At 50 Hz: $\lambda = v/f = 3\times10^5/50 = 6000$ km.
+Lossless line: $\beta = \omega\sqrt{lc}$, $\;v = \dfrac{\omega}{\beta} = \dfrac{1}{\sqrt{lc}}$, $\;\lambda = \dfrac{2\pi}{\beta} = \dfrac{v}{f}$.
+Overhead line at 50 Hz: $v \approx 3\times10^5$ km/s, $\lambda \approx 6000$ km.
 ```
 
-```example Phase constant and wavelength
+```example Phase constant, wavelength and Z_c
 :::given
-Lossless 300 km line with $\beta = 0.00127$ rad/km; 50 Hz.
+Lossless line: $l = 1$ mH/km, $c = 11.1$ nF/km, 50 Hz.
 :::find
-Wavelength and the speed of the wave.
-:::step $\lambda = 2\pi/\beta = 6.2832/0.00127$
-$\approx 4947$ km
-:::step Speed $v = f\lambda = 50\times4947$
-$2.47\times10^5$ km/s
+$v$, $\beta$, $\lambda$ and $Z_c$.
+:::step $lc = 10^{-3}\times11.1\times10^{-9}$
+$11.1\times10^{-12} = 1.11\times10^{-11}$
+:::step $\sqrt{lc}$ (note $1.11\times10^{-11} = 11.1\times10^{-12}$, and $\sqrt{11.1}\approx3.33$)
+$3.33\times10^{-6}$ s/km
+:::step $v = 1/\sqrt{lc} = 1/(3.33\times10^{-6})$
+$3\times10^5$ km/s
+:::step $\beta = \omega\sqrt{lc} = 314\times3.33\times10^{-6}$
+$1.047\times10^{-3}$ rad/km
+:::step $\lambda = v/f = 3\times10^5/50$
+$6000$ km
+:::step $Z_c = \sqrt{l/c} = \sqrt{10^{-3}/(11.1\times10^{-9})} = \sqrt{90\,000}$
+$300\ \Omega$
 :::answer
-About 4950 km; the wave moves at about 0.82 times the speed of light. (Total phase shift over 300 km $= 300\times0.00127 = 0.381$ rad ≈ 21.8°.)
+$v = 3\times10^5$ km/s, $\beta \approx 1.05\times10^{-3}$ rad/km, $\lambda = 6000$ km, $Z_c = 300\ \Omega$.
 ```
 
-## The long-line equations
+## What the long-line equations tell us at no load
 
-```formula
-$$V_S = V_R\cosh\gamma l + I_R\,Z_c\sinh\gamma l$$
-$$I_S = \frac{V_R}{Z_c}\sinh\gamma l + I_R\cosh\gamma l$$
-So $A = D = \cosh\gamma l$, $B = Z_c\sinh\gamma l$, $C = \dfrac{\sinh\gamma l}{Z_c}$.
-```
-
-For a **lossless** line, $\gamma l = j\beta l$, and $\cosh(j\beta l) = \cos\beta l$, $\sinh(j\beta l) = j\sin\beta l$:
-
-```formula
-$$V_S = V_R\cos\beta l + j\,I_RZ_c\sin\beta l, \qquad I_S = j\frac{V_R}{Z_c}\sin\beta l + I_R\cos\beta l$$
-```
-
-At no load ($I_R = 0$): $V_S = V_R\cos\beta l$, so $V_R = V_S/\cos\beta l$. Since $\cos\beta l < 1$, the receiving voltage is **higher** than the sending voltage: this is the **Ferranti effect** in exact form.
+At no load $I_R = 0$, so $V_S = \cos(\beta\ell)\,V_R$ for a lossless line, and $V_R = V_S/\cos\beta\ell$. Because $\cos\beta\ell$ is less than 1, the receiving voltage is **higher** than the sending voltage. This is the Ferranti effect again, now with an exact formula.
 
 ```example No-load voltage rise
 :::given
-Lossless line, 300 km, $\beta l = 0.381$ rad (≈ 21.8°), $V_S = 400$ kV.
+The line of the example above, 300 km long, $V_S = 400$ kV, no load.
 :::find
-$V_R$ at no load.
-:::step $\cos21.8^\circ$
-$0.928$
-:::step $V_R = 400/0.928$
-$431$ kV
+$V_R$.
+:::step $\beta\ell = 1.047\times10^{-3}\times300$
+$0.314$ rad
+:::step In degrees ($\pi$ rad = 180°, and $0.314 = \pi/10$)
+$18^\circ$
+:::step $\cos18^\circ$
+$0.951$
+:::step $V_R = 400/0.951$
+$420.6$ kV
 :::answer
-About 431 kV, a 7.8 % rise. A quick rule: rise ≈ $(\beta l)^2/2 = 0.381^2/2 = 0.073$, about 7 % ✓.
+About 421 kV, a rise of about 5 %. Topic 4 explains where this rise comes from.
 ```
 
-## Equivalent π of a long line
+## The equivalent π: a lumped circuit that is exact
 
-A long line can still be drawn as a π, but with corrected values (the "equivalent π"):
+Engineers like lumped circuits because they fit into load-flow programs. Can we draw a π circuit that behaves **exactly** like the long line at its two ends? Yes. Call its series branch $Z''$ and each shunt branch $Y''/2$. From topic 2, a π has $B = Z''$ and $A = 1 + Y''Z''/2$. Match these to the long line.
+
+1. **Series branch.** $Z'' = B = Z_c\sinh\gamma\ell$. Since $Z_c\cdot\gamma\ell = \sqrt{z/y}\sqrt{zy}\,\ell = z\ell = Z$, we can write
+$$Z'' = Z\,\frac{\sinh\gamma\ell}{\gamma\ell}$$
+2. **Shunt branch.** $1 + \dfrac{Y''Z''}{2} = \cosh\gamma\ell$, so $\dfrac{Y''}{2} = \dfrac{\cosh\gamma\ell - 1}{Z_c\sinh\gamma\ell}$.
+Use two identities with $u = \gamma\ell$: $\cosh u - 1 = 2\sinh^2\dfrac{u}{2}$ and $\sinh u = 2\sinh\dfrac{u}{2}\cosh\dfrac{u}{2}$. Their ratio is $\tanh\dfrac{u}{2}$. So
+$$\frac{Y''}{2} = \frac{\tanh(\gamma\ell/2)}{Z_c} = \frac{Y}{2}\cdot\frac{\tanh(\gamma\ell/2)}{\gamma\ell/2}$$
+(because $\dfrac{Y/2}{\gamma\ell/2} = \dfrac{y}{\gamma} = \dfrac{1}{Z_c}$).
 
 ```formula
-$$Z'' = Z_c\sinh\gamma l = Z\,\frac{\sinh\gamma l}{\gamma l}, \qquad \frac{Y''}{2} = \frac{Y}{2}\,\frac{\tanh(\gamma l/2)}{\gamma l/2}$$
+**Equivalent π of a long line:**
+$$Z'' = Z\cdot\frac{\sinh\gamma\ell}{\gamma\ell},\qquad \frac{Y''}{2} = \frac{Y}{2}\cdot\frac{\tanh(\gamma\ell/2)}{\gamma\ell/2}$$
+It is the nominal π with two **correction factors**. For a small $u$: $\dfrac{\sinh u}{u} \approx 1 + \dfrac{u^2}{6}$ and $\dfrac{\tanh(u/2)}{u/2} \approx 1 - \dfrac{u^2}{12}$.
 ```
 
-For short lengths the correction factors are close to 1, which is why the nominal π works well for medium lines.
+How big are the corrections? For a lossless line $u = j\beta\ell$, so $u^2 = -(\beta\ell)^2$. For our 300 km line, $(\beta\ell)^2 = 0.314^2 \approx 0.0986$:
+- series factor $\approx 1 - 0.0986/6 = 0.984$ (the series impedance is about 1.6 % smaller);
+- shunt factor $\approx 1 + 0.0986/12 = 1.008$ (the shunt admittance is about 0.8 % bigger).
+
+![Equivalent π: the nominal π with small correction factors](fig:c-ps6-equiv-pi)
+
+So at 300 km the nominal π is wrong by only 1 to 2 %, which is why it is fine for medium lines. The errors grow with $(\beta\ell)^2$, so at 600 km they are four times as big. That is why long lines need the exact model.
 
 ## The distortionless line
 
-```definition
-A line is **distortionless** when every frequency travels with the same speed and the same attenuation, so a pulse keeps its shape. The condition (Heaviside''s condition) is
-$$\frac{r}{l} = \frac{g}{c} \quad\text{i.e.}\quad rc = lg$$
-Then $Z_c = \sqrt{l/c}$ (purely resistive), $\alpha = \sqrt{rg}$, and $\beta = \omega\sqrt{lc}$ (proportional to frequency).
+A signal such as speech is a mix of many frequencies. On a general line, $\alpha$ and $\beta$ both depend on $\omega$, so different frequencies travel at different speeds and shrink by different amounts. The signal arrives smeared: **distorted**.
+
+Can we choose the line so that every frequency travels at the same speed and shrinks by the same amount? Suppose
+$$\frac{r}{l} = \frac{g}{c} = k\ (\text{the same number})$$
+Then $r + j\omega l = l(k + j\omega)$ and $g + j\omega c = c(k + j\omega)$. The two brackets are the same, so the square root comes out cleanly:
+$$\gamma = \sqrt{lc}\,(k + j\omega)\quad\Rightarrow\quad \alpha = k\sqrt{lc} = \sqrt{rg},\qquad \beta = \omega\sqrt{lc}$$
+- $\alpha$ has no $\omega$ in it: every frequency shrinks by the same factor.
+- $\beta$ is exactly proportional to $\omega$, so $v = \omega/\beta = 1/\sqrt{lc}$ is the same for every frequency.
+- $Z_c = \sqrt{l/c}$ is a pure resistance.
+
+Think of a team of runners who must arrive together. If every runner runs at the same speed and tires at the same rate, they reach the finish in the same formation they started in. That is a distortionless line.
+
+```formula
+**Distortionless condition:** $\dfrac{r}{l} = \dfrac{g}{c}$ (that is, $rc = lg$). Then $\alpha = \sqrt{rg}$, $v = 1/\sqrt{lc}$, $Z_c = \sqrt{l/c}$.
 ```
 
-Telephone lines were made distortionless by adding inductance (loading coils) to raise $l$.
+On a real line $g$ is tiny, so $r/l$ is far bigger than $g/c$. To balance them, telephone engineers **added inductance** (loading coils) at intervals along telephone lines, raising $l$.
 
 ## How the exam asks it
 
 ```remember
-- $Z_c = \sqrt{z/y}$; lossless $Z_c = \sqrt{l/c}$; independent of length; overhead ≈ 400 Ω, cable ≈ 40 Ω.
-- $\gamma = \sqrt{zy} = \alpha + j\beta$; lossless $\beta = \omega\sqrt{lc}$, $v = 1/\sqrt{lc}$, 50 Hz wavelength ≈ 6000 km.
-- $A = D = \cosh\gamma l$, $B = Z_c\sinh\gamma l$, $C = \sinh\gamma l/Z_c$.
-- Lossless no load: $V_R = V_S/\cos\beta l$ (Ferranti rise).
+- Long line (above about 250 km): parameters spread out, not lumped.
+- Slice equations: $dV/dx = zI$, $dI/dx = yV$, so $d^2V/dx^2 = \gamma^2V$.
+- $Z_c = \sqrt{z/y}$; lossless $Z_c = \sqrt{l/c}$; does not depend on length. Overhead ≈ 400 Ω ($\approx 60\ln(D/r)$); cable ≈ 40 Ω.
+- $\gamma = \sqrt{zy} = \alpha + j\beta$; lossless $\beta = \omega\sqrt{lc}$, $v = 1/\sqrt{lc}$ (≈ speed of light on overhead lines); 50 Hz wavelength ≈ 6000 km.
+- $A = D = \cosh\gamma\ell$, $B = Z_c\sinh\gamma\ell$, $C = \sinh\gamma\ell/Z_c$. Lossless: $\cos\beta\ell$, $jZ_c\sin\beta\ell$, $j\sin\beta\ell/Z_c$.
+- Lossless, no load: $V_R = V_S/\cos\beta\ell$ (Ferranti rise).
+- Equivalent π: $Z'' = Z\,\dfrac{\sinh\gamma\ell}{\gamma\ell}$, $\dfrac{Y''}{2} = \dfrac{Y}{2}\,\dfrac{\tanh(\gamma\ell/2)}{\gamma\ell/2}$.
 - Distortionless: $r/l = g/c$.
 ```
 
 ```watchout
-- Length does not enter $Z_c$; it enters $\gamma l$.
-- $\cosh(j x) = \cos x$, but $\sinh(jx) = j\sin x$ (keep the $j$).
+- Length does not enter $Z_c$; it enters $\gamma\ell$.
+- $\cosh(jx) = \cos x$, but $\sinh(jx) = j\sin x$ (keep the $j$).
+- $Z_c = \sqrt{Z/Y}$ uses the **total** $Y$, not the $Y/2$ of one π branch.
 ```
 
-**Typical GATE-style question:** *"The surge impedance of a 400 km lossless line is 400 Ω. For an 800 km line of the same type it is…"* **Still 400 Ω** (it does not depend on length).
+**Typical GATE-style question:** *"The surge impedance of a 400 km lossless line is 400 Ω. For an 800 km line of the same type it is…"* **Still 400 Ω**: $Z_c = \sqrt{l/c}$ uses per-km values, so length cancels.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line') AND cs.slug = 'main'), 'c-ps6-distributed', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 175">
 <line x1="10.0" y1="50.0" x2="30.0" y2="50.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -3658,39 +4272,133 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="320.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the current and the voltage change all the way along, so lumping C is no longer good enough</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line') AND cs.slug = 'main'), 'c-ps6-slice', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Zoom in on one tiny slice of a long line, of length dx</text>
+<line x1="60.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230.0" y="70.0" width="100.0" height="20.0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="280.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">z·dx  (series)</text>
+<line x1="330.0" y1="80.0" x2="620.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="180.0" x2="620.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="450.0" y1="80.0" x2="450.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="438.0" y="115.0" width="24.0" height="30.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<line x1="450.0" y1="145.0" x2="450.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="470.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">y·dx  (shunt)</text>
+<circle cx="60.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="60.0" cy="180.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="620.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="620.0" cy="180.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="48.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V + dV</text>
+<text x="632.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="110.0" y1="68.0" x2="164.0" y2="68.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="170.0,68.0 164.0,70.7 164.0,65.3" fill="#1f9d55"/>
+<text x="140.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I + dI</text>
+<line x1="530.0" y1="68.0" x2="584.0" y2="68.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="590.0,68.0 584.0,70.7 584.0,65.3" fill="#1f9d55"/>
+<text x="560.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="470.0" y1="96.0" x2="470.0" y2="106.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,112.0 467.3,106.0 472.7,106.0" fill="#2f6bff"/>
+<text x="482.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">dI</text>
+<line x1="620.0" y1="212.0" x2="68.0" y2="212.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="60.0,212.0 68.0,208.4 68.0,215.6" fill="#8a8f98"/>
+<text x="620.0" y="228.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">x = 0 at the receiving end</text>
+<text x="60.0" y="228.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">x grows towards the sending end</text>
+<text x="345.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Series piece: the current I makes a small drop  →  dV = I · z · dx</text>
+<text x="345.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Shunt piece: the voltage V pushes a small current across  →  dI = V · y · dx</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line') AND cs.slug = 'main'), 'c-ps6-wave-snapshot', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 260">
+<line x1="60.0" y1="125.0" x2="630.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,125.0 626.0,122.0 626.0,128.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,40.0 57.0,46.0 63.0,46.0" fill="currentColor"/>
+<text x="66.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<polyline points="60.0,65.0 61.8,65.2 63.6,65.7 65.4,66.5 67.2,67.4 69.0,68.6 70.8,69.9 72.6,71.5 74.5,73.3 76.3,75.3 78.1,77.5 79.9,79.9 81.7,82.4 83.5,85.1 85.3,87.9 87.1,90.9 88.9,94.0 90.7,97.2 92.5,100.4 94.3,103.8 96.1,107.3 97.9,110.8 99.7,114.3 101.5,117.9 103.4,121.4 105.2,125.0 107.0,128.6 108.8,132.1 110.6,135.6 112.4,139.0 114.2,142.4 116.0,145.6 117.8,148.8 119.6,151.9 121.4,154.8 123.2,157.7 125.0,160.3 126.8,162.9 128.6,165.2 130.5,167.4 132.3,169.5 134.1,171.3 135.9,172.9 137.7,174.4 139.5,175.6 141.3,176.7 143.1,177.5 144.9,178.1 146.7,178.6 148.5,178.8 150.3,178.8 152.1,178.5 153.9,178.1 155.7,177.5 157.5,176.6 159.4,175.6 161.2,174.3 163.0,172.9 164.8,171.3 166.6,169.5 168.4,167.5 170.2,165.4 172.0,163.2 173.8,160.8 175.6,158.2 177.4,155.6 179.2,152.8 181.0,149.9 182.8,147.0 184.6,144.0 186.5,140.9 188.3,137.8 190.1,134.6 191.9,131.4 193.7,128.2 195.5,125.0 197.3,121.8 199.1,118.7 200.9,115.5 202.7,112.5 204.5,109.5 206.3,106.5 208.1,103.7 209.9,100.9 211.7,98.3 213.5,95.7 215.4,93.3 217.2,91.1 219.0,89.0 220.8,87.0 222.6,85.2 224.4,83.5 226.2,82.1 228.0,80.8 229.8,79.6 231.6,78.7 233.4,77.9 235.2,77.4 237.0,77.0 238.8,76.8 240.6,76.8 242.5,77.0 244.3,77.4 246.1,78.0 247.9,78.8 249.7,79.7 251.5,80.8 253.3,82.1 255.1,83.5 256.9,85.1 258.7,86.9 260.5,88.8 262.3,90.8 264.1,93.0 265.9,95.2 267.7,97.6 269.5,100.1 271.4,102.7 273.2,105.3 275.0,108.0 276.8,110.8 278.6,113.6 280.4,116.4 282.2,119.3 284.0,122.1 285.8,125.0 287.6,127.9 289.4,130.7 291.2,133.5 293.0,136.2 294.8,138.9 296.6,141.6 298.5,144.1 300.3,146.6 302.1,148.9 303.9,151.2 305.7,153.4 307.5,155.4 309.3,157.3 311.1,159.1 312.9,160.7 314.7,162.1 316.5,163.5 318.3,164.6 320.1,165.6 321.9,166.5 323.7,167.1 325.5,167.7 327.4,168.0 329.2,168.1 331.0,168.1 332.8,168.0 334.6,167.6 336.4,167.1 338.2,166.4 340.0,165.6 341.8,164.6 343.6,163.4 345.4,162.1 347.2,160.7 349.0,159.1 350.8,157.4 352.6,155.6 354.5,153.7 356.3,151.7 358.1,149.5 359.9,147.3 361.7,145.0 363.5,142.7 365.3,140.2 367.1,137.8 368.9,135.2 370.7,132.7 372.5,130.1 374.3,127.6 376.1,125.0 377.9,122.4 379.7,119.9 381.5,117.4 383.4,114.9 385.2,112.5 387.0,110.2 388.8,107.9 390.6,105.7 392.4,103.6 394.2,101.5 396.0,99.6 397.8,97.8 399.6,96.1 401.4,94.5 403.2,93.0 405.0,91.7 406.8,90.5 408.6,89.5 410.5,88.6 412.3,87.8 414.1,87.2 415.9,86.8 417.7,86.5 419.5,86.3 421.3,86.4 423.1,86.5 424.9,86.8 426.7,87.3 428.5,87.9 430.3,88.7 432.1,89.5 433.9,90.6 435.7,91.7 437.5,93.0 439.4,94.4 441.2,95.9 443.0,97.6 444.8,99.3 446.6,101.1 448.4,103.0 450.2,105.0 452.0,107.1 453.8,109.2 455.6,111.4 457.4,113.6 459.2,115.8 461.0,118.1 462.8,120.4 464.6,122.7 466.5,125.0 468.3,127.3 470.1,129.6 471.9,131.8 473.7,134.0 475.5,136.2 477.3,138.3 479.1,140.3 480.9,142.3 482.7,144.2 484.5,146.0 486.3,147.8 488.1,149.4 489.9,150.9 491.7,152.3 493.5,153.6 495.4,154.8 497.2,155.9 499.0,156.8 500.8,157.6 502.6,158.3 504.4,158.8 506.2,159.2 508.0,159.5 509.8,159.6 511.6,159.6 513.4,159.5 515.2,159.2 517.0,158.8 518.8,158.2 520.6,157.6 522.5,156.8 524.3,155.8 526.1,154.8 527.9,153.7 529.7,152.4 531.5,151.0 533.3,149.6 535.1,148.0 536.9,146.4 538.7,144.7 540.5,142.9 542.3,141.1 544.1,139.2 545.9,137.2 547.7,135.2 549.5,133.2 551.4,131.2 553.2,129.1 555.0,127.1 556.8,125.0 558.6,122.9 560.4,120.9 562.2,118.9 564.0,116.9 565.8,115.0 567.6,113.1 569.4,111.3 571.2,109.5 573.0,107.8 574.8,106.2 576.6,104.6 578.5,103.2 580.3,101.8 582.1,100.5 583.9,99.4 585.7,98.3 587.5,97.3 589.3,96.5 591.1,95.8 592.9,95.2 594.7,94.7 596.5,94.3 598.3,94.1 600.1,94.0 601.9,94.0 603.7,94.1 605.5,94.4 607.4,94.7 609.2,95.2 611.0,95.8 612.8,96.5 614.6,97.4 616.4,98.3 618.2,99.3 620.0,100.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,65.0 69.0,65.7 78.1,66.3 87.1,66.9 96.1,67.6 105.2,68.2 114.2,68.8 123.2,69.4 132.3,70.1 141.3,70.7 150.3,71.2 159.4,71.8 168.4,72.4 177.4,73.0 186.5,73.6 195.5,74.1 204.5,74.7 213.5,75.2 222.6,75.8 231.6,76.3 240.6,76.8 249.7,77.4 258.7,77.9 267.7,78.4 276.8,78.9 285.8,79.4 294.8,79.9 303.9,80.4 312.9,80.9 321.9,81.4 331.0,81.9 340.0,82.3 349.0,82.8 358.1,83.3 367.1,83.7 376.1,84.2 385.2,84.6 394.2,85.1 403.2,85.5 412.3,85.9 421.3,86.4 430.3,86.8 439.4,87.2 448.4,87.6 457.4,88.0 466.5,88.4 475.5,88.8 484.5,89.2 493.5,89.6 502.6,90.0 511.6,90.4 520.6,90.8 529.7,91.1 538.7,91.5 547.7,91.9 556.8,92.2 565.8,92.6 574.8,92.9 583.9,93.3 592.9,93.6 601.9,94.0 611.0,94.3 620.0,94.7" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,185.0 69.0,184.3 78.1,183.7 87.1,183.1 96.1,182.4 105.2,181.8 114.2,181.2 123.2,180.6 132.3,179.9 141.3,179.3 150.3,178.8 159.4,178.2 168.4,177.6 177.4,177.0 186.5,176.4 195.5,175.9 204.5,175.3 213.5,174.8 222.6,174.2 231.6,173.7 240.6,173.2 249.7,172.6 258.7,172.1 267.7,171.6 276.8,171.1 285.8,170.6 294.8,170.1 303.9,169.6 312.9,169.1 321.9,168.6 331.0,168.1 340.0,167.7 349.0,167.2 358.1,166.7 367.1,166.3 376.1,165.8 385.2,165.4 394.2,164.9 403.2,164.5 412.3,164.1 421.3,163.6 430.3,163.2 439.4,162.8 448.4,162.4 457.4,162.0 466.5,161.6 475.5,161.2 484.5,160.8 493.5,160.4 502.6,160.0 511.6,159.6 520.6,159.2 529.7,158.9 538.7,158.5 547.7,158.1 556.8,157.8 565.8,157.4 574.8,157.1 583.9,156.7 592.9,156.4 601.9,156.0 611.0,155.7 620.0,155.3" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="240.6" y1="65.0" x2="421.3" y2="65.0" stroke="#8e4ec6" stroke-width="1.4"/>
+<polygon points="421.3,65.0 415.3,62.0 415.3,68.0" fill="currentColor"/>
+<polygon points="240.6,65.0 246.6,62.0 246.6,68.0" fill="currentColor"/>
+<text x="331.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">one wavelength λ = 2π/β</text>
+<text x="620.0" y="206.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance along the line →</text>
+<text x="556.8" y="57.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dashed: size shrinks as e^(−αx)</text>
+<text x="340.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β (phase constant): how many radians the angle turns per km. A full turn (2π) takes one wavelength.</text>
+<text x="340.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α (attenuation constant): how fast the size shrinks per km. Lossless line: α = 0, no shrinking.</text>
+<text x="340.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A snapshot of the voltage wave along a line at one instant</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-long-line') AND cs.slug = 'main'), 'c-ps6-equiv-pi', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 225">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Equivalent π of a long line: the nominal π with two small corrections</text>
+<line x1="150.0" y1="70.0" x2="250.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="250.0" y="60.0" width="190.0" height="20.0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<line x1="440.0" y1="70.0" x2="540.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Z'' = Z × sinh(γl) / (γl)</text>
+<line x1="150.0" y1="160.0" x2="540.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="190.0" y1="70.0" x2="190.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="178.0" y1="110.0" x2="202.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><line x1="178.0" y1="120.0" x2="202.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="190.0" y1="120.0" x2="190.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="500.0" y1="70.0" x2="500.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="488.0" y1="110.0" x2="512.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><line x1="488.0" y1="120.0" x2="512.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="500.0" y1="120.0" x2="500.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="176.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Y''/2</text>
+<text x="514.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Y''/2</text>
+<text x="345.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Y''/2 = (Y/2) × tanh(γl/2) / (γl/2)</text>
+<circle cx="150.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="150.0" cy="160.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="540.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="540.0" cy="160.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="345.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">For a 300 km line the two factors are only about 0.984 and 1.008,</text>
+<text x="345.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the nominal π (factors taken as 1) is within about 2 %: that is why it works up to ~250 km.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti'), 1, 'SIL, power limits and Ferranti effect', '## A line both makes and uses reactive power
 
-Think of a line as having two "reactive" parts that work against each other:
+Every kilometre of a line has two parts that deal in reactive power (VAR), and they pull in opposite directions.
 
-- Its **shunt capacitance** acts like a capacitor bank spread along the line. It **makes** (generates) reactive power. The amount depends on **voltage**: $Q_C = V^2\omega c$ per km. Since the voltage of a line stays nearly constant, this is almost fixed.
-- Its **series inductance** **uses** (absorbs) reactive power, like any inductor carrying current. The amount depends on **current**: $Q_L = I^2\omega l$ per km. This grows with the load.
+**The capacitance makes VAR.** Each km of line is a small capacitor with voltage $V$ across it. A capacitor takes a current $V\omega c$ that **leads** the voltage by 90°. Reactive power is voltage × that current:
+$$Q_C = V\cdot V\omega c = V^2\omega c\ \ \text{per km}$$
+This depends on the **voltage** only. It is there even at no load, as long as the line is switched on.
 
-```formula
-| Load | Current | VAR used by $L$ ($\propto I^2$) | VAR made by $C$ ($\propto V^2$) | Net effect |
-|---|---|---|---|---|
-| Light (no load) | small | small | same as always | line **makes** extra VAR → voltage **rises** |
-| At SIL | "natural" | equal to VAR made | equal | balance → **flat** voltage |
-| Heavy | large | large | same as always | line **uses** extra VAR → voltage **falls** |
-```
+**The inductance uses VAR.** The line current $I$ flows through the inductance of each km, whose reactance is $\omega l$. The reactive power taken by a reactance is $I^2X$:
+$$Q_L = I^2\omega l\ \ \text{per km}$$
+This depends on the **current**, so it grows with the load.
 
-This one table explains SIL, the Ferranti effect and why we need reactors at light load and capacitors at heavy load.
+So at light load the line makes more VAR than it uses (surplus), and at heavy load it uses more than it makes (shortage). Somewhere in between they exactly balance.
+
+![VAR made by the capacitance stays fixed; VAR used by the inductance grows as the square of the load](fig:c-ps6-var-balance)
 
 ## Surge impedance loading (SIL)
 
-Where exactly is the balance? Set the VARs equal per km:
+### Where the balance happens
 
-$$I^2\omega l = V^2\omega c \ \Rightarrow\ \frac{V}{I} = \sqrt{\frac{l}{c}} = Z_c$$
+Set the VAR made equal to the VAR used, per km:
+$$I^2\omega l = V^2\omega c\quad\Rightarrow\quad \frac{V^2}{I^2} = \frac{l}{c}\quad\Rightarrow\quad \frac{V}{I} = \sqrt{\frac{l}{c}} = Z_c$$
 
-So the balance happens when the line feeds a load whose impedance equals the surge impedance $Z_c$ (topic 3).
+There is a nice way to see this as an energy balance. In every km, the magnetic field stores energy $\tfrac12 lI^2$ and the electric field stores energy $\tfrac12 cV^2$. Each quarter cycle, energy swings between the two fields. When the two stores are exactly equal, they simply hand energy to each other locally, and nothing has to be brought in from the ends of the line. Setting $\tfrac12 lI^2 = \tfrac12 cV^2$ gives the same $V/I = \sqrt{l/c}$.
+
+So the balance comes when the line is loaded with a resistance equal to its surge impedance $Z_c$ (topic 3).
+
+### What the exact equations say about this load
+
+Put a pure resistance $Z_c$ at the receiving end of a lossless line, so $I_R = V_R/Z_c$. Use the long-line equation from topic 3:
+$$V_S = V_R\cos\beta\ell + jZ_c\sin\beta\ell\cdot\frac{V_R}{Z_c} = V_R(\cos\beta\ell + j\sin\beta\ell) = V_R\,e^{j\beta\ell}$$
+
+The size of $V_S$ is the same as $V_R$; only its angle is $\beta\ell$ ahead. The same working at any point $x$ gives $V(x) = V_R\,e^{j\beta x}$: **the voltage has the same size all along the line.**
+
+There is a deeper reason. In topic 3 the reflected wave had size $V_2 = (V_R - I_RZ_c)/2$. With $I_R = V_R/Z_c$ this is zero: **there is no reflected wave.** The forward wave simply walks into the load and is absorbed, as if the line went on forever. With only one wave, nothing can add or cancel, so the voltage cannot vary along the line.
 
 ```definition
-**Surge impedance loading (SIL)**, or natural load, is the power a line delivers to a pure resistance equal to its surge impedance:
+**Surge impedance loading (SIL)**, or natural load: the power a line delivers to a pure resistance equal to its surge impedance $Z_c$.
+```
+
+### The SIL formula
+
+Each phase has $V_{ph}$ across a resistance $Z_c$, so it takes $V_{ph}^2/Z_c$. Three phases take
+$$\text{SIL} = 3\,\frac{V_{ph}^2}{Z_c} = 3\,\frac{(V_L/\sqrt3)^2}{Z_c} = \frac{V_L^2}{Z_c}$$
+The 3 and the $(\sqrt3)^2$ cancel, leaving a very easy formula.
+
+```formula
 $$\text{SIL} = \frac{V_L^2}{Z_c}\qquad (V_L = \text{line-to-line voltage, } Z_c \text{ in ohm})$$
 With $V_L$ in kV, SIL comes out in MW.
 ```
 
 At SIL:
-- the voltage magnitude is the **same at every point** of the line (a flat voltage profile);
+- the voltage size is the **same at every point** of the line (a flat voltage profile);
 - current and voltage are **in phase** everywhere (unity power factor along the line);
 - the line needs no reactive support from either end.
 
@@ -3716,43 +4424,64 @@ SIL = 400 MW.
 | 765 kV | ≈ 1460 MW |
 ```
 
+### Why bundling and cables change SIL
+
+From topic 3, $Z_c \approx 60\ln(D/r)$. A **bundle** of two or four conductors per phase behaves like one fat conductor with a much bigger equivalent radius. A bigger $r$ makes $\ln(D/r)$ smaller, so $Z_c$ falls (to about 300 Ω for a twin bundle) and **SIL rises**. A **cable** has a very low $Z_c$ (about 40 Ω), so its SIL is huge; a cable almost always runs far **below** SIL and makes lots of VAR.
+
 ```remember
 - SIL depends on **voltage** and $Z_c$ only, **not on length**.
 - SIL ∝ $V^2$: double the voltage → four times the SIL. This is a main reason EHV lines are used for bulk power.
 - **Bundled conductors** lower $l$ and raise $c$, so they **lower** $Z_c$ and **raise** SIL.
-- A cable has a very low $Z_c$ (≈ 40 Ω), so its SIL is very high: a cable almost always runs **below** SIL and makes lots of VAR.
 ```
+
+### Above and below SIL
+
+- **Below SIL** (light load): the capacitance''s surplus VAR has to go somewhere, so the voltage **rises** towards the receiving end. Cure: shunt reactors.
+- **Above SIL** (heavy load): the inductance needs more VAR than the line makes, so the voltage **sags** towards the receiving end. Cure: shunt or series capacitors.
 
 ![Voltage along a line below, at and above its surge impedance loading](fig:c-ps6-sil)
 
 ## How much power can a line carry?
 
-For a lossless line with series reactance $X$ between voltages $V_S$ and $V_R$ (angle $\delta$ between them):
+### The power-angle equation
+
+Take a lossless line of series reactance $X$, with $V_S$ at angle $\delta$ ahead of $V_R$. The current is $I = (V_S - V_R)/(jX)$. Working out the real part of $V_RI^*$ (the received power) leaves only the part of $V_S$ that is at right angles to $V_R$, which is $V_S\sin\delta$. So:
 
 ```formula
-$$P = \frac{V_SV_R}{X}\sin\delta, \qquad P_{max} = \frac{V_SV_R}{X}\ (\delta = 90^\circ)$$
+$$P = \frac{V_SV_R}{X}\sin\delta, \qquad P_{max} = \frac{V_SV_R}{X}\ (\text{at } \delta = 90^\circ)$$
+For a long lossless line, the exact equations give the same form with $X$ replaced by $Z_c\sin\beta\ell$.
 ```
 
-(The next chapter, Power flow, derives this.) Three limits decide the real carrying capability:
+Think of a long steel shaft joining an engine to a machine. The more power it carries, the more it twists; the twist angle is like $\delta$. Twist it too far and it snaps. On a line, pushing $\delta$ past 90° means the power can no longer increase, and the machines at the two ends slip out of step. That is a loss of **stability**.
+
+![Power carried rises with the angle δ up to a peak at 90°](fig:c-ps6-p-delta)
+
+In practice the line is run well below the peak (with δ around 30° to 45°) to keep a safety margin for disturbances. Since $X$ grows with length, a longer line reaches that angle at a smaller power.
+
+You can see this in SIL terms. With rated voltage at both ends, $P = \dfrac{V^2}{Z_c\sin\beta\ell}\sin\delta = \text{SIL}\times\dfrac{\sin\delta}{\sin\beta\ell}$. For a 480 km line, $\beta\ell \approx 29^\circ$, so with $\delta = 30^\circ$ the line carries about 1 SIL. A shorter line, with smaller $\sin\beta\ell$, can carry several times its SIL at the same angle.
+
+### What limits each length of line
+
+![How much a line can carry (as a multiple of SIL) falls as the line gets longer](fig:c-ps6-loadability)
 
 ```formula
-| Line length | What limits it |
-|---|---|
-| Short (up to ~80 km) | **thermal** limit (conductor heating, sag) |
-| Medium (~80–300 km) | **voltage drop** limit |
-| Long (above ~300 km) | **stability** limit: $X$ grows with length, so $P_{max}$ falls |
+| Line length | What limits it | Why |
+|---|---|---|
+| Short (up to ~80 km) | **thermal** limit | $X$ is small, so voltage and stability are easy; the current would overheat the conductor and make it sag first |
+| Medium (~80–300 km) | **voltage drop** limit | the drop $I(R\cos\phi + X\sin\phi)$ grows with length and hits the usual 5 % limit first |
+| Long (above ~300 km) | **stability** limit | $X$ grows with length, so $P_{max} = V_SV_R/X$ falls |
 ```
 
-So the load-carrying capability of a long AC line is set mainly by **stability**, and it **falls as the line gets longer** (roughly ∝ 1/length).
+So the load-carrying capability of a long AC line is set mainly by **stability**, and it **falls as the line gets longer**.
 
 ```example Lower operating voltage
 :::given
 A line has maximum power transfer $P$ at 800 kV. It is run at 400 kV with $X$ unchanged.
 :::find
 New maximum power.
-:::step $P_{max} \propto V^2$
-ratio $= (400/800)^2$
-:::step Square
+:::step $P_{max} = V_SV_R/X$, and both voltages are halved
+$P_{max} \propto V^2$
+:::step Ratio $= (400/800)^2$
 $(1/2)^2 = 1/4$
 :::answer
 $P/4$.
@@ -3760,24 +4489,28 @@ $P/4$.
 
 ### Ways to raise the power limit
 
-- Higher voltage ($P \propto V^2$).
-- **Series capacitors**: cancel part of $X$ → smaller $X$ → larger $P_{max}$.
+Every method attacks the formula $P_{max} = V_SV_R/X$:
+- Higher voltage (raises $V_SV_R$, so $P \propto V^2$).
+- **Series capacitors**: cancel part of $X$, so $P_{max}$ rises.
 - Bundled conductors and double circuits (smaller $X$).
-- For very long distances and very large blocks of power, **HVDC** has no stability limit of this kind.
+- Holding the voltage up with static VAR compensators (keeps $V_R$ from sagging).
+- For very long distances and very large blocks of power, **HVDC**, which has no angle-stability limit of this kind.
 
 ```example Choosing a configuration
 :::given
-A 500 MW nuclear station, 300 km from the load centre.
+A 500 MW power station, 300 km from the load centre.
 :::find
 Which line suits best?
-:::step SIL of one 400 kV line
+:::step SIL of one 400 kV circuit
 $400$ MW (from the table)
-:::step One 400 kV single circuit is just below 500 MW and gives no back-up
-not enough
+:::step At 300 km a line can carry roughly 1.3 to 1.4 SIL (loadability curve)
+$\approx 520$ to $560$ MW per circuit
+:::step So one circuit can just carry 500 MW, with almost nothing to spare. If that one circuit trips, the whole station is cut off
+not reliable enough
 :::step Two 400 kV circuits (double circuit)
-$2\times400 = 800$ MW, and one can fail without losing the station
+each carries 250 MW normally; if one trips, the other can carry the full 500 MW
 :::answer
-A **400 kV double-circuit** line. (A 220 kV line has SIL of only ~121 MW; 765 kV would be oversized for 500 MW.)
+A **400 kV double-circuit** line. A 220 kV line (SIL about 121 MW) would need many circuits; 765 kV (SIL about 1460 MW) would be far bigger than needed for 500 MW.
 ```
 
 ## The Ferranti effect
@@ -3786,36 +4519,62 @@ A **400 kV double-circuit** line. (A 220 kV line has SIL of only ~121 MW; 765 kV
 **Ferranti effect:** at **no load or light load**, the receiving-end voltage of a long line becomes **higher** than the sending-end voltage.
 ```
 
-### Why it happens (in plain words)
+It is just the "below SIL" case pushed to the extreme: with no load at all, the line has only its surplus VAR and nothing to use it up.
 
-At no load the only current is the **charging current** $I_C$ of the capacitance. Follow the phasors one at a time:
-1. $I_C$ **leads** $V_R$ by 90°.
+### Why it happens, step by step on the phasor diagram
+
+At no load the only current is the **charging current** $I_C$ of the capacitance.
+1. $I_C$ **leads** $V_R$ by 90° (it is a capacitor current).
 2. The drop across the inductance, $jX_LI_C$, leads $I_C$ by another 90°.
 3. So this drop is 180° from $V_R$: it points **opposite** to $V_R$.
-4. $V_S = V_R + jX_LI_C$ is therefore $V_R$ **minus** a little bit. So
-
+4. $V_S = V_R + jX_LI_C$ is therefore $V_R$ **minus** a little bit:
 $$V_S = V_R - X_LI_C \quad\Rightarrow\quad V_R > V_S$$
 
+![Ferranti effect: at no load the charging current makes the receiving voltage rise](fig:c-ps6-ferranti)
+
+In plain words: a capacitive current flowing through an inductance **raises** the voltage instead of dropping it. The inductance and capacitance are partly in resonance.
+
+### How big is the rise? Two ways to the same answer
+
+**Way 1, from the exact equations.** In topic 3 we found $V_R = V_S/\cos\beta\ell$ at no load. For a small angle, $\cos\theta \approx 1 - \theta^2/2$, so $1/\cos\theta \approx 1 + \theta^2/2$. Hence
+$$\frac{V_R - V_S}{V_S} \approx \frac{(\beta\ell)^2}{2}$$
+
+**Way 2, from the circuit.** The charging current is not the same everywhere: it is zero at the open receiving end and grows steadily towards the sending end. At distance $x$ from the receiving end, the current is the charging of the $x$ km beyond it: $V\omega c\,x$. Across a slice $dx$ it makes a "rise" of $(V\omega c\,x)(\omega l\,dx)$. Add up all the slices from $0$ to $\ell$ (the sum of $x\,dx$ is $\ell^2/2$):
+$$\text{rise} = V\omega^2lc\,\frac{\ell^2}{2}\quad\Rightarrow\quad \frac{\text{rise}}{V} = \frac{\omega^2lc\,\ell^2}{2} = \frac{(\beta\ell)^2}{2}$$
+(since $\beta = \omega\sqrt{lc}$, $\beta^2 = \omega^2lc$).
+
+Way 2 shows clearly **why the rise grows with the square of the length**: a longer line has more charging current (one factor of $\ell$) and that current flows through more inductance (another factor of $\ell$).
+
 ```formula
-For a line of length $l$ (lossless, no load):
-$$\frac{V_R - V_S}{V_S} \approx \frac{\omega^2lc\,\ell^2}{2} = \frac{(\beta\ell)^2}{2}$$
-The rise grows with the **square of the length** and with frequency squared.
+For a lossless line at no load:
+$$\frac{V_R - V_S}{V_S} \approx \frac{(\beta\ell)^2}{2} = \frac{\omega^2lc\,\ell^2}{2}$$
+The rise grows with the **square of the length** and with **frequency squared**.
 ```
 
 ```example How big is the rise?
 :::given
-Overhead line at 50 Hz, $\beta = 0.06^\circ$/km (wavelength 6000 km). Length 300 km.
+Overhead line at 50 Hz, wavelength 6000 km, length 300 km.
 :::find
 Approximate Ferranti rise.
-:::step $\beta\ell$ in degrees
-$0.06\times300 = 18^\circ$
+:::step $\beta$ in degrees per km ($360^\circ$ per $6000$ km)
+$0.06^\circ$/km
+:::step $\beta\ell = 0.06\times300$
+$18^\circ$
 :::step In radians ($18^\circ = \pi/10$)
 $0.314$ rad
 :::step Square and halve
 $0.314^2/2 = 0.0987/2 = 0.049$
 :::answer
-About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
+About 5 % rise (it agrees with 400 → 420.6 kV in topic 3). At 600 km it would be about four times larger (about 20 %).
 ```
+
+### The cure: shunt reactors
+
+A **shunt reactor** is a big coil connected from the line to earth, usually at the receiving end. It draws a current that **lags** the voltage by 90°, exactly opposite to the leading charging current. The two cancel, so less net charging current flows through the line inductance, and the rise shrinks. In VAR terms, the reactor **absorbs** the surplus VAR that the line makes.
+
+![A shunt reactor draws a lagging current that cancels the line''s charging current](fig:c-ps6-reactor)
+
+At heavy load the line needs its own VAR, so the reactors are switched **out**.
 
 ```remember
 - It appears at **light load / no load**, on **long** lines (and on cables, which have high capacitance).
@@ -3824,16 +4583,16 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 - Also seen in the nominal-π model: $V_{R0} = V_S/A$ with $A < 1$ (topic 2).
 ```
 
-![Ferranti effect: at no load the charging current makes the receiving voltage rise](fig:c-ps6-ferranti)
-
 ## How the exam asks it
 
 ```remember
-- Capacitance makes VAR ($\propto V^2$); inductance uses VAR ($\propto I^2$).
+- Capacitance makes VAR ($V^2\omega c$ per km); inductance uses VAR ($I^2\omega l$ per km).
+- Balance when $V/I = \sqrt{l/c} = Z_c$: no reflected wave, flat voltage.
 - SIL $= V_L^2/Z_c$; flat voltage, unity pf; independent of length; 400 kV ≈ 400 MW.
-- Below SIL → voltage rises → shunt reactors. Above SIL → voltage falls → shunt/series capacitors.
-- Long lines are stability-limited; $P_{max} = V_SV_R/X \propto V^2$.
-- Ferranti: light load, $V_R > V_S$, rise ∝ length².
+- Below SIL → voltage rises → shunt reactors. Above SIL → voltage falls → shunt or series capacitors.
+- $P = \dfrac{V_SV_R}{X}\sin\delta$; $P_{max} = V_SV_R/X \propto V^2$.
+- Short lines: thermal limit. Medium: voltage-drop limit. Long: stability limit.
+- Ferranti: light load, $V_R > V_S$, rise $\approx(\beta\ell)^2/2$, ∝ length².
 ```
 
 ```watchout
@@ -3844,6 +4603,29 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 
 **Typical GATE-style question:** *"The Ferranti effect occurs on a long line when it is…"* **Lightly loaded or open at the receiving end**, giving $V_R > V_S$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-var-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 285">
+<line x1="70.0" y1="240.0" x2="600.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.0,240.0 596.0,237.0 596.0,243.0" fill="currentColor"/>
+<line x1="70.0" y1="240.0" x2="70.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,40.0 67.0,46.0 73.0,46.0" fill="currentColor"/>
+<text x="596.0" y="256.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">load (in multiples of SIL)</text>
+<text x="76.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">reactive power</text>
+<polyline points="70.0,160.8 590.0,160.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="70.0,240.0 75.2,240.0 80.4,239.9 85.6,239.7 90.8,239.5 96.0,239.2 101.2,238.9 106.4,238.4 111.6,238.0 116.8,237.4 122.0,236.8 127.2,236.2 132.4,235.4 137.6,234.6 142.8,233.8 148.0,232.9 153.2,231.9 158.4,230.8 163.6,229.7 168.8,228.6 174.0,227.3 179.2,226.0 184.4,224.7 189.6,223.2 194.8,221.8 200.0,220.2 205.2,218.6 210.4,216.9 215.6,215.2 220.8,213.4 226.0,211.5 231.2,209.6 236.4,207.6 241.6,205.5 246.8,203.4 252.0,201.2 257.2,199.0 262.4,196.6 267.6,194.3 272.8,191.8 278.0,189.3 283.2,186.8 288.4,184.1 293.6,181.4 298.8,178.7 304.0,175.9 309.2,173.0 314.4,170.0 319.6,167.0 324.8,164.0 330.0,160.8 335.2,157.6 340.4,154.4 345.6,151.0 350.8,147.7 356.0,144.2 361.2,140.7 366.4,137.1 371.6,133.5 376.8,129.8 382.0,126.0 387.2,122.2 392.4,118.3 397.6,114.3 402.8,110.3 408.0,106.2 413.2,102.1 418.4,97.8 423.6,93.6 428.8,89.2 434.0,84.8 439.2,80.4 444.4,75.8 449.6,71.2 454.8,66.6 460.0,61.9" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="330.0" y1="160.8" x2="330.0" y2="240.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="330.0" cy="160.8" r="4.5" fill="currentColor"/>
+<text x="330.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">SIL</text>
+<text x="421.0" y="148.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">VAR made by C (grows as V², nearly fixed)</text>
+<text x="434.0" y="77.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">VAR used by L (grows as I²)</text>
+<text x="200.0" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">made &gt; used:</text>
+<text x="200.0" y="130.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">voltage RISES</text>
+<text x="200.0" y="144.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(add shunt reactors)</text>
+<text x="491.2" y="190.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">used &gt; made:</text>
+<text x="491.2" y="204.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">voltage FALLS</text>
+<text x="491.2" y="217.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(add capacitors)</text>
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Where SIL comes from: the line''s two VAR ''taps'' balance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-sil', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
 <line x1="60.0" y1="264.0" x2="568.0" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="570.0,264.0 564.0,261.0 564.0,267.0" fill="currentColor"/>
@@ -3865,7 +4647,53 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="220.1" y="106.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load = SIL: flat voltage profile</text>
 <text x="220.1" y="190.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">heavy load (above SIL): voltage falls</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-p-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 276">
+<text x="590.0" y="220.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="70.0" y1="220.0" x2="580.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,220.0 576.0,217.0 576.0,223.0" fill="currentColor"/>
+<line x1="70.0" y1="220.0" x2="70.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,40.0 67.0,46.0 73.0,46.0" fill="currentColor"/>
+<text x="76.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<polyline points="70.0,220.0 75.3,214.8 80.5,209.7 85.8,204.5 91.1,199.4 96.3,194.3 101.6,189.3 106.8,184.2 112.1,179.3 117.4,174.3 122.6,169.4 127.9,164.6 133.2,159.9 138.4,155.2 143.7,150.6 148.9,146.1 154.2,141.7 159.5,137.3 164.7,133.1 170.0,129.0 175.3,125.0 180.5,121.1 185.8,117.3 191.1,113.7 196.3,110.1 201.6,106.8 206.8,103.5 212.1,100.4 217.4,97.4 222.6,94.6 227.9,92.0 233.2,89.5 238.4,87.1 243.7,85.0 248.9,82.9 254.2,81.1 259.5,79.4 264.7,77.9 270.0,76.6 275.3,75.4 280.5,74.4 285.8,73.6 291.1,73.0 296.3,72.5 301.6,72.3 306.8,72.2 312.1,72.3 317.4,72.5 322.6,73.0 327.9,73.6 333.2,74.4 338.4,75.4 343.7,76.6 348.9,77.9 354.2,79.4 359.5,81.1 364.7,82.9 370.0,85.0 375.3,87.1 380.5,89.5 385.8,92.0 391.1,94.6 396.3,97.4 401.6,100.4 406.8,103.5 412.1,106.8 417.4,110.1 422.6,113.7 427.9,117.3 433.2,121.1 438.4,125.0 443.7,129.0 448.9,133.1 454.2,137.3 459.5,141.7 464.7,146.1 470.0,150.6 475.3,155.2 480.5,159.9 485.8,164.6 491.1,169.4 496.3,174.3 501.6,179.3 506.8,184.2 512.1,189.3 517.4,194.3 522.6,199.4 527.9,204.5 533.2,209.7 538.4,214.8 543.7,220.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="306.8" y1="72.2" x2="306.8" y2="220.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="72.2" x2="306.8" y2="72.2" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="306.8" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<text x="543.7" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="64.0" y="72.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">P_max</text>
+<circle cx="148.9" cy="146.1" r="4.5" fill="#1f9d55"/>
+<text x="156.9" y="160.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">normal working point (δ ≈ 30°)</text>
+<text x="188.4" y="60.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable side: more δ gives more P</text>
+<text x="438.4" y="60.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">unstable side: more δ gives less P</text>
+<text x="345.0" y="262.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">P = (V_S · V_R / X) · sin δ ,  P_max = V_S · V_R / X  at δ = 90°</text>
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Power sent over a line against the angle δ between V_S and V_R</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-loadability', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 304">
+<line x1="70.0" y1="230.0" x2="600.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.0,230.0 596.0,227.0 596.0,233.0" fill="currentColor"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,40.0 67.0,46.0 73.0,46.0" fill="currentColor"/>
+<text x="76.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">power it can carry (× SIL)</text>
+<polyline points="70.0,86.0 139.3,95.0 174.0,117.5 208.7,137.8 278.0,158.0 347.3,171.5 416.7,179.6 486.0,185.0 555.3,189.5 590.0,191.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="139.3" y1="230.0" x2="139.3" y2="52.2" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="230.0" x2="330.0" y2="52.2" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="104.7" y="56.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">thermal</text>
+<text x="104.7" y="71.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">limit</text>
+<text x="234.7" y="56.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">voltage-drop limit</text>
+<text x="460.0" y="56.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">stability limit</text>
+<text x="330.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line length (km)</text>
+<line x1="70.0" y1="185.0" x2="590.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="64.0" y="185.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="64.0" y="140.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="64.0" y="95.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="139.3" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">80</text>
+<text x="330.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300</text>
+<text x="590.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">600</text>
+<text x="345.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Approximate (St. Clair curve). The longer the line, the less power it can carry.</text>
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How much power an AC line can carry, against its length</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-ferranti', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 295">
 <line x1="80.0" y1="235.0" x2="451.0" y2="235.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="460.0,235.0 451.0,239.1 451.0,230.9" fill="#2f6bff"/>
 <text x="460.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_R</text>
@@ -3878,59 +4706,128 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="310.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At no load the only current is the charging current I_c.</text>
 <text x="310.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Its drop across X points backwards, so V_R ends up bigger than V_S.</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves', '## Why waves travel on a line
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-sil-ferranti') AND cs.slug = 'main'), 'c-ps6-reactor', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 262">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Cure for the Ferranti rise: a shunt reactor at the receiving end</text>
+<circle cx="70.0" cy="125.0" r="20" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 60.0 125.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="70.0" x2="70.0" y2="105.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="145.0" x2="70.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="70.0" x2="180.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M 180.0 70.0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 " stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="230.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">line X</text>
+<line x1="280.0" y1="70.0" x2="600.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="70.0" y1="180.0" x2="600.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="400.0" y1="70.0" x2="400.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="388.0" y1="120.0" x2="412.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/><line x1="388.0" y1="130.0" x2="412.0" y2="130.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="400.0" y1="130.0" x2="400.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="382.0" y="125.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">line''s own C</text>
+<line x1="540.0" y1="70.0" x2="540.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M 540.0 100.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="150.0" x2="540.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="560.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">shunt reactor</text>
+<line x1="415.0" y1="92.0" x2="415.0" y2="106.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="415.0,112.0 412.3,106.0 417.7,106.0" fill="#2f6bff"/>
+<text x="424.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I_C (leads V by 90°)</text>
+<line x1="555.0" y1="158.0" x2="555.0" y2="168.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="555.0,174.0 552.3,168.0 557.7,168.0" fill="#e5484d"/>
+<text x="566.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I_L (lags V by 90°)</text>
+<text x="345.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The reactor''s current lags V by 90°; the charging current leads V by 90°. They cancel.</text>
+<text x="345.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">So almost no current flows through the line X at no load, and the voltage stops rising.</text>
+<text x="345.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">At heavy load the reactor is switched off (then the line needs all its own VAR).</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves'), 1, 'Travelling waves', '## Why a sudden change travels as a wave
 
 So far we looked at a line in **steady state**: 50 Hz voltages that have been on for a long time. Now think of a **sudden** event: lightning strikes the line, or a breaker closes. The voltage at that point jumps suddenly. Does the far end feel it at the same instant? No.
 
-To charge the next small piece of line, current must flow through the inductance of the piece before it, and inductance does not let current change instantly. So the voltage spreads along the line piece by piece, as a **wave**, at a definite speed.
+Hold one end of a long rope lying on the floor and flick it. A hump runs along the rope; the far end does not move until the hump gets there. A line is the same. Picture it as a long row of small capacitors (the shunt capacitance of each piece) joined by small inductors (the series inductance of each piece). To charge the next capacitor, current must flow through the inductor before it, and an inductor does not let its current change instantly. So the voltage reaches each piece a little later than the one before: it spreads along the line as a **wave**, at a definite speed.
+
+## Speed of the wave, and why the line looks like a resistance
+
+Close a switch at $t = 0$ and put a steady voltage $V$ onto one end of a long lossless line ($l$ henry and $c$ farad per metre). A **wavefront** moves along the line at some speed $v$. Behind the front the wire is at voltage $V$ and carries a current $I$; ahead of it, nothing has happened yet.
+
+![A wavefront moving along the line: behind it the line is charged and carrying current](fig:c-ps6-wavefront)
+
+Look at what happens in a short time $dt$. The front moves forward by $v\,dt$.
+
+1. **Charge.** The new piece of length $v\,dt$ is charged to $V$, so it takes a charge $c\,(v\,dt)\,V$. This charge is brought in by the current: $I\,dt = c\,v\,dt\,V$, so
+$$I = c\,v\,V$$
+2. **Flux.** The same new piece now carries the current $I$, so it gains a magnetic flux $l\,(v\,dt)\,I$. By Faraday''s law, a flux growing at this rate needs a voltage equal to its rate of change:
+$$V = \frac{l\,v\,dt\,I}{dt} = l\,v\,I$$
+
+Now combine the two results.
+- **Multiply** them: $IV = (cvV)(lvI)$, so $v^2lc = 1$ and $v = \dfrac{1}{\sqrt{lc}}$.
+- **Divide** them: from step 1, $V/I = 1/(cv)$; from step 2, $V/I = lv$. Multiply these two expressions for $V/I$: $(V/I)^2 = l/c$, so $\dfrac{V}{I} = \sqrt{\dfrac{l}{c}} = Z_c$.
 
 ```definition
 - A **surge** (travelling wave) is a sudden voltage (and its current) moving along a line.
-- **Speed:** $v = \dfrac{1}{\sqrt{lc}}$ ≈ $3\times10^5$ km/s on an overhead line (the speed of light); about half of that in a cable (higher $c$ and permittivity).
-- Voltage and current waves travel together with $\dfrac{v}{i} = Z_c$ (the surge impedance, topic 3).
+- **Speed:** $v = \dfrac{1}{\sqrt{lc}}$ ≈ $3\times10^5$ km/s on an overhead line (the speed of light, as topic 3 showed); about half of that in a cable (higher $c$ because of the insulation).
+- Voltage and current waves travel together with $\dfrac{V}{I} = Z_c$ (the surge impedance, topic 3).
 ```
 
-So for a wave, the line behaves like a **resistance $Z_c$**. That one fact solves most surge questions.
+So **to a wave, the line looks like a resistance $Z_c$.** This is a strange resistance: it does not heat up. The energy the source pushes in is stored in the newly charged and magnetised line, half in the electric field ($\tfrac12cV^2$ per metre) and half in the magnetic field ($\tfrac12lI^2$ per metre; these are equal because $V/I = \sqrt{l/c}$). That one fact, "the line is a resistance $Z_c$", solves most surge questions.
 
 ## Lightning stroke on a line
 
-When lightning injects a current $I$ at some point, the line on **both sides** carries the wave away. Each side looks like $Z_c$, so the stroke "sees" two $Z_c$ in parallel, that is $Z_c/2$.
+When lightning injects a current $I$ in the middle of a line, the charge can run away in **both directions**. Each side of the line looks like a resistance $Z_c$, so the stroke sees two $Z_c$ in parallel, which is $Z_c/2$.
+
+![Lightning current splits: half travels each way along the line](fig:c-ps6-lightning)
 
 ```formula
-$$V = I\times\frac{Z_c}{2}, \qquad \text{each wave: } \frac{I}{2}\ \text{amperes travelling each way}$$
+$$V = I\times\frac{Z_c}{2}, \qquad \text{each wave carries } \frac{I}{2}\ \text{travelling each way}$$
 ```
 
-```example Lightning on a 400 kV line
+```example Lightning stroke in the middle of a line
 :::given
 Stroke current 10 kA (peak); $Z_c = 250\ \Omega$.
 :::find
 Over-voltage of the travelling waves.
 :::step The line seen from the stroke point: two $Z_c$ in parallel
 $250/2 = 125\ \Omega$
-:::step Voltage
-$10\ \text{kA}\times125\ \Omega$
+:::step Voltage $= 10\ \text{kA}\times125\ \Omega$
+$10\,000\times125$ V
 :::step Multiply
 $1250$ kV
 :::answer
-1250 kV, travelling both ways, each wave carrying 5 kA ($5\ \text{kA}\times250\ \Omega = 1250$ kV ✓).
+1250 kV, travelling both ways, each wave carrying 5 kA. Check: $5\ \text{kA}\times250\ \Omega = 1250$ kV ✓. Even a modest stroke gives a voltage far above the line''s normal voltage, which is why lines need earth wires and arresters.
 ```
 
 ## What happens at a junction
 
-When a wave reaches a point where the impedance changes (the end of the line, a joint with a cable, a transformer), the wave cannot simply carry on: the ratio $v/i$ must suddenly change. So part of the wave **bounces back** (reflected wave) and part **goes on** (transmitted wave).
+When a wave reaches a point where the impedance changes (the end of the line, a joint with a cable, a transformer), it cannot simply carry on unchanged: on the new side the ratio $V/I$ has to be $Z_2$, not $Z_1$. So the wave splits. Part **bounces back** (the reflected wave) and part **goes on** (the transmitted wave).
 
-Let the wave come along a line of impedance $Z_1$ and meet $Z_2$. Two rules hold at the junction:
-1. The voltage on both sides of the junction is the same: $V + V_{ref} = V_{tr}$.
-2. The current on both sides is the same: $\dfrac{V}{Z_1} - \dfrac{V_{ref}}{Z_1} = \dfrac{V_{tr}}{Z_2}$ (the reflected current flows back, so it is subtracted).
+![A wave meeting a junction: part is reflected and part is transmitted](fig:c-ps6-junction)
 
-Solving these two gives:
+Let an incident wave $V$ come along a line of impedance $Z_1$ and meet $Z_2$. Call the reflected wave $V_r$ and the transmitted wave $V_t$. Two rules hold at the junction, because it is just one point of wire:
+
+1. **Same voltage on both sides:** $V + V_r = V_t$.
+2. **Same current on both sides.** Each wave''s current is its voltage divided by the impedance of its line. The reflected wave runs backwards, so its current is subtracted:
+$$\frac{V}{Z_1} - \frac{V_r}{Z_1} = \frac{V_t}{Z_2}$$
+
+Now solve.
+- From rule 1, $V_r = V_t - V$. Put this into rule 2: $\dfrac{V - (V_t - V)}{Z_1} = \dfrac{V_t}{Z_2}$, that is $\dfrac{2V - V_t}{Z_1} = \dfrac{V_t}{Z_2}$.
+- Multiply out: $2VZ_2 - V_tZ_2 = V_tZ_1$, so $V_t(Z_1 + Z_2) = 2VZ_2$.
+- So $V_t = V\dfrac{2Z_2}{Z_1 + Z_2}$, and $V_r = V_t - V = V\dfrac{2Z_2 - Z_1 - Z_2}{Z_1 + Z_2} = V\dfrac{Z_2 - Z_1}{Z_1 + Z_2}$.
 
 ```formula
-$$\Gamma = \frac{V_{ref}}{V} = \frac{Z_2 - Z_1}{Z_2 + Z_1} \qquad (\text{reflection coefficient})$$
-$$\tau = \frac{V_{tr}}{V} = \frac{2Z_2}{Z_1 + Z_2} \qquad (\text{transmission coefficient}), \qquad \tau = 1 + \Gamma$$
+$$\Gamma = \frac{V_r}{V} = \frac{Z_2 - Z_1}{Z_2 + Z_1} \qquad (\text{reflection coefficient})$$
+$$\tau = \frac{V_t}{V} = \frac{2Z_2}{Z_1 + Z_2} \qquad (\text{transmission coefficient}), \qquad \tau = 1 + \Gamma$$
 $Z_1$ = the line the wave **comes from**; $Z_2$ = what it **meets**.
 ```
+
+### A shortcut that explains everything: "2V behind $Z_1$"
+
+Look at the answer $V_t = 2V\cdot\dfrac{Z_2}{Z_1 + Z_2}$. That is exactly the potential-divider result for a source of **$2V$** in series with **$Z_1$**, feeding $Z_2$.
+
+![Seen from the junction, the arriving wave acts like a source of 2V behind Z1](fig:c-ps6-thevenin-end)
+
+So whenever a wave $V$ arrives on a line $Z_1$, you can replace the whole line by this simple circuit and just solve it. This one picture gives all the special ends at once:
+- **Open end** ($Z_2 = \infty$): no current flows, so the full $2V$ appears. The voltage **doubles**.
+- **Short-circuited end** ($Z_2 = 0$): the voltage is 0.
+- **Matched end** ($Z_2 = Z_1$): the divider halves $2V$, giving $V$. The wave goes on as if nothing changed, and **nothing is reflected**.
+
+### Why the voltage doubles at an open end: the energy view
+
+Before the wave arrives, each metre behind it holds energy $\tfrac12cV^2 + \tfrac12lI^2 = cV^2$ (the two halves are equal). At the open end the current is forced to zero, yet the source keeps pushing in energy at the same rate $VI$, and nothing can leave. So in the region the reflected wave has already passed through, each metre ends up holding **twice** the energy, $2cV^2$, and all of it is now electric (the current is zero there):
+$$\tfrac12c\,V_{\text{new}}^2 = 2cV^2\quad\Rightarrow\quad V_{\text{new}} = 2V$$
 
 ## Special ends you must know
 
@@ -3944,24 +4841,39 @@ $Z_1$ = the line the wave **comes from**; $Z_2$ = what it **meets**.
 | Capacitor: first instant | behaves as short | $-1$ | 0, then rises to $2V$ |
 ```
 
-Why the inductor acts as an open circuit at first: its current cannot jump, so at $t = 0^+$ it takes **no** current, just like an open end. Later it behaves like a short (DC), and the voltage across it decays. A capacitor is the opposite: its voltage cannot jump, so at first it is a short.
+![A voltage wave meeting an open end and a short-circuited end](fig:c-ps6-waves)
+
+### An inductor or capacitor at the end
+
+Use the "2V behind $Z_1$" circuit again; now it is a simple RL or RC circuit.
+
+- **Inductor $L$.** Its current cannot jump, so at the first instant it takes **no** current, just like an open end: the voltage across it is $2V$. As its current builds up, the voltage across it falls:
+$$v_L = 2V\,e^{-t/T},\qquad T = \frac{L}{Z_1}$$
+After a long time it behaves like a short (for a steady voltage) and the voltage is 0.
+- **Capacitor $C$.** Its voltage cannot jump, so at the first instant it is like a **short**: 0 V. Then it charges up:
+$$v_C = 2V\left(1 - e^{-t/T}\right),\qquad T = Z_1C$$
+After a long time it is like an open end: $2V$.
+
+![Voltage at an inductor end and at a capacitor end, against time](fig:c-ps6-lc-ends)
+
+A capacitor at the end makes the voltage rise **slowly**. That is why surge capacitors are put near rotating machines: they soften the steep front of a surge.
 
 ```example Wave meeting a reactor
 :::given
 A 1 pu step wave reaches a line terminated in a reactor.
 :::find
 Voltage across the reactor at the instant the wave arrives.
-:::step Reactor at $t = 0^+$ behaves like an open end
+:::step Reactor at the first instant behaves like an open end
 $\Gamma = +1$
 :::step Voltage = incident + reflected
 $1 + 1 = 2$ pu
 :::answer
-2 pu (then it decays towards zero).
+2 pu (then it decays towards zero with time constant $L/Z_1$).
 ```
 
 ```example Matched end
 :::given
-$Z_0 = 300\ \Omega$ terminated in a 300 Ω resistor.
+$Z_1 = 300\ \Omega$ terminated in a 300 Ω resistor.
 :::find
 Reflection coefficient.
 :::step $\Gamma = (300 - 300)/(300 + 300)$
@@ -3987,21 +4899,50 @@ $-0.6\times50 = -30$ kV
 20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
 ```
 
-```remember
-- A short **cable section** in front of a substation lowers the surge reaching the equipment, because its low $Z_c$ gives a small $\tau$.
-- The open end of a line sees **double** the incoming voltage. This is why line ends and transformers need surge arresters.
+## Many reflections: the Bewley lattice diagram
+
+On a line of finite length, the reflected wave travels back to the source end and reflects **again**, then again at the far end, and so on. To keep track of all these trips, draw a **lattice diagram** (Bewley diagram): distance along the line goes across, time goes down, and each wave is a slanted line bouncing between the two ends. Every time a wave arrives at an end, multiply it by that end''s $\Gamma$.
+
+![Bewley lattice: a wave bouncing between a source end (Γ = −0.5) and an open end (Γ = +1)](fig:c-ps6-lattice)
+
+```example Voltage at an open end, trip by trip
+:::given
+A source of EMF $E$ with internal resistance $R_s = Z_c/3$ is switched onto an open-ended line. The travel time along the line is $T$.
+:::find
+The voltage at the open end over time.
+:::step Wave launched: the source sees $Z_c$, so by the potential divider $V = E\,\dfrac{Z_c}{Z_c + Z_c/3}$
+$V = \tfrac34E$; take $V = 100$ kV, so $E = 133.3$ kV
+:::step Source-end reflection coefficient $\Gamma_S = \dfrac{R_s - Z_c}{R_s + Z_c} = \dfrac{1/3 - 1}{1/3 + 1}$
+$\dfrac{-2/3}{4/3} = -0.5$
+:::step Time $T$: 100 kV arrives at the open end ($\Gamma = +1$), so 100 kV is reflected
+open-end voltage $100 + 100 = 200$ kV
+:::step Time $3T$: the 100 kV wave reflected at the source comes back as $-50$ kV, and doubles at the open end
+$200 - 100 = 100$ kV
+:::step Time $5T$: next it returns as $+25$ kV, doubled
+$100 + 50 = 150$ kV
+:::step Time $7T$: $-12.5$ kV, doubled
+$150 - 25 = 125$ kV
+:::answer
+200, 100, 150, 125, … The swings shrink by half each round trip, and the voltage settles at **133.3 kV**, which is the source EMF $E$, as it must be: in the end no current flows into an open line, so the source''s internal resistance drops nothing. For a 300 km overhead line, $T = 300/(3\times10^5)$ s $= 1$ ms, so all this is over in about 10 ms.
 ```
 
-![A voltage wave meeting an open end and a short-circuited end](fig:c-ps6-waves)
+## Protecting equipment from surges
+
+```remember
+- A short **cable section** in front of a substation lowers the surge reaching the equipment, because its low $Z_c$ gives a small $\tau$ (as in the 400 Ω to 100 Ω example: only 0.4 of the wave gets in).
+- The open end of a line, and a transformer winding (which acts like an open end at first), see **double** the incoming voltage. This is why line ends and transformers need **surge arresters**, which conduct heavily above a set voltage and send the surge to earth.
+```
 
 ## How the exam asks it
 
 ```remember
-- For a wave, the line is a resistance $Z_c$; $v = 1/\sqrt{lc}$.
-- Lightning: $V = I Z_c/2$.
+- For a wave, the line is a resistance $Z_c = \sqrt{l/c}$; $v = 1/\sqrt{lc}$.
+- Lightning in mid-line: $V = I Z_c/2$.
 - $\Gamma = (Z_2 - Z_1)/(Z_2 + Z_1)$, $\tau = 2Z_2/(Z_1 + Z_2) = 1 + \Gamma$.
+- Arriving wave = source of $2V$ behind $Z_1$.
 - Open end: $2V$; short: 0; matched: no reflection.
-- Inductor: open at first (2V); capacitor: short at first (0).
+- Inductor: open at first ($2V$), time constant $L/Z_1$. Capacitor: short at first (0), time constant $Z_1C$.
+- Lattice: multiply by each end''s $\Gamma$ on every arrival; the final value is the steady-state answer.
 ```
 
 ```watchout
@@ -4012,6 +4953,86 @@ $-0.6\times50 = -30$ kV
 
 **Typical GATE-style question:** *"A voltage surge reaches an open-circuited end of a line. The voltage there becomes…"* **Twice the incident voltage.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-wavefront', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 268">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A switched-on voltage moves along the line as a wave front</text>
+<rect x="40" y="70" width="340" height="70" fill="#2f6bff" fill-opacity="0.15" stroke="none"/>
+<line x1="40.0" y1="70.0" x2="640.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="140.0" x2="640.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="64.0" x2="380.0" y2="146.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="210.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">already reached: voltage V,</text>
+<text x="210.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current I</text>
+<text x="520.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">not reached yet: 0 V, 0 A</text>
+<line x1="386.0" y1="55.0" x2="442.0" y2="55.0" stroke="#e5484d" stroke-width="2"/><polygon points="450.0,55.0 442.0,58.6 442.0,51.4" fill="#e5484d"/>
+<text x="420.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">speed v</text>
+<rect x="380" y="70" width="50" height="70" fill="#d9822b" fill-opacity="0.18" stroke="#d9822b" stroke-dasharray="3 3"/>
+<text x="405.0" y="156.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">v·dt</text>
+<text x="345.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">In a small time dt the front moves on by v·dt. That new piece of line must be filled:</text>
+<text x="345.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">charge it gets = (c·v·dt)·V   →   current I = c·v·V</text>
+<text x="345.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">magnetic flux it gets = (l·v·dt)·I   →   voltage V = l·v·I</text>
+<text x="345.0" y="252.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Multiply the two: v = 1/√(lc).   Divide them: V/I = √(l/c) = Z_c.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-lightning', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 212">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lightning strikes the middle of a line</text>
+<line x1="40.0" y1="110.0" x2="650.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="352,34 330,72 345,72 325,106 362,62 346,62 366,34" fill="#d9822b" stroke="#d9822b"/>
+<text x="380.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">current I</text>
+<line x1="320.0" y1="124.0" x2="188.0" y2="124.0" stroke="#e5484d" stroke-width="2"/><polygon points="180.0,124.0 188.0,120.4 188.0,127.6" fill="#e5484d"/>
+<text x="250.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I/2</text>
+<line x1="370.0" y1="124.0" x2="502.0" y2="124.0" stroke="#e5484d" stroke-width="2"/><polygon points="510.0,124.0 502.0,127.6 502.0,120.4" fill="#e5484d"/>
+<text x="440.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I/2</text>
+<text x="120.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">this side looks like Z_c</text>
+<text x="570.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">this side looks like Z_c</text>
+<text x="345.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The stroke sees two Z_c in parallel = Z_c / 2,</text>
+<text x="345.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">so the voltage of the waves is V = I × Z_c / 2  (each wave carries I/2).</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-junction', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 258">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A wave reaches a junction where the surge impedance changes</text>
+<line x1="40.0" y1="70.0" x2="350.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="130.0" x2="350.0" y2="130.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="350" y="80" width="300" height="40" fill="#8a8f98" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
+<line x1="350.0" y1="50.0" x2="350.0" y2="150.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="190.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">overhead line, Z₁</text>
+<text x="500.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cable, Z₂</text>
+<line x1="120.0" y1="48.0" x2="292.0" y2="48.0" stroke="#2f6bff" stroke-width="2"/><polygon points="300.0,48.0 292.0,51.6 292.0,44.4" fill="#2f6bff"/>
+<text x="210.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V</text>
+<line x1="300.0" y1="152.0" x2="128.0" y2="152.0" stroke="#e5484d" stroke-width="2"/><polygon points="120.0,152.0 128.0,148.4 128.0,155.6" fill="#e5484d"/>
+<text x="210.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reflected Γ·V</text>
+<line x1="400.0" y1="60.0" x2="592.0" y2="60.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,60.0 592.0,63.6 592.0,56.4" fill="#1f9d55"/>
+<text x="500.0" y="47.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">transmitted τ·V</text>
+<text x="345.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rule 1: at the joint there is only one voltage:  V + ΓV = τV</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rule 2: current in = current out:  V/Z₁ − ΓV/Z₁ = τV/Z₂</text>
+<text x="345.0" y="244.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Γ = (Z₂ − Z₁)/(Z₂ + Z₁),    τ = 2Z₂/(Z₁ + Z₂) = 1 + Γ</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-thevenin-end', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The handy trick: at the end, the arriving wave acts like a source 2V behind Z₁</text>
+<line x1="40.0" y1="70.0" x2="230.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="40.0" y1="140.0" x2="230.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230.0" y="60.0" width="70.0" height="90.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="265.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z₂</text>
+<line x1="70.0" y1="55.0" x2="182.0" y2="55.0" stroke="#2f6bff" stroke-width="2"/><polygon points="190.0,55.0 182.0,58.6 182.0,51.4" fill="#2f6bff"/>
+<text x="130.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">incident V on line Z₁</text>
+<text x="345.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">same as</text>
+<circle cx="430.0" cy="105.0" r="22" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M 420.0 105.0 q 5 -9 10 0 t 10 0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="400.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2V</text>
+<line x1="430.0" y1="70.0" x2="430.0" y2="83.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="127.0" x2="430.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="480.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="480.0" y="61.0" width="70.0" height="18.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="515.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Z₁</text>
+<line x1="550.0" y1="70.0" x2="620.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="140.0" x2="620.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="605.0" y="85.0" width="30.0" height="40.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="648.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Z₂</text>
+<line x1="620.0" y1="70.0" x2="620.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="620.0" y1="125.0" x2="620.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Voltage at the end = 2V × Z₂/(Z₁ + Z₂) = τV  (a simple potential divider)</text>
+<text x="345.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Open end (Z₂ = ∞): 2V.    Short (Z₂ = 0): 0.    Matched (Z₂ = Z₁): V.</text>
+<text x="345.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Put an L or a C in place of Z₂ and it is a simple RL or RC circuit with resistance Z₁.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-waves', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 270">
 <text x="330.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Open end: wave reflects with the same sign</text>
 <line x1="40.0" y1="80.0" x2="460.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -4029,7 +5050,79 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="480.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V becomes 0, I doubles</text>
 <text x="330.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reflection coefficient of voltage = (ZL − Zc)/(ZL + Zc); matched end (ZL = Zc): no reflection</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-lc-ends', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 262">
+<line x1="60.0" y1="175.0" x2="320.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,175.0 316.0,172.0 316.0,178.0" fill="currentColor"/>
+<line x1="60.0" y1="175.0" x2="60.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,45.0 57.0,51.0 63.0,51.0" fill="currentColor"/>
+<text x="316.0" y="191.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
+<text x="66.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage at end</text>
+<polyline points="60.0,70.7 62.5,75.7 65.0,80.6 67.5,85.2 70.0,89.6 72.5,93.7 75.0,97.7 77.5,101.5 80.0,105.1 82.5,108.5 85.0,111.7 87.5,114.8 90.0,117.7 92.5,120.5 95.0,123.2 97.5,125.7 100.0,128.1 102.5,130.4 105.0,132.6 107.5,134.6 110.0,136.6 112.5,138.5 115.0,140.3 117.5,142.0 120.0,143.6 122.5,145.1 125.0,146.6 127.5,147.9 130.0,149.3 132.5,150.5 135.0,151.7 137.5,152.9 140.0,153.9 142.5,155.0 145.0,155.9 147.5,156.9 150.0,157.8 152.5,158.6 155.0,159.4 157.5,160.2 160.0,160.9 162.5,161.6 165.0,162.2 167.5,162.8 170.0,163.4 172.5,164.0 175.0,164.5 177.5,165.0 180.0,165.5 182.5,166.0 185.0,166.4 187.5,166.9 190.0,167.2 192.5,167.6 195.0,168.0 197.5,168.3 200.0,168.7 202.5,169.0 205.0,169.3 207.5,169.5 210.0,169.8 212.5,170.1 215.0,170.3 217.5,170.5 220.0,170.7 222.5,171.0 225.0,171.2 227.5,171.3 230.0,171.5 232.5,171.7 235.0,171.8 237.5,172.0 240.0,172.1 242.5,172.3 245.0,172.4 247.5,172.5 250.0,172.7 252.5,172.8 255.0,172.9 257.5,173.0 260.0,173.1 262.5,173.2 265.0,173.3 267.5,173.4 270.0,173.4 272.5,173.5 275.0,173.6 277.5,173.7 280.0,173.7 282.5,173.8 285.0,173.8 287.5,173.9 290.0,174.0 292.5,174.0 295.0,174.1 297.5,174.1 300.0,174.1 302.5,174.2 305.0,174.2 307.5,174.3 310.0,174.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="70.7" x2="310.0" y2="70.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="54.0" y="70.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2V</text>
+<text x="185.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Inductor at the end</text>
+<text x="185.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">time constant L/Z₁</text>
+<line x1="400.0" y1="175.0" x2="660.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,175.0 656.0,172.0 656.0,178.0" fill="currentColor"/>
+<line x1="400.0" y1="175.0" x2="400.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,45.0 397.0,51.0 403.0,51.0" fill="currentColor"/>
+<text x="656.0" y="191.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
+<text x="406.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage at end</text>
+<polyline points="400.0,175.0 402.5,169.9 405.0,165.1 407.5,160.5 410.0,156.1 412.5,151.9 415.0,148.0 417.5,144.2 420.0,140.6 422.5,137.2 425.0,133.9 427.5,130.9 430.0,127.9 432.5,125.1 435.0,122.5 437.5,119.9 440.0,117.5 442.5,115.3 445.0,113.1 447.5,111.0 450.0,109.0 452.5,107.2 455.0,105.4 457.5,103.7 460.0,102.1 462.5,100.5 465.0,99.1 467.5,97.7 470.0,96.4 472.5,95.1 475.0,93.9 477.5,92.8 480.0,91.7 482.5,90.7 485.0,89.7 487.5,88.8 490.0,87.9 492.5,87.1 495.0,86.3 497.5,85.5 500.0,84.8 502.5,84.1 505.0,83.4 507.5,82.8 510.0,82.2 512.5,81.7 515.0,81.1 517.5,80.6 520.0,80.1 522.5,79.7 525.0,79.2 527.5,78.8 530.0,78.4 532.5,78.0 535.0,77.7 537.5,77.3 540.0,77.0 542.5,76.7 545.0,76.4 547.5,76.1 550.0,75.8 552.5,75.6 555.0,75.4 557.5,75.1 560.0,74.9 562.5,74.7 565.0,74.5 567.5,74.3 570.0,74.1 572.5,74.0 575.0,73.8 577.5,73.6 580.0,73.5 582.5,73.4 585.0,73.2 587.5,73.1 590.0,73.0 592.5,72.9 595.0,72.8 597.5,72.7 600.0,72.6 602.5,72.5 605.0,72.4 607.5,72.3 610.0,72.2 612.5,72.1 615.0,72.1 617.5,72.0 620.0,71.9 622.5,71.9 625.0,71.8 627.5,71.8 630.0,71.7 632.5,71.6 635.0,71.6 637.5,71.6 640.0,71.5 642.5,71.5 645.0,71.4 647.5,71.4 650.0,71.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="400.0" y1="70.7" x2="650.0" y2="70.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="394.0" y="70.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2V</text>
+<text x="525.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Capacitor at the end</text>
+<text x="525.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">time constant Z₁·C</text>
+<text x="345.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">An inductor''s current cannot jump, so at first it acts as an OPEN end (2V), later as a short (0).</text>
+<text x="345.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A capacitor''s voltage cannot jump, so at first it acts as a SHORT (0), later as an open end (2V).</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-travelling-waves') AND cs.slug = 'main'), 'c-ps6-lattice', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 460">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lattice (Bewley) diagram: a 100 kV wave bouncing between the two ends</text>
+<line x1="130.0" y1="60.0" x2="130.0" y2="422.0" stroke="currentColor" stroke-width="2"/>
+<line x1="470.0" y1="60.0" x2="470.0" y2="422.0" stroke="currentColor" stroke-width="2"/>
+<text x="130.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">sending end, Γ = −0.5</text>
+<text x="470.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">open end, Γ = +1</text>
+<line x1="40.0" y1="60.0" x2="40.0" y2="405.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="40.0,412.0 36.9,405.0 43.1,405.0" fill="#8a8f98"/>
+<text x="30.0" y="236.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">time</text>
+<line x1="130.0" y1="60.0" x2="463.1" y2="103.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,104.0 462.7,106.2 463.5,100.0" fill="#2f6bff"/>
+<text x="314.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+100</text>
+<line x1="470.0" y1="104.0" x2="136.9" y2="147.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="130.0,148.0 136.5,144.0 137.3,150.2" fill="#2f6bff"/>
+<text x="286.0" y="118.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">+100</text>
+<line x1="130.0" y1="148.0" x2="463.1" y2="191.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="470.0,192.0 462.7,194.2 463.5,188.0" fill="#e5484d"/>
+<text x="314.0" y="162.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">-50</text>
+<line x1="470.0" y1="192.0" x2="136.9" y2="235.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="130.0,236.0 136.5,232.0 137.3,238.2" fill="#e5484d"/>
+<text x="286.0" y="206.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">-50</text>
+<line x1="130.0" y1="236.0" x2="463.1" y2="279.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,280.0 462.7,282.2 463.5,276.0" fill="#2f6bff"/>
+<text x="314.0" y="250.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+25</text>
+<line x1="470.0" y1="280.0" x2="136.9" y2="323.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="130.0,324.0 136.5,320.0 137.3,326.2" fill="#2f6bff"/>
+<text x="286.0" y="294.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">+25</text>
+<line x1="130.0" y1="324.0" x2="463.1" y2="367.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="470.0,368.0 462.7,370.2 463.5,364.0" fill="#e5484d"/>
+<text x="314.0" y="338.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">-12.5</text>
+<line x1="470.0" y1="368.0" x2="136.9" y2="411.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="130.0,412.0 136.5,408.0 137.3,414.2" fill="#e5484d"/>
+<text x="286.0" y="382.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">-12.5</text>
+<text x="120.0" y="60.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0T</text>
+<text x="120.0" y="104.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">1T</text>
+<text x="120.0" y="148.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">2T</text>
+<text x="120.0" y="192.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">3T</text>
+<text x="120.0" y="236.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">4T</text>
+<text x="120.0" y="280.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">5T</text>
+<text x="120.0" y="324.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">6T</text>
+<text x="120.0" y="368.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">7T</text>
+<text x="120.0" y="412.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">8T</text>
+<circle cx="470.0" cy="104.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="104.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 1T: 200 kV</text>
+<circle cx="470.0" cy="192.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="192.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 3T: 200 − 100 = 100 kV</text>
+<circle cx="470.0" cy="280.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="280.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 5T: 100 + 50 = 150 kV</text>
+<circle cx="470.0" cy="368.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="368.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 7T: 150 − 25 = 125 kV</text>
+<text x="482.0" y="412.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">… settles at 133 kV</text>
+<text x="345.0" y="446.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T = time for one trip along the line. Each arrival at the open end adds the wave twice (it doubles).</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow'), 1, 'Power flow and transfer limit', '## The two questions of every line
 
 When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line''s reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so they are worth learning well.
