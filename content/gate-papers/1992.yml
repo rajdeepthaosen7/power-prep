@@ -4,8 +4,9 @@
 # IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
 # The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
 # Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the
-#   watermark); 1.11 (8085: no topic yet); 1.12 (dc stray field on a moving iron meter: books differ); 1.16 (two options,
+#   watermark); 1.12 (dc stray field on a moving iron meter: books differ); 1.16 (two options,
 #   the integral and the point form of Gauss's law, are both correct); 1.21 (options B and C state the same condition).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.11.
 paper: {source: GATE-1992, q_prefix: "", key_prefix: gate1992, title: "GATE EE 1992"}
 questions:
   - n: "1.3"

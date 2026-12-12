@@ -2,12 +2,13 @@
 # IIT did not publish an answer key for GATE 2005, so every answer here was solved by us (status REVIEWED).
 # Figures are described in words in the stem; where the options were drawings, they are described in words too.
 # Already written in chapter files, so not here: Q1, Q2, Q4, Q5, Q18, Q26, Q30, Q33, Q65, Q67.
-# Left out: engineering mathematics Q9-Q12 and Q41-Q46 (not in the APSC Paper I syllabus); Q24 (8085 instruction);
+# Left out: engineering mathematics Q9-Q12 and Q41-Q46 (not in the APSC Paper I syllabus);
 #   Q73 (both the input/output waveforms and the four option circuits are drawings that words cannot carry safely).
 # Kept from the maths part because they are Signals topics: Q47 (final value), Q48 (Fourier series), Q49 (inverse z-transform).
 # Q58: the GATE Forum copy prints the self reactance as 0.5 Ω/km; the paper's value is 0.4 Ω/km (examside.com copy), the
 #   value that gives the options.
 # Q81-Q85 are linked answer pairs; they are numbered 81a, 81b, ... here.
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q24 (as a second source of APGCL 2023 Q83).
 paper: {source: GATE-2005, q_prefix: "", key_prefix: gate2005, title: "GATE EE 2005"}
 questions:
   - n: 3

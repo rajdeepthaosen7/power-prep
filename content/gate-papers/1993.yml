@@ -6,8 +6,9 @@
 # Already in a chapter file, so not here: 6.6 (it was labelled GATE 1992 there; examside.com and our copy both put it in 1993,
 #   so the label was corrected).
 # Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21,
-#   6.24 (two options are true or can be argued); 6.9 (8085: no topic yet); 6.12 (the correct value, 2.4 mΩ, is not among
+#   6.24 (two options are true or can be argued); 6.12 (the correct value, 2.4 mΩ, is not among
 #   the printed options).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 6.9.
 paper: {source: GATE-1993, q_prefix: "", key_prefix: gate1993, title: "GATE EE 1993"}
 questions:
   - n: "6.1"

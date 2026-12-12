@@ -6,11 +6,13 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   (b) 1992 and 1993 totals cover only our partial copies of those papers: if full copies turn up, recount them in
   content/gate-papers/totals.yml.
 - [x] **Dashboard** (added and done 11 Dec 2026): /dashboard, see docs/handoff.md.
-- [ ] **Old GATE 1-mark questions into the revision mocks** (added 9 Dec 2026): GATE 1992-2006 are now in
-  `content/gate-papers/<year>.yml` but in no crash mock. Add them to the 31 Dec - 2 Jan revision mocks (keys `gate<year>-q<n>`).
+- [x] **Old GATE 1-mark questions into the revision mocks** (added 9 Dec 2026, done 12 Dec 2026): all 231 are in Round 6
+  (`crash-r6-m1` to `crash-r6-m6`, about 40 each, all subjects mixed), see content/crash/README.md.
 - [ ] **Leftover single questions** (added 9 Dec 2026): GATE 2023 Q32 (crossing wires in the figure), GATE 2025 Q23 (data
   contradict); old papers' left-out questions are listed in each `content/gate-papers/<year>.yml` header.
-- [ ] **8085 topic** (added 9 Dec 2026): no 8085 topic yet, so 8085 questions in GATE 1992-2006 were left out (APGCL 2023 asked 8085).
+- [x] **8085 topic** (added 9 Dec 2026, done 12 Dec 2026): `content/8085-microprocessor/`: full notes (architecture,
+  instructions and flags, stack and programs, interrupts and interfacing, summary) and 28 PYQs (GATE 1992-2023, APGCL Q83,
+  Q84). Its 1-mark questions are in the Round 6 mocks. GATE 2004 Q70 left out (no option fits as printed).
 - [ ] **APSC 2023 scans into the repo?** (added 9 Dec 2026): the three APSC 2023 paper scans are only in one session's workspace;
   owner to decide whether to add them to `sources-public/` like the GATE papers.
 - [ ] **Crash course: revision mocks for 31 Dec - 2 Jan** (added 7 Dec 2026): full APSC-style Paper I papers (100 Q, 2 h)

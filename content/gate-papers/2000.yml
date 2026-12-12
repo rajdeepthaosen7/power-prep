@@ -5,8 +5,9 @@
 #   is already in a chapter as 1.17.
 # Already in chapter files, so not here: 1.1, 1.2, 1.8, 1.12, 1.14, 1.17, 1.18, 1.24, 1.25, 2.16; and two that APSC
 #   copied word for word, now sources of the APSC questions: 2.14 (APGCL 2023 Q45), 2.15 (AEGCL 2023 Q41).
-# Left out: 1.4 (8085 interrupts); 1.19 (two options are printed the same in our copy); 2.6 (the emitter resistor's
+# Left out: 1.19 (two options are printed the same in our copy); 2.6 (the emitter resistor's
 #   value is missing from the figure).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.4.
 paper: {source: GATE-2000, q_prefix: "", key_prefix: gate2000, title: "GATE EE 2000"}
 questions:
   - n: "1.3"

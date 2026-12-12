@@ -4,9 +4,10 @@
 # Already in chapter files, so not here: Q1, Q2, Q3, Q5, Q10, Q11, Q15, Q18, Q21, Q22, Q24, Q27, Q29, Q30, Q38, Q77, Q81;
 #   and two that APSC copied word for word, now sources of the APSC questions: Q39 (APGCL 2023 Q93), Q75 (APGCL 2023 Q53).
 # Left out: Q9 (the figure does not show whether P and Q are at the same field current); Q19, Q66, Q68 (complement bars
-#   lost in our copy); Q20, Q70 (8085); Q28, Q41, Q84, Q86 (options are drawings); Q31 (the source frequency is not given);
+#   lost in our copy); Q28, Q41, Q84, Q86 (options are drawings); Q31 (the source frequency is not given);
 #   Q32, Q34, Q36, Q37, Q43, Q63, Q67, Q85 (circuits too involved to describe safely); Q69 and Q79 (no option is right
 #   with the printed numbers); Q73 (the printed options lost their minus signs).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q20, Q70.
 paper: {source: GATE-2003, q_prefix: "", key_prefix: gate2003, title: "GATE EE 2003"}
 questions:
   - n: 4

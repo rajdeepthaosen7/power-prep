@@ -767,6 +767,277 @@
     - gate-2010-14
     - gate-2015-s1-26
 
+# Revision round (31 Dec 2026 - 2 Jan 2027): every GATE EE 1992-2006 1-mark question that was in no mock yet (231, from
+# content/gate-papers/) and the 1-mark questions of the new 8085 chapter (10). All 9 subjects and 8085 mixed in each mock.
+- round: 6
+  name: Revision
+  mocks:
+  - code: crash-r6-m1
+    title: 'Revision: Mock 1'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate1994-q4.4
+    - gate1993-q6.22
+    - gate1994-q1.17
+    - gate2006-q11
+    - gate1992-q1.24
+    - gate1995-q2.14
+    - gate1993-q6.4
+    - gate1994-q4.1
+    - gate-2002-1-14
+    - gate1996-q1.42
+    - gate1995-q1.22
+    - gate1994-q1.3
+    - gate1995-q2.1
+    - gate2006-q20
+    - gate1996-q1.26
+    - gate2005-q6
+    - gate1997-q1.2
+    - gate1999-q1.20
+    - gate1992-q1.14
+    - gate1994-q4.18
+    - gate1993-q6.5
+    - gate2004-q23
+    - gate2005-q17
+    - gate2000-q1.11
+    - gate1994-q3.2
+    - gate1995-q2.18
+    - gate2005-q16
+    - gate2005-q15
+    - gate2001-q1.19
+    - gate2004-q6
+    - gate1992-q1.20
+    - gate2006-q1
+    - gate2003-q13
+    - gate2004-q18
+    - gate1996-q1.21
+    - gate2006-q15
+    - gate1995-q1.24
+    - gate2005-q29
+    - gate1999-q1.1
+    - gate1995-q2.13
+    - gate2002-q1.1
+  - code: crash-r6-m2
+    title: 'Revision: Mock 2'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate2005-q3
+    - gate1993-q6.2
+    - gate2000-q1.20
+    - gate2004-q21
+    - gate1996-q1.28
+    - gate2002-q1.23
+    - gate1995-q1.9
+    - gate1994-q1.5
+    - gate1993-q6.13
+    - gate1992-q1.8
+    - gate2006-q7
+    - gate1996-q1.4
+    - gate2006-q6
+    - gate2004-q27
+    - gate2004-q17
+    - gate2001-q1.18
+    - gate1998-q1.2
+    - gate2003-q16
+    - gate1996-q1.38
+    - gate2002-q1.16
+    - gate2006-q16
+    - gate1993-q6.11
+    - gate2006-q8
+    - gate2006-q12
+    - gate1996-q1.29
+    - gate2003-q12
+    - gate2004-q7
+    - gate1997-q1.23
+    - gate2002-q1.15
+    - gate-1994-1-18
+    - gate1999-q1.18
+    - gate2002-q1.20
+    - gate2004-q8
+    - gate-1997-1-12
+    - gate2004-q11
+    - gate1996-q1.3
+    - gate1999-q1.21
+    - gate1992-q1.19
+    - gate1993-q6.3
+    - gate1996-q1.27
+  - code: crash-r6-m3
+    title: 'Revision: Mock 3'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate1997-q1.18
+    - gate1994-q1.6
+    - gate1994-q4.8
+    - gate1993-q6.8
+    - gate1997-q1.17
+    - gate1994-q4.5
+    - gate1993-q6.25
+    - gate1996-q1.30
+    - gate2004-q2
+    - gate2001-q1.11
+    - gate1998-q1.10
+    - gate1998-q1.6
+    - gate2000-q1.15
+    - gate2005-q7
+    - gate2000-q1.23
+    - gate1992-q1.3
+    - gate2000-q1.22
+    - gate1995-q2.19
+    - gate1994-q1.19
+    - gate1995-q2.8
+    - gate1993-q6.20
+    - gate1992-q1.18
+    - gate1997-q1.6
+    - gate1994-q1.9
+    - gate2004-q1
+    - gate1998-q1.22
+    - gate2005-q8
+    - gate1999-q1.23
+    - gate2000-q1.21
+    - gate2006-q2
+    - gate1995-q2.7
+    - gate1996-q1.37
+    - gate1994-q1.7
+    - gate2005-q27
+    - gate1994-q4.2
+    - gate1996-q1.23
+    - apgcl-2023-83
+    - gate-2000-1-4
+    - gate2003-q23
+    - gate1996-q1.40
+  - code: crash-r6-m4
+    title: 'Revision: Mock 4'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate2002-q1.19
+    - gate2004-q16
+    - gate1999-q1.17
+    - gate1993-q6.10
+    - gate2005-q22
+    - gate2004-q5
+    - gate2003-q25
+    - gate1992-q1.23
+    - gate-1992-1-11
+    - gate1996-q1.1
+    - gate1993-q6.14
+    - gate1995-q1.23
+    - gate1996-q1.24
+    - gate2002-q1.22
+    - gate1994-q1.16
+    - gate2001-q1.24
+    - gate1992-q1.22
+    - gate1995-q2.23
+    - gate1996-q1.22
+    - gate1996-q1.44
+    - gate1995-q2.2
+    - gate2002-q1.11
+    - gate1996-q1.8
+    - gate1998-q1.7
+    - gate2004-q4
+    - gate1996-q1.14
+    - apgcl-2023-84
+    - gate2003-q7
+    - gate1995-q2.11
+    - gate2002-q1.17
+    - gate2005-q14
+    - gate1997-q1.24
+    - gate2005-q19
+    - gate1994-q4.3
+    - gate1995-q1.21
+    - gate2003-q17
+    - gate2006-q9
+    - gate1997-q1.1
+    - gate1993-q6.18
+    - gate1994-q4.6
+  - code: crash-r6-m5
+    title: 'Revision: Mock 5'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate1992-q1.17
+    - gate1994-q4.13
+    - gate1993-q6.16
+    - gate1996-q1.17
+    - gate2001-q1.14
+    - gate2005-q28
+    - gate1993-q6.23
+    - gate-2003-20
+    - gate1995-q2.10
+    - gate1995-q1.7
+    - gate2003-q26
+    - gate2001-q1.10
+    - gate1996-q1.46
+    - gate2002-q1.25
+    - gate1996-q1.11
+    - gate2001-q1.12
+    - gate-1993-6-9
+    - gate2006-q18
+    - gate1994-q4.14
+    - gate1994-q1.4
+    - gate1996-q1.43
+    - gate1994-q1.2
+    - gate1994-q4.10
+    - gate2001-q1.25
+    - gate1995-q3.3
+    - gate1996-q1.35
+    - gate2000-q1.10
+    - gate1995-q2.3
+    - gate1995-q1.13
+    - gate2000-q1.13
+    - gate1999-q1.4
+    - gate2001-q1.22
+    - gate2005-q20
+    - gate2003-q8
+    - gate1996-q1.18
+    - gate1999-q1.6
+    - gate1992-q1.9
+    - gate2000-q1.9
+    - gate1996-q1.7
+    - gate1998-q1.13
+  - code: crash-r6-m6
+    title: 'Revision: Mock 6'
+    description: Old GATE EE 1-mark questions (1992-2006) for the 31 Dec - 2 Jan revision, all subjects mixed, each with a short explanation.
+    questions:
+    - gate2000-q1.7
+    - gate1996-q1.34
+    - gate1994-q4.12
+    - gate1996-q1.32
+    - gate2005-q21
+    - gate2003-q14
+    - gate1995-q1.19
+    - gate1997-q1.3
+    - gate2004-q10
+    - gate1994-q1.10
+    - gate1995-q2.4
+    - gate1996-q1.20
+    - gate2005-q13
+    - gate1994-q4.17
+    - gate1995-q2.22
+    - gate2005-q23
+    - gate2000-q1.16
+    - gate1999-q1.22
+    - gate1995-q2.9
+    - gate1995-q2.15
+    - gate1996-q1.12
+    - gate2000-q1.6
+    - gate2000-q1.5
+    - gate1996-q1.2
+    - gate1999-q1.19
+    - gate1997-q1.8
+    - gate1995-q1.8
+    - gate2003-q6
+    - gate1996-q1.39
+    - gate1995-q2.24
+    - gate2005-q25
+    - gate2006-q3
+    - gate2001-q1.5
+    - gate1993-q6.1
+    - gate-1994-4-16
+    - gate1995-q1.4
+    - gate1992-q1.15
+    - gate1999-q1.3
+    - gate1992-q1.10
+    - gate1994-q4.7
+
 # Paper II (General Studies) crash course: round 50 (shown first on the Crash page, codes crash-gs-*). Marking +1 / -0.25.
 - round: 50
   name: Paper II
