@@ -11329,9 +11329,10 @@ where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q4: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Two long parallel conductors carry forward and return currents. The left conductor carries +I into the page (the +z direction is into the page), the right...', 'Two long parallel conductors carry forward and return currents. The left conductor carries +I into the page (the +z
-direction is into the page), the right conductor carries −I (out of the page). Point P is midway between them, at
-distance d from each. With x to the right and y downward in the page, the magnetic field intensity H at P is
+    VALUES (subj, tid, 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field intensity $\vec H$ at point P is', 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field
+intensity $\vec H$ at point P is
+
+![Axes: X to the right, Y downward, Z into the page. The left conductor carries +I (into the page), the right conductor carries -I (out of the page); P is midway between them, at distance d from each](fig:q-gate2003-4)
 ', '**Idea used:** a long wire gives $H = \dfrac{I}{2\pi r}$, circling the wire by the right-hand rule.
 
 1. Left wire (current into the page): its field circles clockwise as you look at the page, so at P (to its right) it points **down** ($+\hat y$).
@@ -11343,9 +11344,10 @@ distance d from each. With x to the right and y downward in the page, the magnet
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two long parallel conductors carry forward and return currents. The left conductor carries +I into the page (the +z direction is into the page), the right...'), stem_md = 'Two long parallel conductors carry forward and return currents. The left conductor carries +I into the page (the +z
-direction is into the page), the right conductor carries −I (out of the page). Point P is midway between them, at
-distance d from each. With x to the right and y downward in the page, the magnetic field intensity H at P is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field intensity $\vec H$ at point P is'), stem_md = 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field
+intensity $\vec H$ at point P is
+
+![Axes: X to the right, Y downward, Z into the page. The left conductor carries +I (into the page), the right conductor carries -I (out of the page); P is midway between them, at distance d from each](fig:q-gate2003-4)
 ', solution_md = '**Idea used:** a long wire gives $H = \dfrac{I}{2\pi r}$, circling the wire by the right-hand rule.
 
 1. Left wire (current into the page): its field circles clockwise as you look at the page, so at P (to its right) it points **down** ($+\hat y$).
@@ -11364,6 +11366,30 @@ distance d from each. With x to the right and y downward in the page, the magnet
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{I}{2\pi d}\,\hat y$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{I}{2\pi d}\,\hat x$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-4', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 210">
+<circle cx="60" cy="100" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="54.6" y1="100.0" x2="65.4" y2="100.0" stroke="currentColor" stroke-width="1.5"/><line x1="60.0" y1="94.6" x2="60.0" y2="105.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="69.0" y1="100.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,100.0 144.5,102.4 144.5,97.6" fill="currentColor"/>
+<text x="160.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X</text>
+<line x1="60.0" y1="109.0" x2="60.0" y2="185.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,185.0 57.6,179.5 62.4,179.5" fill="currentColor"/>
+<text x="60.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<line x1="66.0" y1="94.0" x2="125.0" y2="45.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.0,45.0 122.3,50.4 119.2,46.6" fill="currentColor"/>
+<text x="134.0" y="37.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z</text>
+<circle cx="230" cy="90" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="224.6" y1="90.0" x2="235.4" y2="90.0" stroke="currentColor" stroke-width="1.5"/><line x1="230.0" y1="84.6" x2="230.0" y2="95.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">+I</text>
+<circle cx="410" cy="90" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="404.6" y1="90.0" x2="415.4" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="410.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">−I</text>
+<text x="320.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P</text>
+<circle cx="320.0" cy="112.0" r="2.5" fill="currentColor"/>
+<line x1="230.0" y1="106.0" x2="230.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="410.0" y1="106.0" x2="410.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="107.0" x2="320.0" y2="117.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="112.0" x2="262.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="275.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">d</text>
+<line x1="288.0" y1="112.0" x2="352.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="365.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">d</text>
+<line x1="378.0" y1="112.0" x2="410.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q6';
   IF qid IS NULL THEN
@@ -12041,9 +12067,12 @@ load resistance is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q44: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'An ideal three-winding transformer has turns ratio $N1 : N2 : N3 = 4 : 2 : 1$, all on the same core. A 10 Ω resistor is connected across winding 2 and a...', 'An ideal three-winding transformer has turns ratio $N_1 : N_2 : N_3 = 4 : 2 : 1$, all on the same core. A 10 Ω resistor
-is connected across winding 2 and a capacitor of reactance 2.5 Ω across winding 3. Winding 1 is connected across a
-400 V ac supply, $V_1 = 400\angle0°$. The supply current phasor $I_1$ is
+    VALUES (subj, tid, 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the same core as shown. The turns ratio $N1...', 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the
+same core as shown. The turns ratio $N_1 : N_2 : N_3$ is 4 : 2 : 1. A resistor of 10 Ω is connected across winding 2.
+A capacitor of reactance 2.5 Ω is connected across winding 3. Winding 1 is connected across a 400 V ac supply. If the
+supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is given by
+
+![One core: winding 1 (N1) on the left limb across the supply V1, winding 2 (N2) on the right limb across R = 10 ohm, winding 3 (N3) on the bottom yoke across a capacitor of reactance 2.5 ohm](fig:q-gate2003-44)
 ', '**Idea used:** in an ideal transformer the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
 
 1. $V_2 = 200$ V, so $I_2 = 20$ A (in phase). $V_3 = 100$ V, so $I_3 = \dfrac{100}{-j2.5} = j40$ A (leading).
@@ -12052,9 +12081,12 @@ is connected across winding 2 and a capacitor of reactance 2.5 Ω across winding
 **Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ideal three-winding transformer has turns ratio $N1 : N2 : N3 = 4 : 2 : 1$, all on the same core. A 10 Ω resistor is connected across winding 2 and a...'), stem_md = 'An ideal three-winding transformer has turns ratio $N_1 : N_2 : N_3 = 4 : 2 : 1$, all on the same core. A 10 Ω resistor
-is connected across winding 2 and a capacitor of reactance 2.5 Ω across winding 3. Winding 1 is connected across a
-400 V ac supply, $V_1 = 400\angle0°$. The supply current phasor $I_1$ is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the same core as shown. The turns ratio $N1...'), stem_md = 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the
+same core as shown. The turns ratio $N_1 : N_2 : N_3$ is 4 : 2 : 1. A resistor of 10 Ω is connected across winding 2.
+A capacitor of reactance 2.5 Ω is connected across winding 3. Winding 1 is connected across a 400 V ac supply. If the
+supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is given by
+
+![One core: winding 1 (N1) on the left limb across the supply V1, winding 2 (N2) on the right limb across R = 10 ohm, winding 3 (N3) on the bottom yoke across a capacitor of reactance 2.5 ohm](fig:q-gate2003-44)
 ', solution_md = '**Idea used:** in an ideal transformer the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
 
 1. $V_2 = 200$ V, so $I_2 = 20$ A (in phase). $V_3 = 100$ V, so $I_3 = \dfrac{100}{-j2.5} = j40$ A (leading).
@@ -12070,6 +12102,42 @@ is connected across winding 2 and a capacitor of reactance 2.5 Ω across winding
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(10 + j10)$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(10 - j10)$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-44', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 245">
+<rect x="140" y="30" width="120" height="130" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<rect x="162" y="52" width="76" height="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 157.0 62 C 145.0 63.1, 145.0 72.1, 157.0 73.2 C 145.0 74.3, 145.0 83.3, 157.0 84.4 C 145.0 85.5, 145.0 94.5, 157.0 95.6 C 145.0 96.7, 145.0 105.7, 157.0 106.8 C 145.0 107.9, 145.0 116.9, 157.0 118.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="174.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">N<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="130.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="157.0" y1="62.0" x2="60.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="157.0" y1="118.0" x2="60.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="62.0" x2="60.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="106.0" x2="60.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="90" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 90 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="80.0" y1="62.0" x2="110.0" y2="62.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,62.0 104.5,64.4 104.5,59.6" fill="currentColor"/>
+<text x="92.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<path d="M 243.0 62 C 255.0 63.1, 255.0 72.1, 243.0 73.2 C 255.0 74.3, 255.0 83.3, 243.0 84.4 C 255.0 85.5, 255.0 94.5, 243.0 95.6 C 255.0 96.7, 255.0 105.7, 243.0 106.8 C 255.0 107.9, 255.0 116.9, 243.0 118.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="226.0" y="80.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">N<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="270.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="243.0" y1="62.0" x2="330.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="243.0" y1="118.0" x2="330.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="330.0,62.0 330.0,76.0 325.0,78.3 335.0,83.0 325.0,87.7 335.0,92.3 325.0,97.0 335.0,101.7 330.0,104.0 330.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280.0" y1="62.0" x2="310.0" y2="62.0" stroke="currentColor" stroke-width="1.3"/><polygon points="310.0,62.0 304.5,64.4 304.5,59.6" fill="currentColor"/>
+<text x="292.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="340.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = 10 Ω</text>
+<path d="M 190 136.0 L 184 162.0 M 200 136.0 L 194 162.0 M 210 136.0 L 204 162.0 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="184.0" y1="162.0" x2="184.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216.0" y1="136.0" x2="222.0" y2="162.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="222.0" y1="162.0" x2="222.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="234.0" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="184.0" y1="205.0" x2="196.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="208.0" y1="205.0" x2="222.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="195.0" x2="196.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="195.0" x2="204.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">C</tspan> = 2.5 Ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q45';
   IF qid IS NULL THEN
@@ -12387,9 +12455,11 @@ magnitude of the voltage at the junction due to the surge is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q53: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A dc feeder P–R–S–Q has section resistances 0.1 Ω (P–R), 0.15 Ω (R–S) and 0.2 Ω (S–Q). Load currents of 10 A at P, 20 A at R, 30 A at S and 15 A at Q are...', 'A dc feeder P–R–S–Q has section resistances 0.1 Ω (P–R), 0.15 Ω (R–S) and 0.2 Ω (S–Q). Load currents of 10 A at P,
-20 A at R, 30 A at S and 15 A at Q are taken. Both ends are fed by voltage sources with $V_P - V_Q = 3$ V. The value of
-$V_P$ for a minimum voltage of 220 V at any point along the feeder is
+    VALUES (subj, tid, 'A dc distribution system is shown in the figure with load currents as marked. The two ends of the feeder are fed by voltage sources such that $VP - VQ = 3$...', 'A dc distribution system is shown in the figure with load currents as marked. The two ends of the feeder are fed by
+voltage sources such that $V_P - V_Q = 3$ V. The value of the voltage $V_P$ for a minimum voltage of 220 V at any
+point along the feeder is
+
+![DC feeder P-R-S-Q with section resistances 0.1 ohm (P-R), 0.15 ohm (R-S) and 0.2 ohm (S-Q); loads of 10 A at P, 20 A at R, 30 A at S and 15 A at Q; fed at P by V_P and at Q by V_Q](fig:q-gate2003-53)
 ', '**Idea used:** let $x$ be the current in section P–R; write the total drop from P to Q.
 
 1. Section currents: P–R: $x$; R–S: $x - 20$; S–Q: $x - 50$.
@@ -12401,9 +12471,11 @@ $V_P$ for a minimum voltage of 220 V at any point along the feeder is
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc feeder P–R–S–Q has section resistances 0.1 Ω (P–R), 0.15 Ω (R–S) and 0.2 Ω (S–Q). Load currents of 10 A at P, 20 A at R, 30 A at S and 15 A at Q are...'), stem_md = 'A dc feeder P–R–S–Q has section resistances 0.1 Ω (P–R), 0.15 Ω (R–S) and 0.2 Ω (S–Q). Load currents of 10 A at P,
-20 A at R, 30 A at S and 15 A at Q are taken. Both ends are fed by voltage sources with $V_P - V_Q = 3$ V. The value of
-$V_P$ for a minimum voltage of 220 V at any point along the feeder is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc distribution system is shown in the figure with load currents as marked. The two ends of the feeder are fed by voltage sources such that $VP - VQ = 3$...'), stem_md = 'A dc distribution system is shown in the figure with load currents as marked. The two ends of the feeder are fed by
+voltage sources such that $V_P - V_Q = 3$ V. The value of the voltage $V_P$ for a minimum voltage of 220 V at any
+point along the feeder is
+
+![DC feeder P-R-S-Q with section resistances 0.1 ohm (P-R), 0.15 ohm (R-S) and 0.2 ohm (S-Q); loads of 10 A at P, 20 A at R, 30 A at S and 15 A at Q; fed at P by V_P and at Q by V_Q](fig:q-gate2003-53)
 ', solution_md = '**Idea used:** let $x$ be the current in section P–R; write the total drop from P to Q.
 
 1. Section currents: P–R: $x$; R–S: $x - 20$; S–Q: $x - 50$.
@@ -12422,6 +12494,33 @@ $V_P$ for a minimum voltage of 220 V at any point along the feeder is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '220.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '228.58 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-53', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 160">
+<line x1="60.0" y1="80.0" x2="390.0" y2="80.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="60.0" cy="80.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="80.0" x2="60.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,128.0 57.6,122.5 62.4,122.5" fill="currentColor"/>
+<text x="60.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 A</text>
+<circle cx="170.0" cy="80.0" r="3" fill="currentColor"/>
+<line x1="170.0" y1="80.0" x2="170.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,128.0 167.6,122.5 172.4,122.5" fill="currentColor"/>
+<text x="170.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 A</text>
+<circle cx="280.0" cy="80.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="80.0" x2="280.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,128.0 277.6,122.5 282.4,122.5" fill="currentColor"/>
+<text x="280.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30 A</text>
+<circle cx="390.0" cy="80.0" r="3" fill="currentColor"/>
+<line x1="390.0" y1="80.0" x2="390.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="390.0,128.0 387.6,122.5 392.4,122.5" fill="currentColor"/>
+<text x="390.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15 A</text>
+<text x="48.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P</text>
+<text x="402.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="170.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="280.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="115.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1 Ω</text>
+<text x="225.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.15 Ω</text>
+<text x="335.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.2 Ω</text>
+<line x1="20.0" y1="30.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="20.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">P</tspan></text>
+<line x1="430.0" y1="30.0" x2="390.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="430.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q54';
   IF qid IS NULL THEN
@@ -12727,10 +12826,12 @@ $\delta_{max} = 110°$ electrical. The rotor angle in electrical degrees at $t =
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q60: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A three-phase alternator generating unbalanced voltages $Ea = 10\angle0°$, $Eb = 10\angle-90°$, $Ec = 10\angle120°$ V is connected to an unbalanced star...', 'A three-phase alternator generating unbalanced voltages $E_a = 10\angle0°$, $E_b = 10\angle-90°$,
-$E_c = 10\angle120°$ V is connected to an unbalanced star load through a line of $j1.0$ Ω per phase. The load
-impedances are $j1.0$, $j2.0$ and $j3.0$ Ω in phases a, b, c. The alternator neutral and the load star point are
-solidly grounded. The positive sequence component of the load current is
+    VALUES (subj, tid, 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase transmission line as shown in the figure. The...', 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase
+transmission line as shown in the figure. The neutral of the alternator and the star point of the load are solidly
+grounded. The phase voltages of the alternator are $E_a = 10\angle0°$ V, $E_b = 10\angle-90°$ V,
+$E_c = 10\angle120°$ V. The positive-sequence component of the load current is
+
+![Each phase: the alternator source, a line of j1.0 ohm, then the load; load impedances j1.0, j2.0 and j3.0 ohm in phases a, b, c; both star points grounded](fig:q-gate2003-60)
 ', '**Idea used:** both neutrals are grounded, so each phase is a separate loop; find the phase currents, then $I_1 = \tfrac13(I_a + aI_b + a^2I_c)$.
 
 1. $I_a = \dfrac{10}{j2} = 5\angle-90°$; $I_b = \dfrac{10\angle-90°}{j3} = 3.333\angle180°$; $I_c = \dfrac{10\angle120°}{j4} = 2.5\angle30°$.
@@ -12741,10 +12842,12 @@ solidly grounded. The positive sequence component of the load current is
 **Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase alternator generating unbalanced voltages $Ea = 10\angle0°$, $Eb = 10\angle-90°$, $Ec = 10\angle120°$ V is connected to an unbalanced star...'), stem_md = 'A three-phase alternator generating unbalanced voltages $E_a = 10\angle0°$, $E_b = 10\angle-90°$,
-$E_c = 10\angle120°$ V is connected to an unbalanced star load through a line of $j1.0$ Ω per phase. The load
-impedances are $j1.0$, $j2.0$ and $j3.0$ Ω in phases a, b, c. The alternator neutral and the load star point are
-solidly grounded. The positive sequence component of the load current is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase transmission line as shown in the figure. The...'), stem_md = 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase
+transmission line as shown in the figure. The neutral of the alternator and the star point of the load are solidly
+grounded. The phase voltages of the alternator are $E_a = 10\angle0°$ V, $E_b = 10\angle-90°$ V,
+$E_c = 10\angle120°$ V. The positive-sequence component of the load current is
+
+![Each phase: the alternator source, a line of j1.0 ohm, then the load; load impedances j1.0, j2.0 and j3.0 ohm in phases a, b, c; both star points grounded](fig:q-gate2003-60)
 ', solution_md = '**Idea used:** both neutrals are grounded, so each phase is a separate loop; find the phase currents, then $I_1 = \tfrac13(I_a + aI_b + a^2I_c)$.
 
 1. $I_a = \dfrac{10}{j2} = 5\angle-90°$; $I_b = \dfrac{10\angle-90°}{j3} = 3.333\angle180°$; $I_c = \dfrac{10\angle120°}{j4} = 2.5\angle30°$.
@@ -12762,6 +12865,67 @@ solidly grounded. The positive sequence component of the load current is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.996\angle-120°$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3.510\angle-81°$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-60', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 205">
+<line x1="40.0" y1="40.0" x2="90.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="104" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E<tspan baseline-shift="sub" font-size="10">a</tspan></text>
+<line x1="118.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="40.0" x2="175.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 175 40 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j1.0 Ω</text>
+<line x1="225.0" y1="40.0" x2="260.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="260.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 300 40 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j1.0 Ω</text>
+<line x1="350.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="100.0" x2="90.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="104" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E<tspan baseline-shift="sub" font-size="10">b</tspan></text>
+<line x1="118.0" y1="100.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="100.0" x2="175.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 175 100 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j1.0 Ω</text>
+<line x1="225.0" y1="100.0" x2="260.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="260.0" y1="100.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 300 100 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j2.0 Ω</text>
+<line x1="350.0" y1="100.0" x2="420.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="160.0" x2="90.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="104" cy="160" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+<line x1="118.0" y1="160.0" x2="150.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="160.0" x2="175.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 175 160 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j1.0 Ω</text>
+<line x1="225.0" y1="160.0" x2="260.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="260.0" y1="160.0" x2="300.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 300 160 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">j3.0 Ω</text>
+<line x1="350.0" y1="160.0" x2="420.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="40.0" x2="40.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="40.0" x2="420.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="420.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="100.0" x2="18.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="18.0" y1="100.0" x2="18.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="9.0" y1="108.0" x2="27.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="12.0" y1="112.0" x2="24.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="15.0" y1="116.0" x2="21.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="100.0" x2="442.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="442.0" y1="100.0" x2="442.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="433.0" y1="108.0" x2="451.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="436.0" y1="112.0" x2="448.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="439.0" y1="116.0" x2="445.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<text x="325.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q61';
   IF qid IS NULL THEN
@@ -12775,9 +12939,11 @@ solidly grounded. The positive sequence component of the load current is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q61: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'An n-channel enhancement MOSFET ($V{tn} = 2$ V) has its gate joined to its drain, its source grounded, and its drain fed from 10 V through $RD$. The drain...', 'An n-channel enhancement MOSFET ($V_{tn} = 2$ V) has its gate joined to its drain, its source grounded, and its drain
-fed from 10 V through $R_D$. The drain current is 4 mA when $R_D = 1$ kΩ. If $R_D$ is increased to 4 kΩ, the drain
-current will become
+    VALUES (subj, tid, 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V{th} = 2$ V. The drain current $ID$ of the MOSFET is 4 mA when the drain...', 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V_{th} = 2$ V. The drain current
+$I_D$ of the MOSFET is 4 mA when the drain resistance $R_D$ is 1 kΩ. If the value of $R_D$ is increased to 4 kΩ,
+the drain current $I_D$ will become
+
+![n-channel enhancement MOSFET with its gate joined to its drain, source grounded, drain fed from 10 V through R_D](fig:q-gate2003-61)
 ', '**Idea used:** gate joined to drain keeps the MOSFET in saturation: $I_D = k(V_{GS} - V_{tn})^2$ with $V_{GS} = V_D$.
 
 1. $R_D = 1$ kΩ: $V_D = 10 - 4 = 6$ V, so $4 = k(6 - 2)^2$ and $k = 0.25$ mA/V².
@@ -12787,9 +12953,11 @@ current will become
 **Answer: (C) 1.4 mA.**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An n-channel enhancement MOSFET ($V{tn} = 2$ V) has its gate joined to its drain, its source grounded, and its drain fed from 10 V through $RD$. The drain...'), stem_md = 'An n-channel enhancement MOSFET ($V_{tn} = 2$ V) has its gate joined to its drain, its source grounded, and its drain
-fed from 10 V through $R_D$. The drain current is 4 mA when $R_D = 1$ kΩ. If $R_D$ is increased to 4 kΩ, the drain
-current will become
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V{th} = 2$ V. The drain current $ID$ of the MOSFET is 4 mA when the drain...'), stem_md = 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V_{th} = 2$ V. The drain current
+$I_D$ of the MOSFET is 4 mA when the drain resistance $R_D$ is 1 kΩ. If the value of $R_D$ is increased to 4 kΩ,
+the drain current $I_D$ will become
+
+![n-channel enhancement MOSFET with its gate joined to its drain, source grounded, drain fed from 10 V through R_D](fig:q-gate2003-61)
 ', solution_md = '**Idea used:** gate joined to drain keeps the MOSFET in saturation: $I_D = k(V_{GS} - V_{tn})^2$ with $V_{GS} = V_D$.
 
 1. $R_D = 1$ kΩ: $V_D = 10 - 4 = 6$ V, so $4 = k(6 - 2)^2$ and $k = 0.25$ mA/V².
@@ -12806,6 +12974,8 @@ current will become
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.4 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.0 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-61', '<svg width="130" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-75.4 -129.20000000000002 112.958 210.84000000000003"><path d="M 0.0,54.0 L 0,39 L -24,39 L -24,15 L 0,15 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -29.999999999999996,39.0 L -30,15" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -49.2,27.0 L -30,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,54.0 L 0,68.4 L -9,68.4 L 9,68.4 M -6.3,72.72 L 6.3,72.72 M -1.8,77.04 L 1.8,77.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 0,-28.8 L -9,-31.8 L 9,-37.8 L -9,-43.8 L 9,-49.8 L -9,-55.8 L 9,-61.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 0,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-108.0 L -6.75,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-108.0 L 6.75,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -49.2,27.0 L -60,27 L -70.8,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -70.80000000000001,26.999999999999996 L -70.8,4.5 L -70.8,-18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -70.80000000000001,-18.000000000000004 L -35.4,-18 L 0,-18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,-86.39999999999999 L -21.6,-68.4 L -21.6,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.6 -52.4 L -24.3 -59.4 L -18.9 -59.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="12.600000000000001" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.600000000000001" dy="13">R<tspan baseline-shift="-2" font-size="smaller">D</tspan></tspan></text><text x="5.731347020009614e-15" y="-124.60000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="5.731347020009614e-15" dy="13">10 V</tspan></text><text x="-30.6" y="-81.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-30.6" dy="13">I<tspan baseline-shift="-2" font-size="smaller">D</tspan></tspan></text><circle cx="0" cy="-18" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q62';
   IF qid IS NULL THEN
@@ -12819,9 +12989,9 @@ current will become
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q62: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'An inverting amplifier with an ideal op-amp has an input resistor of 1 kΩ. The feedback path is a T network: 10 kΩ from the inverting input to a node, 10 kΩ...', 'An inverting amplifier with an ideal op-amp has an input resistor of 1 kΩ. The feedback path is a T network: 10 kΩ from
-the inverting input to a node, 10 kΩ from that node to the output, and 1 kΩ from that node to ground. The gain
-$V_{out}/V_{in}$ is
+    VALUES (subj, tid, 'Assuming the operational amplifier to be ideal, the gain $v{out}/v{in}$ for the circuit shown in the figure is', 'Assuming the operational amplifier to be ideal, the gain $v_{out}/v_{in}$ for the circuit shown in the figure is
+
+![Inverting amplifier with a 1 kilo-ohm input resistor; feedback is a T network: 10 kilo-ohm from the inverting input to a node, 10 kilo-ohm from that node to the output, and 1 kilo-ohm from that node to ground](fig:q-gate2003-62)
 ', '**Idea used:** follow the current from the virtual ground through the T.
 
 1. $I = V_{in}/1\text{ k}$ flows through the first 10 kΩ, so the T node is at $V_m = -10V_{in}$.
@@ -12833,9 +13003,9 @@ $V_{out}/V_{in}$ is
 **Answer: (D) −120.**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An inverting amplifier with an ideal op-amp has an input resistor of 1 kΩ. The feedback path is a T network: 10 kΩ from the inverting input to a node, 10 kΩ...'), stem_md = 'An inverting amplifier with an ideal op-amp has an input resistor of 1 kΩ. The feedback path is a T network: 10 kΩ from
-the inverting input to a node, 10 kΩ from that node to the output, and 1 kΩ from that node to ground. The gain
-$V_{out}/V_{in}$ is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming the operational amplifier to be ideal, the gain $v{out}/v{in}$ for the circuit shown in the figure is'), stem_md = 'Assuming the operational amplifier to be ideal, the gain $v_{out}/v_{in}$ for the circuit shown in the figure is
+
+![Inverting amplifier with a 1 kilo-ohm input resistor; feedback is a T network: 10 kilo-ohm from the inverting input to a node, 10 kilo-ohm from that node to the output, and 1 kilo-ohm from that node to ground](fig:q-gate2003-62)
 ', solution_md = '**Idea used:** follow the current from the virtual ground through the T.
 
 1. $I = V_{in}/1\text{ k}$ flows through the first 10 kΩ, so the T node is at $V_m = -10V_{in}$.
@@ -12854,6 +13024,8 @@ $V_{out}/V_{in}$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−120', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-62', '<svg width="396" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-124.31199999999998 -139.1 343.9902863405995 189.24"><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -7.2,22.5 L -14.4,22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -14.4,22.5 L -14.4,36.9 L -23.4,36.9 L -5.4,36.9 M -20.7,41.22 L -8.1,41.22 M -16.2,45.54 L -12.6,45.54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L -28.8,-22.5 L -31.8,-13.5 L -37.8,-31.5 L -43.8,-13.5 L -49.8,-31.5 L -55.8,-13.5 L -61.8,-31.5 L -64.8,-22.5 L -93.6,-22.5" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 0,-65.7 L 0,-108.9" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.290474172316566e-15,-108.89999999999999 L 28.8,-108.9 L 31.8,-117.9 L 37.8,-99.9 L 43.8,-117.9 L 49.8,-99.9 L 55.8,-117.9 L 61.8,-99.9 L 64.8,-108.9 L 93.6,-108.9" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-108.89999999999999 L 104.671,-108.9 L 107.671,-117.9 L 113.671,-99.9 L 119.671,-117.9 L 125.671,-99.9 L 131.671,-117.9 L 137.671,-99.9 L 140.671,-108.9 L 151.742,-108.9" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.74228634059946,-108.89999999999999 L 151.742,-54.45 L 151.742,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-108.89999999999999 L 93.6,-98.1 L 102.6,-95.1 L 84.6,-89.1 L 102.6,-83.1 L 84.6,-77.1 L 102.6,-71.1 L 84.6,-65.1 L 93.6,-62.1 L 93.6,-51.3" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-51.3 L 93.6,-36.9 L 84.6,-36.9 L 102.6,-36.9 M 87.3,-32.58 L 99.9,-32.58 M 91.8,-28.26 L 95.4,-28.26" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 151.742,-0 L 180.542,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-46.800000000000004" y="-22.900000000000006" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-46.800000000000004" dy="13">1 kΩ</tspan></text><text x="46.80000000000001" y="-134.5" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">10 kΩ</tspan></text><text x="122.67114317029973" y="-134.5" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="122.67114317029973" dy="13">10 kΩ</tspan></text><text x="106.19999999999999" y="-93.1" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">1 kΩ</tspan></text><circle cx="-93.6" cy="-22.5" r="2.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><text x="-99.89999999999999" y="-35.500000000000014" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-99.89999999999999" dy="13">v<tspan baseline-shift="-2" font-size="smaller">in</tspan></tspan></text><circle cx="93.6" cy="-108.9" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.742" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="180.542" cy="-0" r="2.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><text x="186.8422863405995" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="186.8422863405995" dy="13">v<tspan baseline-shift="-2" font-size="smaller">out</tspan></tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q64';
   IF qid IS NULL THEN
@@ -12867,9 +13039,11 @@ $V_{out}/V_{in}$ is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q64: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A 555 timer is connected as an astable multivibrator (standard circuit: $RA$ from $V{CC}$ to the discharge pin, $RB$ from discharge to the capacitor). C =...', 'A 555 timer is connected as an astable multivibrator (standard circuit: $R_A$ from $V_{CC}$ to the discharge pin, $R_B$
-from discharge to the capacitor). C = 10 nF. The values of $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of
-0.75 are
+    VALUES (subj, tid, 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C is 10 nF. The values of the resistors...', 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C
+is 10 nF. The values of the resistors $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of 0.75 for the
+output voltage waveform are
+
+![Standard 555 astable: R_A from the supply to the discharge pin, R_B from the discharge pin to the capacitor, whose top is joined to the threshold and trigger pins](fig:q-gate2003-64)
 ', '**Idea used:** $f = \dfrac{1.44}{(R_A + 2R_B)C}$, duty $= \dfrac{R_A + R_B}{R_A + 2R_B}$.
 
 1. Duty 0.75: $R_A + R_B = 0.75R_A + 1.5R_B$, so $R_A = 2R_B$.
@@ -12879,9 +13053,11 @@ from discharge to the capacitor). C = 10 nF. The values of $R_A$ and $R_B$ for a
 **Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 555 timer is connected as an astable multivibrator (standard circuit: $RA$ from $V{CC}$ to the discharge pin, $RB$ from discharge to the capacitor). C =...'), stem_md = 'A 555 timer is connected as an astable multivibrator (standard circuit: $R_A$ from $V_{CC}$ to the discharge pin, $R_B$
-from discharge to the capacitor). C = 10 nF. The values of $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of
-0.75 are
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C is 10 nF. The values of the resistors...'), stem_md = 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C
+is 10 nF. The values of the resistors $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of 0.75 for the
+output voltage waveform are
+
+![Standard 555 astable: R_A from the supply to the discharge pin, R_B from the discharge pin to the capacitor, whose top is joined to the threshold and trigger pins](fig:q-gate2003-64)
 ', solution_md = '**Idea used:** $f = \dfrac{1.44}{(R_A + 2R_B)C}$, duty $= \dfrac{R_A + R_B}{R_A + 2R_B}$.
 
 1. Duty 0.75: $R_A + R_B = 0.75R_A + 1.5R_B$, so $R_A = 2R_B$.
@@ -12898,6 +13074,43 @@ from discharge to the capacitor). C = 10 nF. The values of $R_A$ and $R_B$ for a
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$R_A = 7.25$ kΩ, $R_B = 3.62$ kΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$R_A = 7.25$ kΩ, $R_B = 7.25$ kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-64', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 245">
+<rect x="200" y="100" width="100" height="130" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="250.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">555</text>
+<text x="250.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Timer</text>
+<text x="250.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">IC</text>
+<circle cx="260.0" cy="22.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="26.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="50.0" x2="260.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="120.0,50.0 120.0,61.5 115.0,63.4 125.0,67.2 115.0,71.1 125.0,74.9 115.0,78.8 125.0,82.6 120.0,84.5 120.0,96.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="106.0" y="73.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<circle cx="120.0" cy="96.0" r="3" fill="currentColor"/>
+<polyline points="120.0,96.0 120.0,107.0 115.0,108.8 125.0,112.5 115.0,116.2 125.0,119.8 115.0,123.5 125.0,127.2 120.0,129.0 120.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="106.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="10">B</tspan></text>
+<circle cx="120.0" cy="140.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="96.0" x2="60.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="96.0" x2="60.0" y2="222.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="222.0" x2="200.0" y2="222.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="140.0" x2="200.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="160.0,140.0 160.0,122.0 200.0,122.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="194.0" y="114.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Th</text>
+<text x="194.0" y="152.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Tr</text>
+<line x1="120.0" y1="140.0" x2="120.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="108.0" y1="158.0" x2="132.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="108.0" y1="165.0" x2="132.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="165.0" x2="120.0" y2="178.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="178.0" x2="120.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="111.0" y1="186.0" x2="129.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="190.0" x2="126.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="117.0" y1="194.0" x2="123.0" y2="194.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="102.0" y="162.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="300.0" y1="165.0" x2="335.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="339.0" cy="165.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="348.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">out</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q65';
   IF qid IS NULL THEN
@@ -13087,9 +13300,10 @@ the matrix P is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q76: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The asymptotic Bode plot of $\dfrac{K}{1 + s/a}$ uses a magnitude line breaking at $\omega = a$ to −20 dB/dec, and a phase line falling at −45°/decade from...', 'The asymptotic Bode plot of $\dfrac{K}{1 + s/a}$ uses a magnitude line breaking at $\omega = a$ to −20 dB/dec, and a phase
-line falling at −45°/decade from 0° at $0.1a$ to −90° at $10a$. The errors in the phase angle and dB gain of the
-asymptotic plot at $\omega = 0.5a$ are respectively
+    VALUES (subj, tid, 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle and dB gain at a frequency of $\omega =...', 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle
+and dB gain at a frequency of $\omega = 0.5a$ are respectively
+
+![Magnitude: flat at 20 log K up to omega = a, then falling at -20 dB/decade. Phase: 0 up to 0.1a, falling at -45 degrees per decade to -90 degrees at 10a](fig:q-gate2003-76)
 ', '**Idea used:** compare the true value with the straight-line value at $\omega = 0.5a$.
 
 1. Gain: true $= -10\log(1 + 0.25) = -0.97$ dB; the asymptote says 0 dB. Error **0.97 dB**.
@@ -13100,9 +13314,10 @@ asymptotic plot at $\omega = 0.5a$ are respectively
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q76', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode plot of $\dfrac{K}{1 + s/a}$ uses a magnitude line breaking at $\omega = a$ to −20 dB/dec, and a phase line falling at −45°/decade from...'), stem_md = 'The asymptotic Bode plot of $\dfrac{K}{1 + s/a}$ uses a magnitude line breaking at $\omega = a$ to −20 dB/dec, and a phase
-line falling at −45°/decade from 0° at $0.1a$ to −90° at $10a$. The errors in the phase angle and dB gain of the
-asymptotic plot at $\omega = 0.5a$ are respectively
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle and dB gain at a frequency of $\omega =...'), stem_md = 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle
+and dB gain at a frequency of $\omega = 0.5a$ are respectively
+
+![Magnitude: flat at 20 log K up to omega = a, then falling at -20 dB/decade. Phase: 0 up to 0.1a, falling at -45 degrees per decade to -90 degrees at 10a](fig:q-gate2003-76)
 ', solution_md = '**Idea used:** compare the true value with the straight-line value at $\omega = 0.5a$.
 
 1. Gain: true $= -10\log(1 + 0.25) = -0.97$ dB; the asymptote says 0 dB. Error **0.97 dB**.
@@ -13120,6 +13335,30 @@ asymptotic plot at $\omega = 0.5a$ are respectively
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.9°, 3 dB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5.7°, 0.97 dB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-76', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 290">
+<line x1="50.0" y1="95.0" x2="330.0" y2="95.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,95.0 324.5,97.4 324.5,92.6" fill="currentColor"/>
+<line x1="70.0" y1="115.0" x2="70.0" y2="18.0" stroke="currentColor" stroke-width="1.3"/><polygon points="70.0,18.0 72.4,23.5 67.6,23.5" fill="currentColor"/>
+<text x="340.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="64.0" y="22.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">|G(jω)| dB</text>
+<polyline points="70.0,50.0 170.0,50.0 250.0,130.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="170.0" y1="92.0" x2="170.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<text x="110.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 log K</text>
+<text x="250.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−20 dB/decade</text>
+<line x1="250.0" y1="50.0" x2="222.0" y2="100.0" stroke="currentColor" stroke-width="1.1"/><polygon points="222.0,100.0 222.5,94.0 226.8,96.4" fill="currentColor"/>
+<line x1="50.0" y1="190.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,190.0 324.5,192.4 324.5,187.6" fill="currentColor"/>
+<line x1="70.0" y1="280.0" x2="70.0" y2="175.0" stroke="currentColor" stroke-width="1.3"/><polygon points="70.0,175.0 72.4,180.5 67.6,180.5" fill="currentColor"/>
+<text x="340.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="64.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Ph°</text>
+<polyline points="70.0,190.0 110.0,190.0 230.0,262.0 310.0,262.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="110.0" y1="187.0" x2="110.0" y2="193.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="187.0" x2="230.0" y2="193.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="110.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1a</text>
+<text x="230.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10a</text>
+<text x="270.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−45°/decade</text>
+<line x1="262.0" y1="226.0" x2="196.0" y2="240.0" stroke="currentColor" stroke-width="1.1"/><polygon points="196.0,240.0 200.9,236.5 201.9,241.3" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q78';
   IF qid IS NULL THEN
@@ -13369,9 +13608,10 @@ in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current 
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q88: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'An inverter has a periodic quasi-square output: +1 V for a pulse of width α centred in the positive half cycle, −1 V for a pulse of width α centred in the...', 'An inverter has a periodic quasi-square output: +1 V for a pulse of width α centred in the positive half cycle, −1 V for
-a pulse of width α centred in the negative half cycle, and zero in between. When the conduction angle α = 120°, the rms
-fundamental component of the output voltage is
+    VALUES (subj, tid, 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle α = 120°, the rms fundamental component...', 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle
+α = 120°, the rms fundamental component of the output voltage is
+
+![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88)
 ', '**Idea used:** fundamental peak $= \dfrac{4V}{\pi}\sin\dfrac{\alpha}{2}$.
 
 1. Peak $= \dfrac{4}{\pi} \times \sin60° = 1.273 \times 0.866 = 1.103$ V.
@@ -13382,9 +13622,10 @@ fundamental component of the output voltage is
 **Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q88', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An inverter has a periodic quasi-square output: +1 V for a pulse of width α centred in the positive half cycle, −1 V for a pulse of width α centred in the...'), stem_md = 'An inverter has a periodic quasi-square output: +1 V for a pulse of width α centred in the positive half cycle, −1 V for
-a pulse of width α centred in the negative half cycle, and zero in between. When the conduction angle α = 120°, the rms
-fundamental component of the output voltage is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle α = 120°, the rms fundamental component...'), stem_md = 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle
+α = 120°, the rms fundamental component of the output voltage is
+
+![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88)
 ', solution_md = '**Idea used:** fundamental peak $= \dfrac{4V}{\pi}\sin\dfrac{\alpha}{2}$.
 
 1. Peak $= \dfrac{4}{\pi} \times \sin60° = 1.273 \times 0.866 = 1.103$ V.
@@ -13402,6 +13643,28 @@ fundamental component of the output voltage is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.90 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.27 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-88', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 160">
+<line x1="30.0" y1="90.0" x2="400.0" y2="90.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,90.0 394.5,92.4 394.5,87.6" fill="currentColor"/>
+<text x="410.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="50.0" y1="30.0" x2="50.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="50.0,90.0 80.0,90.0 80.0,50.0 180.0,50.0 180.0,90.0 240.0,90.0 240.0,130.0 340.0,130.0 340.0,90.0 370.0,90.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="210.0" y1="86.0" x2="210.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="210.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">π</text>
+<line x1="370.0" y1="86.0" x2="370.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="370.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2π</text>
+<text x="42.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="46.0" y1="50.0" x2="54.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="42.0" y="50.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="46.0" y1="130.0" x2="54.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="42.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="120.0" y1="36.0" x2="80.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="80.0,36.0 85.5,33.6 85.5,38.4" fill="currentColor"/>
+<line x1="140.0" y1="36.0" x2="180.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,36.0 174.5,38.4 174.5,33.6" fill="currentColor"/>
+<text x="130.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">α</text>
+<line x1="280.0" y1="144.0" x2="240.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,144.0 245.5,141.6 245.5,146.4" fill="currentColor"/>
+<line x1="300.0" y1="144.0" x2="340.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><polygon points="340.0,144.0 334.5,146.4 334.5,141.6" fill="currentColor"/>
+<text x="290.0" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">α</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q89';
   IF qid IS NULL THEN
@@ -13415,8 +13678,10 @@ fundamental component of the output voltage is
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q89: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the quasi-square inverter output of the previous question (pulses of width α in each half cycle), the output is free from the 5th harmonic when', 'For the quasi-square inverter output of the previous question (pulses of width α in each half cycle), the output is
-free from the 5th harmonic when
+    VALUES (subj, tid, 'With reference to the output waveform given in the figure of the previous question, the output of the converter will be free from the 5th harmonic when', 'With reference to the output waveform given in the figure of the previous question, the output of the converter will
+be free from the 5th harmonic when
+
+![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88)
 ', '**Idea used:** the h-th harmonic is proportional to $\sin\dfrac{h\alpha}{2}$.
 
 1. $\sin\dfrac{5\alpha}{2} = 0$ needs $\dfrac{5\alpha}{2} = 180°$, so $\alpha = 72°$.
@@ -13426,8 +13691,10 @@ free from the 5th harmonic when
 **Answer: (A) 72°.**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the quasi-square inverter output of the previous question (pulses of width α in each half cycle), the output is free from the 5th harmonic when'), stem_md = 'For the quasi-square inverter output of the previous question (pulses of width α in each half cycle), the output is
-free from the 5th harmonic when
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'With reference to the output waveform given in the figure of the previous question, the output of the converter will be free from the 5th harmonic when'), stem_md = 'With reference to the output waveform given in the figure of the previous question, the output of the converter will
+be free from the 5th harmonic when
+
+![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88)
 ', solution_md = '**Idea used:** the h-th harmonic is proportional to $\sin\dfrac{h\alpha}{2}$.
 
 1. $\sin\dfrac{5\alpha}{2} = 0$ needs $\dfrac{5\alpha}{2} = 180°$, so $\alpha = 72°$.
@@ -13444,6 +13711,28 @@ free from the 5th harmonic when
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'α = 150°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'α = 120°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-88', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 160">
+<line x1="30.0" y1="90.0" x2="400.0" y2="90.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,90.0 394.5,92.4 394.5,87.6" fill="currentColor"/>
+<text x="410.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="50.0" y1="30.0" x2="50.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="50.0,90.0 80.0,90.0 80.0,50.0 180.0,50.0 180.0,90.0 240.0,90.0 240.0,130.0 340.0,130.0 340.0,90.0 370.0,90.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="210.0" y1="86.0" x2="210.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="210.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">π</text>
+<line x1="370.0" y1="86.0" x2="370.0" y2="94.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="370.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2π</text>
+<text x="42.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="46.0" y1="50.0" x2="54.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="42.0" y="50.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="46.0" y1="130.0" x2="54.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="42.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="120.0" y1="36.0" x2="80.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="80.0,36.0 85.5,33.6 85.5,38.4" fill="currentColor"/>
+<line x1="140.0" y1="36.0" x2="180.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,36.0 174.5,38.4 174.5,33.6" fill="currentColor"/>
+<text x="130.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">α</text>
+<line x1="280.0" y1="144.0" x2="240.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,144.0 245.5,141.6 245.5,146.4" fill="currentColor"/>
+<line x1="300.0" y1="144.0" x2="340.0" y2="144.0" stroke="currentColor" stroke-width="1.3"/><polygon points="340.0,144.0 334.5,146.4 334.5,141.6" fill="currentColor"/>
+<text x="290.0" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">α</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q90';
   IF qid IS NULL THEN

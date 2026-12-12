@@ -1,6 +1,7 @@
 # GATE EE 2003. Source: EE-2003.pdf in the owner's dump (the GATE Forum copy of the paper, no answer key).
 # IIT did not publish an answer key for GATE 2003, so every answer here was solved by us (status REVIEWED).
-# Q1-Q30 one mark, Q31-Q90 two marks. Figures are described in words.
+# Q1-Q30 one mark, Q31-Q90 two marks. Figures are drawn from the original paper (figures/build_2003.py), with the
+#   old word description kept as alt text.
 # Already in chapter files, so not here: Q1, Q2, Q3, Q5, Q10, Q11, Q15, Q18, Q21, Q22, Q24, Q27, Q29, Q30, Q38, Q77, Q81;
 #   and two that APSC copied word for word, now sources of the APSC questions: Q39 (APGCL 2023 Q93), Q75 (APGCL 2023 Q53).
 # Left out: Q9 (the figure does not show whether P and Q are at the same field current); Q19, Q66, Q68 (complement bars
@@ -17,9 +18,10 @@ questions:
     topic: ef3-biot-savart
     status: REVIEWED
     stem: |
-      Two long parallel conductors carry forward and return currents. The left conductor carries +I into the page (the +z
-      direction is into the page), the right conductor carries −I (out of the page). Point P is midway between them, at
-      distance d from each. With x to the right and y downward in the page, the magnetic field intensity H at P is
+      Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field
+      intensity $\vec H$ at point P is
+
+      ![Axes: X to the right, Y downward, Z into the page. The left conductor carries +I (into the page), the right conductor carries -I (out of the page); P is midway between them, at distance d from each](fig:q-gate2003-4)
     options:
       - {label: A, md: '$\dfrac{I}{\pi d}\,\hat y$', correct: true}
       - {label: B, md: '$\dfrac{I}{\pi d}\,\hat x$'}
@@ -389,9 +391,12 @@ questions:
     topic: em3-principle
     status: REVIEWED
     stem: |
-      An ideal three-winding transformer has turns ratio $N_1 : N_2 : N_3 = 4 : 2 : 1$, all on the same core. A 10 Ω resistor
-      is connected across winding 2 and a capacitor of reactance 2.5 Ω across winding 3. Winding 1 is connected across a
-      400 V ac supply, $V_1 = 400\angle0°$. The supply current phasor $I_1$ is
+      The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the
+      same core as shown. The turns ratio $N_1 : N_2 : N_3$ is 4 : 2 : 1. A resistor of 10 Ω is connected across winding 2.
+      A capacitor of reactance 2.5 Ω is connected across winding 3. Winding 1 is connected across a 400 V ac supply. If the
+      supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is given by
+
+      ![One core: winding 1 (N1) on the left limb across the supply V1, winding 2 (N2) on the right limb across R = 10 ohm, winding 3 (N3) on the bottom yoke across a capacitor of reactance 2.5 ohm](fig:q-gate2003-44)
     options:
       - {label: A, md: '$(-10 + j10)$ A'}
       - {label: B, md: '$(-10 - j10)$ A'}
@@ -570,9 +575,11 @@ questions:
     topic: ps4-design
     status: REVIEWED
     stem: |
-      A dc feeder P–R–S–Q has section resistances 0.1 Ω (P–R), 0.15 Ω (R–S) and 0.2 Ω (S–Q). Load currents of 10 A at P,
-      20 A at R, 30 A at S and 15 A at Q are taken. Both ends are fed by voltage sources with $V_P - V_Q = 3$ V. The value of
-      $V_P$ for a minimum voltage of 220 V at any point along the feeder is
+      A dc distribution system is shown in the figure with load currents as marked. The two ends of the feeder are fed by
+      voltage sources such that $V_P - V_Q = 3$ V. The value of the voltage $V_P$ for a minimum voltage of 220 V at any
+      point along the feeder is
+
+      ![DC feeder P-R-S-Q with section resistances 0.1 ohm (P-R), 0.15 ohm (R-S) and 0.2 ohm (S-Q); loads of 10 A at P, 20 A at R, 30 A at S and 15 A at Q; fed at P by V_P and at Q by V_Q](fig:q-gate2003-53)
     options:
       - {label: A, md: '225.89 V', correct: true}
       - {label: B, md: '222.89 V'}
@@ -747,10 +754,12 @@ questions:
     topic: ps14-components
     status: REVIEWED
     stem: |
-      A three-phase alternator generating unbalanced voltages $E_a = 10\angle0°$, $E_b = 10\angle-90°$,
-      $E_c = 10\angle120°$ V is connected to an unbalanced star load through a line of $j1.0$ Ω per phase. The load
-      impedances are $j1.0$, $j2.0$ and $j3.0$ Ω in phases a, b, c. The alternator neutral and the load star point are
-      solidly grounded. The positive sequence component of the load current is
+      A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase
+      transmission line as shown in the figure. The neutral of the alternator and the star point of the load are solidly
+      grounded. The phase voltages of the alternator are $E_a = 10\angle0°$ V, $E_b = 10\angle-90°$ V,
+      $E_c = 10\angle120°$ V. The positive-sequence component of the load current is
+
+      ![Each phase: the alternator source, a line of j1.0 ohm, then the load; load impedances j1.0, j2.0 and j3.0 ohm in phases a, b, c; both star points grounded](fig:q-gate2003-60)
     options:
       - {label: A, md: '$1.310\angle-107°$ A'}
       - {label: B, md: '$0.332\angle-120°$ A'}
@@ -772,9 +781,11 @@ questions:
     topic: ad6-mosfet-feedback
     status: REVIEWED
     stem: |
-      An n-channel enhancement MOSFET ($V_{tn} = 2$ V) has its gate joined to its drain, its source grounded, and its drain
-      fed from 10 V through $R_D$. The drain current is 4 mA when $R_D = 1$ kΩ. If $R_D$ is increased to 4 kΩ, the drain
-      current will become
+      For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V_{th} = 2$ V. The drain current
+      $I_D$ of the MOSFET is 4 mA when the drain resistance $R_D$ is 1 kΩ. If the value of $R_D$ is increased to 4 kΩ,
+      the drain current $I_D$ will become
+
+      ![n-channel enhancement MOSFET with its gate joined to its drain, source grounded, drain fed from 10 V through R_D](fig:q-gate2003-61)
     options:
       - {label: A, md: '2.8 mA'}
       - {label: B, md: '2.0 mA'}
@@ -795,9 +806,9 @@ questions:
     topic: ad7-circuits
     status: REVIEWED
     stem: |
-      An inverting amplifier with an ideal op-amp has an input resistor of 1 kΩ. The feedback path is a T network: 10 kΩ from
-      the inverting input to a node, 10 kΩ from that node to the output, and 1 kΩ from that node to ground. The gain
-      $V_{out}/V_{in}$ is
+      Assuming the operational amplifier to be ideal, the gain $v_{out}/v_{in}$ for the circuit shown in the figure is
+
+      ![Inverting amplifier with a 1 kilo-ohm input resistor; feedback is a T network: 10 kilo-ohm from the inverting input to a node, 10 kilo-ohm from that node to the output, and 1 kilo-ohm from that node to ground](fig:q-gate2003-62)
     options:
       - {label: A, md: '−1'}
       - {label: B, md: '−20'}
@@ -820,9 +831,11 @@ questions:
     topic: ad7-filters-oscillators
     status: REVIEWED
     stem: |
-      A 555 timer is connected as an astable multivibrator (standard circuit: $R_A$ from $V_{CC}$ to the discharge pin, $R_B$
-      from discharge to the capacitor). C = 10 nF. The values of $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of
-      0.75 are
+      The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C
+      is 10 nF. The values of the resistors $R_A$ and $R_B$ for a frequency of 10 kHz and a duty cycle of 0.75 for the
+      output voltage waveform are
+
+      ![Standard 555 astable: R_A from the supply to the discharge pin, R_B from the discharge pin to the capacitor, whose top is joined to the threshold and trigger pins](fig:q-gate2003-64)
     options:
       - {label: A, md: '$R_A = 3.62$ kΩ, $R_B = 3.62$ kΩ'}
       - {label: B, md: '$R_A = 3.62$ kΩ, $R_B = 7.25$ kΩ'}
@@ -935,9 +948,10 @@ questions:
     topic: ct5-bode
     status: REVIEWED
     stem: |
-      The asymptotic Bode plot of $\dfrac{K}{1 + s/a}$ uses a magnitude line breaking at $\omega = a$ to −20 dB/dec, and a phase
-      line falling at −45°/decade from 0° at $0.1a$ to −90° at $10a$. The errors in the phase angle and dB gain of the
-      asymptotic plot at $\omega = 0.5a$ are respectively
+      The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle
+      and dB gain at a frequency of $\omega = 0.5a$ are respectively
+
+      ![Magnitude: flat at 20 log K up to omega = a, then falling at -20 dB/decade. Phase: 0 up to 0.1a, falling at -45 degrees per decade to -90 degrees at 10a](fig:q-gate2003-76)
     options:
       - {label: A, md: '4.9°, 0.97 dB', correct: true}
       - {label: B, md: '5.7°, 3 dB'}
@@ -1082,9 +1096,10 @@ questions:
     topic: pe5-single-phase
     status: REVIEWED
     stem: |
-      An inverter has a periodic quasi-square output: +1 V for a pulse of width α centred in the positive half cycle, −1 V for
-      a pulse of width α centred in the negative half cycle, and zero in between. When the conduction angle α = 120°, the rms
-      fundamental component of the output voltage is
+      An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle
+      α = 120°, the rms fundamental component of the output voltage is
+
+      ![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88)
     options:
       - {label: A, md: '0.78 V', correct: true}
       - {label: B, md: '1.10 V'}
@@ -1106,8 +1121,10 @@ questions:
     topic: pe5-single-phase
     status: REVIEWED
     stem: |
-      For the quasi-square inverter output of the previous question (pulses of width α in each half cycle), the output is
-      free from the 5th harmonic when
+      With reference to the output waveform given in the figure of the previous question, the output of the converter will
+      be free from the 5th harmonic when
+
+      ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88)
     options:
       - {label: A, md: 'α = 72°', correct: true}
       - {label: B, md: 'α = 36°'}
