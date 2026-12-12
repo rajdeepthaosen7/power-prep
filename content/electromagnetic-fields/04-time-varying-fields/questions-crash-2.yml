@@ -98,34 +98,3 @@
     **Trap:** Using the peak emf gives 0.39 W.
 
     **Also remember:** this is the "transformer emf" (loop fixed, field changing).
-- key: gate-1998-1-5
-  topic: ef4-faraday
-  sources:
-  - code: GATE-1998
-    q: '1.5'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The laws of electromagnetic induction (Faraday's and Lenz's law) are summarized in the following equation:
-  options:
-  - label: A
-    md: $e = iR$
-  - label: B
-    md: $e = L\dfrac{di}{dt}$
-  - label: C
-    md: $e = -\dfrac{d\psi}{dt}$
-    correct: true
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** Faraday: emf = rate of change of flux linkage; Lenz: the minus sign (it opposes the change).
-
-    **Steps:** **$e = -d\psi/dt$** with $\psi = N\phi$.
-
-    **Trap:** $L\,di/dt$ is only the self-induced case.
-
-    **Also remember:** point form: $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.

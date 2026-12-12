@@ -1,38 +1,5 @@
 # Crash course Round 2 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
-- key: gate-2000-1-2
-  topic: ec5-initial-final
-  sources:
-  - code: GATE-2000
-    q: '1.2'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-  options:
-  - label: A
-    md: $12t$
-  - label: B
-    md: $24t$
-  - label: C
-    md: $12t^3$
-  - label: D
-    md: $4t^3$
-    correct: true
-  solution: |
-    **Idea:** For an inductor $i = \dfrac1L\int_0^t v\,dt + i(0)$.
-
-    **Steps:** $i = \int_0^t 12t^2\,dt = 4t^3$ A. **$4t^3$**.
-
-    **Trap:** $24t$ is the derivative, which is the capacitor relation.
-
-    **Also remember:** $v = L\,di/dt$ ⇔ $i = \frac1L\int v\,dt$.
-
-    **Asked before (APSC):** UTO 2025 Q21 (same question)
 - key: gate-2001-1-3
   topic: ec5-initial-final
   sources:

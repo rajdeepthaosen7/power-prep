@@ -5,6 +5,7 @@
 # Left out for now (figures that words cannot carry safely, or options that are drawings): 1.2, 1.9, 1.12, 1.13,
 #   1.18, 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24. Maths 1.21 is in the GATE maths book (Engineering Maths Ch1).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.14.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.23, 1.25.
 paper: {source: GATE-2002, q_prefix: "", key_prefix: gate2002, title: "GATE EE 2002"}
 questions:
   - n: "1.1"
@@ -209,52 +210,6 @@ questions:
       2. (B) and (D) are the **state** $X(t) = \Phi(t)X(0)$, not the transition matrix.
 
       **Answer: (C).**
-  - n: "1.23"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: pe3-input-pf
-    status: REVIEWED
-    stem: |
-      A six pulse thyristor rectifier bridge is connected to a balanced 50 Hz three phase ac source. Assuming that the dc
-      output current of the rectifier is constant, the lowest frequency harmonic component in the ac source line current is
-    options:
-      - {label: A, md: '100 Hz'}
-      - {label: B, md: '150 Hz'}
-      - {label: C, md: '250 Hz', correct: true}
-      - {label: D, md: '300 Hz'}
-    solution: |
-      **Idea used:** a $p$-pulse converter's line current has harmonics $h = kp \pm 1$.
-
-      1. $p = 6$: $h = 5, 7, 11, 13, \dots$ (no even and no triplen harmonics).
-      2. Lowest $= 5 \times 50 = $ **250 Hz**.
-
-      **Trap:** 300 Hz (6th) is the lowest ripple on the **dc** side.
-
-      **Answer: (C) 250 Hz.**
-  - n: "1.25"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: pe4-buck-boost
-    status: REVIEWED
-    stem: |
-      A step down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio D. If
-      $V_0$ is the magnitude of the dc output voltage and $V_s$ is the magnitude of the dc input voltage, the ratio
-      $V_0/V_s$ is given by
-    options:
-      - {label: A, md: '$D$', correct: true}
-      - {label: B, md: '$1 - D$'}
-      - {label: C, md: '$\dfrac{1}{1 - D}$'}
-      - {label: D, md: '$\dfrac{D}{1 - D}$'}
-    solution: |
-      **Idea used:** a buck converter applies $V_s$ for a fraction D of the time.
-
-      1. $V_0 = DV_s$, so $V_0/V_s = D$.
-
-      **Also remember:** boost $\dfrac{1}{1 - D}$ (C); buck-boost $\dfrac{D}{1 - D}$ (D).
-
-      **Answer: (A) D.**
   - n: "2.1"
     marks: 2
     type: MCQ

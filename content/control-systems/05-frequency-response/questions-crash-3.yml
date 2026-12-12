@@ -7,6 +7,9 @@
     q: '59'
     marks: 1.5
     primary: true
+  - code: GATE-1996
+    q: '1.4'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -292,6 +295,9 @@
     q: '14'
     marks: 1
     primary: true
+  - code: GATE-2005
+    q: '39'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

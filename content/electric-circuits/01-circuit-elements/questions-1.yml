@@ -242,7 +242,7 @@
 
 - key: gate-2001-bulbs
   topic: ec1-resistor
-  sources: [{code: GATE-2001, q: "1.2", marks: 1}]
+  sources: [{code: GATE-2001, q: "1.2", marks: 1}, {code: AEPHE-2024, q: "7", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -325,33 +325,6 @@
     **Without a calculator:** $1440 \div 120 = 12$, so $11 = 0.0045\,(T - 26)$. Now $11 \div 0.0045 = 11000 \div 4.5$; and $1 \div 4.5 \approx 0.222$, so $11000 \times 0.222 \approx 2444$. Add 26 ⇒ about 2470.
 
     **Answer: about 2470 °C** (accepted range 2465–2475).
-
-- key: gate-2021-15
-  topic: ec1-resistor
-  sources: [{code: GATE-2021, q: "15", marks: 1}]
-  type: NAT
-  nature: NUMERICAL
-  difficulty: 2
-  status: UNVERIFIED
-  stem: |
-    Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ ×10⁶.
-  nat: {min: 300, max: 300}
-  # APSC form: in mock tests this question is asked as an MCQ with these options.
-  options:
-    - {label: A, md: "300", correct: true}
-    - {label: B, md: "360"}
-    - {label: C, md: "1250"}
-    - {label: D, md: "1500"}
-  solution: |
-    **Idea used:** conductor resistance is along the length (adds in series); insulation resistance is the leakage across the insulation (each length is a parallel path, so they combine in parallel) (see *The resistor → Conductor resistance and insulation resistance of a cable*).
-
-    1. Conductor resistance of the joined cable: $0.7 + 0.5 = 1.2$ Ω.
-    2. Insulation resistance of the joined cable: $\dfrac{600\times900}{600 + 900} = \dfrac{540\,000}{1500} = 360$ MΩ.
-    3. Ratio $= \dfrac{360\times10^6}{1.2} = 300\times10^6$.
-
-    **Without a calculator:** For 600 ∥ 900, take out the common factor 300: $300 \times (2 \parallel 3) = 300 \times \frac{6}{5} = 360$ MΩ. Then $360 \div 1.2 = 300$.
-
-    **Answer: 300.**
 
 - key: ese-2026-105
   topic: ec1-resistor

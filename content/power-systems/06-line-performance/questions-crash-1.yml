@@ -394,6 +394,9 @@
   - code: UTO-2025
     q: '34'
     marks: 1
+  - code: APGCL-2023
+    q: '42'
+    marks: 1.5
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -556,6 +559,9 @@
     q: '83'
     marks: 1
     primary: true
+  - code: GATE-2004
+    q: '53'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

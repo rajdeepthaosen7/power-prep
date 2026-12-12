@@ -10,6 +10,7 @@
 #   value that gives the options.
 # Q81-Q85 are linked answer pairs; they are numbered 81a, 81b, ... here.
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q24 (as a second source of APGCL 2023 Q83).
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q14, Q39, Q58, Q59, Q79.
 paper: {source: GATE-2005, q_prefix: "", key_prefix: gate2005, title: "GATE EE 2005"}
 questions:
   - n: 3
@@ -121,28 +122,6 @@ questions:
       2. The magnetizing current is only 2–5% of rated current, so $X_M$ is very large (tens of per unit).
 
       **Answer: (D) $X_1 \approx X_2' \ll X_M$.**
-  - n: 14
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: em4-connections
-    status: REVIEWED
-    stem: |
-      Which three-phase connection can be used in a transformer to introduce a phase difference of 30° between its output
-      and corresponding input line voltages?
-    options:
-      - {label: A, md: 'Star - Star'}
-      - {label: B, md: 'Star - Delta', correct: true}
-      - {label: C, md: 'Delta - Delta'}
-      - {label: D, md: 'Delta - Zigzag'}
-    solution: |
-      **Idea used:** Y-Y and Δ-Δ give 0° (or 180°); Y-Δ and Δ-Y give ±30°.
-
-      1. In a Y-Δ transformer the secondary line voltage equals a phase-winding voltage, which is in phase with a primary **phase** voltage; the primary line voltage leads that by 30°.
-
-      **Trap:** Δ-zigzag gives 0° (zigzag is used to get Δ-Y-like behaviour with no phase shift in some groups).
-
-      **Answer: (B) Star - Delta.**
   - n: 15
     marks: 1
     type: MCQ
@@ -571,28 +550,6 @@ questions:
       4. Error $= 1 - 0.5 = $ **0.5**.
 
       **Answer: (D) 0.5.**
-  - n: 39
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: ct5-nyquist
-    status: REVIEWED
-    stem: |
-      In the GH(s) plane, the Nyquist plot of the loop transfer function $G(s)H(s) = \dfrac{\pi e^{-0.25s}}{s}$ passes
-      through the negative real axis at the point
-    options:
-      - {label: A, md: '$(-0.25, j0)$'}
-      - {label: B, md: '$(-0.5, j0)$', correct: true}
-      - {label: C, md: '$(-1, j0)$'}
-      - {label: D, md: '$(-2, j0)$'}
-    solution: |
-      **Idea used:** the negative real axis is where the phase is −180°.
-
-      1. Phase $= -90° - 0.25\omega$ (radians turned to degrees): $-\dfrac{\pi}{2} - 0.25\omega = -\pi$, so $0.25\omega = \pi/2$ and $\omega = 2\pi$.
-      2. Magnitude there $= \pi/\omega = \pi/2\pi = 0.5$.
-      3. Point $= (-0.5, j0)$.
-
-      **Answer: (B).**
   - n: 40
     marks: 2
     type: MCQ
@@ -868,54 +825,6 @@ questions:
       3. So both are true and [r] explains [a].
 
       **Answer: (A).**
-  - n: 58
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: ps14-sequence-impedances
-    status: REVIEWED
-    stem: |
-      The parameters of a transposed overhead transmission line are given as: self reactance $x_s = 0.4$ Ω/km and mutual
-      reactance $x_m = 0.1$ Ω/km. The positive sequence reactance $x_1$ and zero sequence reactance $x_0$, respectively, in
-      Ω/km are
-    options:
-      - {label: A, md: '0.3, 0.2'}
-      - {label: B, md: '0.5, 0.2'}
-      - {label: C, md: '0.5, 0.6'}
-      - {label: D, md: '0.3, 0.6', correct: true}
-    solution: |
-      **Idea used:** for a transposed line, $x_1 = x_2 = x_s - x_m$ and $x_0 = x_s + 2x_m$.
-
-      1. $x_1 = 0.4 - 0.1 = 0.3$ Ω/km.
-      2. $x_0 = 0.4 + 2 \times 0.1 = 0.6$ Ω/km.
-
-      **Why:** zero-sequence currents are equal and in phase in all three conductors, so the mutual flux **adds** to the self flux.
-
-      **Answer: (D) 0.3, 0.6.**
-  - n: 59
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: ps7-compensation
-    status: REVIEWED
-    stem: |
-      At an industrial sub-station with a 4 MW load, a capacitor of 2 MVAR is installed to maintain the load power factor at
-      0.97 lagging. If the capacitor goes out of service, the load power factor becomes
-    options:
-      - {label: A, md: '0.85 lag'}
-      - {label: B, md: '1.00 lag'}
-      - {label: C, md: '0.80 lag', correct: true}
-      - {label: D, md: '0.90 lag'}
-    solution: |
-      **Idea used:** the capacitor's 2 MVAR is added back to the net reactive power.
-
-      1. With the capacitor: $Q_{net} = P\tan(\cos^{-1}0.97) = 4 \times 0.25 = 1$ MVAR.
-      2. Load's own $Q = 1 + 2 = 3$ MVAR.
-      3. pf $= \dfrac{4}{\sqrt{4^2 + 3^2}} = \dfrac{4}{5} = $ **0.80 lag**.
-
-      **Without a calculator:** $\sin(\cos^{-1}0.97) = \sqrt{1 - 0.94} \approx 0.24$, so $\tan \approx 0.25$; then 4, 3, 5 is the famous triangle.
-
-      **Answer: (C) 0.80 lag.**
   - n: 60
     marks: 2
     type: MCQ
@@ -1290,28 +1199,6 @@ questions:
       2. $\Delta I = \dfrac{100 \times 0.5 \times 0.5 \times 10^{-3}}{0.2} = \dfrac{0.025}{0.2} = $ **0.125 A**.
 
       **Answer: (C) 0.125 A.**
-  - n: 79
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: pe7-dynamics
-    status: REVIEWED
-    stem: |
-      An electric motor, developing a starting torque of 15 Nm, starts with a load torque of 7 Nm on its shaft. If the
-      acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting viscous and Coulomb friction)
-    options:
-      - {label: A, md: '0.25 kg m²'}
-      - {label: B, md: '0.25 N m²'}
-      - {label: C, md: '4 kg m²', correct: true}
-      - {label: D, md: '4 N m²'}
-    solution: |
-      **Idea used:** $T_m - T_L = J\dfrac{d\omega}{dt}$.
-
-      1. $J = \dfrac{15 - 7}{2} = $ **4 kg·m²**.
-
-      **Trap:** the unit of J is kg·m², not N·m².
-
-      **Answer: (C) 4 kg m².**
   - n: 80
     marks: 2
     type: MCQ

@@ -7,6 +7,7 @@
 #   gives different options); 1.25 (stepper motors have no topic yet); 1.31 and 1.33 (more than one option can be argued);
 #   1.41 ("across the supply" and "across the load" are both used for the pressure coil); 2.4 (an item is missing from the
 #   list in our copy); Q3 (matching sets).
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.4, 1.17.
 paper: {source: GATE-1996, q_prefix: "", key_prefix: gate1996, title: "GATE EE 1996"}
 questions:
   - n: "1.1"
@@ -73,29 +74,6 @@ questions:
       1. So the ramp error is **zero**. (A parabola would give a constant error.)
 
       **Answer: (C).**
-  - n: "1.4"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ct5-basics
-    status: REVIEWED
-    stem: |
-      The closed-loop transfer function of a control system is given by $\dfrac{C(s)}{R(s)} = \dfrac{1}{1+s}$. For the input
-      $r(t) = \sin t$, the steady state value of $c(t)$ is equal to
-    options:
-      - {label: A, md: '$\dfrac{1}{\sqrt2}\cos t$'}
-      - {label: B, md: '1'}
-      - {label: C, md: '$\dfrac{1}{\sqrt2}\sin t$'}
-      - {label: D, md: '$\dfrac{1}{\sqrt2}\sin\left(t - \dfrac\pi4\right)$', correct: true}
-    solution: |
-      **Idea used:** a stable system's steady-state output to $\sin\omega t$ is $|T(j\omega)|\sin(\omega t + \angle T(j\omega))$.
-
-      1. At ω = 1: $T(j1) = \dfrac{1}{1+j}$: size $\dfrac{1}{\sqrt2}$, angle $-45° = -\pi/4$.
-      2. $c_{ss} = \dfrac{1}{\sqrt2}\sin\left(t - \dfrac\pi4\right)$.
-
-      **Note:** our copy prints (D) as "sin(1 − π/4)", clearly a misprint of $\sin(t - \pi/4)$.
-
-      **Answer: (D).**
   - n: "1.7"
     marks: 1
     type: MCQ
@@ -198,28 +176,6 @@ questions:
       1. So autotransformers are used where the ratio is near 1, e.g. 400/220 kV interconnecting transformers.
 
       **Answer: (D).**
-  - n: "1.17"
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    topic: em2-windings-emf
-    status: REVIEWED
-    stem: |
-      A 4 pole dynamo with wave wound armature has 51 slots containing 20 conductors in each slot. The induced emf is 357
-      volts and the speed is 8500 rpm. The flux per pole will be
-    options:
-      - {label: A, md: '3.5 mWb'}
-      - {label: B, md: '1.2 mWb', correct: true}
-      - {label: C, md: '14 mWb'}
-      - {label: D, md: '21 mWb'}
-    solution: |
-      **Idea used:** $E = \dfrac{\phi ZNP}{60A}$, with A = 2 for wave winding.
-
-      1. $Z = 51 \times 20 = 1020$.
-      2. $E = \phi \times \dfrac{1020 \times 8500 \times 4}{60 \times 2} = \phi \times 289000$.
-      3. $\phi = \dfrac{357}{289000} = 1.24$ mWb.
-
-      **Answer: (B).**
   - n: "1.18"
     marks: 1
     type: MCQ

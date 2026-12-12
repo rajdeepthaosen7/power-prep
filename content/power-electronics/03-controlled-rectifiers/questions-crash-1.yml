@@ -306,6 +306,9 @@
     q: '9'
     marks: 1
     primary: true
+  - code: GATE-2002
+    q: '1.23'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

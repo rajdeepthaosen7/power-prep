@@ -158,40 +158,6 @@
     **Trap:** $\sqrt3V_LI_L$ is apparent power (VA).
 
     **Also remember:** reactive power $Q = \sqrt3V_LI_L\sin\phi$.
-- key: gate-2001-1-2
-  topic: ec6-power
-  sources:
-  - code: GATE-2001
-    q: '1.2'
-    marks: 1
-    primary: true
-  - code: AEPHE-2024
-    q: '7'
-    marks: 1
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
-  options:
-  - label: A
-    md: the bulbs together consume 100 W
-  - label: B
-    md: the bulbs together consume 50 W
-  - label: C
-    md: the 60 W bulb glows brighter
-  - label: D
-    md: the 40 W bulb glows brighter
-    correct: true
-  solution: |
-    **Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
-
-    **Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
-
-    **Trap:** In parallel the 60 W bulb would be brighter.
-
-    **Also remember:** $R_{40} = 1.5R_{60}$.
 - key: jephe-2025-43
   topic: ec6-power
   sources:

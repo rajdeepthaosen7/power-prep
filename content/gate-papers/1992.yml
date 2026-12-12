@@ -7,6 +7,7 @@
 #   watermark); 1.12 (dc stray field on a moving iron meter: books differ); 1.16 (two options,
 #   the integral and the point form of Gauss's law, are both correct); 1.21 (options B and C state the same condition).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.11.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.15, 1.22.
 paper: {source: GATE-1992, q_prefix: "", key_prefix: gate1992, title: "GATE EE 1992"}
 questions:
   - n: "1.3"
@@ -110,26 +111,6 @@ questions:
       1. $2^8 - 1 = 255$.
 
       **Answer: (C).**
-  - n: "1.15"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: me2-potentiometer
-    status: REVIEWED
-    stem: |
-      In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply
-      and the unknown voltage, and the average of the two readings is taken. This is with a view to eliminate the effects of
-    options:
-      - {label: A, md: 'ripples in the d.c. supply'}
-      - {label: B, md: 'stray magnetic fields'}
-      - {label: C, md: 'stray thermal emf''s', correct: true}
-      - {label: D, md: 'erroneous standardisation'}
-    solution: |
-      **Idea used:** thermal emfs at junctions of different metals do not change sign when the supply is reversed.
-
-      1. So in one reading they add and in the reversed reading they subtract; the average cancels them.
-
-      **Answer: (C).**
   - n: "1.17"
     marks: 1
     type: MCQ
@@ -214,25 +195,6 @@ questions:
       3. (A) looks close, but the constant-mmf statement is about co-energy, not stored energy.
 
       **Answer: (B).**
-  - n: "1.22"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ps5-inductance
-    status: REVIEWED
-    stem: |
-      The inductance of a power transmission line increases with
-    options:
-      - {label: A, md: 'decrease in line length'}
-      - {label: B, md: 'increase in diameter of conductor'}
-      - {label: C, md: 'increase in spacing between the phase conductors', correct: true}
-      - {label: D, md: 'increase in load current carried by the conductors'}
-    solution: |
-      **Idea used:** $L = 0.2\ln\dfrac{D}{r'}$ mH/km per phase.
-
-      1. Larger spacing D raises L; a larger radius lowers it; L does not depend on current; a shorter line has less total L.
-
-      **Answer: (C).**
   - n: "1.23"
     marks: 1
     type: MCQ

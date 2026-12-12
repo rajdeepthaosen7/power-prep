@@ -1,0 +1,42 @@
+# Questions that were in the portal twice (12 Dec 2026). Each pair is one question:
+#   drop = the extra copy, now gone from content; keep = the copy that stays (it now lists both sources).
+# content/tools/build_merged.py turns this into R__content_zzzz_merged.sql, which runs after every other content file:
+#   it removes the dropped copy's sources and sets it RETIRED, so Study, Practice and the mocks show the question once.
+# move_history: true only where both copies have the same options and answer; then the dropped copy's Study answers,
+#   revision state and mistake note move to the kept copy. Test answers stay with the test they were given in.
+merged:
+  # GATE paper files that repeated a question already written in a chapter (from an APSC paper or another GATE item)
+  - {drop: gate2006-q37, keep: apgcl-2023-35}
+  - {drop: gate2016-s2-q14, keep: apgcl-2023-46}
+  - {drop: gate1992-q1.22, keep: uto-2025-30}
+  - {drop: gate2005-q59, keep: apgcl-2023-38}
+  - {drop: gate1997-q1.3, keep: gate-1997-1-13}
+  - {drop: gate1996-q1.4, keep: apgcl-2023-59}
+  - {drop: gate2005-q14, keep: aegcl-2023-25}
+  - {drop: gate2016-s1-q50, keep: apgcl-2023-91}
+  - {drop: gate2016-s1-q49, keep: forest-2025-26}
+  - {drop: gate2005-q58, keep: apgcl-2023-36}
+  - {drop: gate2004-q39, keep: apgcl-2023-32}
+  - {drop: gate1996-q1.17, keep: apgcl-2023-25, move_history: true}
+  - {drop: gate2002-q1.25, keep: apgcl-2023-90}
+  - {drop: gate2005-q79, keep: apgcl-2023-94}
+  - {drop: gate1992-q1.15, keep: apdcl-2023-1}
+  - {drop: gate2004-q53, keep: aephe-2024-83}
+  - {drop: gate1997-q1.1, keep: apgcl-2023-2}
+  - {drop: gate2002-q1.23, keep: gate-2019-9}
+  - {drop: gate1994-q1.16, keep: forest-2025-73}
+  - {drop: gate2005-q39, keep: gate-2019-14}
+  - {drop: gate1993-q6.14, keep: ese-2024-88}
+  # Crash-course files that wrote a chapter question a second time
+  - {drop: gate-2001-1-9, keep: gate-2001-core-flux-load}
+  - {drop: gate-2001-1-2, keep: gate-2001-bulbs}
+  - {drop: gate-1997-1-19, keep: gate-1997-half-frequency}
+  - {drop: gate-2000-1-2, keep: gate-2000-inductor-current}
+  - {drop: gate-1998-1-5, keep: gate-1998-faraday-lenz}
+  - {drop: gate-1998-1-9, keep: gate-1998-magnetising-harmonic}
+  - {drop: apdcl-2023-99-thermocouple, keep: apdcl-2023-99}
+  - {drop: aegcl-2023-58, keep: gate-2018-5}
+  - {drop: apgcl-2023-42, keep: gate-2005-18}
+  # Old rows left in the database after a General Studies question was renumbered (no longer in content)
+  - {drop: aegcl-gs-2023-58, keep: aegcl-gs-2023-59, move_history: true}
+  - {drop: apgcl-gs-2023-91, keep: apgcl-gs-2023-90}

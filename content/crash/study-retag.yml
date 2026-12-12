@@ -18,7 +18,6 @@ gate2016-s1-q34: sg4-properties
 gate2016-s2-q52: ct4-rules
 gate2016-s2-q47: pe4-buck-boost
 gate2016-s1-q44: pe5-single-phase
-gate2016-s1-q50: pe5-single-phase
 gate2016-s2-q46: pe5-three-phase
 gate2016-s2-q48: pe5-single-phase
 gate2016-s1-q33: ct3-routh
@@ -31,7 +30,6 @@ gate2016-s1-q16: em7-speed-control
 gate2016-s2-q43: em7-starting
 gate2016-s1-q42: em4-connections
 gate2016-s2-q51: em4-connections
-gate2016-s1-q49: em4-auto
 gate2016-s2-q44: em4-auto
 gate2016-s2-q13: ps15-basics
 gate2016-s2-q22: em6-single-phase
@@ -61,7 +59,6 @@ gate2016-s1-q21: ps7-compensation
 gate2016-s1-q40: ps7-compensation
 gate2016-s2-q41: ps7-compensation
 gate2016-s1-q19: ps9-nr
-gate2016-s2-q14: ps9-nr
 gate2016-s1-q10: ad4-converters
 gate2016-s1-q37: ad4-converters
 gate2016-s2-q24: ec3-graph

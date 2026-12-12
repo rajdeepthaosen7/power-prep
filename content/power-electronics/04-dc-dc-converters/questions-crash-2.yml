@@ -7,6 +7,9 @@
     q: '90'
     marks: 1.5
     primary: true
+  - code: GATE-2002
+    q: '1.25'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
