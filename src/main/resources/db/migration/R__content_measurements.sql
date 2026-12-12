@@ -9511,6 +9511,8 @@ $125 - 100 = 25$ V
 **Trap:** The Megger measures resistance too, but by deflection.
 
 **Also remember:** null methods are more accurate because the detector only has to show zero.
+
+**Asked before:** BHEL Engineer Trainee (Electrical) 2019, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following does not employ a null method of measurement?'), stem_md = 'Which one of the following does not employ a null method of measurement?
@@ -9521,6 +9523,8 @@ $125 - 100 = 25$ V
 **Trap:** The Megger measures resistance too, but by deflection.
 
 **Also remember:** null methods are more accurate because the detector only has to show zero.
+
+**Asked before:** BHEL Engineer Trainee (Electrical) 2019, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10276,6 +10280,8 @@ left and right corners.)
 **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
 
 **Also remember:** a compensated wattmeter removes the pressure-coil error.
+
+**Asked before:** BSNL JE (TTA) 2016, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when'), stem_md = 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when
@@ -10286,6 +10292,8 @@ left and right corners.)
 **Trap:** For a low-impedance (high-current) load, put the pressure coil on the load side.
 
 **Also remember:** a compensated wattmeter removes the pressure-coil error.
+
+**Asked before:** BSNL JE (TTA) 2016, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10360,6 +10368,8 @@ left and right corners.)
 **Trap:** Indicating instruments have springs and cannot creep.
 
 **Also remember:** cure: two holes drilled on opposite sides of the disc.
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Creeping is the phenomenon that occurs in'), stem_md = 'Creeping is the phenomenon that occurs in
@@ -10370,6 +10380,8 @@ left and right corners.)
 **Trap:** Indicating instruments have springs and cannot creep.
 
 **Also remember:** cure: two holes drilled on opposite sides of the disc.
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11309,6 +11321,8 @@ rises exponentially up to GND.)
 **Trap:** Forgetting $\varepsilon$ (240 Ω).
 
 **Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
+
+**Asked before:** GATE EE 1993 (1 mark), the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in...'), stem_md = 'A metal strain gauge has a gauge factor of two and its normal resistance is 120 Ω. It undergoes a strain of $10^{-6}$. The value of change of resistance in response to the strain is
@@ -11319,6 +11333,8 @@ rises exponentially up to GND.)
 **Trap:** Forgetting $\varepsilon$ (240 Ω).
 
 **Also remember:** metal gauges $G \approx 2$; semiconductor gauges up to ~150 (but temperature-sensitive).
+
+**Asked before:** GATE EE 1993 (1 mark), the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

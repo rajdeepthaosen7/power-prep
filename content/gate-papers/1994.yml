@@ -185,6 +185,7 @@ questions:
     difficulty: 2
     topic: ad6-bjt
     status: REVIEWED
+    also: [{code: AEPHE-2024, q: "46", marks: 1}, {code: EIPED-2024, q: "67", marks: 1}]
     stem: |
       In the transistor circuit shown in the figure, the collector-to-ground voltage is +20 V. Which of the following is
       the probable cause of error?

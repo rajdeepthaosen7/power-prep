@@ -96,6 +96,8 @@
     **Trap:** 150 Hz is $f_{max}$ itself.
 
     **Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+
+    **Asked before:** Proakis and Manolakis, Digital Signal Processing, Chapter 1 (sampling example), the same question.
 - key: aegcl-2023-6
   topic: sg6-sampling
   sources:
@@ -127,6 +129,8 @@
     **Trap:** Taking the larger input frequency (700 Hz).
 
     **Also remember:** $\sin A\sin B = \frac12[\cos(A - B) - \cos(A + B)]$.
+
+    **Asked before:** GATE EC 2010, the same question.
 - key: aegcl-2023-2
   topic: sg6-dtft
   sources:

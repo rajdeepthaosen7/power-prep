@@ -7,6 +7,9 @@
     q: '56'
     marks: 1.5
     primary: true
+  - code: GATE-2017_2
+    q: '35'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

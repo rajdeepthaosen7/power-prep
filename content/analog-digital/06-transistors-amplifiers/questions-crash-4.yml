@@ -258,6 +258,9 @@
     q: '13'
     marks: 1
     primary: true
+  - code: AEPHE-2024
+    q: '57'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

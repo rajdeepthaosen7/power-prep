@@ -158,6 +158,8 @@
     **Trap:** Positive slopes come from zeros.
 
     **Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
+
+    **Asked before:** GATE EC 2014 (Set 4), the same question.
 - key: gate-2013-15
   topic: ct5-bode
   sources:

@@ -31,6 +31,8 @@
     **Trap:** Half-bridge would give $0.45V_{dc}$.
 
     **Also remember:** the square wave's own rms is $V_{dc}$.
+
+    **Asked before:** HPCL Engineer (Electrical) 2022, the same question.
 - key: apgcl-2023-91
   topic: pe5-single-phase
   sources:

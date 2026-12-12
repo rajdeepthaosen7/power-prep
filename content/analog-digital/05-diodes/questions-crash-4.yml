@@ -10,6 +10,9 @@
   - code: AEGCL-2023
     q: '75'
     marks: 1.5
+  - code: EIPED-2024
+    q: '69'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -67,6 +70,8 @@
     **Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
 
     **Official key:** APSC's provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
+
+    **Asked before:** MPPKVVCL JE (Electrical) 2018, the same question (some options differ).
 - key: aegcl-2023-70
   topic: ad5-zener
   sources:

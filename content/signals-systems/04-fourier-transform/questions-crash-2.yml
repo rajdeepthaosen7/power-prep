@@ -100,6 +100,9 @@
     q: '58'
     marks: 1.5
     primary: true
+  - code: GATE-2014
+    q: 'S1-Q35'
+    marks: 2
   type: MCQ
   nature: THEORY
   difficulty: 2

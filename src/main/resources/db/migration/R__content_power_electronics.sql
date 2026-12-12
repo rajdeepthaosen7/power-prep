@@ -3859,6 +3859,8 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 :::answer $\ans{25\ \text{pF}}$
 ```
 
+**Asked before:** UGC NET Electronic Science 2022, the same question.
+
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3872,6 +3874,8 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 :::answer $\ans{25\ \text{pF}}$
 ```
+
+**Asked before:** UGC NET Electronic Science 2022, the same question.
 
 **Answer: (A).** *(Our solution; APSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -3915,6 +3919,8 @@ $0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
 
 Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
 
+**Asked before:** P.S. Bimbhra, Power Electronics, Example 4.6, the same question.
+
 **Answer: (D) 0.1 ms (same as A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3934,6 +3940,8 @@ $0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
 ```
 
 Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
+
+**Asked before:** P.S. Bimbhra, Power Electronics, Example 4.6, the same question.
 
 **Answer: (D) 0.1 ms (same as A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -6753,6 +6761,8 @@ $20$ mJ
 **Trap:** 150 Hz is the 3-pulse (half-wave) converter.
 
 **Also remember:** higher pulse number → smaller, easier-to-filter ripple.
+
+**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
@@ -6763,6 +6773,8 @@ $20$ mJ
 **Trap:** 150 Hz is the 3-pulse (half-wave) converter.
 
 **Also remember:** higher pulse number → smaller, easier-to-filter ripple.
+
+**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7739,6 +7751,8 @@ $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is __
 **Trap:** 230 V is the rms ac, not the dc output.
 
 **Also remember:** 3-phase bridge: $1.35V_L$.
+
+**Asked before:** MPSC Assistant Engineer (Electrical) Mains 2018, Paper 1, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is'), stem_md = 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
@@ -7749,6 +7763,8 @@ $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is __
 **Trap:** 230 V is the rms ac, not the dc output.
 
 **Also remember:** 3-phase bridge: $1.35V_L$.
+
+**Asked before:** MPSC Assistant Engineer (Electrical) Mains 2018, Paper 1, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '76', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7996,6 +8012,8 @@ $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is __
 **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
 
 **Also remember:** boost output rises steeply as $D \to 1$.
+
+**Asked before:** DFCCIL Junior Executive (Electrical) 2021, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept...'), stem_md = 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
@@ -8006,6 +8024,8 @@ $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is __
 **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
 
 **Also remember:** boost output rises steeply as $D \to 1$.
+
+**Asked before:** DFCCIL Junior Executive (Electrical) 2021, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8355,6 +8375,8 @@ $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
 **Trap:** Half-bridge would give $0.45V_{dc}$.
 
 **Also remember:** the square wave''s own rms is $V_{dc}$.
+
+**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.'), stem_md = 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
@@ -8365,6 +8387,8 @@ $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
 **Trap:** Half-bridge would give $0.45V_{dc}$.
 
 **Also remember:** the square wave''s own rms is $V_{dc}$.
+
+**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8949,6 +8973,8 @@ $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
 **Trap:** UJT is a trigger device, not a power switch.
 
 **Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+
+**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
@@ -8959,6 +8985,8 @@ $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
 **Trap:** UJT is a trigger device, not a power switch.
 
 **Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+
+**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

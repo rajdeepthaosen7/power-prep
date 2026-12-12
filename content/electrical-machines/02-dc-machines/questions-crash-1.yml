@@ -336,6 +336,8 @@
     **Trap:** Using $I_a$ instead of $I_c$ doubles it.
 
     **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+
+    **Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
 - key: aegcl-2023-9
   topic: em2-motor
   sources:
@@ -640,6 +642,8 @@
     **Trap:** Overhangs add resistance and leakage, not emf.
 
     **Also remember:** $e = Blv$ per conductor.
+
+    **Asked before:** SSC JE (Electrical) 2018, 24 Jan shift 2, Q155, the same question.
 - key: apdcl-2023-71
   topic: em2-motor-types
   sources:
@@ -671,6 +675,8 @@
     **Trap:** For constant speed an induction or synchronous motor is cheaper.
 
     **Also remember:** today VFD-fed induction motors have replaced many DC drives.
+
+    **Asked before:** EKT (Electrical) Jan 2014, Paper 1, the same question.
 - key: apdcl-2023-74
   topic: em2-motor-types
   sources:
@@ -780,6 +786,8 @@
     **Trap:** It does not average to zero.
 
     **Also remember:** this is the universal motor (mixers, drills).
+
+    **Asked before:** AP PGECET 2024, the same question.
 - key: eiped-2024-86
   topic: em2-windings-emf
   sources:
@@ -811,6 +819,8 @@
     **Trap:** Lap winding ($A = P$) suits high current, low voltage.
 
     **Also remember:** lap windings need equaliser rings.
+
+    **Asked before:** SSC JE (Electrical) 2018, 22 Jan morning shift, the same question.
 - key: aephe-2024-63
   topic: em2-generators
   sources:
@@ -873,6 +883,8 @@
     **Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
 
     **Also remember:** shunt motor speed regulation is about 5 to 10 %.
+
+    **Asked before:** UPSSSC JE (Electrical) 2016, Paper 2, the same question.
 - key: uto-2025-65
   topic: em2-armature-reaction
   sources:

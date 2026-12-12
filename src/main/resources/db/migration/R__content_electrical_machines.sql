@@ -16073,6 +16073,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Using $I_a$ instead of $I_c$ doubles it.
 
 **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+
+**Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...'), stem_md = 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
@@ -16083,6 +16085,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Using $I_a$ instead of $I_c$ doubles it.
 
 **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+
+**Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '69', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16476,6 +16480,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Overhangs add resistance and leakage, not emf.
 
 **Also remember:** $e = Blv$ per conductor.
+
+**Asked before:** SSC JE (Electrical) 2018, 24 Jan shift 2, Q155, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parts of the armature electric circuit which take active part in electromotive force generation are'), stem_md = 'The parts of the armature electric circuit which take active part in electromotive force generation are
@@ -16486,6 +16492,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Overhangs add resistance and leakage, not emf.
 
 **Also remember:** $e = Blv$ per conductor.
+
+**Asked before:** SSC JE (Electrical) 2018, 24 Jan shift 2, Q155, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16518,6 +16526,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** For constant speed an induction or synchronous motor is cheaper.
 
 **Also remember:** today VFD-fed induction motors have replaced many DC drives.
+
+**Asked before:** EKT (Electrical) Jan 2014, Paper 1, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which of the following applications is a d.c. motor preferred over an a.c. motor?'), stem_md = 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
@@ -16528,6 +16538,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** For constant speed an induction or synchronous motor is cheaper.
 
 **Also remember:** today VFD-fed induction motors have replaced many DC drives.
+
+**Asked before:** EKT (Electrical) Jan 2014, Paper 1, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16656,6 +16668,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** It does not average to zero.
 
 **Also remember:** this is the universal motor (mixers, drills).
+
+**Asked before:** AP PGECET 2024, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be'), stem_md = 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be
@@ -16666,6 +16680,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** It does not average to zero.
 
 **Also remember:** this is the universal motor (mixers, drills).
+
+**Asked before:** AP PGECET 2024, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16698,6 +16714,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Lap winding ($A = P$) suits high current, low voltage.
 
 **Also remember:** lap windings need equaliser rings.
+
+**Asked before:** SSC JE (Electrical) 2018, 22 Jan morning shift, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Wave winding is employed in a DC machine of'), stem_md = 'Wave winding is employed in a DC machine of
@@ -16708,6 +16726,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Lap winding ($A = P$) suits high current, low voltage.
 
 **Also remember:** lap windings need equaliser rings.
+
+**Asked before:** SSC JE (Electrical) 2018, 22 Jan morning shift, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16782,6 +16802,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
 
 **Also remember:** shunt motor speed regulation is about 5 to 10 %.
+
+**Asked before:** UPSSSC JE (Electrical) 2016, Paper 2, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque-speed characteristic of a DC shunt motor is'), stem_md = 'The torque-speed characteristic of a DC shunt motor is
@@ -16792,6 +16814,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
 
 **Also remember:** shunt motor speed regulation is about 5 to 10 %.
+
+**Asked before:** UPSSSC JE (Electrical) 2016, Paper 2, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17244,6 +17268,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Option A is a result, not the reason.
 
 **Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
+
+**Asked before:** SSC JE (Electrical) 2017, 3 Mar morning shift, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During SC test, the iron loss of a transformer is negligible because'), stem_md = 'During SC test, the iron loss of a transformer is negligible because
@@ -17254,6 +17280,8 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 **Trap:** Option A is a result, not the reason.
 
 **Also remember:** OC test → iron loss (rated voltage, tiny current); SC test → copper loss (rated current, tiny voltage).
+
+**Asked before:** SSC JE (Electrical) 2017, 3 Mar morning shift, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19678,6 +19706,8 @@ torque-speed characteristic of the motor is represented by
 **Trap:** Open circuit has the full field flux.
 
 **Also remember:** that is why the SC characteristic is a straight line.
+
+**Asked before:** ISRO Scientist/Engineer (Electrical) 2018, Q38, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The resultant flux density in the air gap of a synchronous generator is the lowest during'), stem_md = 'The resultant flux density in the air gap of a synchronous generator is the lowest during
@@ -19688,6 +19718,8 @@ torque-speed characteristic of the motor is represented by
 **Trap:** Open circuit has the full field flux.
 
 **Also remember:** that is why the SC characteristic is a straight line.
+
+**Asked before:** ISRO Scientist/Engineer (Electrical) 2018, Q38, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '30', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
