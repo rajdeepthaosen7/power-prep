@@ -124,8 +124,17 @@ chapters:
     name: Numerical methods
     sort: 7
     description: Roots of equations (bisection, Newton-Raphson), numerical integration (trapezoidal and Simpson's rules), Euler's method and least squares.
-    legacy_topics: [numerical-methods-newton-raphson-206, numerical-methods-bisection-302, numerical-methods-root-bracketing-264,
-                    numerical-methods-trapezoidal-rule-208, numerical-methods-euler-method-180, numerical-methods-least-squares-348]
+    dir: 07-numerical-methods
+    topics:
+      - {slug: nm-roots-bisection, name: "Roots of equations and the bisection method", note: 01-roots-bisection.md}
+      - {slug: nm-newton-raphson, name: "The Newton-Raphson method", note: 02-newton-raphson.md}
+      - {slug: nm-integration, name: "Numerical integration: trapezoidal and Simpson's rules", note: 03-numerical-integration.md}
+      - {slug: nm-euler, name: "Euler's method and other step-by-step methods", note: 04-euler-method.md}
+      - {slug: nm-least-squares, name: "Fitting a straight line by least squares", note: 05-least-squares.md}
+      - {slug: nm-chapter-summary, name: "Numerical methods at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [numerical-methods-newton-raphson-206, numerical-methods-bisection-302, numerical-methods-root-bracketing-264,
+                           numerical-methods-trapezoidal-rule-208, numerical-methods-euler-method-180, numerical-methods-least-squares-348]
 
 # one-off fixes of earlier tagging (question re-homing), applied with the chapter plan
 fixes:

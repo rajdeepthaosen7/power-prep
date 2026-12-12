@@ -8,7 +8,7 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   written (7 lessons, 60 PYQs); Chapter 2 Calculus is written (9 lessons, 43 PYQs); Chapter 3 Probability and
   statistics is written (7 lessons, 30 PYQs); Chapter 4 Vector calculus is written (6 lessons, 21 PYQs);
   Chapter 5 Complex variables is written (6 lessons, 24 PYQs); Chapter 6 Differential equations is written (7 lessons,
-  19 PYQs). Next: 7 Numerical methods. Left out of Ch1: GATE 2007 Q78 (two options true, no key), GATE 2020 Q42 (key: marks to all).
+  19 PYQs); Chapter 7 Numerical methods is written (6 lessons, 9 PYQs), so all 7 chapters are written. Left out of Ch1: GATE 2007 Q78 (two options true, no key), GATE 2020 Q42 (key: marks to all).
   Left out of Ch3: GATE 2014 S3-Q27 (the key's variance does not follow from the numbers). APDCL 2023 Q27, Q28 (Ch1),
   Q29, Q32 (Ch2), Q35, Q36 (Ch3), Q30 (Ch4), Q33, Q34 (Ch5) and Q31 (Ch6) are tagged but need the paper text from the dump.
 - [ ] **Dashboard follow-ups** (added 11 Dec 2026): (a) owner to check the Dashboard with his real data and say what to change;
