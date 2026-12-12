@@ -81,7 +81,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Cauchy-Euler equations', 'de-cauchy-euler', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Partial differential equations', 'de-pde', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Differential equations at a glance', 'de-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'Roots of equations and the bisection method', 'nm-roots-bisection', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'The Newton-Raphson method', 'nm-newton-raphson', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'Numerical integration: trapezoidal and Simpson''s rules', 'nm-integration', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'Euler''s method and other step-by-step methods', 'nm-euler', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'Fitting a straight line by least squares', 'nm-least-squares', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), 'Numerical methods at a glance', 'nm-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-matrix-basics'), 1, 'Matrices: types and operations', 'A **matrix** is a set of numbers arranged in rows and columns inside brackets. In electrical engineering a matrix stores the coefficients of many equations at once: node equations, the $Y_{bus}$ of a power system, the $A$ matrix of a state model. GATE asks about matrices in almost every paper, so this chapter starts from zero and goes step by step.
 
@@ -4741,6 +4746,531 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How marks are spread
 
 Differential equations carried 1 to 3 marks a paper in most GATE EE papers from 2010 to 2026: 3 marks in 2012, in the second 2016 session and in 2026, 2 marks in each 2015 session, and 1 or 2 marks in the other years. No question was tagged to this chapter in 2007 to 2009, 2013, the second 2017 paper, 2018, 2021 or 2022 (equations solved with the Laplace transform are counted in Signals and Control). Second-order equations with constant coefficients make up more than a third of all the questions.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-roots-bisection'), 1, 'Roots of equations and the bisection method', 'Many equations, such as $x^3 - x - 1 = 0$ or $e^x = 3x$, have no neat formula for their roots. A **numerical method** finds the root step by step, getting closer each time, until it is as accurate as we need. This chapter is short, and GATE usually asks one plain question from it: one step of a method, or how many steps are needed.
+
+## First, find where the root is
+
+```definition
+- **Root** of $f(x) = 0$: a number $r$ with $f(r) = 0$. On a graph it is where the curve cuts the $x$-axis.
+- **Iteration:** one round of a method. It turns the old guess $x_n$ into a new guess $x_{n+1}$.
+- **Absolute error:** $|x_n - r|$, the distance of the guess from the true root.
+- **Bracket:** an interval $[a, b]$ that is known to hold a root.
+```
+
+```formula
+- **Sign-change rule:** if $f$ is **continuous** on $[a, b]$ and $f(a)\cdot f(b) < 0$, then $f(x) = 0$ has **at least one** root between $a$ and $b$.
+- Put the other way round: if a continuous $f$ has **no** root in $[a, b]$, it never crosses zero there, so $f(a)$ and $f(b)$ have the same sign and $f(a)\cdot f(b) > 0$.
+- $f(a)\cdot f(b) = 0$ means $a$ or $b$ is itself a root.
+```
+
+```example Worked example 1: show that a root is there
+Show that $x^3 - x - 1 = 0$ has a root between 1 and 2.
+:::given $f(x) = x^3 - x - 1$, a polynomial, so continuous
+:::find the signs at the ends
+:::step $f(1) = 1 - 1 - 1 = -1 < 0$ and $f(2) = 8 - 2 - 1 = 5 > 0$.
+The product $f(1)f(2) = -5$ is negative, so the curve must cross zero in between.
+:::answer $\ans{\text{a root lies in } (1, 2)}$
+```
+
+```example Worked example 2: a positive product does not prove "no root"
+Take $f(x) = x^2 - \tfrac14$ on $[-1, 1]$.
+:::given $f(-1) = \tfrac34$ and $f(1) = \tfrac34$
+:::find what the product tells us
+:::step $f(-1)f(1) = \tfrac{9}{16} > 0$, yet $x = -\tfrac12$ and $x = \tfrac12$ are both roots inside.
+The curve went below zero and came back, so the two crossings cancelled out in the sign test.
+:::answer $\ans{\text{"no root" forces } f(a)f(b) > 0 \text{, but } f(a)f(b) > 0 \text{ does not force "no root"}}$
+```
+
+## The bisection method
+
+Keep cutting the bracket in half, and keep the half where the sign still changes.
+
+```formula
+- Start with $f(a)f(b) < 0$. Find the middle $c = \dfrac{a + b}{2}$.
+- If $f(a)f(c) < 0$, the root is in $[a, c]$: set $b = c$. Otherwise set $a = c$.
+- After $n$ halvings the bracket width is $\dfrac{b - a}{2^n}$, so the error is at most $\dfrac{b - a}{2^n}$.
+- **Number of iterations** for accuracy $\varepsilon$: the smallest $n$ with $\dfrac{b - a}{2^n} \le \varepsilon$, that is $n \ge \log_2\dfrac{b - a}{\varepsilon}$.
+- Bisection always works once you have a bracket, but it is slow: each step gains only one binary digit.
+```
+
+```example Worked example 3: three steps of bisection
+Use bisection on $x^3 - x - 1 = 0$ in $[1, 2]$ for three steps.
+:::given $f(1) = -1$, $f(2) = 5$
+:::find the bracket after three steps
+:::step $c = 1.5$: $f(1.5) = 3.375 - 1.5 - 1 = 0.875 > 0$. New bracket $[1, 1.5]$.
+$c = 1.25$: $f(1.25) = 1.953 - 1.25 - 1 = -0.297 < 0$. New bracket $[1.25, 1.5]$.
+$c = 1.375$: $f(1.375) = 2.600 - 1.375 - 1 = 0.225 > 0$. New bracket $[1.25, 1.375]$.
+:::answer $\ans{[1.25,\ 1.375]}$, so the next guess is $1.3125$. (The true root is $1.3247$.)
+```
+
+```example Worked example 4: how many steps?
+A root lies in $[0, 1]$. How many bisection steps make sure the error is at most $0.01$? And for a root in $[1, 2]$ with error at most $0.001$?
+:::given width $1$ in both cases
+:::find the smallest $n$
+:::step First case: $\dfrac{1}{2^n} \le 0.01$, so $2^n \ge 100$. $2^6 = 64$ is too small and $2^7 = 128$ is enough.
+Second case: $2^n \ge 1000$. $2^9 = 512$ is too small and $2^{10} = 1024$ is enough.
+:::answer $\ans{7 \text{ steps and } 10 \text{ steps}}$
+```
+
+## The false position (regula falsi) method
+
+```formula
+- Join $(a, f(a))$ and $(b, f(b))$ by a straight line and take where it cuts the $x$-axis:
+- $c = \dfrac{a\,f(b) - b\,f(a)}{f(b) - f(a)}$.
+- Then keep the half where the sign changes, as in bisection. It is usually faster than bisection.
+```
+
+```example Worked example 5: one step of false position
+Do one step of false position for $x^3 - x - 1 = 0$ in $[1, 2]$.
+:::given $f(1) = -1$, $f(2) = 5$
+:::find $c$
+:::step $c = \dfrac{1 \cdot 5 - 2 \cdot (-1)}{5 - (-1)} = \dfrac{7}{6}$.
+:::answer $\ans{c \approx 1.1667}$. Since $f(1.1667) = -0.579 < 0$, the new bracket is $[1.1667, 2]$.
+```
+
+```remember
+- First check that $f$ is continuous and that $f(a)f(b) < 0$. Only then does a root have to be inside.
+- Bisection error after $n$ steps $\le \dfrac{b - a}{2^n}$. Learn $2^{10} = 1024 \approx 1000$.
+- Each bisection step halves the error; it never fails, but it is slow.
+```
+
+```watchout
+- No root in $[a, b]$ gives $f(a)f(b) > 0$, not $< 0$. The sign change is the sign of a root.
+- $f(a)f(b) > 0$ can still hide two (or any even number of) roots.
+- When you count steps, round **up**: $n \ge 9.97$ means $n = 10$, not 9.
+- The sign rule needs continuity: $f(x) = 1/x$ on $[-1, 1]$ changes sign but has no root.
+```
+
+## Exercise 7A
+
+1. Show that $x^3 - 4x + 1 = 0$ has a root between 0 and 1.
+2. Between which two whole numbers does the positive root of $x^2 - 7 = 0$ lie?
+3. $f$ is continuous, $f(2) = 3$ and $f(5) = -4$. What can you say about a root in $(2, 5)$?
+4. A continuous $f$ has no root in $[0, 3]$ and $f(0) = -2$. What is the sign of $f(3)$?
+5. Do two steps of bisection on $x^2 - 3 = 0$ in $[1, 2]$. Give the final bracket.
+6. How many bisection steps are needed to get a root in $[2, 3]$ with error at most $0.01$?
+7. How many steps for a bracket of width 4 and error at most $0.001$?
+8. Do one step of false position for $x^2 - 3 = 0$ in $[1, 2]$.
+
+**Answers:** 1. $f(0) = 1 > 0$, $f(1) = -2 < 0$ 2. 2 and 3 3. at least one root lies in $(2, 5)$ 4. negative 5. $[1.5, 2]$ then $[1.5, 1.75]$ 6. 7 7. 12 ($2^{12} = 4096 \ge 4000$) 8. $c = \tfrac{1 \cdot 1 - 2 \cdot (-2)}{1 - (-2)} = \tfrac53 \approx 1.667$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-newton-raphson'), 1, 'The Newton-Raphson method', 'The Newton-Raphson method is the GATE favourite of this chapter. It uses the tangent to the curve: from the guess $x_n$, slide down the tangent line to the $x$-axis, and that point is the next guess. When it works, it is very fast.
+
+## The formula
+
+```definition
+- At the guess $x_n$, the tangent to $y = f(x)$ is $y = f(x_n) + f''(x_n)(x - x_n)$.
+- Setting $y = 0$ gives the next guess. That is the whole method.
+```
+
+```formula
+- **Newton-Raphson:** $x_{n+1} = x_n - \dfrac{f(x_n)}{f''(x_n)}$.
+- **Square root of $N$** (from $x^2 - N = 0$): $x_{n+1} = \dfrac12\left(x_n + \dfrac{N}{x_n}\right)$.
+- **Cube root of $N$** (from $x^3 - N = 0$): $x_{n+1} = \dfrac13\left(2x_n + \dfrac{N}{x_n^2}\right)$.
+- **Speed:** near a simple root the error is roughly squared each step (quadratic convergence), so the number of correct digits about doubles.
+- **Secant method** (no derivative needed): $x_{n+1} = x_n - f(x_n)\dfrac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$.
+```
+
+```example Worked example 1: two steps on a cubic
+Solve $x^3 - 2x - 5 = 0$ by Newton-Raphson, starting from $x_0 = 2$. Do two steps.
+:::given $f(x) = x^3 - 2x - 5$, $f''(x) = 3x^2 - 2$
+:::find $x_1$ and $x_2$
+:::step $f(2) = 8 - 4 - 5 = -1$, $f''(2) = 12 - 2 = 10$, so $x_1 = 2 - \dfrac{-1}{10} = 2.1$.
+$f(2.1) = 9.261 - 4.2 - 5 = 0.061$, $f''(2.1) = 13.23 - 2 = 11.23$, so $x_2 = 2.1 - \dfrac{0.061}{11.23} = 2.0946$.
+:::answer $\ans{x_1 = 2.1,\ x_2 = 2.0946}$. The true root is $2.09455$, so two steps already give four decimals.
+```
+
+```example Worked example 2: the square-root formula
+Find $\sqrt{10}$ by Newton-Raphson from $x_0 = 3$.
+:::given $f(x) = x^2 - 10$, $f''(x) = 2x$
+:::find the iteration formula and two steps
+:::step $x_{n+1} = x_n - \dfrac{x_n^2 - 10}{2x_n} = \dfrac{2x_n^2 - x_n^2 + 10}{2x_n} = \dfrac12\left(x_n + \dfrac{10}{x_n}\right)$.
+$x_1 = \tfrac12(3 + 3.3333) = 3.1667$. $x_2 = \tfrac12(3.1667 + 3.1579) = 3.16228$.
+:::answer $\ans{x_{n+1} = \tfrac12\left(x_n + \tfrac{10}{x_n}\right),\ \sqrt{10} \approx 3.1623}$
+```
+
+```example Worked example 3: the error after two steps
+Solve $x^2 - 2 = 0$ from $x_0 = 1$. Find the absolute error after the second iteration.
+:::given $x_{n+1} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$, true root $\sqrt2 = 1.414214$
+:::find $|x_2 - \sqrt2|$
+:::step $x_1 = \tfrac12(1 + 2) = 1.5$. $x_2 = \tfrac12(1.5 + 1.3333) = 1.416667$.
+Error $= 1.416667 - 1.414214 = 0.002453$.
+:::answer $\ans{\approx 0.0025}$. After step 1 the error was $0.086$; after step 2 it is about $0.086^2/2.8$, which shows the squaring.
+```
+
+```example Worked example 4: an engineering equation in degrees
+A generator gives $P = 1.4\sin\delta + 0.15\sin 2\delta$ (per unit). Find $\delta$ for $P = 0.8$ with one Newton-Raphson step from $\delta_0 = 30^\circ$.
+:::given $f(\delta) = 1.4\sin\delta + 0.15\sin 2\delta - 0.8$, $f''(\delta) = 1.4\cos\delta + 0.3\cos 2\delta$ (per radian)
+:::find $\delta_1$ in degrees
+:::step $f(30^\circ) = 0.7 + 0.1299 - 0.8 = 0.0299$. $f''(30^\circ) = 1.2124 + 0.15 = 1.3624$.
+Correction $= -\dfrac{0.0299}{1.3624} = -0.02195$ **radian** $= -1.258^\circ$.
+:::answer $\ans{\delta_1 \approx 28.74^\circ}$
+```
+
+```example Worked example 5: when Newton-Raphson breaks down
+Try $f(x) = x^3 - 3x + 1$ from $x_0 = 1$.
+:::given $f''(x) = 3x^2 - 3$
+:::find $x_1$
+:::step $f''(1) = 3 - 3 = 0$. The tangent at $x_0 = 1$ is flat, so it never meets the $x$-axis.
+:::answer $\ans{x_1 \text{ cannot be found}}$. Pick another start, such as $x_0 = 0$ (giving $x_1 = \tfrac13$).
+```
+
+```example Worked example 6: one secant step
+Use the secant method on $x^3 - x - 1 = 0$ with $x_0 = 1$, $x_1 = 2$.
+:::given $f(1) = -1$, $f(2) = 5$
+:::find $x_2$
+:::step $x_2 = 2 - 5 \cdot \dfrac{2 - 1}{5 - (-1)} = 2 - \dfrac56$.
+:::answer $\ans{x_2 \approx 1.1667}$. The first secant step is the same as the first false-position step.
+```
+
+```remember
+- $x_{n+1} = x_n - f/f''$: the minus sign and the derivative in the bottom.
+- Square root of $N$: average of $x_n$ and $N/x_n$.
+- Fast (quadratic) near a simple root; needs $f''(x) \ne 0$ and a start that is close enough.
+- Error at a step $= |x_n - \text{true root}|$. Find the true root first when it is easy (for $e^x - 1 = 0$ it is 0).
+```
+
+```watchout
+- Work out $f''(x_n)$ with the new $x_n$ each time; do not reuse the old slope.
+- With angles, the derivative is per **radian**. Change the correction to degrees only at the end.
+- A flat tangent ($f''(x_n) = 0$) breaks the method, and a poor start can jump to another root or wander.
+- $x_{n+1} = x_n - \dfrac{N}{x_n}$ is **not** the square-root formula: it forgets to divide by $2x_n$.
+```
+
+## Exercise 7B
+
+1. Write the Newton-Raphson formula for $x^2 - 5 = 0$.
+2. Write the Newton-Raphson formula for $x^3 - 20 = 0$.
+3. Do one step for $x^3 - x - 1 = 0$ from $x_0 = 1.5$ (4 decimals).
+4. Do one step for $x^2 - 3x + 1 = 0$ from $x_0 = 3$.
+5. Find $\sqrt{17}$ by two steps from $x_0 = 4$ (5 decimals).
+6. For $e^x - 2 = 0$ from $x_0 = 0$, find $x_1$.
+7. For $\cos x - x = 0$ from $x_0 = 0$, find $x_1$.
+8. For $f(x) = x^3 - 12x + 3$, which start makes the method break at once: $x_0 = 1$, $2$ or $3$?
+9. One secant step for $x^2 - 3 = 0$ with $x_0 = 1$, $x_1 = 2$.
+
+**Answers:** 1. $x_{n+1} = \tfrac12\left(x_n + \tfrac5{x_n}\right)$ 2. $x_{n+1} = \tfrac13\left(2x_n + \tfrac{20}{x_n^2}\right)$ 3. $1.5 - \tfrac{0.875}{5.75} = 1.3478$ 4. $3 - \tfrac{1}{3} = 2.6667$ 5. $x_1 = 4.125$, $x_2 = 4.12311$ 6. $1$ 7. $1$ 8. $x_0 = 2$ (there $f''(2) = 0$) 9. $\tfrac53 \approx 1.667$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-integration'), 1, 'Numerical integration: trapezoidal and Simpson''s rules', 'When an integral has no neat answer, or when we only have a table of values, we add up areas of simple shapes. The **trapezoidal rule** joins the points by straight lines. **Simpson''s rule** joins them by parabolas and is far more accurate. GATE also uses the trapezoidal rule to take one step of a differential equation.
+
+## The rules
+
+```definition
+- Split $[a, b]$ into $n$ equal strips of width $h = \dfrac{b - a}{n}$.
+- The points are $x_0 = a, x_1, \dots, x_n = b$, and $y_k = f(x_k)$.
+```
+
+```formula
+- **Trapezoidal rule:** $\displaystyle\int_a^b f\,dx \approx \frac{h}{2}\Big[y_0 + 2(y_1 + y_2 + \dots + y_{n-1}) + y_n\Big]$.
+- **One strip:** $\dfrac{h}{2}(y_0 + y_1)$, the area of one trapezium.
+- **Simpson''s 1/3 rule** ($n$ even): $\displaystyle\int_a^b f\,dx \approx \frac{h}{3}\Big[y_0 + 4(\text{odd } y\text{''s}) + 2(\text{inner even } y\text{''s}) + y_n\Big]$.
+- **Simpson''s 3/8 rule** ($n$ a multiple of 3): $\dfrac{3h}{8}\Big[y_0 + 3y_1 + 3y_2 + 2y_3 + 3y_4 + \dots + y_n\Big]$.
+- **One step of** $\dfrac{dx}{dt} = g(t)$ by the trapezoidal rule: $x(t + h) = x(t) + \dfrac{h}{2}\big[g(t) + g(t + h)\big]$.
+```
+
+How good each rule is:
+
+| Rule | Fits the points with | Exact for | Error shrinks like |
+|---|---|---|---|
+| Trapezoidal | straight lines | straight lines (degree 1) | $h^2$ |
+| Simpson''s 1/3 | parabolas | cubics (degree 3) | $h^4$ |
+| Simpson''s 3/8 | cubics | cubics (degree 3) | $h^4$ |
+
+```example Worked example 1: both rules on x squared
+Find $\displaystyle\int_0^1 x^2\,dx$ with $h = 0.5$, by the trapezoidal rule and by Simpson''s rule.
+:::given $y_0 = 0$, $y_1 = 0.25$, $y_2 = 1$; exact value $\tfrac13$
+:::find both estimates
+:::step Trapezoidal: $\dfrac{0.5}{2}\big[0 + 2(0.25) + 1\big] = 0.25 \times 1.5 = 0.375$.
+Simpson: $\dfrac{0.5}{3}\big[0 + 4(0.25) + 1\big] = \dfrac{0.5}{3} \times 2 = 0.3333$.
+:::answer $\ans{0.375 \text{ and } \tfrac13}$. Simpson is exact for $x^2$; the trapezoidal rule is too big because the curve bends upwards.
+```
+
+```example Worked example 2: a table with five points
+Find $\displaystyle\int_0^1 \frac{dx}{1 + x}$ with $h = 0.25$ by both rules.
+:::given $y = 1,\ 0.8,\ 0.6667,\ 0.5714,\ 0.5$ at $x = 0, 0.25, 0.5, 0.75, 1$; exact value $\ln 2 = 0.6931$
+:::find both estimates
+:::step Trapezoidal: $0.125\big[1 + 2(0.8 + 0.6667 + 0.5714) + 0.5\big] = 0.125 \times 5.5762 = 0.6970$.
+Simpson: $\dfrac{0.25}{3}\big[1 + 4(0.8 + 0.5714) + 2(0.6667) + 0.5\big] = 0.08333 \times 8.3190 = 0.6933$.
+:::answer $\ans{0.6970 \text{ and } 0.6933}$. Simpson is off by only $0.0002$.
+```
+
+```example Worked example 3: Simpson on a sine curve
+Find $\displaystyle\int_0^{\pi}\sin x\,dx$ with four strips by both rules.
+:::given $h = \tfrac{\pi}{4}$; $y = 0,\ 0.7071,\ 1,\ 0.7071,\ 0$; exact value 2
+:::find both estimates
+:::step Trapezoidal: $\dfrac{\pi}{8}\big[0 + 2(0.7071 + 1 + 0.7071) + 0\big] = 0.3927 \times 4.8284 = 1.8961$.
+Simpson: $\dfrac{\pi}{12}\big[0 + 4(0.7071 + 0.7071) + 2(1) + 0\big] = 0.2618 \times 7.6569 = 2.0046$.
+:::answer $\ans{1.896 \text{ and } 2.005}$. This curve bends downwards, so the trapezoidal rule is too small.
+```
+
+```example Worked example 4: Simpson is exact for a cubic
+Find $\displaystyle\int_0^2 x^3\,dx$ by Simpson''s rule with $h = 1$.
+:::given $y_0 = 0$, $y_1 = 1$, $y_2 = 8$
+:::find the estimate
+:::step $\dfrac13\big[0 + 4(1) + 8\big] = \dfrac{12}{3} = 4$.
+:::answer $\ans{4}$, which is exactly $\tfrac{2^4}{4}$.
+```
+
+```example Worked example 5: one trapezoidal step of a differential equation
+$\dfrac{dx}{dt} = e^{-t}$ for $t \ge 0$, with $x(0) = 0$. Find $x(0.1)$ by one trapezoidal step.
+:::given $h = 0.1$, $g(0) = 1$, $g(0.1) = e^{-0.1} = 0.904837$
+:::find $x(0.1)$
+:::step $x(0.1) = 0 + \dfrac{0.1}{2}(1 + 0.904837) = 0.05 \times 1.904837$.
+:::answer $\ans{x(0.1) \approx 0.095242}$. The exact value $1 - e^{-0.1} = 0.095163$ is very close.
+```
+
+```remember
+- Trapezoidal: ends once, inner points twice, times $\tfrac{h}{2}$.
+- Simpson 1/3: pattern $1, 4, 2, 4, \dots, 2, 4, 1$, times $\tfrac{h}{3}$; needs an **even** number of strips (odd number of points).
+- Simpson is exact up to cubics; the trapezoidal rule only for straight lines.
+- If the curve bends upwards (like $x^2$, $e^x$), the trapezoidal rule gives too much; if it bends downwards, too little.
+```
+
+```watchout
+- $h$ is the strip width, not the number of strips.
+- In Simpson''s rule the coefficient 4 goes on $y_1, y_3, \dots$ (odd), and 2 on the inner even ones. Swapping them is the usual slip.
+- For a step input $u(t)$, the right side at $t = 0$ uses the value just after the switch ($u = 1$), as the start of the step.
+- The trapezoidal estimate of one small step is very close to the exact value, so the options may differ only in the place of the decimal point. Count the zeros.
+```
+
+## Exercise 7C
+
+1. Find $\int_0^2 x^2\,dx$ by the trapezoidal rule with $h = 1$.
+2. Find $\int_0^2 x^2\,dx$ by Simpson''s rule with $h = 1$.
+3. Find $\int_1^2 \frac{dx}{x}$ by the trapezoidal rule with $h = 0.5$ (4 decimals).
+4. Find $\int_1^2 \frac{dx}{x}$ by Simpson''s rule with $h = 0.5$ (4 decimals).
+5. Find $\int_0^1 e^x\,dx$ by Simpson''s rule with $h = 0.5$ (4 decimals).
+6. Can Simpson''s 1/3 rule be used with 5 strips?
+7. $\dfrac{dv}{dt} = 2t$ with $v(0) = 1$. Find $v(0.2)$ by one trapezoidal step.
+8. For $\int_0^1 x\,dx$, which rules give the exact answer?
+
+**Answers:** 1. $3$ 2. $\tfrac83 \approx 2.667$ (exact) 3. $0.7083$ 4. $0.6944$ 5. $1.7189$ 6. No, it needs an even number of strips 7. $1 + 0.1(0 + 0.4) = 1.04$ 8. Both (the trapezoidal rule is exact for straight lines)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-euler'), 1, 'Euler''s method and other step-by-step methods', 'A computer solves $\dfrac{dy}{dx} = f(x, y)$ by taking small steps of size $h$. **Euler''s method** walks along the slope at the start of each step. Better methods average a few slopes. GATE asks one thing most of all: how large can the step be before the answer blows up?
+
+## Euler''s method and its cousins
+
+```definition
+- **Initial value problem:** $y'' = f(x, y)$ with $y(x_0) = y_0$.
+- **Step size** $h$: $x_{n+1} = x_n + h$.
+- **Single-step method:** uses only $y_n$ to get $y_{n+1}$ (Euler, Heun, Runge-Kutta). A **multi-step** method also uses $y_{n-1}, y_{n-2}, \dots$
+```
+
+```formula
+- **Euler (forward):** $y_{n+1} = y_n + h\,f(x_n, y_n)$. Error per unit length $\propto h$ (first order).
+- **Backward Euler:** $y_{n+1} = y_n + h\,f(x_{n+1}, y_{n+1})$. The unknown is on both sides, so solve for it.
+- **Heun (improved Euler):** first $y^{*} = y_n + h f(x_n, y_n)$, then $y_{n+1} = y_n + \dfrac{h}{2}\big[f(x_n, y_n) + f(x_{n+1}, y^{*})\big]$. Second order.
+- **Runge-Kutta (4th order):** $k_1 = hf(x_n, y_n)$, $k_2 = hf(x_n + \tfrac h2, y_n + \tfrac{k_1}{2})$, $k_3 = hf(x_n + \tfrac h2, y_n + \tfrac{k_2}{2})$, $k_4 = hf(x_n + h, y_n + k_3)$; $y_{n+1} = y_n + \dfrac{k_1 + 2k_2 + 2k_3 + k_4}{6}$.
+```
+
+```example Worked example 1: two Euler steps
+Solve $y'' = x + y$, $y(0) = 1$, with $h = 0.1$. Find $y(0.2)$.
+:::given $f(x, y) = x + y$
+:::find $y_2$
+:::step $y_1 = 1 + 0.1(0 + 1) = 1.1$.
+$y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.12 = 1.22$.
+:::answer $\ans{y(0.2) \approx 1.22}$. The exact value $2e^{0.2} - 1.2 = 1.2428$ is a little larger.
+```
+
+```example Worked example 2: one Heun step
+Same problem, $y'' = x + y$, $y(0) = 1$, $h = 0.1$. Find $y(0.1)$ by Heun''s method.
+:::given $f(0, 1) = 1$
+:::find $y_1$
+:::step Euler guess: $y^{*} = 1 + 0.1(1) = 1.1$. Slope there: $f(0.1, 1.1) = 1.2$.
+$y_1 = 1 + 0.05(1 + 1.2) = 1.11$.
+:::answer $\ans{y(0.1) \approx 1.11}$. Exact: $2e^{0.1} - 1.1 = 1.1103$.
+```
+
+```example Worked example 3: one Runge-Kutta step
+Solve $y'' = y$, $y(0) = 1$, with $h = 0.1$ by RK4.
+:::given $f(x, y) = y$
+:::find $y_1$
+:::step $k_1 = 0.1$, $k_2 = 0.1(1.05) = 0.105$, $k_3 = 0.1(1.0525) = 0.10525$, $k_4 = 0.1(1.10525) = 0.110525$.
+$y_1 = 1 + \dfrac{0.1 + 0.21 + 0.2105 + 0.110525}{6} = 1 + 0.1051708$.
+:::answer $\ans{1.1051708}$, against $e^{0.1} = 1.1051709$.
+```
+
+## When does Euler''s method blow up?
+
+Test every method on the decay equation $y'' = -\lambda y$ ($\lambda > 0$). The true answer $y = y_0 e^{-\lambda x}$ dies away, and a good method must do the same.
+
+```formula
+- Forward Euler gives $y_{n+1} = (1 - \lambda h)\,y_n$, so $y_n = (1 - \lambda h)^n y_0$.
+- **Stable** (does not grow) when $|1 - \lambda h| \le 1$, that is $0 < h \le \dfrac{2}{\lambda}$.
+- **No wiggle** (the sign does not flip each step) when $h \le \dfrac{1}{\lambda}$.
+- With a time constant $\tau$, $\lambda = \dfrac1\tau$: the step must be less than $2\tau$.
+- The constant input in $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ does not change this: the gap $x - 1$ obeys the same decay equation.
+- Backward Euler gives $y_{n+1} = \dfrac{y_n}{1 + \lambda h}$: stable for **every** $h > 0$.
+```
+
+```example Worked example 4: largest safe step
+For $y'' = -10y$, $y(0) = 1$, what is the largest step for which forward Euler stays bounded? What happens with $h = 0.3$?
+:::given $\lambda = 10$
+:::find the limit and the behaviour at $h = 0.3$
+:::step The limit is $h \le \dfrac{2}{10} = 0.2$.
+With $h = 0.3$ the factor is $1 - 3 = -2$: $y = 1, -2, 4, -8, \dots$
+:::answer $\ans{h \le 0.2}$; with $h = 0.3$ the numbers flip sign and double each step, while the true answer goes to zero.
+```
+
+```example Worked example 5: backward Euler with a big step
+Same equation, $y'' = -10y$, $y(0) = 1$, but use backward Euler with $h = 0.3$.
+:::given $y_1 = y_0 + h(-10y_1)$
+:::find $y_1$ and $y_2$
+:::step $y_1(1 + 3) = 1$, so $y_1 = 0.25$. Then $y_2 = 0.25/4 = 0.0625$.
+:::answer $\ans{0.25, \ 0.0625}$: it dies away, as it should, even with a large step.
+```
+
+```example Worked example 6: an RC circuit
+A capacitor charges by $\dfrac{dv}{dt} = \dfrac{V - v}{RC}$ with $RC = 2$ ms. Forward Euler is used. Up to what step is it stable?
+:::given $\tau = RC = 2$ ms, so $\lambda = \tfrac{1}{\tau}$
+:::find the limit on $h$
+:::step $h < 2\tau = 4$ ms.
+:::answer $\ans{h < 4 \text{ ms}}$ (and below 2 ms there is no wiggle).
+```
+
+```remember
+- Euler: new $=$ old $+$ step $\times$ slope at the **old** point.
+- Stability for $y'' = -y/\tau$: $h < 2\tau$. Backward Euler is always stable.
+- Order: Euler 1, Heun 2, RK4 4. Higher order means a smaller error for the same step.
+```
+
+```watchout
+- The stability limit is $2\tau$, not $\tau$. At $h = \tau$ the answer jumps straight to the final value in one step, which is still stable.
+- In Heun''s method, the second slope uses $x_{n+1}$ **and** the Euler guess $y^{*}$.
+- Do not mix up $\lambda$ and $\tau$: $\lambda = 1/\tau$, so $h < 2/\lambda = 2\tau$.
+```
+
+## Exercise 7D
+
+1. $y'' = y$, $y(0) = 1$, $h = 0.1$. Find $y(0.2)$ by Euler (4 decimals).
+2. $y'' = 2x$, $y(0) = 0$, $h = 0.5$. Find $y(1)$ by Euler. What is the exact value?
+3. $y'' = -y$, $y(0) = 1$, $h = 0.1$. Find $y(0.1)$ by Heun.
+4. $y'' = x$, $y(0) = 0$, $h = 1$. Find $y(1)$ by RK4.
+5. For $y'' = -4y$, find the largest stable step for forward Euler.
+6. For $\dfrac{dx}{dt} = -\dfrac{x}{5}$, find the largest stable step.
+7. $y'' = -2y$, $y(0) = 1$, $h = 1$. Find $y_1$ by forward Euler and by backward Euler.
+8. Is Runge-Kutta a single-step or a multi-step method?
+
+**Answers:** 1. $1.21$ 2. $0.5$; exact $1$ 3. $1 + 0.05(-1 - 0.9) = 0.905$ 4. $0.5$ (exact) 5. $0.5$ 6. $10$ 7. $-1$ (Euler) and $\tfrac13$ (backward Euler) 8. single-step
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-least-squares'), 1, 'Fitting a straight line by least squares', 'Measured points never lie exactly on a line. The **least-squares line** is the line that keeps the total of the squared vertical gaps as small as possible. You need two sums, two equations, and one shortcut for points that are spread evenly around zero.
+
+## The normal equations
+
+```definition
+- Data: $n$ points $(x_1, y_1), \dots, (x_n, y_n)$. Line to fit: $y = a + bx$.
+- **Residual** of a point: $e_i = y_i - (a + bx_i)$, the vertical gap.
+- **Least squares:** choose $a$ and $b$ so that $S = \sum e_i^2$ is as small as possible.
+```
+
+```formula
+- Setting $\dfrac{\partial S}{\partial a} = 0$ and $\dfrac{\partial S}{\partial b} = 0$ gives the **normal equations**:
+- $\sum y = na + b\sum x$ and $\sum xy = a\sum x + b\sum x^2$.
+- **Slope:** $b = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2}$. **Intercept:** $a = \bar y - b\,\bar x$.
+- The best line always passes through the mean point $(\bar x, \bar y)$.
+- **Shortcut** when $\sum x = 0$ (points symmetric about $x = 0$): $b = \dfrac{\sum xy}{\sum x^2}$ and $a = \bar y$.
+- **Line through the origin** $y = bx$: $b = \dfrac{\sum xy}{\sum x^2}$.
+- **Curves:** for $y = ae^{bx}$, fit a line to $(x, \ln y)$; for $y = ax^{b}$, fit a line to $(\ln x, \ln y)$.
+```
+
+```example Worked example 1: four points
+Fit $y = a + bx$ to $(1, 2), (2, 3), (3, 5), (4, 6)$.
+:::given $n = 4$, $\sum x = 10$, $\sum y = 16$, $\sum xy = 2 + 6 + 15 + 24 = 47$, $\sum x^2 = 30$
+:::find $a$ and $b$
+:::step $b = \dfrac{4(47) - 10(16)}{4(30) - 10^2} = \dfrac{188 - 160}{120 - 100} = 1.4$.
+$a = \bar y - b\bar x = 4 - 1.4(2.5) = 0.5$.
+:::answer $\ans{y = 0.5 + 1.4x}$
+```
+
+```example Worked example 2: the symmetric shortcut
+Fit a line to $(-2, 1), (-1, 2), (0, 4), (1, 5), (2, 8)$.
+:::given $\sum x = 0$, $\sum y = 20$, $\sum xy = -2 - 2 + 0 + 5 + 16 = 17$, $\sum x^2 = 10$
+:::find $a$ and $b$
+:::step $b = \dfrac{17}{10} = 1.7$, $a = \bar y = \dfrac{20}{5} = 4$.
+:::answer $\ans{y = 4 + 1.7x}$
+```
+
+```example Worked example 3: a line through the origin
+A resistor gives $(I, V) = (1, 2.1), (2, 3.9), (3, 6.2)$. Fit $V = RI$.
+:::given $\sum IV = 2.1 + 7.8 + 18.6 = 28.5$, $\sum I^2 = 14$
+:::find $R$
+:::step $R = \dfrac{28.5}{14}$.
+:::answer $\ans{R \approx 2.04}$
+```
+
+```example Worked example 4: how good is the fit?
+Find the sum of squared residuals for the line $y = 0.5 + 1.4x$ of Worked example 1.
+:::given predicted values $1.9, 3.3, 4.7, 6.1$ at $x = 1, 2, 3, 4$
+:::find $S$
+:::step Residuals: $2 - 1.9 = 0.1$, $3 - 3.3 = -0.3$, $5 - 4.7 = 0.3$, $6 - 6.1 = -0.1$.
+$S = 0.01 + 0.09 + 0.09 + 0.01 = 0.2$.
+:::answer $\ans{S = 0.2}$. The residuals add up to zero, as they always do for the least-squares line.
+```
+
+```remember
+- Two normal equations: $\sum y = na + b\sum x$ and $\sum xy = a\sum x + b\sum x^2$.
+- When the $x$ values are $-1, 0, 1$ (or any set symmetric about 0), the slope is just $\sum xy / \sum x^2$.
+- The line passes through $(\bar x, \bar y)$, and the residuals add up to zero.
+```
+
+```watchout
+- $\left(\sum x\right)^2$ and $\sum x^2$ are different: for $x = 1, 2, 3, 4$ they are 100 and 30.
+- Least squares minimises **vertical** gaps (in $y$), not the shortest distance to the line.
+- The slope through just the first and last points is not the least-squares slope.
+```
+
+## Exercise 7E
+
+1. Fit $y = a + bx$ to $(0, 1), (1, 3), (2, 5)$.
+2. Fit $y = a + bx$ to $(-1, 1), (0, 2), (1, 6)$.
+3. Fit $y = bx$ to $(1, 3), (2, 5)$.
+4. Fit $y = a + bx$ to $(1, 1), (2, 2), (3, 2), (4, 3)$.
+5. The best line through some data has slope 2, and the means are $\bar x = 3$, $\bar y = 10$. Find the intercept.
+6. To fit $y = ae^{bx}$, which two quantities do you plot on a straight line?
+
+**Answers:** 1. $y = 1 + 2x$ (the points lie on it) 2. $b = 2.5$, $a = 3$ 3. $b = \tfrac{13}{5} = 2.6$ 4. $b = \tfrac{4(23) - 10(8)}{4(30) - 100} = 0.6$, $a = 2 - 1.5 = 0.5$ 5. $a = 10 - 2(3) = 4$ 6. $\ln y$ against $x$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-chapter-summary'), 1, 'Numerical methods at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- **Root in $[a, b]$:** continuous $f$ and $f(a)f(b) < 0$. No root in $[a, b]$ means $f(a)f(b) > 0$.
+- **Bisection:** error after $n$ steps $\le \dfrac{b - a}{2^n}$; steps needed: smallest $n$ with $2^n \ge \dfrac{b - a}{\varepsilon}$.
+- **False position:** $c = \dfrac{a f(b) - b f(a)}{f(b) - f(a)}$.
+- **Newton-Raphson:** $x_{n+1} = x_n - \dfrac{f(x_n)}{f''(x_n)}$. Square root of $N$: $x_{n+1} = \tfrac12\left(x_n + \tfrac{N}{x_n}\right)$.
+- **Trapezoidal:** $\dfrac h2\big[y_0 + 2(\text{inner}) + y_n\big]$. **Simpson 1/3:** $\dfrac h3\big[y_0 + 4(\text{odd}) + 2(\text{inner even}) + y_n\big]$, $n$ even.
+- **Euler:** $y_{n+1} = y_n + h f(x_n, y_n)$. Stable for $y'' = -y/\tau$ when $h < 2\tau$. Backward Euler is always stable.
+- **Heun:** average the slopes at the start and at the Euler guess. **RK4:** $y_{n+1} = y_n + \tfrac16(k_1 + 2k_2 + 2k_3 + k_4)$.
+- **Least squares** $y = a + bx$: $b = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}$, $a = \bar y - b\bar x$; if $\sum x = 0$, $b = \dfrac{\sum xy}{\sum x^2}$.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- One Newton-Raphson step, or the error after two steps: 2008, 2013, 2014. The equation $e^x - 1 = 0$ came twice (2008 and 2014); its root is 0.
+- Write the Newton-Raphson formula for a square root (2009, $x^2 - 117 = 0$).
+- Bisection: how many steps for a given accuracy (2017); the sign test at the ends of the interval (2015).
+- One trapezoidal step of $\dfrac{dx}{dt} = g(t)$ (2008).
+- Largest stable step of Euler''s method for a first-order decay: $2\tau$ (2007).
+- Slope of the least-squares line through three points (2023).
+- Power-system papers also use Newton-Raphson, for a load angle (2018) and for load flow.
+```
+
+### Traps
+
+```watchout
+- Round the number of bisection steps **up**.
+- In Newton-Raphson with angles, the derivative is per radian.
+- Simpson''s rule needs an even number of strips; 4 goes on the odd points.
+- Euler''s stability limit is $2\tau$, not $\tau$.
+- $\left(\sum x\right)^2 \ne \sum x^2$.
+```
+
+### How marks are spread
+
+Numerical methods is the smallest chapter of GATE EE maths. From 2007 to 2026 it carried 0 to 4 marks a paper: 4 marks in 2008, 2 marks in 2007, 2009, 2013, the third 2014 session and the first 2017 paper, and 1 mark in the first 2015 session and in 2023. The other papers had no question from it. Newton-Raphson alone makes up almost half of all the questions, so learn its formula and practise one or two steps with a calculator.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -13471,6 +14001,404 @@ is known as
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-pde');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-roots-bisection';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-q12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?', 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?
+', '**Idea:** a continuous curve with no root never crosses zero, so it keeps one sign. See *Roots of equations and the bisection method → Worked example 2*.
+
+**Steps:**
+- No root in $[a, b]$, so $f(x) \ne 0$ at every point, the ends included. That rules out (A).
+- If $f(a)$ and $f(b)$ had opposite signs, the curve would have to cross zero in between. So they have the **same** sign.
+- Same sign means $f(a)\cdot f(b) > 0$ (and $f(a)/f(b) > 0$, so (D) is false too). Answer **(C)**.
+
+**Trap:** (B) is the test for a root being **inside** the interval. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s1-q12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?'), stem_md = 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?
+', solution_md = '**Idea:** a continuous curve with no root never crosses zero, so it keeps one sign. See *Roots of equations and the bisection method → Worked example 2*.
+
+**Steps:**
+- No root in $[a, b]$, so $f(x) \ne 0$ at every point, the ends included. That rules out (A).
+- If $f(a)$ and $f(b)$ had opposite signs, the curve would have to cross zero in between. So they have the **same** sign.
+- Same sign means $f(a)\cdot f(b) > 0$ (and $f(a)/f(b) > 0$, so (D) is false too). Answer **(C)**.
+
+**Trap:** (B) is the test for a root being **inside** the interval. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(a)\cdot f(b) = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(a)\cdot f(b) < 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(a)\cdot f(b) > 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(a)/f(b) \le 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-roots-bisection');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-roots-bisection';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-42';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an...', 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
+', '**Idea:** each bisection step halves the bracket. See *Roots of equations and the bisection method → Worked example 4*.
+
+**Steps:**
+- Width $b - a = 2 - 1 = 1$. After $n$ steps the error is at most $\dfrac{1}{2^n}$.
+- Need $\dfrac{1}{2^n} \le 0.001$, that is $2^n \ge 1000$.
+- $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
+
+**Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+', 'READY', 'NAT', 10, 10, 2, 'OFFICIAL_KEY', 'gate-2017_1-42', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an...'), stem_md = 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
+', solution_md = '**Idea:** each bisection step halves the bracket. See *Roots of equations and the bisection method → Worked example 4*.
+
+**Steps:**
+- Width $b - a = 2 - 1 = 1$. After $n$ steps the error is at most $\dfrac{1}{2^n}$.
+- Need $\dfrac{1}{2^n} \le 0.001$, that is $2^n \ge 1000$.
+- $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
+
+**Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '11', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-roots-bisection');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-newton-raphson';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x0 = -1$. Then, after one step of Newton''s method, estimate...', 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x_0 = -1$. Then, after one step of Newton''s method, estimate $x_1$ of the solution will be given by
+', '**Idea:** one use of $x_1 = x_0 - f(x_0)/f''(x_0)$. See *The Newton-Raphson method → Worked example 1*.
+
+**Steps:**
+- $f(x) = e^x - 1$, $f''(x) = e^x$.
+- $f(-1) = e^{-1} - 1 = -0.63212$, $f''(-1) = e^{-1} = 0.36788$.
+- $x_1 = -1 - \dfrac{-0.63212}{0.36788} = -1 + 1.71828 = e - 2 = 0.71828$. **(A)**.
+
+**Trap:** (B) is $e^{-1}$, the slope, not the new guess; (D) is the true root, which one step does not reach.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x0 = -1$. Then, after one step of Newton''s method, estimate...'), stem_md = 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x_0 = -1$. Then, after one step of Newton''s method, estimate $x_1$ of the solution will be given by
+', solution_md = '**Idea:** one use of $x_1 = x_0 - f(x_0)/f''(x_0)$. See *The Newton-Raphson method → Worked example 1*.
+
+**Steps:**
+- $f(x) = e^x - 1$, $f''(x) = e^x$.
+- $f(-1) = e^{-1} - 1 = -0.63212$, $f''(-1) = e^{-1} = 0.36788$.
+- $x_1 = -1 - \dfrac{-0.63212}{0.36788} = -1 + 1.71828 = e - 2 = 0.71828$. **(A)**.
+
+**Trap:** (B) is $e^{-1}$, the slope, not the new guess; (D) is the true root, which one step does not reach.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.71828$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.36784$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.20587$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.00000$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-newton-raphson');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-newton-raphson';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by', 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by
+', '**Idea:** this is the square-root formula. See *The Newton-Raphson method → Worked example 2*.
+
+**Steps:**
+- $f(x) = x^2 - 117$, $f''(x) = 2x$.
+- $x_{k+1} = x_k - \dfrac{x_k^2 - 117}{2x_k} = \dfrac{2x_k^2 - x_k^2 + 117}{2x_k} = \dfrac{x_k^2 + 117}{2x_k}$.
+- That is $\dfrac12\left(x_k + \dfrac{117}{x_k}\right)$. **(A)**.
+
+**Trap:** (B) drops the $2x_k$ in the bottom. Check (A) at the root: $x = \sqrt{117}$ gives $\tfrac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$, so the root stays put, as it must.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by'), stem_md = 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by
+', solution_md = '**Idea:** this is the square-root formula. See *The Newton-Raphson method → Worked example 2*.
+
+**Steps:**
+- $f(x) = x^2 - 117$, $f''(x) = 2x$.
+- $x_{k+1} = x_k - \dfrac{x_k^2 - 117}{2x_k} = \dfrac{2x_k^2 - x_k^2 + 117}{2x_k} = \dfrac{x_k^2 + 117}{2x_k}$.
+- That is $\dfrac12\left(x_k + \dfrac{117}{x_k}\right)$. **(A)**.
+
+**Trap:** (B) drops the $2x_k$ in the bottom. Check (A) at the root: $x = \sqrt{117}$ gives $\tfrac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$, so the root stays put, as it must.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x_{k+1} = x_k - \dfrac{117}{x_k}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x_{k+1} = x_k - \dfrac{x_k}{117}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x_{k+1} = x_k - \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-newton-raphson');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-newton-raphson';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-47';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '47')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial...', 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial guess value as $x_0 = 1.2$ is
+', '**Idea:** one Newton-Raphson step. See *The Newton-Raphson method → Worked example 1*.
+
+**Steps:**
+- $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
+- $f''(x) = 3x^2 + 2$, so $f''(1.2) = 4.32 + 2 = 6.32$.
+- $x_1 = 1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = 0.705$. **(C)**.
+
+**Trap:** (B) $0.49$ is the correction $f/f''$, not the new guess; (D) $1.69$ adds it instead of subtracting.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-47', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial...'), stem_md = 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial guess value as $x_0 = 1.2$ is
+', solution_md = '**Idea:** one Newton-Raphson step. See *The Newton-Raphson method → Worked example 1*.
+
+**Steps:**
+- $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
+- $f''(x) = 3x^2 + 2$, so $f''(1.2) = 4.32 + 2 = 6.32$.
+- $x_1 = 1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = 0.705$. **(C)**.
+
+**Trap:** (B) $0.49$ is the correction $f/f''$, not the new guess; (D) $1.69$ adds it instead of subtracting.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-0.82$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.49$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.705$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1.69$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-newton-raphson');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-newton-raphson';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-q28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x0$ is taken as $1.0$, then the absolute error observed...', 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x_0$ is taken as $1.0$, then the absolute error observed at 2nd iteration is __________.
+', '**Idea:** do two steps, then compare with the true root, which is $x = 0$. See *The Newton-Raphson method → Worked example 3*.
+
+**Steps:**
+- $x_{n+1} = x_n - \dfrac{e^{x_n} - 1}{e^{x_n}} = x_n - 1 + e^{-x_n}$.
+- $x_1 = 1 - 1 + e^{-1} = 0.3679$.
+- $x_2 = 0.3679 - 1 + e^{-0.3679} = 0.3679 - 1 + 0.6922 = 0.0601$.
+- True root $0$, so the absolute error is $|0.0601 - 0| \approx 0.06$.
+
+**Trap:** 0.37 is the error after the **first** iteration. Official key: 0.05 to 0.07.
+', 'READY', 'NAT', 0.05, 0.07, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x0$ is taken as $1.0$, then the absolute error observed...'), stem_md = 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x_0$ is taken as $1.0$, then the absolute error observed at 2nd iteration is __________.
+', solution_md = '**Idea:** do two steps, then compare with the true root, which is $x = 0$. See *The Newton-Raphson method → Worked example 3*.
+
+**Steps:**
+- $x_{n+1} = x_n - \dfrac{e^{x_n} - 1}{e^{x_n}} = x_n - 1 + e^{-x_n}$.
+- $x_1 = 1 - 1 + e^{-1} = 0.3679$.
+- $x_2 = 0.3679 - 1 + e^{-0.3679} = 0.3679 - 1 + 0.6922 = 0.0601$.
+- True root $0$, so the absolute error is $|0.0601 - 0| \approx 0.06$.
+
+**Trap:** 0.37 is the error after the **first** iteration. Official key: 0.05 to 0.07.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.05, nat_max = 0.07, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.06', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.37', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.69', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.31', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-newton-raphson');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-integration';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$...', 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$ indicates a unit step function. If $x(0^-) = 0$, then value of $x$ at $t = 0.01$ s will be given by:
+', '**Idea:** one trapezoidal step, $x(h) = x(0) + \dfrac h2\big[g(0) + g(h)\big]$. See *Numerical integration: trapezoidal and Simpson''s rules → Worked example 5*.
+
+**Steps:**
+- The step switches on at $t = 0$, so $g(0) = e^{0} = 1$ and $g(0.01) = e^{-0.02} = 0.9802$.
+- $x(0.01) = 0 + \dfrac{0.01}{2}(1 + 0.9802) = 0.005 \times 1.9802 = 0.0099$. **(C)**.
+- Check: the exact value $\tfrac12(1 - e^{-0.02}) = 0.0099$ agrees.
+
+**Trap:** (B) uses only one end ($0.005 \times 0.99$); (D) forgets the $\tfrac12$; (A) is ten times too small. Count the zeros carefully.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$...'), stem_md = 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$ indicates a unit step function. If $x(0^-) = 0$, then value of $x$ at $t = 0.01$ s will be given by:
+', solution_md = '**Idea:** one trapezoidal step, $x(h) = x(0) + \dfrac h2\big[g(0) + g(h)\big]$. See *Numerical integration: trapezoidal and Simpson''s rules → Worked example 5*.
+
+**Steps:**
+- The step switches on at $t = 0$, so $g(0) = e^{0} = 1$ and $g(0.01) = e^{-0.02} = 0.9802$.
+- $x(0.01) = 0 + \dfrac{0.01}{2}(1 + 0.9802) = 0.005 \times 1.9802 = 0.0099$. **(C)**.
+- Check: the exact value $\tfrac12(1 - e^{-0.02}) = 0.0099$ agrees.
+
+**Trap:** (B) uses only one end ($0.005 \times 0.99$); (D) forgets the $\tfrac12$; (A) is ten times too small. Count the zeros carefully.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.00099$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.00495$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.0099$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.0198$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-integration');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-euler';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T 0$....', 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T > 0$. What is the maximum permissible value of $\Delta T$ to ensure stability of the solution of the corresponding discrete time equation?
+', '**Idea:** forward Euler on a decay with time constant $\tau$ is stable for steps up to $2\tau$. See *Euler''s method and other step-by-step methods → Worked example 4*.
+
+**Steps:**
+- Euler: $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
+- Let $e_n = x_n - 1$. Then $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
+- Stable when $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$, that is $0 < \Delta T \le 2\tau$. **(D)**.
+
+**Trap:** $\Delta T = \tau$ is where the answer stops wiggling (it jumps to the final value in one step), not where it becomes unstable.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T 0$....'), stem_md = 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T > 0$. What is the maximum permissible value of $\Delta T$ to ensure stability of the solution of the corresponding discrete time equation?
+', solution_md = '**Idea:** forward Euler on a decay with time constant $\tau$ is stable for steps up to $2\tau$. See *Euler''s method and other step-by-step methods → Worked example 4*.
+
+**Steps:**
+- Euler: $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
+- Let $e_n = x_n - 1$. Then $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
+- Stable when $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$, that is $0 < \Delta T \le 2\tau$. **(D)**.
+
+**Trap:** $\Delta T = \tau$ is where the answer stops wiggling (it jumps to the final value in one step), not where it becomes unstable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\tau/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2\tau$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-euler');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-least-squares';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is...', 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is __________ (Round off to 2 decimal places).
+', '**Idea:** the $x$ values $-1, 0, 1$ add up to zero, so the slope is $\sum xy / \sum x^2$. See *Fitting a straight line by least squares → Worked example 2*.
+
+**Steps:**
+- $\sum xy = (-1)(0.8) + 0 + (1)(2.8) = 2.0$.
+- $\sum x^2 = 1 + 0 + 1 = 2$.
+- Slope $b = \dfrac{2.0}{2} = 1.00$. (The intercept is $\bar y = 1.93$.)
+
+**Trap:** 1.93 is the intercept, not the slope; 2.00 is $\sum xy$ before dividing by $\sum x^2$.
+', 'READY', 'NAT', 0.99, 1.01, 1, 'UNVERIFIED', 'gate-2023-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is...'), stem_md = 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is __________ (Round off to 2 decimal places).
+', solution_md = '**Idea:** the $x$ values $-1, 0, 1$ add up to zero, so the slope is $\sum xy / \sum x^2$. See *Fitting a straight line by least squares → Worked example 2*.
+
+**Steps:**
+- $\sum xy = (-1)(0.8) + 0 + (1)(2.8) = 2.0$.
+- $\sum x^2 = 1 + 0 + 1 = 2$.
+- Slope $b = \dfrac{2.0}{2} = 1.00$. (The intercept is $\bar y = 1.93$.)
+
+**Trap:** 1.93 is the intercept, not the slope; 2.00 is $\sum xy$ before dividing by $\sum x^2$.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.99, nat_max = 1.01, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.93', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.40', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-least-squares');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
@@ -13489,7 +14417,7 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineeri
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27', 'numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27', 'numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;
