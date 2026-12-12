@@ -137,6 +137,9 @@
     q: '73'
     marks: 1
     primary: true
+  - code: GATE-1994
+    q: '1.16'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

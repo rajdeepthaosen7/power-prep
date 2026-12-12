@@ -276,6 +276,9 @@
     q: '25'
     marks: 1.5
     primary: true
+  - code: GATE-1996
+    q: '1.17'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

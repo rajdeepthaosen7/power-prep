@@ -8,6 +8,7 @@
 #   Z flag, so as printed the loop never ends with any option's value).
 # Q64: the GATE Forum copy prints option (a) as 1000 rad/s; the paper's option is 10000 rad/s (examside.com copy), and
 #   that is the value the circuit gives.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q39, Q53.
 paper: {source: GATE-2004, q_prefix: "", key_prefix: gate2004, title: "GATE EE 2004"}
 questions:
   - n: 1
@@ -430,27 +431,6 @@ questions:
       **Trap:** $Y_{22} = Z_{22}/\Delta Z = 1.2$ (option A) uses the wrong element; in the inverse the diagonal elements swap.
 
       **Answer: (D) 1.8.**
-  - n: 39
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: em6-rotating-field
-    status: REVIEWED
-    stem: |
-      The synchronous speed for the seventh space harmonic mmf wave of a 3-phase, 8 pole, 50 Hz induction machine is
-    options:
-      - {label: A, md: '107.14 rpm in forward direction', correct: true}
-      - {label: B, md: '107.14 rpm in reverse direction'}
-      - {label: C, md: '5250 rpm in forward direction'}
-      - {label: D, md: '5250 rpm in reverse direction'}
-    solution: |
-      **Idea used:** the $h$-th space harmonic travels at $N_s/h$; harmonics $6k+1$ (7, 13, ...) go **forward** and $6k-1$ (5, 11, ...) go **backward**.
-
-      1. $N_s = 120 \times 50/8 = 750$ rpm.
-      2. Seventh harmonic speed $= 750/7 = 107.14$ rpm.
-      3. $7 = 6(1) + 1$, so it moves in the **forward** direction.
-
-      **Answer: (A) 107.14 rpm forward.**
   - n: 40
     marks: 2
     type: MCQ
@@ -735,30 +715,6 @@ questions:
       2. $SIL = 800^2/306.9 = 640000/306.9 = $ **2085 MW**.
 
       **Answer: (C) 2085 MW.**
-  - n: 53
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: ps6-travelling-waves
-    status: REVIEWED
-    stem: |
-      A lightning stroke discharges an impulse current of 10 kA (peak) on a 400 kV transmission line having surge impedance
-      of 250 Ω. The magnitude of transient over-voltage travelling waves in either direction, assuming equal distribution
-      from the point of the lightning strike, will be
-    options:
-      - {label: A, md: '1250 kV', correct: true}
-      - {label: B, md: '1650 kV'}
-      - {label: C, md: '2500 kV'}
-      - {label: D, md: '2900 kV'}
-    solution: |
-      **Idea used:** the stroke current splits equally into the two directions; each wave has $V = I Z_c$.
-
-      1. Current each way $= 10/2 = 5$ kA.
-      2. $V = 5 \text{ kA} \times 250 \text{ Ω} = $ **1250 kV**.
-
-      **Trap:** $10 \times 250 = 2500$ kV (option C) forgets the split. Adding the 400 kV system voltage is not asked.
-
-      **Answer: (A) 1250 kV.**
   - n: 54
     marks: 2
     type: MCQ

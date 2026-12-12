@@ -62,34 +62,3 @@
     **Trap:** At the null (centre) they are equal, but not in general.
 
     **Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
-- key: apdcl-2023-99-thermocouple
-  topic: me6-transducers
-  sources:
-  - code: APDCL-2023
-    q: '99'
-    marks: 1.5
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    Which of the following types of instrument is used to measure very small currents of high frequency?
-  options:
-  - label: A
-    md: Induction type instrument
-  - label: B
-    md: Dynamometer type instrument
-  - label: C
-    md: Permanent magnet moving-coil type instrument
-  - label: D
-    md: Thermocouple type instrument
-    correct: true
-  solution: |
-    **Idea:** Heating ($I^2R$) depends on rms value at **any** frequency.
-
-    **Steps:** A **thermocouple instrument** (heater + thermocouple + PMMC meter) reads true rms up to RF.
-
-    **Trap:** PMMC alone reads only DC (average).
-
-    **Also remember:** thermocouple = two different metals; emf ∝ temperature difference (Seebeck effect).

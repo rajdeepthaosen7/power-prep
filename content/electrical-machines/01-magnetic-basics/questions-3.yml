@@ -865,7 +865,7 @@
 
 - key: ese-2024-88
   topic: em1-core-losses
-  sources: [{code: ESE-2024, q: "88", marks: 2}]
+  sources: [{code: ESE-2024, q: "88", marks: 2}, {code: GATE-1993, q: "6.14", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 2

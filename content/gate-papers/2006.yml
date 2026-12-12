@@ -14,6 +14,7 @@
 #   resistance does not give any option); Q72 (the connection type is cut off in this copy); Q85 (needs the duty ratio
 #   from the figure).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q63, Q64.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q37.
 paper: {source: GATE-2006, q_prefix: "", key_prefix: gate2006, title: "GATE EE 2006"}
 questions:
   - n: "1"
@@ -449,26 +450,6 @@ questions:
       3. $\dfrac{N_m}{N_g} = \dfrac{196}{204} \times \dfrac{1}{1.1} = 0.873$.
 
       **Answer: (A) 0.87.**
-  - n: "37"
-    marks: 2
-    type: MCQ
-    difficulty: 1
-    topic: em8-armature-reaction
-    status: REVIEWED
-    stem: |
-      A synchronous generator is feeding a zero power factor (lagging) load at rated current. The armature reaction is
-    options:
-      - {label: A, md: 'magnetizing'}
-      - {label: B, md: 'demagnetizing', correct: true}
-      - {label: C, md: 'cross-magnetizing'}
-      - {label: D, md: 'ineffective'}
-    solution: |
-      **Idea used:** in a generator, lagging current gives armature mmf that opposes the field.
-
-      1. At zero pf lagging, the armature mmf is directly against the field mmf: purely **demagnetising**.
-      2. (Unity pf gives cross-magnetising; leading pf gives magnetising.)
-
-      **Answer: (B).**
   - n: "38"
     marks: 2
     type: MCQ

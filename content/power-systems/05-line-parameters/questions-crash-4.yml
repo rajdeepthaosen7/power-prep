@@ -107,6 +107,9 @@
     q: '30'
     marks: 1
     primary: true
+  - code: GATE-1992
+    q: '1.22'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

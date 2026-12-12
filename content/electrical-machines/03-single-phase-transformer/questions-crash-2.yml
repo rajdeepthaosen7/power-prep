@@ -31,37 +31,6 @@
     **Trap:** 125 V scales the wrong way (it would raise the flux and the magnetising current).
 
     **Also remember:** $E = 4.44fN\phi_m$.
-- key: gate-1997-1-19
-  topic: em3-principle
-  sources:
-  - code: GATE-1997
-    q: '1.19'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
-  options:
-  - label: A
-    md: 230 V
-  - label: B
-    md: 460 V
-  - label: C
-    md: 115 V
-    correct: true
-  - label: D
-    md: 65 V
-  solution: |
-    **Idea:** Same magnetising current ⇔ same flux ⇔ same $V/f$.
-
-    **Steps:** $V = 230\times\dfrac{25}{50} = $ **115 V**.
-
-    **Trap:** 230 V at 25 Hz would double the flux and saturate the core.
-
-    **Also remember:** this is why a 50 Hz transformer must not be used on 25 Hz at full voltage.
 - key: uto-2025-68
   topic: em3-principle
   sources:
@@ -186,37 +155,6 @@
     **Trap:** A lagging current means a **positive** (inductive) impedance angle.
 
     **Also remember:** no-load pf $= \cos85^\circ \approx 0.087$.
-- key: gate-1998-1-9
-  topic: em3-no-load
-  sources:
-  - code: GATE-1998
-    q: '1.9'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The magnetizing current in a transformer is rich in
-  options:
-  - label: A
-    md: 3rd harmonic
-    correct: true
-  - label: B
-    md: 5th harmonic
-  - label: C
-    md: 7th harmonic
-  - label: D
-    md: 13th harmonic
-  solution: |
-    **Idea:** The B–H curve saturates, so a sinusoidal flux needs a peaky (non-sinusoidal) current.
-
-    **Steps:** A peaky, half-wave-symmetric wave has odd harmonics, mainly the **3rd**.
-
-    **Trap:** Even harmonics cannot appear in a half-wave-symmetric wave (except in inrush, which has a DC offset).
-
-    **Also remember:** a delta winding gives a path for these 3rd-harmonic currents.
 - key: gate-2001-1-6
   topic: em3-no-load
   sources:
@@ -279,37 +217,6 @@
     **Trap:** 3 A adds the two arithmetically.
 
     **Also remember:** with turns ratio 1:2 (step-up) the primary current is **twice** the secondary.
-- key: gate-2001-1-9
-  topic: em3-equivalent
-  sources:
-  - code: GATE-2001
-    q: '1.9'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The core flux of a practical transformer with a resistive load
-  options:
-  - label: A
-    md: is strictly constant with load changes
-  - label: B
-    md: increases linearly with load
-  - label: C
-    md: increases as the square root of the load
-  - label: D
-    md: decreases with increased load
-    correct: true
-  solution: |
-    **Idea:** In a practical transformer the primary has resistance and leakage reactance.
-
-    **Steps:** More load → more primary current → more drop in $R_1$ and $X_1$ → $E_1 = V_1 - I_1Z_1$ falls → flux ($\propto E_1$) **decreases slightly**.
-
-    **Trap:** "Strictly constant" is true only for an ideal transformer.
-
-    **Also remember:** that is why we say the flux is "practically" constant from no load to full load.
 - key: gate-2015-s1-32
   topic: em3-equivalent
   sources:

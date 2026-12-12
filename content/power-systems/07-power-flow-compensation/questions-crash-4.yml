@@ -34,40 +34,6 @@
     **Trap:** Signs: bus 1 leads, so it **sends** real power.
 
     **Also remember:** real power flows from leading to lagging angle; reactive power from higher to lower voltage.
-- key: apgcl-2023-42
-  topic: ps7-power-flow
-  sources:
-  - code: APGCL-2023
-    q: '42'
-    marks: 1.5
-    primary: true
-  - code: UTO-2025
-    q: '34'
-    marks: 1
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    An 800 kV transmission line has a maximum power transfer capacity of P. If it is operated at 400 kV with the series reactance unchanged, then the new maximum power transfer capacity is approximately
-  options:
-  - label: A
-    md: P
-  - label: B
-    md: 2P
-  - label: C
-    md: 0.5P
-  - label: D
-    md: 0.25P
-    correct: true
-  solution: |
-    **Idea:** $P_{max} = \dfrac{V_SV_R}{X} \propto V^2$.
-
-    **Steps:** Half the voltage → $(1/2)^2 = $ **0.25P**.
-
-    **Trap:** Taking $P \propto V$ (0.5P).
-
-    **Also remember:** that is why bulk power goes at EHV/UHV.
 - key: gate-2011-20
   topic: ps7-compensation
   sources:
@@ -206,6 +172,9 @@
     q: '38'
     marks: 1.5
     primary: true
+  - code: GATE-2005
+    q: '59'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

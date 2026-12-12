@@ -7,6 +7,9 @@
     q: '25'
     marks: 1.5
     primary: true
+  - code: GATE-2005
+    q: '14'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -102,6 +105,9 @@
     q: '26'
     marks: 1
     primary: true
+  - code: GATE-2016
+    q: 'S1-Q49'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

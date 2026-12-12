@@ -10,6 +10,9 @@
   - code: AEGCL-2023
     q: '35'
     marks: 1.5
+  - code: GATE-2016
+    q: 'S2-Q14'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

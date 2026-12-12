@@ -7,6 +7,9 @@
     q: '36'
     marks: 1.5
     primary: true
+  - code: GATE-2005
+    q: '58'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

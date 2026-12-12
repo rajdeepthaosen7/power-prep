@@ -9,6 +9,7 @@
 #   6.24 (two options are true or can be argued); 6.12 (the correct value, 2.4 mΩ, is not among
 #   the printed options).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 6.9.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 6.14.
 paper: {source: GATE-1993, q_prefix: "", key_prefix: gate1993, title: "GATE EE 1993"}
 questions:
   - n: "6.1"
@@ -203,29 +204,6 @@ questions:
       2. So it is the magnetic **flux** through S.
 
       **Answer: (A).**
-  - n: "6.14"
-    marks: 1
-    type: MCQ
-    difficulty: 3
-    topic: em1-core-losses
-    status: REVIEWED
-    stem: |
-      A 220/440 V, 50 Hz, 5 kVA single phase transformer operates on 220 V, 40 Hz supply with secondary winding open. Then
-    options:
-      - {label: A, md: 'the eddy current loss and hysteresis loss of the transformer decrease'}
-      - {label: B, md: 'the eddy current loss and hysteresis loss of the transformer increase'}
-      - {label: C, md: 'the hysteresis loss of the transformer increases while eddy current loss remains the same', correct: true}
-      - {label: D, md: 'the hysteresis loss remains the same whereas eddy current loss decreases'}
-    solution: |
-      **Idea used:** $B_m \propto V/f$. Eddy loss $\propto B_m^2f^2 \propto V^2$. Hysteresis loss $\propto fB_m^{1.6}$.
-
-      1. 220 V is applied to the 220 V winding at 40 Hz (secondary open), so $V/f$ rises from $220/50$ to $220/40$: $B_m$ becomes **1.25 times** rated.
-      2. Eddy loss $\propto V^2$: same voltage, so **unchanged**.
-      3. Hysteresis loss $\propto fB_m^{1.6} = 0.8 \times 1.25^{1.6} = 0.8 \times 1.43 = 1.14$ times: **increases**.
-
-      **Note:** our copy drops the word "open" after "secondary winding". The answer list in our copy says (A).
-
-      **Answer: (C).**
   - n: "6.16"
     marks: 1
     type: MCQ

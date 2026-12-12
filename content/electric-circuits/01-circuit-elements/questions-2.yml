@@ -250,7 +250,7 @@
 
 - key: apgcl-2023-2
   topic: ec1-capacitor
-  sources: [{code: APGCL-2023, q: "2", marks: 1}]
+  sources: [{code: APGCL-2023, q: "2", marks: 1}, {code: GATE-1997, q: "1.1", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1

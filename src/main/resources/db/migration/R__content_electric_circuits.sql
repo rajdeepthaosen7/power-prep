@@ -4616,7 +4616,7 @@ The same question was asked word for word in **AEGCL 2023 (Q81)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2'), ('AEPHE-2024', '7')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -4642,8 +4642,9 @@ The same question was asked word for word in **AEGCL 2023 (Q81)**.
 **Answer: (D) the 40 W bulb glows brighter.**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'TWO_SOURCES', content_key = 'gate-2001-bulbs', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '7', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '7');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the bulbs together consume 100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the bulbs together consume 50 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4765,52 +4766,6 @@ To check the other two without squaring 2.778: the pair takes 25 W from 9 V, so 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2470 °C', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2667 °C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2693 °C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-resistor';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-15';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2021', '15')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ ×10⁶.
-', '**Idea used:** conductor resistance is along the length (adds in series); insulation resistance is the leakage across the insulation (each length is a parallel path, so they combine in parallel) (see *The resistor → Conductor resistance and insulation resistance of a cable*).
-
-1. Conductor resistance of the joined cable: $0.7 + 0.5 = 1.2$ Ω.
-2. Insulation resistance of the joined cable: $\dfrac{600\times900}{600 + 900} = \dfrac{540\,000}{1500} = 360$ MΩ.
-3. Ratio $= \dfrac{360\times10^6}{1.2} = 300\times10^6$.
-
-**Without a calculator:** For 600 ∥ 900, take out the common factor 300: $300 \times (2 \parallel 3) = 300 \times \frac{6}{5} = 360$ MΩ. Then $360 \div 1.2 = 300$.
-
-**Answer: 300.**
-', 'READY', 'NAT', 300, 300, 2, 'UNVERIFIED', 'gate-2021-15', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...'), stem_md = 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ ×10⁶.
-', solution_md = '**Idea used:** conductor resistance is along the length (adds in series); insulation resistance is the leakage across the insulation (each length is a parallel path, so they combine in parallel) (see *The resistor → Conductor resistance and insulation resistance of a cable*).
-
-1. Conductor resistance of the joined cable: $0.7 + 0.5 = 1.2$ Ω.
-2. Insulation resistance of the joined cable: $\dfrac{600\times900}{600 + 900} = \dfrac{540\,000}{1500} = 360$ MΩ.
-3. Ratio $= \dfrac{360\times10^6}{1.2} = 300\times10^6$.
-
-**Without a calculator:** For 600 ∥ 900, take out the common factor 300: $300 \times (2 \parallel 3) = 300 \times \frac{6}{5} = 360$ MΩ. Then $360 \div 1.2 = 300$.
-
-**Answer: 300.**
-', status = 'READY', answer_type = 'NAT', nat_min = 300, nat_max = 300, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '300', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '360', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1250', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
@@ -5763,7 +5718,7 @@ So $i(t) = q\,\delta(t)$: an impulse. (Option C would be correct only if there w
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '2')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '2'), ('GATE-1997', '1.1')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -5797,8 +5752,9 @@ So the capacitor charges **at once**. Options (A) and (B) need resistance in the
 **Answer: (D) instantaneously.**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '2', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.1', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2', '1.1');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'in infinite time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'exponentially', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -16713,52 +16669,6 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-dependent');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2000-1-2';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.2')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the...', 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-', '**Idea:** For an inductor $i = \dfrac1L\int_0^t v\,dt + i(0)$.
-
-**Steps:** $i = \int_0^t 12t^2\,dt = 4t^3$ A. **$4t^3$**.
-
-**Trap:** $24t$ is the derivative, which is the capacitor relation.
-
-**Also remember:** $v = L\,di/dt$ ⇔ $i = \frac1L\int v\,dt$.
-
-**Asked before (APSC):** UTO 2025 Q21 (same question)
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-2', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the...'), stem_md = 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-', solution_md = '**Idea:** For an inductor $i = \dfrac1L\int_0^t v\,dt + i(0)$.
-
-**Steps:** $i = \int_0^t 12t^2\,dt = 4t^3$ A. **$4t^3$**.
-
-**Trap:** $24t$ is the derivative, which is the capacitor relation.
-
-**Also remember:** $v = L\,di/dt$ ⇔ $i = \frac1L\int v\,dt$.
-
-**Asked before (APSC):** UTO 2025 Q21 (same question)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$12t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$24t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$12t^3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4t^3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -17367,49 +17277,6 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sqrt3V_LI_L\cos\phi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$3V_LI_L\cos\phi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3V_LI_L$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-2';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2'), ('AEPHE-2024', '7')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then', 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
-', '**Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
-
-**Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
-
-**Trap:** In parallel the 60 W bulb would be brighter.
-
-**Also remember:** $R_{40} = 1.5R_{60}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-2', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then'), stem_md = 'Two incandescent light bulbs of 40 W and 60 W rating are connected in series across the mains. Then
-', solution_md = '**Idea:** $R = V^2/P$: the 40 W bulb has the **larger** resistance.
-
-**Steps:** In series the same current flows; power $I^2R$ is larger in the larger $R$ → **40 W bulb is brighter**. Total power $= \dfrac{V^2}{R_1 + R_2} = 24$ W, less than either rating.
-
-**Trap:** In parallel the 60 W bulb would be brighter.
-
-**Also remember:** $R_{40} = 1.5R_{60}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '7', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '7');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the bulbs together consume 100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the bulbs together consume 50 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the 60 W bulb glows brighter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the 40 W bulb glows brighter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
@@ -18408,52 +18275,6 @@ of value $2I_1$ is connected across this last 1 Ω, pushing current from X towar
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-unbalanced');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
-  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-58';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '58')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is', 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is
-', '**Idea:** $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
-
-**Steps:** $\sqrt3\times\dfrac{1}{3} = 0.577$ → $\phi = 30^\circ$ → pf **0.866**.
-
-**Trap:** Ratio 2:1 is not 0.5 pf (that is when one reads zero).
-
-**Also remember:** equal readings → upf; one zero → 0.5 pf; one negative → pf < 0.5.
-
-**Asked before (APSC):** Forest Ranger 2025 Q18 (one wattmeter reads half the other)
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-58', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is'), stem_md = 'In a balanced 3-phase system, power is measured by the two-wattmeter method. The ratio of wattmeter readings is 2 : 1. The power factor of the system is
-', solution_md = '**Idea:** $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
-
-**Steps:** $\sqrt3\times\dfrac{1}{3} = 0.577$ → $\phi = 30^\circ$ → pf **0.866**.
-
-**Trap:** Ratio 2:1 is not 0.5 pf (that is when one reads zero).
-
-**Also remember:** equal readings → upf; one zero → 0.5 pf; one negative → pf < 0.5.
-
-**Asked before (APSC):** Forest Ranger 2025 Q18 (one wattmeter reads half the other)
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.866 lagging', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.707 lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5 lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-balanced');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-38';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -18681,15 +18502,15 @@ $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ i
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-balanced');
 -- mock tests
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 110, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 108, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'PYQ', 'All Chapter 1 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-64'), (2, 'gate-2015-s1-28'), (3, 'ese-2018-126'), (4, 'ese-2017-56'), (5, 'ese-2020-28'), (6, 'gate-2024-13'), (7, 'ese-2021-8'), (8, 'ese-2024-87'), (9, 'gate-2003-inductor-energy'), (10, 'gate-2010-7'), (11, 'gate-1997-nonlinear-battery'), (12, 'gate-2001-bulbs'), (13, 'aegcl-2023-83'), (14, 'gate-1999-r-sources'), (15, 'ese-2025-29'), (16, 'gate-2014-s1-6'), (17, 'ese-2026-101'), (18, 'ese-2019-25'), (19, 'ese-2018-19'), (20, 'gate-1998-impulse'), (21, 'ese-2017-38'), (22, 'apdcl-2023-43'), (23, 'gate-2003-segment'), (24, 'gate-2012-17'), (25, 'gate-2000-inductor-current'), (26, 'ese-2026-105'), (27, 'gate-2009-10'), (28, 'ese-2020-25'), (29, 'gate-2009-22'), (30, 'ese-2018-16'), (31, 'gate-1997-cap-energy-cycle'), (32, 'gate-1999-capacitance-by'), (33, 'gate-2014-s1-29'), (34, 'gate-2014-s1-30'), (35, 'ese-2018-37'), (36, 'gate-2017-s2-22'), (37, 'apdcl-2023-46'), (38, 'ese-2019-149'), (39, 'gate-2017-s1-18'), (40, 'gate-2008-76'), (41, 'ese-2025-36'), (42, 'gate-2026-25'), (43, 'ese-2025-26'), (44, 'aegcl-2023-84'), (45, 'ese-2022-41'), (46, 'ese-2024-60'), (47, 'ese-2020-35'), (48, 'gate-2020-32'), (49, 'ese-2022-44'), (50, 'gate-2013-30'), (51, 'gate-2008-23'), (52, 'gate-2016-s2-23'), (53, 'gate-2021-15'), (54, 'ese-2019-36'), (55, 'apgcl-2023-2'), (56, 'gate-2025-18'), (57, 'ese-2018-24'), (58, 'ese-2025-27'), (59, 'ese-2021-10'), (60, 'gate-2026-23'), (61, 'gate-1999-rc-triangular'), (62, 'gate-2014-s1-8'), (63, 'gate-2025-19'), (64, 'ese-2020-27'), (65, 'ese-2021-65'), (66, 'ese-2021-72')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-64'), (2, 'gate-2015-s1-28'), (3, 'ese-2018-126'), (4, 'ese-2017-56'), (5, 'ese-2020-28'), (6, 'gate-2024-13'), (7, 'ese-2021-8'), (8, 'ese-2024-87'), (9, 'gate-2003-inductor-energy'), (10, 'gate-2010-7'), (11, 'gate-1997-nonlinear-battery'), (12, 'gate-2001-bulbs'), (13, 'aegcl-2023-83'), (14, 'gate-1999-r-sources'), (15, 'ese-2025-29'), (16, 'gate-2014-s1-6'), (17, 'ese-2026-101'), (18, 'ese-2019-25'), (19, 'ese-2018-19'), (20, 'gate-1998-impulse'), (21, 'ese-2017-38'), (22, 'apdcl-2023-43'), (23, 'gate-2003-segment'), (24, 'gate-2012-17'), (25, 'gate-2000-inductor-current'), (26, 'ese-2026-105'), (27, 'gate-2009-10'), (28, 'ese-2020-25'), (29, 'gate-2009-22'), (30, 'ese-2018-16'), (31, 'gate-1997-cap-energy-cycle'), (32, 'gate-1999-capacitance-by'), (33, 'gate-2014-s1-29'), (34, 'gate-2014-s1-30'), (35, 'ese-2018-37'), (36, 'gate-2017-s2-22'), (37, 'apdcl-2023-46'), (38, 'ese-2019-149'), (39, 'gate-2017-s1-18'), (40, 'gate-2008-76'), (41, 'ese-2025-36'), (42, 'gate-2026-25'), (43, 'ese-2025-26'), (44, 'aegcl-2023-84'), (45, 'ese-2022-41'), (46, 'ese-2024-60'), (47, 'ese-2020-35'), (48, 'gate-2020-32'), (49, 'ese-2022-44'), (50, 'gate-2013-30'), (51, 'gate-2008-23'), (52, 'gate-2016-s2-23'), (53, 'ese-2019-36'), (54, 'apgcl-2023-2'), (55, 'gate-2025-18'), (56, 'ese-2018-24'), (57, 'ese-2025-27'), (58, 'ese-2021-10'), (59, 'gate-2026-23'), (60, 'gate-1999-rc-triangular'), (61, 'gate-2014-s1-8'), (62, 'gate-2025-19'), (63, 'ese-2020-27'), (64, 'ese-2021-65'), (65, 'ese-2021-72')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-fresh', 'Chapter 1 mock: fresh questions', 'CHAPTER', 73, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'FRESH', 'New APSC-style questions only, at least one on every Chapter 1 concept. None of them appear in Study.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch1-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'ec1-p-022'), (2, 'ec1-p-032'), (3, 'ec1-p-021'), (4, 'ec1-p-047'), (5, 'ec1-p-009'), (6, 'ec1-p-048'), (7, 'ec1-p-042'), (8, 'ec1-p-053'), (9, 'ec1-p-027'), (10, 'ec1-p-051'), (11, 'ec1-p-014'), (12, 'ec1-p-018'), (13, 'ec1-p-059'), (14, 'ec1-p-023'), (15, 'ec1-p-054'), (16, 'ec1-p-016'), (17, 'ec1-p-043'), (18, 'ec1-p-028'), (19, 'ec1-p-017'), (20, 'ec1-p-058'), (21, 'ec1-p-019'), (22, 'ec1-p-024'), (23, 'ec1-p-061'), (24, 'ec1-p-015'), (25, 'ec1-p-025'), (26, 'ec1-p-049'), (27, 'ec1-p-044'), (28, 'ec1-p-008'), (29, 'ec1-p-037'), (30, 'ec1-p-046'), (31, 'ec1-p-002'), (32, 'ec1-p-004'), (33, 'ec1-p-005'), (34, 'ec1-p-034'), (35, 'ec1-p-001'), (36, 'ec1-p-011'), (37, 'ec1-p-045'), (38, 'ec1-p-026'), (39, 'ec1-p-039'), (40, 'ec1-p-003'), (41, 'ec1-p-035'), (42, 'ec1-p-006'), (43, 'ec1-p-010'), (44, 'ec1-p-020'), (45, 'ec1-p-057'), (46, 'ec1-p-007'), (47, 'ec1-p-052'), (48, 'ec1-p-040'), (49, 'ec1-p-041'), (50, 'ec1-p-031'), (51, 'ec1-p-062'), (52, 'ec1-p-012'), (53, 'ec1-p-013'), (54, 'ec1-p-038'), (55, 'ec1-p-060'), (56, 'ec1-p-033'), (57, 'ec1-p-063'), (58, 'ec1-p-030'), (59, 'ec1-p-050'), (60, 'ec1-p-055'), (61, 'ec1-p-036'), (62, 'ec1-p-056'), (63, 'ec1-p-029')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 58, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'MIX', 'Every Chapter 1 concept once: half exam questions, half new ones, mixed the way APSC sets a paper.', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 57, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'circuit-elements'), 'MIX', 'Every Chapter 1 concept once: half exam questions, half new ones, mixed the way APSC sets a paper.', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch1-mock-mix');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch1-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-64'), (2, 'ec1-q-016'), (3, 'ese-2026-105'), (4, 'ec1-q-011'), (5, 'ec1-q-021'), (6, 'ec1-q-024'), (7, 'ec1-q-001'), (8, 'ese-2025-36'), (9, 'ese-2021-10'), (10, 'aegcl-2023-83'), (11, 'ese-2018-126'), (12, 'gate-2021-15'), (13, 'gate-2009-10'), (14, 'gate-2024-13'), (15, 'ec1-q-030'), (16, 'ec1-q-022'), (17, 'ese-2022-44'), (18, 'ec1-q-010'), (19, 'ese-2017-38'), (20, 'ec1-q-018'), (21, 'apdcl-2023-46'), (22, 'ec1-q-002'), (23, 'gate-2016-s2-23'), (24, 'ec1-q-013'), (25, 'ec1-q-017'), (26, 'ec1-q-029'), (27, 'ec1-q-027'), (28, 'ec1-q-020'), (29, 'gate-2013-30'), (30, 'gate-2014-s1-6'), (31, 'ec1-q-009'), (32, 'ec1-q-004'), (33, 'ec1-q-028'), (34, 'ec1-q-007'), (35, 'ese-2022-41'), (36, 'gate-2014-s1-29'), (37, 'ec1-q-019'), (38, 'ec1-q-014'), (39, 'ec1-q-006'), (40, 'ec1-q-015'), (41, 'gate-2017-s2-22'), (42, 'ec1-q-025'), (43, 'gate-2010-7'), (44, 'gate-2026-25'), (45, 'ese-2025-26'), (46, 'gate-2015-s1-28'), (47, 'ese-2020-35'), (48, 'ec1-q-003'), (49, 'ec1-q-026'), (50, 'ec1-q-008'), (51, 'ese-2025-27'), (52, 'gate-2026-23'), (53, 'ec1-q-005'), (54, 'ec1-q-023'), (55, 'ese-2019-25'), (56, 'ese-2017-56'), (57, 'ec1-q-012'), (58, 'ese-2020-25'), (59, 'gate-2001-bulbs'), (60, 'ese-2018-37')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch1-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-64'), (2, 'ec1-q-016'), (3, 'ese-2026-105'), (4, 'ec1-q-011'), (5, 'ec1-q-021'), (6, 'ec1-q-024'), (7, 'ec1-q-001'), (8, 'ese-2025-36'), (9, 'ese-2021-10'), (10, 'aegcl-2023-83'), (11, 'ese-2018-126'), (12, 'gate-2009-10'), (13, 'gate-2024-13'), (14, 'ec1-q-030'), (15, 'ec1-q-022'), (16, 'ese-2022-44'), (17, 'ec1-q-010'), (18, 'ese-2017-38'), (19, 'ec1-q-018'), (20, 'apdcl-2023-46'), (21, 'ec1-q-002'), (22, 'gate-2016-s2-23'), (23, 'ec1-q-013'), (24, 'ec1-q-017'), (25, 'ec1-q-029'), (26, 'ec1-q-027'), (27, 'ec1-q-020'), (28, 'gate-2013-30'), (29, 'gate-2014-s1-6'), (30, 'ec1-q-009'), (31, 'ec1-q-004'), (32, 'ec1-q-028'), (33, 'ec1-q-007'), (34, 'ese-2022-41'), (35, 'gate-2014-s1-29'), (36, 'ec1-q-019'), (37, 'ec1-q-014'), (38, 'ec1-q-006'), (39, 'ec1-q-015'), (40, 'gate-2017-s2-22'), (41, 'ec1-q-025'), (42, 'gate-2010-7'), (43, 'gate-2026-25'), (44, 'ese-2025-26'), (45, 'gate-2015-s1-28'), (46, 'ese-2020-35'), (47, 'ec1-q-003'), (48, 'ec1-q-026'), (49, 'ec1-q-008'), (50, 'ese-2025-27'), (51, 'gate-2026-23'), (52, 'ec1-q-005'), (53, 'ec1-q-023'), (54, 'ese-2019-25'), (55, 'ese-2017-56'), (56, 'ec1-q-012'), (57, 'ese-2020-25'), (58, 'gate-2001-bulbs'), (59, 'ese-2018-37')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ec-ch2-mock-pyq', 'Chapter 2 mock: PYQs only', 'CHAPTER', 61, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'PYQ', 'All Chapter 2 exam questions (GATE, ESE, APSC 2023), asked the APSC way.', 4) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ec-ch2-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ec-ch2-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2017-s1-19'), (2, 'ese-2024-51'), (3, 'gate-2009-7'), (4, 'ese-2024-52'), (5, 'gate-2014-s3-30'), (6, 'ese-2022-40'), (7, 'gate-2004-35'), (8, 'gate-2016-s1-17'), (9, 'aegcl-2023-78'), (10, 'ese-2017-60'), (11, 'gate-2016-s1-15'), (12, 'apdcl-2023-37'), (13, 'gate-2010-33'), (14, 'apdcl-2023-42'), (15, 'ese-2017-41'), (16, 'ese-2017-50'), (17, 'gate-2013-19'), (18, 'gate-2012-28'), (19, 'gate-2004-32'), (20, 'gate-2015-s2-29'), (21, 'ese-2018-26'), (22, 'gate-2004-33'), (23, 'ese-2018-17'), (24, 'ese-2026-102'), (25, 'ese-2018-30'), (26, 'gate-2019-42'), (27, 'gate-2005-1')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;

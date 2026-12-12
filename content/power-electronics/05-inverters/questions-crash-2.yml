@@ -38,6 +38,9 @@
     q: '91'
     marks: 1.5
     primary: true
+  - code: GATE-2016
+    q: 'S1-Q50'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

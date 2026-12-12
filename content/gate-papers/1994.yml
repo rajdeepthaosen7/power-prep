@@ -9,6 +9,7 @@
 #   Q2 (true/false with a written reason: no single-answer form); 3.3, 3.4, 3.5 (matching with drawings or more
 #   than one fitting item); 4.9, 4.11 (mathematics); 4.15 (where the grounded resistor connects is unclear).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.18, 4.16.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.16.
 paper: {source: GATE-1994, q_prefix: "", key_prefix: gate1994, title: "GATE EE 1994"}
 questions:
   - n: "1.2"
@@ -176,25 +177,6 @@ questions:
       2. So $A = [-1]$ (and $B = [3]$). The system is first order, so A is 1 × 1 (rules out A, B).
 
       **Answer: (C).**
-  - n: "1.16"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ad4-converters
-    status: REVIEWED
-    stem: |
-      The number of comparisons carried out in a 4-bit flash-type A/D converter is
-    options:
-      - {label: A, md: '16'}
-      - {label: B, md: '15', correct: true}
-      - {label: C, md: '4'}
-      - {label: D, md: '3'}
-    solution: |
-      **Idea used:** an n-bit flash ADC compares the input with every threshold at once, using $2^n - 1$ comparators.
-
-      1. $2^4 - 1 = 15$.
-
-      **Answer: (B).**
   - n: "1.17"
     marks: 1
     type: MCQ

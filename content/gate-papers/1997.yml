@@ -8,28 +8,9 @@
 #   those of 1.24); 2.2, 2.4, 2.6, 2.9, 2.10, 2.11, 2.13, 2.14 (the figure cannot be read safely in our scan); 2.18
 #   (whether "conductors" means armature or compensating conductors changes the answer).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.12.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.1, 1.3 (it matches 1.13 in the chapter file; our copy's numbering for these two is unclear).
 paper: {source: GATE-1997, q_prefix: "", key_prefix: gate1997, title: "GATE EE 1997"}
 questions:
-  - n: "1.1"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ec5-initial-final
-    status: REVIEWED
-    stem: |
-      An ideal voltage source will charge an ideal capacitor
-    options:
-      - {label: A, md: 'in infinite time'}
-      - {label: B, md: 'exponentially'}
-      - {label: C, md: 'instantaneously', correct: true}
-      - {label: D, md: 'none of these'}
-    solution: |
-      **Idea used:** charging time constant $\tau = RC$.
-
-      1. Ideal source and ideal capacitor: no resistance anywhere, so $\tau = 0$.
-      2. The capacitor voltage jumps to the source voltage at once (with an infinite current spike).
-
-      **Answer: (C).**
   - n: "1.2"
     marks: 1
     type: MCQ
@@ -50,25 +31,6 @@ questions:
       2. A resistance in series with an ideal current source changes nothing at the terminals (A); a resistance across an ideal voltage source also changes nothing (C).
 
       **Answer: (B).**
-  - n: "1.3"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ef1-potential
-    status: REVIEWED
-    stem: |
-      In a uniform electric field, field lines and equipotentials
-    options:
-      - {label: A, md: 'are parallel to one another'}
-      - {label: B, md: 'intersect at 45°'}
-      - {label: C, md: 'intersect at 30°'}
-      - {label: D, md: 'are orthogonal', correct: true}
-    solution: |
-      **Idea used:** $\vec E = -\nabla V$: the field points along the fastest change of V, so it is at right angles to the surfaces where V is constant.
-
-      1. This holds in any field, uniform or not: field lines cut equipotentials at **90°**.
-
-      **Answer: (D).**
   - n: "1.6"
     marks: 1
     type: MCQ

@@ -135,6 +135,9 @@
     q: '1'
     marks: 1.5
     primary: true
+  - code: GATE-1992
+    q: '1.15'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

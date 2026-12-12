@@ -9,6 +9,7 @@
 # Q9 and Q31 are written in Engineering Maths Ch4 (questions-2.yml), so they are not here.
 # Q6 is written in Engineering Maths Ch5 (questions-1.yml), so it is not here.
 # Q8 and Q30 are written in Engineering Maths Ch6 (questions-2.yml), so they are not here.
+# Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q14.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -200,31 +201,6 @@ questions:
       lines, so they do not see a fault on the lower line.
 
       **Answer: (D).**
-  - n: 14
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: load-flow-newton-raphson-74
-    stem: |
-      A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar
-      coordinates, the size of the Jacobian is
-    options:
-      - {label: A, md: "189 x 189", correct: true}
-      - {label: B, md: "100 x 100"}
-      - {label: C, md: "90 x 90"}
-      - {label: D, md: "180 x 180"}
-    solution: |
-      **Idea used:** the Jacobian has one row and column for each unknown. Unknown angles: every bus except the slack. Unknown
-      magnitudes: every load (PQ) bus.
-
-      1. Of the 10 generator buses, one is the slack and 9 are PV. Load buses: $100 - 10 = 90$.
-      2. Unknown angles $= 100 - 1 = 99$.
-      3. Unknown magnitudes $= 90$.
-      4. Size $= 99 + 90 = 189$, so $189 \times 189$.
-
-      **Without a calculator:** $2N - N_g - 1 = 200 - 10 - 1 = 189$. Option D forgets that the slack is one of the 10 generators.
-
-      **Answer: (A).**
   - n: 15
     marks: 1
     type: MCQ

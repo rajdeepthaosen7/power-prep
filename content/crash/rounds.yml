@@ -239,12 +239,12 @@
     - aegcl-2023-15
     - gate2016-s1-q11
     - apgcl-2023-91
-    - gate-2001-1-9
+    - gate-2001-core-flux-load
     - gate2016-s2-q17
     - gate-2019-6
     - gate-1997-1-20
     - jmaegcl-2023-29
-    - gate-1998-1-5
+    - gate-1998-faraday-lenz
     - aegcl-2023-14
     - gate-2014-s1-10
     - gate-2012-13
@@ -276,7 +276,7 @@
     - gate-2015-s1-32
     - gate-2015-s1-21
     - gate2016-s1-q20
-    - gate-2000-1-2
+    - gate-2000-inductor-current
     - gate-2019-8
     - apdcl-2023-1
     - apgcl-2023-53
@@ -317,9 +317,9 @@
     - gate-2015-s2-28
     - aegcl-2023-3
     - aephe-2024-23
-    - gate-1998-1-9
+    - gate-1998-magnetising-harmonic
     - gate-2004-20
-    - gate-1997-1-19
+    - gate-1997-half-frequency
     - apgcl-2023-90
     - gate2016-s1-q22
     - gate-2001-1-3
@@ -464,7 +464,7 @@
     - jmaegcl-2023-22
     - gate-2019-20
     - gate-2003-15
-    - gate-2001-1-2
+    - gate-2001-bulbs
     - gate-2020-8
     - gate-2021-20
     - forest-2025-20
@@ -575,7 +575,6 @@
     - gate-2011-20
     - apdcl-2023-64
     - gate-2019-16
-    - aegcl-2023-58
     - jmapgcl-2023-76
     - aegcl-2023-38
     - gate-2020-14
@@ -602,12 +601,10 @@
     - aegcl-2023-86
     - apgcl-2023-30
     - gate-2024-28
-    - apgcl-2023-42
     - gate-2014-s3-10
     - gate-2022-30
     - gate-2017-1-9
     - gate-2017-2-5
-    - apdcl-2023-75
     - aephe-2024-81
     - apgcl-2023-17
     - gate-1998-1-14
@@ -641,7 +638,7 @@
     - apdcl-2023-62
     - gate-2003-22
     - gate-2026-20
-    - apdcl-2023-99-thermocouple
+    - apdcl-2023-99
     - aephe-2024-97
     - gate-2013-20
     - gate-2021-25
@@ -826,13 +823,11 @@
     - gate2000-q1.20
     - gate2004-q21
     - gate1996-q1.28
-    - gate2002-q1.23
     - gate1995-q1.9
     - gate1994-q1.5
     - gate1993-q6.13
     - gate1992-q1.8
     - gate2006-q7
-    - gate1996-q1.4
     - gate2006-q6
     - gate2004-q27
     - gate2004-q17
@@ -919,13 +914,11 @@
     - gate1992-q1.23
     - gate-1992-1-11
     - gate1996-q1.1
-    - gate1993-q6.14
+    - ese-2024-88
     - gate1995-q1.23
     - gate1996-q1.24
     - gate2002-q1.22
-    - gate1994-q1.16
     - gate2001-q1.24
-    - gate1992-q1.22
     - gate1995-q2.23
     - gate1996-q1.22
     - gate1996-q1.44
@@ -939,14 +932,13 @@
     - gate2003-q7
     - gate1995-q2.11
     - gate2002-q1.17
-    - gate2005-q14
     - gate1997-q1.24
     - gate2005-q19
     - gate1994-q4.3
     - gate1995-q1.21
     - gate2003-q17
     - gate2006-q9
-    - gate1997-q1.1
+    - apgcl-2023-2
     - gate1993-q6.18
     - gate1994-q4.6
   - code: crash-r6-m5
@@ -956,7 +948,6 @@
     - gate1992-q1.17
     - gate1994-q4.13
     - gate1993-q6.16
-    - gate1996-q1.17
     - gate2001-q1.14
     - gate2005-q28
     - gate1993-q6.23
@@ -966,7 +957,6 @@
     - gate2003-q26
     - gate2001-q1.10
     - gate1996-q1.46
-    - gate2002-q1.25
     - gate1996-q1.11
     - gate2001-q1.12
     - gate-1993-6-9
@@ -1004,7 +994,7 @@
     - gate2005-q21
     - gate2003-q14
     - gate1995-q1.19
-    - gate1997-q1.3
+    - gate-1997-1-13
     - gate2004-q10
     - gate1994-q1.10
     - gate1995-q2.4
@@ -1033,7 +1023,6 @@
     - gate1993-q6.1
     - gate-1994-4-16
     - gate1995-q1.4
-    - gate1992-q1.15
     - gate1999-q1.3
     - gate1992-q1.10
     - gate1994-q4.7
