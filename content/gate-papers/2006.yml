@@ -2,7 +2,9 @@
 # IIT did not publish an answer key for GATE 2006. The scan carries a publisher's answer list, but it has clear mistakes
 # (for example Q12, Q18, Q39, Q75), so every answer here was solved by us (status REVIEWED). Where our answer differs
 # from that list, the solution says so.
-# Figures are described in words in the stem.
+# Figures are drawn from the original paper (gatehelp copy; figures/build_2006.py); each keeps its old word description as
+#   alt text. Q18's drawn options are shown in one figure and also kept in words. The gatehelp copy prints Q70's latching
+#   current as 50 A; 50 mA (this copy's value) is the one that gives the options.
 # Already in chapter files, so not here: Q5, Q10, Q14, Q25.
 # Left out:
 #   engineering mathematics Q22, Q24, Q27, Q76, Q77 (not in the APSC Paper I syllabus; also, in this copy Q22 and Q76
@@ -73,9 +75,10 @@ questions:
     topic: ec4-thevenin-norton
     status: REVIEWED
     stem: |
-      A current source $1\angle0°$ A is connected across terminals X-Y. Across the same terminals is one branch made of
-      $R = 1$ Ω, an inductor $Z_L = 2j$ Ω and a capacitor $Z_C = -j$ Ω, all in series. The Thevenin equivalent looking
-      into the circuit across X-Y is
+      In the figure the current source is $1\angle0$ A, $R = 1$ Ω, the impedances are $Z_C = -j$ Ω and $Z_L = 2j$ Ω. The
+      Thevenin equivalent looking into the circuit across X-Y is
+
+      ![A current source 1 at 0 degrees A across terminals X-Y; across the same terminals one branch of R = 1 ohm, ZL = 2j ohm and ZC = -j ohm in series](fig:q-gate2006-3)
     options:
       - {label: A, md: '$\sqrt2\angle0$ V, $(1 + 2j)$ Ω'}
       - {label: B, md: '$2\angle45°$ V, $(1 - 2j)$ Ω'}
@@ -222,11 +225,11 @@ questions:
     status: REVIEWED
     stem: |
       The time/div and voltage/div axes of an oscilloscope have been erased. A student connects a 1 kHz, 5 V p-p square
-      wave calibration pulse to channel 1 and sees it on the upper trace: the square wave changes level every 2 horizontal
-      divisions (so one period is 4 divisions) and its height is 2 vertical divisions. An unknown signal on channel 2 shows
-      on the lower trace as a triangular wave whose period is 8 divisions and whose height is 3 vertical divisions. If the
-      time/div and V/div on both channels are the same, the amplitude (p-p) and period of the unknown signal are
-      respectively
+      wave calibration pulse to channel-1 of the scope and observes the screen to be as shown in the upper trace of the
+      figure. An unknown signal is connected to channel-2 (lower trace) of the scope. If the time/div and V/div on both
+      channels are the same, the amplitude (p-p) and period of the unknown signal are respectively
+
+      ![Oscilloscope screen of 10 by 8 divisions. Upper trace: a square wave 2 divisions high that changes level every 2 divisions (period 4 divisions). Lower trace: a triangular wave 3 divisions high with a period of 8 divisions](fig:q-gate2006-15)
     options:
       - {label: A, md: '5 V, 1 ms'}
       - {label: B, md: '5 V, 2 ms'}
@@ -247,9 +250,10 @@ questions:
     status: REVIEWED
     stem: |
       A sampling wattmeter (that computes power from simultaneously sampled values of voltage and current) is used to
-      measure the average power of a load. The voltage is a square wave of 10 V p-p (positive for the first half period,
-      negative for the second). The current is a triangular wave of 5 A p-p that rises during the first half period and
-      falls by the same shape during the second. The period is 20 ms. The reading in W will be
+      measure the average power of a load. The peak to peak voltage of the square wave is 10 V and the current is a
+      triangular wave of 5 A p-p as shown in the figure. The period is 20 ms. The reading in W will be
+
+      ![Voltage: a square wave, low for the first half period and high for the second. Current: a triangular wave that rises while the voltage is low and falls by the same shape while it is high](fig:q-gate2006-16)
     options:
       - {label: A, md: '0 W', correct: true}
       - {label: B, md: '25 W'}
@@ -271,9 +275,11 @@ questions:
     status: REVIEWED
     stem: |
       The speed of a 3-phase, 440 V, 50 Hz induction motor is to be controlled over a wide range from zero speed to 1.5
-      times the rated speed using a 3-phase voltage source inverter. It is desired to keep the flux in the machine constant
-      in the constant torque region by controlling the terminal voltage as the frequency changes. The inverter output
-      voltage vs frequency characteristic should be
+      times the rated speed using a 3-phase voltage source inverter. It is desired to keep the flux in the machine
+      constant in the constant torque region by controlling the terminal voltage as the frequency changes. The inverter
+      output voltage vs frequency characteristic should be (the options are drawn in the figure)
+
+      ![Four graphs of inverter output voltage V against frequency f, with 50 Hz marked. (A) a straight line from the origin, rising for all frequencies. (B) a constant voltage. (C) starting at a non-zero voltage, rising along a curve to 50 Hz, then flat. (D) a straight line from the origin up to 50 Hz, then flat](fig:q-gate2006-18)
     options:
       - {label: A, md: 'a straight line from the origin, rising for all frequencies including above 50 Hz'}
       - {label: B, md: 'constant voltage at all frequencies'}
@@ -295,10 +301,11 @@ questions:
     topic: pe3-half-wave
     status: REVIEWED
     stem: |
-      A single-phase half wave uncontrolled converter is fed through an isolating transformer ($v = V_m\sin\omega t$).
-      Diode $D_1$ is in series with the load (an inductor L in series with a resistor), and diode $D_2$ is connected
-      across the load as a freewheeling diode. Assuming the load current to be constant, the current through diode
-      $D_2$ is
+      A single-phase half wave uncontrolled converter circuit is shown in figure. A 2-winding transformer is used at the
+      input for isolation. Assuming the load current to be constant and $V = V_m\sin\omega t$, the current waveform
+      through diode $D_2$ will be
+
+      ![Isolating transformer from Vin to V; diode D1 in series with the load (an inductor L in series with a resistor); diode D2 across the load as a freewheeling diode; load current iL](fig:q-gate2006-20)
     options:
       - {label: A, md: 'a constant current from 0 to π (with rounded ends), zero from π to 2π'}
       - {label: B, md: 'a constant current from 0 to π, zero from π to 2π'}
@@ -823,10 +830,10 @@ questions:
     topic: ad4-logic-families
     status: REVIEWED
     stem: |
-      A TTL NOT gate circuit has transistor $Q_1$ with its emitter as the input $V_i$, its base taken to +5 V through 4 kΩ,
-      and its collector driving the base of $Q_2$. $Q_2$ has its emitter grounded and its collector taken to +5 V through
-      1.6 kΩ (the output). Assuming $V_{BE} = 0.7$ V for both transistors, if $V_i = 3.0$ V, then the states of the two
-      transistors will be
+      A TTL NOT gate circuit is shown in figure. Assuming $V_{BE} = 0.7$ V of both the transistors, if $V_i = 3.0$ V,
+      then the states of the two transistors will be
+
+      ![Transistor Q1 has its emitter at the input Vi, its base taken to +5 V through 4 kilo-ohm, and its collector driving the base of Q2. Q2 has its emitter grounded and its collector taken to +5 V through 1.6 kilo-ohm](fig:q-gate2006-60)
     options:
       - {label: A, md: '$Q_1$ ON and $Q_2$ OFF'}
       - {label: B, md: '$Q_1$ reverse ON and $Q_2$ OFF'}
@@ -869,10 +876,11 @@ questions:
     topic: pe5-single-phase
     status: REVIEWED
     stem: |
-      A single-phase inverter is operated in PWM mode generating a single pulse of width 2d in the centre of each half
-      cycle (the positive pulse centred at π/2, the negative at 3π/2). It is found that the output voltage is free from 5th
-      harmonic for pulse width 144°. What will be percentage of 3rd harmonic present in the output voltage
-      $(V_{o3}/V_{o1\,max})$?
+      A single-phase inverter is operated in PWM mode generating a single-pulse of width $2d$ in the centre of each half
+      cycle as shown in figure. It is found that the output voltage is free from 5th harmonic for pulse width 144°. What
+      will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\,max})$?
+
+      ![Output +V for a pulse of width 2d centred at pi/2, and -V for a pulse of width 2d centred at 3 pi/2; zero elsewhere](fig:q-gate2006-65)
     options:
       - {label: A, md: '0.0%'}
       - {label: B, md: '19.6%', correct: true}
@@ -917,10 +925,10 @@ questions:
     topic: pe1-commutation
     status: REVIEWED
     stem: |
-      In a voltage (complementary) commutation circuit, a 100 V dc source feeds two thyristors $Th_1$ and $Th_2$, each
-      through its own 50 Ω load resistor; a capacitor C is connected between the anodes of the two thyristors. If the turn
-      off time of the SCRs is 50 μs and a safety margin of 2 is considered, then what will be the approximate minimum value
-      of capacitor required for proper commutation?
+      A voltage commutation circuit is shown in figure. If the turn-off time of the SCR is 50 μs and a safety margin of 2
+      is considered, then what will be the approximate minimum value of capacitor required for proper commutation?
+
+      ![A 100 V dc source feeds two thyristors Th1 and Th2, each through its own 50 ohm load resistor; a capacitor C is connected between the anodes of the two thyristors](fig:q-gate2006-67)
     options:
       - {label: A, md: '2.88 μF', correct: true}
       - {label: B, md: '1.44 μF'}
@@ -940,10 +948,11 @@ questions:
     topic: pe1-scr
     status: REVIEWED
     stem: |
-      An SCR having a turn ON time of 5 μs, latching current of 50 mA and holding current of 40 mA is triggered by a short
-      duration pulse. It is connected in series with a 100 V dc source and a load made of two parallel branches: a 20 Ω
-      resistor in series with a 0.5 H inductor, and a 5 kΩ resistor. The minimum pulse width required to turn the SCR ON
+      An SCR having a turn ON time of 5 μs, latching current of 50 mA and holding current of 40 mA is triggered by a
+      short duration pulse and is used in the circuit shown in figure. The minimum pulse width required to turn the SCR ON
       will be
+
+      ![A 100 V dc source in series with the SCR and a load of two parallel branches: 20 ohm in series with 0.5 H, and 5 kilo-ohm](fig:q-gate2006-70)
     options:
       - {label: A, md: '251 μs'}
       - {label: B, md: '150 μs', correct: true}

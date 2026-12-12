@@ -199,3 +199,36 @@ def switch(x1, y1, x2, y2):
     nx, ny = -uy, ux
     bx, by = x2 - ux * 4 + nx * 12, y2 - uy * 4 + ny * 12
     return "\n".join([odot(x1, y1, 3), odot(x2, y2, 3), ln(x1 + ux * 3, y1 + uy * 3, bx, by)])
+
+
+def scr(x1, y1, x2, y2, size=10, gate_side=1):
+    """Thyristor: a diode from (x1, y1) to (x2, y2) with a gate lead from the cathode bar."""
+    import math
+    L = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    nx, ny = -uy * gate_side, ux * gate_side
+    kx, ky = (x1 + x2) / 2 + ux * size * 0.6, (y1 + y2) / 2 + uy * size * 0.6
+    ex, ey = kx + nx * size * 0.7, ky + ny * size * 0.7
+    return diode(x1, y1, x2, y2, size) + ln(ex, ey, ex + nx * 6 + ux * 6, ey + ny * 6 + uy * 6)
+
+
+def cap_h(x1, x2, y):
+    """Horizontal capacitor between x1 and x2."""
+    m = (x1 + x2) / 2
+    return "\n".join([ln(x1, y, m - 4, y), ln(m - 4, y - 11, m - 4, y + 11, w=1.8), ln(m + 4, y - 11, m + 4, y + 11, w=1.8),
+                      ln(m + 4, y, x2, y)])
+
+
+def cap_v(x, y1, y2):
+    """Vertical capacitor between y1 and y2."""
+    m = (y1 + y2) / 2
+    return "\n".join([ln(x, y1, x, m - 4), ln(x - 11, m - 4, x + 11, m - 4, w=1.8), ln(x - 11, m + 4, x + 11, m + 4, w=1.8),
+                      ln(x, m + 4, x, y2)])
+
+
+def npn(x, y):
+    """npn transistor with a vertical base bar at x, centre y, base lead to the left.
+    Returns (svg, pins): b, c (top), e (bottom)."""
+    g = [ln(x, y - 13, x, y + 13, w=2.2), ln(x, y, x - 20, y), ln(x, y - 6, x + 16, y - 16), ln(x + 16, y - 16, x + 16, y - 28),
+         arrowto(x, y + 6, x + 16, y + 16, size=6), ln(x + 16, y + 16, x + 16, y + 28)]
+    return "\n".join(g), {"b": (x - 20, y), "c": (x + 16, y - 28), "e": (x + 16, y + 28)}
