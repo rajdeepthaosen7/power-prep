@@ -14,6 +14,8 @@ $$v_C(t) = V\left(1 - e^{-t/RC}\right), \qquad i(t) = \frac VR e^{-t/RC}, \qquad
 
 At $t = \tau$ the capacitor is at 63.2 % of $V$; after $5\tau$ it is practically full (99.3 %).
 
+![Charging a capacitor: voltage rises and current falls with the same time constant](fig:ec5-rc)
+
 ## Current in an RL circuit
 
 $V$ switched onto series $R$–$L$:
@@ -80,7 +82,7 @@ $\tau = 2/3$ s.
 When a capacitor is charged from a DC source through any resistance, the energy lost in the resistance equals the energy finally stored in the capacitor, $\tfrac12CV^2$: the charging efficiency is always **50 %**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$.
@@ -93,3 +95,5 @@ When a capacitor is charged from a DC source through any resistance, the energy 
 - $\tau$ uses the Thevenin resistance **seen by the element**, not the source's series resistance alone.
 - $L/R$, not $R/L$.
 ```
+
+**Typical GATE-style question:** For R = 2 kΩ and C = 5 µF, the time constant is (A) 10 ms (B) 2.5 ms (C) 0.4 ms (D) 10 s. Answer: (A).

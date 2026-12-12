@@ -43,6 +43,8 @@ $V_o = DV_s$: the output is always **less than** the input. Average output = the
 - In a **regulated power supply**, the input may fluctuate; a controller changes $D = V_o/V_s$ to hold $V_o$ constant.
 ```
 
+![Buck chopper waveforms: output pulses and inductor current](fig:pe4-buck)
+
 ## Step-up (boost) chopper
 
 Inductor in series with the source; switch across the output side (to ground); diode to the output capacitor.
@@ -98,6 +100,8 @@ $D < 0.5$ → bucks; $D > 0.5$ → boosts. The Ćuk converter has the same ratio
 - **Boost** output rises very steeply as $D \to 1$; in practice $D$ is kept below about 0.9.
 ```
 
+![Output-to-input ratio against duty ratio for the three basic choppers](fig:pe4-gain)
+
 ## Chopper classes (quadrants)
 
 ```formula
@@ -110,7 +114,7 @@ $D < 0.5$ → bucks; $D > 0.5$ → boosts. The Ćuk converter has the same ratio
 | E | ± | ± | four-quadrant (full bridge) |
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Volt-second balance on L.
@@ -121,3 +125,5 @@ $D < 0.5$ → bucks; $D > 0.5$ → boosts. The Ćuk converter has the same ratio
 ```watchout
 - Boost uses $1 - D$ in the denominator, not $D$.
 ```
+
+**Typical GATE-style question:** An ideal boost converter has an input of 12 V and duty ratio 0.75. The output is (A) 9 V (B) 16 V (C) 36 V (D) 48 V. Answer: (D), because 12 / (1 − 0.75) = 48 V.

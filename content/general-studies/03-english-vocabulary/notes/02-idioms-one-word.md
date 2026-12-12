@@ -77,3 +77,12 @@ Danseuse, rehearsal, massacre, sanctimonious, accommodate, embarrass, occurrence
 ```remember
 Spelling trick: say the word slowly in parts — *re-hear-sal*, *mas-sa-cre*, *sanc-ti-mo-ni-ous*.
 ```
+
+## How the exam asks it
+
+```remember
+- Idioms mean something different from their words: read the whole phrase.
+- One-word substitutions and spellings are pure memory: revise them in short bursts.
+```
+
+**Typical APSC question:** "To beat about the bush" means (A) to work hard (B) to avoid the main point (C) to search a forest (D) to be cruel. Answer: (B)

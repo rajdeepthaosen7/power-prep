@@ -78,7 +78,7 @@ $50\ \mu$s
 Satisfactory turn-off needs **circuit turn-off time > device turn-off time**. Today MOSFETs and IGBTs (self-commutated) have replaced thyristors in choppers.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Constant-current load: $P = V_{avg}I$.
@@ -89,3 +89,5 @@ Satisfactory turn-off needs **circuit turn-off time > device turn-off time**. To
 ```watchout
 - Use the **average** voltage, not the peak, for power with a constant current.
 ```
+
+**Typical GATE-style question:** A step-down chopper feeds a constant current of 10 A from 200 V at duty ratio 0.4. The average source current is (A) 10 A (B) 4 A (C) 25 A (D) 6 A. Answer: (B)

@@ -80,6 +80,8 @@ $6000 + 480 = 6480$ V
 $V_S \approx 6480$ V. The exact phasor sum is $6480 + j140$, magnitude 6481.5 V, so the shortcut is very good.
 ```
 
+![Phasor diagram of a short line at lagging power factor](fig:c-ps6-short-phasor)
+
 ## Voltage regulation
 
 ```definition
@@ -185,7 +187,7 @@ $30/31.2 = 0.9615$
 96.2 %.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Short line: only series $R + jX$; $I_S = I_R$; regulation $= (V_S - V_R)/V_R$.
@@ -200,3 +202,5 @@ $30/31.2 = 0.9615$
 - Zero regulation needs **leading** pf; maximum regulation needs **lagging** pf. Do not swap $R/X$ and $X/R$.
 - Regulation is divided by the **full-load** receiving voltage, not by $V_S$.
 ```
+
+**Typical GATE-style question:** *"A short line has $R = X$. The load power factor for zero voltage regulation is…"* $\tan\phi = R/X = 1$, so **0.707 leading**.

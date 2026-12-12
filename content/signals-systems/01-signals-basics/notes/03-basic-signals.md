@@ -178,9 +178,11 @@ This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$
 
 ![A trapezoid built from four shifted ramps: +r(t−1), −r(t−2), −r(t−3), +r(t−4)](fig:sg1-trapezoid)
 
-## Summary of this topic
+## How the exam asks it
 
 - $u(t)$: 0 then 1; $r(t) = t\,u(t)$; $\text{sgn}(t) = 2u(t) - 1$; pulse $= u(t) - u(t - T)$.
 - $\delta(t)$: area 1 at $t = 0$; $\int\delta = u$, $u' = \delta$; sifting $\int x(t)\delta(t - t_0)dt = x(t_0)$; $\delta(at) = \delta(t)/|a|$.
 - $\delta[n] = 1$ only at $n = 0$; $\delta[n] = u[n] - u[n - 1]$.
 - Piecewise-straight waveforms = sum of steps (for jumps) and ramps (for changes of slope).
+
+**Typical GATE-style question:** The value of ∫ from −∞ to ∞ of δ(t − 2)·(t² + 1) dt is (A) 1 (B) 2 (C) 5 (D) 0. Answer: (C)

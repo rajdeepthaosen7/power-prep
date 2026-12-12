@@ -89,7 +89,7 @@ $e^{-(t-2)}u(t-2)$
 $f(t) = e^{-(t-2)}u(t-2)$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Partial fractions, then the table.
@@ -104,3 +104,5 @@ $f(t) = e^{-(t-2)}u(t-2)$.
 - $\dfrac{1}{(s+a)^2}$ is $te^{-at}$, not $e^{-2at}$.
 - Do the cover-up only for **simple** poles.
 ```
+
+**Typical GATE-style question:** The inverse Laplace transform of 1/(s(s + 1)) is (A) e^{−t} (B) 1 − e^{−t} (C) 1 + e^{−t} (D) te^{−t}. Answer: (B)

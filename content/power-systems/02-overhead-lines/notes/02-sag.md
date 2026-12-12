@@ -77,3 +77,13 @@ $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \te
 - Maximum sag decides ground clearance and tower height.
 - Sag rises with temperature, ice and span (as $l^2$).
 - Unequal supports: $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, $S = \dfrac{wx^2}{2T}$.
+
+## How the exam asks it
+
+```remember
+- Equal levels: $S = \dfrac{wl^2}{8T}$ ($l$ = span).
+- Sag ∝ span²: double the span, four times the sag.
+- With wind and ice the effective weight is $\sqrt{(w + w_i)^2 + w_w^2}$; the sag is then slanted.
+```
+
+**Typical GATE-style question:** *"If the span of a line is doubled (same tension), the sag becomes…"* **Four times.**

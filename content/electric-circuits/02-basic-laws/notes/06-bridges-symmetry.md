@@ -60,3 +60,7 @@ How to spot equal potentials: look for a **mirror line** in the network. If the 
 - Always test $PS = QR$ first. If it holds, the middle branch disappears.
 - Look for mirror symmetry before writing any equation.
 - In a balanced bridge the middle element's value is a **distractor**.
+
+## How the exam asks it
+
+**Typical GATE-style question:** A Wheatstone bridge has arms 2 Ω, 4 Ω, 3 Ω and 6 Ω in order around the loop, with 10 Ω in the middle branch. The current in the 10 Ω branch is (A) 0 (B) 0.1 A (C) 1 A (D) cannot say. Answer: (A), $2 \times 6 = 4 \times 3$, so the bridge is balanced.

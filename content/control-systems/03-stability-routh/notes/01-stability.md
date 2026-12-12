@@ -21,6 +21,8 @@ Why: each pole $p$ adds a term $e^{pt}$ to the response (Time response, topic 1)
 - A marginally stable system oscillates for ever at the frequency of its $j\omega$-axis poles.
 ```
 
+![Stability is decided by which side of the jω axis the closed-loop poles sit](fig:ct3-regions)
+
 ## Hidden instability: pole–zero cancellation
 
 If an unstable pole is "cancelled" by a zero in a cascade (say $\dfrac{1}{s - 1}$ followed by $(s - 1)$), the overall transfer function looks stable, but the internal signal still grows. Any small mismatch, noise or second input entering between the blocks shows the instability. **Never cancel a right-half-plane pole with a zero.**
@@ -56,7 +58,7 @@ $K > 0$
 $K > 0$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Stable ⇔ all closed-loop poles in the left half plane.
@@ -68,3 +70,5 @@ $K > 0$.
 ```watchout
 - Positive coefficients guarantee stability only for first- and second-order polynomials.
 ```
+
+**Typical GATE-style question:** The system with characteristic equation $s^3 + 2s^2 - s + 5 = 0$ is (A) stable (B) marginally stable (C) unstable (D) cannot say without Routh. Answer: (C), a coefficient is negative.

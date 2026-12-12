@@ -97,7 +97,7 @@ $y = e^t - 1$
 Unbounded. (The formula would wrongly give −1.)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $f(0^+) = \lim_{s\to\infty}sF(s)$: always valid; degree gap ≥ 2 → 0; gap 1 → ratio of leading coefficients.
@@ -109,3 +109,5 @@ Unbounded. (The formula would wrongly give −1.)
 - Check stability before the final value theorem, never after.
 - The initial value is a limit at $s \to \infty$, not the value at $s = 0$.
 ```
+
+**Typical GATE-style question:** The final value of f(t) whose transform is F(s) = 10/(s(s + 5)) is (A) 10 (B) 0 (C) 2 (D) 5. Answer: (C)

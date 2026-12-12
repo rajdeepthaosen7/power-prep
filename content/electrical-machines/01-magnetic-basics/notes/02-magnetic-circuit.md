@@ -15,6 +15,8 @@ It behaves so much like an electric circuit that we can solve it with the same s
 
 If you know DC circuits from Electric Circuits Chapters 1 and 2, you already know how to solve magnetic circuits.
 
+![A magnetic circuit and its electric-circuit twin](fig:em1-circuit)
+
 ## Magnetomotive force (MMF)
 
 ```definition
@@ -222,3 +224,11 @@ The analogy is very useful, but it is not perfect. These differences are often a
 - Series parts: reluctances add; the same flux passes through each. Parallel limbs: fluxes add at a junction.
 - A short air gap can need more MMF than a long iron path. With ideal iron, only the gap counts.
 - Leakage flux is unavoidable (no magnetic insulator); fringing widens the gap area.
+
+## How the exam asks it
+
+```remember
+With ideal iron, the air gap decides everything: double the gap and you need double the MMF for the same flux. Reluctances in series add like resistors.
+```
+
+**Typical GATE-style question:** *"In a magnetic circuit with ideal iron and an air gap, if the gap length is doubled, the MMF needed for the same flux…"* **Doubles**.

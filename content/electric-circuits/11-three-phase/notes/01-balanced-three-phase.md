@@ -1,3 +1,5 @@
+Three-phase supply is three single-phase supplies, each 120° apart, like three people pedalling a bicycle in turn. The power stays smooth instead of pulsing, and fewer wires carry more power. Almost all generation and transmission uses it.
+
 ## Balanced three-phase supply
 
 Three voltages of equal magnitude, 120° apart. Sequence **ABC (positive)**: B lags A by 120°, C lags B by 120°.
@@ -42,6 +44,8 @@ $12.8$ kW
 - Total instantaneous power of a balanced polyphase system is **constant** ($p = 3V_{ph}I_{ph}\cos\phi$), unlike single-phase power, which pulses at $2f$.
 ```
 
+![Star connection: the line voltage is √3 times the phase voltage and leads it by 30°](fig:ec11-star)
+
 ## Two-wattmeter method
 
 ```formula
@@ -72,3 +76,13 @@ $30^\circ$
 :::answer
 **pf = 0.866.**
 ```
+
+## How the exam asks it
+
+```remember
+- Star: $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$. Delta: $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$.
+- $P = \sqrt3V_LI_L\cos\phi$.
+- Two wattmeters: $P = W_1 + W_2$; $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$; at pf 0.5 one reads zero.
+```
+
+**Typical GATE-style question:** In the two-wattmeter method one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C).

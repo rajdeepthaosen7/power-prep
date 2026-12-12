@@ -108,3 +108,14 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 - $V_d = m_0g_0\delta r\ln(d/r)$; max at $r = d/e$; loss $\propto (f + 25)(V - V_d)^2$.
 - More corona: higher voltage, thinner conductor, rough surface, thin or wet air, middle conductor.
 - Remedies: bigger diameter, hollow, bundled conductors, more spacing, smooth hardware.
+
+## How the exam asks it
+
+```remember
+- Corona: air around the conductor ionises, giving a violet glow, hissing, ozone and loss.
+- Disruptive critical voltage $V_c = m_0 g_0 \delta r \ln(d/r)$; visual critical voltage is higher.
+- Peek's loss $\propto (f + 25)\sqrt{r/d}\,(V - V_c)^2$.
+- Reduce corona with a **larger diameter** or **bundled conductors**; more in bad weather and at high altitude (low air density).
+```
+
+**Typical GATE-style question:** *"Bundled conductors are used in EHV lines mainly to…"* **Reduce corona** (and line reactance).

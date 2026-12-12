@@ -264,3 +264,7 @@ $24 = I(10 + I)$ ⇒ $I^2 + 10I - 24 = 0$ ⇒ $(I + 12)(I - 2) = 0$ ⇒ $I = 2$ 
 | Series lamps | lower-watt lamp glows brighter; total power < each rating |
 | Cable | conductor R adds in series; insulation R combines in parallel |
 | Non-linear | load line + element rule ⇒ solve; reject the impossible root |
+
+## How the exam asks it
+
+**Typical GATE-style question:** Two bulbs, 100 W and 60 W, both rated 230 V, are connected in series across 230 V. The brighter one is (A) 100 W (B) 60 W (C) both equal (D) neither glows. Answer: (B), it has the larger resistance and the same current.

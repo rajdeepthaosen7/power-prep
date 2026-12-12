@@ -1,3 +1,7 @@
+## The shopkeeper's question
+
+Suppose two plants together must supply 200 MW. One burns cheap coal but gets expensive quickly as it is pushed harder; the other starts dearer but rises slowly. How should the 200 MW be split so that the total fuel bill is as small as possible? The answer is a beautifully simple rule: keep pushing load to whichever unit can make the **next** megawatt more cheaply, until both make it at the same price.
+
 ## The problem
 
 Several generators supply a total load $P_D$. Each has a fuel cost curve $C_i(P_i)$ (Rs/h), usually quadratic: $C_i = a_iP_i^2 + b_iP_i + c_i$. **Economic load dispatch (ELD)** finds the outputs that meet the load at **minimum total cost**.
@@ -5,6 +9,8 @@ Several generators supply a total load $P_D$. Each has a fuel cost curve $C_i(P_
 ```definition
 **Incremental cost (IC):** the extra cost per hour of producing one more MW: $\lambda_i = \dfrac{dC_i}{dP_i}$ (Rs/MWh). For a quadratic cost: $\lambda_i = 2a_iP_i + b_i$.
 ```
+
+![Equal incremental cost: one λ line sets both outputs](fig:c-ps10-ic)
 
 ## Equal incremental cost rule (losses neglected)
 
@@ -66,3 +72,14 @@ $L_i$ = **penalty factor**: a unit whose output causes more loss is "penalised" 
 ## Unit commitment (brief)
 
 Deciding **which** units to switch on for each hour (start-up costs, minimum up/down times, spinning reserve) comes before ELD, which shares the load among the committed units.
+
+## How the exam asks it
+
+```remember
+- Optimum (no losses): all units at **equal incremental cost** λ, within their limits.
+- IC $= dC/dP = 2aP + b$ for $C = aP^2 + bP + c$; the constant $c$ does not affect dispatch.
+- With losses: $\lambda = IC_i \times L_i$, penalty factor $L_i = 1/(1 - \partial P_L/\partial P_i)$.
+- Unit commitment decides **which** units run; ELD shares the load among them.
+```
+
+**Typical GATE-style question:** *"For economic dispatch neglecting losses, the generators must operate at…"* **Equal incremental fuel costs.**

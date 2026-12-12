@@ -68,8 +68,10 @@ $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - AND: all 1; OR: any 1; NAND: any 0; NOR: all 0; XOR: different; XNOR: equal.
 - NAND and NOR are universal; NAND–NAND = AND–OR.
 - XOR of many inputs = odd parity; $X \oplus \bar X = 1$.
+
+**Typical GATE-style question:** Which gate gives output 1 only when its two inputs are different? (A) NAND (B) XNOR (C) XOR (D) NOR. Answer: (C)

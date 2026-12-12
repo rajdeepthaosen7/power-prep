@@ -160,7 +160,7 @@
 
 - key: gate-2007-22
   topic: ad1-logic-gates
-  sources: [{code: GATE-2007, q: "22", marks: 1}]
+  sources: [{code: GATE-2007, q: "22", marks: 2}]
   type: MCQ
   nature: THEORY
   difficulty: 2

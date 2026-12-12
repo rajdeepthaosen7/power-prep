@@ -86,3 +86,7 @@ In a big circuit we pick one point and call it **ground** or the **reference nod
 | Charge | $q$ | coulomb (C) | $q = \int i\,dt$ (area under $i$–$t$ graph) |
 | Current | $i$ | ampere (A) | $i = dq/dt$ (flows through) |
 | Voltage | $v$ | volt (V) | $v = dw/dq$ (appears across) |
+
+## How the exam asks it
+
+**Typical GATE-style question:** A current $i(t) = 2t$ A flows into a capacitor from $t = 0$. The charge delivered in the first 3 s is (A) 6 C (B) 9 C (C) 18 C (D) 3 C. Answer: (B), the area under $2t$ from 0 to 3 is $t^2 = 9$.

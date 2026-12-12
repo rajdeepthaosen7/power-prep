@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 280">
+<line x1="40.0" y1="244.0" x2="470.5" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.5,244.0 466.5,241.0 466.5,247.0" fill="currentColor"/>
+<line x1="40.0" y1="248.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="478.5" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed</text>
+<text x="33.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="213.5" y1="241.0" x2="213.5" y2="247.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="213.5" y="257.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">base speed</text>
+<line x1="213.5" y1="244.0" x2="213.5" y2="25.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="40.0,93.3 213.5,93.3 213.5,93.3 222.2,100.5 230.9,107.0 239.6,113.0 248.2,118.4 256.9,123.5 265.6,128.1 274.3,132.4 283.0,136.4 291.6,140.1 300.3,143.6 309.0,146.8 317.7,149.8 326.3,152.7 335.0,155.4 343.7,157.9 352.4,160.3 361.1,162.6 369.7,164.7 378.4,166.7 387.1,168.7 395.8,170.5 404.4,172.3 413.1,173.9 421.8,175.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="40.0,244.0 213.5,93.3 421.8,93.3" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="126.8" y="36.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">armature voltage control</text>
+<text x="126.8" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">below base speed</text>
+<text x="335.0" y="36.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field weakening</text>
+<text x="335.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">above base speed</text>
+<text x="126.8" y="81.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">torque constant</text>
+<text x="112.9" y="161.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">power rises</text>
+<text x="421.8" y="189.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">torque falls</text>
+<text x="421.8" y="81.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">power constant</text>
+</svg>

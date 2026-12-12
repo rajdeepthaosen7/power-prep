@@ -26,6 +26,8 @@ $\dfrac{v_i}{R_1} = -\dfrac{v_o}{R_f}$
 $v_o = -\dfrac{R_f}{R_1}v_i$. Input resistance $= R_1$ (the source sees $R_1$ to a virtual ground).
 ```
 
+![The inverting amplifier and its virtual ground](fig:ad7-inv)
+
 ## Non-inverting amplifier and buffer
 
 Input at the + terminal; $R_1$ from − to ground; $R_f$ from output to −.
@@ -129,7 +131,7 @@ For a silicon transistor in normal conduction, $v_o \approx -0.7$ V.
 
 Swapping the transistor and the resistor gives an **antilog (exponential)** amplifier.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Inverting: $-R_f/R_1$, $R_{in} = R_1$. Non-inverting: $1 + R_f/R_1$, $R_{in} = \infty$. Buffer: 1.
@@ -143,3 +145,5 @@ Swapping the transistor and the resistor gives an **antilog (exponential)** ampl
 - Read where the input enters: − terminal → inverting formula; + terminal → non-inverting formula.
 - Always check the answer against the supply rails.
 ```
+
+**Typical GATE-style question:** A non-inverting amplifier has Rf = 9 kΩ and R1 = 1 kΩ. Its gain is (A) −9 (B) 9 (C) 10 (D) 0.9. Answer: (C)

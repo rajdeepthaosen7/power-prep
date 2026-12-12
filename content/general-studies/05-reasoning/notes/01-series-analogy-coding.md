@@ -1,3 +1,5 @@
+Reasoning questions are puzzles with a hidden rule. Your job is to find the rule fast: check the differences, then the ratios, then squares and cubes. Once the rule is found, the answer is just the next step of it.
+
 ## Number series
 
 Try these checks in order (most series fall to one of them):
@@ -58,3 +60,13 @@ Find the **relation** in the first pair and make the same sentence for the secon
 ## Meaningful order and odd one out
 
 Arrange by natural sequence of events: Infection → **Doctor** → Consultation → Treatment → Recovery (1, 3, 2, 4, 5).
+
+## How the exam asks it
+
+```remember
+- Series: try differences, then ratios, then squares/cubes, then alternate terms.
+- Letter positions: A = 1 … Z = 26; opposite pairs add to 27 (A–Z, B–Y).
+- Coding: write the letter positions under each word and compare.
+```
+
+**Typical APSC question:** Find the next number: 2, 6, 12, 20, 30, ? (A) 40 (B) 42 (C) 44 (D) 36. Answer: (B); differences are 4, 6, 8, 10, 12.

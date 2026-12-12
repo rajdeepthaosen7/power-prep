@@ -62,6 +62,8 @@ North
 **U faces North.**
 ```
 
+![Direction sense: draw it, then use Pythagoras for the straight-line distance](fig:gs5-direction)
+
 ## Blood relations
 
 ```remember
@@ -103,3 +105,13 @@ $n = 6$
 ## Counting figures
 
 Count systematically: single small parts first, then shapes made of 2, 3, … parts together. A triangle split by lines from its top corner into $m$ small triangles along the base contains $\dfrac{m(m+1)}{2}$ triangles (3 parts → 6 triangles).
+
+## How the exam asks it
+
+```remember
+- Draw with north up; right turn = clockwise.
+- Morning shadows fall to the west.
+- A painted cube cut into n³ pieces: 8 have three faces painted, (n − 2)³ have none.
+```
+
+**Typical APSC question:** A man walks 6 km north, turns right and walks 8 km. How far is he from the start? (A) 14 km (B) 10 km (C) 12 km (D) 2 km. Answer: (B)

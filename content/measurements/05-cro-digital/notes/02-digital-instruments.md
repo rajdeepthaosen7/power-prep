@@ -1,3 +1,5 @@
+Digital meters turn a voltage into a number, so there is nothing to misread: no pointer, no parallax. Most exam questions here are really about counting: how many digits a display has, what the smallest step (resolution) is, and how long the converter takes. Get the counting rule right and these are some of the easiest marks in the paper.
+
 ## Digital voltmeter (DVM)
 
 A DVM converts the analog voltage into a number with an **analog-to-digital converter (ADC)** and displays it on digits.
@@ -82,3 +84,14 @@ $100$
 ## Digital frequency meter
 
 A gate is opened for a known time (e.g. 1 s) and the input pulses are counted: count = frequency. For low frequencies, **period measurement** (counting a fast clock during one input period) is more accurate.
+
+## How the exam asks it
+
+```remember
+- A **3½-digit** display counts 0 to 1999; resolution = 1 / 2000 of the range (about 0.05%).
+- Resolution of an n-digit meter = $1/10^n$ of full scale.
+- Dual-slope ADC: slow but very accurate, **rejects mains noise**; successive approximation: fast; flash: fastest.
+- Frequency counter: count pulses in a fixed gate time; for low frequency measure the **period** instead.
+```
+
+**Typical GATE-style question:** A 3½-digit DVM on its 2 V range has a resolution of (A) 1 mV (B) 0.1 mV (C) 10 mV (D) 0.01 mV. Answer: (A)

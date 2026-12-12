@@ -72,9 +72,11 @@ cannot block reverse
 - Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Switches are ON or OFF, so the converter loss is small.
 - Uncontrolled (diode), semi-controlled (SCR, TRIAC), fully controlled (BJT, MOSFET, IGBT, GTO).
 - MOSFET: majority carrier, voltage controlled, fastest. IGBT: MOS input, bipolar output.
 - SCR blocks both polarities and conducts one way; transistor + series diode does the same; transistor + anti-parallel diode conducts both ways.
+
+**Typical GATE-style question:** Which of these is a fully controlled device (can be turned on and off from its control terminal)? (A) diode (B) SCR (C) IGBT (D) TRIAC. Answer: (C)

@@ -14,6 +14,8 @@ Why these integrals work: sines and cosines of different harmonics are **orthogo
 
 The amplitude of the $n$th harmonic: $c_n = \sqrt{a_n^2 + b_n^2}$.
 
+![A square wave built up from its odd harmonics](fig:ss3-square)
+
 ## Exponential (complex) Fourier series
 
 ```formula
@@ -72,7 +74,7 @@ $4.12$
 4.12.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $a_0$ = average; $a_n$, $b_n$ by multiplying with cos/sin and integrating.
@@ -85,3 +87,5 @@ $4.12$
 ```watchout
 - $a_0$ has $1/T_0$; $a_n$, $b_n$ have $2/T_0$.
 ```
+
+**Typical GATE-style question:** The Fourier series of a square wave with zero average contains (A) all harmonics (B) only even harmonics (C) only odd harmonics (D) only the dc term. Answer: (C)

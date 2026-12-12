@@ -1,0 +1,115 @@
+For continuous random variables, GATE EE keeps coming back to three shapes: the flat **uniform**, the falling **exponential** (and its two-sided form), and the bell-shaped **normal** (Gaussian). Most questions are "find the constant" or "find a probability", and both come down to finding an area.
+
+## Uniform distribution
+
+```formula
+- $X \sim U(a, b)$: $\; f(x) = \dfrac{1}{b - a}$ for $a < x < b$, and 0 outside.
+- $P(c < X < d) = \dfrac{d - c}{b - a}$ (the length of the piece divided by the full length, for $a \le c < d \le b$).
+- Mean $= \dfrac{a + b}{2}$, $\quad$ Variance $= \dfrac{(b - a)^2}{12}$, $\quad E[X^n] = \dfrac{1}{b - a}\displaystyle\int_a^b x^n dx$.
+- **Two independent uniforms:** $P(\max(X, Y) < t) = P(X < t)\,P(Y < t)$ and $P(\min(X, Y) > t) = P(X > t)\,P(Y > t)$.
+```
+
+```example Worked example 1: a uniform probability
+$X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
+:::given length of the interval $= 8$
+:::find $P(X > 1)$, $E[X]$
+:::step The piece from 1 to 6 has length 5.
+$P(X > 1) = \dfrac58$
+:::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+```
+
+```example Worked example 2: the larger of two uniforms
+$X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
+:::given $P(X < 1.5) = \dfrac{1.5}{2} = 0.75$, the same for $Y$
+:::find $P(\max < 1.5)$
+:::step The larger is below 1.5 only if both are.
+$0.75 \times 0.75$
+:::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+```
+
+```example Worked example 3: a pdf built from pieces
+$f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
+:::given two flat pieces
+:::find total area, then $P(1 < X < 4)$
+:::step Total area.
+$0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
+:::step Area from 1 to 4.
+$0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
+:::answer $\ans{P(1 < X < 4) = 0.5}$
+```
+
+## Exponential distribution
+
+```formula
+- $f(x) = \lambda e^{-\lambda x}$ for $x > 0$ (0 for $x < 0$), $\lambda > 0$.
+- $P(X > t) = e^{-\lambda t}$, $\quad P(X \le t) = 1 - e^{-\lambda t}$.
+- Mean $= \dfrac1\lambda$, $\quad$ Variance $= \dfrac{1}{\lambda^2}$.
+- **No memory:** $P(X > s + t \mid X > s) = P(X > t)$.
+- **Useful integral:** $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$, $\quad \displaystyle\int_0^\infty x^n e^{-cx}dx = \dfrac{n!}{c^{n + 1}}$.
+- **Two-sided (Laplace) form:** $f(x) = a e^{-c|x|}$ has total area $\dfrac{2a}{c}$, so $a = \dfrac{c}{2}$.
+```
+
+```example Worked example 4: life of a component
+The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
+:::given $\lambda = \dfrac14$
+:::find $P(X > 2)$
+:::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+```
+
+```example Worked example 5: a two-sided density
+$f(x) = a e^{-3|x|}$ for all $x$. Find $a$ and $P(X > 1)$.
+:::given area of each side $= \dfrac{a}{3}$
+:::find $a$, $P(X > 1)$
+:::step Total area $= \dfrac{2a}{3} = 1$.
+$a = \dfrac32$
+:::step Right tail.
+$\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
+:::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+```
+
+## Normal (Gaussian) distribution
+
+```formula
+- $X \sim N(\mu, \sigma^2)$: $\; f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/(2\sigma^2)}$. Bell shaped, symmetric about $\mu$.
+- Mean $= $ median $=$ mode $= \mu$. Variance $= \sigma^2$.
+- **Standardise:** $Z = \dfrac{X - \mu}{\sigma}$ is $N(0, 1)$. $P(X < x) = P\left(Z < \dfrac{x - \mu}{\sigma}\right)$.
+- **68 - 95 - 99.7 rule:** within $1\sigma$, $2\sigma$, $3\sigma$ of the mean lie about 68%, 95%, 99.7% of the values.
+- $P(X < \mu) = P(X > \mu) = 0.5$.
+- Sum of independent normals is normal: means add, variances add.
+```
+
+```example Worked example 6: using the 68 - 95 rule
+Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
+:::given $\mu = 100$, $\sigma = 2$
+:::find $P(96 < X < 104)$
+:::step 96 and 104 are $2\sigma$ below and above the mean.
+$z = \pm 2$
+:::answer $\ans{\text{about } 95\%}$
+```
+
+```remember
+- Uniform: probability $=$ length ratio. Exponential: $P(X > t) = e^{-\lambda t}$. Normal: standardise.
+- Find a missing constant by making the total area 1, using symmetry where you can.
+- For "max of two independent" multiply the "below" chances; for "min" multiply the "above" chances.
+```
+
+```watchout
+- For $|x|$ in a pdf, split at 0: the area on each side is the same.
+- The uniform pdf height is $\tfrac{1}{b - a}$, not 1 (unless the interval has length 1).
+- $\lambda$ is a rate; the mean is $\tfrac1\lambda$, not $\lambda$.
+```
+
+## Exercise 3E
+
+1. $X$ is uniform on $(0, 5)$. Find $P(1 < X < 3)$ and $\operatorname{Var}(X)$.
+2. $X$ is uniform on $(0, 1)$. Find $E[X^4]$.
+3. $X$ and $Y$ are independent and uniform on $(0, 1)$. Find $P(\max(X, Y) < 0.6)$.
+4. In question 3, find $P(\min(X, Y) > 0.6)$.
+5. $f(x) = e^{-x}$ for $x > 0$. Find $P(X > 2)$ and $P(1 < X < 2)$ (3 decimals).
+6. The time between calls is exponential with mean 5 minutes. Find $P(\text{wait} < 5 \text{ minutes})$ (3 decimals).
+7. $f(x) = a e^{-|x|}$. Find $a$ and $P(X \le 0)$.
+8. $f(x) = k$ for $-1 < x < 1$ and $\tfrac{k}{2}$ for $1 < |x| < 3$ (0 elsewhere). Find $k$.
+9. $X \sim N(50, 25)$. About what fraction of values is above 60?
+10. $X \sim N(\mu, \sigma^2)$. Find $P(X > \mu)$.
+
+**Answers:** 1. $0.4$, $\tfrac{25}{12}$ 2. $\tfrac15$ 3. $0.36$ 4. $0.16$ 5. $0.135$, $0.233$ 6. $0.632$ 7. $\tfrac12$, $\tfrac12$ 8. $\tfrac14$ 9. about $2.5\%$ 10. $0.5$

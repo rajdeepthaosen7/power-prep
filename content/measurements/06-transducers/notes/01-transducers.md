@@ -1,3 +1,5 @@
+Every measurement of something that isn't electrical starts with a transducer: a part that turns pressure, strain, movement or heat into a voltage or a change of resistance that a meter can read. Learn each one as a pair (what goes in, what comes out) and whether it needs a supply. That pairing is exactly what the exam asks.
+
 ## What is a transducer?
 
 ```definition
@@ -37,6 +39,8 @@ One primary and two identical secondaries on a former; a soft-iron core moves in
 - Sensitivity in mV per mm (per volt of excitation).
 ```
 
+![LVDT output against core position: size tells the distance, phase tells the direction](fig:me6-lvdt)
+
 ## Temperature transducers
 
 | Sensor | Principle | Notes |
@@ -56,3 +60,14 @@ One primary and two identical secondaries on a former; a soft-iron core moves in
 - **Hall effect:** voltage across a current-carrying strip in a magnetic field → measures **B** and current (clamp meters).
 - **Photo devices:** photoconductive (LDR), photovoltaic (solar cell), photodiode.
 - **Tachogenerator:** speed → voltage.
+
+## How the exam asks it
+
+```remember
+- **Active** (makes its own voltage): thermocouple, piezoelectric, tachogenerator, solar cell. **Passive**: strain gauge, RTD, thermistor, LVDT, capacitive.
+- Gauge factor $G = (\Delta R/R)/\text{strain}$; about 2 for metal gauges.
+- LVDT: displacement → ac voltage; null at centre; phase shows direction.
+- Piezoelectric: dynamic only. Thermistor: large negative temperature coefficient.
+```
+
+**Typical GATE-style question:** An LVDT is used to measure (A) temperature (B) linear displacement (C) pressure directly (D) flow. Answer: (B)

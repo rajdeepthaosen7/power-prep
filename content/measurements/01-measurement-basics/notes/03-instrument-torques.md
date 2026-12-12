@@ -55,10 +55,12 @@ The pointer and coil have mass, so without damping they would overshoot and swin
 
 The deflecting torque at full scale should be large compared with the weight of the moving system, so that friction (which is set by the weight) causes little error. The **torque-to-weight ratio** is a figure of merit: the higher, the better.
 
-## Summary of this topic
+## How the exam asks it
 
 - Indicating meters need deflecting, controlling and damping torques.
 - Spring control: $T_c = k\theta$ (uniform scale with $T_d \propto I$). Gravity control: $T_c \propto \sin\theta$.
 - PMMC: springs carry the current; a broken spring gives zero reading.
 - Damping only while moving; eddy current in PMMC, air friction in MI and dynamometer.
 - Absolute vs secondary; indicating, recording, integrating.
+
+**Typical GATE-style question:** Eddy current damping is used in (A) moving-iron meters (B) PMMC meters (C) electrostatic meters (D) hot-wire meters. Answer: (B)

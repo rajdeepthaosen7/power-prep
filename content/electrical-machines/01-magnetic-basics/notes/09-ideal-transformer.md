@@ -123,3 +123,11 @@ Each winding has two ends. At any instant, one end of each winding is positive w
 - Impedance seen from the primary $= a^2 Z_2$ (L × $a^2$, C ÷ $a^2$). Matching: $a = \sqrt{R_s/R_L}$.
 - Thevenin through a transformer: voltage × turns ratio, impedance × (turns ratio)².
 - Dots: same polarity at the same instant; current in at one dot, out at the other.
+
+## How the exam asks it
+
+```remember
+Impedance moves across a transformer by the **square** of the turns ratio. Matching ratio $a = \sqrt{R_s/R_L}$.
+```
+
+**Typical GATE-style question:** *"An 8 Ω loudspeaker is to be matched to an 800 Ω amplifier. The turns ratio is…"* $\sqrt{100} =$ **10 : 1**.

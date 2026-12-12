@@ -1,3 +1,5 @@
+Convolution is how an LTI system adds up its responses to all the little kicks that make up the input. Picture it as sliding: flip one signal, slide it across the other, and at each position add up how much they overlap. In the exam you rarely integrate; you use the shape rules or jump to Laplace, where convolution becomes plain multiplication.
+
 ## The convolution integral
 
 ```formula
@@ -10,6 +12,8 @@ Discrete: $$y[n] = \sum_{k=-\infty}^{\infty}x[k]\,h[n - k]$$
 2. Flip $h$ to get $h(-\tau)$, then shift it by $t$: $h(t - \tau)$.
 3. Multiply the two and find the area under the product. That area is $y(t)$.
 4. Repeat for every $t$ (slide).
+
+![Convolving two equal rectangular pulses gives a triangle](fig:ss2-conv)
 
 ## Properties
 
@@ -92,3 +96,14 @@ $\delta[n + 1] + \delta[n]$
 - Never **multiply** impulse responses for a cascade; multiply **transfer functions**.
 - $\delta[n]\cdot\delta[n - 1] = 0$ (product), but $\delta[n] * \delta[n - 1] = \delta[n - 1]$ (convolution).
 ```
+
+## How the exam asks it
+
+```remember
+- $y(t) = x(t) * h(t)$; in Laplace: $Y(s) = X(s)H(s)$.
+- Width of the result = sum of widths; start time = sum of start times; area = product of areas.
+- $x(t) * \delta(t - t_0) = x(t - t_0)$.
+- Discrete: length of $x[n] * h[n]$ = $N_1 + N_2 - 1$.
+```
+
+**Typical GATE-style question:** Two sequences of lengths 4 and 3 are convolved. The length of the result is (A) 7 (B) 12 (C) 6 (D) 4. Answer: (C)

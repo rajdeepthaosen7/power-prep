@@ -69,7 +69,7 @@ $3$ A/s
 3 A/s.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Series RLC: $\omega_n = 1/\sqrt{LC}$, $\zeta = \frac R2\sqrt{C/L}$; critical $R = 2\sqrt{L/C}$.
@@ -80,3 +80,5 @@ $3$ A/s
 ```watchout
 - Series: more R → more damping. Parallel: more R → less damping.
 ```
+
+**Typical GATE-style question:** A series RLC has R = 2 Ω, L = 1 H, C = 1 F. The response is (A) underdamped (B) critically damped (C) overdamped (D) undamped. Answer: (B), $R = 2\sqrt{L/C} = 2$.

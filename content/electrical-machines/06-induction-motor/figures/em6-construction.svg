@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 305">
+<ellipse cx="80" cy="140" rx="22" ry="70" stroke="#d9822b" stroke-width="5" fill="none"/>
+<line x1="80.0" y1="70.0" x2="330.0" y2="70.0" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="88.4" y1="75.3" x2="338.4" y2="75.3" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="95.6" y1="90.5" x2="345.6" y2="90.5" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="100.3" y1="113.2" x2="350.3" y2="113.2" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="102.0" y1="140.0" x2="352.0" y2="140.0" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="100.3" y1="166.8" x2="350.3" y2="166.8" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="95.6" y1="189.5" x2="345.6" y2="189.5" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="88.4" y1="204.7" x2="338.4" y2="204.7" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<line x1="80.0" y1="210.0" x2="330.0" y2="210.0" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<ellipse cx="330" cy="140" rx="22" ry="70" stroke="#d9822b" stroke-width="5" fill="none"/>
+<line x1="20.0" y1="140.0" x2="58.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="352.0" y1="140.0" x2="390.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="80.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">end ring</text>
+<text x="330.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">end ring</text>
+<text x="205.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">bars (aluminium or copper), shorted at both ends</text>
+<text x="385.0" y="128.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">shaft</text>
+<text x="205.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Squirrel-cage rotor (iron core not shown)</text>
+<rect x="470" y="80" width="150" height="120" rx="6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="545.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rotor core with</text>
+<text x="545.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase winding</text>
+<line x1="620.0" y1="140.0" x2="800.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="140.0" x2="470.0" y2="140.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="660" cy="140" rx="8" ry="32" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<rect x="654" y="96" width="12" height="9" fill="currentColor"/>
+<line x1="660.0" y1="96.0" x2="660.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="695" cy="140" rx="8" ry="32" stroke="#e5484d" stroke-width="3" fill="none"/>
+<rect x="689" y="96" width="12" height="9" fill="currentColor"/>
+<line x1="695.0" y1="96.0" x2="695.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="730" cy="140" rx="8" ry="32" stroke="#1f9d55" stroke-width="3" fill="none"/>
+<rect x="724" y="96" width="12" height="9" fill="currentColor"/>
+<line x1="730.0" y1="96.0" x2="730.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+
+
+
+<line x1="660.0" y1="96.0" x2="660.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="660.0" y1="40.0" x2="770.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="770.0,40.0 776.2,45.0 782.5,35.0 788.8,45.0 795.0,35.0 801.2,45.0 807.5,35.0 813.8,45.0 820.0,40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="775.0" y1="49.0" x2="809.5" y2="33.5" stroke="currentColor" stroke-width="1.4"/><polygon points="815.0,31.0 810.6,35.9 808.4,31.0" fill="currentColor"/>
+<line x1="820.0" y1="40.0" x2="840.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="695.0" y1="96.0" x2="695.0" y2="62.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="695.0" y1="62.0" x2="770.0" y2="62.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="770.0,62.0 776.2,67.0 782.5,57.0 788.8,67.0 795.0,57.0 801.2,67.0 807.5,57.0 813.8,67.0 820.0,62.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="775.0" y1="71.0" x2="809.5" y2="55.5" stroke="currentColor" stroke-width="1.4"/><polygon points="815.0,53.0 810.6,57.9 808.4,53.0" fill="currentColor"/>
+<line x1="820.0" y1="62.0" x2="840.0" y2="62.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="730.0" y1="96.0" x2="730.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="730.0" y1="84.0" x2="770.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="770.0,84.0 776.2,89.0 782.5,79.0 788.8,89.0 795.0,79.0 801.2,89.0 807.5,79.0 813.8,89.0 820.0,84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="775.0" y1="93.0" x2="809.5" y2="77.5" stroke="currentColor" stroke-width="1.4"/><polygon points="815.0,75.0 810.6,79.9 808.4,75.0" fill="currentColor"/>
+<line x1="820.0" y1="84.0" x2="840.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="840.0" y1="40.0" x2="840.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="840.0" cy="84.0" r="3.0" fill="currentColor"/>
+<text x="848.0" y="62.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">star point</text>
+<text x="695.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">slip rings + brushes</text>
+<text x="795.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">external resistance</text>
+<text x="660.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Wound (slip-ring) rotor: resistance can be added</text>
+</svg>

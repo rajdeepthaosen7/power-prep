@@ -1,0 +1,590 @@
+# Linear algebra PYQs, part 2: eigenvalues and eigenvectors (Dec 2026). GATE EE 1998-2026, original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper; UNVERIFIED = solved by us and
+# checked by calculation (sympy).
+# GATE 2016 S2-Q7 has two right options; the official key accepted A or D, so both are marked correct.
+# The GATE 2016 questions moved here from content/gate-papers/ keep their keys (gate2016-s1-q2, ...).
+
+- key: gate-2009-20
+  topic: la-eigenvalues
+  sources: [{code: GATE-2009, q: "20", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The trace and determinant of a $2 \times 2$ matrix are known to be $-2$ and $-35$ respectively. Its eigenvalues are
+  options:
+    - {label: A, md: '$-30$ and $-5$'}
+    - {label: B, md: '$-37$ and $-1$'}
+    - {label: C, md: '$-7$ and $5$', correct: true}
+    - {label: D, md: '$17.5$ and $-2$'}
+  solution: |
+    **Idea:** sum of eigenvalues = trace, product = determinant.
+
+    **Steps:** $\lambda^2 + 2\lambda - 35 = 0$, so $(\lambda + 7)(\lambda - 5) = 0$: **$-7$ and $5$ (C)**. Check: $-7 + 5 = -2$, $(-7)(5) = -35$.
+
+    **Exam trick:** test the options: only (C) has sum $-2$ **and** product $-35$.
+
+- key: gate-1998-1-17
+  topic: la-eigenvalues
+  sources: [{code: GATE-1998, q: "1.17", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $A = \begin{bmatrix} 2 & 0 & 0 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ -1 & 0 & 0 & 4 \end{bmatrix}$. The sum of the eigen values of the matrix $A$ is:
+  options:
+    - {label: A, md: '10', correct: true}
+    - {label: B, md: '-10'}
+    - {label: C, md: '24'}
+    - {label: D, md: '22'}
+  solution: |
+    **Idea:** the sum of the eigenvalues is the trace.
+
+    **Steps:** $2 + 1 + 3 + 4 = $ **10 (A)**.
+
+- key: gate2016-s1-q2
+  topic: la-eigenvalues
+  sources: [{code: GATE-2016, q: "S1-Q2", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 3, max: 3}
+  stem: |
+    Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ________.
+  options:
+    - {label: A, md: '1'}
+    - {label: B, md: '3', correct: true}
+    - {label: C, md: '9'}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** the all-ones matrix has rank 1, so two eigenvalues are 0.
+
+    **Steps:** the sum of the eigenvalues = trace $= 1 + 1 + 1 = 3$. With the other two 0, the non-zero eigenvalue is **3**. Check: $A[1, 1, 1]^T = [3, 3, 3]^T$.
+
+    **Also remember:** $n \times n$ all ones: eigenvalues $n, 0, \dots, 0$. Official key: 3.
+
+- key: gate-2019-2
+  topic: la-eigenvalues
+  sources: [{code: GATE-2019, q: "2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $M$ is a $2 \times 2$ matrix with eigenvalues 4 and 9. The eigenvalues of $M^2$ are
+  options:
+    - {label: A, md: '4 and 9'}
+    - {label: B, md: '2 and 3'}
+    - {label: C, md: '-2 and -3'}
+    - {label: D, md: '16 and 81', correct: true}
+  solution: |
+    **Idea:** $M^2$ has eigenvalues $\lambda^2$.
+
+    **Steps:** $4^2 = 16$ and $9^2 = 81$: **(D)**.
+
+    **Trap:** (B) and (C) are the square roots: that would be a matrix whose square is $M$.
+
+- key: gate-2024-32
+  topic: la-eigenvalues
+  sources: [{code: GATE-2024, q: "32", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 29, max: 29}
+  stem: |
+    The sum of the eigenvalues of the matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}^2$ is ________ (rounded off to the nearest integer).
+  options:
+    - {label: A, md: '5'}
+    - {label: B, md: '25'}
+    - {label: C, md: '29', correct: true}
+    - {label: D, md: '-2'}
+  solution: |
+    **Idea:** sum of eigenvalues = trace, so find the trace of the square.
+
+    ```example Working
+    :::given $\given{A = B^2}$ with $B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$
+    :::find trace of $\find{A}$
+    :::step Diagonal element 1 of $B^2$: row 1 times column 1.
+    $1 + 6 = 7$
+    :::step Diagonal element 2: row 2 times column 2.
+    $6 + 16 = 22$
+    :::answer $\ans{7 + 22 = 29}$
+    ```
+
+    **Trap:** $(\text{trace } B)^2 = 25$ is not the trace of $B^2$. (Using eigenvalues: $\lambda_1^2 + \lambda_2^2 = (\lambda_1 + \lambda_2)^2 - 2\lambda_1\lambda_2 = 25 - 2(-2) = 29$.)
+
+- key: gate-2018-17
+  topic: la-eigenvalues
+  sources: [{code: GATE-2018, q: "17", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 5.5, max: 5.5}
+  stem: |
+    Consider a non-singular $2 \times 2$ square matrix $A$. If trace$(A) = 4$ and trace$(A^2) = 5$, the determinant of the matrix $A$ is ________ (up to 1 decimal place).
+  options:
+    - {label: A, md: '5.5', correct: true}
+    - {label: B, md: '11.0'}
+    - {label: C, md: '1.0'}
+    - {label: D, md: '-0.5'}
+  solution: |
+    **Idea:** $\lambda_1 + \lambda_2 = 4$ and $\lambda_1^2 + \lambda_2^2 = 5$ (the eigenvalues of $A^2$ are the squares). This is *Eigenvalues and eigenvectors → Worked example 5*.
+
+    **Steps:** $(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$, so $16 = 5 + 2|A|$ and $|A| = $ **5.5**.
+
+- key: gate-2015-s1-q13
+  topic: la-eigenvalues
+  sources: [{code: GATE-2015, q: "S1-Q13", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 9, max: 9}
+  stem: |
+    If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is ________.
+  options:
+    - {label: A, md: '9', correct: true}
+    - {label: B, md: '-9'}
+    - {label: C, md: '36'}
+    - {label: D, md: '6'}
+  solution: |
+    **Idea:** with real eigenvalues, $\lambda_1 + \lambda_2 = -6$ and the determinant is $\lambda_1\lambda_2$. A product with a fixed sum is largest when the two are equal.
+
+    **Steps:** $\lambda_1 = \lambda_2 = -3$ gives $|A| = $ **9**. (For example $\lambda_1 = -2, \lambda_2 = -4$ gives only 8.) Official key: 9.
+
+    **Watch out:** this needs real eigenvalues. A matrix such as $\begin{bmatrix} -3 & -b \\ b & -3 \end{bmatrix}$ has trace $-6$ and determinant $9 + b^2$, which has no maximum. The paper's answer assumes real eigenvalues (for example a symmetric matrix).
+
+- key: gate-2014-s2-q1
+  topic: la-eigenvalues
+  sources: [{code: GATE-2014, q: "S2-Q1", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which one of the following statements is true for all real symmetric matrices?
+  options:
+    - {label: A, md: 'All the eigenvalues are real.', correct: true}
+    - {label: B, md: 'All the eigenvalues are positive.'}
+    - {label: C, md: 'All the eigenvalues are distinct.'}
+    - {label: D, md: 'Sum of all the eigenvalues is zero.'}
+  solution: |
+    **Idea:** a real symmetric matrix always has real eigenvalues.
+
+    **Steps:** **(A)**. Counter-examples for the rest: $\text{diag}(-1, 2)$ has a negative eigenvalue; $I$ has repeated eigenvalues; $I$ has eigenvalue sum 2, not 0. Official key: A.
+
+- key: gate-2025-12
+  topic: la-eigenvalues
+  sources: [{code: GATE-2025, q: "12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $v_1$ and $v_2$ be the two eigenvectors corresponding to distinct eigenvalues of a $3 \times 3$ real symmetric matrix. Which one of the following statements is true?
+  options:
+    - {label: A, md: '$v_1^Tv_2 \ne 0$'}
+    - {label: B, md: '$v_1^Tv_2 = 0$', correct: true}
+    - {label: C, md: '$v_1 + v_2 = 0$'}
+    - {label: D, md: '$v_1 - v_2 = 0$'}
+  solution: |
+    **Idea:** for a real symmetric matrix, eigenvectors of different eigenvalues are orthogonal.
+
+    **Steps:** **(B)**, $v_1^Tv_2 = 0$.
+
+    **Why:** $\lambda_1 v_1^Tv_2 = (Av_1)^Tv_2 = v_1^TA^Tv_2 = v_1^TAv_2 = \lambda_2v_1^Tv_2$. Since $\lambda_1 \ne \lambda_2$, $v_1^Tv_2$ must be 0.
+
+- key: gate-2021-1
+  topic: la-eigenvalues
+  sources: [{code: GATE-2021, q: "1", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Let $p$ and $q$ be real numbers such that $p^2 + q^2 = 1$. The eigenvalues of the matrix $\begin{bmatrix} p & q \\ q & -p \end{bmatrix}$ are
+  options:
+    - {label: A, md: '1 and 1'}
+    - {label: B, md: '1 and -1', correct: true}
+    - {label: C, md: '$j$ and $-j$'}
+    - {label: D, md: '$pq$ and $-pq$'}
+  solution: |
+    **Idea:** $2 \times 2$: use trace and determinant.
+
+    **Steps:** trace $= 0$, determinant $= -p^2 - q^2 = -1$. So $\lambda^2 - 1 = 0$: **$1$ and $-1$ (B)**. Official key: B.
+
+    **Also remember:** this matrix is symmetric (so real eigenvalues) and orthogonal (so $|\lambda| = 1$): it is a reflection.
+
+- key: gate-2021-38
+  topic: la-eigenvalues
+  sources: [{code: GATE-2021, q: "38", marks: 2}]
+  type: NAT
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 1, max: 1}
+  stem: |
+    Let $A$ be a $10 \times 10$ matrix such that $A^5$ is a null matrix, and let $I$ be the $10 \times 10$ identity matrix. The determinant of $A + I$ is ________.
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '1', correct: true}
+    - {label: C, md: '10'}
+    - {label: D, md: '2'}
+  solution: |
+    **Idea:** if $A^5 = O$, every eigenvalue satisfies $\lambda^5 = 0$, so every eigenvalue is 0.
+
+    **Steps:** $A + I$ has eigenvalues $0 + 1 = 1$ (ten times). Determinant = product $= 1^{10} = $ **1**. Official key: 1.
+
+- key: gate-2010-28
+  topic: la-eigenvalues
+  sources: [{code: GATE-2010, q: "28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An eigenvector of $P = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 3 \end{bmatrix}$ is
+  options:
+    - {label: A, md: '$[-1 \;\; 1 \;\; 1]^T$'}
+    - {label: B, md: '$[1 \;\; 2 \;\; 1]^T$', correct: true}
+    - {label: C, md: '$[1 \;\; -1 \;\; 2]^T$'}
+    - {label: D, md: '$[2 \;\; 1 \;\; -1]^T$'}
+  solution: |
+    **Idea:** test each option: $Px$ must be a multiple of $x$.
+
+    **Steps:** $P[1, 2, 1]^T = [1 + 2, \; 4 + 2, \; 3]^T = [3, 6, 3]^T = 3[1, 2, 1]^T$. So **(B)**, for eigenvalue 3 (a diagonal element, as expected for a triangular matrix). The others: (A) gives $[0, 4, 3]$, (C) $[0, 2, 6]$, (D) $[3, 0, -3]$; none is a multiple.
+
+- key: gate-1998-1-16
+  topic: la-eigenvalues
+  sources: [{code: GATE-1998, q: "1.16", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The vector $\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$ is an eigen vector of $A = \begin{bmatrix} -2 & 2 & -3 \\ 2 & 1 & -6 \\ -1 & -2 & 0 \end{bmatrix}$. One of the eigen values of $A$ is:
+  options:
+    - {label: A, md: '1'}
+    - {label: B, md: '2'}
+    - {label: C, md: '5', correct: true}
+    - {label: D, md: '-1'}
+  solution: |
+    **Idea:** multiply $A$ by the given eigenvector; the scale factor is the eigenvalue.
+
+    **Steps:** row 1: $-2 + 4 + 3 = 5$; row 2: $2 + 2 + 6 = 10$; row 3: $-1 - 4 + 0 = -5$. So $Ax = [5, 10, -5]^T = 5x$: **5 (C)**.
+
+- key: gate-2005-41
+  topic: la-eigenvalues
+  sources: [{code: GATE-2005, q: "41", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following is an eigen vector?
+  options:
+    - {label: A, md: '$\begin{bmatrix} 3 \\ -2 \\ 1 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$'}
+    - {label: D, md: '$\begin{bmatrix} 2 \\ 5 \\ 0 \end{bmatrix}$', correct: true}
+  solution: |
+    **Idea:** solve $(P + 2I)x = 0$, or test the options.
+
+    **Steps:** $P + 2I = \begin{bmatrix} 5 & -2 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 3 \end{bmatrix}$. Row 2 gives $x_3 = 0$; row 1 gives $5x_1 = 2x_2$, so $x = [2, 5, 0]^T$: **(D)**. Check: $P[2, 5, 0]^T = [6 - 10, \; -10, \; 0]^T = [-4, -10, 0]^T = -2[2, 5, 0]^T$.
+
+    **Trap:** (A) and (B) are the same direction ($-1$ times each other), so neither can be the single right answer.
+
+- key: gate-2017_1-1
+  topic: la-eigenvalues
+  sources: [{code: GATE-2017_1, q: "1", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its eigenvectors is $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$. Which one of the following can be another eigenvector of $A$?
+  options:
+    - {label: A, md: '$\begin{bmatrix} 0 \\ 0 \\ -1 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} -1 \\ 0 \\ 0 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}$', correct: true}
+    - {label: D, md: '$\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}$'}
+  solution: |
+    **Idea:** $A$ is real symmetric with distinct eigenvalues, so its eigenvectors are orthogonal to each other.
+
+    **Steps:** the answer must be orthogonal to $[1, 0, 1]^T$. (A) gives $-1$, (B) gives $-1$, (D) gives $2$; only **(C)** gives $1 - 1 = 0$. Check: $A[1, 0, -1]^T = [\tfrac32 - \tfrac12, \; 0, \; \tfrac12 - \tfrac32]^T = [1, 0, -1]^T$ (eigenvalue 1).
+
+- key: gate2016-s1-q28
+  topic: la-eigenvalues
+  sources: [{code: GATE-2016, q: "S1-Q28", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let the eigenvalues of a $2 \times 2$ matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
+  options:
+    - {label: A, md: '2, 14; $x_1$, $x_2$', correct: true}
+    - {label: B, md: '2, 14; $x_1 + x_2$, $x_1 - x_2$'}
+    - {label: C, md: '2, 0; $x_1$, $x_2$'}
+    - {label: D, md: '2, 0; $x_1 + x_2$, $x_1 - x_2$'}
+  solution: |
+    **Idea:** $f(A)$ has eigenvalues $f(\lambda)$ and the same eigenvectors. This is *Eigenvalues and eigenvectors → Worked example 4*.
+
+    **Steps:** $f(1) = 1 - 3 + 4 = 2$; $f(-2) = 4 + 6 + 4 = 14$. Eigenvectors stay $x_1, x_2$: **(A)**. Official key: A.
+
+- key: gate2016-s2-q7
+  topic: la-eigenvalues
+  sources: [{code: GATE-2016, q: "S2-Q7", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
+  options:
+    - {label: A, md: '$1, 1, -1$', correct: true}
+    - {label: B, md: '$1,\ 0.5 + j0.866,\ 0.5 - j0.866$'}
+    - {label: C, md: '$1,\ -0.5 + j0.866,\ -0.5 - j0.866$'}
+    - {label: D, md: '$0, 1, -1$', correct: true}
+  solution: |
+    **Idea:** if $Px = \lambda x$ then $P^3x = \lambda^3x$. Since $P^3 = P$, every eigenvalue obeys $\lambda^3 = \lambda$. See *Eigenvalues and eigenvectors → Worked example 4*.
+
+    **Steps:**
+    - $\lambda^3 - \lambda = \lambda(\lambda - 1)(\lambda + 1) = 0$, so each eigenvalue is $0$, $1$ or $-1$.
+    - (B) and (C) contain complex numbers, which do not satisfy $\lambda^3 = \lambda$. Out.
+    - (A) and (D) use only allowed values, and both can happen: $\text{diag}(1, 1, -1)$ and $\text{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
+
+    The question cannot decide between them, so the official key accepted **(A) or (D)**. Either is marked right here.
+
+- key: gate-2022-40
+  topic: la-eigenvalues
+  sources: [{code: GATE-2022, q: "40", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    $e^A$ denotes the exponential of a square matrix $A$. Suppose $\lambda$ is an eigenvalue and $v$ is the corresponding eigen-vector of matrix $A$.
+
+    Consider the following two statements:
+
+    Statement 1: $e^\lambda$ is an eigenvalue of $e^A$.
+
+    Statement 2: $v$ is an eigen-vector of $e^A$.
+
+    Which one of the following options is correct?
+  options:
+    - {label: A, md: 'Statement 1 is true and statement 2 is false.'}
+    - {label: B, md: 'Statement 1 is false and statement 2 is true.'}
+    - {label: C, md: 'Both the statements are correct.', correct: true}
+    - {label: D, md: 'Both the statements are false.'}
+  solution: |
+    **Idea:** apply the series to the eigenvector.
+
+    **Steps:** $e^A$ is defined by the series $I + A + \tfrac{A^2}{2!} + \dots$, and $A^kv = \lambda^kv$ for every $k$, so $e^Av = (I + A + \tfrac{A^2}{2!} + \dots)v = (1 + \lambda + \tfrac{\lambda^2}{2!} + \dots)v = e^\lambda v$. So $v$ is an eigenvector of $e^A$ with eigenvalue $e^\lambda$: **both true (C)**.
+
+    **Also remember:** in control, the state transition matrix $e^{At}$ has eigenvalues $e^{\lambda t}$.
+
+- key: gate-2026-30
+  topic: la-eigenvalues
+  sources: [{code: GATE-2026, q: "30", marks: 1}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which of the following is/are correct?
+  options:
+    - {label: A, md: '$\det(A - 2I) = 0$', correct: true}
+    - {label: B, md: '$\det(B - 2I) = 0$', correct: true}
+    - {label: C, md: '$\det(A + B - 2I) = 0$'}
+    - {label: D, md: '$\det(A + B - 4I) = 0$', correct: true}
+  mcq_options:
+    - {label: A, md: '(A), (B) and (D) only', correct: true}
+    - {label: B, md: '(A), (B) and (C) only'}
+    - {label: C, md: '(A) and (B) only'}
+    - {label: D, md: '(C) and (D) only'}
+  solution: |
+    **Idea:** call the shared eigenvector $x$: $Ax = 2x$ and $Bx = 2x$.
+
+    **Steps:**
+    - (A), (B): 2 is an eigenvalue of each, so $|A - 2I| = |B - 2I| = 0$. True.
+    - $(A + B)x = 2x + 2x = 4x$, so 4 is an eigenvalue of $A + B$ and $|A + B - 4I| = 0$: (D) true.
+    - (C) would need 2 to be an eigenvalue of $A + B$, which need not hold (try $A = B = 2I$: $A + B - 2I = 2I$, determinant not 0). False.
+
+    Answer: **A, B and D**.
+
+- key: gate-2013-35
+  topic: la-eigenvalues
+  sources: [{code: GATE-2013, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A matrix has eigenvalues $-1$ and $-2$. The corresponding eigenvectors are $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$ and $\begin{bmatrix} 1 \\ -2 \end{bmatrix}$ respectively. The matrix is
+  options:
+    - {label: A, md: '$\begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} 1 & 2 \\ -2 & -4 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} -1 & 0 \\ 0 & -2 \end{bmatrix}$'}
+    - {label: D, md: '$\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$', correct: true}
+  solution: |
+    **Idea:** the trace must be $-3$ and the determinant 2; then test an eigenvector. The full method ($A = PDP^{-1}$) is *Eigenvalues and eigenvectors → Worked example 6*.
+
+    **Steps:** traces: (A) $-1$, (B) $-3$, (C) $-3$, (D) $-3$. Determinants: (B) 0, (C) 2, (D) 2. Now test $[1, -1]^T$: (C) gives $[-1, 2]^T$, not a multiple; (D) gives $[-1, 1]^T = -1 \cdot [1, -1]^T$. So **(D)**.
+
+- key: gate-2017_2-28
+  topic: la-eigenvalues
+  sources: [{code: GATE-2017_2, q: "28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The eigenvalues of the matrix given below are $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$
+  options:
+    - {label: A, md: '$(0, -1, -3)$', correct: true}
+    - {label: B, md: '$(0, -2, -3)$'}
+    - {label: C, md: '$(0, 2, 3)$'}
+    - {label: D, md: '$(0, 1, 3)$'}
+  solution: |
+    **Idea:** trace, sum of diagonal minors and determinant give the cubic. This matrix is *Eigenvalues and eigenvectors → Worked example 3*.
+
+    **Steps:** $\lambda^3 + 4\lambda^2 + 3\lambda = \lambda(\lambda + 1)(\lambda + 3) = 0$: **$0, -1, -3$ (A)**.
+
+    **Exam trick:** the sum must equal the trace $-4$. Only (A) adds to $-4$.
+
+- key: gate-2007-56
+  topic: la-eigenvalues
+  sources: [{code: GATE-2007, q: "56", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The linear operation $L(x)$ is defined by the cross product $L(x) = b \times x$, where $b = [0 \;\; 1 \;\; 0]^T$ and $x = [x_1 \;\; x_2 \;\; x_3]^T$ are three dimensional vectors. The $3 \times 3$ matrix $M$ of this operation satisfies
+
+    $$L(x) = M\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
+
+    Then the eigenvalues of $M$ are
+  options:
+    - {label: A, md: '$0, +1, -1$'}
+    - {label: B, md: '$1, -1, 1$'}
+    - {label: C, md: '$i, -i, 1$'}
+    - {label: D, md: '$i, -i, 0$', correct: true}
+  solution: |
+    **Idea:** write the cross product as a matrix; it is skew-symmetric, so its eigenvalues are 0 and $\pm j\beta$.
+
+    ```example Working
+    :::given $\given{b = [0, 1, 0]^T}$
+    :::find eigenvalues of $\find{M}$
+    :::step $b \times x = [b_2x_3 - b_3x_2, \; b_3x_1 - b_1x_3, \; b_1x_2 - b_2x_1]$.
+    $[x_3, \; 0, \; -x_1]$
+    :::step Read off $M$.
+    $M = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bmatrix}$
+    :::step Expand $|M - \lambda I|$ along row 2 (only $-\lambda$ there).
+    $-\lambda(\lambda^2 + 1) = 0$
+    :::answer $\ans{\lambda = 0, \; i, \; -i}$ (D).
+    ```
+
+    **Also remember:** $Mb = b \times b = 0$, so $b$ itself is the eigenvector for $\lambda = 0$.
+
+- key: gate-2014-s1-q46
+  topic: la-eigenvalues
+  sources: [{code: GATE-2014, q: "S1-Q46", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  nat: {min: 2.9, max: 3.1}
+  stem: |
+    A system matrix is given as follows.
+
+    $$A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}.$$
+
+    The absolute value of the ratio of the maximum eigenvalue to the minimum eigenvalue is ________
+  options:
+    - {label: A, md: '3', correct: true}
+    - {label: B, md: '2'}
+    - {label: C, md: '1.5'}
+    - {label: D, md: '6'}
+  solution: |
+    **Idea:** find the characteristic cubic from trace, diagonal minors and determinant. Full working: *Eigenvalues and eigenvectors → Worked example 7*.
+
+    **Steps:** $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = (\lambda + 1)(\lambda + 2)(\lambda + 3) = 0$, so $\lambda = -1, -2, -3$. Largest size ÷ smallest size $= 3 \div 1 = $ **3**. Official key: 2.9 to 3.1.
+
+    **Note:** taken literally, the maximum eigenvalue is $-1$ and the minimum is $-3$, giving $\tfrac13$. The official key (3) compares the eigenvalues by size, as above.
+
+- key: gate-2018-44
+  topic: la-eigenvalues
+  sources: [{code: GATE-2018, q: "44", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 1, max: 1}
+  stem: |
+    Let $A = \begin{bmatrix} 1 & 0 & -1 \\ -1 & 2 & 0 \\ 0 & 0 & -2 \end{bmatrix}$ and $B = A^3 - A^2 - 4A + 5I$, where $I$ is the $3 \times 3$ identity matrix. The determinant of $B$ is ________ (up to 1 decimal place).
+  options:
+    - {label: A, md: '1.0', correct: true}
+    - {label: B, md: '0.0'}
+    - {label: C, md: '5.0'}
+    - {label: D, md: '-4.0'}
+  solution: |
+    **Idea:** $B = f(A)$, so its eigenvalues are $f(\lambda)$ with $f(\lambda) = \lambda^3 - \lambda^2 - 4\lambda + 5$; $|B|$ is their product.
+
+    ```example Working
+    :::given $\given{A}$
+    :::find $\find{|B|}$
+    :::step Eigenvalues of $A$: expand along row 3, $(-2 - \lambda)\big[(1 - \lambda)(2 - \lambda) - 0\big]$.
+    $\lambda = 1, \; 2, \; -2$
+    :::step $f(1) = 1 - 1 - 4 + 5$.
+    $1$
+    :::step $f(2) = 8 - 4 - 8 + 5$.
+    $1$
+    :::step $f(-2) = -8 - 4 + 8 + 5$.
+    $1$
+    :::answer $|B| = 1 \times 1 \times 1 = \ans{1.0}$
+    ```
+
+    **Trap:** do not expand $A^3$ by hand: the eigenvalue route takes a minute.
+
+- key: gate-2015-s1-q36
+  topic: la-eigenvalues
+  sources: [{code: GATE-2015, q: "S1-Q36", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    The maximum value of "$a$" such that the matrix $\begin{pmatrix} -3 & 0 & -2 \\ 1 & -1 & 0 \\ 0 & a & -2 \end{pmatrix}$ has three linearly independent real eigenvectors is
+  options:
+    - {label: A, md: '$\frac{2}{3\sqrt3}$'}
+    - {label: B, md: '$\frac{1}{3\sqrt3}$', correct: true}
+    - {label: C, md: '$\frac{1 + 2\sqrt3}{3\sqrt3}$'}
+    - {label: D, md: '$\frac{1 + \sqrt3}{3\sqrt3}$'}
+  solution: |
+    **Idea:** three independent real eigenvectors are sure when the three eigenvalues are real and distinct. Find when the characteristic cubic stops having three real roots.
+
+    ```example Working
+    :::given the matrix with unknown $\given{a}$
+    :::find the largest $\find{a}$
+    :::step Expand $|\lambda I - A|$ along row 1: $(\lambda + 3)(\lambda + 1)(\lambda + 2) + 2a$.
+    $\lambda^3 + 6\lambda^2 + 11\lambda + 6 + 2a = 0$
+    :::step Put $\lambda = \mu - 2$ to remove the $\lambda^2$ term.
+    $\mu^3 - \mu + 2a = 0$
+    :::step The curve $g(\mu) = \mu^3 - \mu$ has its local maximum at $\mu = -\tfrac{1}{\sqrt3}$.
+    $g = -\tfrac{1}{3\sqrt3} + \tfrac{1}{\sqrt3} = \tfrac{2}{3\sqrt3}$
+    :::step Three real roots of $g(\mu) = -2a$ need $-2a \ge -\tfrac{2}{3\sqrt3}$.
+    $a \le \tfrac{1}{3\sqrt3}$
+    :::answer $\ans{a = \tfrac{1}{3\sqrt3}}$ (B). Official key: B.
+    ```
+
+    **Fine print:** at exactly $a = \frac{1}{3\sqrt3}$ two eigenvalues become equal, and that matrix has only two independent eigenvectors. For every $a$ a little smaller there are three. The paper's answer is this boundary value.
+
+# ---------------- left out (see header) ----------------

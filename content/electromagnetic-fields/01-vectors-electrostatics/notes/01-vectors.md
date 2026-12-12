@@ -77,9 +77,11 @@ $\theta = 90°$
 - $\vec a_x \times \vec a_x = 0$, not 1. It is the **dot** product $\vec a_x \cdot \vec a_x$ that equals 1.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - A unit vector = vector ÷ its length; distance vector = end point − start point.
 - Dot product: scalar, $AB\cos\theta$, zero for perpendicular vectors.
 - Cross product: vector, $AB\sin\theta$, zero for parallel vectors, changes sign when the order is changed.
 - Use cylindrical coordinates for lines and wires, spherical for points and spheres.
+
+**Typical GATE-style question:** If A · B = 0 for two non-zero vectors, then A and B are (A) parallel (B) perpendicular (C) equal (D) opposite. Answer: (B)

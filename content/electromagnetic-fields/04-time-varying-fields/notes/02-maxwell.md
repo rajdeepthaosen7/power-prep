@@ -60,7 +60,7 @@ With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J 
 - Sinusoidal steady state (phasors): replace $\partial/\partial t$ by $j\omega$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Continuity: $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$.
@@ -71,3 +71,5 @@ With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J 
 ```watchout
 - Faraday's law is unchanged by Maxwell; only Ampère's law got the new term.
 ```
+
+**Typical GATE-style question:** Displacement current density is (A) σE (B) ∂D/∂t (C) ∂B/∂t (D) ρv. Answer: (B)

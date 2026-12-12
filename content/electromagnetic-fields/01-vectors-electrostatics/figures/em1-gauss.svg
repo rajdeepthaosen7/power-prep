@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 275">
+<circle cx="110.0" cy="130.0" r="60.0" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="110" cy="130" rx="60" ry="16" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="110.0" cy="130.0" r="5.0" fill="#e5484d" stroke="none"/>
+<line x1="124.0" y1="130.0" x2="186.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="192.0,130.0 186.0,132.7 186.0,127.3" fill="#e5484d"/>
+<line x1="119.9" y1="120.1" x2="163.7" y2="76.3" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,72.0 165.6,78.2 161.8,74.4" fill="#e5484d"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="54.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="110.0,48.0 112.7,54.0 107.3,54.0" fill="#e5484d"/>
+<line x1="100.1" y1="120.1" x2="56.3" y2="76.3" stroke="#e5484d" stroke-width="1.4"/><polygon points="52.0,72.0 58.2,74.4 54.4,78.2" fill="#e5484d"/>
+<line x1="96.0" y1="130.0" x2="34.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="28.0,130.0 34.0,127.3 34.0,132.7" fill="#e5484d"/>
+<line x1="100.1" y1="139.9" x2="56.3" y2="183.7" stroke="#e5484d" stroke-width="1.4"/><polygon points="52.0,188.0 54.4,181.8 58.2,185.6" fill="#e5484d"/>
+<line x1="110.0" y1="144.0" x2="110.0" y2="206.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="110.0,212.0 107.3,206.0 112.7,206.0" fill="#e5484d"/>
+<line x1="119.9" y1="139.9" x2="163.7" y2="183.7" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,188.0 161.8,185.6 165.6,181.8" fill="#e5484d"/>
+<text x="110.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">point charge: sphere</text>
+<text x="110.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = Q / (4πε₀r²)</text>
+<ellipse cx="330" cy="70" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="330" cy="190" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="290.0" y1="70.0" x2="290.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="370.0" y1="70.0" x2="370.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="330.0" y1="45.0" x2="330.0" y2="215.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="334.0" y1="95.0" x2="394.0" y2="95.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,95.0 394.0,97.7 394.0,92.3" fill="#e5484d"/>
+<line x1="326.0" y1="95.0" x2="266.0" y2="95.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,95.0 266.0,92.3 266.0,97.7" fill="#e5484d"/>
+<line x1="334.0" y1="130.0" x2="394.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,130.0 394.0,132.7 394.0,127.3" fill="#e5484d"/>
+<line x1="326.0" y1="130.0" x2="266.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,130.0 266.0,127.3 266.0,132.7" fill="#e5484d"/>
+<line x1="334.0" y1="165.0" x2="394.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,165.0 394.0,167.7 394.0,162.3" fill="#e5484d"/>
+<line x1="326.0" y1="165.0" x2="266.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,165.0 266.0,162.3 266.0,167.7" fill="#e5484d"/>
+<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">line charge: cylinder</text>
+<text x="330.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρL / (2πε₀r)</text>
+<polygon points="500,80 560,60 560,190 500,210" stroke="#e5484d" fill="#e5484d" fill-opacity="0.15" stroke-width="1.6"/>
+<rect x="505" y="118" width="50" height="30" rx="4" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line x1="565.0" y1="100.0" x2="614.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,100.0 614.0,102.7 614.0,97.3" fill="#e5484d"/>
+<line x1="495.0" y1="100.0" x2="446.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,100.0 446.0,97.3 446.0,102.7" fill="#e5484d"/>
+<line x1="565.0" y1="135.0" x2="614.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,135.0 614.0,137.7 614.0,132.3" fill="#e5484d"/>
+<line x1="495.0" y1="135.0" x2="446.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,135.0 446.0,132.3 446.0,137.7" fill="#e5484d"/>
+<line x1="565.0" y1="170.0" x2="614.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,170.0 614.0,172.7 614.0,167.3" fill="#e5484d"/>
+<line x1="495.0" y1="170.0" x2="446.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,170.0 446.0,167.3 446.0,172.7" fill="#e5484d"/>
+<text x="540.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheet: small pillbox</text>
+<text x="540.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρs / (2ε₀), same at any distance</text>
+<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pick a closed surface (dashed) where E is the same everywhere on it; then E × area = charge inside / ε₀</text>
+</svg>

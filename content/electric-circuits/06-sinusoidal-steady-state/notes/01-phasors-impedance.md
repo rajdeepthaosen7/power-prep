@@ -1,3 +1,7 @@
+In an AC circuit everything wiggles: voltage and current rise and fall fifty times a second. Writing the sine curves out every time would be slow.
+
+A phasor is a shortcut. Since every voltage and current in the circuit has the same frequency, we only need two numbers for each one: how big (the rms value) and how far ahead or behind it is (the angle). Draw it as an arrow, and AC problems become simple arithmetic with arrows.
+
 ## Sinusoids and their values
 
 ```formula
@@ -32,6 +36,8 @@ $10$ A
 :::answer
 **$\mathbf I = 10\angle-45^\circ$ A** (current lags by 45°: an R–L load).
 ```
+
+![How current sits against voltage in R, L and C](fig:ec6-phasors)
 
 ## Impedance
 
@@ -85,3 +91,13 @@ $2.39\times10^{-6}$ F
 ```watchout
 Voltages across R and C (or L) do **not** add arithmetically: they are 90° apart. Use $V = \sqrt{V_R^2 + (V_L - V_C)^2}$ in a series circuit.
 ```
+
+## How the exam asks it
+
+```remember
+- RMS $= 0.707V_m$; average (half cycle) $= 0.637V_m$; form factor 1.11; crest factor 1.414.
+- R: in phase; L: I lags 90°; C: I leads 90°.
+- $Z = R + j(X_L - X_C)$, $X_L = \omega L$, $X_C = 1/(\omega C)$.
+```
+
+**Typical GATE-style question:** A sinusoid has a peak value of 100 V. Its rms value is (A) 63.7 V (B) 70.7 V (C) 100 V (D) 141.4 V. Answer: (B).

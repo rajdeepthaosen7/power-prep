@@ -1,3 +1,5 @@
+Parallel resonance is the mirror image. Now the L and C currents cancel each other, so the line current is as small as possible and the circuit's impedance is as large as possible. A tank circuit at resonance looks almost like an open circuit to the supply.
+
 ## Ideal parallel LC (tank) circuit
 
 ```formula
@@ -65,3 +67,13 @@ $250$
 | Below $f_0$ | capacitive | inductive |
 | Above $f_0$ | inductive | capacitive |
 | Called | acceptor circuit | rejector circuit |
+
+## How the exam asks it
+
+```remember
+- Ideal tank: $\omega_0 = 1/\sqrt{LC}$, $Z \to \infty$, line current minimum.
+- Practical tank: $\omega_0 = \sqrt{\dfrac{1}{LC} - \dfrac{R^2}{L^2}}$; dynamic impedance $= L/(CR)$.
+- Series: acceptor (Z min); parallel: rejector (Z max).
+```
+
+**Typical GATE-style question:** At resonance, a parallel LC tank circuit offers (A) zero impedance (B) maximum impedance (C) impedance equal to R (D) capacitive impedance. Answer: (B).

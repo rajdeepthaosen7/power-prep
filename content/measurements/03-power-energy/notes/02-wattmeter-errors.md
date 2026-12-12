@@ -113,7 +113,7 @@ Phantom loading is used because **the power consumed during calibration is very 
 - "±1 % of **full scale**" → a fixed number of watts at every reading, so the **percentage** error grows at low readings. Always use a meter near full scale.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - PC on supply side → reads + CC loss; for small current (high-Z load).
@@ -128,3 +128,5 @@ Phantom loading is used because **the power consumed during calibration is very 
 - High load impedance → supply side (not load side).
 - "% of true value" vs "% of full scale" give different bands.
 ```
+
+**Typical GATE-style question:** In a wattmeter, the error caused by pressure-coil inductance makes it read (A) low on lagging pf loads (B) high on lagging pf loads (C) correctly at all pf (D) zero at unity pf. Answer: (B)

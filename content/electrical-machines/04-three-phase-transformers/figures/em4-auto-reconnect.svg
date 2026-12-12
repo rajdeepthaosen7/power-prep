@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 300">
+<polyline points="260.0,40.0 251.0,48.8 269.0,57.5 251.0,66.2 269.0,75.0 251.0,83.8 269.0,92.5 251.0,101.2 260.0,110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="260.0,110.0 251.0,117.0 269.0,124.0 251.0,131.0 269.0,138.0 251.0,145.0 269.0,152.0 251.0,159.0 269.0,166.0 251.0,173.0 269.0,180.0 251.0,187.0 269.0,194.0 251.0,201.0 269.0,208.0 251.0,215.0 269.0,222.0 251.0,229.0 269.0,236.0 251.0,243.0 260.0,250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="260.0" cy="110.0" r="3.5" fill="currentColor"/>
+<line x1="260.0" y1="40.0" x2="430.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="250.0" x2="430.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="110.0" x2="100.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="250.0" x2="100.0" y2="250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="430.0" cy="40.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="430.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="100.0" cy="110.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="100.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="244.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">220 V winding</text>
+<text x="244.0" y="91.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">(series)</text>
+<text x="278.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">1100 V winding</text>
+<text x="278.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">(common)</text>
+<text x="86.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1100 V in</text>
+<text x="444.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1320 V out</text>
+<line x1="330.0" y1="28.0" x2="391.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="400.0,28.0 391.0,32.0 391.0,23.9" fill="#e5484d"/>
+<text x="365.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">68.2 A (rated current of the 220 V winding)</text>
+<text x="270.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1320 V × 68.2 A = 90 kVA from a 15 kVA two-winding transformer</text>
+</svg>

@@ -31,3 +31,13 @@ DSM-5 groups **intellectual disability, autism spectrum disorder (ASD), ADHD**, 
 - **Multiple personality disorder** is now called **dissociative identity disorder (DID)**.
 - **OCD** (obsessive-compulsive **disorder**, anxiety-related) differs from obsessive-compulsive **personality** disorder.
 ```
+
+## How the exam asks it
+
+```remember
+- DSM is published by the American Psychiatric Association (latest DSM-5-TR, 2022); WHO uses ICD-11.
+- Cluster A odd, B dramatic, C anxious.
+- Schizophrenia is psychotic, not a personality disorder; multiple personality = DID.
+```
+
+**Typical APSC question:** Borderline personality disorder belongs to which cluster? (A) A (B) B (C) C (D) none. Answer: (B)

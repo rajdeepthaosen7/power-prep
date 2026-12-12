@@ -1,3 +1,5 @@
+A 132 kV line carrying 800 A would melt any ordinary meter and kill anyone reading it. So we put a small transformer around the line that hands the meter a safe copy of the current: 800 A in the line becomes 5 A in the meter circuit, in the same shape and phase. Read the meter, multiply by the ratio, and you know the line current. That little transformer is the current transformer, and its one golden rule (never open its secondary) comes up again and again in exams.
+
 ## Why instrument transformers?
 
 Ordinary meters and relays cannot be connected directly to a 132 kV line carrying 1000 A. **Instrument transformers** scale the current and voltage down to standard, safe values and **isolate** the meters from the high voltage.
@@ -31,6 +33,8 @@ $50$ A
 :::answer
 **50 A.**
 ```
+
+![A bar-primary CT: the line is the single primary turn; the secondary feeds the ammeter](fig:me4-ct)
 
 ## A CT is different from a power transformer
 
@@ -86,3 +90,14 @@ To reduce CT errors: high-permeability, low-loss core (to cut exciting current),
 ```
 
 Measuring CTs must be accurate at normal currents; **protection CTs** must not saturate at many times rated current (they have a high accuracy-limit factor).
+
+## How the exam asks it
+
+```remember
+- CT: primary in **series**, secondary rated **5 A or 1 A**, works nearly **short-circuited**.
+- **Never open** a CT secondary on load: core saturates, very high voltage appears.
+- Line current = reading × nominal ratio; ratio error and phase angle error come from the exciting current.
+- Errors go down with a low burden and a good core; **turns compensation** removes a turn or two from the secondary.
+```
+
+**Typical GATE-style question:** The secondary of a current transformer is open-circuited while primary current flows. The result is (A) zero secondary voltage (B) very high voltage across the secondary and core saturation (C) no effect (D) the primary current falls to zero. Answer: (B)

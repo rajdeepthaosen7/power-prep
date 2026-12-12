@@ -115,8 +115,10 @@ $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 - Time scaling $x(at)$: energy divides by $|a|$ (the signal lasts $1/|a|$ as long); for a periodic signal the average, RMS and power do **not** change.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $x(t - t_0)$: delay by $t_0$ (right); $x(-t)$: mirror; $x(at)$: compress if $a > 1$, stretch if $a < 1$.
 - For $x(at + b)$: a point at $t_x$ moves to $t = (t_x - b)/a$. Or shift first, then scale.
 - Discrete: $x[Mn]$ keeps every $M$-th sample and loses the rest; order of operations matters; check by substituting.
+
+**Typical GATE-style question:** If x(t) is nonzero only for 0 ≤ t ≤ 4, then x(2t − 2) is nonzero for (A) 0 ≤ t ≤ 2 (B) 1 ≤ t ≤ 3 (C) 2 ≤ t ≤ 6 (D) −1 ≤ t ≤ 1. Answer: (B)

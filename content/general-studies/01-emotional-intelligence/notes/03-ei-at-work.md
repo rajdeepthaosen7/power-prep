@@ -40,3 +40,13 @@ The first four build a positive climate and draw most on EI.
 - EI and **well-being** are positively associated (Zeidner and others): people with higher EI tend to report higher well-being.
 - Assertiveness that wins for yourself without noticing your own style shows weak **perceiving** (self-awareness) of emotions.
 ```
+
+## How the exam asks it
+
+```remember
+- Empathy = feeling with someone; sympathy = feeling for someone.
+- Goleman's six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
+- Dark Triad: narcissism, Machiavellianism, psychopathy.
+```
+
+**Typical APSC question:** A leader who says "People come first" and builds harmony is using which Goleman style? (A) pacesetting (B) commanding (C) affiliative (D) visionary. Answer: (C)

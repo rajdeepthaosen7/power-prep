@@ -10,6 +10,8 @@ To say how good an underdamped response is, we use a few standard numbers read o
 - **Settling time** $t_s$: time after which the response stays within a band (2 % or 5 %) of the final value.
 ```
 
+![Peak time, peak overshoot and settling time on one step response](fig:ct2-second)
+
 ## The formulas and where they come from
 
 Start from the underdamped response of topic 3:
@@ -96,7 +98,7 @@ $4$ rad/s
 $\zeta = 0.5$, $\omega_n = 4$ rad/s → $T(s) = \dfrac{16}{s^2 + 4s + 16}$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $t_p = \pi/\omega_d$; $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$; $t_s = 4/(\zeta\omega_n)$ (2 %), $3/(\zeta\omega_n)$ (5 %).
@@ -108,3 +110,5 @@ $\zeta = 0.5$, $\omega_n = 4$ rad/s → $T(s) = \dfrac{16}{s^2 + 4s + 16}$.
 - Use $\omega_d$ (not $\omega_n$) in $t_p$.
 - In $t_s$ use $\zeta\omega_n$, the real part, not $\omega_n$ alone.
 ```
+
+**Typical GATE-style question:** A unit-step response has 16.3 % peak overshoot. The damping ratio is about (A) 0.3 (B) 0.5 (C) 0.6 (D) 0.707. Answer: (B).

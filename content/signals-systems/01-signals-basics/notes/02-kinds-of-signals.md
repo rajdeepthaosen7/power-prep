@@ -176,10 +176,12 @@ $N_0 = 16$
 (Do not confuse with a **causal system**, Topic 7.)
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Even: $x(-t) = x(t)$; odd: $x(-t) = -x(t)$ (and $x(0) = 0$). Every signal = $x_e + x_o$ with $x_e = \frac{x(t) + x(-t)}{2}$, $x_o = \frac{x(t) - x(-t)}{2}$.
 - Periodic: $x(t + T) = x(t)$; $\cos\omega t$ has $T_0 = 2\pi/\omega$; $e^{j\omega_0 t}$ has $2\pi/\omega_0$.
 - Sum of periodic signals is periodic only if the ratio of periods is rational; $T_0$ = LCM of periods ($\omega_0$ = HCF of frequencies).
 - $\cos\Omega_0 n$ is periodic only if $\Omega_0/2\pi$ is rational; $N_0$ = denominator in lowest terms.
 - Causal signal: zero before $t = 0$.
+
+**Typical GATE-style question:** The signal x(t) = cos 2t + sin 3t is (A) not periodic (B) periodic with period π (C) periodic with period 2π (D) periodic with period 6π. Answer: (C), because the LCM of π and 2π/3 is 2π.

@@ -1,3 +1,5 @@
+Braking a motor means turning it into a generator for a while. Where that generated energy goes (back to the supply, into a resistor, or fighting a reversed supply) is the whole difference between regenerative, dynamic and plugging braking. The rest of the note is how converters change the speed of dc and induction motors.
+
 ## Braking of motors
 
 ```definition
@@ -48,3 +50,13 @@ At light load the armature current of a single-phase (or semi-converter) drive c
 - **V/f control** (VSI inverter): constant flux, wide speed range — the standard industrial drive.
 - **Rotor resistance control** (chopper in the rotor circuit) and **slip-power recovery** (static Kramer/Scherbius) for wound-rotor motors.
 - **Vector (field-oriented) control:** controls flux and torque separately like a DC motor; fast response.
+
+## How the exam asks it
+
+```remember
+- Regenerative braking returns energy to the supply; dynamic braking burns it in a resistor; plugging reverses the supply and takes the most current.
+- DC drive: armature voltage control below base speed (constant torque), field weakening above it (constant power).
+- Induction motor: keep V/f constant below base speed so the flux stays constant.
+```
+
+**Typical GATE-style question:** To keep the air-gap flux constant when an induction motor's speed is reduced by lowering the supply frequency, one should (A) keep V constant (B) keep V/f constant (C) keep f/V² constant (D) raise V. Answer: (B)

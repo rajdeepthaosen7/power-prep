@@ -56,7 +56,7 @@ Full subtractor: $D = A\oplus B\oplus B_{in}$, $B_{out} = \bar AB + \bar AB_{in}
 
 In practice subtraction is done with an adder using **2's complement**: $A - B = A + \bar B + 1$ (invert B, set the carry-in to 1).
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Half adder: $S = A\oplus B$, $C = AB$.
@@ -67,3 +67,5 @@ In practice subtraction is done with an adder using **2's complement**: $A - B =
 ```watchout
 - Half subtractor borrow is $\bar AB$, not $A\bar B$.
 ```
+
+**Typical GATE-style question:** The carry output of a full adder with inputs A, B and carry-in C is (A) A ⊕ B ⊕ C (B) AB + BC + CA (C) ABC (D) A + B + C. Answer: (B)

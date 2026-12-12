@@ -1,0 +1,110 @@
+A double integral $\iint_R f(x, y)\,dx\,dy$ adds up $f$ over a region $R$ of the $xy$ plane. If $f$ is a height, the answer is the **volume** under the surface; if $f = 1$, it is the **area** of $R$. GATE asks you to set up the limits, change the order, or work out a small volume.
+
+## Working out a double integral
+
+```formula
+- Do the **inner** integral first, holding the outer variable fixed, then the outer one.
+- Rectangle $a \le x \le b$, $c \le y \le d$: limits are all constants, and the order does not matter.
+- If $f(x, y) = g(x)h(y)$ on a rectangle: $\iint f = \left(\int g\,dx\right)\left(\int h\,dy\right)$.
+- Region between curves: for each fixed $x$ from $a$ to $b$, $y$ runs from the lower curve $y_1(x)$ to the upper curve $y_2(x)$:
+$$\int_{x=a}^{b}\int_{y = y_1(x)}^{y_2(x)} f(x, y)\,dy\,dx$$
+- **Volume** under $z = f(x, y)$ over $R$: $\iint_R f\,dA$. **Area** of $R$: $\iint_R 1\,dA$.
+```
+
+```example Worked example 1: a rectangle
+Find $\displaystyle\int_0^1\int_0^2 xy^2\,dy\,dx$.
+:::given a rectangle and a product $x \cdot y^2$
+:::find the value
+:::step Split into two single integrals.
+$\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
+:::step Each one.
+$\tfrac12 \times \tfrac83$
+:::answer $\ans{\tfrac43}$
+```
+
+```example Worked example 2: volume over a triangle (GATE 2015 style)
+Find the volume under $z = e^{y}$ over the triangle bounded by $y = x$, $y = 0$ and $x = 1$.
+:::given the triangle: for each $x$ from 0 to 1, $y$ goes from 0 up to $x$
+:::find the volume
+:::step Inner integral in $y$.
+$\int_0^x e^y\,dy = e^x - 1$
+:::step Outer integral in $x$.
+$\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
+:::answer $\ans{e - 2 \approx 0.718}$
+```
+
+```example Worked example 3: a region between two curves
+Set up and find the area of the region where $y > x^2$ and $x > y^2$ (inside the unit square).
+:::given the curves $y = x^2$ and $x = y^2$ (that is $y = \sqrt x$) meet at $(0, 0)$ and $(1, 1)$
+:::find the area
+:::step For each $x$ from 0 to 1, $y$ runs from $x^2$ (lower) to $\sqrt{x}$ (upper).
+$\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
+:::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
+$\tfrac13$
+:::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+```
+
+## Changing the order of integration
+
+```example Worked example 4: reversing the order
+Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
+:::given for each $x$ in $[0, 1]$, $y$ runs from $x$ to 1: the triangle above the line $y = x$
+:::find the same region with $x$ inside
+:::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
+$\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
+:::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+```
+
+## Change of variables and polar form
+
+```formula
+- New variables $u(x, y)$, $v(x, y)$: $dx\,dy = |J|\,du\,dv$, where $J = \dfrac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix}$.
+- Polar: $x = r\cos\theta$, $y = r\sin\theta$, $\;dx\,dy = r\,dr\,d\theta$.
+- Change the **limits** too: find where the old boundaries go in the new variables.
+```
+
+```example Worked example 5: change of variables
+Rewrite $\displaystyle\int_0^4\int_{y}^{y + 2} (x - y)\,dx\,dy$ using $u = x - y$, $v = y$.
+:::given $\given{x = u + v, \; y = v}$
+:::find the new integral
+:::step Jacobian: $x_u = 1$, $x_v = 1$, $y_u = 0$, $y_v = 1$.
+$J = 1 \cdot 1 - 1 \cdot 0 = 1$
+:::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
+$u: 0 \to 2, \; v: 0 \to 4$
+:::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+```
+
+```example Worked example 6: polar form
+Find $\displaystyle\iint_R (x^2 + y^2)\,dx\,dy$ over the disc $x^2 + y^2 \le 4$.
+:::given $x^2 + y^2 = r^2$, $r$ from 0 to 2, $\theta$ from 0 to $2\pi$
+:::find the value
+:::step Change to polar, remembering the extra $r$.
+$\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
+:::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
+$8\pi$
+:::answer $\ans{8\pi \approx 25.1}$
+```
+
+```remember
+- Draw the region before writing limits.
+- Inner limits may depend on the outer variable, never the other way round.
+- Polar: $dx\,dy = r\,dr\,d\theta$. Change of variables: multiply by $|J|$.
+```
+
+```watchout
+- The outer limits must be **numbers**. An answer like $\int_{y = x^2}^{1}\int_{x = y^2}^{1}$ has variables outside, so it cannot be right.
+- Do not forget the $r$ in polar form, or the Jacobian when you substitute.
+```
+
+## Exercise 2F
+
+1. Find $\displaystyle\int_0^2\int_0^3 (x + y)\,dy\,dx$.
+2. Find $\displaystyle\int_0^1\int_0^x y\,dy\,dx$.
+3. Find the volume under $z = x + y$ over the square $0 \le x \le 1$, $0 \le y \le 1$.
+4. Reverse the order of $\displaystyle\int_0^2\int_0^{x} f\,dy\,dx$.
+5. Find the area between $y = x$ and $y = x^2$ as a double integral.
+6. Find $\displaystyle\iint dx\,dy$ over the disc $x^2 + y^2 \le 9$ using polar form.
+7. With $u = x + y$, $v = x - y$, find $|J| = \left|\dfrac{\partial(x, y)}{\partial(u, v)}\right|$.
+8. Find $\displaystyle\int_0^1\int_0^1 e^{x + y}\,dx\,dy$.
+
+**Answers:** 1. 15 2. $\tfrac16$ 3. 1 4. $\int_0^2\int_y^2 f\,dx\,dy$ 5. $\int_0^1\int_{x^2}^{x} dy\,dx = \tfrac16$ 6. $9\pi$ 7. $\tfrac12$ 8. $(e - 1)^2 \approx 2.95$

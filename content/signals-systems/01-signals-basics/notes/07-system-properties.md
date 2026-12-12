@@ -195,7 +195,7 @@ A system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a 
 *A derivative needs values just before $t$, so it counts as having memory. **Its output is made of impulses, which are not bounded.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Memoryless: only $x$ at the same time. Causal: no future input (check every argument and every upper limit at a negative and a positive $t$).
 - Linear: zero in, zero out, and $x$ only to the first power (multipliers may depend on $t$).
@@ -203,3 +203,5 @@ A system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a 
 - BIBO stable: every bounded input gives a bounded output; integrator and accumulator are unstable.
 - Invertible: input can be recovered; $x^2$, $d/dt$ and systems that zero out samples are not.
 - $x(t - \tau)$ into $h(t - \tau)$ gives $y(t - 2\tau)$.
+
+**Typical GATE-style question:** The system y(t) = x(t) cos t is (A) linear and time-invariant (B) linear and time-varying (C) nonlinear and time-invariant (D) nonlinear and time-varying. Answer: (B)

@@ -134,3 +134,7 @@ Swap $v \leftrightarrow i$ and $C \leftrightarrow L$ and every capacitor result 
 | Real coil | $v = Ri + L\,di/dt$ |
 | Energy | $\tfrac12Li^2 = \lambda^2/2L$ |
 | No coupling | combine like resistors |
+
+## How the exam asks it
+
+**Typical GATE-style question:** The current in a 2 H inductor rises from 0 to 3 A. The energy stored is (A) 3 J (B) 6 J (C) 9 J (D) 18 J. Answer: (C), $\tfrac12 \times 2 \times 9$.

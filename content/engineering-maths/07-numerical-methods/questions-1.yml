@@ -1,0 +1,234 @@
+# Numerical methods PYQs: roots, Newton-Raphson, numerical integration, Euler's method, least squares (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+
+# ---------------- Roots and the bisection method ----------------
+
+- key: gate-2015-s1-q12
+  topic: nm-roots-bisection
+  sources: [{code: GATE-2015, q: "S1-Q12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?
+  options:
+    - {label: A, md: '$f(a)\cdot f(b) = 0$'}
+    - {label: B, md: '$f(a)\cdot f(b) < 0$'}
+    - {label: C, md: '$f(a)\cdot f(b) > 0$', correct: true}
+    - {label: D, md: '$f(a)/f(b) \le 0$'}
+  solution: |
+    **Idea:** a continuous curve with no root never crosses zero, so it keeps one sign. See *Roots of equations and the bisection method → Worked example 2*.
+
+    **Steps:**
+    - No root in $[a, b]$, so $f(x) \ne 0$ at every point, the ends included. That rules out (A).
+    - If $f(a)$ and $f(b)$ had opposite signs, the curve would have to cross zero in between. So they have the **same** sign.
+    - Same sign means $f(a)\cdot f(b) > 0$ (and $f(a)/f(b) > 0$, so (D) is false too). Answer **(C)**.
+
+    **Trap:** (B) is the test for a root being **inside** the interval. Official key: C.
+
+- key: gate-2017_1-42
+  topic: nm-roots-bisection
+  sources: [{code: GATE-2017_1, q: "42", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 10, max: 10}
+  stem: |
+    Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
+  options:
+    - {label: A, md: '10', correct: true}
+    - {label: B, md: '9'}
+    - {label: C, md: '11'}
+    - {label: D, md: '1000'}
+  solution: |
+    **Idea:** each bisection step halves the bracket. See *Roots of equations and the bisection method → Worked example 4*.
+
+    **Steps:**
+    - Width $b - a = 2 - 1 = 1$. After $n$ steps the error is at most $\dfrac{1}{2^n}$.
+    - Need $\dfrac{1}{2^n} \le 0.001$, that is $2^n \ge 1000$.
+    - $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
+
+    **Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+
+# ---------------- Newton-Raphson ----------------
+
+- key: gate-2008-35
+  topic: nm-newton-raphson
+  sources: [{code: GATE-2008, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Equation $e^x - 1 = 0$ is required to be solved using Newton's method with an initial guess $x_0 = -1$. Then, after one step of Newton's method, estimate $x_1$ of the solution will be given by
+  options:
+    - {label: A, md: '$0.71828$', correct: true}
+    - {label: B, md: '$0.36784$'}
+    - {label: C, md: '$0.20587$'}
+    - {label: D, md: '$0.00000$'}
+  solution: |
+    **Idea:** one use of $x_1 = x_0 - f(x_0)/f'(x_0)$. See *The Newton-Raphson method → Worked example 1*.
+
+    **Steps:**
+    - $f(x) = e^x - 1$, $f'(x) = e^x$.
+    - $f(-1) = e^{-1} - 1 = -0.63212$, $f'(-1) = e^{-1} = 0.36788$.
+    - $x_1 = -1 - \dfrac{-0.63212}{0.36788} = -1 + 1.71828 = e - 2 = 0.71828$. **(A)**.
+
+    **Trap:** (B) is $e^{-1}$, the slope, not the new guess; (D) is the true root, which one step does not reach.
+
+- key: gate-2009-39
+  topic: nm-newton-raphson
+  sources: [{code: GATE-2009, q: "39", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson's method is given by
+  options:
+    - {label: A, md: '$x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$', correct: true}
+    - {label: B, md: '$x_{k+1} = x_k - \dfrac{117}{x_k}$'}
+    - {label: C, md: '$x_{k+1} = x_k - \dfrac{x_k}{117}$'}
+    - {label: D, md: '$x_{k+1} = x_k - \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$'}
+  solution: |
+    **Idea:** this is the square-root formula. See *The Newton-Raphson method → Worked example 2*.
+
+    **Steps:**
+    - $f(x) = x^2 - 117$, $f'(x) = 2x$.
+    - $x_{k+1} = x_k - \dfrac{x_k^2 - 117}{2x_k} = \dfrac{2x_k^2 - x_k^2 + 117}{2x_k} = \dfrac{x_k^2 + 117}{2x_k}$.
+    - That is $\dfrac12\left(x_k + \dfrac{117}{x_k}\right)$. **(A)**.
+
+    **Trap:** (B) drops the $2x_k$ in the bottom. Check (A) at the root: $x = \sqrt{117}$ gives $\tfrac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$, so the root stays put, as it must.
+
+- key: gate-2013-47
+  topic: nm-newton-raphson
+  sources: [{code: GATE-2013, q: "47", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial guess value as $x_0 = 1.2$ is
+  options:
+    - {label: A, md: '$-0.82$'}
+    - {label: B, md: '$0.49$'}
+    - {label: C, md: '$0.705$', correct: true}
+    - {label: D, md: '$1.69$'}
+  solution: |
+    **Idea:** one Newton-Raphson step. See *The Newton-Raphson method → Worked example 1*.
+
+    **Steps:**
+    - $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
+    - $f'(x) = 3x^2 + 2$, so $f'(1.2) = 4.32 + 2 = 6.32$.
+    - $x_1 = 1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = 0.705$. **(C)**.
+
+    **Trap:** (B) $0.49$ is the correction $f/f'$, not the new guess; (D) $1.69$ adds it instead of subtracting.
+
+- key: gate-2014-s3-q28
+  topic: nm-newton-raphson
+  sources: [{code: GATE-2014, q: "S3-Q28", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.05, max: 0.07}
+  stem: |
+    The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x_0$ is taken as $1.0$, then the absolute error observed at 2nd iteration is __________.
+  options:
+    - {label: A, md: '0.06', correct: true}
+    - {label: B, md: '0.37'}
+    - {label: C, md: '0.69'}
+    - {label: D, md: '0.31'}
+  solution: |
+    **Idea:** do two steps, then compare with the true root, which is $x = 0$. See *The Newton-Raphson method → Worked example 3*.
+
+    **Steps:**
+    - $x_{n+1} = x_n - \dfrac{e^{x_n} - 1}{e^{x_n}} = x_n - 1 + e^{-x_n}$.
+    - $x_1 = 1 - 1 + e^{-1} = 0.3679$.
+    - $x_2 = 0.3679 - 1 + e^{-0.3679} = 0.3679 - 1 + 0.6922 = 0.0601$.
+    - True root $0$, so the absolute error is $|0.0601 - 0| \approx 0.06$.
+
+    **Trap:** 0.37 is the error after the **first** iteration. Official key: 0.05 to 0.07.
+
+# ---------------- Numerical integration ----------------
+
+- key: gate-2008-37
+  topic: nm-integration
+  sources: [{code: GATE-2008, q: "37", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$ indicates a unit step function. If $x(0^-) = 0$, then value of $x$ at $t = 0.01$ s will be given by:
+  options:
+    - {label: A, md: '$0.00099$'}
+    - {label: B, md: '$0.00495$'}
+    - {label: C, md: '$0.0099$', correct: true}
+    - {label: D, md: '$0.0198$'}
+  solution: |
+    **Idea:** one trapezoidal step, $x(h) = x(0) + \dfrac h2\big[g(0) + g(h)\big]$. See *Numerical integration: trapezoidal and Simpson's rules → Worked example 5*.
+
+    **Steps:**
+    - The step switches on at $t = 0$, so $g(0) = e^{0} = 1$ and $g(0.01) = e^{-0.02} = 0.9802$.
+    - $x(0.01) = 0 + \dfrac{0.01}{2}(1 + 0.9802) = 0.005 \times 1.9802 = 0.0099$. **(C)**.
+    - Check: the exact value $\tfrac12(1 - e^{-0.02}) = 0.0099$ agrees.
+
+    **Trap:** (B) uses only one end ($0.005 \times 0.99$); (D) forgets the $\tfrac12$; (A) is ten times too small. Count the zeros carefully.
+
+# ---------------- Euler's method ----------------
+
+- key: gate-2007-23
+  topic: nm-euler
+  sources: [{code: GATE-2007, q: "23", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler's numerical integration method with a time step $\Delta T > 0$. What is the maximum permissible value of $\Delta T$ to ensure stability of the solution of the corresponding discrete time equation?
+  options:
+    - {label: A, md: '$1$'}
+    - {label: B, md: '$\tau/2$'}
+    - {label: C, md: '$\tau$'}
+    - {label: D, md: '$2\tau$', correct: true}
+  solution: |
+    **Idea:** forward Euler on a decay with time constant $\tau$ is stable for steps up to $2\tau$. See *Euler's method and other step-by-step methods → Worked example 4*.
+
+    **Steps:**
+    - Euler: $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
+    - Let $e_n = x_n - 1$. Then $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
+    - Stable when $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$, that is $0 < \Delta T \le 2\tau$. **(D)**.
+
+    **Trap:** $\Delta T = \tau$ is where the answer stops wiggling (it jumps to the final value in one step), not where it becomes unstable.
+
+# ---------------- Least squares ----------------
+
+- key: gate-2023-35
+  topic: nm-least-squares
+  sources: [{code: GATE-2023, q: "35", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 0.99, max: 1.01}
+  stem: |
+    Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is __________ (Round off to 2 decimal places).
+  options:
+    - {label: A, md: '1.00', correct: true}
+    - {label: B, md: '1.93'}
+    - {label: C, md: '2.00'}
+    - {label: D, md: '1.40'}
+  solution: |
+    **Idea:** the $x$ values $-1, 0, 1$ add up to zero, so the slope is $\sum xy / \sum x^2$. See *Fitting a straight line by least squares → Worked example 2*.
+
+    **Steps:**
+    - $\sum xy = (-1)(0.8) + 0 + (1)(2.8) = 2.0$.
+    - $\sum x^2 = 1 + 0 + 1 = 2$.
+    - Slope $b = \dfrac{2.0}{2} = 1.00$. (The intercept is $\bar y = 1.93$.)
+
+    **Trap:** 1.93 is the intercept, not the slope; 2.00 is $\sum xy$ before dividing by $\sum x^2$.

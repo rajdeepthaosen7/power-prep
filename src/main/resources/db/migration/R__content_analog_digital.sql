@@ -166,12 +166,14 @@ Check with weights: $-128 + 64 + 32 + 4 + 1 = -27$. ✓
 - **Parity bit**: added to make the number of 1s even (even parity) or odd (odd parity), to detect single-bit errors.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Place values; conversions by repeated division (integers) and multiplication (fractions).
 - Hex = 4 bits, octal = 3 bits per digit.
 - 2''s complement = invert + 1; MSB is the sign; 8 bits: −128 to +127.
 - BCD uses 0000–1001 only; Gray code changes one bit at a time.
+
+**Typical GATE-style question:** The 2''s complement of the 8-bit number 0000 0110 (decimal 6) is (A) 1111 1001 (B) 1111 1010 (C) 1000 0110 (D) 0000 0101. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates'), 1, 'Logic gates', '## The basic gates
 
@@ -243,11 +245,13 @@ $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - AND: all 1; OR: any 1; NAND: any 0; NOR: all 0; XOR: different; XNOR: equal.
 - NAND and NOR are universal; NAND–NAND = AND–OR.
 - XOR of many inputs = odd parity; $X \oplus \bar X = 1$.
+
+**Typical GATE-style question:** Which gate gives output 1 only when its two inputs are different? (A) NAND (B) XNOR (C) XOR (D) NOR. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-boolean-algebra'), 1, 'Boolean algebra', '## Laws of Boolean algebra
 
@@ -330,11 +334,13 @@ $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
 :::answer $\ans{F = \prod M(2, 4, 6)}$
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - De Morgan, absorption, $A + \bar AB = A + B$, $A + BC = (A + B)(A + C)$, consensus.
 - Minterm: product true for one row; maxterm: sum false for one row.
 - $\sum m(\text{ones}) = \prod M(\text{zeros})$.
+
+**Typical GATE-style question:** The expression A + A''B simplifies to (A) A (B) B (C) A + B (D) AB. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps'), 1, 'Karnaugh maps', '## The Karnaugh map
 
@@ -409,13 +415,65 @@ $(\bar C + D)$
 Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
 ```
 
-## Summary of this topic
+![A 4-variable K-map: one square group and one corner group give F = BD + B''D''](fig:ad1-kmap)
+
+## How the exam asks it
 
 - Gray-code order 00, 01, 11, 10; edges and corners are neighbours.
 - Biggest groups of 1, 2, 4, 8; fewest groups; don''t cares only if they help.
 - SOP from 1s; POS from 0s (complemented literals).
 - Prime implicant: a group that cannot grow; essential: covers a 1 no other covers.
+
+**Typical GATE-style question:** In a 4-variable K-map, a group of 8 adjacent 1s gives a term with (A) 3 literals (B) 2 literals (C) 1 literal (D) 0 literals. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps') AND cs.slug = 'main'), 'ad1-kmap', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 330">
+<line x1="170.0" y1="70.0" x2="394.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="70.0" x2="170.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="126.0" x2="394.0" y2="126.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="226.0" y1="70.0" x2="226.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="182.0" x2="394.0" y2="182.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="282.0" y1="70.0" x2="282.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="238.0" x2="394.0" y2="238.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="338.0" y1="70.0" x2="338.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="294.0" x2="394.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="394.0" y1="70.0" x2="394.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="198.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
+<text x="152.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
+<text x="254.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
+<text x="152.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
+<text x="310.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<text x="152.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<text x="366.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="152.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="140.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB \ CD</text>
+<text x="198.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="254.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="310.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="366.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="198.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="254.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="310.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="366.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="198.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="254.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="310.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="366.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="198.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="254.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="310.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
+<text x="366.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="232" y="132" width="100" height="100" rx="14" stroke="#1f9d55" fill="none" stroke-width="2.4"/>
+<rect x="178" y="78" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<rect x="346" y="78" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<rect x="178" y="246" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<rect x="346" y="246" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<text x="430.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green square: B = 1 and D = 1 → BD</text>
+<text x="430.0" y="166.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue corners wrap round the edges:</text>
+<text x="430.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">B = 0 and D = 0 → B''D''</text>
+<text x="430.0" y="220.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">F = BD + B''D''</text>
+<text x="330.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rows and columns go 00, 01, 11, 10 (Gray code), so neighbours differ in one bit</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
 ### Formulas and rules
@@ -512,7 +570,7 @@ Full subtractor: $D = A\oplus B\oplus B_{in}$, $B_{out} = \bar AB + \bar AB_{in}
 
 In practice subtraction is done with an adder using **2''s complement**: $A - B = A + \bar B + 1$ (invert B, set the carry-in to 1).
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Half adder: $S = A\oplus B$, $C = AB$.
@@ -523,6 +581,8 @@ In practice subtraction is done with an adder using **2''s complement**: $A - B 
 ```watchout
 - Half subtractor borrow is $\bar AB$, not $A\bar B$.
 ```
+
+**Typical GATE-style question:** The carry output of a full adder with inputs A, B and carry-in C is (A) A ⊕ B ⊕ C (B) AB + BC + CA (C) ABC (D) A + B + C. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux'), 1, 'Multiplexers, demultiplexers and decoders', '## The multiplexer (data selector)
 
@@ -535,6 +595,8 @@ A **multiplexer (MUX)** has $2^n$ data inputs, $n$ **select lines** and one outp
 $$Y = \bar S_1\bar S_0I_0 + \bar S_1S_0I_1 + S_1\bar S_0I_2 + S_1S_0I_3$$
 Select lines needed: $n = \log_2(\text{number of inputs})$ — 4:1 → 2, 8:1 → 3, 16:1 → 4.
 ```
+
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:ad2-mux)
 
 ## Building bigger MUXes
 
@@ -598,7 +660,7 @@ A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n
 - **Encoder** ($2^n$-to-$n$): the reverse; gives the binary code of the one active input. A **priority encoder** gives the code of the highest-priority active input when several are active.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $2^n$:1 MUX ↔ $n$ select lines.
@@ -610,7 +672,36 @@ A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n
 ```watchout
 - Read the MSB/LSB of the select lines carefully; $I_3$ corresponds to "11".
 ```
+
+**Typical GATE-style question:** The number of select lines needed for a 16-to-1 multiplexer is (A) 2 (B) 4 (C) 8 (D) 16. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-mux', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 320">
+<polygon points="230,50 320,85 320,215 230,250" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="84.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I0</text>
+<text x="238.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="150.0" y1="125.0" x2="230.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="129.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I1</text>
+<text x="238.0" y="129.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="150.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="174.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I2</text>
+<text x="238.0" y="174.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="150.0" y1="215.0" x2="230.0" y2="215.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="219.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I3</text>
+<text x="238.0" y="219.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="320.0" y1="150.0" x2="400.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="408.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+<line x1="260.0" y1="238.3" x2="260.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="260.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S1</text>
+<line x1="295.0" y1="224.7" x2="295.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S0</text>
+<text x="275.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 : 1 MUX</text>
+<text x="450.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the select bits S1 S0 pick</text>
+<text x="450.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">which input reaches Y:</text>
+<text x="450.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S1 S0 = 10 → Y = I2</text>
+<text x="450.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2ⁿ inputs need n select lines</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator'), 1, 'Comparators and parity', '## Magnitude comparator
 
 ```definition
@@ -664,7 +755,7 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 - A parity checker XORs all received bits: 0 means no (single-bit) error for even parity.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - 1-bit: $A\bar B$, $\bar AB$, XNOR.
@@ -675,8 +766,12 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 ```watchout
 - "A greater than B" for 2 bits is 6, not 10 (10 would be $A \ge B$).
 ```
+
+**Typical GATE-style question:** For one-bit inputs A and B, the output A > B of a comparator is (A) A''B (B) AB'' (C) A ⊕ B (D) (A ⊕ B)''. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', '## Combinational versus sequential
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', 'A gate forgets everything the moment its inputs change. A flip-flop remembers: it holds one bit until the clock tells it to look again. Every counter, register and memory is built from these one-bit memories, and almost every exam question here is just reading a truth table carefully, one clock edge at a time.
+
+## Combinational versus sequential
 
 ```definition
 - **Combinational circuit:** output depends only on the **present** inputs (adders, MUX).
@@ -781,6 +876,17 @@ Cures: make the clock pulse width shorter than the propagation delay, use **edge
 - **Setup time:** D must be stable for this time **before** the clock edge.
 - **Hold time:** D must stay stable for this time **after** the edge.
 - **Propagation delay:** clock edge to output change.
+
+## How the exam asks it
+
+```remember
+- SR: S = R = 1 is not allowed. JK: J = K = 1 toggles. D: Q follows D. T: T = 1 toggles.
+- Latch is level-triggered; flip-flop is edge-triggered.
+- Race-around happens in a level-triggered JK with J = K = 1 when the clock pulse is longer than the propagation delay; a master-slave or edge-triggered JK cures it.
+- To make a T flip-flop from a JK, tie J = K = T; a D from a JK: J = D, K = D''.
+```
+
+**Typical GATE-style question:** A JK flip-flop with J = K = 1 is clocked. Its output (A) stays the same (B) resets to 0 (C) sets to 1 (D) toggles. Answer: (D)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters'), 1, 'Counters, registers and sequence detectors', '## Counters
 
@@ -828,6 +934,8 @@ $12.5$ MHz
 :::answer
 **12.5 MHz.**
 ```
+
+![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
 
 ## Synchronous counter
 
@@ -888,8 +996,43 @@ Output sequence.
 - **Moore machine:** output depends only on the present state.
 - **Mealy machine:** output depends on state **and** input (usually needs fewer states).
 ```
+
+## How the exam asks it
+
+```remember
+- An n-bit counter has up to $2^n$ states; a mod-N counter needs $\lceil\log_2 N\rceil$ flip-flops.
+- Each ripple stage divides the frequency by 2.
+- Ripple counter delay = n × one flip-flop delay; a synchronous counter''s delay is one flip-flop delay.
+- Ring counter with n flip-flops: n states; Johnson (twisted-ring) counter: 2n states.
+```
+
+**Typical GATE-style question:** A 4-bit Johnson counter has (A) 4 states (B) 8 states (C) 16 states (D) 15 states. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', '## Logic families
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters') AND cs.slug = 'main'), 'ad3-ripple', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 325">
+<polyline points="110,66 110,66 110,40 140,40 140,66 170,66 170,40 200,40 200,66 230,66 230,40 260,40 260,66 290,66 290,40 320,40 320,66 350,66 350,40 380,40 380,66 410,66 410,40 440,40 440,66 470,66 470,40 500,40 500,66 530,66 530,40 560,40 560,66 590,66 590,40 602,40" stroke="currentColor" fill="none" stroke-width="2"/>
+<text x="98.0" y="57.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">clock</text>
+<polyline points="110,126 140,126 140,100 200,100 200,126 260,126 260,100 320,100 320,126 380,126 380,100 440,100 440,126 500,126 500,100 560,100 560,126 602,126" stroke="#2f6bff" fill="none" stroke-width="2"/>
+<text x="98.0" y="117.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Q0</text>
+<polyline points="110,186 200,186 200,160 320,160 320,186 440,186 440,160 560,160 560,186 602,186" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="98.0" y="177.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Q1</text>
+<polyline points="110,246 320,246 320,220 560,220 560,246 602,246" stroke="#e5484d" fill="none" stroke-width="2"/>
+<text x="98.0" y="237.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Q2</text>
+<text x="170.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="230.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="290.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="350.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="410.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="470.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="530.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="590.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="125.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="98.0" y="282.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">count</text>
+<text x="360.0" y="312.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-bit ripple counter: each flip-flop toggles when the one before it falls, so each halves the frequency</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', 'A logic gate on paper is just a truth table, but on a chip it is built from transistors, and the way it is built decides how fast it is, how much power it eats and how much noise it can shrug off. TTL and CMOS are the two families the exam keeps asking about, mostly by comparing their numbers.
+
+## Logic families
 
 A logic family is a type of circuit technology used to build gates. They differ in speed, power and noise immunity.
 
@@ -932,8 +1075,21 @@ $Y = \overline{PQ + RS}$
 ## CMOS
 
 A CMOS inverter is a PMOS (pull-up) and an NMOS (pull-down) in series; only one is on in steady state, so static current is nearly zero. Power is used mainly while switching: $P = CV_{DD}^2f$.
+
+## How the exam asks it
+
+```remember
+- CMOS: lowest static power, high noise margin, high fan-out; power rises with frequency.
+- ECL: fastest (transistors never saturate), highest power.
+- TTL: totem-pole output; open-collector outputs can be wired-ANDed with a pull-up.
+- Noise margin = $V_{OH} - V_{IH}$ (high) and $V_{IL} - V_{OL}$ (low).
+```
+
+**Typical GATE-style question:** The fastest logic family, because its transistors never go into saturation, is (A) TTL (B) CMOS (C) ECL (D) RTL. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters'), 1, 'DAC and ADC', '## Digital-to-analog converter (DAC)
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters'), 1, 'DAC and ADC', 'The real world is analog and a processor is digital, so every measuring system has a converter at its door. A DAC turns a number into a voltage; an ADC turns a voltage into a number. The exam mostly checks two ideas: the size of one step (resolution) and how fast each type of converter works.
+
+## Digital-to-analog converter (DAC)
 
 ```formula
 n-bit DAC with reference $V_{ref}$:
@@ -1001,8 +1157,21 @@ $T_B$
 - Quantisation error: ±½ LSB.
 - Sample-and-hold circuit keeps the input steady during conversion.
 ```
+
+## How the exam asks it
+
+```remember
+- Resolution (step size) of an n-bit DAC = $V_{FS}/(2^n - 1)$ (or $V_{ref}/2^n$, as the question defines).
+- R-2R ladder needs only two resistor values.
+- Flash ADC: fastest, needs $2^n - 1$ comparators. Successive approximation: n clock cycles. Dual slope: slow, accurate, rejects noise.
+- Counter-type ADC: up to $2^n$ clock cycles.
+```
+
+**Typical GATE-style question:** The number of comparators needed in an 8-bit flash ADC is (A) 8 (B) 255 (C) 256 (D) 16. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits'), 1, 'Diode models and circuits', '## The p-n junction diode
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits'), 1, 'Diode models and circuits', 'A diode is a one-way door for current. Almost every diode question becomes easy if you first guess which diodes are on, replace each one by its model (a short, or a 0.7 V drop), solve the circuit, and then check that your guess was right. Clippers and clampers are just clever ways of using that one-way door to cut or shift a waveform.
+
+## The p-n junction diode
 
 ```definition
 **Diode:** a p-n junction that conducts easily in one direction (forward bias: p side positive) and blocks in the other (reverse bias).
@@ -1058,6 +1227,8 @@ PIV $= 2V_m = 28.3$ V
 **28.3 V.**
 ```
 
+![Clipper and clamper outputs for a sine input](fig:ad5-clip)
+
 ## Clippers and clampers
 
 ```definition
@@ -1070,14 +1241,62 @@ PIV $= 2V_m = 28.3$ V
 - Clipper: shape changes, no capacitor (needed).
 - Clamper: shape same, DC level changes; needs $RC \gg T$.
 ```
+
+## How the exam asks it
+
+```remember
+- Silicon diode drop about 0.7 V; germanium about 0.3 V.
+- Clipper: removes the part of the wave beyond a level.
+- Clamper (capacitor + diode): shifts the whole wave so a peak sits at a set level; peak-to-peak stays the same.
+- Assume a state, solve, check the current direction and the voltage across each diode.
+```
+
+**Typical GATE-style question:** A sine wave of 10 V peak is applied to an ideal positive clamper. The output swings between (A) −10 V and +10 V (B) 0 and +20 V (C) 0 and +10 V (D) −20 V and 0. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-zener'), 1, 'Zener regulator and special diodes', '## Zener diode
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits') AND cs.slug = 'main'), 'ad5-clip', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 258">
+<line x1="40.0" y1="142.5" x2="200.5" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.5,142.5 196.5,139.5 196.5,145.5" fill="currentColor"/>
+<line x1="40.0" y1="198.0" x2="40.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,36.0 37.0,42.0 43.0,42.0" fill="currentColor"/>
+<text x="208.5" y="142.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="37.0" y1="99.5" x2="43.0" y2="99.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="99.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vm</text>
+<polyline points="40.0,142.5 40.5,141.6 41.0,140.7 41.5,139.8 42.0,138.9 42.4,138.0 42.9,137.1 43.4,136.2 43.9,135.3 44.4,134.4 44.9,133.5 45.4,132.7 45.9,131.8 46.3,130.9 46.8,130.1 47.3,129.2 47.8,128.3 48.3,127.5 48.8,126.7 49.3,125.8 49.8,125.0 50.3,124.2 50.7,123.4 51.2,122.6 51.7,121.8 52.2,121.0 52.7,120.2 53.2,119.5 53.7,118.7 54.2,118.0 54.6,117.2 55.1,116.5 55.6,115.8 56.1,115.1 56.6,114.4 57.1,113.7 57.6,113.1 58.1,112.4 58.6,111.8 59.0,111.2 59.5,110.6 60.0,110.0 60.5,109.4 61.0,108.8 61.5,108.3 62.0,107.7 62.5,107.2 63.0,106.7 63.4,106.2 63.9,105.7 64.4,105.3 64.9,104.8 65.4,104.4 65.9,104.0 66.4,103.6 66.9,103.2 67.3,102.9 67.8,102.5 68.3,102.2 68.8,101.9 69.3,101.6 69.8,101.4 70.3,101.1 70.8,100.9 71.3,100.7 71.7,100.5 72.2,100.3 72.7,100.1 73.2,100.0 73.7,99.9 74.2,99.8 74.7,99.7 75.2,99.6 75.6,99.6 76.1,99.5 76.6,99.5 77.1,99.5 77.6,99.6 78.1,99.6 78.6,99.7 79.1,99.8 79.6,99.9 80.0,100.0 80.5,100.1 81.0,100.3 81.5,100.5 82.0,100.7 82.5,100.9 83.0,101.1 83.5,101.4 83.9,101.6 84.4,101.9 84.9,102.2 85.4,102.5 85.9,102.9 86.4,103.2 86.9,103.6 87.4,104.0 87.9,104.4 88.3,104.8 88.8,105.3 89.3,105.7 89.8,106.2 90.3,106.7 90.8,107.2 91.3,107.7 91.8,108.3 92.3,108.8 92.7,109.4 93.2,110.0 93.7,110.6 94.2,111.2 94.7,111.8 95.2,112.4 95.7,113.1 96.2,113.7 96.6,114.4 97.1,115.1 97.6,115.8 98.1,116.5 98.6,117.2 99.1,118.0 99.6,118.7 100.1,119.5 100.6,120.2 101.0,121.0 101.5,121.8 102.0,122.6 102.5,123.4 103.0,124.2 103.5,125.0 104.0,125.8 104.5,126.7 104.9,127.5 105.4,128.3 105.9,129.2 106.4,130.1 106.9,130.9 107.4,131.8 107.9,132.7 108.4,133.5 108.9,134.4 109.3,135.3 109.8,136.2 110.3,137.1 110.8,138.0 111.3,138.9 111.8,139.8 112.3,140.7 112.8,141.6 113.2,142.5 113.7,143.4 114.2,144.3 114.7,145.2 115.2,146.1 115.7,147.0 116.2,147.9 116.7,148.7 117.2,149.6 117.6,150.5 118.1,151.4 118.6,152.3 119.1,153.1 119.6,154.0 120.1,154.9 120.6,155.7 121.1,156.6 121.6,157.4 122.0,158.3 122.5,159.1 123.0,159.9 123.5,160.8 124.0,161.6 124.5,162.4 125.0,163.2 125.5,163.9 125.9,164.7 126.4,165.5 126.9,166.2 127.4,167.0 127.9,167.7 128.4,168.4 128.9,169.1 129.4,169.8 129.9,170.5 130.3,171.2 130.8,171.9 131.3,172.5 131.8,173.2 132.3,173.8 132.8,174.4 133.3,175.0 133.8,175.6 134.2,176.1 134.7,176.7 135.2,177.2 135.7,177.7 136.2,178.2 136.7,178.7 137.2,179.2 137.7,179.7 138.2,180.1 138.6,180.5 139.1,180.9 139.6,181.3 140.1,181.7 140.6,182.1 141.1,182.4 141.6,182.7 142.1,183.0 142.6,183.3 143.0,183.6 143.5,183.8 144.0,184.1 144.5,184.3 145.0,184.5 145.5,184.7 146.0,184.8 146.5,185.0 146.9,185.1 147.4,185.2 147.9,185.3 148.4,185.3 148.9,185.4 149.4,185.4 149.9,185.4 150.4,185.4 150.9,185.4 151.3,185.3 151.8,185.3 152.3,185.2 152.8,185.1 153.3,185.0 153.8,184.8 154.3,184.7 154.8,184.5 155.2,184.3 155.7,184.1 156.2,183.8 156.7,183.6 157.2,183.3 157.7,183.0 158.2,182.7 158.7,182.4 159.2,182.1 159.6,181.7 160.1,181.3 160.6,180.9 161.1,180.5 161.6,180.1 162.1,179.7 162.6,179.2 163.1,178.7 163.5,178.2 164.0,177.7 164.5,177.2 165.0,176.7 165.5,176.1 166.0,175.6 166.5,175.0 167.0,174.4 167.5,173.8 167.9,173.2 168.4,172.5 168.9,171.9 169.4,171.2 169.9,170.5 170.4,169.8 170.9,169.1 171.4,168.4 171.8,167.7 172.3,167.0 172.8,166.2 173.3,165.5 173.8,164.7 174.3,163.9 174.8,163.2 175.3,162.4 175.8,161.6 176.2,160.8 176.7,159.9 177.2,159.1 177.7,158.3 178.2,157.4 178.7,156.6 179.2,155.7 179.7,154.9 180.2,154.0 180.6,153.1 181.1,152.3 181.6,151.4 182.1,150.5 182.6,149.6 183.1,148.7 183.6,147.9 184.1,147.0 184.5,146.1 185.0,145.2 185.5,144.3 186.0,143.4 186.5,142.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="260.0" y1="142.5" x2="420.5" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.5,142.5 416.5,139.5 416.5,145.5" fill="currentColor"/>
+<line x1="260.0" y1="198.0" x2="260.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,36.0 257.0,42.0 263.0,42.0" fill="currentColor"/>
+<text x="428.5" y="142.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="257.0" y1="121.0" x2="263.0" y2="121.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="254.0" y="121.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V_B</text>
+<polyline points="260.0,142.5 260.5,141.6 261.0,140.7 261.5,139.8 262.0,138.9 262.4,138.0 262.9,137.1 263.4,136.2 263.9,135.3 264.4,134.4 264.9,133.5 265.4,132.7 265.9,131.8 266.3,130.9 266.8,130.1 267.3,129.2 267.8,128.3 268.3,127.5 268.8,126.7 269.3,125.8 269.8,125.0 270.3,124.2 270.7,123.4 271.2,122.6 271.7,121.8 272.2,121.0 272.7,120.2 273.2,119.5 273.7,118.7 274.2,118.0 274.6,117.2 275.1,116.5 275.6,115.8 276.1,115.1 276.6,114.4 277.1,113.7 277.6,113.1 278.1,112.4 278.6,111.8 279.0,111.2 279.5,110.6 280.0,110.0 280.5,109.4 281.0,108.8 281.5,108.3 282.0,107.7 282.5,107.2 283.0,106.7 283.4,106.2 283.9,105.7 284.4,105.3 284.9,104.8 285.4,104.4 285.9,104.0 286.4,103.6 286.9,103.2 287.3,102.9 287.8,102.5 288.3,102.2 288.8,101.9 289.3,101.6 289.8,101.4 290.3,101.1 290.8,100.9 291.3,100.7 291.7,100.5 292.2,100.3 292.7,100.1 293.2,100.0 293.7,99.9 294.2,99.8 294.7,99.7 295.2,99.6 295.6,99.6 296.1,99.5 296.6,99.5 297.1,99.5 297.6,99.6 298.1,99.6 298.6,99.7 299.1,99.8 299.6,99.9 300.0,100.0 300.5,100.1 301.0,100.3 301.5,100.5 302.0,100.7 302.5,100.9 303.0,101.1 303.5,101.4 303.9,101.6 304.4,101.9 304.9,102.2 305.4,102.5 305.9,102.9 306.4,103.2 306.9,103.6 307.4,104.0 307.9,104.4 308.3,104.8 308.8,105.3 309.3,105.7 309.8,106.2 310.3,106.7 310.8,107.2 311.3,107.7 311.8,108.3 312.3,108.8 312.7,109.4 313.2,110.0 313.7,110.6 314.2,111.2 314.7,111.8 315.2,112.4 315.7,113.1 316.2,113.7 316.6,114.4 317.1,115.1 317.6,115.8 318.1,116.5 318.6,117.2 319.1,118.0 319.6,118.7 320.1,119.5 320.6,120.2 321.0,121.0 321.5,121.8 322.0,122.6 322.5,123.4 323.0,124.2 323.5,125.0 324.0,125.8 324.5,126.7 324.9,127.5 325.4,128.3 325.9,129.2 326.4,130.1 326.9,130.9 327.4,131.8 327.9,132.7 328.4,133.5 328.9,134.4 329.3,135.3 329.8,136.2 330.3,137.1 330.8,138.0 331.3,138.9 331.8,139.8 332.3,140.7 332.8,141.6 333.2,142.5 333.7,143.4 334.2,144.3 334.7,145.2 335.2,146.1 335.7,147.0 336.2,147.9 336.7,148.7 337.2,149.6 337.6,150.5 338.1,151.4 338.6,152.3 339.1,153.1 339.6,154.0 340.1,154.9 340.6,155.7 341.1,156.6 341.6,157.4 342.0,158.3 342.5,159.1 343.0,159.9 343.5,160.8 344.0,161.6 344.5,162.4 345.0,163.2 345.5,163.9 345.9,164.7 346.4,165.5 346.9,166.2 347.4,167.0 347.9,167.7 348.4,168.4 348.9,169.1 349.4,169.8 349.9,170.5 350.3,171.2 350.8,171.9 351.3,172.5 351.8,173.2 352.3,173.8 352.8,174.4 353.3,175.0 353.8,175.6 354.2,176.1 354.7,176.7 355.2,177.2 355.7,177.7 356.2,178.2 356.7,178.7 357.2,179.2 357.7,179.7 358.2,180.1 358.6,180.5 359.1,180.9 359.6,181.3 360.1,181.7 360.6,182.1 361.1,182.4 361.6,182.7 362.1,183.0 362.6,183.3 363.0,183.6 363.5,183.8 364.0,184.1 364.5,184.3 365.0,184.5 365.5,184.7 366.0,184.8 366.5,185.0 366.9,185.1 367.4,185.2 367.9,185.3 368.4,185.3 368.9,185.4 369.4,185.4 369.9,185.4 370.4,185.4 370.9,185.4 371.3,185.3 371.8,185.3 372.3,185.2 372.8,185.1 373.3,185.0 373.8,184.8 374.3,184.7 374.8,184.5 375.2,184.3 375.7,184.1 376.2,183.8 376.7,183.6 377.2,183.3 377.7,183.0 378.2,182.7 378.7,182.4 379.2,182.1 379.6,181.7 380.1,181.3 380.6,180.9 381.1,180.5 381.6,180.1 382.1,179.7 382.6,179.2 383.1,178.7 383.5,178.2 384.0,177.7 384.5,177.2 385.0,176.7 385.5,176.1 386.0,175.6 386.5,175.0 387.0,174.4 387.5,173.8 387.9,173.2 388.4,172.5 388.9,171.9 389.4,171.2 389.9,170.5 390.4,169.8 390.9,169.1 391.4,168.4 391.9,167.7 392.3,167.0 392.8,166.2 393.3,165.5 393.8,164.7 394.3,163.9 394.8,163.2 395.3,162.4 395.8,161.6 396.2,160.8 396.7,159.9 397.2,159.1 397.7,158.3 398.2,157.4 398.7,156.6 399.2,155.7 399.7,154.9 400.2,154.0 400.6,153.1 401.1,152.3 401.6,151.4 402.1,150.5 402.6,149.6 403.1,148.7 403.6,147.9 404.1,147.0 404.5,146.1 405.0,145.2 405.5,144.3 406.0,143.4 406.5,142.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="260.0,142.5 260.5,141.6 261.0,140.7 261.5,139.8 262.0,138.9 262.4,138.0 262.9,137.1 263.4,136.2 263.9,135.3 264.4,134.4 264.9,133.5 265.4,132.7 265.9,131.8 266.3,130.9 266.8,130.1 267.3,129.2 267.8,128.3 268.3,127.5 268.8,126.7 269.3,125.8 269.8,125.0 270.3,124.2 270.7,123.4 271.2,122.6 271.7,121.8 272.2,121.0 272.7,121.0 273.2,121.0 273.7,121.0 274.2,121.0 274.6,121.0 275.1,121.0 275.6,121.0 276.1,121.0 276.6,121.0 277.1,121.0 277.6,121.0 278.1,121.0 278.6,121.0 279.0,121.0 279.5,121.0 280.0,121.0 280.5,121.0 281.0,121.0 281.5,121.0 282.0,121.0 282.5,121.0 283.0,121.0 283.4,121.0 283.9,121.0 284.4,121.0 284.9,121.0 285.4,121.0 285.9,121.0 286.4,121.0 286.9,121.0 287.3,121.0 287.8,121.0 288.3,121.0 288.8,121.0 289.3,121.0 289.8,121.0 290.3,121.0 290.8,121.0 291.3,121.0 291.7,121.0 292.2,121.0 292.7,121.0 293.2,121.0 293.7,121.0 294.2,121.0 294.7,121.0 295.2,121.0 295.6,121.0 296.1,121.0 296.6,121.0 297.1,121.0 297.6,121.0 298.1,121.0 298.6,121.0 299.1,121.0 299.6,121.0 300.0,121.0 300.5,121.0 301.0,121.0 301.5,121.0 302.0,121.0 302.5,121.0 303.0,121.0 303.5,121.0 303.9,121.0 304.4,121.0 304.9,121.0 305.4,121.0 305.9,121.0 306.4,121.0 306.9,121.0 307.4,121.0 307.9,121.0 308.3,121.0 308.8,121.0 309.3,121.0 309.8,121.0 310.3,121.0 310.8,121.0 311.3,121.0 311.8,121.0 312.3,121.0 312.7,121.0 313.2,121.0 313.7,121.0 314.2,121.0 314.7,121.0 315.2,121.0 315.7,121.0 316.2,121.0 316.6,121.0 317.1,121.0 317.6,121.0 318.1,121.0 318.6,121.0 319.1,121.0 319.6,121.0 320.1,121.0 320.6,121.0 321.0,121.0 321.5,121.8 322.0,122.6 322.5,123.4 323.0,124.2 323.5,125.0 324.0,125.8 324.5,126.7 324.9,127.5 325.4,128.3 325.9,129.2 326.4,130.1 326.9,130.9 327.4,131.8 327.9,132.7 328.4,133.5 328.9,134.4 329.3,135.3 329.8,136.2 330.3,137.1 330.8,138.0 331.3,138.9 331.8,139.8 332.3,140.7 332.8,141.6 333.2,142.5 333.7,143.4 334.2,144.3 334.7,145.2 335.2,146.1 335.7,147.0 336.2,147.9 336.7,148.7 337.2,149.6 337.6,150.5 338.1,151.4 338.6,152.3 339.1,153.1 339.6,154.0 340.1,154.9 340.6,155.7 341.1,156.6 341.6,157.4 342.0,158.3 342.5,159.1 343.0,159.9 343.5,160.8 344.0,161.6 344.5,162.4 345.0,163.2 345.5,163.9 345.9,164.7 346.4,165.5 346.9,166.2 347.4,167.0 347.9,167.7 348.4,168.4 348.9,169.1 349.4,169.8 349.9,170.5 350.3,171.2 350.8,171.9 351.3,172.5 351.8,173.2 352.3,173.8 352.8,174.4 353.3,175.0 353.8,175.6 354.2,176.1 354.7,176.7 355.2,177.2 355.7,177.7 356.2,178.2 356.7,178.7 357.2,179.2 357.7,179.7 358.2,180.1 358.6,180.5 359.1,180.9 359.6,181.3 360.1,181.7 360.6,182.1 361.1,182.4 361.6,182.7 362.1,183.0 362.6,183.3 363.0,183.6 363.5,183.8 364.0,184.1 364.5,184.3 365.0,184.5 365.5,184.7 366.0,184.8 366.5,185.0 366.9,185.1 367.4,185.2 367.9,185.3 368.4,185.3 368.9,185.4 369.4,185.4 369.9,185.4 370.4,185.4 370.9,185.4 371.3,185.3 371.8,185.3 372.3,185.2 372.8,185.1 373.3,185.0 373.8,184.8 374.3,184.7 374.8,184.5 375.2,184.3 375.7,184.1 376.2,183.8 376.7,183.6 377.2,183.3 377.7,183.0 378.2,182.7 378.7,182.4 379.2,182.1 379.6,181.7 380.1,181.3 380.6,180.9 381.1,180.5 381.6,180.1 382.1,179.7 382.6,179.2 383.1,178.7 383.5,178.2 384.0,177.7 384.5,177.2 385.0,176.7 385.5,176.1 386.0,175.6 386.5,175.0 387.0,174.4 387.5,173.8 387.9,173.2 388.4,172.5 388.9,171.9 389.4,171.2 389.9,170.5 390.4,169.8 390.9,169.1 391.4,168.4 391.9,167.7 392.3,167.0 392.8,166.2 393.3,165.5 393.8,164.7 394.3,163.9 394.8,163.2 395.3,162.4 395.8,161.6 396.2,160.8 396.7,159.9 397.2,159.1 397.7,158.3 398.2,157.4 398.7,156.6 399.2,155.7 399.7,154.9 400.2,154.0 400.6,153.1 401.1,152.3 401.6,151.4 402.1,150.5 402.6,149.6 403.1,148.7 403.6,147.9 404.1,147.0 404.5,146.1 405.0,145.2 405.5,144.3 406.0,143.4 406.5,142.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="480.0" y1="142.5" x2="640.5" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,142.5 636.5,139.5 636.5,145.5" fill="currentColor"/>
+<line x1="480.0" y1="198.0" x2="480.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="480.0,36.0 477.0,42.0 483.0,42.0" fill="currentColor"/>
+<text x="648.5" y="142.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="477.0" y1="56.6" x2="483.0" y2="56.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="474.0" y="56.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vm</text>
+<polyline points="480.0,142.5 480.5,141.6 481.0,140.7 481.5,139.8 482.0,138.9 482.4,138.0 482.9,137.1 483.4,136.2 483.9,135.3 484.4,134.4 484.9,133.5 485.4,132.7 485.9,131.8 486.3,130.9 486.8,130.1 487.3,129.2 487.8,128.3 488.3,127.5 488.8,126.7 489.3,125.8 489.8,125.0 490.3,124.2 490.7,123.4 491.2,122.6 491.7,121.8 492.2,121.0 492.7,120.2 493.2,119.5 493.7,118.7 494.2,118.0 494.6,117.2 495.1,116.5 495.6,115.8 496.1,115.1 496.6,114.4 497.1,113.7 497.6,113.1 498.1,112.4 498.6,111.8 499.0,111.2 499.5,110.6 500.0,110.0 500.5,109.4 501.0,108.8 501.5,108.3 502.0,107.7 502.5,107.2 503.0,106.7 503.4,106.2 503.9,105.7 504.4,105.3 504.9,104.8 505.4,104.4 505.9,104.0 506.4,103.6 506.9,103.2 507.3,102.9 507.8,102.5 508.3,102.2 508.8,101.9 509.3,101.6 509.8,101.4 510.3,101.1 510.8,100.9 511.3,100.7 511.7,100.5 512.2,100.3 512.7,100.1 513.2,100.0 513.7,99.9 514.2,99.8 514.7,99.7 515.2,99.6 515.6,99.6 516.1,99.5 516.6,99.5 517.1,99.5 517.6,99.6 518.1,99.6 518.6,99.7 519.1,99.8 519.6,99.9 520.0,100.0 520.5,100.1 521.0,100.3 521.5,100.5 522.0,100.7 522.5,100.9 523.0,101.1 523.5,101.4 524.0,101.6 524.4,101.9 524.9,102.2 525.4,102.5 525.9,102.9 526.4,103.2 526.9,103.6 527.4,104.0 527.9,104.4 528.3,104.8 528.8,105.3 529.3,105.7 529.8,106.2 530.3,106.7 530.8,107.2 531.3,107.7 531.8,108.3 532.3,108.8 532.7,109.4 533.2,110.0 533.7,110.6 534.2,111.2 534.7,111.8 535.2,112.4 535.7,113.1 536.2,113.7 536.6,114.4 537.1,115.1 537.6,115.8 538.1,116.5 538.6,117.2 539.1,118.0 539.6,118.7 540.1,119.5 540.6,120.2 541.0,121.0 541.5,121.8 542.0,122.6 542.5,123.4 543.0,124.2 543.5,125.0 544.0,125.8 544.5,126.7 544.9,127.5 545.4,128.3 545.9,129.2 546.4,130.1 546.9,130.9 547.4,131.8 547.9,132.7 548.4,133.5 548.9,134.4 549.3,135.3 549.8,136.2 550.3,137.1 550.8,138.0 551.3,138.9 551.8,139.8 552.3,140.7 552.8,141.6 553.2,142.5 553.7,143.4 554.2,144.3 554.7,145.2 555.2,146.1 555.7,147.0 556.2,147.9 556.7,148.7 557.2,149.6 557.6,150.5 558.1,151.4 558.6,152.3 559.1,153.1 559.6,154.0 560.1,154.9 560.6,155.7 561.1,156.6 561.6,157.4 562.0,158.3 562.5,159.1 563.0,159.9 563.5,160.8 564.0,161.6 564.5,162.4 565.0,163.2 565.5,163.9 565.9,164.7 566.4,165.5 566.9,166.2 567.4,167.0 567.9,167.7 568.4,168.4 568.9,169.1 569.4,169.8 569.9,170.5 570.3,171.2 570.8,171.9 571.3,172.5 571.8,173.2 572.3,173.8 572.8,174.4 573.3,175.0 573.8,175.6 574.2,176.1 574.7,176.7 575.2,177.2 575.7,177.7 576.2,178.2 576.7,178.7 577.2,179.2 577.7,179.7 578.2,180.1 578.6,180.5 579.1,180.9 579.6,181.3 580.1,181.7 580.6,182.1 581.1,182.4 581.6,182.7 582.1,183.0 582.5,183.3 583.0,183.6 583.5,183.8 584.0,184.1 584.5,184.3 585.0,184.5 585.5,184.7 586.0,184.8 586.5,185.0 586.9,185.1 587.4,185.2 587.9,185.3 588.4,185.3 588.9,185.4 589.4,185.4 589.9,185.4 590.4,185.4 590.9,185.4 591.3,185.3 591.8,185.3 592.3,185.2 592.8,185.1 593.3,185.0 593.8,184.8 594.3,184.7 594.8,184.5 595.2,184.3 595.7,184.1 596.2,183.8 596.7,183.6 597.2,183.3 597.7,183.0 598.2,182.7 598.7,182.4 599.2,182.1 599.6,181.7 600.1,181.3 600.6,180.9 601.1,180.5 601.6,180.1 602.1,179.7 602.6,179.2 603.1,178.7 603.5,178.2 604.0,177.7 604.5,177.2 605.0,176.7 605.5,176.1 606.0,175.6 606.5,175.0 607.0,174.4 607.5,173.8 607.9,173.2 608.4,172.5 608.9,171.9 609.4,171.2 609.9,170.5 610.4,169.8 610.9,169.1 611.4,168.4 611.9,167.7 612.3,167.0 612.8,166.2 613.3,165.5 613.8,164.7 614.3,163.9 614.8,163.2 615.3,162.4 615.8,161.6 616.2,160.8 616.7,159.9 617.2,159.1 617.7,158.3 618.2,157.4 618.7,156.6 619.2,155.7 619.7,154.9 620.2,154.0 620.6,153.1 621.1,152.3 621.6,151.4 622.1,150.5 622.6,149.6 623.1,148.7 623.6,147.9 624.1,147.0 624.5,146.1 625.0,145.2 625.5,144.3 626.0,143.4 626.5,142.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="480.0,99.5 480.5,98.6 481.0,97.7 481.5,96.8 482.0,95.9 482.4,95.0 482.9,94.1 483.4,93.3 483.9,92.4 484.4,91.5 484.9,90.6 485.4,89.7 485.9,88.9 486.3,88.0 486.8,87.1 487.3,86.3 487.8,85.4 488.3,84.6 488.8,83.7 489.3,82.9 489.8,82.1 490.3,81.2 490.7,80.4 491.2,79.6 491.7,78.8 492.2,78.1 492.7,77.3 493.2,76.5 493.7,75.8 494.2,75.0 494.6,74.3 495.1,73.6 495.6,72.9 496.1,72.2 496.6,71.5 497.1,70.8 497.6,70.1 498.1,69.5 498.6,68.8 499.0,68.2 499.5,67.6 500.0,67.0 500.5,66.4 501.0,65.9 501.5,65.3 502.0,64.8 502.5,64.3 503.0,63.8 503.4,63.3 503.9,62.8 504.4,62.3 504.9,61.9 505.4,61.5 505.9,61.1 506.4,60.7 506.9,60.3 507.3,59.9 507.8,59.6 508.3,59.3 508.8,59.0 509.3,58.7 509.8,58.4 510.3,58.2 510.8,57.9 511.3,57.7 511.7,57.5 512.2,57.3 512.7,57.2 513.2,57.0 513.7,56.9 514.2,56.8 514.7,56.7 515.2,56.7 515.6,56.6 516.1,56.6 516.6,56.6 517.1,56.6 517.6,56.6 518.1,56.7 518.6,56.7 519.1,56.8 519.6,56.9 520.0,57.0 520.5,57.2 521.0,57.3 521.5,57.5 522.0,57.7 522.5,57.9 523.0,58.2 523.5,58.4 524.0,58.7 524.4,59.0 524.9,59.3 525.4,59.6 525.9,59.9 526.4,60.3 526.9,60.7 527.4,61.1 527.9,61.5 528.3,61.9 528.8,62.3 529.3,62.8 529.8,63.3 530.3,63.8 530.8,64.3 531.3,64.8 531.8,65.3 532.3,65.9 532.7,66.4 533.2,67.0 533.7,67.6 534.2,68.2 534.7,68.8 535.2,69.5 535.7,70.1 536.2,70.8 536.6,71.5 537.1,72.2 537.6,72.9 538.1,73.6 538.6,74.3 539.1,75.0 539.6,75.8 540.1,76.5 540.6,77.3 541.0,78.1 541.5,78.8 542.0,79.6 542.5,80.4 543.0,81.2 543.5,82.1 544.0,82.9 544.5,83.7 544.9,84.6 545.4,85.4 545.9,86.3 546.4,87.1 546.9,88.0 547.4,88.9 547.9,89.7 548.4,90.6 548.9,91.5 549.3,92.4 549.8,93.3 550.3,94.1 550.8,95.0 551.3,95.9 551.8,96.8 552.3,97.7 552.8,98.6 553.2,99.5 553.7,100.4 554.2,101.3 554.7,102.2 555.2,103.1 555.7,104.0 556.2,104.9 556.7,105.8 557.2,106.7 557.6,107.6 558.1,108.5 558.6,109.3 559.1,110.2 559.6,111.1 560.1,111.9 560.6,112.8 561.1,113.7 561.6,114.5 562.0,115.3 562.5,116.2 563.0,117.0 563.5,117.8 564.0,118.6 564.5,119.4 565.0,120.2 565.5,121.0 565.9,121.8 566.4,122.5 566.9,123.3 567.4,124.0 567.9,124.8 568.4,125.5 568.9,126.2 569.4,126.9 569.9,127.6 570.3,128.3 570.8,128.9 571.3,129.6 571.8,130.2 572.3,130.8 572.8,131.4 573.3,132.0 573.8,132.6 574.2,133.2 574.7,133.7 575.2,134.3 575.7,134.8 576.2,135.3 576.7,135.8 577.2,136.3 577.7,136.7 578.2,137.2 578.6,137.6 579.1,138.0 579.6,138.4 580.1,138.8 580.6,139.1 581.1,139.5 581.6,139.8 582.1,140.1 582.5,140.4 583.0,140.6 583.5,140.9 584.0,141.1 584.5,141.3 585.0,141.5 585.5,141.7 586.0,141.9 586.5,142.0 586.9,142.1 587.4,142.2 587.9,142.3 588.4,142.4 588.9,142.4 589.4,142.5 589.9,142.5 590.4,142.5 590.9,142.4 591.3,142.4 591.8,142.3 592.3,142.2 592.8,142.1 593.3,142.0 593.8,141.9 594.3,141.7 594.8,141.5 595.2,141.3 595.7,141.1 596.2,140.9 596.7,140.6 597.2,140.4 597.7,140.1 598.2,139.8 598.7,139.5 599.2,139.1 599.6,138.8 600.1,138.4 600.6,138.0 601.1,137.6 601.6,137.2 602.1,136.7 602.6,136.3 603.1,135.8 603.5,135.3 604.0,134.8 604.5,134.3 605.0,133.7 605.5,133.2 606.0,132.6 606.5,132.0 607.0,131.4 607.5,130.8 607.9,130.2 608.4,129.6 608.9,128.9 609.4,128.3 609.9,127.6 610.4,126.9 610.9,126.2 611.4,125.5 611.9,124.8 612.3,124.0 612.8,123.3 613.3,122.5 613.8,121.8 614.3,121.0 614.8,120.2 615.3,119.4 615.8,118.6 616.2,117.8 616.7,117.0 617.2,116.2 617.7,115.3 618.2,114.5 618.7,113.7 619.2,112.8 619.7,111.9 620.2,111.1 620.6,110.2 621.1,109.3 621.6,108.5 622.1,107.6 622.6,106.7 623.1,105.8 623.6,104.9 624.1,104.0 624.5,103.1 625.0,102.2 625.5,101.3 626.0,100.4 626.5,99.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="110.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">input</text>
+<text x="330.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">clipper: top cut at V_B</text>
+<text x="550.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">clamper: whole wave lifted</text>
+<text x="330.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a clipper removes part of the wave; a clamper keeps the shape and shifts the dc level</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-zener'), 1, 'Zener regulator and special diodes', 'Turn a Zener diode round so it is reverse biased and it behaves like a pressure-release valve: once the voltage reaches its breakdown value Vz, it lets just enough current through to hold the voltage there. Put a resistor in front of it and you have a simple voltage regulator, which is exactly what most questions ask you to design or check.
+
+## Zener diode
 
 ```definition
 **Zener diode:** a heavily doped diode designed to work in **reverse breakdown**. In breakdown, the voltage stays almost constant at $V_Z$ over a wide range of current → used as a **voltage regulator** and reference.
 - Below about 5 V: **Zener breakdown** (field emission, negative temperature coefficient).
 - Above about 6 V: **avalanche breakdown** (positive temperature coefficient).
 ```
+
+![Zener V-I characteristic: the reverse voltage stays near Vz over a wide range of current](fig:ad5-zener)
 
 ## Zener shunt regulator
 
@@ -1132,8 +1351,39 @@ A **series pass transistor** (emitter follower) with the Zener at its base handl
 - **Varactor:** reverse-biased junction used as a voltage-controlled capacitor.
 - **Schottky:** metal–semiconductor, low drop (0.3 V), very fast (no stored charge).
 - **Tunnel diode:** negative resistance region (very heavy doping).
+
+## How the exam asks it
+
+```remember
+- Series resistor current $I_R = (V_{in} - V_Z)/R$; Zener current $I_Z = I_R - I_L$.
+- Regulation holds while $I_{ZK} \le I_Z \le I_{Zmax}$.
+- Worst case for a too-small Zener current: lowest input, largest load current.
+- Below about 5 V breakdown is Zener (negative temperature coefficient); above about 6 V it is avalanche (positive).
+```
+
+**Typical GATE-style question:** A 10 V Zener is fed from 20 V through 500 Ω and the load draws 10 mA. The Zener current is (A) 20 mA (B) 10 mA (C) 30 mA (D) 0 mA. Answer: (B), because I_R = 10/500 = 20 mA and 20 − 10 = 10 mA.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt'), 1, 'BJT regions, biasing and gain', '## BJT basics
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-zener') AND cs.slug = 'main'), 'ad5-zener', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 320">
+<line x1="407.3" y1="156.0" x2="520.5" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="522.5,156.0 516.5,153.0 516.5,159.0" fill="currentColor"/>
+<line x1="407.3" y1="288.0" x2="407.3" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="407.3,16.0 404.3,22.0 410.3,22.0" fill="currentColor"/>
+<text x="528.5" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="413.3" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
+<polyline points="407.3,156.0 437.0,154.1 443.0,137.2 447.0,43.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="407.3,156.0 179.1,157.9 159.2,167.3 151.8,268.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="60.0" y1="156.0" x2="407.3" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="455.4" y="73.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">forward: about 0.7 V</text>
+<text x="159.2" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−Vz</text>
+<text x="146.3" y="171.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">knee: I_ZK</text>
+<text x="143.8" y="261.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">I_Zmax (power limit)</text>
+<text x="164.3" y="216.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">voltage stays near Vz</text>
+<text x="164.3" y="231.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">while current changes a lot</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt'), 1, 'BJT regions, biasing and gain', 'A transistor is a valve where a small current at the base controls a much bigger current at the collector. To use it as an amplifier we park it in the middle of its range (the Q point) so the signal can swing both ways. To use it as a switch we push it fully on (saturation) or fully off (cut-off). Most questions are about finding that Q point.
+
+## BJT basics
 
 ```formula
 $$I_E = I_C + I_B, \qquad I_C = \beta I_B, \qquad \alpha = \frac{I_C}{I_E} = \frac{\beta}{1 + \beta}$$
@@ -1166,6 +1416,8 @@ $4.9$ mA < 9.3 mA
 :::answer
 **Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
 ```
+
+![BJT output characteristics with the dc load line and the Q point](fig:ad6-bjt)
 
 ## Biasing
 
@@ -1219,8 +1471,51 @@ $13.0$
 :::answer
 **13 dB.**
 ```
+
+## How the exam asks it
+
+```remember
+- $I_C = \beta I_B$, $I_E = I_B + I_C$, $\alpha = \beta/(1+\beta)$.
+- Active region: BE forward, BC reverse. Saturation: both forward. Cut-off: both reverse.
+- Voltage-divider bias gives the most stable Q point.
+- CE: high voltage gain with 180° phase shift; CC (emitter follower): gain about 1, high input and low output resistance.
+```
+
+**Typical GATE-style question:** A transistor has β = 99. Its α is (A) 0.99 (B) 0.9 (C) 1.01 (D) 0.5. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback'), 1, 'MOSFET amplifiers and feedback', '## MOSFET
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt') AND cs.slug = 'main'), 'ad6-bjt', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 310">
+<line x1="85.0" y1="274.0" x2="495.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="497.5,274.0 491.5,271.0 491.5,277.0" fill="currentColor"/>
+<line x1="85.0" y1="278.0" x2="85.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="85.0,16.0 82.0,22.0 88.0,22.0" fill="currentColor"/>
+<text x="503.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">VCE</text>
+<text x="91.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">IC</text>
+<text x="78.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="451.0" y1="271.0" x2="451.0" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="451.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VCC</text>
+<line x1="82.0" y1="77.2" x2="88.0" y2="77.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="79.0" y="77.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">VCC/RC</text>
+<polyline points="85.0,274.0 86.8,266.2 88.7,259.7 90.5,254.2 92.3,249.5 94.2,245.6 96.0,242.3 97.8,239.4 99.6,237.1 101.5,235.1 103.3,233.4 105.1,231.9 107.0,230.7 108.8,229.7 110.6,228.8 112.5,228.1 114.3,227.4 116.1,226.9 117.9,226.4 119.8,226.0 121.6,225.7 123.4,225.4 125.3,225.2 127.1,225.0 128.9,224.8 130.8,224.6 132.6,224.5 134.4,224.3 136.2,224.2 138.1,224.1 139.9,224.0 141.7,223.9 143.6,223.9 145.4,223.8 147.2,223.7 149.1,223.7 150.9,223.6 152.7,223.6 154.5,223.5 156.4,223.5 158.2,223.4 160.0,223.4 161.9,223.4 163.7,223.3 165.5,223.3 167.4,223.2 169.2,223.2 171.0,223.2 172.8,223.1 174.7,223.1 176.5,223.0 178.3,223.0 180.2,223.0 182.0,222.9 183.8,222.9 185.6,222.9 187.5,222.8 189.3,222.8 191.1,222.7 193.0,222.7 194.8,222.7 196.6,222.6 198.5,222.6 200.3,222.6 202.1,222.5 203.9,222.5 205.8,222.5 207.6,222.4 209.4,222.4 211.3,222.4 213.1,222.3 214.9,222.3 216.8,222.2 218.6,222.2 220.4,222.2 222.2,222.1 224.1,222.1 225.9,222.1 227.7,222.0 229.6,222.0 231.4,222.0 233.2,221.9 235.1,221.9 236.9,221.9 238.7,221.8 240.6,221.8 242.4,221.8 244.2,221.7 246.0,221.7 247.9,221.6 249.7,221.6 251.5,221.6 253.4,221.5 255.2,221.5 257.0,221.5 258.9,221.4 260.7,221.4 262.5,221.4 264.3,221.3 266.2,221.3 268.0,221.3 269.8,221.2 271.7,221.2 273.5,221.2 275.3,221.1 277.1,221.1 279.0,221.0 280.8,221.0 282.6,221.0 284.5,220.9 286.3,220.9 288.1,220.9 290.0,220.8 291.8,220.8 293.6,220.8 295.4,220.7 297.3,220.7 299.1,220.7 300.9,220.6 302.8,220.6 304.6,220.5 306.4,220.5 308.3,220.5 310.1,220.4 311.9,220.4 313.8,220.4 315.6,220.3 317.4,220.3 319.2,220.3 321.1,220.2 322.9,220.2 324.7,220.2 326.6,220.1 328.4,220.1 330.2,220.1 332.1,220.0 333.9,220.0 335.7,219.9 337.5,219.9 339.4,219.9 341.2,219.8 343.0,219.8 344.9,219.8 346.7,219.7 348.5,219.7 350.3,219.7 352.2,219.6 354.0,219.6 355.8,219.6 357.7,219.5 359.5,219.5 361.3,219.5 363.2,219.4 365.0,219.4 366.8,219.3 368.6,219.3 370.5,219.3 372.3,219.2 374.1,219.2 376.0,219.2 377.8,219.1 379.6,219.1 381.5,219.1 383.3,219.0 385.1,219.0 387.0,219.0 388.8,218.9 390.6,218.9 392.4,218.8 394.3,218.8 396.1,218.8 397.9,218.7 399.8,218.7 401.6,218.7 403.4,218.6 405.2,218.6 407.1,218.6 408.9,218.5 410.7,218.5 412.6,218.5 414.4,218.4 416.2,218.4 418.1,218.4 419.9,218.3 421.7,218.3 423.6,218.2 425.4,218.2 427.2,218.2 429.0,218.1 430.9,218.1 432.7,218.1 434.5,218.0 436.4,218.0 438.2,218.0 440.0,217.9 441.8,217.9 443.7,217.9 445.5,217.8 447.3,217.8 449.2,217.8 451.0,217.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,258.5 88.7,245.4 90.5,234.4 92.3,225.0 94.2,217.2 96.0,210.5 97.8,204.9 99.6,200.1 101.5,196.1 103.3,192.7 105.1,189.9 107.0,187.4 108.8,185.4 110.6,183.6 112.5,182.1 114.3,180.9 116.1,179.8 117.9,178.9 119.8,178.1 121.6,177.4 123.4,176.8 125.3,176.3 127.1,175.9 128.9,175.5 130.8,175.2 132.6,174.9 134.4,174.7 136.2,174.4 138.1,174.2 139.9,174.1 141.7,173.9 143.6,173.8 145.4,173.6 147.2,173.5 149.1,173.4 150.9,173.3 152.7,173.2 154.5,173.1 156.4,173.0 158.2,172.9 160.0,172.8 161.9,172.7 163.7,172.6 165.5,172.5 167.4,172.5 169.2,172.4 171.0,172.3 172.8,172.2 174.7,172.2 176.5,172.1 178.3,172.0 180.2,171.9 182.0,171.9 183.8,171.8 185.6,171.7 187.5,171.6 189.3,171.6 191.1,171.5 193.0,171.4 194.8,171.4 196.6,171.3 198.5,171.2 200.3,171.1 202.1,171.1 203.9,171.0 205.8,170.9 207.6,170.9 209.4,170.8 211.3,170.7 213.1,170.6 214.9,170.6 216.8,170.5 218.6,170.4 220.4,170.4 222.2,170.3 224.1,170.2 225.9,170.1 227.7,170.1 229.6,170.0 231.4,169.9 233.2,169.9 235.1,169.8 236.9,169.7 238.7,169.6 240.6,169.6 242.4,169.5 244.2,169.4 246.0,169.4 247.9,169.3 249.7,169.2 251.5,169.2 253.4,169.1 255.2,169.0 257.0,168.9 258.9,168.9 260.7,168.8 262.5,168.7 264.3,168.7 266.2,168.6 268.0,168.5 269.8,168.4 271.7,168.4 273.5,168.3 275.3,168.2 277.1,168.2 279.0,168.1 280.8,168.0 282.6,167.9 284.5,167.9 286.3,167.8 288.1,167.7 290.0,167.7 291.8,167.6 293.6,167.5 295.4,167.5 297.3,167.4 299.1,167.3 300.9,167.2 302.8,167.2 304.6,167.1 306.4,167.0 308.3,167.0 310.1,166.9 311.9,166.8 313.8,166.7 315.6,166.7 317.4,166.6 319.2,166.5 321.1,166.5 322.9,166.4 324.7,166.3 326.6,166.2 328.4,166.2 330.2,166.1 332.1,166.0 333.9,166.0 335.7,165.9 337.5,165.8 339.4,165.8 341.2,165.7 343.0,165.6 344.9,165.5 346.7,165.5 348.5,165.4 350.3,165.3 352.2,165.3 354.0,165.2 355.8,165.1 357.7,165.0 359.5,165.0 361.3,164.9 363.2,164.8 365.0,164.8 366.8,164.7 368.6,164.6 370.5,164.5 372.3,164.5 374.1,164.4 376.0,164.3 377.8,164.3 379.6,164.2 381.5,164.1 383.3,164.1 385.1,164.0 387.0,163.9 388.8,163.8 390.6,163.8 392.4,163.7 394.3,163.6 396.1,163.6 397.9,163.5 399.8,163.4 401.6,163.3 403.4,163.3 405.2,163.2 407.1,163.1 408.9,163.1 410.7,163.0 412.6,162.9 414.4,162.8 416.2,162.8 418.1,162.7 419.9,162.6 421.7,162.6 423.6,162.5 425.4,162.4 427.2,162.4 429.0,162.3 430.9,162.2 432.7,162.1 434.5,162.1 436.4,162.0 438.2,161.9 440.0,161.9 441.8,161.8 443.7,161.7 445.5,161.6 447.3,161.6 449.2,161.5 451.0,161.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,250.7 88.7,231.1 90.5,214.5 92.3,200.5 94.2,188.7 96.0,178.8 97.8,170.3 99.6,163.2 101.5,157.2 103.3,152.1 105.1,147.8 107.0,144.2 108.8,141.1 110.6,138.4 112.5,136.2 114.3,134.3 116.1,132.7 117.9,131.3 119.8,130.1 121.6,129.1 123.4,128.3 125.3,127.5 127.1,126.9 128.9,126.3 130.8,125.8 132.6,125.4 134.4,125.0 136.2,124.7 138.1,124.4 139.9,124.1 141.7,123.8 143.6,123.6 145.4,123.4 147.2,123.2 149.1,123.1 150.9,122.9 152.7,122.7 154.5,122.6 156.4,122.4 158.2,122.3 160.0,122.2 161.9,122.1 163.7,121.9 165.5,121.8 167.4,121.7 169.2,121.6 171.0,121.5 172.8,121.3 174.7,121.2 176.5,121.1 178.3,121.0 180.2,120.9 182.0,120.8 183.8,120.7 185.6,120.6 187.5,120.5 189.3,120.4 191.1,120.2 193.0,120.1 194.8,120.0 196.6,119.9 198.5,119.8 200.3,119.7 202.1,119.6 203.9,119.5 205.8,119.4 207.6,119.3 209.4,119.2 211.3,119.1 213.1,119.0 214.9,118.9 216.8,118.7 218.6,118.6 220.4,118.5 222.2,118.4 224.1,118.3 225.9,118.2 227.7,118.1 229.6,118.0 231.4,117.9 233.2,117.8 235.1,117.7 236.9,117.6 238.7,117.5 240.6,117.4 242.4,117.3 244.2,117.2 246.0,117.0 247.9,116.9 249.7,116.8 251.5,116.7 253.4,116.6 255.2,116.5 257.0,116.4 258.9,116.3 260.7,116.2 262.5,116.1 264.3,116.0 266.2,115.9 268.0,115.8 269.8,115.7 271.7,115.6 273.5,115.5 275.3,115.3 277.1,115.2 279.0,115.1 280.8,115.0 282.6,114.9 284.5,114.8 286.3,114.7 288.1,114.6 290.0,114.5 291.8,114.4 293.6,114.3 295.4,114.2 297.3,114.1 299.1,114.0 300.9,113.9 302.8,113.8 304.6,113.6 306.4,113.5 308.3,113.4 310.1,113.3 311.9,113.2 313.8,113.1 315.6,113.0 317.4,112.9 319.2,112.8 321.1,112.7 322.9,112.6 324.7,112.5 326.6,112.4 328.4,112.3 330.2,112.2 332.1,112.1 333.9,111.9 335.7,111.8 337.5,111.7 339.4,111.6 341.2,111.5 343.0,111.4 344.9,111.3 346.7,111.2 348.5,111.1 350.3,111.0 352.2,110.9 354.0,110.8 355.8,110.7 357.7,110.6 359.5,110.5 361.3,110.4 363.2,110.2 365.0,110.1 366.8,110.0 368.6,109.9 370.5,109.8 372.3,109.7 374.1,109.6 376.0,109.5 377.8,109.4 379.6,109.3 381.5,109.2 383.3,109.1 385.1,109.0 387.0,108.9 388.8,108.8 390.6,108.7 392.4,108.5 394.3,108.4 396.1,108.3 397.9,108.2 399.8,108.1 401.6,108.0 403.4,107.9 405.2,107.8 407.1,107.7 408.9,107.6 410.7,107.5 412.6,107.4 414.4,107.3 416.2,107.2 418.1,107.1 419.9,107.0 421.7,106.8 423.6,106.7 425.4,106.6 427.2,106.5 429.0,106.4 430.9,106.3 432.7,106.2 434.5,106.1 436.4,106.0 438.2,105.9 440.0,105.8 441.8,105.7 443.7,105.6 445.5,105.5 447.3,105.4 449.2,105.3 451.0,105.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,243.0 88.7,216.8 90.5,194.7 92.3,176.1 94.2,160.3 96.0,147.0 97.8,135.8 99.6,126.3 101.5,118.3 103.3,111.5 105.1,105.7 107.0,100.9 108.8,96.7 110.6,93.2 112.5,90.3 114.3,87.8 116.1,85.6 117.9,83.8 119.8,82.2 121.6,80.8 123.4,79.7 125.3,78.7 127.1,77.8 128.9,77.1 130.8,76.4 132.6,75.8 134.4,75.3 136.2,74.9 138.1,74.5 139.9,74.1 141.7,73.8 143.6,73.5 145.4,73.2 147.2,73.0 149.1,72.7 150.9,72.5 152.7,72.3 154.5,72.1 156.4,71.9 158.2,71.7 160.0,71.6 161.9,71.4 163.7,71.2 165.5,71.1 167.4,70.9 169.2,70.8 171.0,70.6 172.8,70.5 174.7,70.3 176.5,70.2 178.3,70.0 180.2,69.9 182.0,69.7 183.8,69.6 185.6,69.4 187.5,69.3 189.3,69.1 191.1,69.0 193.0,68.8 194.8,68.7 196.6,68.6 198.5,68.4 200.3,68.3 202.1,68.1 203.9,68.0 205.8,67.9 207.6,67.7 209.4,67.6 211.3,67.4 213.1,67.3 214.9,67.1 216.8,67.0 218.6,66.9 220.4,66.7 222.2,66.6 224.1,66.4 225.9,66.3 227.7,66.1 229.6,66.0 231.4,65.9 233.2,65.7 235.1,65.6 236.9,65.4 238.7,65.3 240.6,65.2 242.4,65.0 244.2,64.9 246.0,64.7 247.9,64.6 249.7,64.4 251.5,64.3 253.4,64.2 255.2,64.0 257.0,63.9 258.9,63.7 260.7,63.6 262.5,63.5 264.3,63.3 266.2,63.2 268.0,63.0 269.8,62.9 271.7,62.7 273.5,62.6 275.3,62.5 277.1,62.3 279.0,62.2 280.8,62.0 282.6,61.9 284.5,61.8 286.3,61.6 288.1,61.5 290.0,61.3 291.8,61.2 293.6,61.0 295.4,60.9 297.3,60.8 299.1,60.6 300.9,60.5 302.8,60.3 304.6,60.2 306.4,60.1 308.3,59.9 310.1,59.8 311.9,59.6 313.8,59.5 315.6,59.3 317.4,59.2 319.2,59.1 321.1,58.9 322.9,58.8 324.7,58.6 326.6,58.5 328.4,58.4 330.2,58.2 332.1,58.1 333.9,57.9 335.7,57.8 337.5,57.6 339.4,57.5 341.2,57.4 343.0,57.2 344.9,57.1 346.7,56.9 348.5,56.8 350.3,56.7 352.2,56.5 354.0,56.4 355.8,56.2 357.7,56.1 359.5,55.9 361.3,55.8 363.2,55.7 365.0,55.5 366.8,55.4 368.6,55.2 370.5,55.1 372.3,55.0 374.1,54.8 376.0,54.7 377.8,54.5 379.6,54.4 381.5,54.2 383.3,54.1 385.1,54.0 387.0,53.8 388.8,53.7 390.6,53.5 392.4,53.4 394.3,53.3 396.1,53.1 397.9,53.0 399.8,52.8 401.6,52.7 403.4,52.5 405.2,52.4 407.1,52.3 408.9,52.1 410.7,52.0 412.6,51.8 414.4,51.7 416.2,51.6 418.1,51.4 419.9,51.3 421.7,51.1 423.6,51.0 425.4,50.8 427.2,50.7 429.0,50.6 430.9,50.4 432.7,50.3 434.5,50.1 436.4,50.0 438.2,49.9 440.0,49.7 441.8,49.6 443.7,49.4 445.5,49.3 447.3,49.1 449.2,49.0 451.0,48.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,77.2 451.0,274.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="460.2" y="221.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB1</text>
+<text x="460.2" y="165.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB2</text>
+<text x="460.2" y="109.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB3</text>
+<text x="460.2" y="53.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB4</text>
+<circle cx="271.1" cy="177.2" r="5.0" fill="#1f9d55" stroke="none"/>
+<text x="261.1" y="195.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">Q point</text>
+<text x="368.6" y="203.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">dc load line</text>
+<rect x="85" y="28" width="15" height="246" fill="#e5484d" opacity="0.12"/>
+<text x="107.3" y="42.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">saturation</text>
+<text x="268.0" y="259.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cut-off (IB = 0) along the axis</text>
+<text x="313.8" y="89.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">active region: IC = β IB (flat curves)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback'), 1, 'MOSFET amplifiers and feedback', 'A MOSFET is controlled by voltage, not current: the gate is insulated, so it draws almost nothing. That makes it the switch inside every chip and power supply. The second half of the note is negative feedback, the trick of feeding part of the output back to the input to make an amplifier steady and predictable at the cost of some gain.
+
+## MOSFET
 
 ```definition
 **Enhancement NMOS:** no channel at $V_{GS} = 0$; a channel forms when $V_{GS} > V_{TH}$. The gate is insulated (oxide), so the **gate current is zero**.
@@ -1283,6 +1578,17 @@ $100\text{ k}\times10$
 :::answer
 **1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
 ```
+
+## How the exam asks it
+
+```remember
+- MOSFET in saturation: $I_D = k(V_{GS} - V_T)^2$; transconductance $g_m = 2k(V_{GS} - V_T)$.
+- Enhancement type: no channel until $V_{GS} > V_T$.
+- Negative feedback: gain falls to $A/(1+A\beta)$; bandwidth rises by $(1+A\beta)$; distortion and noise fall.
+- Voltage-series feedback raises input resistance and lowers output resistance.
+```
+
+**Typical GATE-style question:** An amplifier with open-loop gain 1000 has negative feedback with β = 0.01. The closed-loop gain is about (A) 1000 (B) 100 (C) 91 (D) 10. Answer: (C), because 1000 / (1 + 10) ≈ 91.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
 
@@ -1375,7 +1681,7 @@ It saturates at $-V_{EE}$. Practical integrators put a large resistor across the
 - **CMRR** (common-mode rejection ratio) $= \dfrac{A_d}{A_{cm}}$, usually in dB: $20\log_{10}(A_d/A_{cm})$. Higher is better.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $v_o = A(v_+ - v_-)$; ideal: $A = \infty$, $R_i = \infty$, $R_o = 0$.
@@ -1389,6 +1695,8 @@ It saturates at $-V_{EE}$. Practical integrators put a large resistor across the
 - Do not use the virtual-short rule for comparators or positive-feedback circuits.
 - An answer larger than the supply voltage means saturation.
 ```
+
+**Typical GATE-style question:** The CMRR of an ideal op-amp is (A) 0 (B) 1 (C) infinite (D) 100 dB. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-feedback'), 1, 'Feedback: negative or positive, and its four types', '## What feedback is
 
@@ -1481,7 +1789,7 @@ Name a feedback circuit by two questions:
 - The non-inverting amplifier: divider across the output (voltage sampled), fed-back voltage in series with the input at the − terminal (voltage mixed) → **voltage–voltage**.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $A_f = A/(1 + A\beta) \approx 1/\beta$.
@@ -1494,6 +1802,8 @@ Name a feedback circuit by two questions:
 - Feedback reaching the + input is not always positive: check for an inverter in the loop.
 - Series mixing raises $R_{in}$ — not the other way round.
 ```
+
+**Typical GATE-style question:** An op-amp non-inverting amplifier uses which type of negative feedback? (A) voltage-series (B) current-series (C) voltage-shunt (D) current-shunt. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits'), 1, 'Linear op-amp circuits', '## How to solve any op-amp circuit
 
@@ -1522,6 +1832,8 @@ $\dfrac{v_i}{R_1} = -\dfrac{v_o}{R_f}$
 :::answer
 $v_o = -\dfrac{R_f}{R_1}v_i$. Input resistance $= R_1$ (the source sees $R_1$ to a virtual ground).
 ```
+
+![The inverting amplifier and its virtual ground](fig:ad7-inv)
 
 ## Non-inverting amplifier and buffer
 
@@ -1626,7 +1938,7 @@ For a silicon transistor in normal conduction, $v_o \approx -0.7$ V.
 
 Swapping the transistor and the resistor gives an **antilog (exponential)** amplifier.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Inverting: $-R_f/R_1$, $R_{in} = R_1$. Non-inverting: $1 + R_f/R_1$, $R_{in} = \infty$. Buffer: 1.
@@ -1640,7 +1952,38 @@ Swapping the transistor and the resistor gives an **antilog (exponential)** ampl
 - Read where the input enters: − terminal → inverting formula; + terminal → non-inverting formula.
 - Always check the answer against the supply rails.
 ```
+
+**Typical GATE-style question:** A non-inverting amplifier has Rf = 9 kΩ and R1 = 1 kΩ. Its gain is (A) −9 (B) 9 (C) 10 (D) 0.9. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits') AND cs.slug = 'main'), 'ad7-inv', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 295">
+<polygon points="300,100 300,200 390,150" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="310.0" y="129.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="310.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="80.0" y1="125.0" x2="160.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="160.0,125.0 168.8,132.0 177.5,118.0 186.2,132.0 195.0,118.0 203.8,132.0 212.5,118.0 221.2,132.0 230.0,125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="195.0" y="109.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R1</text>
+<line x1="230.0" y1="125.0" x2="300.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="260.0" cy="125.0" r="3.5" fill="currentColor" stroke="none"/>
+<line x1="260.0" y1="125.0" x2="260.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="260.0" y1="60.0" x2="320.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="320.0,60.0 328.8,67.0 337.5,53.0 346.2,67.0 355.0,53.0 363.8,67.0 372.5,53.0 381.2,67.0 390.0,60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="355.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Rf</text>
+<line x1="390.0" y1="60.0" x2="430.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="60.0" x2="430.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="390.0" y1="150.0" x2="480.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="430.0" cy="150.0" r="3.5" fill="currentColor" stroke="none"/>
+<line x1="300.0" y1="175.0" x2="270.0" y2="175.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="270.0" y1="175.0" x2="270.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="256.0" y1="210.0" x2="284.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="262.0" y1="216.0" x2="278.0" y2="216.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="267.0" y1="222.0" x2="273.0" y2="222.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="70.0" y="129.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">vin</text>
+<text x="488.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">vout</text>
+<text x="250.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">0 V</text>
+<text x="300.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the − input sits at 0 V (virtual ground), so the current vin/R1 all flows through Rf</text>
+<text x="300.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">vout = −(Rf / R1) vin; the input resistance seen by the source is just R1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-integrator'), 1, 'Integrator, differentiator and all-pass', '## Replacing resistors by impedances
 
 The inverting amplifier formula works with any impedances, not only resistors:
@@ -1673,6 +2016,8 @@ The output is the (inverted) integral of the input. In plain words: the input cu
 - A square-wave input gives a **triangular** output; a sine gives a cosine.
 - At DC the gain is infinite (the capacitor is an open circuit), so any DC input or offset drives the output into **saturation**. Practical integrators add a large resistor across $C$.
 ```
+
+![An integrator turns a square wave into a triangle wave](fig:ad7-integ)
 
 ## The differentiator
 
@@ -1727,7 +2072,7 @@ $0^\circ$ at $\omega = 0$, $-90^\circ$ at $\omega = 1/RC$, $-180^\circ$ as $\ome
 $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180°). Swapping $R$ and $C$ gives the phase-lead version.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $-Z_f/Z_1$ works with any impedances.
@@ -1740,7 +2085,27 @@ $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180
 - Do not mix up the two: capacitor in **feedback** = integrator; capacitor at the **input** = differentiator.
 - An all-pass does not change the amplitude at any frequency.
 ```
+
+**Typical GATE-style question:** A square wave is applied to an op-amp integrator. The output is (A) a square wave (B) a triangular wave (C) a sine wave (D) spikes. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-integrator') AND cs.slug = 'main'), 'ad7-integ', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 220">
+<line x1="40.0" y1="101.0" x2="280.5" y2="101.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,101.0 276.5,98.0 276.5,104.0" fill="currentColor"/>
+<line x1="40.0" y1="158.0" x2="40.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,36.0 37.0,42.0 43.0,42.0" fill="currentColor"/>
+<text x="288.5" y="101.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,60.2 96.6,60.2 96.6,141.8 153.2,141.8 153.2,60.2 209.9,60.2 209.9,141.8 266.5,141.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="360.0" y1="101.0" x2="600.5" y2="101.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,101.0 596.5,98.0 596.5,104.0" fill="currentColor"/>
+<line x1="360.0" y1="158.0" x2="360.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="360.0,36.0 357.0,42.0 363.0,42.0" fill="currentColor"/>
+<text x="608.5" y="101.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="360.0,101.0 416.6,141.8 473.2,101.0 529.9,141.8 586.5,101.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">input: square wave</text>
+<text x="470.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">integrator output: triangle</text>
+<text x="310.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">vout = −(1 / RC) ∫ vin dt: a constant input gives a straight ramp, going down while vin is positive</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-filters-oscillators'), 1, 'Active filters and oscillators', '## Filters: passing some frequencies, stopping others
 
 ```definition
@@ -1848,7 +2213,7 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 | Crystal | crystal''s resonance | | most **stable** |
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Active filters need no inductors; can give gain.
@@ -1862,6 +2227,8 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 - Cascaded LPF + HPF is band-**pass**, not band-stop.
 - The general Wien frequency has a square root of the product of all four.
 ```
+
+**Typical GATE-style question:** In a Wien-bridge oscillator the frequency of oscillation is (A) 1/(2πRC) (B) 1/(2π√6 RC) (C) 1/(RC) (D) 2πRC. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2202,7 +2569,7 @@ Y is an even-parity bit.
 **Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '22', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'S is always either zero or odd', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -7812,13 +8179,13 @@ In words: the input $v_i$ is applied between two terminals. The top terminal fee
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
 -- mock tests
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 60, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 2001-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 63, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 2001-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-33'), (2, 'gate-2014-s2-q21'), (3, 'aegcl-2023-64'), (4, 'gate-2009-13'), (5, 'gate-2013-16'), (6, 'gate-2014-s3-q21'), (7, 'gate-2011-24'), (8, 'gate-2007-22'), (9, 'gate-2019-36'), (10, 'gate-2018-14'), (11, 'gate-2001-1-20'), (12, 'gate-2026-45'), (13, 'gate-2017_1-13'), (14, 'gate2016-s2-q26'), (15, 'aegcl-2023-65'), (16, 'gate-2004-66'), (17, 'apgcl-2023-78'), (18, 'gate-2025-37'), (19, 'gate-2015-s2-q23'), (20, 'gate-2024-24'), (21, 'gate-2012-7'), (22, 'gate-2010-52'), (23, 'gate-2014-s2-q50'), (24, 'gate-2017_1-36'), (25, 'gate-2017_2-10'), (26, 'gate-2018-37'), (27, 'gate-2019-35'), (28, 'gate2016-s2-q1')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-fresh', 'Chapter 1 mock: fresh questions', 'CHAPTER', 24, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'FRESH', 'New APSC-style questions (one-line facts and hand-worked numericals, some from other APSC papers), at least one for every concept of the chapter.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'ad1-p-001'), (2, 'ad1-p-002'), (3, 'ad1-p-003'), (4, 'ad1-p-004'), (5, 'ad1-p-005'), (6, 'ad1-p-006'), (7, 'ad1-p-007'), (8, 'ad1-p-008'), (9, 'ad1-p-009'), (10, 'ad1-p-010'), (11, 'ad1-p-011'), (12, 'ad1-p-012'), (13, 'ad1-p-013'), (14, 'ad1-p-014'), (15, 'ad1-p-015'), (16, 'ad1-p-016'), (17, 'ad1-p-017'), (18, 'ad1-p-018'), (19, 'ad1-p-019'), (20, 'ad1-p-020'), (21, 'ad1-p-021'), (22, 'ad1-p-022')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 28, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-33'), (2, 'aegcl-2023-64'), (3, 'ad1-p-023'), (4, 'ad1-p-024'), (5, 'gate-2009-13'), (6, 'gate-2014-s3-q21'), (7, 'gate-2007-22'), (8, 'gate-2018-14'), (9, 'gate-2026-45'), (10, 'ad1-p-025'), (11, 'ad1-p-026'), (12, 'gate-2017_1-13'), (13, 'aegcl-2023-65'), (14, 'apgcl-2023-78'), (15, 'gate-2015-s2-q23'), (16, 'ad1-p-027'), (17, 'ad1-p-028'), (18, 'ad1-p-029'), (19, 'gate-2012-7'), (20, 'gate-2014-s2-q50'), (21, 'gate-2017_2-10'), (22, 'gate-2019-35'), (23, 'ad1-p-030'), (24, 'ad1-p-031')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 -- fixes

@@ -69,6 +69,8 @@ $H = \dfrac{J_ar^4}{5}$
 $\mathbf H = \dfrac{J_a}{5}r^4\,\hat\phi$. Check: 0 at the centre ✓; check by curl: $\dfrac1r\dfrac{d}{dr}(rH) = \dfrac1r\cdot\dfrac{5J_ar^4}{5} = J_ar^3$ ✓.
 ```
 
+![Magnetic field of a long round wire, inside and outside](fig:em3-wire)
+
 ## Coaxial cable, solenoid and toroid
 
 ```formula
@@ -92,7 +94,7 @@ $$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I
 - Capacitance per metre $= \varepsilon w/d$ goes the other way (doubles). Always $LC = \mu\varepsilon$.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.
@@ -107,3 +109,5 @@ $$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I
 - With non-uniform $J$, do not multiply $J$ by the area; integrate.
 - Only the **enclosed** current counts.
 ```
+
+**Typical GATE-style question:** The magnetic field inside a long solenoid with n turns per metre carrying current I is (A) μ₀nI (B) μ₀I/n (C) μ₀nI/2 (D) zero. Answer: (A)

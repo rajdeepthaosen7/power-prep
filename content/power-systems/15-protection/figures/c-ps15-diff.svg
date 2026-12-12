@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 280">
+<line x1="20.0" y1="70.0" x2="600.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230" y="40" width="160" height="60" rx="6" stroke="currentColor" fill="#d9822b" fill-opacity="0.15" stroke-width="1.6"/>
+<text x="310.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">protected unit</text>
+<ellipse cx="130" cy="70" rx="10" ry="22" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="130.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CT</text>
+<ellipse cx="490" cy="70" rx="10" ry="22" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CT</text>
+<line x1="40.0" y1="56.0" x2="91.0" y2="56.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="100.0,56.0 91.0,60.0 91.0,52.0" fill="#1f9d55"/>
+<text x="70.0" y="44.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I1 in</text>
+<line x1="520.0" y1="56.0" x2="571.0" y2="56.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="580.0,56.0 571.0,60.0 571.0,52.0" fill="#1f9d55"/>
+<text x="550.0" y="44.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I2 out</text>
+<line x1="130.0" y1="92.0" x2="130.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="490.0" y1="92.0" x2="490.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="130.0" y1="170.0" x2="490.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="170.0" x2="310.0" y2="195.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="290" y="195" width="40" height="30" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<text x="310.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">R</text>
+<line x1="310.0" y1="225.0" x2="310.0" y2="245.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">relay sees I1 − I2</text>
+<text x="310.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">healthy or outside fault: I1 = I2, relay current 0; inside fault: I1 ≠ I2, relay trips</text>
+</svg>

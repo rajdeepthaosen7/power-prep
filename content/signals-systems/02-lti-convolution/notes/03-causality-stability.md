@@ -1,3 +1,5 @@
+Two questions decide whether a system can be built and trusted. Causal: does it only use the past and present, never the future? Stable: does a bounded input always give a bounded output? Both can be read straight off the impulse response, or off where the poles sit.
+
 ## Causality
 
 ```definition
@@ -52,7 +54,20 @@ $= 2$ (finite) → stable
 - $0 < |h[n]| < 1$ for all $n$ does **not** guarantee stability ($h[n] = 0.9$ for all $n \ge 0$ sums to infinity).
 ```
 
+![Where the poles sit decides stability](fig:ss2-poles)
+
 ## Memory and invertibility (quick)
 
 - **Memoryless:** output depends only on the present input ($h(t) = k\delta(t)$).
 - **Invertible:** a second system can recover the input ($h * h_{inv} = \delta$).
+
+## How the exam asks it
+
+```remember
+- Causal: $h(t) = 0$ for $t < 0$.
+- BIBO stable: $\int |h(t)|\,dt < \infty$.
+- Causal LTI is stable when all poles of $H(s)$ are in the left half-plane (discrete: inside $|z| = 1$).
+- Memoryless: $h(t) = k\,\delta(t)$.
+```
+
+**Typical GATE-style question:** A system with impulse response h(t) = e^{2t}u(t) is (A) causal and stable (B) causal and unstable (C) non-causal and stable (D) non-causal and unstable. Answer: (B)

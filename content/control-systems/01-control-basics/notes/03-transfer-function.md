@@ -101,10 +101,12 @@ $s^2 = -9 \Rightarrow s = \pm j3$
 Example: $G(s) = \dfrac{s + 2}{(s + 1)(s + 3)(s + 4)}$: $G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{1}{6}$. A 6 V step in gives 1 V out in steady state.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $G(s) = C(s)/R(s)$ with zero initial conditions = Laplace transform of the impulse response.
 - From a step response: $G(s) = s \times Y(s)$.
 - Zeros: numerator roots. Poles: denominator roots. Order: total poles. Type: poles at the origin.
 - Stable if all poles are in the left half; quick test: all coefficients present and of one sign.
 - Minimum phase: no right-half poles or zeros. DC gain $= G(0)$.
+
+**Typical GATE-style question:** $G(s) = (s+3)/(s(s+1)(s+5))$ has order and type (A) 3, 1 (B) 3, 0 (C) 2, 1 (D) 1, 3. Answer: (A).

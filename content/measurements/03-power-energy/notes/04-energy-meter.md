@@ -101,7 +101,7 @@ $250$
 - Today, most consumer meters are **electronic (static)** meters, but the induction meter is still asked in exams.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Energy meter = integrating instrument; driving torque ∝ $P$, braking torque ∝ $N$ → $N \propto P$ → revolutions ∝ energy.
@@ -114,3 +114,5 @@ $250$
 - Convert seconds to hours before using kWh.
 - Watts to kW: divide by 1000.
 ```
+
+**Typical GATE-style question:** An energy meter constant is 600 rev/kWh. With a 1 kW load for 1 hour the disc makes (A) 60 (B) 600 (C) 6000 (D) 10 revolutions. Answer: (B)

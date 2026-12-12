@@ -89,7 +89,7 @@ It saturates at $-V_{EE}$. Practical integrators put a large resistor across the
 - **CMRR** (common-mode rejection ratio) $= \dfrac{A_d}{A_{cm}}$, usually in dB: $20\log_{10}(A_d/A_{cm})$. Higher is better.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $v_o = A(v_+ - v_-)$; ideal: $A = \infty$, $R_i = \infty$, $R_o = 0$.
@@ -103,3 +103,5 @@ It saturates at $-V_{EE}$. Practical integrators put a large resistor across the
 - Do not use the virtual-short rule for comparators or positive-feedback circuits.
 - An answer larger than the supply voltage means saturation.
 ```
+
+**Typical GATE-style question:** The CMRR of an ideal op-amp is (A) 0 (B) 1 (C) infinite (D) 100 dB. Answer: (C)

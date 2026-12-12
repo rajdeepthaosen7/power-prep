@@ -1,3 +1,7 @@
+Nodal analysis asks: what is the voltage at each junction? Write KCL at every node except the reference one. Mesh analysis asks: what current goes round each window of the circuit? Write KVL round each mesh.
+
+Both give the same answers. Pick the one that needs fewer equations, and look first for sources that hand you an unknown for free.
+
 ## Nodal analysis
 
 ```definition
@@ -60,3 +64,13 @@ $2.5$ A
 - Nodal suits circuits with many parallel branches and current sources; mesh suits series loops with voltage sources.
 - Calculator-free tip: multiply each equation by the LCM of the resistances first.
 ```
+
+## How the exam asks it
+
+```remember
+- Nodal: $N - 1$ equations; a voltage source to reference fixes a node voltage.
+- Mesh: $B - N + 1$ equations (planar only); a current source on the outer edge fixes a mesh current.
+- A source between two non-reference nodes: use a supernode (KCL round both).
+```
+
+**Typical GATE-style question:** A planar circuit has 5 nodes and 8 branches. Mesh analysis needs (A) 3 equations (B) 4 equations (C) 5 equations (D) 8 equations. Answer: (B), $8 - 5 + 1$.

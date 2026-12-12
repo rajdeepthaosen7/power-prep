@@ -2,15 +2,17 @@
 # (the rest of the paper is not in our copy). Read page by page.
 # IIT did not publish an answer key for GATE 1993, so every answer here was solved by us (status REVIEWED). The copy has a
 # publisher's answer list; where we differ (6.14, 6.16, 6.25), the solution says why.
+# Marks: our copy prints none for Q6; examside.com gives +1 for these questions, so each is 1 mark (fixed 11 Dec 2026, was 2).
 # Already in a chapter file, so not here: 6.6 (it was labelled GATE 1992 there; examside.com and our copy both put it in 1993,
 #   so the label was corrected).
 # Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21,
-#   6.24 (two options are true or can be argued); 6.9 (8085: no topic yet); 6.12 (the correct value, 2.4 mΩ, is not among
+#   6.24 (two options are true or can be argued); 6.12 (the correct value, 2.4 mΩ, is not among
 #   the printed options).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 6.9.
 paper: {source: GATE-1993, q_prefix: "", key_prefix: gate1993, title: "GATE EE 1993"}
 questions:
   - n: "6.1"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: ec6-phasors
@@ -32,7 +34,7 @@ questions:
 
       **Answer: (D).**
   - n: "6.2"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: ec7-parallel-q
@@ -55,7 +57,7 @@ questions:
 
       **Answer: (B).**
   - n: "6.3"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: ct7-solution
@@ -76,7 +78,7 @@ questions:
 
       **Answer: (B).**
   - n: "6.4"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: sg2-convolution
@@ -97,7 +99,7 @@ questions:
 
       **Answer: (A).**
   - n: "6.5"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 1
     topic: ct7-model
@@ -117,7 +119,7 @@ questions:
 
       **Answer: (A).**
   - n: "6.8"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: ad4-converters
@@ -138,7 +140,7 @@ questions:
 
       **Answer: (D).**
   - n: "6.10"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 3
     topic: me3-three-phase
@@ -160,7 +162,7 @@ questions:
 
       **Answer: (C).**
   - n: "6.11"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 1
     topic: me5-cro
@@ -182,7 +184,7 @@ questions:
 
       **Answer: (B).**
   - n: "6.13"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 1
     topic: ef3-biot-savart
@@ -202,7 +204,7 @@ questions:
 
       **Answer: (A).**
   - n: "6.14"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 3
     topic: em1-core-losses
@@ -225,7 +227,7 @@ questions:
 
       **Answer: (C).**
   - n: "6.16"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: em8-regulation
@@ -249,7 +251,7 @@ questions:
 
       **Answer: (A).**
   - n: "6.18"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: em6-slip-power
@@ -270,7 +272,7 @@ questions:
 
       **Answer: (A).**
   - n: "6.20"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: ps15-basics
@@ -294,7 +296,7 @@ questions:
 
       **Answer: (B).**
   - n: "6.22"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 1
     topic: ps9-nr
@@ -313,7 +315,7 @@ questions:
 
       **Answer: (D).**
   - n: "6.23"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 1
     topic: pe1-intro-devices
@@ -332,7 +334,7 @@ questions:
 
       **Answer: (D).**
   - n: "6.25"
-    marks: 2
+    marks: 1
     type: MCQ
     difficulty: 2
     topic: pe4-buck-boost

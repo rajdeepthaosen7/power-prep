@@ -1,0 +1,793 @@
+# 8085 Microprocessor chapter PYQs: GATE EE 1992-2023 and APGCL 2023 (Dec 2026).
+# Exam questions keep their original wording; programs are set out one instruction per line.
+# status: OFFICIAL_KEY = agrees with the official key; REVIEWED = we differ from the official key (the solution says why);
+# UNVERIFIED = solved by us (no GATE key for these papers in the dump).
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+# Left out: GATE 2004 Q70 (RLC does not change the Z flag, so the loop as printed never ends at the options' values).
+
+# ---------------- Architecture, registers and buses ----------------
+
+- key: gate-1992-1-11
+  topic: mp1-architecture
+  sources: [{code: GATE-1992, q: "1.11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the HLT instruction of a 8085 microprocessor is executed,
+  options:
+    - {label: A, md: 'the microprocessor is disconnected from the system bus till the Reset is pressed'}
+    - {label: B, md: 'the microprocessor enters into a Halt state and the buses are tri-stated', correct: true}
+    - {label: C, md: 'the microprocessor halts execution of the program and returns to monitor'}
+    - {label: D, md: 'the microprocessor reloads the program from the locations 0024 and 0025 H'}
+  solution: |
+    **Idea:** HLT stops the processor where it is and floats (tri-states) the address and data buses.
+
+    **Steps:** The 8085 leaves the halt state only on a reset or a valid interrupt. It does not go back to a monitor program and does not reload anything; it is not "disconnected till Reset", because an interrupt also brings it out. So **(B)**.
+
+    **Trap:** (A) forgets that an interrupt can end the halt. (D) quotes 0024H, which is the TRAP vector, not something HLT uses.
+
+    **Also remember:** during HLT a HOLD request is still served (HLDA is given).
+
+- key: gate-1997-1-12
+  topic: mp1-architecture
+  sources: [{code: GATE-1997, q: "1.12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a microprocessor, the address of the next instruction to be executed, is stored in
+  options:
+    - {label: A, md: 'stack pointer'}
+    - {label: B, md: 'address latch'}
+    - {label: C, md: 'program counter', correct: true}
+    - {label: D, md: 'general purpose register'}
+  solution: |
+    **Idea:** the program counter (PC) always points to the next instruction.
+
+    **Steps:** After each byte is fetched, PC goes up by 1 by itself, so it holds the address of what comes next: **(C)**.
+
+    **Trap:** the stack pointer holds the top of the stack, not the next instruction.
+
+    **Also remember:** PC and SP are the two 16-bit registers that the programmer cannot split into bytes.
+
+- key: gate-2003-20
+  topic: mp1-architecture
+  sources: [{code: GATE-2003, q: "20", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When a program is being executed in an 8085 microprocessor, its Program Counter contains
+  options:
+    - {label: A, md: 'the number of instructions in the current program that have already been executed'}
+    - {label: B, md: 'the total number of instructions in the program being executed'}
+    - {label: C, md: 'the memory address of the instruction that is being currently executed'}
+    - {label: D, md: 'the memory address of the instruction that is to be executed next', correct: true}
+  solution: |
+    **Idea:** PC holds an address, not a count, and it is already moved on to the next instruction.
+
+    **Steps:** While the current instruction runs, PC has already been increased past all its bytes, so it points to the **next** instruction: **(D)**.
+
+    **Trap:** (C) is the common slip: by the time an instruction executes, PC no longer points at it.
+
+    **Also remember:** a 3-byte instruction at 2000H leaves PC = 2003H.
+
+- key: gate-2009-5
+  topic: mp1-architecture
+  sources: [{code: GATE-2009, q: "5", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The increasing order of speed of data access for the following devices is
+
+    (i) Cache Memory (ii) CDROM (iii) Dynamic RAM (iv) Processor Registers (v) Magnetic Tape
+  options:
+    - {label: A, md: '(v), (ii), (iii), (iv), (i)'}
+    - {label: B, md: '(v), (ii), (iii), (i), (iv)', correct: true}
+    - {label: C, md: '(ii), (i), (iii), (iv), (v)'}
+    - {label: D, md: '(v), (ii), (i), (iii), (iv)'}
+  solution: |
+    **Idea:** the closer a store is to the processor, the faster it is.
+
+    **Steps:** Slowest to fastest: magnetic tape (v), CD-ROM (ii), dynamic RAM (iii), cache (i), registers (iv). So **(B)**.
+
+    **Trap:** (A) puts registers before cache; registers are inside the CPU and are the fastest of all.
+
+    **Also remember:** cache is made of SRAM, which is faster than DRAM.
+
+# ---------------- Instructions and flags ----------------
+
+- key: gate-1994-1-18
+  topic: mp1-instructions
+  sources: [{code: GATE-1994, q: "1.18", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction
+  options:
+    - {label: A, md: 'CMP C'}
+    - {label: B, md: 'CPI 3A'}
+    - {label: C, md: 'ANI 5C', correct: true}
+    - {label: D, md: 'ORA A'}
+  solution: |
+    **Idea:** compare instructions change only the flags; a logic instruction with data writes its result into A.
+
+    **Steps:** CMP C and CPI 3A only set flags. ORA A gives A OR A = A, so A is unchanged. ANI 5C puts A AND 5CH into A, which in general changes A: **(C)**.
+
+    **Trap:** ORA A does change the flags (CY = 0, Z/S/P from A), but not A itself.
+
+    **Also remember:** ANA/ANI set AC = 1 and clear CY.
+
+- key: apgcl-2023-83
+  topic: mp1-instructions
+  sources:
+    - {code: APGCL-2023, q: "83", marks: 1.5, primary: true}
+    - {code: GATE-2005, q: "24", marks: 1}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The 8085 assembly language instruction that stores the contents of H and L registers into the memory locations 2050H and 2051H, respectively, is
+  options:
+    - {label: A, md: 'SPHL 2050H'}
+    - {label: B, md: 'SPHL 2051H'}
+    - {label: C, md: 'SHLD 2050H', correct: true}
+    - {label: D, md: 'STAX 2050H'}
+  solution: |
+    **Idea:** SHLD addr stores the HL pair in two memory locations starting at addr.
+
+    **Steps:** SPHL takes no address (it copies HL into SP) and STAX takes only a register pair (B or D), so (A), (B), (D) are not even valid instructions. **(C) SHLD 2050H**.
+
+    **Trap:** SHLD actually puts **L** at 2050H and **H** at 2051H. The question's "respectively" pairs them the other way, but (C) is the only valid instruction, and it is the official answer.
+
+    **Also remember:** LHLD addr is the reverse: L ← (addr), H ← (addr + 1). This is GATE EE 2005 Q24, word for word.
+
+- key: apgcl-2023-84
+  topic: mp1-instructions
+  sources:
+    - {code: APGCL-2023, q: "84", marks: 1.5, primary: true}
+    - {code: GATE-1995, q: "1.20", marks: 1}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In an 8085 microprocessor, after the execution of XRA A instruction
+  options:
+    - {label: A, md: 'the carry flag is set'}
+    - {label: B, md: 'the accumulator contains FFH'}
+    - {label: C, md: 'the zero flag is set', correct: true}
+    - {label: D, md: 'the accumulator contents are shifted by one bit'}
+  solution: |
+    **Idea:** any number XOR itself is 0.
+
+    **Steps:** XRA A gives A = A ⊕ A = 00H. A zero result sets Z = 1; a logic instruction clears CY. So **(C)**.
+
+    **Trap:** (A) is wrong (CY is cleared, not set); (B) is the result of CMA on 00H; (D) describes a rotate.
+
+    **Also remember:** XRA A is the shortest way to clear A and the carry together.
+
+    **Official key:** APSC's provisional key gives (D). XRA is an exclusive-OR, not a shift, and every 8085 manual gives A = 00H with Z = 1, so we keep (C). The same question is GATE EE 1995 Q1.20, where the answer is the zero flag. In the exam, know both answers and decide calmly.
+
+- key: gate-2009-25
+  topic: mp1-instructions
+  sources: [{code: GATE-2009, q: "25", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an 8085 microprocessor, the contents of the Accumulator, after the following instructions are executed will become
+
+    ```
+    XRA A
+    MVI B, F0H
+    SUB B
+    ```
+  options:
+    - {label: A, md: '01H'}
+    - {label: B, md: '0FH'}
+    - {label: C, md: 'F0H'}
+    - {label: D, md: '10H', correct: true}
+  solution: |
+    **Idea:** XRA A clears A; SUB works in 8 bits with a borrow.
+
+    **Steps:** A = 00H, B = F0H. 00H − F0H = 100H − F0H = **10H** (with CY = 1 for the borrow). **(D)**
+
+    **Trap:** (B) 0FH is the 1's complement of F0H; the 2's complement is 10H.
+
+    **Also remember:** check by adding back: F0H + 10H = 100H, i.e. 00H with a carry.
+
+- key: gate-2014-s3-q23
+  topic: mp1-instructions
+  sources: [{code: GATE-2014, q: "S3-Q23", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In 8085A microprocessor, the operation performed by the instruction LHLD 2100H is
+  options:
+    - {label: A, md: '$(H) \leftarrow 21H,\ (L) \leftarrow 00H$'}
+    - {label: B, md: '$(H) \leftarrow M(2100H),\ (L) \leftarrow M(2101H)$'}
+    - {label: C, md: '$(H) \leftarrow M(2101H),\ (L) \leftarrow M(2100H)$', correct: true}
+    - {label: D, md: '$(H) \leftarrow 00H,\ (L) \leftarrow 21H$'}
+  solution: |
+    **Idea:** LHLD loads HL from memory, low byte first.
+
+    **Steps:** L gets the byte at the given address (2100H) and H the byte at the next address (2101H): **(C)**.
+
+    **Trap:** (A) is what LXI H, 2100H would do (load the number itself, not memory).
+
+    **Also remember:** SHLD is the reverse store: (addr) ← L, (addr + 1) ← H.
+
+- key: gate-2007-82
+  topic: mp1-instructions
+  sources: [{code: GATE-2007, q: "82", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
+
+    ![Rotate right instructions R1 and R2](fig:q-gate2007-82)
+
+    Suppose Reg contains the 2's complement number 11010110. If this number is divided by 2 the answer should be
+  options:
+    - {label: A, md: '01101011'}
+    - {label: B, md: '10010101'}
+    - {label: C, md: '11101001'}
+    - {label: D, md: '11101011', correct: true}
+  solution: |
+    **Idea:** dividing a signed number by 2 is a shift right that **keeps the sign bit** (arithmetic shift).
+
+    **Steps:** 11010110 = −42 (invert and add 1: 00101010 = 42). −42 / 2 = −21. +21 = 00010101, so −21 = 11101011. Same as shifting right with the sign bit 1 copied into D7. **(D)**
+
+    **Trap:** (A) is a plain logical shift right (a 0 comes in at the top), which turns the number positive.
+
+    **Also remember:** the next question asks which rotates do this arithmetic shift.
+
+- key: gate-2007-83
+  topic: mp1-instructions
+  sources: [{code: GATE-2007, q: "83", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
+
+    ![Rotate right instructions R1 and R2](fig:q-gate2007-82)
+
+    Such a division can be correctly performed by the following set of operations
+  options:
+    - {label: A, md: 'L2, R2, R1', correct: true}
+    - {label: B, md: 'L2, R1, R2'}
+    - {label: C, md: 'R2, L1, R1'}
+    - {label: D, md: 'R1, L2, R2'}
+  solution: |
+    **Idea:** to copy the sign bit into D7 on a shift right, first get the sign bit into C, then rotate right through C (R1).
+
+    **Steps:** Reg = 11010110. L2 (rotate left, D7 copied into C): Reg = 10101101, C = 1. R2 (rotate right, D0 copied into C) puts Reg back: 11010110, C = 1. R1 (rotate right through C): C = 1 enters D7, Reg = **11101011**, the right answer. **(A)**
+
+    **Trap:** (B) ends with R2, which brings D0 (0) into D7 and gives 01101011. (D) starts with R1, so whatever was in C before enters D7.
+
+    **Also remember:** on the 8085, R1 is RAR and R2 is RRC; L1 is RAL and L2 is RLC.
+
+- key: gate-2023-57
+  topic: mp1-instructions
+  sources: [{code: GATE-2023, q: "57", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In a given 8-bit general purpose micro-controller there are following flags.
+
+    C-Carry, A-Auxiliary Carry, O-Overflow flag, P-Parity (0 for even, 1 for odd)
+
+    R0 and R1 are the two general purpose registers of the micro-controller.
+
+    After execution of the following instructions, the decimal equivalent of the binary sequence of the flag pattern [CAOP] will be ______.
+
+    ```
+    MOV R0, +0x60
+    MOV R1, +0x46
+    ADD R0, R1
+    ```
+  nat: {min: 2, max: 2}
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '2', correct: true}
+    - {label: C, md: '3'}
+    - {label: D, md: '10'}
+  solution: |
+    **Idea:** add the two bytes, then read each flag from the result.
+
+    **Steps:** 60H + 46H = A6H = 1010 0110. No carry out of bit 7 (96 + 70 = 166 < 256): C = 0. Low digits 0 + 6 = 6, no carry from bit 3: A = 0. Two positive numbers gave a result with D7 = 1: O = 1. A6H has four 1s (even), and here even means P = 0. [CAOP] = 0010 = **2**.
+
+    **Trap:** this P is 0 for even, the opposite of the 8085's parity flag; reading it the 8085 way gives 0011 = 3.
+
+    **Also remember:** overflow can happen only when both numbers have the same sign.
+
+# ---------------- Stack, subroutines and tracing programs ----------------
+
+- key: gate-1994-4-16
+  topic: mp1-stack-programs
+  sources: [{code: GATE-1994, q: "4.16", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The stack pointer of a microprocessor is at A001. At the end of execution of following instructions, the value of stack pointer is ______.
+
+    ```
+    PUSH PSW
+    XTHL
+    PUSH D
+    JMP FC70H
+    ```
+  options:
+    - {label: A, md: '9FFFH'}
+    - {label: B, md: '9FFDH', correct: true}
+    - {label: C, md: 'A005H'}
+    - {label: D, md: '9FFBH'}
+  solution: |
+    **Idea:** each PUSH takes SP down by 2; XTHL and JMP leave SP alone.
+
+    **Steps:** A001H → PUSH PSW → 9FFFH → XTHL (no change) → PUSH D → **9FFDH** → JMP (no change). **(B)**
+
+    **Trap:** (D) counts XTHL as a push; (C) makes the stack grow upwards.
+
+    **Also remember:** in the paper this was a fill-in-the-blank; the four options are ours.
+
+- key: gate-2001-2-20
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2001, q: "2.20", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An Intel 8085 processor is executing the program given below.
+
+    ```
+          MVI A, 10H
+          MVI B, 10H
+    BACK: NOP
+          ADD B
+          RLC
+          JNC BACK
+          HLT
+    ```
+
+    The number of times that the operation NOP will be executed is equal to
+  options:
+    - {label: A, md: '1'}
+    - {label: B, md: '2'}
+    - {label: C, md: '3', correct: true}
+    - {label: D, md: '4'}
+  solution: |
+    **Idea:** trace A and CY on each pass; the loop stops when RLC moves a 1 into CY.
+
+    **Steps:** Pass 1: 10H + 10H = 20H, RLC → 40H, CY = 0. Pass 2: 50H, RLC → A0H, CY = 0. Pass 3: B0H = 1011 0000, RLC → 61H, **CY = 1**, so the loop ends. NOP ran **3** times. **(C)**
+
+    **Trap:** stopping one pass early because A0H already "looks big"; only bit D7 before RLC matters.
+
+    **Also remember:** RLC copies D7 into both D0 and CY.
+
+- key: gate-2003-70
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2003, q: "70", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The following program is written for an 8085 microprocessor to add two bytes located at memory addresses 1FFE and 1FFF
+
+    ```
+    LXI H, 1FFE
+    MOV B, M
+    INR L
+    MOV A, M
+    ADD B
+    INR L
+    MOV M, A
+    XOR A
+    ```
+
+    On completion of the execution of the program, the result of addition is found
+  options:
+    - {label: A, md: 'in the register A'}
+    - {label: B, md: 'at the memory address 1000'}
+    - {label: C, md: 'at the memory address 1F00', correct: true}
+    - {label: D, md: 'at the memory address 2000'}
+  solution: |
+    **Idea:** INR L is an 8-bit increment of L only; it does not carry into H.
+
+    **Steps:** HL = 1FFEH. First INR L → 1FFFH. Second INR L: L = FFH + 1 = 00H, H stays 1FH, so HL = **1F00H**, and MOV M, A stores the sum there. The last line (XOR A, i.e. XRA A) clears A, so the sum is no longer in A. **(C)**
+
+    **Trap:** (D) 2000H is what INX H would give.
+
+    **Also remember:** INX/DCX change the whole pair and no flags; INR/DCR change one register and all flags except CY.
+
+- key: gate-2006-63
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2006, q: "63", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A software delay subroutine is written as given below:
+
+    ```
+    DELAY: MVI H, 255D
+           MVI L, 255D
+    LOOP:  DCR L
+           JNZ LOOP
+           DCR H
+           JNZ LOOP
+    ```
+
+    How many times DCR L instruction will be executed?
+  options:
+    - {label: A, md: '255'}
+    - {label: B, md: '510'}
+    - {label: C, md: '65025'}
+    - {label: D, md: '65279', correct: true}
+  solution: |
+    **Idea:** L is loaded only once; after it reaches 0, each new inner run counts 256 (0 → FFH → … → 0).
+
+    **Steps:** First inner run: 255. H then goes 255 → 254, and 254 more inner runs follow, each 256 long: 254 × 256 = 65024. Total = 255 + 65024 = **65279**. **(D)**
+
+    **Trap:** (C) 255 × 255 assumes L is reloaded with 255 every time.
+
+    **Also remember:** a count of 00H in a DCR/JNZ loop gives 256 passes.
+
+- key: gate-2006-64
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2006, q: "64", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In an 8085 A microprocessor based system, it is desired to increment the contents of memory location whose address is available in (D,E) register pair and store the result in same location. The sequence of instructions is
+  options:
+    - {label: A, md: 'XCHG, INR M', correct: true}
+    - {label: B, md: 'XCHG, INX H'}
+    - {label: C, md: 'INX D, XCHG'}
+    - {label: D, md: 'INR M, XCHG'}
+  solution: |
+    **Idea:** M always means the memory at HL, so the address must first be moved from DE into HL.
+
+    **Steps:** XCHG swaps DE and HL, so HL now holds the address. INR M adds 1 to that memory byte and leaves it there. **(A)**
+
+    **Trap:** INX H increments the address, not the data; (D) does INR M before HL holds the address.
+
+    **Also remember:** XCHG is a 1-byte, 4-T-state swap of DE and HL.
+
+- key: gate-2008-45
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2008, q: "45", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The contents (in Hexadecimal) of some of the memory locations in an 8085A based system are given below:
+
+    | Address | Contents |
+    |---|---|
+    | 26FE | 00 |
+    | 26FF | 01 |
+    | 2700 | 02 |
+    | 2701 | 03 |
+    | 2702 | 04 |
+
+    The contents of stack pointer (SP), program counter (PC) and (H,L) are 2700H, 2100H and 0000H respectively. When the following sequence of instructions are executed,
+
+    ```
+    2100 H: DAD SP
+    2101 H: PCHL
+    ```
+
+    the contents of (SP) and (PC) at the end of execution will be
+  options:
+    - {label: A, md: '(PC) = 2102H, (SP) = 2700H'}
+    - {label: B, md: '(PC) = 2700H, (SP) = 2700H', correct: true}
+    - {label: C, md: '(PC) = 2800H, (SP) = 26FEH'}
+    - {label: D, md: '(PC) = 2A02H, (SP) = 2702H'}
+  solution: |
+    **Idea:** DAD SP adds SP to HL; PCHL copies HL into PC. Neither touches memory or SP.
+
+    **Steps:** HL = 0000H + 2700H = 2700H. PCHL: PC = 2700H. SP is unchanged at 2700H. **(B)**
+
+    **Trap:** the memory table is a distraction; (C) treats DAD SP or PCHL as if they popped the stack.
+
+    **Also remember:** SPHL is the one that changes SP (SP ← HL).
+
+- key: gate-2010-47
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2010, q: "47", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    When a "CALL Addr" instruction is executed, the CPU carries out the following sequential operations internally:
+
+    Note: (R) means content of register R; ((R)) means content of memory location pointed to by R; PC means Program Counter; SP means Stack Pointer
+  options:
+    - {label: A, md: '(SP) incremented; (PC) ← Addr; ((SP)) ← (PC)'}
+    - {label: B, md: '(PC) ← Addr; ((SP)) ← (PC); (SP) incremented'}
+    - {label: C, md: '(PC) ← Addr; (SP) incremented; ((SP)) ← (PC)'}
+    - {label: D, md: '((SP)) ← (PC); (SP) incremented; (PC) ← Addr', correct: true}
+  solution: |
+    **Idea:** the return address must be saved on the stack **before** PC is loaded with the new address.
+
+    **Steps:** In (A), (B) and (C), PC is overwritten with Addr first, so the return address is lost. Only (D) saves PC first, moves SP, and then jumps. **(D)**
+
+    **Trap:** looking for "decremented": on a real 8085 SP goes **down** (and before each store), but none of the options says so. Judge by the order of the steps.
+
+    **Also remember:** CALL takes SP down by 2 and saves the address of the instruction after the CALL.
+
+- key: gate-2011-34
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2011, q: "34", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A portion of the main program to call a subroutine SUB in an 8085 environment is given below.
+
+    ```
+        LXI D, DISP
+    LP: CALL SUB
+    ```
+
+    It is desired that control be returned to LP + DISP + 3 when the RET instruction is executed in the subroutine. The set of instructions that precede the RET instruction in the subroutine are
+  options:
+    - {label: A, md: 'POP D, DAD H, PUSH D'}
+    - {label: B, md: 'POP H, DAD D, INX H, INX H, INX H, PUSH H'}
+    - {label: C, md: 'POP H, DAD D, PUSH H', correct: true}
+    - {label: D, md: 'XTHL, INX D, INX D, INX D, XTHL'}
+  solution: |
+    **Idea:** CALL already saved LP + 3 (CALL is 3 bytes); only DISP has to be added to it.
+
+    **Steps:** POP H: HL = LP + 3. DAD D: HL = LP + 3 + DISP. PUSH H puts it back, and RET goes there. **(C)**
+
+    **Trap:** (B) adds 3 a second time (LP + DISP + 6). (D) changes DE, not the saved address.
+
+    **Also remember:** a subroutine can change its own return address by POP, change, PUSH.
+
+- key: gate-2014-s2-q52
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2014, q: "S2-Q52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In an 8085 microprocessor, the following program is executed
+
+    | Address location | Instruction |
+    |---|---|
+    | 2000H | XRA A |
+    | 2001H | MVI B, 04H |
+    | 2003H | MVI A, 03H |
+    | 2005H | RAR |
+    | 2006H | DCR B |
+    | 2007H | JNZ 2005 |
+    | 200AH | HLT |
+
+    At the end of program, register A contains
+  options:
+    - {label: A, md: '60H', correct: true}
+    - {label: B, md: '30H'}
+    - {label: C, md: '06H'}
+    - {label: D, md: '03H'}
+  solution: |
+    **Idea:** XRA A clears CY; then RAR runs 4 times (B = 4), rotating through the carry.
+
+    **Steps:** A = 0000 0011, CY = 0. RAR 1: 0000 0001, CY = 1. RAR 2: 1000 0000, CY = 1. RAR 3: 1100 0000, CY = 0. RAR 4: **0110 0000 = 60H**. **(A)**
+
+    **Trap:** (B) 30H treats RAR as a plain rotate (RRC), which does not pass through the carry.
+
+    **Also remember:** RAR and RAL change only CY among the flags.
+
+- key: gate-2020-54
+  topic: mp1-stack-programs
+  sources: [{code: GATE-2020, q: "54", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An 8085 microprocessor accesses two memory locations (2001H) and (2002H), that contain 8-bit numbers 98H and B1H, respectively. The following program is executed:
+
+    ```
+    LXI H, 2001H
+    MVI A, 21H
+    INX H
+    ADD M
+    INX H
+    MOV M, A
+    HLT
+    ```
+
+    At the end of this program, the memory location 2003H contains the number in decimal (base 10) form ______.
+  nat: {min: 210, max: 210}
+  options:
+    - {label: A, md: '185'}
+    - {label: B, md: '210', correct: true}
+    - {label: C, md: '73'}
+    - {label: D, md: '177'}
+  solution: |
+    **Idea:** follow HL: the first INX H skips the byte at 2001H.
+
+    **Steps:** HL = 2001H, A = 21H. INX H → 2002H. ADD M: 21H + B1H = D2H. INX H → 2003H. MOV M, A stores D2H there. D2H = 13 × 16 + 2 = **210**.
+
+    **Trap:** (A) 185 adds 98H (the byte at 2001H), which the program never reads.
+
+    **Also remember:** hex to decimal: first digit × 16 + second digit.
+
+# ---------------- Interrupts and interfacing ----------------
+
+- key: gate-1993-6-9
+  topic: mp1-interfacing
+  sources: [{code: GATE-1993, q: "6.9", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Three devices A, B and C have to be connected to a 8085 microprocessor. Device A has highest priority and device C has the lowest priority. In this context which of the following is correct assignment of interrupt inputs?
+  options:
+    - {label: A, md: 'A uses TRAP, B uses RST 5.5 and C uses RST 6.5'}
+    - {label: B, md: 'A uses RST 7.5, B uses RST 6.5 and C uses RST 5.5', correct: true}
+    - {label: C, md: 'A uses RST 5.5, B uses RST 6.5 and C uses RST 7.5'}
+    - {label: D, md: 'A uses RST 5.5, B uses RST 6.5 and C uses TRAP'}
+  solution: |
+    **Idea:** 8085 priority, highest first: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR.
+
+    **Steps:** A must be above B, and B above C. Only (B) keeps that order: 7.5 > 6.5 > 5.5. **(B)**
+
+    **Trap:** (A) has C (RST 6.5) above B (RST 5.5); (C) and (D) are upside down.
+
+    **Also remember:** TRAP is non-maskable and is kept for emergencies such as power failure.
+
+- key: gate-2000-1-4
+  topic: mp1-interfacing
+  sources: [{code: GATE-2000, q: "1.4", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is not a vectored interrupt?
+  options:
+    - {label: A, md: 'TRAP'}
+    - {label: B, md: 'INTR', correct: true}
+    - {label: C, md: 'RST7.5'}
+    - {label: D, md: 'RST3'}
+  solution: |
+    **Idea:** a vectored interrupt goes to a fixed address by itself.
+
+    **Steps:** TRAP (0024H), RST 7.5 (003CH) and the software RST 3 (0018H) all have fixed addresses. INTR needs the device to supply an instruction (RST n or CALL) on the data bus. **(B)**
+
+    **Trap:** confusing "not vectored" (INTR) with "not maskable" (TRAP).
+
+    **Also remember:** INTR is answered with INTA-bar.
+
+- key: gate-2002-1-14
+  topic: mp1-interfacing
+  sources: [{code: GATE-2002, q: "1.14", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The logic circuit used to generate the active low chip select (CS) by an 8085 microprocessor to address a peripheral is shown in Fig.1.14. The peripheral will respond to addresses in the range.
+
+    ![Fig.1.14](fig:q-gate2002-1-14)
+  options:
+    - {label: A, md: 'E000-EFFF', correct: true}
+    - {label: B, md: '000E-FFFE'}
+    - {label: C, md: '1000-FFFF'}
+    - {label: D, md: '0001-FFF1'}
+  solution: |
+    **Idea:** a NAND output is 0 only when all its inputs are 1; a bubbled input is 1 when its line is 0.
+
+    **Steps:** CS-bar = 0 needs A15 = A14 = A13 = 1 and A12 = 0: top hex digit 1110 = E. A11 to A0 are free (000 to FFF). Range **E000H to EFFFH**. **(A)**
+
+    **Trap:** forgetting the bubble on A12 gives F000 to FFFF, which is not an option.
+
+    **Also remember:** 12 free lines give 4 KB.
+
+- key: gate-2007-69
+  topic: mp1-interfacing
+  sources: [{code: GATE-2007, q: "69", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements regarding the INT (interrupt) and the BRQ (bus request) pins in a CPU is true?
+  options:
+    - {label: A, md: 'The BRQ pin is sampled after every instruction cycle, but the INT is sampled after every machine cycle'}
+    - {label: B, md: 'Both INT and BRQ are sampled after every machine cycle'}
+    - {label: C, md: 'The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle', correct: true}
+    - {label: D, md: 'Both INT and BRQ are sampled after every instruction cycle'}
+  solution: |
+    **Idea:** an instruction is never broken by an interrupt, but the bus can be handed over between any two machine cycles.
+
+    **Steps:** INT is checked at the end of each instruction. A bus request (HOLD on the 8085) is checked in every machine cycle, so DMA can start sooner. **(C)**
+
+    **Trap:** (A) swaps the two.
+
+    **Also remember:** the 8085 answers HOLD with HLDA and tri-states its buses.
+
+- key: gate-2008-10
+  topic: mp1-interfacing
+  sources: [{code: GATE-2008, q: "10", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An input device is interfaced with Intel 8085A microprocessor as memory mapped I/O. The address of the device is 2500H. In order to input data from the device to accumulator, the sequence of instructions will be
+  options:
+    - {label: A, md: 'LXI H, 2500H; MOV A, M', correct: true}
+    - {label: B, md: 'LXI H, 2500H; MOV M, A'}
+    - {label: C, md: 'LHLD 2500H; MOV A, M'}
+    - {label: D, md: 'LHLD 2500H; MOV M, A'}
+  solution: |
+    **Idea:** a memory-mapped device is read like a memory byte: point HL at it, then MOV A, M.
+
+    **Steps:** LXI H, 2500H loads the number 2500H into HL. MOV A, M copies the byte at that address (the device) into A. **(A)**
+
+    **Trap:** LHLD 2500H loads HL **from** memory at 2500H and 2501H, so HL would not hold 2500H. MOV M, A writes instead of reads.
+
+    **Also remember:** IN/OUT are used only for I/O-mapped ports (8-bit addresses).
+
+- key: gate-2014-s1-q52
+  topic: mp1-interfacing
+  sources: [{code: GATE-2014, q: "S1-Q52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An output device is interfaced with 8-bit microprocessor 8085A. The interfacing circuit is shown in figure
+
+    ![Interfacing circuit](fig:q-gate2014-s1-52)
+
+    The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable lines $E_1$, $\overline{E_2}$, $\overline{E_3}$. The address of the device is
+  options:
+    - {label: A, md: '50 H'}
+    - {label: B, md: '5000 H', correct: true}
+    - {label: C, md: 'A0 H'}
+    - {label: D, md: 'A000 H'}
+  solution: |
+    **Idea:** the device is selected by decoder output 2 with all three enables true.
+
+    **Steps:** Output 2 → I2 I1 I0 = A15 A14 A13 = 010. E1 needs A12 = 1 and A11 = 0. $\overline{E_2}$ = IO/M-bar must be 0, so the device is memory-mapped (16-bit address). Address = 0101 0000 0000 0000 = **5000H**. **(B)**
+
+    **Trap:** (A) 50H treats it as an I/O port; (D) reads the select bits in the wrong order (101).
+
+    **Also remember:** IO/M-bar = 0 for memory operations, 1 for IN/OUT.

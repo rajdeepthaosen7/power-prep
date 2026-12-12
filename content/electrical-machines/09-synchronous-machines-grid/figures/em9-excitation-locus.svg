@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 362">
+<line x1="60.0" y1="190.0" x2="271.0" y2="190.0" stroke="currentColor" stroke-width="2.4"/><polygon points="280.0,190.0 271.0,194.1 271.0,185.9" fill="currentColor"/>
+<text x="282.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V (bus)</text>
+<line x1="126.0" y1="102.0" x2="500.0" y2="102.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="504.0" y="102.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">E tips stay on this line</text>
+<line x1="170.0" y1="311.0" x2="170.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="170.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I tips stay on this line</text>
+<line x1="60.0" y1="190.0" x2="210.5" y2="106.4" stroke="#2f6bff" stroke-width="2.2"/><polygon points="218.4,102.0 212.5,109.9 208.6,102.8" fill="#2f6bff"/>
+<line x1="60.0" y1="190.0" x2="162.6" y2="118.2" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="170.0,113.0 164.9,121.5 160.3,114.8" fill="#2f6bff"/>
+<text x="470.0" y="250.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">● under-excited</text>
+<line x1="60.0" y1="190.0" x2="271.6" y2="105.3" stroke="#1f9d55" stroke-width="2.2"/><polygon points="280.0,102.0 273.1,109.1 270.1,101.6" fill="#1f9d55"/>
+<line x1="60.0" y1="190.0" x2="161.0" y2="190.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="170.0,190.0 161.0,194.1 161.0,185.9" fill="#1f9d55"/>
+<text x="470.0" y="272.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">● unity pf</text>
+<line x1="60.0" y1="190.0" x2="350.6" y2="104.5" stroke="#e5484d" stroke-width="2.2"/><polygon points="359.2,102.0 351.7,108.4 349.4,100.7" fill="#e5484d"/>
+<line x1="60.0" y1="190.0" x2="163.3" y2="283.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="170.0,289.0 160.6,286.0 166.0,280.0" fill="#e5484d"/>
+<text x="470.0" y="294.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">● over-excited</text>
+<text x="300.0" y="330.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Generator at fixed power: more field current → bigger E, smaller δ, lagging current</text>
+<text x="300.0" y="350.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(solid arrows E, dashed arrows I, same colour = same field current)</text>
+</svg>

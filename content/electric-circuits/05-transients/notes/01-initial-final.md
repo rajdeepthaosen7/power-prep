@@ -63,6 +63,8 @@ $100\ \mu$s
 $v_C(\infty) = 10$ V, $\tau = 100\ \mu$s.
 ```
 
+![How L and C look just after switching and long after](fig:ec5-lc)
+
 ## Integral and derivative relations
 
 ```formula
@@ -100,7 +102,7 @@ $20$ A/s
 20 A/s (= $V/L$).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $i_L$ and $v_C$ are continuous at switching.
@@ -112,3 +114,5 @@ $20$ A/s
 - Capacitor **current** and inductor **voltage** can jump.
 - In DC steady state, replace C by an open and L by a short before solving.
 ```
+
+**Typical GATE-style question:** An uncharged capacitor in series with 10 Ω is switched onto 20 V at $t = 0$. The current at $t = 0^+$ is (A) 0 (B) 2 A (C) 20 A (D) infinite. Answer: (B), the capacitor acts as a short.

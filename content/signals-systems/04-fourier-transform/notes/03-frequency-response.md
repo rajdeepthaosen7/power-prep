@@ -57,7 +57,7 @@ $$H(\omega) = Ke^{-j\omega t_d} \quad\Rightarrow\quad |H(\omega)| = K\ \text{(co
 
 The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse response $\dfrac{\sin Wt}{\pi t}$, which starts before $t = 0$: it is **non-causal**. Real filters (Butterworth, Chebyshev) only approximate it.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $H(\omega) = H(s)|_{s=j\omega}$; output amplitude × $|H|$, phase + $\angle H$.
@@ -69,3 +69,5 @@ The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse 
 ```watchout
 - A band-pass has gain zero at **both** ends; a notch has gain at both ends and zero in the middle.
 ```
+
+**Typical GATE-style question:** For distortionless transmission, a system's phase response must be (A) zero (B) constant (C) a linear function of frequency (D) proportional to the square of frequency. Answer: (C)

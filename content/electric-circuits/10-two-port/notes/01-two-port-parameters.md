@@ -1,6 +1,10 @@
+Often we don't care what is inside a box, only how it behaves at its two pairs of terminals: an amplifier, a filter, a transmission line. A two-port model describes the box with four numbers that link the two voltages and two currents. Different parameter sets just pick different pairs as the inputs.
+
 ## Two-port network
 
 A box with an input port ($V_1$, $I_1$) and an output port ($V_2$, $I_2$), both currents entering. Four variables, two equations — six ways to choose which two are "outputs".
+
+![The two-port conventions: both currents flow into the box](fig:ec10-box)
 
 ## The parameter sets
 
@@ -56,3 +60,13 @@ Transmission line ABCD: short line $A = D = 1$, $B = Z$, $C = 0$; at no load ($I
 - h-parameters model **transistors** ($h_{ie}$, $h_{fe}$…).
 - ABCD models **transmission lines** and cascaded filters.
 - Z and Y model passive networks and filters.
+
+## How the exam asks it
+
+```remember
+- Reciprocal: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
+- Symmetric: $z_{11} = z_{22}$, $A = D$.
+- Cascade: multiply ABCD; series: add Z; parallel: add Y.
+```
+
+**Typical GATE-style question:** For a reciprocal two-port, $AD - BC$ equals (A) 0 (B) 1 (C) −1 (D) $A + D$. Answer: (B).

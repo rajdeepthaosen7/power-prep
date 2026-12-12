@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
+<line x1="200.0" y1="150.0" x2="200.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="200.0,50.0 204.1,59.0 195.9,59.0" fill="#e5484d"/>
+<text x="200.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VR</text>
+<line x1="200.0" y1="150.0" x2="278.8" y2="195.5" stroke="#d9822b" stroke-width="2.4"/><polygon points="286.6,200.0 276.8,199.0 280.8,192.0" fill="#d9822b"/>
+<text x="302.2" y="209.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">VY</text>
+<line x1="200.0" y1="150.0" x2="121.2" y2="195.5" stroke="#2f6bff" stroke-width="2.4"/><polygon points="113.4,200.0 119.2,192.0 123.2,199.0" fill="#2f6bff"/>
+<text x="97.8" y="209.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">VB</text>
+<line x1="286.6" y1="200.0" x2="204.5" y2="57.8" stroke="#1f9d55" stroke-width="2.4"/><polygon points="200.0,50.0 208.0,55.8 201.0,59.8" fill="#1f9d55"/>
+<text x="269.3" y="121.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">VRY</text>
+<text x="190.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">N</text>
+<text x="470.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">star (Y) connection</text>
+<text x="470.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">line voltage = √3 × phase voltage</text>
+<text x="470.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line voltage leads its phase voltage by 30°</text>
+<text x="470.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line current = phase current</text>
+<text x="470.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">delta (Δ) connection</text>
+<text x="470.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">line current = √3 × phase current</text>
+<text x="470.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line voltage = phase voltage</text>
+<text x="470.0" y="246.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">either way: P = √3 VL IL cos φ</text>
+</svg>

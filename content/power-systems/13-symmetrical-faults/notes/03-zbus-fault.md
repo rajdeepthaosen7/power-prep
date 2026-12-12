@@ -48,7 +48,7 @@ Which bus has the highest fault level?
 Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $Z_{kk}$ = Thevenin impedance of bus $k$; $Z_{ik}$ = transfer impedance.
@@ -60,3 +60,5 @@ Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
 - Use the **column of the faulted bus** ($Z_{ik}$ with $k$ = faulted bus).
 - With $j$'s: $j\times(-j) = +1$.
 ```
+
+**Typical GATE-style question:** *"For a 3-phase solid fault at bus k, the fault current in pu is…"* $1/Z_{kk}$ (prefault voltage 1 pu).

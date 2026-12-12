@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 180">
+<rect x="20" y="55" width="40" height="30" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="60.0" y1="70.0" x2="560.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="200.0" y1="70.0" x2="200.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="200.0,115.0 195.9,106.0 204.1,106.0" fill="#2f6bff"/>
+<text x="200.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">50 A</text>
+<line x1="340.0" y1="70.0" x2="340.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="340.0,115.0 335.9,106.0 344.1,106.0" fill="#2f6bff"/>
+<text x="340.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">30 A</text>
+<line x1="480.0" y1="70.0" x2="480.0" y2="106.0" stroke="#2f6bff" stroke-width="2"/><polygon points="480.0,115.0 475.9,106.0 484.1,106.0" fill="#2f6bff"/>
+<text x="480.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">20 A</text>
+<text x="130.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">100 A</text>
+<text x="270.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">50 A</text>
+<text x="410.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">20 A</text>
+<text x="300.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current in each section = sum of all loads beyond it</text>
+<text x="300.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the first section carries the most current and has the biggest drop</text>
+</svg>

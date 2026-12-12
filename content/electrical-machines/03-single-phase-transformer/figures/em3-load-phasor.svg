@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 244">
+<line x1="60.0" y1="110.0" x2="148.6" y2="176.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="155.8,182.2 146.2,180.0 151.1,173.6" fill="#2f6bff"/>
+<text x="161.8" y="196.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I₂ (lagging)</text>
+<line x1="60.0" y1="110.0" x2="381.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="390.0,110.0 381.0,114.0 381.0,106.0" fill="currentColor"/>
+<text x="225.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V₂</text>
+<line x1="390.0" y1="110.0" x2="419.5" y2="132.3" stroke="#1f9d55" stroke-width="2.2"/><polygon points="426.7,137.7 417.1,135.5 422.0,129.0" fill="#1f9d55"/>
+<text x="434.7" y="143.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I₂R (along I₂)</text>
+<line x1="426.7" y1="137.7" x2="468.3" y2="82.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="473.7,75.4 471.5,85.0 465.0,80.1" fill="#e5484d"/>
+<text x="481.7" y="97.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I₂X (90° ahead of I₂)</text>
+<line x1="60.0" y1="110.0" x2="464.7" y2="76.1" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="473.7,75.4 465.0,80.2 464.4,72.1" fill="#8e4ec6"/>
+<text x="256.8" y="78.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E₂ (no-load voltage)</text>
+<polyline points="473.7,75.4 473.8,77.1 474.0,78.8 474.1,80.6 474.2,82.3 474.3,84.0 474.4,85.8 474.5,87.5 474.6,89.2 474.7,90.9 474.8,92.7 474.8,94.4 474.9,96.1 474.9,97.9 475.0,99.6 475.0,101.3 475.1,103.1 475.1,104.8 475.1,106.5 475.1,108.3 475.1,110.0" stroke="currentColor" fill="none" stroke-width="1.3" stroke-dasharray="6 4"/>
+<line x1="390.0" y1="104.0" x2="390.0" y2="116.0" stroke="currentColor" stroke-width="1.4"/>
+<line x1="475.1" y1="104.0" x2="475.1" y2="116.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="432.6" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">drop</text>
+<polyline points="110.0,110.0 109.9,112.7 109.7,115.4 109.3,118.0 108.8,120.7 108.2,123.3 107.4,125.9 106.5,128.4 105.4,130.9 104.2,133.3 102.9,135.6 101.5,137.9 99.9,140.1" stroke="currentColor" fill="none" stroke-width="1.2"/>
+<text x="122.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<text x="300.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E₂ − V₂ ≈ I₂R cos φ + I₂X sin φ  (the drop that regulation measures)</text>
+</svg>

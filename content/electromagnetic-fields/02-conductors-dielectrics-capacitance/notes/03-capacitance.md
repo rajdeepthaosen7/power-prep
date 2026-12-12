@@ -1,3 +1,5 @@
+A capacitor is two conductors that hold equal and opposite charge, and its capacitance just says how much charge it holds per volt. Every formula here comes from the same three steps: assume a charge Q, find E with Gauss's law, then find the voltage between the plates. C = Q / V.
+
 ## Capacitance
 
 ```definition
@@ -90,3 +92,13 @@ $\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
 :::answer
 **$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
 ```
+
+## How the exam asks it
+
+```remember
+- Parallel plate: $C = \varepsilon A/d$. Coaxial: $C = 2\pi\varepsilon L/\ln(b/a)$. Isolated sphere: $C = 4\pi\varepsilon_0 R$.
+- Energy $W = \tfrac12 CV^2$; energy density $\tfrac12\varepsilon E^2$.
+- Dielectrics side by side: capacitors in parallel; layered between the plates: in series.
+```
+
+**Typical GATE-style question:** If the plate separation of a parallel-plate capacitor is halved and its area doubled, its capacitance becomes (A) the same (B) double (C) four times (D) half. Answer: (C)

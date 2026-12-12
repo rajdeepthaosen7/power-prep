@@ -5,63 +5,18 @@
 # Q53 is written in Measurements Ch1 (questions-2.yml), so it is not here.
 # Q23 and Q45 are written in Power Electronics Ch1 (questions-1.yml), so they are not here.
 # Q13 and Q38 are written in EMF Ch1 (questions-1.yml, questions-2.yml), so they are not here.
+# Q2, Q28 and Q29 are written in Engineering Maths Ch1 (questions-1.yml, questions-2.yml), so they are not here.
+# Q1 and Q27 are written in Engineering Maths Ch2 (questions-1.yml, questions-3.yml), so they are not here.
+# Q26 is written in Engineering Maths Ch3 (questions-1.yml), so it is not here.
+# Q5 is written in Engineering Maths Ch5 (questions-2.yml), so it is not here.
+# Q4 is written in Engineering Maths Ch6 (questions-2.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
-  - n: 1
-    marks: 1
-    type: NAT
-    nat: {min: 0, max: 0}
-    difficulty: 1
-    stem: |
-      The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
-    options:
-      - {label: A, md: "$0$", correct: true}
-      - {label: B, md: "$0.385$"}
-      - {label: C, md: "$-0.385$"}
-      - {label: D, md: "$1$"}
-    solution: |
-      **Idea used:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval.
-
-      1. Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
-      2. Inside, take $x = 1.5$: $f(1.5) = 1.5 \times 0.5 \times (-0.5) = -0.375$. For every $x$ between 1 and 2,
-         $x > 0$, $(x-1) > 0$ and $(x-2) < 0$, so $f(x)$ is **negative** there.
-      3. So nothing inside beats the ends. The maximum is $0$.
-
-      **Trap:** $f'(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at
-      $x \approx 0.42$, which is **outside** $[1, 2]$. Option (B) is that value.
-
-      **Without a calculator:** just check the sign of the three brackets between 1 and 2: plus, plus, minus. The function is
-      never above zero there, and it is zero at both ends.
-
-      **Answer: 0.**
-  - n: 2
-    marks: 1
-    type: NAT
-    nat: {min: 3, max: 3}
-    difficulty: 1
-    stem: |
-      Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ____.
-    options:
-      - {label: A, md: "$1$"}
-      - {label: B, md: "$3$", correct: true}
-      - {label: C, md: "$9$"}
-      - {label: D, md: "$\\sqrt{3}$"}
-    solution: |
-      **Idea used:** the sum of the eigenvalues equals the trace (sum of the diagonal elements).
-
-      1. Every row is the same, so the rank is 1. A rank-1 matrix has only **one** non-zero eigenvalue; the other two are 0.
-      2. Trace $= 1 + 1 + 1 = 3$.
-      3. Sum of eigenvalues $= \lambda + 0 + 0 = 3$, so $\lambda = 3$.
-
-      **Check:** multiply the matrix by $[1, 1, 1]^T$: each row gives $1 + 1 + 1 = 3$, so the result is $3 \times [1, 1, 1]^T$. The eigenvalue is 3.
-
-      **Without a calculator:** an $n \times n$ matrix of all ones has eigenvalues $n, 0, 0, \dots$ Here $n = 3$.
-
-      **Answer: 3.**
   - n: 3
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: laplace-transform-incl-final-value-theorem-58
     stem: |
       The Laplace Transform of $f(t) = e^{2t}\sin(5t)\,u(t)$ is
     options:
@@ -82,63 +37,11 @@ questions:
       show up as $-4s$ in the bottom, so (B) and (D) are out.
 
       **Answer: (A).**
-  - n: 4
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation
-      $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-    options:
-      - {label: A, md: "$5e^{-1}$"}
-      - {label: B, md: "$5e^{-2}$", correct: true}
-      - {label: C, md: "$7e^{-1}$"}
-      - {label: D, md: "$7e^{-2}$"}
-    solution: |
-      **Idea used:** for $y'' + 2y' + y = 0$ the characteristic equation is $m^2 + 2m + 1 = 0$, i.e. $(m + 1)^2 = 0$.
-      A repeated root $m = -1$ gives $y = (C_1 + C_2 t)e^{-t}$.
-
-      1. $y(0) = (C_1 + 0) \times 1 = 1$, so $C_1 = 1$.
-      2. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $1 + C_2 = 3$ and $C_2 = 2$.
-      3. $y(t) = (1 + 2t)e^{-t}$.
-      4. $y(2) = (1 + 2 \times 2)e^{-2} = 5e^{-2}$.
-
-      **Without a calculator:** the answer must carry $e^{-2}$ at $t = 2$ (the solution decays as $e^{-t}$), so only (B) or (D).
-      The bracket grows by 2 for each unit of $t$: $1, 3, 5$. So $5e^{-2}$.
-
-      **Answer: (B) $5e^{-2}$.**
-  - n: 5
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      The value of the integral
-      $$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
-      over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
-    options:
-      - {label: A, md: "$\\dfrac{24\\pi i}{13}$"}
-      - {label: B, md: "$\\dfrac{48\\pi i}{13}$", correct: true}
-      - {label: C, md: "$\\dfrac{24}{13}$"}
-      - {label: D, md: "$\\dfrac{12}{13}$"}
-    solution: |
-      **Idea used (residue theorem):** $\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of the poles **inside** $C$).
-
-      1. Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $z = 2 \pm i$.
-      2. Inside the unit circle: $|\tfrac12| = 0.5 < 1$, yes. $|2 \pm i| = \sqrt{5} \approx 2.24 > 1$, no. Only $z = \tfrac12$ counts.
-      3. Residue at $z = \tfrac12$: put $z = \tfrac12$ in everything except the factor $(z - \tfrac12)$:
-         - top: $2 \times \tfrac12 + 5 = 6$
-         - bottom: $\tfrac14 - 2 + 5 = \tfrac{13}{4}$
-         - residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
-      4. Integral $= 2\pi i \times \tfrac{24}{13} = \tfrac{48\pi i}{13}$.
-
-      **Without a calculator:** a closed contour integral that encloses a pole always carries $2\pi i$, so (C) and (D) are out.
-      (A) is the common slip of forgetting the 2 in $2\pi i$.
-
-      **Answer: (B).**
   - n: 6
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: frequency-response-sinusoidal-steady-state-121
     stem: |
       The transfer function of a system is $\dfrac{Y(s)}{R(s)} = \dfrac{s}{s+2}$. The steady state output $y(t)$ is $A\cos(2t + \varphi)$ for
       the input $\cos(2t)$. The values of $A$ and $\varphi$, respectively are
@@ -163,6 +66,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: bode-plot-slopes-margins-78
     stem: |
       The phase cross-over frequency of the transfer function $G(s) = \dfrac{100}{(s+1)^3}$ in rad/s is
     options:
@@ -185,6 +89,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: a-d-converter-resolution-bits-287
     stem: |
       A temperature in the range of $-40^\circ$C to $55^\circ$C is to be measured with a resolution of $0.1^\circ$C. The minimum
       number of ADC bits required to get a matching dynamic range of the temperature sensor is
@@ -207,6 +112,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: multiplexer-14
     stem: |
       Consider the following circuit which uses a 2-to-1 multiplexer as shown in the figure below. The Boolean expression for output F in
       terms of A and B is
@@ -236,6 +142,7 @@ questions:
     type: NAT
     nat: {min: 18, max: 20}
     difficulty: 2
+    topic: bjt-biasing-region-of-operation-8
     stem: |
       A transistor circuit is given below. The Zener diode breakdown voltage is 5.3 V as shown. Take base to emitter voltage drop to be
       0.6 V. The value of the current gain $\beta$ is _________.
@@ -269,6 +176,7 @@ questions:
     type: NAT
     nat: {min: 99, max: 101}
     difficulty: 2
+    topic: magnetic-boundary-conditions-288
     stem: |
       A soft-iron toroid is concentric with a long straight conductor carrying a direct current $I$. If the relative permeability
       $\mu_r$ of soft-iron is 100, the ratio of the magnetic flux densities at two adjacent points located just inside and just outside
@@ -295,6 +203,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: induction-motor-v-f-speed-control-106
     stem: |
       In a constant V/f induction motor drive, the slip at the maximum torque
     options:
@@ -320,6 +229,7 @@ questions:
     type: NAT
     nat: {min: 0.5, max: 0.5}
     difficulty: 2
+    topic: nodal-mesh-kcl-kvl-38
     stem: |
       In the given circuit, the current supplied by the battery, in ampere, is _______.
 
@@ -347,6 +257,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: load-flow-newton-raphson-74
     stem: |
       In a 100 bus power system, there are 10 generators. In a particular iteration of Newton Raphson load flow technique (in polar
       coordinates), two of the PV buses are converted to PQ type. In this iteration,
@@ -373,6 +284,7 @@ questions:
     type: NAT
     nat: {min: 0.83, max: 0.85}
     difficulty: 2
+    topic: fault-analysis-symmetrical-faults-289
     stem: |
       The magnitude of three-phase fault currents at buses A and B of a power system are 10 pu and 8 pu, respectively. Neglect all
       resistances in the system and consider the pre-fault system to be unloaded. The pre-fault voltage at all buses in the system is
@@ -401,6 +313,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: reactive-power-compensation-109
     stem: |
       Consider a system consisting of a synchronous generator working at a lagging power factor, a synchronous motor working at an
       overexcited condition and a directly grid-connected induction generator. Consider capacitive VAr to be a source and inductive VAr
@@ -430,6 +343,7 @@ questions:
     type: NAT
     nat: {min: 0.39, max: 0.41}
     difficulty: 1
+    topic: dc-dc-choppers-buck-boost-19
     stem: |
       A buck converter, as shown in Figure (a) below, is working in steady state. The output voltage and the inductor current can be
       assumed to be ripple free. Figure (b) shows the inductor voltage $v_L$ during a complete switching interval. Assuming all devices
@@ -462,6 +376,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: dc-machines-armature-winding-96
     stem: |
       A 4-pole, lap-connected, separately excited dc motor is drawing a steady current of 40 A while running at 600 rpm. A good
       approximation for the waveshape of the current in an armature conductor of the motor is given by
@@ -485,109 +400,11 @@ questions:
       nearly rectangular shape.
 
       **Answer: (C).**
-  - n: 26
-    marks: 2
-    type: NAT
-    nat: {min: 0.2, max: 0.2}
-    difficulty: 2
-    stem: |
-      Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
-      candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
-    options:
-      - {label: A, md: "0.0625"}
-      - {label: B, md: "0.2", correct: true}
-      - {label: C, md: "0.25"}
-      - {label: D, md: "0.1"}
-    solution: |
-      **Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
-      taken as equally likely. The order of the pens does not matter and a colour may repeat.
-
-      1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
-         - All three the same: 4 ways (BBB, LLL, GGG, RRR).
-         - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
-         - All three different: choose 3 of the 4 colours: 4 ways.
-         - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
-      2. Favourable (all the same colour) $= 4$.
-      3. Probability $= 4 \div 20 = 0.2$.
-
-      **Note:** if each pen's colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
-      GATE's key used the colour-set count, 0.2.
-
-      **Answer: 0.2.**
-  - n: 27
-    marks: 2
-    type: NAT
-    nat: {min: 0.28, max: 0.31}
-    difficulty: 3
-    stem: |
-      Let $S = \displaystyle\sum_{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that
-      $S = 2\alpha$ is _______.
-    options:
-      - {label: A, md: "0.29", correct: true}
-      - {label: B, md: "0.50"}
-      - {label: C, md: "0.71"}
-      - {label: D, md: "0.41"}
-    solution: |
-      **Idea used:** the standard sum $\displaystyle\sum_{n=0}^{\infty} n\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$ for $|\alpha| < 1$.
-
-      **Where it comes from:** $\sum \alpha^n = \dfrac{1}{1 - \alpha}$. Differentiate with respect to $\alpha$: $\sum n\alpha^{n-1} = \dfrac{1}{(1 - \alpha)^2}$.
-      Multiply by $\alpha$.
-
-      1. Set $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$. Since $\alpha \ne 0$, divide by $\alpha$: $(1 - \alpha)^2 = \dfrac12$.
-      2. $1 - \alpha = \dfrac{1}{\sqrt2} \approx 0.707$ (take the positive root, because $0 < \alpha < 1$).
-      3. $\alpha = 1 - 0.707 = 0.293$.
-
-      **Without a calculator:** $1/\sqrt2 \approx 0.707$ is worth knowing by heart. Option C (0.71) is $1 - \alpha$, not $\alpha$.
-
-      **Answer: about 0.29** (GATE accepted 0.28 to 0.31).
-  - n: 28
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Let the eigenvalues of a 2 x 2 matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and
-      eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
-    options:
-      - {label: A, md: "2, 14; $x_1$, $x_2$", correct: true}
-      - {label: B, md: "2, 14; $x_1 + x_2$, $x_1 - x_2$"}
-      - {label: C, md: "2, 0; $x_1$, $x_2$"}
-      - {label: D, md: "2, 0; $x_1 + x_2$, $x_1 - x_2$"}
-    solution: |
-      **Idea used:** if $Ax = \lambda x$, then for any polynomial $p$, $p(A)\,x = p(\lambda)\,x$. Same eigenvector, eigenvalue $p(\lambda)$.
-
-      1. $p(\lambda) = \lambda^2 - 3\lambda + 4$.
-      2. For $\lambda = 1$: $1 - 3 + 4 = 2$, eigenvector $x_1$.
-      3. For $\lambda = -2$: $4 + 6 + 4 = 14$, eigenvector $x_2$.
-
-      **Without a calculator:** eigenvectors never change under a polynomial of the same matrix, so (B) and (D) are out at once.
-      Then one substitution, $(-2)^2 - 3(-2) + 4 = 14$, rules out (C).
-
-      **Answer: (A).**
-  - n: 29
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
-    options:
-      - {label: A, md: "Rank of $A^TA$ is less than 2."}
-      - {label: B, md: "Rank of $A^TA$ is equal to 2.", correct: true}
-      - {label: C, md: "Rank of $A^TA$ is greater than 2."}
-      - {label: D, md: "Rank of $A^TA$ can be any number between 1 and 3."}
-    solution: |
-      **Idea used:** for a real matrix, $A^TA$ has the same rank as $A$.
-
-      **Why:** if $A^TAx = 0$, then $x^TA^TAx = \lVert Ax \rVert^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have exactly the same null space,
-      and (both having 3 columns) the same rank.
-
-      1. rank($A$) = 2.
-      2. So rank($A^TA$) = 2. ($A^TA$ is $3 \times 3$, but only rank 2.)
-
-      **Answer: (B).**
   - n: 30
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: bode-plot-slopes-margins-78
     stem: |
       Consider the following asymptotic Bode magnitude plot ($\omega$ is in rad/s).
 
@@ -620,6 +437,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 1
+    topic: state-space-82
     stem: |
       Consider the following state-space representation of a linear time-invariant system.
       $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
@@ -645,6 +463,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
+    topic: nyquist-plot-280
     stem: |
       Loop transfer function of a feedback system is $G(s)H(s) = \dfrac{s + 3}{s^2(s - 3)}$. Take the Nyquist contour in the clockwise
       direction. Then, the Nyquist plot of $G(s)H(s)$ encircles $-1 + j0$
@@ -682,6 +501,7 @@ questions:
     type: NAT
     nat: {min: 2, max: 2}
     difficulty: 2
+    topic: routh-hurwitz-stability-119
     stem: |
       Given the following polynomial equation
       $$s^3 + 5.5\,s^2 + 8.5\,s + 3 = 0,$$
@@ -711,6 +531,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
+    topic: fourier-transform-properties-51
     stem: |
       Suppose $x_1(t)$ and $x_2(t)$ have the Fourier transforms as shown below.
 
@@ -740,6 +561,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: lti-system-eigen-signals-293
     stem: |
       The output of a continuous-time, linear time-invariant system is denoted by $\boldsymbol{T}\{x(t)\}$ where $x(t)$ is the input signal.
       A signal $z(t)$ is called eigen-signal of the system $\boldsymbol{T}$, when $\boldsymbol{T}\{z(t)\} = \gamma\,z(t)$, where $\gamma$ is a
@@ -766,6 +588,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: flip-flops-sequential-circuits-15
     stem: |
       The current state $Q_A\,Q_B$ of a two JK flip-flop system is 00. Assume that the clock rise-time is much smaller than the delay of
       the JK flip-flop. The next state of the system is
@@ -792,6 +615,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: a-d-converter-flash-294
     stem: |
       A 2-bit flash Analog to Digital Converter (ADC) is given below. The input is $0 \le V_{IN} \le 3$ Volts. The expression for the LSB of
       the output $B_0$ as a Boolean function of $X_2$, $X_1$, and $X_0$ is
@@ -832,6 +656,7 @@ questions:
     type: NAT
     nat: {min: 1.9, max: 2.1}
     difficulty: 2
+    topic: transients-rc-ideal-elements-88
     stem: |
       In the circuit shown, switch $S_2$ has been closed for a long time. At time $t = 0$ switch $S_1$ is closed. At $t = 0^+$, the rate of
       change of current through the inductor, in amperes per second, is _____.
@@ -863,6 +688,7 @@ questions:
     type: NAT
     nat: {min: 47, max: 49}
     difficulty: 3
+    topic: reactive-power-compensation-109
     stem: |
       A three-phase cable is supplying 800 kW and 600 kVAr to an inductive load. It is intended to supply an additional resistive load of
       100 kW through the same cable without increasing the heat dissipation in the cable, by providing a three-phase bank of capacitors
@@ -900,6 +726,7 @@ questions:
     type: NAT
     nat: {min: 1.05, max: 1.15}
     difficulty: 3
+    topic: symmetrical-components-sequence-impedance-107
     stem: |
       A 30 MVA, 3-phase, 50 Hz, 13.8 kV, star-connected synchronous generator has positive, negative and zero sequence reactances, 15%,
       15% and 5% respectively. A reactance ($X_n$) is connected between the neutral of the generator and ground. A double line to ground
@@ -933,6 +760,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
+    topic: transformers-3-phase-connections-vector-groups-146
     stem: |
       If the star side of the star-delta transformer shown in the figure is excited by a negative sequence voltage, then
 
@@ -961,6 +789,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: controlled-rectifiers-output-v-pf-overlap-18
     stem: |
       A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
       of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
@@ -987,6 +816,7 @@ questions:
     type: NAT
     nat: {min: 9.9, max: 10.1}
     difficulty: 2
+    topic: inverters-21
     stem: |
       The switches T1 and T2 in Figure (a) are switched in a complementary fashion with sinusoidal pulse width modulation technique. The
       modulating voltage $v_m(t) = 0.8\sin(200\pi t)$ V and the triangular carrier voltage ($v_c$) are as shown in Figure (b). The carrier
@@ -1019,6 +849,7 @@ questions:
     type: NAT
     nat: {min: 86, max: 88}
     difficulty: 2
+    topic: dc-machines-generator-basics-62
     stem: |
       A DC shunt generator delivers 45 A at a terminal voltage of 220 V. The armature and the shunt field resistances are 0.01 Ω and 44 Ω
       respectively. The stray losses are 375 W. The percentage efficiency of the DC generator is ____________.
@@ -1047,6 +878,7 @@ questions:
     type: NAT
     nat: {min: 1.58, max: 1.62}
     difficulty: 3
+    topic: synchronous-machines-salient-pole-two-reaction-296
     stem: |
       A three-phase, 50 Hz salient-pole synchronous motor has a per-phase direct-axis reactance ($X_d$) of 0.8 pu and a per-phase
       quadrature-axis reactance ($X_q$) of 0.6 pu. Resistance of the machine is negligible. It is drawing full-load current at 0.8 pf
@@ -1078,6 +910,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: transformers-autotransformer-141
     stem: |
       A single-phase, 22 kVA, 2200 V/ 220 V, 50 Hz, distribution transformer is to be connected as an auto-transformer to get an output
       voltage of 2420 V. Its maximum kVA rating as an auto-transformer is
@@ -1104,6 +937,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: inverters-21
     stem: |
       A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the
       appropriate devices in each half-cycle. The rms value of the fundamental component of the output voltage, in volts, is
@@ -1129,6 +963,7 @@ questions:
     type: NAT
     nat: {min: 1.41, max: 1.47}
     difficulty: 3
+    topic: transmission-line-inductance-134
     stem: |
       A single-phase transmission line has two conductors each of 10 mm radius. These are fixed at a center-to-center distance of 1 m in a
       horizontal plane. This is now converted to a three-phase transmission line by introducing a third conductor of the same radius.
@@ -1159,6 +994,7 @@ questions:
     type: NAT
     nat: {min: 1, max: 1}
     difficulty: 2
+    topic: ac-phasor-circuits-impedance-35
     stem: |
       In the circuit shown below, the supply voltage is $10\sin(1000t)$ volts. The peak value of the steady state current through the 1 Ω
       resistor, in amperes, is ______.
@@ -1187,6 +1023,7 @@ questions:
     type: NAT
     nat: {min: 14.0, max: 14.2}
     difficulty: 2
+    topic: constant-resistance-network-297
     stem: |
       The circuit below is excited by a sinusoidal source. The value of R, in Ω, for which the admittance of the circuit becomes a pure
       conductance at all frequencies is _____________.
@@ -1215,6 +1052,7 @@ questions:
     type: NAT
     nat: {min: 11.25, max: 11.50}
     difficulty: 2
+    topic: nodal-mesh-kcl-kvl-38
     stem: |
       In the circuit shown below, the node voltage $V_A$ is ___________ V.
 

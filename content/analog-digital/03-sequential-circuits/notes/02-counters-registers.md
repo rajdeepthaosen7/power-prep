@@ -45,6 +45,8 @@ $12.5$ MHz
 **12.5 MHz.**
 ```
 
+![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
+
 ## Synchronous counter
 
 All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ set by one flip-flop delay plus the gate delay), but needs more logic. Designed with excitation tables.
@@ -104,3 +106,14 @@ Output sequence.
 - **Moore machine:** output depends only on the present state.
 - **Mealy machine:** output depends on state **and** input (usually needs fewer states).
 ```
+
+## How the exam asks it
+
+```remember
+- An n-bit counter has up to $2^n$ states; a mod-N counter needs $\lceil\log_2 N\rceil$ flip-flops.
+- Each ripple stage divides the frequency by 2.
+- Ripple counter delay = n × one flip-flop delay; a synchronous counter's delay is one flip-flop delay.
+- Ring counter with n flip-flops: n states; Johnson (twisted-ring) counter: 2n states.
+```
+
+**Typical GATE-style question:** A 4-bit Johnson counter has (A) 4 states (B) 8 states (C) 16 states (D) 15 states. Answer: (B)

@@ -78,3 +78,7 @@ Work from the end **farthest** from the terminals towards the terminals, combini
 - Kill options with bounds: series result > largest; parallel result < smallest.
 - Use the ratio shortcuts ($R \parallel R$, $R \parallel 2R$, $R \parallel 3R$) and common factors.
 - With many equal resistors, count: $n$ in series is $nR$, $n$ in parallel is $R/n$.
+
+## How the exam asks it
+
+**Typical GATE-style question:** Three 6 Ω resistors are connected in parallel, and the group is in series with 4 Ω. The total resistance is (A) 6 Ω (B) 22 Ω (C) 2 Ω (D) 10 Ω. Answer: (A), $2 + 4$.

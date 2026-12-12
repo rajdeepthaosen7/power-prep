@@ -1,3 +1,5 @@
+A MOSFET is controlled by voltage, not current: the gate is insulated, so it draws almost nothing. That makes it the switch inside every chip and power supply. The second half of the note is negative feedback, the trick of feeding part of the output back to the input to make an amplifier steady and predictable at the cost of some gain.
+
 ## MOSFET
 
 ```definition
@@ -61,3 +63,14 @@ $100\text{ k}\times10$
 :::answer
 **1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
 ```
+
+## How the exam asks it
+
+```remember
+- MOSFET in saturation: $I_D = k(V_{GS} - V_T)^2$; transconductance $g_m = 2k(V_{GS} - V_T)$.
+- Enhancement type: no channel until $V_{GS} > V_T$.
+- Negative feedback: gain falls to $A/(1+A\beta)$; bandwidth rises by $(1+A\beta)$; distortion and noise fall.
+- Voltage-series feedback raises input resistance and lowers output resistance.
+```
+
+**Typical GATE-style question:** An amplifier with open-loop gain 1000 has negative feedback with β = 0.01. The closed-loop gain is about (A) 1000 (B) 100 (C) 91 (D) 10. Answer: (C), because 1000 / (1 + 10) ≈ 91.

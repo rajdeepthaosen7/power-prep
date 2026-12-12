@@ -143,10 +143,12 @@ $V_{\text{rms}} = V_m/2$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Average = area ÷ period; RMS = √(area under $x^2$ ÷ period); mean square = power in 1 Ω.
 - Piece by piece: flat $A$ → $A^2$; ramp $a \to b$ → $(a^2 + ab + b^2)/3$; weight by fraction of the period.
 - Sine: RMS $A/\sqrt2$; half-wave: avg $A/\pi$, RMS $A/2$; full-wave: avg $2A/\pi$, RMS $A/\sqrt2$; sawtooth: RMS $A/\sqrt3$; pulse: avg $AD$, RMS $A\sqrt D$.
 - DC + sinusoids of different frequencies: add the mean squares.
 - Time shift changes nothing; scaling by $k$ scales the average by $k$ and the RMS by $|k|$.
+
+**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) √25. Answer: (C), because 9 + 16/2 = 17.

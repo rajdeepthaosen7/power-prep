@@ -1,0 +1,331 @@
+# Linear algebra PYQs, part 3: the Cayley-Hamilton theorem, orthogonal matrices, transformations, LU and vectors
+# (Dec 2026). GATE EE 2007-2026, original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper; UNVERIFIED = solved by us and
+# checked by calculation (sympy).
+# Left out: GATE 2007 Q78 (A = [-3 2; -1 0]: both option (A) A + 3I + 2A^-1 = 0 and option (C) (A + I)(A + 2I) = 0 are
+# true, so a single-answer MCQ would mislead). It stays tagged to the Cayley-Hamilton topic by a fix in chapters.yml.
+# GATE 2020 Q42 (LU of a symmetric matrix) is left out too: the official key gives marks to all.
+
+- key: gate-2008-5
+  topic: la-cayley-hamilton
+  sources: [{code: GATE-2008, q: "5", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The characteristic equation of a $(3 \times 3)$ matrix $P$ is defined as
+
+    $$\alpha(\lambda) = |\lambda I - P| = \lambda^3 + \lambda^2 + 2\lambda + 1 = 0$$
+
+    If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
+  options:
+    - {label: A, md: '$(P^2 + P + 2I)$'}
+    - {label: B, md: '$(P^2 + P + I)$'}
+    - {label: C, md: '$-(P^2 + P + I)$'}
+    - {label: D, md: '$-(P^2 + P + 2I)$', correct: true}
+  solution: |
+    **Idea:** by Cayley-Hamilton, $P$ satisfies its own characteristic equation. See *The Cayley-Hamilton theorem → Worked example 4*.
+
+    **Steps:** $P^3 + P^2 + 2P + I = 0$, so $P(P^2 + P + 2I) = -I$. Multiply both sides by $P^{-1}$: $P^{-1} = -(P^2 + P + 2I)$. **(D)**.
+
+- key: gate-2012-26
+  topic: la-cayley-hamilton
+  sources: [{code: GATE-2012, q: "26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Given that $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$ and $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, the value of $A^3$ is
+  options:
+    - {label: A, md: '$15A + 12I$'}
+    - {label: B, md: '$19A + 30I$', correct: true}
+    - {label: C, md: '$17A + 15I$'}
+    - {label: D, md: '$17A + 21I$'}
+  solution: |
+    **Idea:** use the characteristic equation to cut the power down. See *The Cayley-Hamilton theorem → Worked example 2*.
+
+    **Steps:**
+    - Characteristic equation: $\lambda^2 - (\text{trace})\lambda + |A| = \lambda^2 + 5\lambda + 6 = 0$. So $A^2 = -5A - 6I$.
+    - $A^3 = A \cdot A^2 = -5A^2 - 6A = -5(-5A - 6I) - 6A = 25A + 30I - 6A = 19A + 30I$.
+
+    **(B)**. Official key: B.
+
+- key: gate-2007-79
+  topic: la-cayley-hamilton
+  sources: [{code: GATE-2007, q: "79", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix
+
+    $$A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$$
+
+    $A^9$ equals
+  options:
+    - {label: A, md: '$511A + 510I$', correct: true}
+    - {label: B, md: '$309A + 104I$'}
+    - {label: C, md: '$154A + 155I$'}
+    - {label: D, md: '$e^{9A}$'}
+  solution: |
+    **Idea:** any power of a $2 \times 2$ matrix can be written as $\alpha A + \beta I$; the eigenvalues give $\alpha$ and $\beta$. See *The Cayley-Hamilton theorem → Worked example 3*.
+
+    **Steps:**
+    - Characteristic equation: $\lambda^2 + 3\lambda + 2 = 0$, so $\lambda = -1, -2$.
+    - Write $A^9 = \alpha A + \beta I$. The same equation holds for each eigenvalue: $\lambda^9 = \alpha\lambda + \beta$.
+    - $\lambda = -1$: $-1 = -\alpha + \beta$. $\lambda = -2$: $-512 = -2\alpha + \beta$.
+    - Subtract: $511 = \alpha$, then $\beta = 510$.
+
+    $A^9 = 511A + 510I$: **(A)**.
+
+- key: gate-2022-42
+  topic: la-cayley-hamilton
+  sources: [{code: GATE-2022, q: "42", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a matrix $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & -2 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+    The matrix $A$ satisfies the equation $6A^{-1} = A^2 + cA + dI$, where $c$ and $d$ are scalars and $I$ is the identity matrix.
+
+    Then $(c + d)$ is equal to
+  options:
+    - {label: A, md: '5', correct: true}
+    - {label: B, md: '17'}
+    - {label: C, md: '−6'}
+    - {label: D, md: '11'}
+  solution: |
+    **Idea:** find the characteristic equation, then divide it by $A$. See *The Cayley-Hamilton theorem → Worked example 5*.
+
+    **Steps:**
+    - The matrix is block form: eigenvalue 1, and the $2 \times 2$ block $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ gives $\lambda^2 - 5\lambda + 6 = 0$, so $\lambda = 2, 3$.
+    - Characteristic equation: $(\lambda - 1)(\lambda - 2)(\lambda - 3) = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = 0$.
+    - Cayley-Hamilton: $A^3 - 6A^2 + 11A - 6I = 0$. Multiply by $A^{-1}$: $A^2 - 6A + 11I = 6A^{-1}$.
+    - So $c = -6$, $d = 11$ and $c + d = 5$.
+
+    **(A)**.
+
+- key: gate-2007-55
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2007, q: "55", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $x$ and $y$ be two vectors in a 3 dimensional space and $\langle x, y \rangle$ denote their dot product. Then the determinant
+
+    $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y, x \rangle & \langle y, y \rangle \end{bmatrix}$$
+  options:
+    - {label: A, md: 'is zero when $x$ and $y$ are linearly independent'}
+    - {label: B, md: 'is positive when $x$ and $y$ are linearly independent', correct: true}
+    - {label: C, md: 'is non-zero for all non-zero $x$ and $y$'}
+    - {label: D, md: 'is zero only when either $x$ or $y$ is zero'}
+  solution: |
+    **Idea:** write the determinant with lengths and the angle between the vectors.
+
+    **Steps:**
+    - $\det = |x|^2|y|^2 - (x \cdot y)^2 = |x|^2|y|^2 - |x|^2|y|^2\cos^2\theta = |x|^2|y|^2\sin^2\theta$.
+    - This is never negative. It is zero when $x$ or $y$ is zero or when they are parallel ($\sin\theta = 0$), that is, when they are linearly dependent.
+    - When they are linearly independent, $\sin\theta \neq 0$ and the determinant is positive.
+
+    **(B)**. (C) and (D) fail for two parallel non-zero vectors such as $x = y$.
+
+- key: gate-2008-36
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2008, q: "36", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $A$ be an $m \times n$ matrix of full rank with $m > n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the following statements is FALSE?
+  options:
+    - {label: A, md: '$AA^+A = A$'}
+    - {label: B, md: '$(AA^+)^2 = AA^+$'}
+    - {label: C, md: '$A^+A = I$'}
+    - {label: D, md: '$AA^+A = A^+$', correct: true}
+  solution: |
+    **Idea:** first work out $A^+A$; the rest follows from it. See *Orthogonal matrices, transformations, LU and vectors → Pseudo-inverse*.
+
+    **Steps:**
+    - $A^+A = (A^TA)^{-1}(A^TA) = I$: (C) true.
+    - $AA^+A = A(A^+A) = AI = A$: (A) true, so (D), which says the same product equals $A^+$, is false. (Its sizes do not even match: $A$ is $m \times n$, $A^+$ is $n \times m$.)
+    - $(AA^+)^2 = A(A^+A)A^+ = AA^+$: (B) true.
+
+    The FALSE one is **(D)**.
+
+- key: gate-2008-38
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2008, q: "38", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $P$ be a $2 \times 2$ real orthogonal matrix and $\vec{x}$ is a real vector $[x_1 \;\; x_2]^T$ with length $\|\vec{x}\| = (x_1^2 + x_2^2)^{1/2}$. Then, which one of the following statements is correct?
+  options:
+    - {label: A, md: '$\|P\vec{x}\| \le \|\vec{x}\|$ where at least one vector satisfies $\|P\vec{x}\| < \|\vec{x}\|$'}
+    - {label: B, md: '$\|P\vec{x}\| = \|\vec{x}\|$ for all vectors $\vec{x}$', correct: true}
+    - {label: C, md: '$\|P\vec{x}\| \ge \|\vec{x}\|$ where at least one vector satisfies $\|P\vec{x}\| > \|\vec{x}\|$'}
+    - {label: D, md: 'No relationship can be established between $\|\vec{x}\|$ and $\|P\vec{x}\|$'}
+  solution: |
+    **Idea:** for an orthogonal matrix $P^TP = I$.
+
+    **Steps:** $\|P\vec{x}\|^2 = (P\vec{x})^T(P\vec{x}) = \vec{x}^TP^TP\vec{x} = \vec{x}^T\vec{x} = \|\vec{x}\|^2$. An orthogonal matrix never changes length (it only rotates or reflects). **(B)**.
+
+- key: gate-2011-37
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2011, q: "37", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The matrix $[A] = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$ is decomposed into a product of a lower triangular matrix $[L]$ and an upper triangular matrix $[U]$. The properly decomposed $[L]$ and $[U]$ matrices respectively are
+  options:
+    - {label: A, md: '$\begin{bmatrix} 1 & 0 \\ 4 & -1 \end{bmatrix}$ and $\begin{bmatrix} 1 & 1 \\ 0 & -2 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} 2 & 0 \\ 4 & -1 \end{bmatrix}$ and $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} 1 & 0 \\ 4 & 1 \end{bmatrix}$ and $\begin{bmatrix} 2 & 1 \\ 0 & -1 \end{bmatrix}$'}
+    - {label: D, md: '$\begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$', correct: true}
+  solution: |
+    **Idea:** in the exam, do not decompose: just multiply each pair and see which gives $A$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 5*.
+
+    **Steps:**
+    - (A): $LU = \begin{bmatrix} 1 & 1 \\ 4 & 6 \end{bmatrix}$. No.
+    - (B): $LU = \begin{bmatrix} 2 & 2 \\ 4 & 3 \end{bmatrix}$. No.
+    - (C): $LU = \begin{bmatrix} 2 & 1 \\ 8 & 3 \end{bmatrix}$. No.
+    - (D): $LU = \begin{bmatrix} 2 & 1 \\ 4 & 2 - 3 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix} = A$. Yes.
+
+    **(D)** (this is Crout's form: 1s on the diagonal of $U$).
+
+- key: gate-2011-38
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2011, q: "38", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The two vectors $[1, 1, 1]$ and $[1, a, a^2]$, where $a = \left(-\tfrac12 + j\tfrac{\sqrt3}{2}\right)$, are
+  options:
+    - {label: A, md: 'orthonormal'}
+    - {label: B, md: 'orthogonal', correct: true}
+    - {label: C, md: 'parallel'}
+    - {label: D, md: 'collinear'}
+  solution: |
+    **Idea:** $a$ is a cube root of unity, so $1 + a + a^2 = 0$.
+
+    **Steps:**
+    - Inner product (for complex vectors take the conjugate of the second): $1 + \bar a + \bar a^2 = \overline{1 + a + a^2} = 0$. So they are orthogonal.
+    - Length of $[1, 1, 1]$ is $\sqrt3$, not 1, so they are not orthonormal.
+
+    **(B)**.
+
+- key: gate2016-s2-q32
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2016, q: "S2-Q32", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
+  options:
+    - {label: A, md: 'a circle of radius $\sqrt{10}$'}
+    - {label: B, md: 'a circle of radius $\frac{1}{\sqrt{10}}$'}
+    - {label: C, md: 'an ellipse with major axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$'}
+    - {label: D, md: 'an ellipse with minor axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$', correct: true}
+  solution: |
+    **Idea:** along an eigenvector $P$ only stretches, by its eigenvalue. See *Orthogonal matrices, transformations, LU and vectors → Worked example 4*.
+
+    **Steps:**
+    - Eigenvalues of $P$: 4 along $[1, 1]$ and 2 along $[1, -1]$.
+    - A point a distance $r$ along $[1, 1]$ maps to distance $4r$. It lands on the unit circle when $4r = 1$: $r = \tfrac14$.
+    - Along $[1, -1]$: $2r = 1$, so $r = \tfrac12$.
+    - So $S$ is an ellipse with semi-axes $\tfrac14$ along $[1, 1]$ (the short one) and $\tfrac12$ along $[1, -1]$.
+
+    Minor axis along $[1, 1]$: **(D)**. Official key: D.
+
+- key: gate-2023-11
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2023, q: "11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a given vector $w = [1 \;\; 2 \;\; 3]^T$, the vector normal to the plane defined by $w^Tx = 1$ is
+  options:
+    - {label: A, md: '$[-2 \;\; -2 \;\; 2]^T$'}
+    - {label: B, md: '$[3 \;\; 0 \;\; -1]^T$'}
+    - {label: C, md: '$[3 \;\; 2 \;\; 1]^T$'}
+    - {label: D, md: '$[1 \;\; 2 \;\; 3]^T$', correct: true}
+  solution: |
+    **Idea:** the plane $w^Tx = c$ is $x_1 + 2x_2 + 3x_3 = 1$; its normal is the coefficient vector $w$ itself. See *Orthogonal matrices, transformations, LU and vectors → Worked example 2*.
+
+    **Steps:** take two points on the plane, $x$ and $x'$. Then $w^T(x - x') = 1 - 1 = 0$, so $w$ is at right angles to every direction inside the plane. **(D)**.
+
+    **Trap:** (A) and (B) are at right angles to $w$, so they lie *along* the plane, not normal to it.
+
+- key: gate-2023-24
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2023, q: "24", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
+
+    (Figure in words: $u$ goes from the origin to the point $(4, 3)$; $v$ goes from the origin to the point $(5, 0)$.)
+  options:
+    - {label: A, md: '$\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$', correct: true}
+    - {label: B, md: '$\begin{bmatrix} \frac45 & -\frac35 \\ \frac35 & \frac45 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} \frac45 & \frac35 \\ \frac35 & \frac45 \end{bmatrix}$'}
+    - {label: D, md: '$\begin{bmatrix} \frac45 & -\frac35 \\ \frac35 & -\frac45 \end{bmatrix}$'}
+  solution: |
+    **Idea:** just multiply each option by $u = [4, 3]^T$ and look for $[5, 0]^T$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 3*.
+
+    **Steps:**
+    - (A): $\left[\tfrac{16}{5} + \tfrac95, \; -\tfrac{12}{5} + \tfrac{12}{5}\right] = [5, 0]$. Yes.
+    - (B): $\left[\tfrac{16}{5} - \tfrac95, \; \tfrac{12}{5} + \tfrac{12}{5}\right] = [1.4, 4.8]$. No.
+    - (C): second entry $\tfrac{12}{5} + \tfrac{12}{5} \ne 0$. No.
+    - (D): $\left[1.4, \; \tfrac{12}{5} - \tfrac{12}{5}\right] = [1.4, 0]$. No.
+
+    **(A)**: a clockwise rotation by the angle of $u$ ($\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$).
+
+- key: gate-2026-55
+  topic: la-orthogonal-vectors
+  sources: [{code: GATE-2026, q: "55", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?
+  options:
+    - {label: A, md: 'The determinant of $A$ is either $+1$ or $-1$', correct: true}
+    - {label: B, md: 'Every eigenvalue of $A$ has modulus 1', correct: true}
+    - {label: C, md: '$\|Ax\| = \|x\|$ for all $x$, and $(Ax)^T(Ay) \ne x^Ty$ for all distinct $x$ and $y$'}
+    - {label: D, md: '$\|Ax\| = \|x\|$ for all $x$, and $(Ax)^T(Ay) = x^Ty$ for all $x$ and $y$', correct: true}
+  mcq_options:
+    - {label: A, md: '(A), (B) and (D) only', correct: true}
+    - {label: B, md: '(A) and (B) only'}
+    - {label: C, md: '(A), (B) and (C) only'}
+    - {label: D, md: '(D) only'}
+  solution: |
+    **Idea:** everything comes from $A^TA = I$. See *Orthogonal matrices, transformations, LU and vectors*.
+
+    **Steps:**
+    - (A): $|A^TA| = |A|^2 = |I| = 1$, so $|A| = \pm1$. True.
+    - (D): $(Ax)^T(Ay) = x^TA^TAy = x^Ty$. With $y = x$ this also gives $\|Ax\| = \|x\|$. True.
+    - (B): if $Ax = \lambda x$ then $\|x\| = \|Ax\| = |\lambda|\,\|x\|$, so $|\lambda| = 1$. True.
+    - (C): the dot product is always kept, so "$\ne$" is false.
+
+    Answer: **A, B and D**.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<line x1="60.0" y1="274.0" x2="590.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.5,274.0 586.5,271.0 586.5,277.0" fill="currentColor"/>
+<line x1="60.0" y1="278.0" x2="60.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,6.0 57.0,12.0 63.0,12.0" fill="currentColor"/>
+<text x="598.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed</text>
+<text x="53.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="306.0" y1="271.0" x2="306.0" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="306.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">base speed</text>
+<line x1="551.9" y1="271.0" x2="551.9" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="551.9" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 × base</text>
+<line x1="57.0" y1="77.1" x2="63.0" y2="77.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="77.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">rated</text>
+<line x1="306.0" y1="274.0" x2="306.0" y2="27.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="60.0,77.1 306.0,77.1 306.0,77.1 310.9,80.9 315.8,84.7 320.7,88.2 325.6,91.7 330.5,95.0 335.5,98.2 340.4,101.3 345.3,104.2 350.2,107.1 355.1,109.9 360.1,112.6 365.0,115.2 369.9,117.7 374.8,120.2 379.7,122.5 384.7,124.8 389.6,127.0 394.5,129.2 399.4,131.3 404.3,133.3 409.3,135.3 414.2,137.2 419.1,139.1 424.0,140.9 428.9,142.7 433.8,144.4 438.8,146.1 443.7,147.8 448.6,149.4 453.5,150.9 458.4,152.4 463.4,153.9 468.3,155.4 473.2,156.8 478.1,158.2 483.0,159.5 488.0,160.8 492.9,162.1 497.8,163.4 502.7,164.6 507.6,165.8 512.6,167.0 517.5,168.1 522.4,169.3 527.3,170.4 532.2,171.4 537.1,172.5 542.1,173.5 547.0,174.5 551.9,175.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,274.0 306.0,77.1 551.9,77.1" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,264.2 306.0,77.1 551.9,77.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="183.0" y="37.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CONSTANT TORQUE</text>
+<text x="183.0" y="53.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V and f raised together, flux constant</text>
+<text x="441.2" y="37.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CONSTANT POWER</text>
+<text x="441.2" y="53.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V stuck at rated, flux falls</text>
+<text x="175.6" y="175.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power (voltage dashed)</text>
+<text x="121.5" y="92.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">torque</text>
+<text x="453.5" y="163.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">torque falls as 1/f</text>
+<text x="379.7" y="96.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power and voltage stay at rated</text>
+</svg>

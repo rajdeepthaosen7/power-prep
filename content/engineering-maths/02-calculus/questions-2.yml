@@ -1,0 +1,377 @@
+# Calculus PYQs, part 2: definite integrals and area, partial derivatives, double integrals (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording; where the paper shows a figure, the stem adds one
+# line in brackets that describes it.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S2-Q29 moved here from content/gate-papers/2016-set2.yml (same key), now that its chapter is written.
+
+# ---------------- Definite integrals and area ----------------
+
+- key: gate-2010-1
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2010, q: "1", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The value of the quantity $P$, where $P = \displaystyle\int_0^1 xe^x\,dx$, is equal to
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '1', correct: true}
+    - {label: C, md: '$e$'}
+    - {label: D, md: '$1/e$'}
+  solution: |
+    **Idea:** integration by parts with $u = x$. See *Definite integrals and area → Worked example 1*.
+
+    **Steps:** $\int xe^x dx = xe^x - e^x$. From 0 to 1: $(e - e) - (0 - 1) = 1$. **(B)**.
+
+- key: gate-2007-52
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2007, q: "52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The integral $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals
+  options:
+    - {label: A, md: '$\sin t\cos t$'}
+    - {label: B, md: '0'}
+    - {label: C, md: '$(1/2)\cos t$'}
+    - {label: D, md: '$(1/2)\sin t$', correct: true}
+  solution: |
+    **Idea:** product to sum, then a full period of a sine averages to 0. See *Definite integrals and area → Worked example 4*.
+
+    **Steps:** $\sin(t - \tau)\cos\tau = \tfrac12[\sin t + \sin(t - 2\tau)]$. Over $\tau$ from 0 to $2\pi$ the second part integrates to 0, the first gives $\tfrac12\sin t \cdot 2\pi$. Divide by $2\pi$: **$\tfrac12\sin t$ (D)**.
+
+- key: gate-2014-s3-q2
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2014, q: "S3-Q2", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 2, max: 2}
+  stem: |
+    A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t = 3$ s, the difference between the distance covered by the particle and the magnitude of displacement from the origin is _________.
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '1'}
+    - {label: C, md: '2', correct: true}
+    - {label: D, md: '3'}
+  solution: |
+    **Idea:** displacement uses $v$, distance uses $|v|$. See *Definite integrals and area → Worked example 6*.
+
+    **Steps:**
+    - Position: $x(t) = \int_0^t v\,dt = \sin\left(\tfrac\pi2 t\right)$. At $t = 3$: $x = \sin\tfrac{3\pi}{2} = -1$, so the displacement magnitude is 1 m.
+    - $v$ changes sign at $t = 1$. From $t = 0$ to 1 the particle goes from 0 to 1 (1 m); from $t = 1$ to 3 it goes from 1 to $-1$ (2 m). Distance $= 3$ m.
+    - Difference $= 3 - 1 =$ **2**.
+
+    Official key: 2.
+
+- key: gate2016-s2-q29
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2016, q: "S2-Q29", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "0.5"}
+    - {label: C, md: "1"}
+    - {label: D, md: "2", correct: true}
+  solution: |
+    **Idea:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$. See *Definite integrals and area* (formula box).
+
+    **Steps:**
+    - $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt = \frac{1}{\pi} \times \pi = 1$.
+    - Times 2: the value is **2 (D)**.
+
+    **Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a signal equals its transform at $\omega = 0$, which is 1.
+
+    **Trap:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets the factor 2 in front. Official key: D.
+
+- key: gate-2018-18
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2018, q: "18", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 0.49, max: 0.51}
+  stem: |
+    Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The value of $\displaystyle\int_{0.25}^{1.25} f(x)\,dx$ is _______ (up to 2 decimal places).
+  options:
+    - {label: A, md: '0.25'}
+    - {label: B, md: '0.50', correct: true}
+    - {label: C, md: '0.75'}
+    - {label: D, md: '1.00'}
+  solution: |
+    **Idea:** $x - [x]$ is a sawtooth of period 1; over any interval of length 1 its area is $\tfrac12$. See *Definite integrals and area → Worked example 5*.
+
+    **Steps:** $\int_{0.25}^{1} x\,dx + \int_{1}^{1.25} (x - 1)\,dx = (0.5 - 0.03125) + 0.03125 =$ **0.50**.
+
+    Official key: 0.49 to 0.51.
+
+- key: gate-2020-2
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2020, q: "2", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
+  options:
+    - {label: A, md: '$\dfrac{1}{\pi}\displaystyle\int_0^{\pi} \sin m\theta \sin n\theta\, d\theta = 0$'}
+    - {label: B, md: '$\dfrac{1}{2\pi}\displaystyle\int_{-\pi/2}^{\pi/2} \sin p\theta \sin q\theta\, d\theta = 0$'}
+    - {label: C, md: '$\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$', correct: true}
+    - {label: D, md: '$\lim_{\alpha \to \infty}\dfrac{1}{2\alpha}\displaystyle\int_{-\alpha}^{\alpha} \sin p\theta \sin q\theta\, d\theta = 0$'}
+  solution: |
+    **Idea:** look for a statement that holds for **every** allowed choice; one counter-example kills the others. See *Definite integrals and area → Worked example 2* and *Watch out*.
+
+    **Steps:**
+    - (C): $\sin p\theta$ is odd and $\cos q\theta$ is even, so the product is odd. Over $[-\pi, \pi]$ it integrates to 0 for **any** real $p, q$. True.
+    - (A) fails for $n = -m$ (non-zero and $m \ne n$): $\sin m\theta\sin(-m\theta) = -\sin^2 m\theta$, which integrates to $-\tfrac\pi2$.
+    - (D) fails for $q = -p$ in the same way: the average of $-\sin^2 p\theta$ is $-\tfrac12$.
+    - (B) fails for general reals, for example $p = 1$, $q = 2$ gives a non-zero value over a half period.
+
+    **(C)**. Official key: C.
+
+- key: gate-2026-65
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2026, q: "65", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 0.24, max: 0.26}
+  stem: |
+    The integral $\dfrac{1}{\pi}\displaystyle\int_0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to _________ (Round off to two decimal places)
+  options:
+    - {label: A, md: '0.25', correct: true}
+    - {label: B, md: '0.50'}
+    - {label: C, md: '0.32'}
+    - {label: D, md: '0.00'}
+  solution: |
+    **Idea:** the substitution $x = 1/u$ swaps the integral with its partner, and the two add up to $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. See *Definite integrals and area → Worked example 3* (the same pairing idea).
+
+    **Steps:** write $n = 2026$, $I = \displaystyle\int_0^\infty \frac{x^n\,dx}{(1 + x^n)(1 + x^2)}$ and $J = \displaystyle\int_0^\infty \frac{dx}{(1 + x^n)(1 + x^2)}$.
+    - Put $x = 1/u$ in $J$: $dx = -du/u^2$, $1 + x^n = \dfrac{1 + u^n}{u^n}$, $1 + x^2 = \dfrac{1 + u^2}{u^2}$. The $u^2$ cancels and $J$ becomes $\displaystyle\int_0^\infty \frac{u^n\,du}{(1 + u^n)(1 + u^2)} = I$.
+    - $I + J = \displaystyle\int_0^\infty \frac{1 + x^n}{(1 + x^n)(1 + x^2)}dx = \int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. So $I = \dfrac\pi4$.
+    - $\dfrac1\pi \times \dfrac\pi4 =$ **0.25**.
+
+    **Trap:** the large power 2026 is there to scare; the answer is the same for any power.
+
+- key: gate-2023-42
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2023, q: "42", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following equation in a 2-D real-space.
+
+    $$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
+
+    Which of the following statement(s) is/are true.
+  options:
+    - {label: A, md: 'When $p = 2$, the area enclosed by the curve is $\pi$.', correct: true}
+    - {label: B, md: 'When $p$ tends to $\infty$, the area enclosed by the curve tends to 4.', correct: true}
+    - {label: C, md: 'When $p$ tends to 0, the area enclosed by the curve is 1.'}
+    - {label: D, md: 'When $p = 1$, the area enclosed by the curve is 2.', correct: true}
+  mcq_options:
+    - {label: A, md: '(A), (B) and (D) only', correct: true}
+    - {label: B, md: '(A) and (D) only'}
+    - {label: C, md: '(A), (B), (C) and (D)'}
+    - {label: D, md: '(B) and (C) only'}
+  solution: |
+    **Idea:** draw the curve for each $p$. See *Definite integrals and area* (formula box: circle and diamond).
+
+    **Steps:**
+    - $p = 2$: $x_1^2 + x_2^2 = 1$, the unit circle, area $\pi$. True.
+    - $p = 1$: $|x_1| + |x_2| = 1$, a diamond with corners $(\pm1, 0)$, $(0, \pm1)$; diagonals 2 and 2, area $\tfrac12 \times 2 \times 2 = 2$. True.
+    - $p \to \infty$: the curve fills out to the square $|x_1| \le 1$, $|x_2| \le 1$, area 4. True.
+    - $p \to 0$: the curve shrinks onto the two axes (a thin cross), area $\to 0$, not 1. False.
+
+    Answer: **A, B and D**.
+
+- key: gate-2023-62
+  topic: cal-definite-integrals
+  sources: [{code: GATE-2023, q: "62", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 9.40, max: 9.44}
+  stem: |
+    The closed curve shown in the figure is described by
+
+    $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$
+
+    The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
+
+    (The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+  options:
+    - {label: A, md: '4.71'}
+    - {label: B, md: '9.42', correct: true}
+    - {label: C, md: '6.28'}
+    - {label: D, md: '3.14'}
+  solution: |
+    **Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
+
+    **Steps:**
+    - Area $= \tfrac12\displaystyle\int_0^{2\pi}(1 + \cos\theta)^2 d\theta = \tfrac12(2\pi + 0 + \pi) = \tfrac{3\pi}{2}$.
+    - Line integral $= 2 \times \tfrac{3\pi}{2} = 3\pi \approx$ **9.42**.
+
+    **Trap:** 4.71 is the area itself; the line integral is twice the area (Green's theorem, Chapter 4).
+
+# ---------------- Partial derivatives ----------------
+
+- key: gate-2017_2-18
+  topic: cal-partial-derivatives
+  sources: [{code: GATE-2017_2, q: "18", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 40, max: 40}
+  stem: |
+    Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is _______.
+  options:
+    - {label: A, md: '40', correct: true}
+    - {label: B, md: '20'}
+    - {label: C, md: '4'}
+    - {label: D, md: '-130'}
+  solution: |
+    **Idea:** only the first bracket contains $x$; the second is a constant. See *Partial derivatives → Worked example 2*.
+
+    **Steps:** $f_x = 2x(y^2 + z^2) = 2(2)(1 + 9) =$ **40**.
+
+    Official key: 40.
+
+- key: gate-2025-11
+  topic: cal-partial-derivatives
+  sources: [{code: GATE-2025, q: "11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function
+
+    $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$
+
+    Which of the following statements is true about the set $S$?
+  options:
+    - {label: A, md: 'The number of elements in the set $S$ is finite and more than one.'}
+    - {label: B, md: 'The number of elements in the set $S$ is infinite.', correct: true}
+    - {label: C, md: 'The set $S$ is empty.'}
+    - {label: D, md: 'The number of elements in the set $S$ is exactly one.'}
+  solution: |
+    **Idea:** $f$ depends only on $u = x + y$. See *Partial derivatives → Worked example 6*.
+
+    **Steps:** $g(u) = (u - 1)^2 + u^2$, $g'(u) = 2(u - 1) + 2u = 0$ at $u = \tfrac12$. Every point on the line $x + y = \tfrac12$ gives the smallest value $\tfrac12$. **Infinitely many (B)**.
+
+# ---------------- Double integrals and volume ----------------
+
+- key: gate-2009-33
+  topic: cal-multiple-integrals
+  sources: [{code: GATE-2009, q: "33", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    $f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
+  options:
+    - {label: A, md: '$\displaystyle\int_{y=0}^{y=1}\int_{x=y^2}^{x=\sqrt{y}} f(x, y)\,dx\,dy$', correct: true}
+    - {label: B, md: '$\displaystyle\int_{y=x^2}^{y=1}\int_{x=y^2}^{x=1} f(x, y)\,dx\,dy$'}
+    - {label: C, md: '$\displaystyle\int_{y=0}^{y=1}\int_{x=0}^{x=1} f(x, y)\,dx\,dy$'}
+    - {label: D, md: '$\displaystyle\int_{y=0}^{y=\sqrt{x}}\int_{x=0}^{x=\sqrt{y}} f(x, y)\,dx\,dy$'}
+  solution: |
+    **Idea:** draw the region; outer limits must be numbers. See *Double integrals and volume → Worked example 3*.
+
+    **Steps:**
+    - $y > x^2$ means $x < \sqrt y$; $x > y^2$. So for each $y$ from 0 to 1, $x$ runs from $y^2$ to $\sqrt y$. That is **(A)**.
+    - (B) and (D) have variables in the outer limits, so they cannot be right. (C) is the whole square.
+
+- key: gate-2014-s2-q26
+  topic: cal-multiple-integrals
+  sources: [{code: GATE-2014, q: "S2-Q26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
+  options:
+    - {label: A, md: '$\displaystyle\int_0^4\left(\int_0^2 2u\,du\right)dv$'}
+    - {label: B, md: '$\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$', correct: true}
+    - {label: C, md: '$\displaystyle\int_0^4\left(\int_0^1 u\,du\right)dv$'}
+    - {label: D, md: '$\displaystyle\int_0^4\left(\int_0^2 u\,du\right)dv$'}
+  solution: |
+    **Idea:** change the limits and multiply by the Jacobian. See *Double integrals and volume → Worked example 5*.
+
+    **Steps:**
+    - Back-substitute: $y = 2v$, $x = u + v$. Jacobian $\begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 1 & 1 \\ 0 & 2 \end{vmatrix} = 2$, so $dx\,dy = 2\,du\,dv$.
+    - Limits: $x = \tfrac y2$ gives $u = 0$; $x = \tfrac y2 + 1$ gives $u = 1$; $y$ from 0 to 8 gives $v$ from 0 to 4.
+    - Integrand $\dfrac{2x - y}{2} = u$. So the integral is $\displaystyle\int_0^4\int_0^1 2u\,du\,dv$: **(B)**.
+
+    **Trap:** (C) forgets the Jacobian. Official key: B.
+
+- key: gate-2015-s2-q36
+  topic: cal-multiple-integrals
+  sources: [{code: GATE-2015, q: "S2-Q36", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.70, max: 0.76}
+  stem: |
+    The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is ________.
+  options:
+    - {label: A, md: '0.72', correct: true}
+    - {label: B, md: '1.72'}
+    - {label: C, md: '1.00'}
+    - {label: D, md: '2.72'}
+  solution: |
+    **Idea:** for each $y$, $x$ runs across the triangle from 0 to $y$. See *Double integrals and volume → Worked example 2*.
+
+    **Steps:**
+    - The triangle has corners $(0, 0)$, $(0, 1)$, $(1, 1)$: $0 \le x \le y$, $0 \le y \le 1$.
+    - Inner: $\int_0^y e^x dx = e^y - 1$. Outer: $\int_0^1 (e^y - 1)dy = (e - 1) - 1 = e - 2 \approx$ **0.72**.
+
+    Official key: 0.70 to 0.76.
+
+- key: gate-2017_1-17
+  topic: cal-multiple-integrals
+  sources: [{code: GATE-2017_1, q: "17", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.99, max: 1.01}
+  stem: |
+    Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
+
+    (The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+  options:
+    - {label: A, md: '1.00', correct: true}
+    - {label: B, md: '0.50'}
+    - {label: C, md: '2.00'}
+    - {label: D, md: '0.33'}
+  solution: |
+    **Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
+
+    **Steps:**
+    - Inner: $\int_0^{2x} xy^2\,dy = x \cdot \dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
+    - Outer: $\int_1^5 \dfrac{8x^4}{3}dx = \dfrac83 \cdot \dfrac{5^5 - 1}{5} = \dfrac83 \times 624.8 \approx 1666.1$.
+    - $I = 6 \times 10^{-4} \times 1666.1 \approx$ **1.00**.
+
+    Official key: 0.99 to 1.01.

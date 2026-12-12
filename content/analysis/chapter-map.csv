@@ -1,6 +1,6 @@
 chapter,chapter_written,paper,q,topic,source,match,gate_marks,in_portal
-8085 Microprocessor (not in APGCL syllabus): 8085 instructions,no,APGCL,83,8085 instructions,GATE-EE 2005,Same question,2,
-8085 Microprocessor (not in APGCL syllabus): 8085 instructions / flags,no,APGCL,84,8085 instructions / flags,GATE-EE 1995,Same question,1,
+8085 Microprocessor (not in APGCL syllabus): 8085 instructions,yes,APGCL,83,8085 instructions,GATE-EE 2005,Same question,1,apgcl-2023-83
+8085 Microprocessor (not in APGCL syllabus): 8085 instructions / flags,yes,APGCL,84,8085 instructions / flags,GATE-EE 1995,Same question,1,apgcl-2023-84
 Analog & Digital: A/D converter (SAR),no,APDCL,16,A/D converter (SAR),GATE-EE 2015 Set-1 Q50,Same question,2,
 Analog & Digital: A/D converter (SAR),no,APGCL,81,A/D converter (SAR),GATE-EE 2015 Set-1 Q50,Same question,2,
 Analog & Digital: Amplifier gain in dB,no,AEGCL,63,Amplifier gain in dB,,Not traced,,

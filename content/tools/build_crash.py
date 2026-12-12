@@ -20,6 +20,8 @@ def main():
             for it in yaml.safe_load(open(f, encoding="utf-8")) or []:
                 items[it["key"]] = it
     for f in glob.glob(os.path.join(ROOT, "content", "gate-papers", "*.yml")):  # whole GATE papers (build_papers.py)
+        if os.path.basename(f) == "totals.yml":  # paper totals (build_paper_totals.py), not questions
+            continue
         d = yaml.safe_load(open(f, encoding="utf-8"))
         p = d["paper"]
         for it in d["questions"]:

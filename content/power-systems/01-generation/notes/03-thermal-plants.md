@@ -126,3 +126,14 @@ Because a big coal unit is slow to start and cheap to run at full load, it is be
 - Economiser: flue gas heats feed water. Air preheater: flue gas heats air. ESP: removes dust (fly ash) from flue gas.
 - Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = thermal η × generator η.
 - Supercritical: above 221 bar, once-through, higher efficiency, lower emissions (not zero).
+
+## How the exam asks it
+
+```remember
+- Rankine cycle: pump → boiler → turbine → condenser.
+- Economiser heats feed water; air preheater heats combustion air (both use flue gas); superheater dries the steam.
+- Condenser lowers back pressure, so the turbine gets more work.
+- Overall efficiency is only about 30 to 40 %; heat rate = heat in ÷ kWh out.
+```
+
+**Typical GATE-style question:** *"In a thermal plant, the economiser uses the heat of the flue gases to heat…"* **The feed water.**

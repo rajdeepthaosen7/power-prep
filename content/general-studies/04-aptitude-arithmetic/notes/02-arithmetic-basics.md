@@ -63,3 +63,13 @@ Picture area.
 :::answer
 **38.5 square inches.**
 ```
+
+## How the exam asks it
+
+```remember
+- Profit % is on cost price; discount % is on marked price.
+- Time and work: add the one-day rates (1/a + 1/b).
+- Compound interest on P at r% for 2 years: P(1 + r/100)².
+```
+
+**Typical APSC question:** A can do a job in 10 days and B in 15 days. Working together they finish it in (A) 5 days (B) 6 days (C) 12.5 days (D) 25 days. Answer: (B)

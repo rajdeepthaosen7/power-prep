@@ -11,6 +11,8 @@ How it works:
 At balance **no current** is drawn from the unknown source, so its internal resistance causes no error: the potentiometer measures the true **emf**, not a terminal voltage. That is its great advantage over a voltmeter.
 ```
 
+![The potentiometer: the unknown emf is balanced against the drop along a uniform wire](fig:me2-pot)
+
 ## Standardization
 
 Before use, the drop per unit length is set accurately using a **standard cell** (Weston cadmium cell, 1.0186 V) of known emf:
@@ -60,7 +62,7 @@ About 1.34 V. (The slide-wire length and 2 V range do not enter.)
 
 They must be standardized with a **transfer instrument** (an electrodynamometer or thermal instrument, which reads the same on AC and DC), because there is no AC standard cell.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Potentiometer = null method; draws no current from the unknown at balance → measures true emf.
@@ -72,3 +74,5 @@ They must be standardized with a **transfer instrument** (an electrodynamometer 
 ```watchout
 - Megger, ammeter and voltmeter are deflection instruments; potentiometers and bridges are null methods.
 ```
+
+**Typical GATE-style question:** A dc potentiometer is preferred for measuring emf because at balance (A) it draws maximum current (B) it draws no current from the source being measured (C) its wire has no resistance (D) it needs no standard cell. Answer: (B)

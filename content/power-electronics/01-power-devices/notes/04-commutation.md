@@ -54,9 +54,11 @@ The 10 μs gate pulse and the 15 V do not change the time.
 
 If a diode is connected in anti-parallel with an SCR, the reverse voltage across the SCR during turn-off is only the diode's forward drop (about 1 V). With so little reverse voltage the stored charge is removed slowly: the **turn-off time increases**, but the reverse current and so the **turn-off power loss decrease**.
 
-## Summary of this topic
+## How the exam asks it
 
 - Commutation = bringing the current below $I_H$ and holding a reverse voltage.
 - Circuit turn-off time: time the circuit keeps the SCR reverse biased; must exceed the device turn-off time.
 - Natural (line) commutation on ac; forced commutation on dc (classes A–E).
 - Series LC: conducts for $\pi\sqrt{LC}$.
+
+**Typical GATE-style question:** For an SCR to turn off reliably, the circuit turn-off time must be (A) less than the SCR turn-off time t_q (B) greater than t_q (C) equal to the turn-on time (D) zero. Answer: (B)

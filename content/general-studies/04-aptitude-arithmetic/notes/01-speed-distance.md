@@ -1,3 +1,5 @@
+Almost every speed question is the same story told in a new costume: two things moving, and you need when or where they meet. Fix one formula in your head, convert units before anything else, and draw a quick line diagram. Most of these can then be done in under a minute.
+
 ## The one formula
 
 ```formula
@@ -49,6 +51,8 @@ $\dfrac{17}{19}$
 :::answer
 **17 : 19.**
 ```
+
+![Relative speed: subtract for the same direction, add for opposite directions](fig:gs4-relspeed)
 
 ## Same distance, two speeds (late/early)
 
@@ -107,3 +111,13 @@ Time to reach the top.
 :::answer
 **45 minutes** (not 48 — the last climb has no slip).
 ```
+
+## How the exam asks it
+
+```remember
+- Distance = speed × time; km/h × 5/18 = m/s.
+- Average speed for equal distances at a and b: 2ab / (a + b).
+- Same direction: subtract speeds; opposite: add.
+```
+
+**Typical APSC question:** A man goes to a place at 40 km/h and comes back at 60 km/h. His average speed is (A) 50 km/h (B) 48 km/h (C) 45 km/h (D) 52 km/h. Answer: (B)

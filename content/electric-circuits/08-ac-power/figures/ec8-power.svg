@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 240">
+<polygon points="80,210 340,210 340,60" stroke="currentColor" fill="#1f9d55" fill-opacity="0.08" stroke-width="2"/>
+<text x="210.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = VI cos φ (W): real work done</text>
+<text x="350.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Q = VI sin φ (VAR)</text>
+<text x="350.0" y="143.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">goes back and forth</text>
+<text x="186.0" y="113.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">S = VI (VA)</text>
+<path d="M130,210 A50,50 0 0,0 123.3,185.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="196.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<text x="560.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S² = P² + Q²</text>
+<text x="560.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">power factor = cos φ = P / S</text>
+<text x="560.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inductive load: Q &gt; 0 (lagging)</text>
+<text x="560.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a capacitor supplies Q and</text>
+<text x="560.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shrinks the triangle's height</text>
+</svg>

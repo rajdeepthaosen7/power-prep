@@ -44,3 +44,13 @@ Question pattern: "lower intensity, lasts longer, not tied to an immediate cause
 - **Resilience** (bouncing back from hardship) is measured by the **adversity quotient (AQ)**.
 - The "quotient" in EQ/IQ simply means a **measured amount** (a score).
 ```
+
+## How the exam asks it
+
+```remember
+- Mood: low intensity, lasts long, no clear cause.
+- Amygdala = emotional alarm (amygdala hijack); hippocampus = dry facts.
+- Fight-or-flight: Walter Cannon. Triune brain: Paul MacLean.
+```
+
+**Typical APSC question:** Which part of the brain stores the emotional flavour of a memory? (A) hippocampus (B) amygdala (C) cerebellum (D) medulla. Answer: (B)

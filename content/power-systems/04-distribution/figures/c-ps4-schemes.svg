@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 225">
+<text x="150.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Radial: fed from one end</text>
+<rect x="20" y="95" width="40" height="30" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SS</text>
+<line x1="60.0" y1="110.0" x2="280.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="110.0" x2="110.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="110.0" y1="150.0" x2="110.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="110.0,170.0 106.0,161.0 114.0,161.0" fill="#2f6bff"/>
+<line x1="170.0" y1="110.0" x2="170.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="150.0" x2="170.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="170.0,170.0 165.9,161.0 174.1,161.0" fill="#2f6bff"/>
+<line x1="230.0" y1="110.0" x2="230.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="230.0" y1="150.0" x2="230.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="230.0,170.0 225.9,161.0 234.1,161.0" fill="#2f6bff"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="280.0" y1="150.0" x2="280.0" y2="161.0" stroke="#2f6bff" stroke-width="2"/><polygon points="280.0,170.0 275.9,161.0 284.1,161.0" fill="#2f6bff"/>
+<line x1="170.0" y1="110.0" x2="170.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="170.0" y1="60.0" x2="240.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="240.0" y1="60.0" x2="251.0" y2="60.0" stroke="#2f6bff" stroke-width="2"/><polygon points="260.0,60.0 251.0,64.0 251.0,56.0" fill="#2f6bff"/>
+<line x1="122.0" y1="102.0" x2="138.0" y2="118.0" stroke="#e5484d" stroke-width="2.5"/>
+<line x1="122.0" y1="118.0" x2="138.0" y2="102.0" stroke="#e5484d" stroke-width="2.5"/>
+<text x="205.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a fault here cuts off every load beyond it</text>
+<text x="520.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Ring main: each load fed from two sides</text>
+<rect x="380" y="55" width="280" height="110" rx="6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="350" y="95" width="40" height="30" stroke="currentColor" stroke-width="1.6" fill="white"/>
+<text x="370.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SS</text>
+<line x1="460.0" y1="55.0" x2="460.0" y2="42.0" stroke="#2f6bff" stroke-width="2"/><polygon points="460.0,33.0 464.1,42.0 455.9,42.0" fill="#2f6bff"/>
+<line x1="560.0" y1="55.0" x2="560.0" y2="42.0" stroke="#2f6bff" stroke-width="2"/><polygon points="560.0,33.0 564.0,42.0 556.0,42.0" fill="#2f6bff"/>
+<line x1="660.0" y1="110.0" x2="673.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><polygon points="682.0,110.0 673.0,114.0 673.0,106.0" fill="#2f6bff"/>
+<line x1="560.0" y1="165.0" x2="560.0" y2="178.0" stroke="#2f6bff" stroke-width="2"/><polygon points="560.0,187.0 556.0,178.0 564.0,178.0" fill="#2f6bff"/>
+<line x1="460.0" y1="165.0" x2="460.0" y2="178.0" stroke="#2f6bff" stroke-width="2"/><polygon points="460.0,187.0 455.9,178.0 464.1,178.0" fill="#2f6bff"/>
+<line x1="420.0" y1="70.0" x2="471.0" y2="70.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="480.0,70.0 471.0,74.0 471.0,66.0" fill="#1f9d55"/>
+<line x1="420.0" y1="150.0" x2="471.0" y2="150.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="480.0,150.0 471.0,154.1 471.0,145.9" fill="#1f9d55"/>
+<text x="520.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">any one section can be lost without losing supply</text>
+</svg>

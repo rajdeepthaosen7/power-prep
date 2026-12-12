@@ -30,6 +30,8 @@ $425\ \Omega$
 425 Ω.
 ```
 
+![Wheatstone bridge: at balance no current flows in the galvanometer, so P/Q = R/S](fig:me2-wheatstone)
+
 ## Bridge sensitivity
 
 When the unknown is a little off balance, a small voltage appears across the detector. For an **equal-arm** bridge (all arms $R$, supply $E$) with one arm changed by $\Delta R$:
@@ -74,7 +76,7 @@ About 0.25 V; sensitivity 25 mV/Ω.
 - The **potentiometer** method is used for **precision** measurement of resistance (compare voltages across R and a standard in series).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Balance: $P/Q = R/S$.
@@ -86,3 +88,5 @@ About 0.25 V; sensitivity 25 mV/Ω.
 - Megger is not a null method.
 - Kelvin **double** bridge = low resistance; Kelvin is not an inductance bridge.
 ```
+
+**Typical GATE-style question:** Kelvin's double bridge is used to measure (A) high resistance (B) medium resistance (C) low resistance below 1 Ω (D) inductance. Answer: (C)

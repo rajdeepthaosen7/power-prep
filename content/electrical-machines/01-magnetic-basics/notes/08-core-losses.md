@@ -187,6 +187,8 @@ $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 The method works only if $B_m$ is the same in both tests, i.e. **V/f is kept constant**. Check this first in every question (for example 230 V at 50 Hz and 138 V at 30 Hz both give 4.6 V/Hz). If V/f is not constant, first scale the losses for the change in $B_m$.
 ```
 
+![Separating hysteresis and eddy loss with a test at two frequencies](fig:em1-loss-separation)
+
 ## Summary of this topic
 
 - Core loss = hysteresis + eddy; a constant loss in a transformer.
@@ -194,3 +196,11 @@ The method works only if $B_m$ is the same in both tests, i.e. **V/f is kept con
 - Eddy: $P_e = K_e B_m^2 f^2 t^2 V$; reduce with thin insulated laminations, silicon (higher resistivity), ferrites at high frequency.
 - $B_m \propto V/f$, so $P_e \propto V^2$ (independent of $f$); at constant V/f: $P_h \propto f$, $P_e \propto f^2$.
 - Separation: two tests at constant V/f; $P_i/f = A + Bf$.
+
+## How the exam asks it
+
+```remember
+At constant voltage, eddy loss does **not** depend on frequency; hysteresis loss falls as frequency rises. At constant V/f: $P_h \propto f$, $P_e \propto f^2$.
+```
+
+**Typical GATE-style question:** *"At constant applied voltage, the eddy current loss of a transformer core with frequency is…"* **Independent of frequency.**

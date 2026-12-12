@@ -67,7 +67,7 @@ $0.2\times4\times0.5$
 0.4 N.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; electron: $-e(\mathbf E + \mathbf u\times\mathbf B)$.
@@ -79,3 +79,5 @@ $0.2\times4\times0.5$
 - Keep the order $\mathbf v\times\mathbf B$ (not $\mathbf B\times\mathbf v$).
 - Don't drop the minus sign for an electron.
 ```
+
+**Typical GATE-style question:** Two long parallel wires carry currents in the same direction. They (A) repel (B) attract (C) feel no force (D) twist. Answer: (B)

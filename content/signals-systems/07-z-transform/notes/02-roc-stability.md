@@ -1,3 +1,5 @@
+The same formula X(z) can belong to two different signals, one running forward in time and one backward. The region of convergence (ROC) is the tie-breaker, and it also tells you at a glance whether the system is causal and whether it is stable.
+
 ## Region of convergence (ROC)
 
 ```definition
@@ -28,6 +30,8 @@ $0.9 < |z| < 1.11$
 :::answer
 **$0.9 < |z| < 1/0.9$** — a ring containing the unit circle, so the DTFT exists.
 ```
+
+![Region of convergence for a right-sided and a left-sided sequence](fig:ss7-roc)
 
 ## Causality and stability from the ROC
 
@@ -74,3 +78,15 @@ $$z = e^{sT}$$
 - $j\omega$ axis → the unit circle.
 - Right half → outside.
 ```
+
+## How the exam asks it
+
+```remember
+- ROC never contains a pole.
+- Right-sided (causal): ROC outside the outermost pole. Left-sided: inside the innermost pole.
+- Stable: ROC includes the unit circle $|z| = 1$.
+- Causal and stable: all poles inside the unit circle.
+- s to z: $z = e^{sT}$; left half of the s-plane maps inside the unit circle.
+```
+
+**Typical GATE-style question:** A causal LTI system has poles at z = 0.5 and z = 2. The system is (A) stable (B) unstable (C) marginally stable (D) non-causal. Answer: (B)

@@ -111,7 +111,9 @@ $-0.6\times50 = -30$ kV
 - The open end of a line sees **double** the incoming voltage. This is why line ends and transformers need surge arresters.
 ```
 
-## Quick revision
+![A voltage wave meeting an open end and a short-circuited end](fig:c-ps6-waves)
+
+## How the exam asks it
 
 ```remember
 - For a wave, the line is a resistance $Z_c$; $v = 1/\sqrt{lc}$.
@@ -126,3 +128,5 @@ $-0.6\times50 = -30$ kV
 - The reflected wave at a line-to-cable joint is **negative**.
 - In the lightning case use $Z_c/2$, not $Z_c$.
 ```
+
+**Typical GATE-style question:** *"A voltage surge reaches an open-circuited end of a line. The voltage there becomes…"* **Twice the incident voltage.**

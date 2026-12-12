@@ -1,3 +1,5 @@
+A logic gate on paper is just a truth table, but on a chip it is built from transistors, and the way it is built decides how fast it is, how much power it eats and how much noise it can shrug off. TTL and CMOS are the two families the exam keeps asking about, mostly by comparing their numbers.
+
 ## Logic families
 
 A logic family is a type of circuit technology used to build gates. They differ in speed, power and noise immunity.
@@ -41,3 +43,14 @@ $Y = \overline{PQ + RS}$
 ## CMOS
 
 A CMOS inverter is a PMOS (pull-up) and an NMOS (pull-down) in series; only one is on in steady state, so static current is nearly zero. Power is used mainly while switching: $P = CV_{DD}^2f$.
+
+## How the exam asks it
+
+```remember
+- CMOS: lowest static power, high noise margin, high fan-out; power rises with frequency.
+- ECL: fastest (transistors never saturate), highest power.
+- TTL: totem-pole output; open-collector outputs can be wired-ANDed with a pull-up.
+- Noise margin = $V_{OH} - V_{IH}$ (high) and $V_{IL} - V_{OL}$ (low).
+```
+
+**Typical GATE-style question:** The fastest logic family, because its transistors never go into saturation, is (A) TTL (B) CMOS (C) ECL (D) RTL. Answer: (C)

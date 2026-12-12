@@ -94,3 +94,13 @@ Average cost per unit $= 9500/1500 = ₹6.33$. If the same 1500 kWh were used wi
 - Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as the load factor rises.
 - Straight-line depreciation = (cost − salvage) ÷ life.
 - Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day.
+
+## How the exam asks it
+
+```remember
+- Annual cost = fixed cost (interest, depreciation) + running cost (fuel). Higher load factor spreads the fixed cost, so cost per unit falls.
+- Two-part tariff: a charge per kW of maximum demand plus a charge per kWh.
+- Straight line depreciation: equal amount each year; sinking fund: equal deposits that earn interest.
+```
+
+**Typical GATE-style question:** *"A two-part tariff charges consumers on…"* **Maximum demand (kW) and energy used (kWh).**

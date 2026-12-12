@@ -53,3 +53,12 @@ A good insulator should have:
 - Puncture strength ≫ flashover voltage, so failure is a harmless flashover.
 - Porcelain (most common), toughened glass, polymer.
 - Pin (≤ 33 kV), suspension (> 33 kV, ~11 kV per disc), strain (dead ends, turns, crossings), shackle (LT), post (substations).
+
+## How the exam asks it
+
+```remember
+- Pin insulator: up to about 33 kV. Suspension (disc) string: above 33 kV, one disc per about 11 kV. Strain insulators at dead ends and sharp turns.
+- Porcelain is the most used material; toughened glass shows faults easily (shatters).
+```
+
+**Typical GATE-style question:** *"Pin insulators are not used above about…"* **33 kV.**

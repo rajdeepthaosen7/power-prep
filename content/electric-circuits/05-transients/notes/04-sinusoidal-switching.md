@@ -42,7 +42,7 @@ No offset at 45°; maximum offset at −45° (or 135°).
 - **Capacitor switching:** an AC source switched onto a capacitor at voltage peak gives a huge current spike (capacitor voltage cannot jump).
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - DC offset $\propto \sin(\theta - \phi)$, decays with $\tau = L/R$.
@@ -53,3 +53,5 @@ No offset at 45°; maximum offset at −45° (or 135°).
 ```watchout
 - $\phi$ is the circuit's impedance angle; $\theta$ is the switching angle on the voltage wave.
 ```
+
+**Typical GATE-style question:** An RL circuit is switched onto $V_m\sin(\omega t + \theta)$. There is no transient if the switching angle θ equals (A) 0 (B) 90° (C) the impedance angle $\phi = \tan^{-1}(\omega L/R)$ (D) 180°. Answer: (C).

@@ -6,13 +6,14 @@
 # Already in chapter files, so not here: Q5, Q10, Q14, Q25.
 # Left out:
 #   engineering mathematics Q22, Q24, Q27, Q76, Q77 (not in the APSC Paper I syllabus; also, in this copy Q22 and Q76
-#   have no correct option); 8085 programs Q63, Q64 (the portal has no 8085 topic yet);
+#   have no correct option);
 #   Q4, Q17, Q19, Q28, Q29, Q30, Q32, Q48, Q49, Q52, Q57, Q59, Q61 (the figure or the drawn options cannot be carried
 #   safely in words); Q13 (the options are 3x3 matrices for a second-order system: misprinted); Q23 and Q26 (wording
 #   unclear in this copy); Q58 (the numbers give "active region", but the common answer is "saturation"; left out
 #   until we can check the paper); Q68 (which "reverse biased" period is meant is unclear); Q69 (the printed battery
 #   resistance does not give any option); Q72 (the connection type is cut off in this copy); Q85 (needs the duty ratio
 #   from the figure).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q63, Q64.
 paper: {source: GATE-2006, q_prefix: "", key_prefix: gate2006, title: "GATE EE 2006"}
 questions:
   - n: "1"

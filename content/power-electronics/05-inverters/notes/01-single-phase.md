@@ -76,7 +76,9 @@ $2d \approx 112.9^\circ$.
 - **Multiple-pulse** and **sinusoidal PWM** push the harmonics to high frequencies (near the carrier), where a small filter removes them.
 ```
 
-## Quick revision
+![Quasi-square output and its fundamental](fig:pe5-quasi)
+
+## How the exam asks it
 
 ```remember
 - VSI: voltage stiff, anti-parallel diodes; CSI: current stiff, reverse-blocking switches, capacitor commutation.
@@ -87,3 +89,5 @@ $2d \approx 112.9^\circ$.
 ```watchout
 - 0.9 is for the **full** bridge; the half bridge gives half of it.
 ```
+
+**Typical GATE-style question:** The peak of the fundamental of a square-wave output of a single-phase full-bridge inverter fed from Vdc is (A) Vdc (B) 4Vdc/π (C) 2Vdc/π (D) Vdc/√2. Answer: (B)

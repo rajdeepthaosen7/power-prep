@@ -63,6 +63,8 @@ SIL = 400 MW.
 - A cable has a very low $Z_c$ (≈ 40 Ω), so its SIL is very high: a cable almost always runs **below** SIL and makes lots of VAR.
 ```
 
+![Voltage along a line below, at and above its surge impedance loading](fig:c-ps6-sil)
+
 ## How much power can a line carry?
 
 For a lossless line with series reactance $X$ between voltages $V_S$ and $V_R$ (angle $\delta$ between them):
@@ -162,7 +164,9 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 - Also seen in the nominal-π model: $V_{R0} = V_S/A$ with $A < 1$ (topic 2).
 ```
 
-## Quick revision
+![Ferranti effect: at no load the charging current makes the receiving voltage rise](fig:c-ps6-ferranti)
+
+## How the exam asks it
 
 ```remember
 - Capacitance makes VAR ($\propto V^2$); inductance uses VAR ($\propto I^2$).
@@ -177,3 +181,5 @@ About 5 % rise. At 600 km it would be about four times larger (≈ 20 %).
 - $\sqrt{l/c}$ is the impedance; $1/\sqrt{lc}$ is the speed. Do not mix them.
 - SIL uses **line** voltage squared (no factor 3).
 ```
+
+**Typical GATE-style question:** *"The Ferranti effect occurs on a long line when it is…"* **Lightly loaded or open at the receiving end**, giving $V_R > V_S$.

@@ -1,3 +1,5 @@
+When the voltage on a long line sags or swells, someone has to supply or soak up reactive power fast. An SVC is a bank of capacitors and reactors whose share is set by thyristors many times a second, so the bus voltage stays steady without anyone switching anything by hand.
+
 ## Static VAR compensator (SVC)
 
 ```definition
@@ -30,3 +32,14 @@ At α = 90° full $1/\omega L$; at α = 180° zero.
 ```watchout
 An SVC's capacitive output falls with $V^2$ (it is still made of passive elements); a STATCOM's falls only with $V$, so it supports voltage better during faults.
 ```
+
+## How the exam asks it
+
+```remember
+- SVC = TCR (thyristor-controlled reactor) + TSC (thyristor-switched capacitor), connected in **shunt**.
+- TCR: firing angle from 90° (full inductor) to 180° (no current).
+- STATCOM: a voltage-source converter; gives more reactive current at low voltage than an SVC.
+- TCSC is a **series** device; UPFC controls both series and shunt.
+```
+
+**Typical GATE-style question:** In a thyristor-controlled reactor, the reactor current is maximum when the firing angle is (A) 0° (B) 90° (C) 180° (D) 120°. Answer: (B)

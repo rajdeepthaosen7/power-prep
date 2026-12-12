@@ -2,8 +2,10 @@ package com.rajdeep.powerprep.today;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
 import com.rajdeep.powerprep.mistakes.RetestRule;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -25,18 +27,26 @@ class JdbcTodayRepository implements TodayRepository {
                        EXISTS (SELECT 1 FROM chapter_progress cp WHERE cp.user_id = :uid AND cp.chapter_id = c.id) AS studied
                 FROM chapter c JOIN subject s ON s.id = c.subject_id
                 WHERE EXISTS (SELECT 1 FROM topic t JOIN concept_section cs ON cs.topic_id = t.id WHERE t.chapter_id = c.id)
-                ORDER BY CASE s.slug WHEN 'electric-circuits' THEN 0 WHEN 'power-systems' THEN 1 ELSE 2 END, s.name, c.sort_order""")
+                ORDER BY coalesce(array_position(ARRAY['electric-circuits','power-systems','general-studies','electrical-machines',
+                  'measurements','control-systems','power-electronics','analog-digital','signals-systems',
+                  'electromagnetic-fields','engineering-maths','8085-microprocessor']::text[], s.slug::text), 99), s.name, c.sort_order""")
             .param("uid", userId).query(Rows.of(TrackChapter.class)).list();
     }
 
+    private record ChapterTopic(int chapterId, String slug, String name) {}
+
     @Override
-    public Optional<TodayPlan.TopicLink> firstUnattemptedTopic(int chapterId, long userId) {
-        return jdbc.sql("""
-                SELECT t.slug, t.name FROM topic t WHERE t.chapter_id = :cid
+    public Map<Integer, TodayPlan.TopicLink> firstUnattemptedTopics(Collection<Integer> chapterIds, long userId) {
+        if (chapterIds.isEmpty()) return Map.of();
+        Map<Integer, TodayPlan.TopicLink> out = new HashMap<>();
+        jdbc.sql("""
+                SELECT DISTINCT ON (t.chapter_id) t.chapter_id, t.slug, t.name FROM topic t WHERE t.chapter_id IN (:cids)
                   AND EXISTS (SELECT 1 FROM question q WHERE q.topic_id = t.id AND q.status = 'READY' AND q.origin = 'PYQ'
                               AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid))
-                ORDER BY t.sort_order LIMIT 1""")
-            .param("cid", chapterId).param("uid", userId).query(Rows.of(TodayPlan.TopicLink.class)).optional();
+                ORDER BY t.chapter_id, t.sort_order""")
+            .param("cids", chapterIds).param("uid", userId).query(Rows.of(ChapterTopic.class)).list()
+            .forEach(r -> out.put(r.chapterId(), new TodayPlan.TopicLink(r.slug(), r.name())));
+        return out;
     }
 
     @Override

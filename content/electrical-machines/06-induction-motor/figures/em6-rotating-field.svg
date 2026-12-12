@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 305">
+<line x1="20.0" y1="150.0" x2="260.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="272.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="200.0" y1="253.9" x2="80.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="200.0" y1="46.1" x2="80.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="140.0" y1="150.0" x2="194.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="202.0,150.0 194.0,153.6 194.0,146.4" fill="#2f6bff"/>
+<line x1="202.0" y1="150.0" x2="213.5" y2="169.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="217.5,176.8 210.4,171.7 216.6,168.1" fill="#e5484d"/>
+<line x1="217.5" y1="176.8" x2="229.0" y2="156.9" stroke="#1f9d55" stroke-width="2.2"/><polygon points="233.0,150.0 232.1,158.7 225.9,155.1" fill="#1f9d55"/>
+<line x1="140.0" y1="150.0" x2="221.0" y2="150.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="233.0,150.0 221.0,155.4 221.0,144.6" fill="#8e4ec6"/>
+<text x="140.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 0°</text>
+<line x1="300.0" y1="150.0" x2="540.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="552.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="480.0" y1="253.9" x2="360.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="354.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="480.0" y1="46.1" x2="360.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="354.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="420.0" y1="150.0" x2="443.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="451.0,150.0 443.0,153.6 443.0,146.4" fill="#2f6bff"/>
+<line x1="451.0" y1="150.0" x2="439.5" y2="130.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="435.5,123.2 442.6,128.3 436.4,131.9" fill="#e5484d"/>
+<line x1="435.5" y1="123.2" x2="462.5" y2="76.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="466.5,69.5 465.6,78.2 459.4,74.6" fill="#1f9d55"/>
+<line x1="420.0" y1="150.0" x2="460.5" y2="79.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="466.5,69.5 465.2,82.6 455.8,77.2" fill="#8e4ec6"/>
+<text x="420.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 60°</text>
+<line x1="580.0" y1="150.0" x2="820.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="832.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="760.0" y1="253.9" x2="640.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="634.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="760.0" y1="46.1" x2="640.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="634.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="700.0" y1="150.0" x2="677.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="669.0,150.0 677.0,146.4 677.0,153.6" fill="#2f6bff"/>
+<line x1="669.0" y1="150.0" x2="642.0" y2="103.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="638.0,96.3 645.1,101.4 638.9,105.0" fill="#e5484d"/>
+<line x1="638.0" y1="96.3" x2="649.5" y2="76.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="653.5,69.5 652.6,78.2 646.4,74.6" fill="#1f9d55"/>
+<line x1="700.0" y1="150.0" x2="659.5" y2="79.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="653.5,69.5 664.2,77.2 654.8,82.6" fill="#8e4ec6"/>
+<text x="700.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 120°</text>
+<text x="450.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A, B, C phase mmfs (each along its own axis)  →  resultant = 1.5 × one phase peak</text>
+<text x="140.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">A</text><text x="160.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">B</text><text x="180.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">C</text>
+<text x="450.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">resultant (purple): always the same length, turned by the same angle as ωt</text>
+</svg>

@@ -84,3 +84,14 @@ Interlocks prevent opening an isolator while the breaker is closed.
 
 - **Earth (ground) wire** above the line protects it against **direct lightning strokes**.
 - **Surge absorber** (e.g. Ferranti surge absorber) absorbs and dissipates surge energy, flattening the wave front.
+
+## How the exam asks it
+
+```remember
+- Bulk oil, minimum oil, air blast, **SF₆** (EHV, electronegative gas), **vacuum** (up to 33 kV, best for frequent switching).
+- SF₆ is electronegative: it grabs free electrons, so the gap recovers quickly.
+- Isolators are operated **off load** only.
+- Surge arresters (lightning arresters) clip overvoltages to earth.
+```
+
+**Typical GATE-style question:** *"For a 400 kV substation, the most suitable breaker is…"* **SF₆ circuit breaker.**

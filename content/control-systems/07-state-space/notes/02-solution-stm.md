@@ -1,3 +1,5 @@
+For a single first-order equation $\dot x = ax$, the answer is $x(t) = e^{at}x(0)$. The state equation is the same idea with a matrix: $x(t) = e^{At}x(0)$. That matrix $e^{At}$ is called the **state transition matrix**: it carries the state from time 0 to time $t$.
+
 ## Solution of the state equation
 
 ```formula
@@ -49,3 +51,13 @@ $\Phi(\infty) = 0$
 - Response to $x(0)$ along an eigenvector $v_i$ stays along that eigenvector: $x(t) = e^{\lambda_it}v_i$.
 - A general initial state is split into eigenvector parts: $x(0) = c_1v_1 + c_2v_2$ → $x(t) = c_1e^{\lambda_1t}v_1 + c_2e^{\lambda_2t}v_2$.
 ```
+
+## How the exam asks it
+
+```remember
+- $\Phi(t) = e^{At} = \mathcal L^{-1}[(sI - A)^{-1}]$; $\Phi(0) = I$; $\Phi^{-1}(t) = \Phi(-t)$.
+- Diagonal A: $\Phi = \text{diag}(e^{\lambda_it})$.
+- Stable when every eigenvalue of A has a negative real part.
+```
+
+**Typical GATE-style question:** For $A = \begin{bmatrix}-1 & 0\\ 0 & -2\end{bmatrix}$, $\Phi(t)$ is (A) $\text{diag}(e^{t}, e^{2t})$ (B) $\text{diag}(e^{-t}, e^{-2t})$ (C) $\text{diag}(-e^{-t}, -2e^{-2t})$ (D) $I$. Answer: (B).

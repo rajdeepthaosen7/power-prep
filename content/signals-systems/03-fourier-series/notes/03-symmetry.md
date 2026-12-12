@@ -71,7 +71,7 @@ odd harmonics only, amplitude $4/n\pi$
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Even → no sines. Odd → no DC, no cosines.
@@ -82,3 +82,5 @@ $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time orig
 ```watchout
 - "Even function" (symmetry) is not the same as "even harmonics".
 ```
+
+**Typical GATE-style question:** A periodic signal with half-wave symmetry, x(t ± T/2) = −x(t), contains (A) only odd harmonics (B) only even harmonics (C) only cosine terms (D) a dc term. Answer: (A)

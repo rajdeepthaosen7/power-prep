@@ -71,3 +71,13 @@ Q
 - **Degree:** *This is the tallest building* (superlative) → *This building is **taller than any other** building* (comparative) → ***No other** building is as tall as this* (positive).
 - **Exclamatory → assertive:** *How cold it is!* → *It is **very** cold.*
 ```
+
+## How the exam asks it
+
+```remember
+- Read the whole sentence first and look for clue words (because, but, although).
+- In error spotting, check agreement, tense, pronoun case and prepositions first.
+- In PQRS, find the opening part (it introduces the subject) and the pronoun links.
+```
+
+**Typical APSC question:** Spot the error: "Neither of the boys (A) / have done (B) / his homework (C) / No error (D)." Answer: (B); "neither" takes "has".

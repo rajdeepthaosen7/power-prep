@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<line x1="60.0" y1="190.0" x2="351.0" y2="190.0" stroke="currentColor" stroke-width="2.4"/><polygon points="360.0,190.0 351.0,194.1 351.0,185.9" fill="currentColor"/>
+<text x="210.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V_R (reference)</text>
+<line x1="60.0" y1="190.0" x2="140.8" y2="250.6" stroke="#1f9d55" stroke-width="2"/><polygon points="148.0,256.0 138.4,253.8 143.2,247.4" fill="#1f9d55"/>
+<text x="156.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I (lags by φ)</text>
+<line x1="360.0" y1="190.0" x2="400.8" y2="220.6" stroke="#d9822b" stroke-width="2"/><polygon points="408.0,226.0 398.4,223.8 403.2,217.4" fill="#d9822b"/>
+<text x="414.0" y="236.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">IR (along I)</text>
+<line x1="408.0" y1="226.0" x2="486.6" y2="121.2" stroke="#8e4ec6" stroke-width="2"/><polygon points="492.0,114.0 489.8,123.6 483.4,118.8" fill="#8e4ec6"/>
+<text x="470.0" y="184.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">jIX (90° ahead of I)</text>
+<line x1="60.0" y1="190.0" x2="483.1" y2="115.6" stroke="#e5484d" stroke-width="2.4"/><polygon points="492.0,114.0 483.8,119.5 482.4,111.6" fill="#e5484d"/>
+<text x="266.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_S = V_R + IR + jIX</text>
+<line x1="360" y1="190" x2="512.0" y2="190" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="360.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The part of IZ along V_R is I(R cos φ + X sin φ):</text>
+<text x="360.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">that is almost the whole rise from V_R to V_S</text>
+</svg>

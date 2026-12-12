@@ -1,3 +1,5 @@
+A light dimmer or a fan regulator is an ac voltage controller. It does not change the frequency; it just waits a little after each zero crossing before letting the sine through. The longer it waits (the bigger α), the less of each half-cycle reaches the load and the lower the rms voltage. A cycloconverter goes one step further and builds a lower-frequency ac out of pieces of the supply wave.
+
 ## AC voltage controller
 
 ```definition
@@ -32,6 +34,8 @@ $2645$ W
 **162.6 V, 2.65 kW** (half the full power of 5.29 kW).
 ```
 
+![AC voltage controller with a resistive load](fig:pe6-acvc)
+
 ## R–L load
 
 The current lags by the load angle $\phi = \tan^{-1}(\omega L/R)$. A thyristor keeps conducting after the voltage zero until its current falls to zero.
@@ -58,3 +62,14 @@ $30^\circ$
 ## Cycloconverter
 
 Converts AC at one frequency directly to AC at a **lower** (usually) frequency, without a DC link. Used in large, slow drives (cement mills, ship propulsion). Output frequency typically below one-third of the input.
+
+## How the exam asks it
+
+```remember
+- Two SCRs in anti-parallel (or a TRIAC); output frequency = supply frequency.
+- R load: control range of α is 0 to 180°.
+- R–L load: control works only for α > φ (load angle); for α ≤ φ the output is the full sine.
+- Cycloconverter: ac to ac at **lower** frequency directly, without a dc link.
+```
+
+**Typical GATE-style question:** For a single-phase ac voltage controller feeding an R–L load with load angle φ, the firing angle range over which the output can be controlled is (A) 0 to π (B) φ to π (C) 0 to φ (D) π/2 to π. Answer: (B)

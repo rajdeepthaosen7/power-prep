@@ -97,9 +97,11 @@ $0.716 + 0.444\alpha = 0 \Rightarrow \alpha = -1.61$
 - Line charge: $1/r$; point charge: $1/r^2$; infinite sheet: no change with distance.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$; $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$; $\varepsilon$ in F/m.
 - $\vec E = \vec F/q$ in V/m; add fields of many charges as vectors.
 - Point $1/r^2$, line $1/r$, sheet constant, ring centre zero.
 - Forces inside a group of charges add to zero.
+
+**Typical GATE-style question:** If the distance between two point charges is doubled, the force between them becomes (A) double (B) half (C) one-fourth (D) four times. Answer: (C)

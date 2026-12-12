@@ -103,7 +103,7 @@ $$P_{total} = \left(\sqrt{P_1} \pm \sqrt{P_2}\right)^2$$
 (+ when the currents are in the same direction, − when opposite)
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Linear = homogeneity + additivity = superposition.
@@ -116,3 +116,5 @@ $$P_{total} = \left(\sqrt{P_1} \pm \sqrt{P_2}\right)^2$$
 - A current source is switched off by **opening** it, not shorting it.
 - Superposition works with AC too, but only for sources of the **same** frequency added as phasors; sources of different frequencies are added in the **time domain**.
 ```
+
+**Typical GATE-style question:** A circuit has two sources. With only source 1, the current in R is 2 A; with only source 2, it is −3 A. With both, the current is (A) 5 A (B) −1 A (C) 1 A (D) −5 A. Answer: (B).

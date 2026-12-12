@@ -1,3 +1,5 @@
+Turn a Zener diode round so it is reverse biased and it behaves like a pressure-release valve: once the voltage reaches its breakdown value Vz, it lets just enough current through to hold the voltage there. Put a resistor in front of it and you have a simple voltage regulator, which is exactly what most questions ask you to design or check.
+
 ## Zener diode
 
 ```definition
@@ -5,6 +7,8 @@
 - Below about 5 V: **Zener breakdown** (field emission, negative temperature coefficient).
 - Above about 6 V: **avalanche breakdown** (positive temperature coefficient).
 ```
+
+![Zener V-I characteristic: the reverse voltage stays near Vz over a wide range of current](fig:ad5-zener)
 
 ## Zener shunt regulator
 
@@ -59,3 +63,14 @@ A **series pass transistor** (emitter follower) with the Zener at its base handl
 - **Varactor:** reverse-biased junction used as a voltage-controlled capacitor.
 - **Schottky:** metal–semiconductor, low drop (0.3 V), very fast (no stored charge).
 - **Tunnel diode:** negative resistance region (very heavy doping).
+
+## How the exam asks it
+
+```remember
+- Series resistor current $I_R = (V_{in} - V_Z)/R$; Zener current $I_Z = I_R - I_L$.
+- Regulation holds while $I_{ZK} \le I_Z \le I_{Zmax}$.
+- Worst case for a too-small Zener current: lowest input, largest load current.
+- Below about 5 V breakdown is Zener (negative temperature coefficient); above about 6 V it is avalanche (positive).
+```
+
+**Typical GATE-style question:** A 10 V Zener is fed from 20 V through 500 Ω and the load draws 10 mA. The Zener current is (A) 20 mA (B) 10 mA (C) 30 mA (D) 0 mA. Answer: (B), because I_R = 10/500 = 20 mA and 20 − 10 = 10 mA.

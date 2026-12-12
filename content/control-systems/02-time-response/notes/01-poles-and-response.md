@@ -62,6 +62,8 @@ $s^2$ → type 2
 Order 4, type 2.
 ```
 
+![Where a pole sits decides what its part of the response looks like](fig:ct2-poles)
+
 ## The final value: let all derivatives go to zero
 
 In steady state nothing is changing, so every derivative is zero. This gives a quick way to find the final value straight from a differential equation.
@@ -117,7 +119,7 @@ A system is **time-invariant** when delaying the input by $T$ simply delays the 
 
 A block $e^{-sT}$ is a pure delay of $T$ seconds (time-shift property of the Laplace transform). So if input $r(t)$ gives output $c(t)$, then $r(t)$ passed through $e^{-s}$ gives $c(t - 1)\,u(t-1)$: the same output, starting 1 s later.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Response = transient (dies) + steady state (stays).
@@ -133,3 +135,5 @@ A block $e^{-sT}$ is a pure delay of $T$ seconds (time-shift property of the Lap
 - Type is counted in the **open-loop** transfer function, not the closed-loop one.
 - Use the final value theorem only if the system is stable.
 ```
+
+**Typical GATE-style question:** A system has $G(s) = 10/(s^2+3s+2)$. The final value of its unit step response is (A) 10 (B) 5 (C) 2 (D) 0. Answer: (B), since $G(0) = 10/2 = 5$.

@@ -52,3 +52,7 @@ With three or more coupled coils in series, add $\pm 2M$ for **every pair**, dec
 | Dot rule | current into a dot ⇒ induced voltage + at the other dot |
 | Series | $L_1 + L_2 \pm 2M$ |
 | Find M | $(L_{aid} - L_{opp})/4$ |
+
+## How the exam asks it
+
+**Typical GATE-style question:** Two coupled coils give 10 H in series aiding and 6 H in series opposing. The mutual inductance is (A) 1 H (B) 2 H (C) 4 H (D) 8 H. Answer: (A), $(10-6)/4$.

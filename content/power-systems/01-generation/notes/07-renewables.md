@@ -130,3 +130,13 @@ The **tip speed (tip speed ratio) is the single most important design parameter*
 - $FF = V_{mp}I_{mp}/(V_{oc}I_{sc})$; series cells add voltage, parallel add current.
 - Wind: $P = \tfrac12\rho AV^3$; Betz limit 59.3 %; tip speed ratio is the key design parameter; drag type = low speed, high torque.
 - Wind is the least reliable (least predictable) renewable source.
+
+## How the exam asks it
+
+```remember
+- PV cell: open-circuit voltage about 0.6 V; output falls as temperature rises; MPPT keeps it at the knee of the I-V curve.
+- Wind power $P = \tfrac12\rho A v^3 C_p$; Betz limit $C_p \le 16/27 \approx 0.593$.
+- Double the wind speed and the power becomes 8 times.
+```
+
+**Typical GATE-style question:** *"The maximum fraction of wind power a turbine can extract (Betz limit) is…"* **16/27, about 59.3 %.**

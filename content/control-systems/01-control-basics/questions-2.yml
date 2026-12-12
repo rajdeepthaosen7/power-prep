@@ -360,7 +360,7 @@
 
 - key: gate-2015-s1-q35
   topic: ct1-signal-flow-graphs
-  sources: [{code: GATE-2015, q: "S1-Q35", marks: 2}]
+  sources: [{code: GATE-2015, q: "S1-Q35", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

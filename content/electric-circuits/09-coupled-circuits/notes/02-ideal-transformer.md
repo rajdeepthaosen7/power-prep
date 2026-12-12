@@ -1,3 +1,5 @@
+An ideal transformer is two perfectly coupled coils with no losses. It changes voltage up and current down by the same ratio, so the power stays the same. Seen from the primary, a load on the secondary looks bigger or smaller by the square of the turns ratio.
+
 ## Ideal transformer
 
 ```definition
@@ -31,3 +33,12 @@ $10$
 - With the dots at the same ends, primary and secondary voltages are in phase.
 - To make an input look purely resistive at some frequency, reflect each L and C and pick the turns so the reactances cancel (resonance) and the resistance matches.
 ```
+
+## How the exam asks it
+
+```remember
+- $V_1/V_2 = N_1/N_2 = a$; $I_1/I_2 = 1/a$.
+- Load seen from primary: $Z' = a^2Z_L$.
+```
+
+**Typical GATE-style question:** A 10 Ω load is on the secondary of an ideal 5:1 step-down transformer. The impedance seen from the primary is (A) 2 Ω (B) 50 Ω (C) 250 Ω (D) 0.4 Ω. Answer: (C), $25 \times 10$.

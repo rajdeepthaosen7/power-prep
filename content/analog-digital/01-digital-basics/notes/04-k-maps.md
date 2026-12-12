@@ -71,9 +71,13 @@ $(\bar C + D)$
 Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
 ```
 
-## Summary of this topic
+![A 4-variable K-map: one square group and one corner group give F = BD + B'D'](fig:ad1-kmap)
+
+## How the exam asks it
 
 - Gray-code order 00, 01, 11, 10; edges and corners are neighbours.
 - Biggest groups of 1, 2, 4, 8; fewest groups; don't cares only if they help.
 - SOP from 1s; POS from 0s (complemented literals).
 - Prime implicant: a group that cannot grow; essential: covers a 1 no other covers.
+
+**Typical GATE-style question:** In a 4-variable K-map, a group of 8 adjacent 1s gives a term with (A) 3 literals (B) 2 literals (C) 1 literal (D) 0 literals. Answer: (C)

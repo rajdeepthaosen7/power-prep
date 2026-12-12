@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 262">
+<line x1="80.0" y1="106.0" x2="543.0" y2="106.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="545.0,106.0 539.0,103.0 539.0,109.0" fill="currentColor"/>
+<line x1="80.0" y1="188.0" x2="80.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,16.0 77.0,22.0 83.0,22.0" fill="currentColor"/>
+<text x="551.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="154.8" y1="103.0" x2="154.8" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="154.8" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<line x1="304.5" y1="103.0" x2="304.5" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="304.5" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="529.0" y1="103.0" x2="529.0" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="529.0" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<line x1="77.0" y1="77.1" x2="83.0" y2="77.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="77.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/3</text>
+<line x1="77.0" y1="48.2" x2="83.0" y2="48.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="48.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vdc/3</text>
+<polyline points="80.0,77.1 154.8,77.1 154.8,48.2 229.7,48.2 229.7,77.1 304.5,77.1 304.5,134.9 379.3,134.9 379.3,163.8 454.2,163.8 454.2,134.9 529.0,134.9" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="300.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180° mode: phase (line-to-neutral) voltage is a six-step wave</text>
+<text x="300.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line voltage: 120° blocks of height Vdc; each switch conducts 180°, three switches on at a time</text>
+</svg>

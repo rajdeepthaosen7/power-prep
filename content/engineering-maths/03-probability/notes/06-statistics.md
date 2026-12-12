@@ -1,0 +1,119 @@
+Statistics works the other way round from probability: we have data and want to describe it or guess the true values behind it. The GATE EE syllabus lists mean, median, mode, standard deviation, and correlation and regression. Questions are few but quick, so these are easy marks.
+
+## Mean, median and mode of data
+
+```formula
+- **Mean:** $\bar x = \dfrac{x_1 + x_2 + \dots + x_n}{n}$. With frequencies $f_i$: $\bar x = \dfrac{\sum f_i x_i}{\sum f_i}$.
+- **Median:** the middle value after sorting. $n$ odd: the $\tfrac{n + 1}{2}$-th value. $n$ even: the average of the two middle values.
+- **Mode:** the value that occurs most often.
+- For a moderately skewed set: Mode $\approx 3\,\text{Median} - 2\,\text{Mean}$.
+```
+
+```example Worked example 1: mean, median and mode
+Find the mean, median and mode of 4, 7, 2, 7, 9, 3.
+:::given sorted data: 2, 3, 4, 7, 7, 9 ($n = 6$)
+:::find mean, median, mode
+:::step Mean.
+$\dfrac{32}{6} \approx 5.33$
+:::step Median: average of the 3rd and 4th values.
+$\dfrac{4 + 7}{2} = 5.5$
+:::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+```
+
+## Spread: variance and standard deviation
+
+```formula
+- **Variance of data:** $\sigma^2 = \dfrac{1}{n}\sum (x_i - \bar x)^2 = \dfrac{1}{n}\sum x_i^2 - \bar x^2$. Standard deviation $\sigma = \sqrt{\sigma^2}$.
+- Adding a constant to every value does not change the spread. Multiplying every value by $a$ multiplies $\sigma$ by $|a|$.
+- **Sum of independent parts:** total mean $=$ sum of the means; total variance $=$ sum of the variances.
+- **The same part copied $n$ times** ($n$ times one value): mean $\times n$, variance $\times n^2$.
+```
+
+```example Worked example 2: standard deviation of data
+Find the standard deviation of 2, 4, 6, 8.
+:::given $\bar x = 5$
+:::find $\sigma$
+:::step Squares of the differences from the mean.
+$9 + 1 + 1 + 9 = 20$
+:::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+```
+
+```example Worked example 3: stacking independent pieces
+A stack has 50 independent plates. Each is 2 mm thick on average with variance 0.01 mm$^2$. Find the mean and standard deviation of the stack height.
+:::given 50 independent parts, each with mean 2 and variance 0.01
+:::find mean and $\sigma$ of the total
+:::step Means add and variances add.
+mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
+:::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+```
+
+## Estimating from a sample
+
+```definition
+- **Population:** all the values. **Sample:** the $n$ values we actually measure.
+- **Estimator:** a rule that turns the sample into a guess, like $\bar x$ for the mean.
+- **Unbiased estimator:** its average over many samples equals the true value: $E[\hat\theta] = \theta$.
+```
+
+```formula
+- $\bar x$ is an unbiased estimator of the mean $\mu$.
+- **True mean known** (for example 0): $\dfrac1n\sum (x_i - \mu)^2$ is unbiased for $\sigma^2$.
+- **True mean not known** (we use $\bar x$): $s^2 = \dfrac{1}{n - 1}\sum (x_i - \bar x)^2$ is unbiased. Dividing by $n$ here gives a value slightly too small on average.
+- An unbiased estimate of $\sigma^2$ does **not** make its square root an unbiased estimate of $\sigma$.
+```
+
+```example Worked example 4: which divisor?
+Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
+:::given $E[x_i^2] = \sigma^2$ because the mean is 0
+:::find $E[A]$ and $E[B]$
+:::step Expectation of a sum.
+$E\left[\sum x_i^2\right] = 100\sigma^2$
+:::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+```
+
+## Correlation and regression
+
+```formula
+- **Correlation coefficient:** $r = \dfrac{\sum (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum (x_i - \bar x)^2 \sum (y_i - \bar y)^2}}$, $\quad -1 \le r \le 1$.
+- $r = 1$: points on a rising straight line; $r = -1$: on a falling line; $r = 0$: no straight-line link.
+- **Regression line of $y$ on $x$:** $y - \bar y = b_{yx}(x - \bar x)$ with $b_{yx} = r\dfrac{\sigma_y}{\sigma_x}$.
+- **Regression line of $x$ on $y$:** $x - \bar x = b_{xy}(y - \bar y)$ with $b_{xy} = r\dfrac{\sigma_x}{\sigma_y}$.
+- $r^2 = b_{yx}\,b_{xy}$, and $r$ has the same sign as both slopes. Both lines pass through $(\bar x, \bar y)$.
+```
+
+```example Worked example 5: from the two slopes to $r$
+The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
+:::given both slopes are positive
+:::find $r$
+:::step $r^2 = 0.8 \times 0.45$.
+$r^2 = 0.36$
+:::answer $\ans{r = +0.6}$ (positive, like the slopes).
+```
+
+```remember
+- Mean, median and mode are equal for a symmetric single-peaked set (like the normal curve).
+- Independent parts: means add, variances add (standard deviations do not add).
+- Known mean: divide by $n$. Mean estimated from the data: divide by $n - 1$.
+- $r^2 = b_{yx}b_{xy}$, and the regression lines cross at $(\bar x, \bar y)$.
+```
+
+```watchout
+- Do not add standard deviations; add variances and then take the square root.
+- An even number of values has two middle values: average them for the median.
+- $r$ near 0 means no straight-line link; there may still be a curved one.
+```
+
+## Exercise 3F
+
+1. Find the mean and median of 5, 1, 8, 3, 3.
+2. Find the mode of 2, 4, 4, 5, 5, 5, 6.
+3. Find the variance of 1, 3, 5, 7.
+4. Every value of a data set is multiplied by 3. What happens to the standard deviation?
+5. A cable has 10 independent sections, each with resistance mean $2\ \Omega$ and variance $0.04\ \Omega^2$. Find the mean and variance of the total.
+6. The mean of 4 numbers is 6. Three of them are 4, 5 and 9. Find the fourth.
+7. Samples with true mean 0: is $\dfrac1n\sum x_i^2$ an unbiased estimate of the variance?
+8. $b_{yx} = -0.5$ and $b_{xy} = -0.32$. Find $r$.
+9. $\bar x = 10$, $\bar y = 20$, $b_{yx} = 1.5$. Find the predicted $y$ when $x = 12$.
+10. Mean $= 40$, median $= 42$. Estimate the mode.
+
+**Answers:** 1. 4, 3 2. 5 3. 5 4. it is multiplied by 3 5. $20\ \Omega$, $0.4\ \Omega^2$ 6. 6 7. yes 8. $-0.4$ 9. 23 10. 46

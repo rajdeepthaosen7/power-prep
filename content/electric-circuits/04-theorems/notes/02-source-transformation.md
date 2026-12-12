@@ -91,7 +91,7 @@ Y and Z are shorted together → $R_{TH} = 0$
 $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors, all across ideal sources, play no part.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $V_s$ series $R$ ⇔ $V_s/R$ parallel $R$.
@@ -104,3 +104,5 @@ $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors, all across ideal sources, play no
 - Do not include a resistor that sits across an ideal voltage source when finding outside voltages.
 - Keep the source direction right when transforming.
 ```
+
+**Typical GATE-style question:** A 10 Ω resistor is in parallel with an ideal 20 V source, and the pair feeds a load. Removing the 10 Ω resistor changes the load current by (A) 2 A (B) 0 (C) 1 A (D) half. Answer: (B), the ideal source fixes the voltage.

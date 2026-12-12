@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 275">
+<rect x="40" y="40" width="220" height="180" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="80" y="80" width="140" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="90" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="106" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="122" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="138" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="154" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="60" cy="170" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="90" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="106" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="122" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="138" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="154" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<ellipse cx="240" cy="170" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="150.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Core type</text>
+<text x="150.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">windings surround the core (two limbs)</text>
+<rect x="380" y="40" width="240" height="180" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="415" y="80" width="55" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="530" y="80" width="55" height="100" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="90" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="106" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="122" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="138" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="154" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<ellipse cx="500" cy="170" rx="38" ry="6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="500.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Shell type</text>
+<text x="500.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core surrounds the windings (three limbs)</text>
+<text x="500.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both windings on the centre limb</text>
+</svg>

@@ -116,3 +116,14 @@ In Assam, for example, APGCL runs the Karbi Langpi hydro project in Karbi Anglon
 - Reaction turbine: runner fully immersed, driven by pressure drop. Impulse: free jet at atmospheric pressure.
 - $N_s = N\sqrt P / H^{5/4}$.
 - Pondage increases firm capacity. Pumped storage = peak load plant.
+
+## How the exam asks it
+
+```remember
+- $P = \rho g Q H \eta = 9.81\,QH\eta$ kW ($Q$ in m³/s, $H$ in m).
+- Pelton: high head, impulse. Francis: medium head, reaction. Kaplan: low head, reaction, adjustable blades.
+- Surge tank protects the penstock from **water hammer**.
+- Pumped storage: pumps at night, generates at peak.
+```
+
+**Typical GATE-style question:** *"Which turbine suits a head of 400 m?"* **Pelton wheel.**

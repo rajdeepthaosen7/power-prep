@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 295">
+<line x1="80.0" y1="235.0" x2="451.0" y2="235.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="460.0,235.0 451.0,239.1 451.0,230.9" fill="#2f6bff"/>
+<text x="460.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_R</text>
+<line x1="80.0" y1="235.0" x2="80.0" y2="104.0" stroke="#1f9d55" stroke-width="2"/><polygon points="80.0,95.0 84.0,104.0 76.0,104.0" fill="#1f9d55"/>
+<text x="90.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I_c (leads V_R by 90°)</text>
+<line x1="460.0" y1="229.0" x2="389.0" y2="229.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="380.0,229.0 389.0,224.9 389.0,233.1" fill="#e5484d"/>
+<text x="420.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I_c X</text>
+<line x1="80.0" y1="265.0" x2="371.0" y2="265.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="380.0,265.0 371.0,269.1 371.0,260.9" fill="#8e4ec6"/>
+<text x="230.0" y="281.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">V_S = V_R − I_c X (shorter)</text>
+<text x="310.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At no load the only current is the charging current I_c.</text>
+<text x="310.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Its drop across X points backwards, so V_R ends up bigger than V_S.</text>
+</svg>

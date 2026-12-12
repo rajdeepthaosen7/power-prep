@@ -64,3 +64,12 @@ thing here = a plot of land
 - **lest** … **should**: *Work hard lest you **should** fail.*
 - **It is time** + past tense: *It is time we **left**.*
 ```
+
+## How the exam asks it
+
+```remember
+- Fixed pairs are learnt, not reasoned: "senior to", "prefer to", "comply with", "abide by".
+- A phrasal verb's meaning often has nothing to do with its parts: "put off" = postpone.
+```
+
+**Typical APSC question:** Fill in the blank: "He is senior ___ me by two years." (A) than (B) to (C) from (D) over. Answer: (B)

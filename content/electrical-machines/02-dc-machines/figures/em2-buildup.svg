@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 310">
+<line x1="40.0" y1="274.0" x2="428.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="430.0,274.0 424.0,271.0 424.0,277.0" fill="currentColor"/>
+<line x1="40.0" y1="278.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="436.0" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">field current If</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">generated emf E</text>
+<text x="33.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="40.0,264.9 49.4,243.4 58.7,222.4 68.0,202.3 77.4,183.4 86.8,166.0 96.1,150.3 105.5,136.4 114.8,124.2 124.2,113.6 133.5,104.5 142.9,96.8 152.2,90.4 161.6,85.0 170.9,80.5 180.2,76.8 189.6,73.7 198.9,71.2 208.3,69.1 217.7,67.4 227.0,66.0 236.3,64.9 245.7,64.0 255.0,63.3 264.4,62.7 273.8,62.2 283.1,61.8 292.5,61.4 301.8,61.2 311.1,61.0 320.5,60.8 329.9,60.7 339.2,60.5 348.6,60.5 357.9,60.4 367.2,60.3 376.6,60.3 385.9,60.2 395.3,60.2 404.6,60.2 414.0,60.1" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="40.0,274.0 86.8,45.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="40.0,274.0 139.1,45.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="40.0,274.0 255.0,45.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="83.9" y="36.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">R too high</text>
+<text x="141.9" y="36.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">critical R</text>
+<text x="257.9" y="36.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R below critical</text>
+<text x="51.2" y="255.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">residual magnetism</text>
+<text x="348.6" y="83.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">OCC (magnetisation curve)</text>
+<text x="222.3" y="109.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage settles here</text>
+</svg>

@@ -1,3 +1,5 @@
+When the three phase loads are not equal, the neat √3 rules break. The neutral starts carrying current, or, with no neutral, the star point shifts. The way out is to go back to basics: KCL at the star point and one phase at a time.
+
 ## Unbalanced loads
 
 When the three load impedances are not equal, per-phase shortcuts fail.
@@ -48,3 +50,13 @@ $2200(\sin^2 + \cos^2)$
 | 3-phase, 4-wire (any load) | 3 |
 | 3-phase, 3-wire (any load) | 2 (Blondel's theorem: $n - 1$ for $n$ wires) |
 | Balanced 3-phase (with neutral available) | 1 (× 3) |
+
+## How the exam asks it
+
+```remember
+- Unbalanced star with neutral: each phase is separate; $I_N = I_R + I_Y + I_B$.
+- Without neutral: find the neutral shift voltage first.
+- Wattmeters needed $= $ wires $- 1$ (Blondel).
+```
+
+**Typical GATE-style question:** To measure power in a three-phase four-wire unbalanced system, the minimum number of wattmeters is (A) 1 (B) 2 (C) 3 (D) 4. Answer: (C).

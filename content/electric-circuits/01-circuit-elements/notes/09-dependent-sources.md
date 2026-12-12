@@ -45,3 +45,7 @@ When you use superposition or find a Thevenin resistance (Chapter 4), you "switc
 - A dependent voltage source acts like an ideal voltage source; a dependent current source like an ideal current source.
 - Realizability: parallel voltage sources must match; series current sources must match (watch the arrow directions around the loop).
 - Dependent sources are active elements and are never switched off in superposition or Thevenin.
+
+## How the exam asks it
+
+**Typical GATE-style question:** In superposition and in finding $R_{th}$, a dependent source is (A) shorted (B) opened (C) kept as it is (D) replaced by its internal resistance. Answer: (C).

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 305">
+<g style="color:#2f6bff"><polyline points="200.0,150.0 207.0,140.5 193.0,131.0 207.0,121.5 193.0,112.0 207.0,102.5 193.0,93.0 207.0,83.5 193.0,74.0 207.0,64.5 200.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<g style="color:#e5484d"><polyline points="200.0,150.0 188.3,148.7 187.0,165.6 171.8,158.2 170.6,175.1 155.4,167.7 154.1,184.6 138.9,177.2 137.7,194.1 122.5,186.7 117.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<g style="color:#1f9d55"><polyline points="200.0,150.0 204.7,160.8 220.0,153.4 221.2,170.3 236.4,162.9 237.6,179.8 252.9,172.4 254.1,189.3 269.3,181.9 270.5,198.8 282.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<circle cx="200.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="260.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">each winding gets V(L)/√3</text>
+<circle cx="200.0" cy="55.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="200.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="117.7" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="100.4" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="282.3" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="299.6" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="200.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Start: windings in STAR</text>
+<g style="color:#2f6bff"><polyline points="620.0,55.0 607.1,63.4 612.4,82.2 593.4,87.1 598.6,106.0 579.7,110.9 584.9,129.8 565.9,134.6 571.2,153.5 552.2,158.4 557.5,177.2 538.5,182.1 537.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<g style="color:#e5484d"><polyline points="537.7,197.5 551.4,204.5 565.2,190.5 578.9,204.5 592.6,190.5 606.3,204.5 620.0,190.5 633.7,204.5 647.4,190.5 661.1,204.5 674.8,190.5 688.6,204.5 702.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<g style="color:#1f9d55"><polyline points="702.3,197.5 701.5,182.1 682.5,177.3 687.8,158.4 668.8,153.5 674.1,134.6 655.1,129.8 660.3,110.9 641.4,106.0 646.6,87.1 627.6,82.2 632.9,63.4 620.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
+<text x="620.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">each winding</text>
+<text x="620.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">gets full V(L)</text>
+<circle cx="620.0" cy="55.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="620.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="537.7" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="520.4" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="702.3" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="719.6" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="620.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Run: windings in DELTA</text>
+<text x="410.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switch over</text>
+<text x="410.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">near full speed</text>
+<line x1="370.0" y1="170.0" x2="441.0" y2="170.0" stroke="currentColor" stroke-width="2"/><polygon points="450.0,170.0 441.0,174.1 441.0,165.9" fill="currentColor"/>
+<text x="410.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Star at start: voltage per winding ÷ √3, so torque and line current fall to 1/3</text>
+</svg>

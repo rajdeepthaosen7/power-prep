@@ -1,0 +1,164 @@
+# GATE Engineering Mathematics (subject slug: engineering-maths) - the maths book.
+# Owner, 12 Dec 2026: "Keep gate mathematics separate for APSC power dept, it will be like a book"; "target is GATE Mathematics".
+# So this subject is a separate book (web: /maths), aimed at the GATE EE Engineering Mathematics syllabus, not at the APSC paper.
+# Style (owner): R.S. Aggarwal's approach - short theory, a formula box, many solved examples from easy to hard, then an
+# exercise with answers. The usual note blocks (definition, formula, remember, watchout, example) are used for this.
+# Chapter order follows how many marks each area has carried in GATE EE papers (most first):
+#   linear algebra (about 3.5 marks a paper), calculus (2.3), probability (2), vector calculus (2.2 since 2021),
+#   complex variables (1.4), differential equations (1.3), numerical methods (short, last).
+# `topics` are new topics written for this book (notes + questions).
+# `legacy_topics` are the earlier tagging topics (slugs in the DB) that belong to a chapter until it is written.
+
+subject: engineering-maths
+chapters:
+  - slug: linear-algebra
+    name: Linear algebra
+    sort: 1
+    description: Matrices and their types, determinants and the inverse, rank and systems of linear equations, eigenvalues and eigenvectors, the Cayley-Hamilton theorem, orthogonal matrices, LU decomposition and vectors.
+    dir: 01-linear-algebra
+    topics:
+      - {slug: la-matrix-basics, name: "Matrices: types and operations", note: 01-matrix-basics.md}
+      - {slug: la-determinants-inverse, name: "Determinants and the inverse", note: 02-determinants-inverse.md}
+      - {slug: la-rank-equations, name: "Rank, linear independence and systems of equations", note: 03-rank-equations.md}
+      - {slug: la-eigenvalues, name: "Eigenvalues and eigenvectors", note: 04-eigenvalues.md}
+      - {slug: la-cayley-hamilton, name: "The Cayley-Hamilton theorem", note: 05-cayley-hamilton.md}
+      - {slug: la-orthogonal-vectors, name: "Orthogonal matrices, transformations, LU and vectors", note: 06-orthogonal-vectors.md}
+      - {slug: la-chapter-summary, name: "Linear algebra at a glance", note: 07-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [matrices-cayley-hamilton-23, matrices-singular-matrix-24, matrices-rank-176, matrices-determinant-gram-192,
+                           matrices-eigenvalues-193, matrices-pseudo-inverse-207, matrices-orthogonal-209,
+                           matrices-system-of-linear-equations-225, matrices-lu-decomposition-231, vector-algebra-orthogonality-232,
+                           matrices-eigenvalues-eigenvectors-245, matrices-eigenvalues-determinant-265, matrices-rank-linear-equations-276,
+                           matrices-eigenvalues-trace-determinant-310, matrices-inverse-320, matrices-types-symmetric-skew-symmetric-336,
+                           linear-algebra-vectors-planes-345, linear-algebra-transformation-matrix-346,
+                           linear-algebra-linear-independence-370, matrices-orthogonal-matrices-372]
+
+  - slug: calculus
+    name: Calculus
+    sort: 2
+    description: Limits, continuity and differentiability, mean value theorems, maxima and minima, definite integrals and areas, partial derivatives, double integrals, series and Taylor expansion; roots of polynomials, equations and circles.
+    dir: 02-calculus
+    topics:
+      - {slug: cal-limits-continuity, name: "Limits, continuity and differentiability", note: 01-limits-continuity.md}
+      - {slug: cal-mean-value, name: "Mean value theorems", note: 02-mean-value.md}
+      - {slug: cal-maxima-minima, name: "Maxima and minima", note: 03-maxima-minima.md}
+      - {slug: cal-definite-integrals, name: "Definite integrals and area", note: 04-definite-integrals.md}
+      - {slug: cal-partial-derivatives, name: "Partial derivatives", note: 05-partial-derivatives.md}
+      - {slug: cal-multiple-integrals, name: "Double integrals and volume", note: 06-multiple-integrals.md}
+      - {slug: cal-series, name: "Series and Taylor expansion", note: 07-series-taylor.md}
+      - {slug: cal-algebra-tools, name: "Algebra toolkit: polynomials, equations and circles", note: 08-algebra-toolkit.md}
+      - {slug: cal-chapter-summary, name: "Calculus at a glance", note: 09-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [calculus-maxima-minima-205, calculus-definite-integral-25, calculus-continuity-differentiability-299,
+                           calculus-differentiability-360, calculus-mean-value-theorem-247, calculus-area-350, calculus-chain-rule-28,
+                           calculus-partial-derivatives-303, calculus-double-integral-222, calculus-series-292, series-expansions-taylor-358,
+                           algebra-roots-of-polynomial-227, algebra-roots-of-polynomials-324, algebra-simultaneous-equations-304,
+                           coordinate-geometry-circles-330]
+
+  - slug: probability-statistics
+    name: Probability and statistics
+    sort: 3
+    description: Counting and probability, conditional probability and Bayes, random variables, mean and variance, binomial, Poisson, uniform, exponential and normal distributions, estimators.
+    dir: 03-probability
+    topics:
+      - {slug: prob-counting-basics, name: "Counting and basic probability", note: 01-counting-basics.md}
+      - {slug: prob-conditional-bayes, name: "Conditional probability, independence and Bayes", note: 02-conditional-bayes.md}
+      - {slug: prob-random-variables, name: "Random variables, mean and variance", note: 03-random-variables.md}
+      - {slug: prob-discrete-distributions, name: "Binomial, geometric and Poisson", note: 04-discrete-distributions.md}
+      - {slug: prob-continuous-distributions, name: "Uniform, exponential and normal", note: 05-continuous-distributions.md}
+      - {slug: prob-statistics, name: "Statistics: averages, spread and estimates", note: 06-statistics.md}
+      - {slug: prob-chapter-summary, name: "Probability and statistics at a glance", note: 07-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [probability-31, probability-binomial-32, probability-statistics-estimators-347]
+
+  - slug: vector-calculus
+    name: Vector calculus
+    sort: 4
+    description: Gradient and directional derivative, divergence and curl, line integrals, and the theorems of Gauss, Stokes and Green.
+    dir: 04-vector-calculus
+    topics:
+      - {slug: vec-gradient, name: "Gradient and directional derivative", note: 01-gradient.md}
+      - {slug: vec-divergence-curl, name: "Divergence and curl", note: 02-divergence-curl.md}
+      - {slug: vec-line-integrals, name: "Line integrals", note: 03-line-integrals.md}
+      - {slug: vec-gauss-divergence, name: "Flux and the divergence theorem", note: 04-gauss-divergence.md}
+      - {slug: vec-green-stokes, name: "Green's and Stokes' theorems", note: 05-green-stokes.md}
+      - {slug: vec-chapter-summary, name: "Vector calculus at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [vector-calculus-line-integral-26, vector-calculus-divergence-175, vector-calculus-divergence-theorem-343,
+                           vector-calculus-gradient-directional-derivative-342, vector-calculus-directional-derivative-308,
+                           vector-calculus-integral-theorems-277]
+
+  - slug: complex-variables
+    name: Complex variables
+    sort: 5
+    description: Complex numbers and the complex plane, analytic functions and the Cauchy-Riemann equations, Cauchy's theorem and integral formula, Taylor and Laurent series, residues.
+    dir: 05-complex-variables
+    topics:
+      - {slug: cv-complex-numbers, name: "Complex numbers and the complex plane", note: 01-complex-numbers.md}
+      - {slug: cv-analytic-functions, name: "Analytic functions and the Cauchy-Riemann equations", note: 02-analytic-functions.md}
+      - {slug: cv-cauchy-theorem, name: "Contour integrals and Cauchy's theorem", note: 03-cauchy-theorem.md}
+      - {slug: cv-integral-formula, name: "Cauchy's integral formula", note: 04-cauchy-integral-formula.md}
+      - {slug: cv-residues, name: "Series, residues and the residue theorem", note: 05-series-residues.md}
+      - {slug: cv-chapter-summary, name: "Complex variables at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [complex-variables-residue-30, complex-variables-analytic-functions-29, complex-variables-complex-numbers-236,
+                           complex-variables-complex-plane-229, complex-variables-contour-integral-186, complex-variables-line-integral-300]
+
+  - slug: differential-equations
+    name: Differential equations
+    sort: 6
+    description: First-order equations, linear equations with constant coefficients, Cauchy-Euler equations, initial value problems, and the heat, wave and Laplace equations.
+    dir: 06-differential-equations
+    topics:
+      - {slug: de-basics, name: "What a differential equation is", note: 01-basics.md}
+      - {slug: de-first-order-linear, name: "Linear first-order equations", note: 02-linear-first-order.md}
+      - {slug: de-constant-coefficients, name: "Linear equations with constant coefficients", note: 03-constant-coefficients.md}
+      - {slug: de-particular-integrals, name: "Non-homogeneous equations and the particular integral", note: 04-particular-integrals.md}
+      - {slug: de-cauchy-euler, name: "Cauchy-Euler equations", note: 05-cauchy-euler.md}
+      - {slug: de-pde, name: "Partial differential equations", note: 06-pde.md}
+      - {slug: de-chapter-summary, name: "Differential equations at a glance", note: 07-chapter-summary.md}
+    # the earlier tagging topic is fully replaced by the topics above; its questions are re-tagged by the content files
+    retire_legacy_topics: [differential-equations-27]
+
+  - slug: numerical-methods
+    name: Numerical methods
+    sort: 7
+    description: Roots of equations (bisection, Newton-Raphson), numerical integration (trapezoidal and Simpson's rules), Euler's method and least squares.
+    dir: 07-numerical-methods
+    topics:
+      - {slug: nm-roots-bisection, name: "Roots of equations and the bisection method", note: 01-roots-bisection.md}
+      - {slug: nm-newton-raphson, name: "The Newton-Raphson method", note: 02-newton-raphson.md}
+      - {slug: nm-integration, name: "Numerical integration: trapezoidal and Simpson's rules", note: 03-numerical-integration.md}
+      - {slug: nm-euler, name: "Euler's method and other step-by-step methods", note: 04-euler-method.md}
+      - {slug: nm-least-squares, name: "Fitting a straight line by least squares", note: 05-least-squares.md}
+      - {slug: nm-chapter-summary, name: "Numerical methods at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [numerical-methods-newton-raphson-206, numerical-methods-bisection-302, numerical-methods-root-bracketing-264,
+                           numerical-methods-trapezoidal-rule-208, numerical-methods-euler-method-180, numerical-methods-least-squares-348]
+
+# one-off fixes of earlier tagging (question re-homing), applied with the chapter plan
+fixes:
+  # APDCL 2023 Q27 and Q28: the paper text is not in this repo yet (owner's dump), so they stay as tagged skeletons
+  - {source: APDCL-2023, q: "27", topic: la-cayley-hamilton}
+  - {source: APDCL-2023, q: "28", topic: la-determinants-inverse}
+  # GATE 2020 Q42: official key says "marks to all" (none of the four options is right), so it is not written up
+  - {source: GATE-2020, q: "42", topic: la-orthogonal-vectors}
+  # GATE 2007 Q78 (Cayley-Hamilton) is left out of the question files because two options are true and our copy has no
+  # key; it is tagged here so it sits under the right topic
+  - {source: GATE-2007, q: "78", topic: la-cayley-hamilton}
+  # APDCL 2023 Q29 (a definite integral) and Q32 (the chain rule): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "29", topic: cal-definite-integrals}
+  - {source: APDCL-2023, q: "32", topic: cal-limits-continuity}
+  # APDCL 2023 Q35 (probability) and Q36 (binomial): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "35", topic: prob-counting-basics}
+  - {source: APDCL-2023, q: "36", topic: prob-discrete-distributions}
+  # GATE 2014 S3-Q27 (stacked laminations, mean and variance of the core thickness) is left out of the question files:
+  # the official key's variance does not follow from the numbers given; it is tagged here so it sits under the right topic
+  - {source: GATE-2014, q: "S3-Q27", topic: prob-statistics}
+  # APDCL 2023 Q30 (a line integral): paper text not in this repo yet, so a tagged skeleton
+  - {source: APDCL-2023, q: "30", topic: vec-line-integrals}
+  # APDCL 2023 Q33 (an analytic function) and Q34 (a residue): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "33", topic: cv-analytic-functions}
+  - {source: APDCL-2023, q: "34", topic: cv-residues}
+  # APDCL 2023 Q31 (a differential equation): paper text not in this repo yet, so a tagged skeleton
+  - {source: APDCL-2023, q: "31", topic: de-basics}

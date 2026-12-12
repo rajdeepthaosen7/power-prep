@@ -192,3 +192,11 @@ All materials respond a little to a magnetic field. They are grouped by their re
 | Permeability | μ | flux density per unit H, $B = \mu H$ | H/m |
 | Relative permeability | μr | $\mu / \mu_0$ | no unit |
 | Permeability of free space | μ0 | $4\pi \times 10^{-7}$ | H/m |
+
+## How the exam asks it
+
+```remember
+Units and $\mu_0 = 4\pi\times10^{-7}$ H/m are asked directly. Ferromagnetic: $\mu_r \gg 1$; paramagnetic: slightly above 1; diamagnetic: slightly below 1.
+```
+
+**Typical GATE-style question:** *"The relative permeability of a diamagnetic material is…"* Slightly **less than 1**.

@@ -64,3 +64,12 @@ From the centre outwards:
 - Layers: core → insulation → metallic sheath → bedding → armouring → serving.
 - Belted (≤ 11 kV), screened H-type and S.L. (22–66 kV), oil-filled and gas-pressure (> 66 kV).
 - Pressure cables exist to stop voids.
+
+## How the exam asks it
+
+```remember
+- Layers from inside: core, insulation, metallic sheath, bedding, armour, serving.
+- Belted cables up to about 11 kV; screened (H-type, SL) up to 66 kV; pressure (oil-filled, gas) above.
+```
+
+**Typical GATE-style question:** *"Belted cables are generally used up to…"* **11 kV.**

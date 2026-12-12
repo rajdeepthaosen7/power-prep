@@ -1,0 +1,251 @@
+# Differential equations PYQs, part 1: naming equations, separable and first-order linear equations (Dec 2026).
+# GATE EE 2010-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+
+# ---------------- Words, direct integration and separable equations ----------------
+
+- key: gate-2011-2
+  topic: de-basics
+  sources: [{code: GATE-2011, q: "2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is
+  options:
+    - {label: A, md: '$-\dfrac13 e^{-3x} + K$', correct: true}
+    - {label: B, md: '$-\dfrac13 e^{3x} + K$'}
+    - {label: C, md: '$-3e^{-3x} + K$'}
+    - {label: D, md: '$-3e^{-x} + K$'}
+  solution: |
+    **Idea:** the right side depends on $x$ only, so integrate directly. See *What a differential equation is → Worked example 3*.
+
+    **Steps:** $y = \displaystyle\int e^{-3x}\,dx = \frac{e^{-3x}}{-3} + K = -\frac13 e^{-3x} + K$. **(A)**.
+
+    **Trap:** (C) multiplies by $-3$ instead of dividing (that is differentiating, not integrating). Check by differentiating (A): you get back $e^{-3x}$.
+
+- key: gate-2026-14
+  topic: de-basics
+  sources: [{code: GATE-2026, q: "14", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following differential equation:
+
+    $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$
+
+    Which one of the following options is correct?
+  options:
+    - {label: A, md: 'It is a linear differential equation', correct: true}
+    - {label: B, md: 'It is a nonlinear differential equation'}
+    - {label: C, md: 'It is a time-invariant differential equation'}
+    - {label: D, md: 'It is a second-order partial differential equation'}
+  solution: |
+    **Idea:** linear is about $y$, not $t$. See *What a differential equation is → Worked example 2*.
+
+    **Steps:**
+    - $y$, $y'$ and $y''$ each appear to the first power and are never multiplied together: **linear**.
+    - The coefficients $t^2$, $7t$, $8t$ change with $t$: time-varying, so (C) is false.
+    - Only one independent variable $t$: an ODE, so (D) is false. Answer **(A)**.
+
+    **Trap:** the $t^2$ and $8t$ do not make it nonlinear; only powers or products of $y$ and its derivatives would.
+
+- key: gate-2024-45
+  topic: de-basics
+  sources: [{code: GATE-2024, q: "45", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following differential equations is/are nonlinear?
+  options:
+    - {label: A, md: '$t\,x(t) + \dfrac{dx(t)}{dt} = t^2e^{t}, \quad x(0) = 0$'}
+    - {label: B, md: '$\dfrac12 e^{t} + x(t)\dfrac{dx(t)}{dt} = 0, \quad x(0) = 0$', correct: true}
+    - {label: C, md: '$x(t)\cos t - \dfrac{dx(t)}{dt}\sin t = 1, \quad x(0) = 0$'}
+    - {label: D, md: '$x(t) + e^{\left(\frac{dx(t)}{dt}\right)} = 1, \quad x(0) = 0$', correct: true}
+  mcq_options:
+    - {label: A, md: '(B) and (D) only', correct: true}
+    - {label: B, md: '(B) only'}
+    - {label: C, md: '(A) and (C) only'}
+    - {label: D, md: '(B), (C) and (D) only'}
+  solution: |
+    **Idea:** look for $x$ times $x'$, or $x'$ inside another function. See *What a differential equation is → Worked example 2*.
+
+    **Steps:**
+    - (A) $t\,x + x'$: $t$ is not the unknown. Linear.
+    - (B) $x\,\dfrac{dx}{dt}$: the unknown times its derivative. **Nonlinear**.
+    - (C) $x\cos t - x'\sin t$: coefficients depend on $t$ only. Linear.
+    - (D) $e^{dx/dt}$: the derivative inside an exponential. **Nonlinear**.
+    - Answer: **(B) and (D)**.
+
+    **Trap:** $\cos t$, $\sin t$, $e^{t}$ and $t^2$ are functions of the independent variable; they never make an equation nonlinear.
+
+- key: gate-2025-54
+  topic: de-basics
+  sources: [{code: GATE-2025, q: "54", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 2, max: 2}
+  stem: |
+    Consider ordinary differential equations given by
+
+    $\dot x_1(t) = 2x_2(t)$
+
+    $\dot x_2(t) = r(t)$
+
+    with initial conditions $x_1(0) = 1$ and $x_2(0) = 0$.
+
+    If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1$, $x_1(t) =$ __________ (round off to the nearest integer).
+  options:
+    - {label: A, md: '2', correct: true}
+    - {label: B, md: '1'}
+    - {label: C, md: '3'}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** solve the second equation first and feed it into the first. See *What a differential equation is → Worked example 6*.
+
+    **Steps:**
+    - For $t \ge 0$, $\dot x_2 = 1$ and $x_2(0) = 0$, so $x_2 = t$.
+    - $\dot x_1 = 2t$, so $x_1 = 1 + t^2$.
+    - $x_1(1) = 1 + 1 = 2$.
+
+    **Trap:** 1 forgets the starting value $x_1(0) = 1$; 3 uses $x_1 = 1 + 2t$ (treating $x_2$ as 1 instead of $t$).
+
+- key: gate-2023-34
+  topic: de-basics
+  sources: [{code: GATE-2023, q: "34", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 0.49, max: 0.51}
+  stem: |
+    In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is __________ (Round off to 2 decimal places).
+
+    $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text{ and } y(0) = 0$$
+  options:
+    - {label: A, md: '0.50', correct: true}
+    - {label: B, md: '0.99'}
+    - {label: C, md: '0.25'}
+    - {label: D, md: '0.37'}
+  solution: |
+    **Idea:** the right side depends on $t$ only, so $y(1) = \int_0^1$ of it; this integral has no neat closed form, so find it numerically. See *What a differential equation is → Worked example 7*.
+
+    **Steps:**
+    - $f(t) = \dfrac{e^{-0.01t}}{2 + 0.01t}$: $f(0) = 0.5$, $f(0.5) = \dfrac{0.99501}{2.005} = 0.49627$, $f(1) = \dfrac{0.99005}{2.01} = 0.49256$.
+    - Simpson's rule with $h = 0.5$: $\dfrac{0.5}{3}\big[0.5 + 4(0.49627) + 0.49256\big] = \dfrac{2.97764}{6} = 0.4963$.
+    - Rounded to 2 decimals: **0.50**.
+
+    **Trap:** because $\alpha$ is so small, $f(t)$ stays close to $\tfrac12$ all the way, which is a quick check on the answer.
+
+# ---------------- Linear first-order equations ----------------
+
+- key: gate-2012-14
+  topic: de-first-order-linear
+  sources: [{code: GATE-2012, q: "14", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    With initial condition $x(1) = 0.5$, the solution of the differential equation
+
+    $$t\frac{dx}{dt} + x = t$$
+
+    is
+  options:
+    - {label: A, md: '$x = t - \dfrac12$'}
+    - {label: B, md: '$x = t^2 - \dfrac12$'}
+    - {label: C, md: '$x = \dfrac{t^2}{2}$'}
+    - {label: D, md: '$x = \dfrac{t}{2}$', correct: true}
+  solution: |
+    **Idea:** the left side is the derivative of a product. See *Linear first-order equations → Worked example 2*.
+
+    **Steps:**
+    - $t\dfrac{dx}{dt} + x = \dfrac{d}{dt}(tx)$, so $tx = \dfrac{t^2}{2} + C$.
+    - $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
+    - $x = \dfrac{t}{2}$. **(D)**.
+
+    **Trap:** (A), (B) and (C) all give $x(1) = 0.5$ too, so the starting value alone cannot decide; put each into the equation. For (D): $t \cdot \tfrac12 + \tfrac t2 = t$. Official key: D.
+
+- key: gate-2015-s2-q38
+  topic: de-first-order-linear
+  sources: [{code: GATE-2015, q: "S2-Q38", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 1.6, max: 1.7}
+  stem: |
+    A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is __________.
+  options:
+    - {label: A, md: '1.65', correct: true}
+    - {label: B, md: '60.50'}
+    - {label: C, md: '4.07'}
+    - {label: D, md: '0.37'}
+  solution: |
+    **Idea:** $i' = ki$ gives $i(t) = i(t_0)\,e^{k(t - t_0)}$. See *Linear first-order equations → Worked example 4*.
+
+    **Steps:**
+    - $k = 0.2$, $t_0 = 4$: $i(t) = 10\,e^{0.2(t - 4)}$.
+    - $i(-5) = 10\,e^{0.2(-9)} = 10\,e^{-1.8} = 10 \times 0.1653 = 1.65$.
+
+    **Trap:** $\dfrac{di}{dt} - 0.2i = 0$ means **growth** ($i' = +0.2i$), so going back in time $i$ gets smaller. 60.50 uses the wrong sign. Official key: 1.6 to 1.7.
+
+- key: gate-2020-16
+  topic: de-first-order-linear
+  sources: [{code: GATE-2020, q: "16", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0.8774, max: 0.8952}
+  stem: |
+    Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is __________.
+
+    $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
+  options:
+    - {label: A, md: '0.886', correct: true}
+    - {label: B, md: '0.500'}
+    - {label: C, md: '1.886'}
+    - {label: D, md: '0.693'}
+  solution: |
+    **Idea:** rewrite as $y' + y = 2x$ and use the integrating factor $e^{x}$. See *Linear first-order equations → Worked example 3*.
+
+    **Steps:**
+    - $ye^{x} = \int 2x\,e^{x}\,dx = (2x - 2)e^{x} + C$, so $y = 2x - 2 + Ce^{-x}$.
+    - $y(0) = -2 + C = 1$, so $C = 3$: $y = 2x - 2 + 3e^{-x}$.
+    - At $x = \ln 2$: $e^{-x} = \tfrac12$, so $y = 2(0.6931) - 2 + 1.5 = 0.886$.
+
+    **Trap:** forgetting the $-2$ from integrating by parts gives 1.886. Official key: 0.8774 to 0.8952.
+
+- key: gate-2017_1-27
+  topic: de-first-order-linear
+  sources: [{code: GATE-2017_1, q: "27", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential equation when $t$ belongs to the interval
+  options:
+    - {label: A, md: '$(-2, 2)$', correct: true}
+    - {label: B, md: '$(-10, 10)$'}
+    - {label: C, md: '$(-10, 2)$'}
+    - {label: D, md: '$(0, 10)$'}
+  solution: |
+    **Idea:** in standard form, $P$ and $Q$ must be continuous on an interval that contains the start point. See *Linear first-order equations → Worked example 5*.
+
+    **Steps:**
+    - Divide by $t^2 - 81$: $P = \dfrac{5t}{t^2 - 81}$, $Q = \dfrac{\sin t}{t^2 - 81}$. Both break at $t = \pm 9$.
+    - The start point $t = 1$ lies in $(-9, 9)$, so a unique solution is sure on any open interval inside $(-9, 9)$ that contains 1.
+    - (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
+
+    **Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.

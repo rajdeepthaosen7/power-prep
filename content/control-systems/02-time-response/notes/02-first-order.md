@@ -79,6 +79,8 @@ $4\times0.01 = 0.04$ s
 $t_r = 0.022$ s, $t_s = 0.04$ s.
 ```
 
+![First-order step response: 63.2 % at one time constant, settled by 4τ](fig:ct2-first)
+
 ## Finding τ from measured data
 
 ```example Fit a time constant
@@ -124,7 +126,7 @@ $40/20 = 2$
 $\dfrac{2}{s+1}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $T = K/(\tau s + 1)$; $\tau = 1/|\text{pole}|$.
@@ -138,3 +140,5 @@ $\dfrac{2}{s+1}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ �
 - 98 % is $4\tau$, not $2\tau$; 2 % settling is $4\tau$, 5 % is $3\tau$.
 - Do not let the numerator gain change your $\tau$.
 ```
+
+**Typical GATE-style question:** A thermometer behaves as $1/(\tau s+1)$ and reads 63.2 % of a step change after 6 s. The time to read within 2 % is about (A) 6 s (B) 12 s (C) 24 s (D) 36 s. Answer: (C), $4\tau = 24$ s.

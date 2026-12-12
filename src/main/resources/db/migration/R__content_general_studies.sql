@@ -87,6 +87,16 @@ Question pattern: "lower intensity, lasts longer, not tied to an immediate cause
 - **Resilience** (bouncing back from hardship) is measured by the **adversity quotient (AQ)**.
 - The "quotient" in EQ/IQ simply means a **measured amount** (a score).
 ```
+
+## How the exam asks it
+
+```remember
+- Mood: low intensity, lasts long, no clear cause.
+- Amygdala = emotional alarm (amygdala hijack); hippocampus = dry facts.
+- Fight-or-flight: Walter Cannon. Triune brain: Paul MacLean.
+```
+
+**Typical APSC question:** Which part of the brain stores the emotional flavour of a memory? (A) hippocampus (B) amygdala (C) cerebellum (D) medulla. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models'), 1, 'Models of emotional intelligence', '## What is emotional intelligence?
 
@@ -126,6 +136,8 @@ Later four domains: self-awareness, self-management, social awareness, relations
 Goleman''s three-step way to build your EI: **assessment** → find which skill needs work → **training/practice with feedback**.
 ```
 
+![Goleman''s five components of emotional intelligence](fig:gs1-goleman)
+
 ## Bar-On model (EQ-i)
 
 ```remember
@@ -147,7 +159,39 @@ Five composite scales: **intrapersonal, interpersonal, stress management, adapta
 ```watchout
 "Emotional intelligence is the best predictor of success in life" is a popular claim, **not** a scientific description of EI.
 ```
+
+## How the exam asks it
+
+```remember
+- EI defined by Salovey and Mayer (1990); made famous by Goleman (1995).
+- Ability model → MSCEIT (right and wrong answers). Trait model → Petrides. Mixed → Goleman, Bar-On.
+- Genos model is built for the workplace.
+```
+
+**Typical APSC question:** The EI test that has right and wrong answers, like an ability test, is (A) EQ-i (B) TEIQue (C) MSCEIT (D) 360-degree rating. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models') AND cs.slug = 'main'), 'gs1-goleman', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 322">
+<text x="160.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">about YOURSELF</text>
+<text x="500.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">about OTHERS</text>
+<rect x="40" y="50" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">1. Self-awareness</text>
+<text x="160.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">know what you feel and why</text>
+<rect x="40" y="125" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="149.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">2. Self-regulation</text>
+<text x="160.0" y="169.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">manage those feelings</text>
+<rect x="40" y="200" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">3. Motivation</text>
+<text x="160.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">drive from inside</text>
+<rect x="380" y="80" width="240" height="60" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="500.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">4. Empathy</text>
+<text x="500.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sense what others feel</text>
+<rect x="380" y="170" width="240" height="60" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="500.0" y="194.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">5. Social skills</text>
+<text x="500.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">handle relationships</text>
+<text x="330.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Goleman''s five components; later grouped as four domains: self-awareness, self-management,</text>
+<text x="330.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">social awareness and relationship management</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work'), 1, 'EI at work and in relationships', '## EI at work
 
 ```definition
@@ -190,6 +234,16 @@ The first four build a positive climate and draw most on EI.
 - EI and **well-being** are positively associated (Zeidner and others): people with higher EI tend to report higher well-being.
 - Assertiveness that wins for yourself without noticing your own style shows weak **perceiving** (self-awareness) of emotions.
 ```
+
+## How the exam asks it
+
+```remember
+- Empathy = feeling with someone; sympathy = feeling for someone.
+- Goleman''s six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
+- Dark Triad: narcissism, Machiavellianism, psychopathy.
+```
+
+**Typical APSC question:** A leader who says "People come first" and builds harmony is using which Goleman style? (A) pacesetting (B) commanding (C) affiliative (D) visionary. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-intelligence'), 1, 'Intelligence, personality and tests', '## Intelligence
 
@@ -226,6 +280,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Validity:** the test measures **what it claims** to measure.
 A test can be **reliable but not valid** (a clock that is always 10 minutes fast) — but it cannot be valid without being reliable.
 ```
+
+## How the exam asks it
+
+```remember
+- Fluid intelligence falls with age; crystallised grows (Cattell).
+- Gardner: eight intelligences (a dancer shows bodily-kinesthetic).
+- Big Five = OCEAN. Reliable = consistent; valid = measures what it claims.
+```
+
+**Typical APSC question:** A test that gives the same result every time but does not measure what it claims to measure is (A) valid but not reliable (B) reliable but not valid (C) both (D) neither. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders'), 1, 'DSM and psychological disorders', '## DSM
 
@@ -260,6 +324,16 @@ DSM-5 groups **intellectual disability, autism spectrum disorder (ASD), ADHD**, 
 - **Multiple personality disorder** is now called **dissociative identity disorder (DID)**.
 - **OCD** (obsessive-compulsive **disorder**, anxiety-related) differs from obsessive-compulsive **personality** disorder.
 ```
+
+## How the exam asks it
+
+```remember
+- DSM is published by the American Psychiatric Association (latest DSM-5-TR, 2022); WHO uses ICD-11.
+- Cluster A odd, B dramatic, C anxious.
+- Schizophrenia is psychotic, not a personality disorder; multiple personality = DID.
+```
+
+**Typical APSC question:** Borderline personality disorder belongs to which cluster? (A) A (B) B (C) C (D) none. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense'), 1, 'Subject-verb agreement and tenses', '## How APSC tests grammar
 
@@ -316,6 +390,16 @@ should be "would have lost"
 | **raise** | lift something | raise – raised – raised |
 
 *A pair of sharp scissors **is lying** on the table* — singular ("a pair") and *lie* (rest). *Is laying* would mean it is putting something down. *She **laid** the book on the table* (put). *He **lay** down* (rested).
+
+## How the exam asks it
+
+```remember
+- Find the real subject; ignore phrases like "along with", "as well as".
+- "Each", "every", "either", "neither" take a singular verb.
+- Lie (rest) – lay – lain; lay (put) – laid – laid.
+```
+
+**Typical APSC question:** Choose the correct verb: "The captain, along with his players, ___ arrived." (A) have (B) has (C) are (D) were. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-conditionals'), 1, 'Conditionals, question tags, voice and narration', '## Conditional sentences
 
@@ -389,6 +473,16 @@ Positive sentence → negative tag; negative sentence → positive tag. The tag 
 | **advice / advise** | noun / verb |
 | **beside / besides** | next to / in addition to |
 | **fewer / less** | countable / uncountable |
+
+## How the exam asks it
+
+```remember
+- If + past perfect → would have + past participle (impossible past).
+- Positive statement → negative tag, and the other way round.
+- An adverb describes a verb ("she sings sweetly"); after linking verbs like look or feel, use an adjective.
+```
+
+**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-prepositions'), 1, 'Prepositions, phrasal verbs and fixed phrases', '## Fixed prepositions (asked again and again)
 
@@ -456,6 +550,15 @@ thing here = a plot of land
 - **lest** … **should**: *Work hard lest you **should** fail.*
 - **It is time** + past tense: *It is time we **left**.*
 ```
+
+## How the exam asks it
+
+```remember
+- Fixed pairs are learnt, not reasoned: "senior to", "prefer to", "comply with", "abide by".
+- A phrasal verb''s meaning often has nothing to do with its parts: "put off" = postpone.
+```
+
+**Typical APSC question:** Fill in the blank: "He is senior ___ me by two years." (A) than (B) to (C) from (D) over. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-sentence'), 1, 'Completion, improvement, error spotting, rearranging', '## Sentence completion (one or two blanks)
 
@@ -530,6 +633,16 @@ Q
 - **Degree:** *This is the tallest building* (superlative) → *This building is **taller than any other** building* (comparative) → ***No other** building is as tall as this* (positive).
 - **Exclamatory → assertive:** *How cold it is!* → *It is **very** cold.*
 ```
+
+## How the exam asks it
+
+```remember
+- Read the whole sentence first and look for clue words (because, but, although).
+- In error spotting, check agreement, tense, pronoun case and prepositions first.
+- In PQRS, find the opening part (it introduces the subject) and the pronoun links.
+```
+
+**Typical APSC question:** Spot the error: "Neither of the boys (A) / have done (B) / his homework (C) / No error (D)." Answer: (B); "neither" takes "has".
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-words'), 1, 'Synonyms and antonyms', '## How to crack word-meaning questions
 
@@ -590,6 +703,15 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Lethargic | sluggish | energetic |
 | Opulent | rich | poor |
 | Vindictive | revengeful | forgiving |
+
+## How the exam asks it
+
+```remember
+- Break unknown words into roots: bene = good, mal = bad, pre = before.
+- For antonyms, think of the synonym first, then its opposite; skip options that are synonyms.
+```
+
+**Typical APSC question:** The antonym of BURGEONING is (A) flourishing (B) dwindling (C) growing (D) spreading. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-idioms'), 1, 'Idioms, one-word substitution, collective nouns, spellings', '## Idioms and phrases
 
@@ -670,8 +792,19 @@ Danseuse, rehearsal, massacre, sanctimonious, accommodate, embarrass, occurrence
 ```remember
 Spelling trick: say the word slowly in parts — *re-hear-sal*, *mas-sa-cre*, *sanc-ti-mo-ni-ous*.
 ```
+
+## How the exam asks it
+
+```remember
+- Idioms mean something different from their words: read the whole phrase.
+- One-word substitutions and spellings are pure memory: revise them in short bursts.
+```
+
+**Typical APSC question:** "To beat about the bush" means (A) to work hard (B) to avoid the main point (C) to search a forest (D) to be cruel. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed'), 1, 'Speed, distance and time', '## The one formula
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed'), 1, 'Speed, distance and time', 'Almost every speed question is the same story told in a new costume: two things moving, and you need when or where they meet. Fix one formula in your head, convert units before anything else, and draw a quick line diagram. Most of these can then be done in under a minute.
+
+## The one formula
 
 ```formula
 $$\text{Distance} = \text{Speed}\times\text{Time}$$
@@ -722,6 +855,8 @@ $\dfrac{17}{19}$
 :::answer
 **17 : 19.**
 ```
+
+![Relative speed: subtract for the same direction, add for opposite directions](fig:gs4-relspeed)
 
 ## Same distance, two speeds (late/early)
 
@@ -780,7 +915,38 @@ Time to reach the top.
 :::answer
 **45 minutes** (not 48 — the last climb has no slip).
 ```
+
+## How the exam asks it
+
+```remember
+- Distance = speed × time; km/h × 5/18 = m/s.
+- Average speed for equal distances at a and b: 2ab / (a + b).
+- Same direction: subtract speeds; opposite: add.
+```
+
+**Typical APSC question:** A man goes to a place at 40 km/h and comes back at 60 km/h. His average speed is (A) 50 km/h (B) 48 km/h (C) 45 km/h (D) 52 km/h. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed') AND cs.slug = 'main'), 'gs4-relspeed', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 255">
+<text x="20.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">same direction: relative speed = 60 − 40 = 20 km/h</text>
+<rect x="40" y="50" width="120" height="30" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="100.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">A: 60 km/h</text>
+<line x1="165.0" y1="65.0" x2="207.0" y2="65.0" stroke="#2f6bff" stroke-width="2"/><polygon points="215.0,65.0 207.0,68.6 207.0,61.4" fill="#2f6bff"/>
+<rect x="260" y="50" width="120" height="30" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="320.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">B: 40 km/h</text>
+<line x1="385.0" y1="65.0" x2="427.0" y2="65.0" stroke="#e5484d" stroke-width="2"/><polygon points="435.0,65.0 427.0,68.6 427.0,61.4" fill="#e5484d"/>
+<line x1="20.0" y1="85.0" x2="640.0" y2="85.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="20.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">opposite directions: relative speed = 60 + 40 = 100 km/h</text>
+<rect x="40" y="155" width="120" height="30" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="100.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">A: 60 km/h</text>
+<line x1="165.0" y1="170.0" x2="207.0" y2="170.0" stroke="#2f6bff" stroke-width="2"/><polygon points="215.0,170.0 207.0,173.6 207.0,166.4" fill="#2f6bff"/>
+<rect x="380" y="155" width="120" height="30" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="440.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">B: 40 km/h</text>
+<line x1="375.0" y1="170.0" x2="333.0" y2="170.0" stroke="#e5484d" stroke-width="2"/><polygon points="325.0,170.0 333.0,166.4 333.0,173.6" fill="#e5484d"/>
+<line x1="20.0" y1="190.0" x2="640.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="330.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time to cross each other = (sum of the two lengths) ÷ relative speed</text>
+<text x="330.0" y="243.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">km/h × 5/18 = m/s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-basics'), 1, 'Arithmetic basics', '## Percentages, profit and loss
 
 ```formula
@@ -846,8 +1012,20 @@ Picture area.
 :::answer
 **38.5 square inches.**
 ```
+
+## How the exam asks it
+
+```remember
+- Profit % is on cost price; discount % is on marked price.
+- Time and work: add the one-day rates (1/a + 1/b).
+- Compound interest on P at r% for 2 years: P(1 + r/100)².
+```
+
+**Typical APSC question:** A can do a job in 10 days and B in 15 days. Working together they finish it in (A) 5 days (B) 6 days (C) 12.5 days (D) 25 days. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-series'), 1, 'Series, analogies and coding', '## Number series
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-series'), 1, 'Series, analogies and coding', 'Reasoning questions are puzzles with a hidden rule. Your job is to find the rule fast: check the differences, then the ratios, then squares and cubes. Once the rule is found, the answer is just the next step of it.
+
+## Number series
 
 Try these checks in order (most series fall to one of them):
 1. **Differences** (and differences of differences).
@@ -907,6 +1085,16 @@ Find the **relation** in the first pair and make the same sentence for the secon
 ## Meaningful order and odd one out
 
 Arrange by natural sequence of events: Infection → **Doctor** → Consultation → Treatment → Recovery (1, 3, 2, 4, 5).
+
+## How the exam asks it
+
+```remember
+- Series: try differences, then ratios, then squares/cubes, then alternate terms.
+- Letter positions: A = 1 … Z = 26; opposite pairs add to 27 (A–Z, B–Y).
+- Coding: write the letter positions under each word and compare.
+```
+
+**Typical APSC question:** Find the next number: 2, 6, 12, 20, 30, ? (A) 40 (B) 42 (C) 44 (D) 36. Answer: (B); differences are 4, 6, 8, 10, 12.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-directions'), 1, 'Directions, relations, cubes and dice', '## Direction sense
 
@@ -972,6 +1160,8 @@ North
 **U faces North.**
 ```
 
+![Direction sense: draw it, then use Pythagoras for the straight-line distance](fig:gs5-direction)
+
 ## Blood relations
 
 ```remember
@@ -1013,7 +1203,46 @@ $n = 6$
 ## Counting figures
 
 Count systematically: single small parts first, then shapes made of 2, 3, … parts together. A triangle split by lines from its top corner into $m$ small triangles along the base contains $\dfrac{m(m+1)}{2}$ triangles (3 parts → 6 triangles).
+
+## How the exam asks it
+
+```remember
+- Draw with north up; right turn = clockwise.
+- Morning shadows fall to the west.
+- A painted cube cut into n³ pieces: 8 have three faces painted, (n − 2)³ have none.
+```
+
+**Typical APSC question:** A man walks 6 km north, turns right and walks 8 km. How far is he from the start? (A) 14 km (B) 10 km (C) 12 km (D) 2 km. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-directions') AND cs.slug = 'main'), 'gs5-direction', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 282">
+<circle cx="130.0" cy="140.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="130.0" y1="140.0" x2="130.0" y2="50.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="130.0" y="39.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<line x1="130.0" y1="140.0" x2="220.0" y2="140.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="236.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">E</text>
+<line x1="130.0" y1="140.0" x2="130.0" y2="230.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="130.0" y="251.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<line x1="130.0" y1="140.0" x2="40.0" y2="140.0" stroke="currentColor" stroke-width="1.6" opacity="1"/>
+<text x="24.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">W</text>
+<line x1="130.0" y1="140.0" x2="193.6" y2="76.4" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="205.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NE</text>
+<line x1="130.0" y1="140.0" x2="66.4" y2="76.4" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="55.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NW</text>
+<line x1="130.0" y1="140.0" x2="66.4" y2="203.6" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="55.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SW</text>
+<line x1="130.0" y1="140.0" x2="193.6" y2="203.6" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+<text x="205.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SE</text>
+<circle cx="340.0" cy="220.0" r="5.0" fill="#1f9d55" stroke="none"/>
+<text x="332.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">start</text>
+<line x1="340.0" y1="220.0" x2="340.0" y2="121.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="340.0,112.0 344.1,121.0 335.9,121.0" fill="#2f6bff"/>
+<text x="332.0" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">3 km N</text>
+<line x1="340.0" y1="112.0" x2="475.0" y2="112.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="484.0,112.0 475.0,116.0 475.0,108.0" fill="#2f6bff"/>
+<text x="412.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">turn right: 4 km E</text>
+<line x1="340.0" y1="220.0" x2="484.0" y2="112.0" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="426.0" y="184.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">5 km from start, towards NE</text>
+<text x="330.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right turn = clockwise 90°; the straight-line distance comes from Pythagoras (3-4-5)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-history'), 1, 'History of Assam', '## Why Assam GK
 
 In 2023, AEGCL asked about 10 Assam questions and APGCL about 6 (writers, freedom fighters, wildlife, ministers). Expect at least 8–10 in 2027. These notes keep to the facts APSC has asked and the facts around them.
@@ -1050,6 +1279,16 @@ In 2023, AEGCL asked about 10 Assam questions and APGCL about 6 (writers, freedo
 - States carved out of Assam: Nagaland (1963), Meghalaya (1972), and Mizoram and Arunachal Pradesh (UTs 1972; states 1987).
 - Capital moved from Shillong to **Dispur** (1972–73).
 ```
+
+## How the exam asks it
+
+```remember
+- Sukaphaa founded the Ahom kingdom (1228); 2 December = Asom Divas.
+- Lachit Borphukan won Saraighat (1671); 24 November = Lachit Divas.
+- Treaty of Yandabo, 1826; Assam Accord, 15 August 1985 (cut-off 25 March 1971).
+```
+
+**Typical APSC question:** The Battle of Saraighat (1671) was won by (A) Sukaphaa (B) Lachit Borphukan (C) Rudra Singha (D) Gadadhar Singha. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-culture'), 1, 'Literature and culture', '## Assamese literature
 
@@ -1063,7 +1302,7 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 
 | Writer | Work |
 |---|---|
-| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (first Sahitya Akademi for Assamese, 1961) |
+| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (Sahitya Akademi 1961: the first Assamese **novel** to win it; the first Assamese winner of all was Jatindranath Duwara''s poems *Bana Phul*, 1955) |
 | Homen Borgohain | *Pita Putra*, *Aatmanusandhan* |
 | Syed Abdul Malik | *Aghari Atmar Kahini*, *Dhanya Nara Tanu Bhal* |
 | Debendranath Acharya | *Jangam* |
@@ -1085,9 +1324,20 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 - **Kirtan Ghosha** (Sankardev) — first retrieved and printed by **Haribilash Agarwala** from the original written on **sanchipat** (bark of the agarwood tree).
 - **Majuli**: river island, the centre of satras (monasteries).
 - Festivals: **Bihu** (Rongali/Bohag in April, Kongali/Kati in October, Bhogali/Magh in January); **Ambubachi Mela** at **Kamakhya** (June); **Ali-Aye-Ligang** (Mising); **Baishagu** (Bodo); **Me-Dam-Me-Phi** (Ahom, 31 Jan).
-- Assam''s GI tags include muga silk, Joha rice, Tezpur litchi, Bhut Jolokia, Karbi Anglong ginger, gamosa.
+- Assam''s GI tags include Assam tea (logo), muga silk, Joha rice, Tezpur litchi, Karbi Anglong ginger, Kaji Nemu, Boka Chaul, Chokuwa rice, gamosa, Majuli masks and Majuli manuscript painting.
+- Trap: the GI for **Bhut Jolokia** ("Naga Mircha", 2008) belongs to **Nagaland**, not Assam.
 - Folk theatres of India: Tamasha – Maharashtra; Therukoothu – Tamil Nadu; Theyyam – Kerala; Jatra – West Bengal; **Bhaona – Assam**; Dashavatar – Goa/Konkan.
 ```
+
+## How the exam asks it
+
+```remember
+- Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
+- Sankardev: Ekasarana Dharma, Bhaona, Borgeet, Sattriya.
+- Titles: Rupkonwar (Jyoti Prasad Agarwala), Kalaguru (Bishnu Prasad Rabha), Sudhakantha (Bhupen Hazarika).
+```
+
+**Typical APSC question:** Who is known as Rupkonwar? (A) Bishnu Prasad Rabha (B) Bhupen Hazarika (C) Jyoti Prasad Agarwala (D) Lakshminath Bezbaroa. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-geography'), 1, 'Geography and wildlife', '## Land and rivers
 
@@ -1100,7 +1350,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Digboi**: Asia''s oldest oil refinery (1901); Assam''s refineries: Digboi, Guwahati (Noonmati, 1962), Bongaigaon, Numaligarh.
 ```
 
-## National parks (7)
+## National parks (8)
 
 | National park | District(s) | Known for |
 |---|---|---|
@@ -1111,6 +1361,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Dibru-Saikhowa** | Tinsukia, Dibrugarh | feral horses |
 | **Raimona** | **Kokrajhar** | golden langur (2021) |
 | **Dehing Patkai** | Dibrugarh, Tinsukia | "Amazon of the East"; rainforest (2021) |
+| **Sikhna Jwhwlao** | **Chirang**, Kokrajhar (BTR) | golden langur; Assam''s **8th** national park (Feb 2025), links Raimona and Manas |
 
 ## Wildlife sanctuaries to know
 
@@ -1127,6 +1378,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```remember
 State symbols: animal **one-horned rhinoceros**, bird **white-winged wood duck (Deo hanh)**, flower **Kopou phool (foxtail orchid)**, tree **Hollong**.
 ```
+
+## How the exam asks it
+
+```remember
+- Majuli: largest river island; Umananda: smallest inhabited river island.
+- Kaziranga and Manas are UNESCO World Heritage Sites.
+- Assam has **8** national parks; the newest is Sikhna Jwhwlao (2025). Older books say 7, and before 2021 they said 5.
+- Pobitora (Morigaon): highest density of one-horned rhinos. Hollongapar Gibbon: Jorhat.
+```
+
+**Typical APSC question:** Pobitora Wildlife Sanctuary is in which district? (A) Nagaon (B) Morigaon (C) Jorhat (D) Golaghat. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-polity'), 1, 'Current affairs 2026: polity, government and schemes', '## How to use the current-affairs notes
 
@@ -1399,7 +1661,9 @@ Pradip Baruah (founder-editor of *Prantik*), violinist **Minoti Khaund**, footba
 - Others: Birdie Boro (table tennis, All India Police Games), Avantika Das (wushu), Assam''s junior girls won the national football championship (Tier 2).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, books and abbreviations', '## Important days
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, books and abbreviations', 'Static GK is the one part of Paper II where thinking does not help and memory does. The good news is that the same facts come back year after year. Read the tables a little at a time, more than once, rather than all at once.
+
+## Important days
 
 | Date | Day |
 |---|---|
@@ -1462,7 +1726,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 ## Abbreviations often asked
 
-**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa (expanded); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
+**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa, joined by Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (January 2025); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
+
+## How the exam asks it
+
+```remember
+- 5 June World Environment Day; 21 June Yoga Day; 14 November Children''s Day in India.
+- 28 February National Science Day (Raman effect).
+- 16 December Vijay Diwas; 26 July Kargil Vijay Diwas.
+```
+
+**Typical APSC question:** National Science Day in India is celebrated on (A) 11 May (B) 28 February (C) 5 September (D) 14 November. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-science'), 1, 'Science, world and sports', '## Science facts often asked
 
@@ -1470,7 +1744,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - The part of the Sun we see is the **photosphere**; the corona is seen only during a total eclipse.
 - **mRNA vaccines** for COVID-19: **Pfizer-BioNTech and Moderna** (Sinovac uses inactivated virus; Sputnik V and Covishield use viral vectors; Novavax uses protein).
 - **J. Robert Oppenheimer** — "father of the atomic bomb"; he quoted the **Bhagavad Gita** ("Now I am become Death, the destroyer of worlds").
-- **Lithium** finds in India: **Reasi (Jammu and Kashmir)** and **Degana (Rajasthan)** in 2023.
+- **Lithium** in India: the Geological Survey of India (GSI) found **5.9 million tonnes** (inferred) at **Salal-Haimana, Reasi (Jammu and Kashmir)** in February 2023. News in May 2023 also named **Degana (Rajasthan)**, and APSC''s 2023 key accepts both, but GSI called the Degana reports "baseless" (9 May 2023): it is still exploring there.
 - **Puri** (Odisha) — first Indian city with 24×7 **drink-from-tap** water.
 - **Chandrayaan-3** (ISRO alone, launched 14 July 2023 from Sriharikota; landed near the lunar south pole 23 August 2023, now **National Space Day**).
 ```
@@ -1505,6 +1779,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Yellow card** (caution) is used in football, hockey, badminton, table tennis and equestrian events; race-walking judges show a **yellow paddle**.
 - Assam sportspersons: **Hima Das** (athletics, "Dhing Express"), **Lovlina Borgohain** (boxing, Olympic bronze 2020), **Bhogeswar Baruah** (athletics, first Assamese Asian Games gold, 1966), **Shiva Thapa** (boxing), **Ashmita Chaliha** (badminton), **Durga Boro** (football), **Jayanta Talukdar** (archery).
 - India''s cultural festival **SARANG** is held in **South Korea**.
+
+## How the exam asks it
+
+```remember
+- Chandrayaan-3 landed near the lunar south pole on 23 August 2023 (now National Space Day).
+- mRNA COVID vaccines: Pfizer-BioNTech and Moderna.
+- Lithium: Reasi (J&K) is GSI''s confirmed find (2023). Degana (Rajasthan) was in the news and in APSC''s 2023 key, but GSI denied it.
+```
+
+**Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -8858,13 +9142,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
+', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+
+**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
 
 **Also remember:** Domiasiat is known for uranium.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...'), stem_md = 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023.
+', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+
+**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
 
 **Also remember:** Domiasiat is known for uranium.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;

@@ -1,3 +1,5 @@
+Think of a glass of beer. The liquid is the real power P: it does the work. The foam is the reactive power Q: it fills the glass but you can't drink it. The whole glass is the apparent power S. The power triangle is just this picture drawn with a right angle.
+
 ## Instantaneous and average power
 
 For $v = V_m\cos(\omega t + \theta_v)$ and $i = I_m\cos(\omega t + \theta_i)$:
@@ -74,6 +76,8 @@ $18 - j1.5$ kVA
 **$\mathbf S = 18 - j1.5$ kVA** (slightly leading overall; pf = 0.997).
 ```
 
+![The power triangle: S is the hypotenuse, P the base, Q the height](fig:ec8-power)
+
 ## Power factor
 
 ```formula
@@ -100,3 +104,13 @@ $802$ µF
 - Load impedance free: $Z_L = Z_{th}^*$, $P_{max} = \dfrac{|V_{th}|^2}{4R_{th}}$ (rms).
 - Load purely resistive: $R_L = |Z_{th}|$.
 ```
+
+## How the exam asks it
+
+```remember
+- $\mathbf S = \mathbf V\mathbf I^* = P + jQ$.
+- $Q > 0$ inductive (lagging); $Q < 0$ capacitive (leading).
+- Capacitor to correct pf from $\phi_1$ to $\phi_2$: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+```
+
+**Typical GATE-style question:** A load takes 3 kW and 4 kVAR. Its apparent power and power factor are (A) 7 kVA, 0.43 (B) 5 kVA, 0.6 (C) 5 kVA, 0.8 (D) 1 kVA, 0.75. Answer: (B).

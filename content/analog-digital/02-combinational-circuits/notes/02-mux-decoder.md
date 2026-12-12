@@ -10,6 +10,8 @@ $$Y = \bar S_1\bar S_0I_0 + \bar S_1S_0I_1 + S_1\bar S_0I_2 + S_1S_0I_3$$
 Select lines needed: $n = \log_2(\text{number of inputs})$ — 4:1 → 2, 8:1 → 3, 16:1 → 4.
 ```
 
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:ad2-mux)
+
 ## Building bigger MUXes
 
 ```remember
@@ -72,7 +74,7 @@ A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n
 - **Encoder** ($2^n$-to-$n$): the reverse; gives the binary code of the one active input. A **priority encoder** gives the code of the highest-priority active input when several are active.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $2^n$:1 MUX ↔ $n$ select lines.
@@ -84,3 +86,5 @@ A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n
 ```watchout
 - Read the MSB/LSB of the select lines carefully; $I_3$ corresponds to "11".
 ```
+
+**Typical GATE-style question:** The number of select lines needed for a 16-to-1 multiplexer is (A) 2 (B) 4 (C) 8 (D) 16. Answer: (B)

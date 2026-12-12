@@ -3,12 +3,19 @@
 # Q3, Q42 and Q55 are written in Electrical Machines Ch1 (questions-*.yml), so they are not here.
 # Q1 and Q26 are written in Analog & Digital Ch1 (questions-2.yml), so they are not here.
 # Q25 is written in EMF Ch1 (questions-2.yml), so it is not here.
+# Q7 and Q32 are written in Engineering Maths Ch1 (questions-2.yml, questions-3.yml), so they are not here.
+# Q29 is written in Engineering Maths Ch2 (questions-2.yml), so it is not here.
+# Q33 is written in Engineering Maths Ch3 (questions-2.yml), so it is not here.
+# Q9 and Q31 are written in Engineering Maths Ch4 (questions-2.yml), so they are not here.
+# Q6 is written in Engineering Maths Ch5 (questions-1.yml), so it is not here.
+# Q8 and Q30 are written in Engineering Maths Ch6 (questions-2.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: op-amp-active-filters-9
     stem: |
       The circuit shown below is an example of a
 
@@ -32,6 +39,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: lti-system-response-laplace-52
     stem: |
       Consider a causal LTI system characterized by differential equation $\dfrac{dy(t)}{dt} + \dfrac16 y(t) = 3x(t)$. The response of the system
       to the input $x(t) = 3e^{-\frac{t}{3}}u(t)$, where $u(t)$ denotes the unit step function, is
@@ -59,6 +67,7 @@ questions:
     type: NAT
     nat: {min: 6, max: 6}
     difficulty: 1
+    topic: fourier-transform-properties-51
     stem: |
       Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz,
       is ________.
@@ -75,104 +84,11 @@ questions:
       3. Highest frequency $= 5 + 1 = 6$ kHz.
 
       **Answer: 6 kHz.**
-  - n: 6
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the
-      following is TRUE?
-    options:
-      - {label: A, md: "$f(z)$ is both continuous and analytic"}
-      - {label: B, md: "$f(z)$ is continuous but not analytic", correct: true}
-      - {label: C, md: "$f(z)$ is not continuous but is analytic"}
-      - {label: D, md: "$f(z)$ is neither continuous nor analytic"}
-    solution: |
-      **Idea used:** write $z = x + jy$ and test the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$.
-
-      1. $f = (x + jy) + (x - jy) = 2x$. So $u = 2x$ and $v = 0$.
-      2. $2x$ is a polynomial, so $f$ is **continuous** everywhere.
-      3. $u_x = 2$ but $v_y = 0$. Cauchy-Riemann fails everywhere, so $f$ is **not analytic** anywhere.
-
-      **Without a calculator:** any function that contains $z^*$ in an essential way (here it does not cancel) is not analytic.
-      And sums of continuous functions are continuous.
-
-      **Answer: (B).**
-  - n: 7
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    key_note: "GATE accepted A or D"
-    stem: |
-      A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
-    options:
-      - {label: A, md: "$1, 1, -1$", correct: true}
-      - {label: B, md: "$1,\\ 0.5 + j0.866,\\ 0.5 - j0.866$"}
-      - {label: C, md: "$1,\\ -0.5 + j0.866,\\ -0.5 - j0.866$"}
-      - {label: D, md: "$0, 1, -1$", correct: true}
-    solution: |
-      **Idea used:** if $Px = \lambda x$, then $P^3x = \lambda^3 x$. Since $P^3 = P$, every eigenvalue satisfies $\lambda^3 = \lambda$.
-
-      1. $\lambda^3 - \lambda = 0$ gives $\lambda(\lambda - 1)(\lambda + 1) = 0$.
-      2. So each eigenvalue is one of $0, 1, -1$.
-      3. (B) and (C) have complex values (cube roots of $\pm 1$), which do not satisfy $\lambda^3 = \lambda$. Out.
-      4. Both (A) $1, 1, -1$ and (D) $0, 1, -1$ use only allowed values. Either can happen: for example
-         $\mathrm{diag}(1, 1, -1)$ and $\mathrm{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
-
-      **Note:** the question does not give enough to choose between (A) and (D), so the official key accepted **both**. Either is marked
-      right here.
-
-      **Answer: (A) or (D).**
-  - n: 8
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    stem: |
-      The solution of the differential equation, for $t > 0$, $y''(t) + 2y'(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y'(0) = 1$,
-      is ($u(t)$ denotes the unit step function),
-    options:
-      - {label: A, md: "$te^{-t}u(t)$", correct: true}
-      - {label: B, md: "$(e^{-t} - te^{-t})u(t)$"}
-      - {label: C, md: "$(-e^{-t} + te^{-t})u(t)$"}
-      - {label: D, md: "$e^{-t}u(t)$"}
-    solution: |
-      **Idea used:** the characteristic equation $m^2 + 2m + 1 = (m + 1)^2 = 0$ has a repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$.
-
-      1. $y(0) = C_1 = 0$.
-      2. $y = C_2 t e^{-t}$, so $y' = C_2(1 - t)e^{-t}$ and $y'(0) = C_2 = 1$.
-      3. $y = te^{-t}$ for $t > 0$.
-
-      **Without a calculator:** only (A) starts at 0 ($y(0) = 0$); (B) and (D) start at 1 and (C) at $-1$.
-
-      **Answer: (A).**
-  - n: 9
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    stem: |
-      The value of the line integral
-      $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
-      along a path joining the origin (0, 0, 0) and the point (1, 1, 1) is
-    options:
-      - {label: A, md: "0"}
-      - {label: B, md: "2", correct: true}
-      - {label: C, md: "4"}
-      - {label: D, md: "6"}
-    solution: |
-      **Idea used:** if the integrand is an exact differential $d\phi$, the line integral depends only on the end points:
-      $\phi(\text{end}) - \phi(\text{start})$, whatever the path.
-
-      1. $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ (check: $\partial(x^2y^2)/\partial x = 2xy^2$, $\partial/\partial y = 2x^2y$).
-      2. $dz = d(z)$. So the integrand is $d\phi$ with $\phi = x^2y^2 + z$.
-      3. Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = (1 + 1) - 0 = 2$.
-
-      **Without a calculator:** "a path" without saying which one is the hint that the field is conservative.
-
-      **Answer: (B) 2.**
   - n: 10
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: fourier-series-symmetry-periodicity-55
     stem: |
       Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be
     options:
@@ -193,6 +109,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: ac-phasor-circuits-impedance-35
     status: REVIEWED
     key_note: "GATE gave marks to all (question judged defective)"
     stem: |
@@ -230,6 +147,7 @@ questions:
     type: NAT
     nat: {min: 249, max: 251}
     difficulty: 1
+    topic: ac-power-p-q-pf-complex-power-34
     stem: |
       The voltage (V) and current (A) across a load are as follows.
       $v(t) = 100\sin(\omega t)$,
@@ -256,6 +174,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: protection-relays-and-zones-69
     stem: |
       A power system with two generators is shown in the figure below. The system (generators, buses and transmission lines) is protected by
       six overcurrent relays $R_1$ to $R_6$. Assuming a mix of directional and nondirectional relays at appropriate locations, the remote
@@ -285,6 +204,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: load-flow-newton-raphson-74
     stem: |
       A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar
       coordinates, the size of the Jacobian is
@@ -309,6 +229,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
+    topic: transmission-line-sil-surge-impedance-148
     stem: |
       The inductance and capacitance of a 400 kV, three-phase, 50 Hz lossless transmission line are 1.6 mH/km/phase and 10 nF/km/phase
       respectively. The sending end voltage is maintained at 400 kV. To maintain a voltage of 400 kV at the receiving end, when the line
@@ -335,6 +256,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: dielectric-boundary-conditions-278
     stem: |
       A parallel plate capacitor filled with two dielectrics is shown in the figure below. If the electric field in the region A is
       4 kV/cm, the electric field in the region B, in kV/cm, is
@@ -362,6 +284,7 @@ questions:
     type: NAT
     nat: {min: 4.9, max: 5.1}
     difficulty: 1
+    topic: fault-analysis-symmetrical-faults-289
     stem: |
       A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient
       reactance of 0.2 p.u. If a 3-phase short circuit occurs close to the generator terminals, the ratio of initial and final values of
@@ -388,6 +311,7 @@ questions:
     type: NAT
     nat: {min: 0.69, max: 0.72}
     difficulty: 1
+    topic: frequency-response-sinusoidal-steady-state-121
     stem: |
       Consider a linear time-invariant system with transfer function
 
@@ -415,6 +339,7 @@ questions:
     type: NAT
     nat: {min: 57, max: 58}
     difficulty: 2
+    topic: diode-rectifiers-with-l-load-130
     stem: |
       A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V,
       50 Hz AC source is supplying to this bridge rectifier then the rms value of the current in each diode, in ampere, is _____________.
@@ -441,6 +366,7 @@ questions:
     type: NAT
     nat: {min: 59.5, max: 60.5}
     difficulty: 2
+    topic: dc-dc-choppers-buck-boost-19
     stem: |
       A buck-boost DC-DC converter, shown in the figure below, is used to convert 24 V battery voltage to 36 V DC voltage to feed a load
       of 72 W. It is operated at 20 kHz with an inductor of 2 mH and output capacitor of 1000 µF. All devices are considered to be ideal.
@@ -472,6 +398,7 @@ questions:
     type: NAT
     nat: {min: 0.30, max: 0.33}
     difficulty: 2
+    topic: lead-lag-compensators-83
     stem: |
       For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, ___________.
 
@@ -499,6 +426,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: single-phase-induction-motor-101
     stem: |
       The direction of rotation of a single-phase capacitor run induction motor is reversed by
     options:
@@ -524,6 +452,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
+    topic: network-graph-theory-91
     stem: |
       The graph associated with an electrical network has 7 branches and 5 nodes. The number of independent KCL equations and the number
       of independent KVL equations, respectively, are
@@ -547,6 +476,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: op-amp-basics-ideal-gbw-instrumentation-amp-10
     stem: |
       For the circuit shown below, taking the opamp as ideal, the output voltage $V_{out}$ in terms of the input voltages $V_1$, $V_2$
       and $V_3$ is
@@ -575,6 +505,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: sampling-theorem-nyquist-rate-56
     stem: |
       Let $x_1(t) \leftrightarrow X_1(\omega)$ and $x_2(t) \leftrightarrow X_2(\omega)$ be two signals whose Fourier Transforms are as
       shown in the figure below. In the figure, $h(t) = e^{-2|t|}$ denotes the impulse response.
@@ -602,142 +533,12 @@ questions:
       band-limited, but that does not matter after multiplying.
 
       **Answer: (B).**
-  - n: 29
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    stem: |
-      The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
-    options:
-      - {label: A, md: "0"}
-      - {label: B, md: "0.5"}
-      - {label: C, md: "1"}
-      - {label: D, md: "2", correct: true}
-    solution: |
-      **Idea used:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$.
-
-      1. $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt
-         = \frac{1}{\pi} \times \pi = 1$.
-      2. Times 2: the value is $2$.
-
-      **Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a
-      signal equals its transform at $\omega = 0$, which is 1. So the integral is 1, and $2 \times 1 = 2$.
-
-      **Without a calculator:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets
-      the factor 2 in front.
-
-      **Answer: (D).**
-  - n: 30
-    marks: 2
-    type: NAT
-    nat: {min: 7.0, max: 7.5}
-    difficulty: 2
-    stem: |
-      Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions
-      $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is _________.
-    options:
-      - {label: A, md: "7.39", correct: true}
-      - {label: B, md: "3.69"}
-      - {label: C, md: "2.72"}
-      - {label: D, md: "0"}
-    solution: |
-      **Idea used:** repeated root $m$ gives $y = (A + Bx)e^{mx}$.
-
-      1. Auxiliary equation: $m^2 - 4m + 4 = 0$, so $(m - 2)^2 = 0$, $m = 2, 2$.
-      2. $y = (A + Bx)e^{2x}$.
-      3. $y(0) = A = 0$, so $y = Bx\,e^{2x}$.
-      4. $y' = B e^{2x}(1 + 2x)$; at $x = 0$: $y'(0) = B = 1$.
-      5. $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
-
-      **Without a calculator:** $e \approx 2.718$ and $e^2 \approx 7.39$ (worth remembering). Slips: 3.69 ($e^2/2$)
-      comes from writing $y'(0) = 2B$; 2.72 uses $e^{x}$; 0 forgets the $Bx$ term of a repeated root.
-
-      **Answer: 7.39.**
-  - n: 31
-    marks: 2
-    type: NAT
-    nat: {min: 4.40, max: 4.45}
-    difficulty: 2
-    stem: |
-      The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to
-      $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
-    options:
-      - {label: A, md: "4.42", correct: true}
-      - {label: B, md: "3.58"}
-      - {label: C, md: "1.67"}
-      - {label: D, md: "2.75"}
-    solution: |
-      **Idea used:** put the path into $F$ and into $d\mathbf r$, then integrate $F \cdot d\mathbf r$ in $t$ from 0 to 1.
-
-      1. On the path: $x = t$, $y = t^2$, $z = t$. So $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
-      2. $F_x = 5xz = 5t^2$; $F_y = 3t^2 + 2t^2 = 5t^2$; $F_z = x^2 z = t^3$.
-      3. $F \cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
-      4. $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac{5}{3} + \frac{11}{4} = \frac{20 + 33}{12} = \frac{53}{12} \approx 4.42$.
-
-      **Without a calculator:** $53/12 = 4 + 5/12 \approx 4.42$. Slips: 3.58 takes $dy = dt$ (forgets the $2t$); 1.67 keeps only the
-      $x$ term; 2.75 keeps only the $t^3$ part.
-
-      **Answer: 4.42.**
-  - n: 32
-    marks: 2
-    type: MCQ
-    difficulty: 3
-    stem: |
-      Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$
-      such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
-    options:
-      - {label: A, md: "a circle of radius $\\sqrt{10}$"}
-      - {label: B, md: "a circle of radius $\\dfrac{1}{\\sqrt{10}}$"}
-      - {label: C, md: "an ellipse with major axis along $(1, 1)$"}
-      - {label: D, md: "an ellipse with minor axis along $(1, 1)$", correct: true}
-    solution: |
-      **Idea used:** $P$ is symmetric. Along an eigenvector, $P$ just stretches by its eigenvalue $\lambda$. So the unit circle in
-      $(a, b)$ comes from a radius of $1/\lambda$ in $(x, y)$ along that eigenvector.
-
-      1. Eigenvalues of $P$: $(3 - \lambda)^2 = 1$, so $\lambda = 4$ and $\lambda = 2$.
-      2. $\lambda = 4$: eigenvector $(1, 1)$. $\lambda = 2$: eigenvector $(1, -1)$.
-      3. Along $(1, 1)$ the stretch is 4, so the point on $S$ is only $1/4$ from the origin.
-      4. Along $(1, -1)$ the stretch is 2, so the point on $S$ is $1/2$ from the origin.
-      5. Different radii, so an ellipse. The **shorter** semi-axis ($1/4$) is along $(1, 1)$: that is the **minor** axis.
-
-      **Check:** directly, $a^2 + b^2 = (3x + y)^2 + (x + 3y)^2 = 10x^2 + 12xy + 10y^2 = 1$. Along $x = y$: $32x^2 = 1$, so the
-      distance is $\sqrt{2x^2} = 1/4$.
-
-      **Without a calculator:** big stretch, short axis. Option C is the trap of thinking "bigger eigenvalue, bigger axis".
-
-      **Answer: (D).**
-  - n: 33
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    stem: |
-      Let the probability density function of a random variable, $X$, be given as:
-
-      $$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
-
-      where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
-    options:
-      - {label: A, md: "$2,\\ \\dfrac{1}{2}$", correct: true}
-      - {label: B, md: "$4,\\ \\dfrac{1}{2}$"}
-      - {label: C, md: "$2,\\ \\dfrac{1}{4}$"}
-      - {label: D, md: "$4,\\ \\dfrac{1}{4}$"}
-    solution: |
-      **Idea used:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$.
-
-      1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
-      2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
-      3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
-      4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
-
-      **Without a calculator:** the right half already has area 1/2, so the left half must have 1/2 too; that is both answers at once.
-      Option B sets $a/4 = 1$, forgetting the right half.
-
-      **Answer: (A).**
   - n: 34
     marks: 2
     type: NAT
     nat: {min: 19.5, max: 20.5}
     difficulty: 2
+    topic: network-functions-driving-point-impedance-258
     stem: |
       The driving point input impedance seen from the source $V_S$ of the circuit shown below, in Ω, is ______.
 
@@ -766,6 +567,7 @@ questions:
     type: NAT
     nat: {min: 34.0, max: 36.0}
     difficulty: 2
+    topic: two-port-parameters-37
     stem: |
       The $z$-parameters of the two port network shown in the figure are $z_{11} = 40\ \Omega$, $z_{12} = 60\ \Omega$, $z_{21} = 80\ \Omega$
       and $z_{22} = 100\ \Omega$. The average power delivered to $R_L = 20\ \Omega$, in watts, is _______.
@@ -795,6 +597,7 @@ questions:
     type: NAT
     nat: {min: 2.9, max: 3.1}
     difficulty: 2
+    topic: balanced-3-phase-circuits-41
     stem: |
       In the balanced 3-phase, 50 Hz, circuit shown below, the value of inductance (L) is 10 mH. The value of the capacitance (C) for
       which all the line currents are zero, in millifarads, is ___________.
@@ -823,6 +626,7 @@ questions:
     type: NAT
     nat: {min: 6.8, max: 7.2}
     difficulty: 2
+    topic: transients-rc-ideal-elements-88
     stem: |
       In the circuit shown below, the initial capacitor voltage is 4 V. Switch S$_1$ is closed at $t = 0$. The charge (in µC) lost by the
       capacitor from $t = 25$ µs to $t = 100$ µs is ____________.
@@ -850,6 +654,7 @@ questions:
     type: NAT
     nat: {min: 2.20, max: 2.35}
     difficulty: 3
+    topic: power-transfer-capability-113
     stem: |
       The single line diagram of a balanced power system is shown in the figure. The voltage magnitude at the generator internal bus is
       constant and 1.0 p.u. The p.u. reactances of different components in the system are also shown in the figure. The infinite bus
@@ -884,6 +689,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: routh-hurwitz-stability-119
     stem: |
       The open loop transfer function of a unity feedback control system is given by
 
@@ -914,6 +720,7 @@ questions:
     type: NAT
     nat: {min: 294, max: 298}
     difficulty: 2
+    topic: transmission-line-ferranti-effect-150
     stem: |
       At no load condition, a 3-phase, 50 Hz, lossless power transmission line has sending-end and receiving-end voltages of 400 kV and
       420 kV respectively. Assuming the velocity of traveling wave to be the velocity of light, the length of the line, in km, is
@@ -941,6 +748,7 @@ questions:
     type: NAT
     nat: {min: 0.31, max: 0.33}
     difficulty: 1
+    topic: reactive-power-compensation-109
     stem: |
       The power consumption of an industry is 500 kVA, at 0.8 p.f. lagging. A synchronous motor is added to raise the power factor of the
       industry to unity. If the power intake of the motor is 100 kW, the p.f. of the motor is _____________
@@ -966,6 +774,7 @@ questions:
     type: NAT
     nat: {min: 31, max: 33}
     difficulty: 1
+    topic: induction-motor-starting-298
     stem: |
       The starting line current of a 415 V, 3-phase, delta connected induction motor is 120 A, when the rated voltage is applied to its
       stator winding. The starting line current at a reduced voltage of 110 V, in ampere, is _________.
@@ -990,6 +799,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 2
+    topic: transformers-autotransformer-141
     stem: |
       A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new
       rating, in kVA, is ______.
@@ -1016,6 +826,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 3
+    topic: controlled-rectifiers-output-v-pf-overlap-18
     stem: |
       A full-bridge converter supplying an RLE load is shown in figure. The firing angle of the bridge converter is 120°. The supply
       voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L is large enough to make the output current I$_L$ a
@@ -1047,6 +858,7 @@ questions:
     type: NAT
     nat: {min: 23, max: 25}
     difficulty: 2
+    topic: inverters-21
     stem: |
       A three-phase Voltage Source Inverter (VSI) as shown in the figure is feeding a delta connected resistive load of 30 Ω/phase. If it
       is fed from a 600 V battery, with 180° conduction of solid-state devices, the power consumed by the load, in kW, is __________.
@@ -1075,6 +887,7 @@ questions:
     type: NAT
     nat: {min: 3.0, max: 4.0}
     difficulty: 2
+    topic: dc-dc-choppers-buck-boost-19
     stem: |
       A DC-DC boost converter, as shown in the figure below, is used to boost 360 V to 400 V, at a power of 4 kW. All devices are ideal.
       Considering continuous inductor current, the rms current in the solid state switch (S), in ampere, is _________.
@@ -1103,6 +916,7 @@ questions:
     type: NAT
     nat: {min: 9.1, max: 9.3}
     difficulty: 2
+    topic: inverters-21
     stem: |
       A single-phase bi-directional voltage source converter (VSC) is shown in the figure below. All devices are ideal. It is used to
       charge a battery at 400 V with power of 5 kW from a source $V_s$ = 220 V (rms), 50 Hz sinusoidal AC mains at unity p.f. If its AC
@@ -1135,6 +949,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: state-space-82
     stem: |
       Consider a linear time invariant system $\dot x = Ax$, with initial condition $x(0)$ at $t = 0$. Suppose $\alpha$ and $\beta$ are
       eigenvectors of (2 x 2) matrix $A$ corresponding to distinct eigenvalues $\lambda_1$ and $\lambda_2$ respectively. Then the
@@ -1158,6 +973,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
+    topic: second-order-system-damping-overshoot-79
     stem: |
       A second-order real system has the following properties:
 
@@ -1185,6 +1001,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: transformers-3-phase-connections-vector-groups-146
     stem: |
       Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies
       at 11 kV a load of 8 MW at 0.8 p.f. lagging to a nearby plant. Neglect the transformer losses. The ratio of phase currents in delta
@@ -1211,6 +1028,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
+    topic: root-locus-77
     stem: |
       The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function
       $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is
@@ -1236,6 +1054,7 @@ questions:
     type: NAT
     nat: {min: 5.5, max: 6.5}
     difficulty: 2
+    topic: symmetrical-components-sequence-impedance-107
     stem: |
       Two identical unloaded generators are connected in parallel as shown in the figure. Both the generators are having positive,
       negative and zero sequence impedances of j0.4 p.u., j0.3 p.u. and j0.15 p.u., respectively. If the pre-fault voltage is 1 p.u., for a
@@ -1265,6 +1084,7 @@ questions:
     type: NAT
     nat: {min: 1.9, max: 2.1}
     difficulty: 1
+    topic: energy-meter-constant-rev-kwh-3
     stem: |
       An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load,
       in kW, is _____________.

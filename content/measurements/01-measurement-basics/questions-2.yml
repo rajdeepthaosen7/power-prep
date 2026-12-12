@@ -1232,7 +1232,7 @@
 
 - key: gate-1995-2-17
   topic: me1-range-extension
-  sources: [{code: GATE-1995, q: "2.17", marks: 2}]
+  sources: [{code: GATE-1995, q: "2.17", marks: 1}]
   type: NAT
   nature: NUMERICAL
   difficulty: 2

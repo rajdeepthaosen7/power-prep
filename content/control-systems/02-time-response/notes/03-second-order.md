@@ -93,6 +93,8 @@ $16/14 = 1.14$
 $\zeta > 1$: overdamped, **no overshoot**, no oscillation. (Never use the overshoot formula before checking $\zeta < 1$.)
 ```
 
+![The same system with four values of the damping ratio ζ](fig:ct2-zeta)
+
 ## The underdamped response
 
 For $0 < \zeta < 1$ and a unit step:
@@ -117,7 +119,7 @@ Plot one complex pole $-\zeta\omega_n + j\omega_d$:
 - Poles on a **vertical line** (same real part) have the same settling time.
 ```
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - $T = \omega_n^2/(s^2 + 2\zeta\omega_ns + \omega_n^2)$; $\omega_n = \sqrt{c}$, $\zeta = b/(2\sqrt c)$.
@@ -130,3 +132,5 @@ Plot one complex pole $-\zeta\omega_n + j\omega_d$:
 - $\zeta\omega_n$ is **half** the coefficient of $s$, not the whole of it.
 - Check $\zeta < 1$ before talking about overshoot.
 ```
+
+**Typical GATE-style question:** For $C/R = 16/(s^2+4s+16)$, the damping ratio and natural frequency are (A) 0.5, 4 rad/s (B) 0.25, 4 rad/s (C) 0.5, 16 rad/s (D) 1, 4 rad/s. Answer: (A), $\omega_n = 4$ and $2\zeta\omega_n = 4$.

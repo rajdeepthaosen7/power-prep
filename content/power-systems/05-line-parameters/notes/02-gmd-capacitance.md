@@ -1,74 +1,128 @@
+## Real conductors are made of strands
+
+A transmission conductor is not a solid rod; it is many strands twisted together, and on EHV lines each phase is two to four separate conductors held apart by spacers. We do not want a new formula for every shape. So we replace any arrangement by one **equivalent round conductor** and one **equivalent spacing**, and keep the same simple formula.
+
 ## Geometric mean distances
 
-For conductors made of strands, or for bundles, we replace the real arrangement with an equivalent single conductor.
-
 ```definition
-- **Self-GMD (GMR, $D_s$):** the geometric mean of all distances between the strands of **one** conductor, taking each strand's own "distance to itself" as $r' = 0.7788r$. For $n$ strands it is the $n^2$-th root of $n^2$ distances.
-- **Mutual GMD ($D_m$):** the geometric mean of all distances from strands of one conductor to strands of the other.
-$$L = 2\times10^{-7}\ln\frac{D_m}{D_s}\ \text{H/m}$$
+- **Self-GMD (GMR), $D_s$:** the geometric mean of all distances between the strands of **one** conductor, counting each strand's "distance to itself" as $r' = 0.7788r$. It is the radius of the equivalent conductor.
+- **Mutual GMD, $D_m$:** the geometric mean of all distances from the strands of one conductor to the strands of the other. It is the equivalent spacing.
+$$\fx{L = 2\times10^{-7}\ln\frac{D_m}{D_s}}\ \text{H/m}$$
 ```
 
-```example GMR of four strands
-:::given
-Four equal strands of radius $r$, touching, centres on the corners of a square (side $2r$).
-:::find
-GMR.
-:::step For one strand: self $0.7788r$, two neighbours $2r$ each, diagonal $2\sqrt2r$; product
-$0.7788r\times2r\times2r\times2.828r = 8.81r^4$
-:::step All four strands give the same product; GMR $= (8.81r^4)^{4/16}$
-$(8.81)^{1/4}r$
-:::step Evaluate
+Why a **geometric** mean? Because inductance depends on the **logarithm** of distance, and the average of logarithms is the logarithm of the geometric mean.
+
+```example Worked example 1: GMR of four strands
+Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
+:::given 4 strands, side $2r$, diagonal $2\sqrt2 r$
+:::find $D_s$
+:::step From one strand: itself $0.7788r$, two neighbours $2r$ each, the diagonal $2.828r$; product
+$0.7788 \times 2 \times 2 \times 2.828\ r^4 = 8.81r^4$
+:::step All four strands give the same product, so take the 16th root of $(8.81r^4)^4$
+$(8.81)^{1/4}\,r$
+:::step Work it out
 $1.723r$
-:::answer
-**GMR = 1.723r.**
+:::answer $\ans{D_s = 1.723r}$
 ```
 
 ```remember
-- Seven-strand conductor (one centre, six around): GMR $= 2.177r$.
-- Self-GMD is used **only for inductance** (it carries the internal flux). For **capacitance**, use the **actual outer radius** $r$.
+- Seven-strand conductor (one in the centre, six round it): GMR $= 2.177r$.
+- Self-GMD uses $r'$ and is **only for inductance**. For **capacitance** use the **actual outer radius** $r$: the electric field has no "inside" part.
 ```
 
 ## Bundled conductors
 
-EHV lines use 2, 3 or 4 sub-conductors per phase (a **bundle**).
+![Bundled conductors behave like one conductor of a larger radius](fig:c-ps5-bundle)
+
+At 400 kV and above each phase is a **bundle** of 2, 3 or 4 sub-conductors, a few tens of centimetres apart. The bundle behaves like a single conductor of much **larger** radius.
 
 ```formula
-For 2 sub-conductors at spacing $d$: $D_s = \sqrt{r'd}$ (for L) and $\sqrt{rd}$ (for C).
-For 3 (triangle): $D_s = \sqrt[3]{r'd^2}$; for 4 (square): $D_s = 1.09\sqrt[4]{r'd^3}$.
+Spacing between sub-conductors $d$:
+- 2 sub-conductors: $D_s = \sqrt{r'd}$
+- 3 (triangle): $D_s = \sqrt[3]{r'd^2}$
+- 4 (square): $D_s = 1.09\sqrt[4]{r'd^3}$
+For capacitance, use $r$ in place of $r'$.
+```
+
+```example Worked example 2: what a twin bundle gains
+Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. Find the equivalent radius for inductance.
+:::given $r' = 0.7788$ cm, $d = 40$ cm
+:::find $D_s$
+:::step $\fx{D_s = \sqrt{r'd}}$
+$\sqrt{0.7788 \times 40} = \sqrt{31.15}$
+:::step Work it out
+$5.58$ cm
+:::answer $\ans{D_s = 5.58\ \text{cm}}$, about seven times the single conductor's 0.78 cm. So $\ln(D/D_s)$ is smaller and the inductance falls (by roughly 30 % on a typical line).
 ```
 
 ```remember
 Bundling **increases** the effective radius, so:
-- inductance falls and capacitance rises → **surge impedance falls** → SIL and power capacity rise;
-- surface voltage gradient falls → **less corona loss and radio interference**.
+- **L falls, C rises** → surge impedance $\sqrt{L/C}$ falls → **SIL and power capacity rise**;
+- the **surface voltage gradient falls** → **less corona loss and radio interference**.
 ```
 
 ## Capacitance
 
+The conductors carry charge, and the air between them is the dielectric, so the line is a long capacitor. The electric field lines run from one conductor to the other (or to the neutral).
+
 ```formula
-Single-phase line (line-to-line): $$C_{ab} = \frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
-Line to neutral (each conductor): $$C_n = \frac{2\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
-Three-phase transposed: $$C_n = \frac{2\pi\varepsilon_0}{\ln(D_{eq}/r)}\ \text{F/m per phase}$$
-Charging current per phase: $I_c = \dfrac{V_{ph}}{X_c} = V_{ph}\,\omega C_n\ell$.
+Single-phase line:
+$$C_{ab} = \frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{(line to line)}, \qquad \fx{C_n = \frac{2\pi\varepsilon_0}{\ln(D/r)}}\ \text{(line to neutral)}$$
+Three-phase, transposed:
+$$C_n = \frac{2\pi\varepsilon_0}{\ln(D_{eq}/r)}\ \text{F/m per phase}$$
+Useful number: $2\pi\varepsilon_0 = 55.6\times10^{-12}$ F/m.
 ```
 
-```example Charging current
-:::given
-3-phase, 132 kV, 50 Hz line, 100 km, $C_n = 0.01$ µF/km.
-:::find
-Charging current per phase.
-:::step $C = 0.01\times100$
-$1$ µF
-:::step $V_{ph} = 132/\sqrt3$
-$76.2$ kV
-:::step $I_c = V\omega C = 76200\times314.16\times10^{-6}$
+Line-to-neutral capacitance is **twice** the line-to-line value, because the neutral plane sits halfway between the conductors (two equal capacitors in series make the line-to-line value).
+
+```example Worked example 3: capacitance per phase
+For the line of the previous topic ($\given{r = 1\ \text{cm}}$, $\given{D_{eq} = 2.823\ \text{m}}$), find the capacitance to neutral per km.
+:::given $r = 1$ cm, $D_{eq} = 282.3$ cm
+:::find $C_n$ per km
+:::step $\ln(D_{eq}/r)$ (actual radius, not $r'$)
+$\ln 282.3 = 5.643$
+:::step $\fx{C_n = 2\pi\varepsilon_0 / \ln(D_{eq}/r)}$
+$55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
+:::step Per km
+$9.86\times10^{-9}$ F
+:::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+```
+
+## Charging current
+
+Even with no load connected, the line capacitance draws a leading current from the sending end.
+
+```formula
+$$\fx{I_c = V_{ph}\,\omega C_n\ell}\ \text{per phase}$$
+```
+
+```example Worked example 4: charging current
+A $\given{132\ \text{kV}}$, 50 Hz, 3-phase line is $\given{100\ \text{km}}$ long with $\given{C_n = 0.01\ \mu\text{F/km}}$. Find the charging current per phase.
+:::given $V_L = 132$ kV, $C = 0.01 \times 100 = 1\ \mu$F
+:::find $I_c$
+:::step $V_{ph} = V_L/\sqrt3$
+$132 \div 1.732 = 76.2$ kV
+:::step $\fx{I_c = V_{ph}\omega C}$
+$76200 \times 314.16 \times 10^{-6}$
+:::step Work it out
 $23.9$ A
-:::answer
-**About 24 A per phase.**
+:::answer $\ans{\approx 24\ \text{A per phase}}$
 ```
 
 ```remember
-- Effect of the **earth** on capacitance: the ground acts like an image conductor below; it slightly **increases** the capacitance (more so for low lines).
-- $LC = \mu_0\varepsilon_0$ (for $D \gg r$, ignoring internal flux) → waves travel at nearly the speed of light on overhead lines.
-- Capacitance **decreases** with spacing; inductance increases with spacing.
+- The **earth** acts like an image conductor below the line; it slightly **increases** C.
+- $LC \approx \mu_0\varepsilon_0$, so waves on an overhead line travel at nearly the **speed of light**.
+- C **falls** with spacing; L **rises** with spacing.
 ```
+
+## How the exam asks it
+
+```remember
+- Inductance uses $r'$ (or GMR); capacitance uses the actual $r$.
+- $C_n = 2\pi\varepsilon_0/\ln(D/r)$; line-to-neutral = 2 × line-to-line.
+- Bundling: lower L, higher C, lower surge impedance, higher SIL, less corona.
+- Charging current $I_c = V_{ph}\omega C$, leading.
+- $v = 1/\sqrt{LC} \approx 3\times10^8$ m/s on overhead lines.
+```
+
+**Typical GATE-style question:** *"Bundled conductors in EHV lines reduce…"* **Corona loss and line inductance** (and raise the capacitance and SIL).

@@ -1,5 +1,36 @@
 # Session handoff (written 8 Dec 2026, 23:10 IST)
 
+## Update 11 Dec 2026, 22:45 IST (Opus): Dashboard tab live; GATE paper totals are now a checked source of truth
+- **Dashboard** (`/dashboard`, API `GET /api/dashboard`, package `dashboard`): GATE papers year by year (1-mark and 2-mark,
+  solved / portal / paper), subject coverage (chapters studied/revised, past and own questions solved, GATE 1/2-mark solved,
+  accuracy on the latest answer with right guesses shown apart), green heat map of GATE questions solved (subject x year),
+  study calendar (Indian date; questions, chapters studied, revisions, minutes; exam days 3 Jan, 27 Jan, 7 Feb marked).
+  Owner's rules (11 Dec): one dashboard, no per-exam tabs; matching set = one question (1-mark column); "guessed" right
+  answers count in accuracy but are shown apart. Mockup: https://claude.ai/artifact/XkRyFkAmiSp41wh4pXjboB
+- **Paper totals**: `content/gate-papers/totals.yml` (40 papers/sets, `basis` per row) -> `build_paper_totals.py` ->
+  `R__gate_paper_totals.sql` -> table `gate_paper_total`. View `gate_paper_total_problem` must be empty;
+  `PaperTotalsCheckTest` migrates a throwaway Postgres in the deploy workflow and fails the build otherwise.
+  Adding a GATE paper = add its row to totals.yml and bump the 40 in the test.
+- **Data fixes found on the way** (all live): GATE 2016 questions had the wrong topic (build_papers.py carried `tid` across
+  questions: now reset per question); GATE 2007 Q22 -> 2 marks; 2015 S1-Q35 -> 1 mark; 1993 Q6 (16 questions) -> 1 mark
+  (examside +1); 1995 Q2.17 -> 1 mark.
+- `common.concurrent.ParallelReads` runs independent reads at once (Today and Dashboard). Golden test: 0 differences.
+
+## Update 9 Dec 2026, 21:40 IST (Sonnet): /api/today made faster
+- Owner's Server-Timing numbers showed `/api/today` used 17 database trips (about 95 ms each = 1.6 s). Fixed: the per-subject
+  "first topic" query is now one query for all subjects, and the independent reads run at the same time (`TodayService`);
+  Lambda pool size 2 -> 5. Output checked identical to the old code (user 4 in the e2e DB). Now 8 uses, about 4 trips deep.
+- In the header, `db` is the SUM over parallel reads, so it can be larger than `total` on this endpoint.
+- Other endpoints may have the same problem (many small queries). Next: check `/api/subjects`, chapter, practice and mock
+  endpoints with the Timing tab. Real cure for all: Neon in Sydney (same region as Lambda) or in-memory cache of static content.
+
+## Update 9 Dec 2026, 21:10 IST (session ...kH7TcAprF7pmHmzDFLA41, Sonnet): speed check added
+- Every `/api/*` response now has a `Server-Timing` header: `db` (time using the database), `conn` (waiting for a connection),
+  `app` (our code), `total`. Code: `common/timing/`. Browser: dev tools, Network, click a request, Timing tab (or `curl -D - URL`).
+- Reading it: `total` is time inside the server only. If the page takes much longer than `total`, the rest is the network
+  (India to Cloudflare to Sydney) or a Lambda cold start. If `db` is most of `total`, the Sydney-to-Singapore hop to Neon is the cost.
+- Moving the Lambda to Singapore is NOT possible on the AWS Free plan (see `deploy/aws/README.md`). Decide after the numbers.
+
 ## Update 9 Dec 2026, 10:30 IST (session ...kH7TcAprF7pmHmzDFLA41): Task #72 Round 5 DONE, Task #72 complete
 - Round 5: 21 GATE 1-mark questions written (node-mesh, coupled circuits, two-port, distribution, load flow, ELD, HVDC),
   mock `crash-r5-m2`. Left out: GATE 2023 Q32 (figure wiring unclear), and 2025 Q23 from Round 3 (data contradict).

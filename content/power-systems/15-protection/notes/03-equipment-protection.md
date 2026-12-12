@@ -30,6 +30,8 @@ $30\times\dfrac{5}{400} = 0.375$ A
 - In a biased relay, bias $= \dfrac{\text{operating coil current}}{\text{restraining coil current}}$.
 ```
 
+![Merz–Price differential protection](fig:c-ps15-diff)
+
 ## Generator (alternator) protection
 
 | Abnormal condition | Protection |
@@ -87,3 +89,15 @@ $\sqrt3\times1 = 1.732$ A
 
 - **Bus bars:** differential protection (current summation) or frame leakage.
 - **Feeders and large bus bars:** distance and differential relays; radial feeders use graded overcurrent relays; translay relays are a pilot-wire form for feeders.
+
+## How the exam asks it
+
+```remember
+- Differential protection: relay current = $I_1 - I_2$; **percentage (biased)** differential stops false trips from CT mismatch.
+- Transformer: magnetising **inrush** is rich in **2nd harmonic**, used to block the trip.
+- **Buchholz relay**: gas-operated, for oil-filled transformers (above about 500 kVA), detects incipient faults.
+- Star-delta transformer: CTs connected **delta on the star side, star on the delta side**.
+- Generator: stator earth fault, loss of excitation, negative sequence (unbalanced load), reverse power.
+```
+
+**Typical GATE-style question:** *"Harmonic restraint in transformer differential protection uses the… harmonic."* **Second.**

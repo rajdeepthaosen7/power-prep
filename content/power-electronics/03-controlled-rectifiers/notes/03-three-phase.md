@@ -110,7 +110,7 @@ $$V_{dc} = \frac{3V_{mL}}{2\pi}(1 + \cos\alpha)$$
 
 When a converter feeds a DC motor at light load, the armature current may fall to **zero** for part of each cycle (discontinuous conduction). While the current is zero there is no $IR$ drop and no $L\,di/dt$, so the voltage at the armature terminals is just the motor's **back emf**. This raises the average output voltage and the motor speed.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Pulse number $p$ → ripple at $pf$: 1-ph bridge 2, 3-ph half-wave 3, 3-ph bridge 6.
@@ -124,3 +124,5 @@ When a converter feeds a DC motor at light load, the armature current may fall t
 - $1.35$ multiplies the **line** voltage; $1.17$ multiplies the **phase** voltage.
 - The line current's **peak** (not rms) equals $I_d$.
 ```
+
+**Typical GATE-style question:** A three-phase full converter on 400 V (line) with a highly inductive load is fired at α = 60°. The average output is about (A) 540 V (B) 270 V (C) 467 V (D) 0 V. Answer: (B), because 1.35 × 400 × cos 60° = 270 V.

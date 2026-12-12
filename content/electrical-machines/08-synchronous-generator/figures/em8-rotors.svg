@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 310">
+<circle cx="170.0" cy="140.0" r="118.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="170.0" cy="140.0" r="100.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="288.0" y="28.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">stator (armature)</text>
+<polygon points="199.1,147.3 199.1,132.7 245.7,121.1 245.7,158.9" fill="#e5484d" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="241.3,171.7 241.3,108.3 257.2,104.8 257.2,175.2" fill="#e5484d" fill-opacity="0.4" stroke="currentColor"/>
+<text x="230.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<polygon points="190.8,118.4 178.3,111.2 191.5,65.0 224.2,83.9" fill="#2f6bff" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="233.1,94.2 178.2,62.4 183.1,46.9 244.1,82.1" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor"/>
+<text x="200.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<polygon points="161.7,111.2 149.2,118.4 115.8,83.9 148.5,65.0" fill="#e5484d" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="161.8,62.4 106.9,94.2 95.9,82.1 156.9,46.9" fill="#e5484d" fill-opacity="0.4" stroke="currentColor"/>
+<text x="140.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<polygon points="140.9,132.7 140.9,147.3 94.3,158.9 94.3,121.1" fill="#2f6bff" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="98.7,108.3 98.7,171.7 82.8,175.2 82.8,104.8" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor"/>
+<text x="110.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<polygon points="149.2,161.6 161.7,168.8 148.5,215.0 115.8,196.1" fill="#e5484d" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="106.9,185.8 161.8,217.6 156.9,233.1 95.9,197.9" fill="#e5484d" fill-opacity="0.4" stroke="currentColor"/>
+<text x="140.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<polygon points="178.3,168.8 190.8,161.6 224.2,196.1 191.5,215.0" fill="#2f6bff" fill-opacity="0.25" stroke="currentColor"/>
+<polygon points="178.2,217.6 233.1,185.8 244.1,197.9 183.1,233.1" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor"/>
+<text x="200.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<circle cx="170.0" cy="140.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="170.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">large diameter, short length, uneven air gap</text>
+<text x="170.0" y="296.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Salient pole: many poles, low speed</text>
+<circle cx="590.0" cy="140.0" r="118.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="590.0" cy="140.0" r="100.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="708.0" y="28.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">stator (armature)</text>
+<circle cx="590.0" cy="140.0" r="94.0" stroke="currentColor" fill="currentColor" fill-opacity="0.07" stroke-width="1.6"/>
+<line x1="678.3" y1="107.9" x2="661.4" y2="114.0" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="662.0" y1="79.6" x2="648.2" y2="91.1" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="637.0" y1="58.6" x2="628.0" y2="74.2" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="543.0" y1="58.6" x2="552.0" y2="74.2" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="518.0" y1="79.6" x2="531.8" y2="91.1" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="501.7" y1="107.9" x2="518.6" y2="114.0" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="501.7" y1="172.1" x2="518.6" y2="166.0" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="518.0" y1="200.4" x2="531.8" y2="188.9" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="543.0" y1="221.4" x2="552.0" y2="205.8" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="637.0" y1="221.4" x2="628.0" y2="205.8" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="662.0" y1="200.4" x2="648.2" y2="188.9" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<line x1="678.3" y1="172.1" x2="661.4" y2="166.0" stroke="currentColor" stroke-width="5" opacity="0.55"/>
+<text x="590.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">N</text>
+<text x="590.0" y="198.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<text x="590.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field winding in slots</text>
+<text x="590.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small diameter, long rotor, uniform air gap</text>
+<text x="590.0" y="296.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Cylindrical (round) rotor: 2 or 4 poles, high speed</text>
+</svg>

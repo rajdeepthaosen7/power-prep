@@ -3,7 +3,8 @@
 # Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
 # Already in chapter files, so not here: 1.3 (APGCL 2023 Q9), 1.4, 1.5, 1.6 (also APGCL 2023 Q34), 1.8, 1.10, 1.24, 2.19.
 # Left out for now (figures that words cannot carry safely, or options that are drawings): 1.2, 1.9, 1.12, 1.13,
-#   1.18, 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24; maths 1.21; 8085 1.14.
+#   1.18, 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24. Maths 1.21 is in the GATE maths book (Engineering Maths Ch1).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.14.
 paper: {source: GATE-2002, q_prefix: "", key_prefix: gate2002, title: "GATE EE 2002"}
 questions:
   - n: "1.1"

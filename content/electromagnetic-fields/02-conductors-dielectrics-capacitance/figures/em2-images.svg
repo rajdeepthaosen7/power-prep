@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<rect x="60" y="160" width="280" height="90" fill="currentColor" opacity="0.07"/>
+<line x1="60.0" y1="160.0" x2="340.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="70.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">grounded plane (V = 0)</text>
+<circle cx="200.0" cy="80.0" r="8.0" fill="#e5484d" stroke="none"/>
+<text x="214.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q at height h</text>
+<circle cx="200.0" cy="240.0" r="8.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="214.0" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">image −Q at depth h</text>
+<path d="M 200 88 Q 150 110 110 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 175 110 155 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 224 110 245 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<path d="M 200 88 Q 249 110 290 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<line x1="200.0" y1="88.0" x2="200.0" y2="152.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="200.0,158.0 197.3,152.0 202.7,152.0" fill="#e5484d"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="230.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the plane can be removed and</text>
+<text x="400.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">replaced by an equal and opposite</text>
+<text x="400.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">charge at the mirror point</text>
+<text x="400.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the field above the plane is</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">unchanged; below it is zero</text>
+<text x="400.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">force on Q = Q² / (4πε₀(2h)²)</text>
+</svg>

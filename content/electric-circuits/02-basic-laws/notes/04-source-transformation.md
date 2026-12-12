@@ -44,3 +44,7 @@ It is just source transformation done for all branches at once: each branch give
 - Look for "$E$/$R$" pairs that give equal or round currents (200/50 = 160/40 = 4 A).
 - Work with conductances in a common unit: in Example 5, use $\tfrac1{24}$ as the unit: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$.
 - Check the result lies between the smallest and the largest source voltage when every branch has a source (a weighted average must).
+
+## How the exam asks it
+
+**Typical GATE-style question:** A 5 A current source in parallel with 4 Ω becomes (A) 20 V in series with 4 Ω (B) 1.25 V in series with 4 Ω (C) 20 V in parallel with 4 Ω (D) 5 V in series with 4 Ω. Answer: (A).

@@ -1,3 +1,7 @@
+## Three ways to win the tug of war
+
+Looking at the equal area picture, there are only three ways to make a system more stable: make the power-angle curve **taller** (so there is more room for $A_2$), make the accelerating area $A_1$ **smaller**, or **clear the fault sooner** so $A_1$ has less time to grow. Every practical method falls into one of these three.
+
 ## How to improve transient stability
 
 All methods either **increase $P_{max}$**, **reduce the accelerating power during the fault**, or **clear the fault faster**.
@@ -50,3 +54,14 @@ $50\%$
 :::answer
 **$\delta_0 = 30^\circ$; margin 50 %.**
 ```
+
+## How the exam asks it
+
+```remember
+- Taller curve: higher voltage, lower reactance (parallel lines, series capacitors, bundled conductors), fast excitation.
+- Smaller $A_1$: fast valving, braking resistors.
+- Faster clearing: fast breakers and relays, single-pole switching, auto-reclosing.
+- Higher inertia $H$ slows the swing and raises the critical clearing time.
+```
+
+**Typical GATE-style question:** *"Which of these improves transient stability: series capacitor, shunt reactor, higher line reactance?"* **Series capacitor.**

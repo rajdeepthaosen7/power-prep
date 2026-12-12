@@ -162,3 +162,11 @@ $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 - Motor and generator actions always occur together (back EMF; opposing torque).
 - Energy density $B^2/(2\mu)$: most of the stored energy is in the air gap. Pull across a gap $F = B^2A/(2\mu_0)$; with AC the average is half the peak.
 - Energy $= \int i\,d\lambda$, co-energy $= \int \lambda\,di$; equal for a linear system, co-energy larger when the iron saturates. $F = \partial W'/\partial x$ at constant current.
+
+## How the exam asks it
+
+```remember
+Most of the stored energy sits in the **air gap**. Pull of a magnet $F = B^2A/(2\mu_0)$; with AC the average pull is half the peak.
+```
+
+**Typical GATE-style question:** *"In an electromagnet with an air gap, most of the magnetic energy is stored in…"* **The air gap.**

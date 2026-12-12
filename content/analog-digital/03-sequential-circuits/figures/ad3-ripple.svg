@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 325">
+<polyline points="110,66 110,66 110,40 140,40 140,66 170,66 170,40 200,40 200,66 230,66 230,40 260,40 260,66 290,66 290,40 320,40 320,66 350,66 350,40 380,40 380,66 410,66 410,40 440,40 440,66 470,66 470,40 500,40 500,66 530,66 530,40 560,40 560,66 590,66 590,40 602,40" stroke="currentColor" fill="none" stroke-width="2"/>
+<text x="98.0" y="57.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">clock</text>
+<polyline points="110,126 140,126 140,100 200,100 200,126 260,126 260,100 320,100 320,126 380,126 380,100 440,100 440,126 500,126 500,100 560,100 560,126 602,126" stroke="#2f6bff" fill="none" stroke-width="2"/>
+<text x="98.0" y="117.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Q0</text>
+<polyline points="110,186 200,186 200,160 320,160 320,186 440,186 440,160 560,160 560,186 602,186" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="98.0" y="177.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Q1</text>
+<polyline points="110,246 320,246 320,220 560,220 560,246 602,246" stroke="#e5484d" fill="none" stroke-width="2"/>
+<text x="98.0" y="237.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Q2</text>
+<text x="170.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="230.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="290.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="350.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="410.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="470.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="530.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="590.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="125.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="98.0" y="282.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">count</text>
+<text x="360.0" y="312.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-bit ripple counter: each flip-flop toggles when the one before it falls, so each halves the frequency</text>
+</svg>

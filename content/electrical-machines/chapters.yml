@@ -37,6 +37,7 @@ chapters:
       - {slug: em2-motor, name: "DC motor: back emf, torque and speed equations", note: 05-motor-equations.md}
       - {slug: em2-motor-types, name: "Shunt, series and compound motors", note: 06-motor-types.md}
       - {slug: em2-starting-control-braking, name: "Starting, speed control, reversal and braking", note: 07-starting-control-braking.md}
+      - {slug: em2-losses-efficiency, name: "Losses, efficiency and testing", note: 08-losses-efficiency.md}
     drop_topics: [em2-construction-emf]
     name: DC machines
     sort: 2

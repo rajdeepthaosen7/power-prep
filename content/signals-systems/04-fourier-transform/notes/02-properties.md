@@ -75,7 +75,7 @@ band now from 0 to $5 + 1$ kHz
 
 $t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,x(t)\,dt$: for an **even** $x(t)$, $\int t\,x(t)\,dt = 0$, hence the slope of $X(\omega)$ at $\omega = 0$ is **zero**.
 
-## Quick revision
+## How the exam asks it
 
 ```remember
 - Delay → phase factor $e^{-j\omega t_0}$; magnitude unchanged.
@@ -88,3 +88,5 @@ $t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,
 ```watchout
 - Don't forget $\frac{1}{|a|}$ in scaling.
 ```
+
+**Typical GATE-style question:** If x(t) has Fourier transform X(f), then x(t − t₀) has transform (A) X(f − t₀) (B) X(f)e^{−j2πft₀} (C) X(f)e^{j2πft₀} (D) X(f)/t₀. Answer: (B)

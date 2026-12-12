@@ -75,6 +75,8 @@ $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
 ```
 
+![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)
+
 ## Conductors in electrostatics
 
 ```remember
@@ -92,9 +94,11 @@ $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 - $\oint \vec D \cdot d\vec S = Q$, not $Q/\varepsilon_0$. It is the flux of $\vec E$ that equals $Q/\varepsilon_0$.
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - $\vec D = \varepsilon_0\varepsilon_r\vec E$ (C/m²); flux $\psi = \int\vec D \cdot d\vec S$ (C).
 - Gauss: $\oint\vec D \cdot d\vec S = Q_{\text{enc}}$; point form $\nabla \cdot \vec D = \rho_v$.
 - Charged insulating sphere: $E \propto r$ inside, $E \propto 1/r^2$ outside.
 - Conductors: $E = 0$ inside, charge on the outer surface, field normal at the surface.
+
+**Typical GATE-style question:** The electric field at a distance r from an infinite line charge varies as (A) 1/r² (B) 1/r (C) r (D) independent of r. Answer: (B)

@@ -71,8 +71,10 @@ $F(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29} \approx 0.241$
 If $f(t)$ is the **impulse response** of a system, $F(0)$ is its **DC gain** (Topic 3).
 ```
 
-## Summary of this topic
+## How the exam asks it
 
 - Laplace turns $d/dt$ into $s$ and $\int dt$ into $1/s$ (zero initial conditions).
 - Pairs: $\delta \to 1$, $u \to 1/s$, $t \to 1/s^2$, $e^{-at} \to 1/(s + a)$, $\sin\omega t \to \omega/(s^2 + \omega^2)$, $\cos\omega t \to s/(s^2 + \omega^2)$; $e^{-at}$ shifts $s$ to $s + a$.
 - Final value $= \lim_{s\to0} sF(s)$ (only if the signal settles).
+
+**Typical GATE-style question:** The final value of $f(t)$ whose transform is $F(s) = 5/(s(s+2))$ is (A) 0 (B) 2.5 (C) 5 (D) infinite. Answer: (B), $\lim sF(s) = 5/2$.
