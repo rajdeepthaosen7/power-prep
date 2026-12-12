@@ -74,7 +74,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Cauchy''s integral formula', 'cv-integral-formula', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Series, residues and the residue theorem', 'cv-residues', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Complex variables at a glance', 'cv-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('differential-equations-27');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'What a differential equation is', 'de-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Linear first-order equations', 'de-first-order-linear', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Linear equations with constant coefficients', 'de-constant-coefficients', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Non-homogeneous equations and the particular integral', 'de-particular-integrals', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Cauchy-Euler equations', 'de-cauchy-euler', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Partial differential equations', 'de-pde', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), 'Differential equations at a glance', 'de-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-matrix-basics'), 1, 'Matrices: types and operations', 'A **matrix** is a set of numbers arranged in rows and columns inside brackets. In electrical engineering a matrix stores the coefficients of many equations at once: node equations, the $Y_{bus}$ of a power system, the $A$ matrix of a state model. GATE asks about matrices in almost every paper, so this chapter starts from zero and goes step by step.
@@ -4049,6 +4055,692 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How marks are spread
 
 Complex variables carried about 2 marks a paper in GATE EE from 2012 to 2021 (3 marks in 2013, 2018 and 2019), then 1 or 2 marks a paper from 2024 to 2026, with no question in 2022 or 2023. Contour integrals by residues or Cauchy''s formula make up more than half of all the questions.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics'), 1, 'What a differential equation is', 'A differential equation connects an unknown function with its derivatives. Before solving one, GATE often asks you only to **name** it: its order, whether it is linear, whether it is an ordinary or a partial equation. This lesson does that, then solves the two easiest kinds: direct integration and separable equations.
+
+## Words you must know
+
+```definition
+- **Ordinary differential equation (ODE):** one independent variable, so only ordinary derivatives like $\dfrac{dy}{dx}$.
+- **Partial differential equation (PDE):** two or more independent variables, so partial derivatives like $\dfrac{\partial u}{\partial t}$.
+- **Order:** the highest derivative that appears.
+- **Degree:** the power of that highest derivative, once the equation is free of roots and fractions in the derivatives.
+- **General solution:** has as many arbitrary constants as the order. A **particular solution** fixes them with given conditions.
+- **Initial value problem (IVP):** all conditions given at one point, such as $y(0)$ and $y''(0)$.
+```
+
+```formula
+- **Linear:** $y$ and its derivatives appear only to the first power, are never multiplied together, and sit inside no other function.
+  General form: $a_n(x)y^{(n)} + \dots + a_1(x)y'' + a_0(x)y = R(x)$. The coefficients $a_k(x)$ may be **any** functions of $x$.
+- **Nonlinear** signs: $y^2$, $y\,y''$, $(y'')^2$, $\sin y$, $e^{y''}$, $\sqrt{y}$.
+- **Time-invariant** (constant coefficients): no coefficient depends on $t$. $t\,y''$ or $t^2y''''$ makes it time-varying, but it can still be linear.
+```
+
+```example Worked example 1: order and degree
+Find the order and degree of $\left(\dfrac{d^2y}{dx^2}\right)^3 + \left(\dfrac{dy}{dx}\right)^4 + y = 0$.
+:::given the highest derivative is $y''''$, raised to the power 3
+:::find the order and the degree
+:::answer $\ans{\text{order } 2, \text{ degree } 3}$. The power 4 on $y''$ does not decide the degree.
+```
+
+```example Worked example 2: linear or not?
+Which of these are linear? (a) $t\,y'' + y = \sin t$ (b) $y\,y'' = 1$ (c) $y'' + \sin y = 0$ (d) $y'''' + 3y'' + 2y = e^t$
+:::given the tests in the box above
+:::find which equations pass every test
+:::step (a) $t$ multiplies $y''$, but $t$ is not the unknown: linear, time-varying.
+(b) $y$ times $y''$: nonlinear. (c) $\sin y$: nonlinear. (d) constant coefficients: linear, time-invariant.
+:::answer $\ans{(a) \text{ and } (d)}$
+```
+
+## Direct integration and separable equations
+
+```formula
+- **Direct integration:** $\dfrac{dy}{dx} = f(x)$ gives $y = \displaystyle\int f(x)\,dx + C$.
+- **Separable:** $\dfrac{dy}{dx} = f(x)\,g(y)$. Move all $y$ to one side: $\displaystyle\int \frac{dy}{g(y)} = \int f(x)\,dx + C$.
+- **With a starting value** $y(x_0) = y_0$: $\;y(x) = y_0 + \displaystyle\int_{x_0}^{x} f(s)\,ds$ (for direct integration).
+- **When the integral has no neat answer**, find the number with a numerical rule such as Simpson''s rule:
+  $\displaystyle\int_a^b f \approx \frac{h}{3}\big[f_0 + 4f_1 + f_2\big]$ with $h = \dfrac{b - a}{2}$.
+```
+
+```example Worked example 3: direct integration
+Solve $\dfrac{dy}{dx} = e^{-2x}$.
+:::given $y = \int e^{-2x}\,dx$
+:::find the general solution
+:::step $\int e^{ax}\,dx = \dfrac{e^{ax}}{a}$ with $a = -2$.
+:::answer $\ans{y = -\tfrac12 e^{-2x} + K}$
+```
+
+```example Worked example 4: separate the variables
+Solve $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
+:::given $\dfrac{dy}{y} = x\,dx$
+:::find $y(x)$
+:::step $\ln|y| = \dfrac{x^2}{2} + C$, so $y = Ae^{x^2/2}$.
+$y(0) = A = 2$.
+:::answer $\ans{y = 2e^{x^2/2}}$
+```
+
+```example Worked example 5: a nonlinear separable equation
+Solve $\dfrac{dy}{dx} = 1 + y^2$ with $y(0) = 0$.
+:::given $\dfrac{dy}{1 + y^2} = dx$
+:::find $y(x)$
+:::step $\tan^{-1} y = x + C$; $y(0) = 0$ gives $C = 0$.
+:::answer $\ans{y = \tan x}$
+```
+
+```example Worked example 6: a chain of two equations
+Given $\dot x_1 = x_2$ and $\dot x_2 = 1$ for $t \ge 0$, with $x_1(0) = 0$ and $x_2(0) = 0$, find $x_1(2)$.
+:::given solve the second equation first, then feed it into the first
+:::find $x_1(t)$
+:::step $x_2 = t$ (it starts at 0 and grows at rate 1).
+$\dot x_1 = t$, so $x_1 = \dfrac{t^2}{2}$.
+:::answer $\ans{x_1(2) = 2}$
+```
+
+```example Worked example 7: a number from an integral with no closed form
+Find $y(1)$ if $\dfrac{dy}{dt} = e^{-t^2}$ and $y(0) = 0$.
+:::given $y(1) = \displaystyle\int_0^1 e^{-t^2}\,dt$, which has no answer in simple functions
+:::find the value by Simpson''s rule with $h = 0.5$
+:::step $f(0) = 1$, $f(0.5) = e^{-0.25} = 0.7788$, $f(1) = e^{-1} = 0.3679$.
+$\dfrac{0.5}{3}\big[1 + 4(0.7788) + 0.3679\big] = \dfrac{4.4831}{6}$
+:::answer $\ans{y(1) \approx 0.747}$
+```
+
+```remember
+- Count the constants: a first-order equation has one, a second-order equation two.
+- "Linear" is about $y$, not about $x$ or $t$. $t^2y''''$ and $8t\,y$ are linear terms.
+- If $\dfrac{dy}{dx}$ equals a function of $x$ alone, just integrate.
+```
+
+```watchout
+- Do not forget the $+C$; then use the given condition to find it.
+- $\int e^{-3x}\,dx = -\tfrac13 e^{-3x}$, not $-3e^{-3x}$.
+- An equation in one variable is never a PDE, whatever its order.
+```
+
+## Exercise 6A
+
+1. Find the order and degree of $y'''''' + 2(y'''')^2 + y = x$.
+2. Is $x^2y'''' + xy'' + y = \ln x$ linear?
+3. Is $y'' = \sqrt{y}$ linear?
+4. Solve $\dfrac{dy}{dx} = \cos 2x$.
+5. Solve $\dfrac{dy}{dx} = 3x^2$ with $y(1) = 2$.
+6. Solve $\dfrac{dy}{dx} = -2y$ with $y(0) = 5$.
+7. Solve $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = 1$.
+8. Solve $\dfrac{dy}{dx} = e^{x - y}$ with $y(0) = 0$.
+9. If $\dot x_1 = 3x_2$, $\dot x_2 = 2$, $x_1(0) = 1$, $x_2(0) = 0$, find $x_1(1)$.
+10. Is $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ an ODE or a PDE, and what is its order?
+
+**Answers:** 1. order 3, degree 1 2. Yes 3. No 4. $y = \tfrac12\sin 2x + C$ 5. $y = x^3 + 1$ 6. $y = 5e^{-2x}$ 7. $y^2 = x^2 + 1$ 8. $y = x$ 9. 4 10. PDE, order 2
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-first-order-linear'), 1, 'Linear first-order equations', 'A first-order linear equation can always be solved by one trick: multiply by the **integrating factor**, and the left side becomes the derivative of a product. GATE uses this for decaying currents and voltages, and for "find $y$ at this point" questions.
+
+## The integrating factor
+
+```definition
+- **Standard form:** $\dfrac{dy}{dx} + P(x)\,y = Q(x)$. The coefficient of $\dfrac{dy}{dx}$ must be 1 first.
+- **Integrating factor (IF):** $e^{\int P\,dx}$.
+```
+
+```formula
+- $y \cdot \text{IF} = \displaystyle\int Q \cdot \text{IF}\,dx + C$.
+- **Product shortcut:** $x\dfrac{dy}{dx} + y = \dfrac{d}{dx}(xy)$, so $x y'' + y = f(x)$ gives $xy = \int f\,dx + C$.
+- **Growth and decay:** $\dfrac{dy}{dt} = ky$ gives $y(t) = y(t_0)\,e^{k(t - t_0)}$. It works backwards in time too.
+- **Constant input:** $\dfrac{dy}{dt} + ay = b$ gives $y = \dfrac{b}{a} + \left(y(0) - \dfrac{b}{a}\right)e^{-at}$.
+```
+
+```example Worked example 1: constant input
+Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
+:::given $P = 1$, $Q = 1$, IF $= e^x$
+:::find $y(x)$
+:::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
+$y(0) = 1 + C = 0$, so $C = -1$.
+:::answer $\ans{y = 1 - e^{-x}}$
+```
+
+```example Worked example 2: the product shortcut
+Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
+:::given the left side is $\dfrac{d}{dx}(xy)$
+:::find $y(x)$
+:::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
+:::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+```
+
+```example Worked example 3: a ramp input
+Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
+:::given IF $= e^{2x}$
+:::find $y(x)$
+:::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
+$y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
+:::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y'' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+```
+
+```example Worked example 4: decay, forwards and backwards
+A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v(-2)$.
+:::given $v(t) = 10e^{-0.5t}$
+:::find both values
+:::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
+:::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+```
+
+## Where a unique solution exists
+
+```formula
+- Write the equation in standard form $y'' + P(x)y = Q(x)$.
+- If $P$ and $Q$ are continuous on an open interval that contains $x_0$, the problem $y(x_0) = y_0$ has **exactly one** solution on that interval.
+- The interval ends where $P$ or $Q$ breaks down (usually where the old coefficient of $y''$ is zero).
+- Any smaller interval that still contains $x_0$ also works; an interval that crosses a break point does not.
+```
+
+```example Worked example 5: the interval for a unique solution
+On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?
+:::given divide by $x^2 - 4$: $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$
+:::find the break points and the piece holding $x_0 = 1$
+:::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
+:::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+```
+
+```remember
+- Make the coefficient of $y''$ equal to 1 before you read off $P$.
+- $y'' - ky = 0$ (note the minus) means growth: $y = Ce^{kt}$.
+- Check your answer with the starting value, then with the equation.
+```
+
+```watchout
+- $e^{\int P\,dx}$, not $e^{P}$: with $P = 2x$ the IF is $e^{x^2}$.
+- For the existence question, the interval must contain the start point **and** no break point.
+- $i(4) = 10$ with $i'' = 0.2i$: write $i = 10e^{0.2(t - 4)}$ straight away; do not solve for $C$ from $t = 0$.
+```
+
+## Exercise 6B
+
+1. Solve $y'' + 3y = 0$ with $y(0) = 2$.
+2. Solve $y'' + y = 2$ with $y(0) = 0$.
+3. Solve $y'' - y = e^{x}$ with $y(0) = 0$.
+4. Solve $x y'' + y = 2x$ with $y(1) = 3$.
+5. Solve $y'' + y = x$ with $y(0) = 0$.
+6. $i'' = -0.5i$ and $i(2) = 4$. Find $i(0)$.
+7. $\dfrac{dq}{dt} = 0.1q$ and $q(5) = 20$. Find $q(0)$ (2 decimals).
+8. Find the integrating factor of $y'' + \dfrac{2}{x}y = x$.
+9. Solve $y'' + \dfrac{2}{x}y = x$ for $x > 0$ with $y(1) = 0$.
+10. Give the largest interval for a unique solution of $(t - 3)y'' + y = t$, $y(1) = 0$.
+
+**Answers:** 1. $2e^{-3x}$ 2. $2 - 2e^{-x}$ 3. $xe^{x}$ 4. $y = x + \tfrac2x$ 5. $x - 1 + e^{-x}$ 6. $4e \approx 10.87$ 7. $20e^{-0.5} \approx 12.13$ 8. $x^2$ 9. $y = \tfrac{x^2}{4} - \tfrac{1}{4x^2}$ 10. $t < 3$, that is $(-\infty, 3)$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-constant-coefficients'), 1, 'Linear equations with constant coefficients', 'Most GATE differential equations look like $y'''' + by'' + cy = 0$ with two starting values. They are solved by turning the equation into an ordinary quadratic, the **auxiliary equation**. Its roots tell you the shape of the answer at once.
+
+## The auxiliary equation
+
+```definition
+- **Homogeneous linear equation with constant coefficients:** $a\,y'''' + b\,y'' + c\,y = 0$, with $a, b, c$ numbers.
+- **Auxiliary (characteristic) equation:** put $y = e^{mx}$ to get $a m^2 + b m + c = 0$.
+- The general solution has two arbitrary constants $C_1, C_2$; two conditions fix them.
+```
+
+| Roots of $am^2 + bm + c = 0$ | General solution |
+|---|---|
+| real and different, $m_1 \ne m_2$ | $y = C_1e^{m_1x} + C_2e^{m_2x}$ |
+| real and equal, $m_1 = m_2 = m$ | $y = (C_1 + C_2x)\,e^{mx}$ |
+| complex, $\alpha \pm i\beta$ | $y = e^{\alpha x}\big(C_1\cos\beta x + C_2\sin\beta x\big)$ |
+
+```formula
+- Higher order works the same way: each root gives one term; a root repeated $k$ times gives $(C_1 + C_2x + \dots + C_kx^{k - 1})e^{mx}$.
+- $y'''' + \omega^2 y = 0$ gives $y = C_1\cos\omega x + C_2\sin\omega x$.
+```
+
+```example Worked example 1: two real roots
+Solve $y'''' - 5y'' + 6y = 0$ with $y(0) = 0$ and $y''(0) = 1$.
+:::given $m^2 - 5m + 6 = 0$, so $m = 2, 3$
+:::find $C_1, C_2$ in $y = C_1e^{2x} + C_2e^{3x}$
+:::step $y(0)$: $C_1 + C_2 = 0$. $y''(0)$: $2C_1 + 3C_2 = 1$.
+So $C_2 = 1$, $C_1 = -1$.
+:::answer $\ans{y = e^{3x} - e^{2x}}$
+```
+
+```example Worked example 2: two negative roots
+Solve $y'''' + 4y'' + 3y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
+:::given $m^2 + 4m + 3 = 0$, so $m = -1, -3$
+:::find $C_1, C_2$ in $y = C_1e^{-x} + C_2e^{-3x}$
+:::step $C_1 + C_2 = 1$ and $-C_1 - 3C_2 = 0$.
+So $C_1 = \tfrac32$, $C_2 = -\tfrac12$.
+:::answer $\ans{y = \tfrac32 e^{-x} - \tfrac12 e^{-3x}}$
+```
+
+```example Worked example 3: a repeated root
+Solve $y'''' + 4y'' + 4y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
+:::given $(m + 2)^2 = 0$, so $m = -2, -2$
+:::find $C_1, C_2$ in $y = (C_1 + C_2x)e^{-2x}$
+:::step $y(0) = C_1 = 1$.
+$y'' = C_2e^{-2x} - 2(C_1 + C_2x)e^{-2x}$, so $y''(0) = C_2 - 2 = 0$ and $C_2 = 2$.
+:::answer $\ans{y = (1 + 2x)e^{-2x}}$
+```
+
+```example Worked example 4: conditions at two points
+$y'''' - 2y'' + y = 0$, $y(0) = 1$ and $y(1) = 2e$. Find $y(2)$.
+:::given $(m - 1)^2 = 0$, so $y = (C_1 + C_2x)e^{x}$
+:::find $C_1$ and $C_2$, then $y(2)$
+:::step $y(0) = C_1 = 1$. $y(1) = (1 + C_2)e = 2e$, so $C_2 = 1$.
+$y = (1 + x)e^{x}$.
+:::answer $\ans{y(2) = 3e^2}$
+```
+
+```example Worked example 5: pure imaginary roots
+Solve $y'''' + 4y = 0$ with $y(0) = 2$ and $y''(0) = 6$.
+:::given $m^2 + 4 = 0$, so $m = \pm 2i$ and $y = C_1\cos 2x + C_2\sin 2x$
+:::find $C_1, C_2$
+:::step $y(0) = C_1 = 2$. $y''(0) = 2C_2 = 6$, so $C_2 = 3$.
+:::answer $\ans{y = 2\cos 2x + 3\sin 2x}$
+```
+
+```example Worked example 6: complex roots with damping
+Solve $y'''' + 2y'' + 5y = 0$ with $y(0) = 1$ and $y''(0) = 1$.
+:::given $m = \dfrac{-2 \pm \sqrt{4 - 20}}{2} = -1 \pm 2i$, so $y = e^{-x}(C_1\cos 2x + C_2\sin 2x)$
+:::find $C_1, C_2$
+:::step $y(0) = C_1 = 1$.
+$y''(0) = -C_1 + 2C_2 = 1$, so $C_2 = 1$.
+:::answer $\ans{y = e^{-x}(\cos 2x + \sin 2x)}$
+```
+
+```example Worked example 7: third order
+Find the general solution of $y'''''' - y'' = 0$.
+:::given $m^3 - m = m(m - 1)(m + 1) = 0$
+:::find one term for each root
+:::answer $\ans{y = C_1 + C_2e^{x} + C_3e^{-x}}$. The root $m = 0$ gives the constant $C_1$.
+```
+
+```remember
+- **Option check, no solving:** put $x = 0$ into each option and compare with $y(0)$; then compare $y''(0)$. This often leaves one option.
+- For $y''(0)$ of $(C_1 + C_2x)e^{mx}$: $y''(0) = C_2 + mC_1$.
+- For $y''(0)$ of $e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$: $y''(0) = \alpha C_1 + \beta C_2$.
+```
+
+```watchout
+- A repeated root needs the extra $x$: $(C_1 + C_2x)e^{mx}$, not $C_1e^{mx} + C_2e^{mx}$.
+- With complex roots the exponent is the **real part** $\alpha$ and the angle uses $\beta$, the imaginary part, without the $i$.
+- Read the signs: $y'''' - 4y'' + 4y$ has the root $+2$; $y'''' + 4y'' + 4y$ has $-2$.
+```
+
+## Exercise 6C
+
+1. Solve $y'''' - 3y'' + 2y = 0$ with $y(0) = 0$, $y''(0) = 1$.
+2. Solve $y'''' + 5y'' + 6y = 0$ with $y(0) = 1$, $y''(0) = 0$.
+3. Solve $y'''' - 6y'' + 9y = 0$ with $y(0) = 0$, $y''(0) = 1$.
+4. Solve $y'''' + 2y'' + y = 0$ with $y(0) = 2$, $y''(0) = 0$.
+5. Solve $y'''' + 9y = 0$ with $y(0) = 0$, $y''(0) = 3$.
+6. Solve $y'''' + 2y'' + 2y = 0$ with $y(0) = 1$, $y''(0) = 0$.
+7. Write the general solution of $y'''' + y'' + y = 0$.
+8. Write the general solution of $y'''''' - 3y'''' + 3y'' - y = 0$.
+9. $y'''' + 2y'' + y = 0$, $y(0) = 1$, $y(1) = 2e^{-1}$. Find $y(2)$.
+10. $y'''' - 4y = 0$, $y(0) = 1$, $y''(0) = 2$. Find $y(1)$.
+
+**Answers:** 1. $e^{2x} - e^{x}$ 2. $3e^{-2x} - 2e^{-3x}$ 3. $xe^{3x}$ 4. $2(1 + x)e^{-x}$ 5. $\sin 3x$ 6. $e^{-x}(\cos x + \sin x)$ 7. $e^{-x/2}\big(C_1\cos\tfrac{\sqrt3}{2}x + C_2\sin\tfrac{\sqrt3}{2}x\big)$ 8. $(C_1 + C_2x + C_3x^2)e^{x}$ 9. $3e^{-2}$ 10. $e^2$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-particular-integrals'), 1, 'Non-homogeneous equations and the particular integral', 'When the right side is not zero, the answer has two parts: the **complementary function** (the answer to the zero-right-side equation, from the last lesson) and one **particular integral** that produces the right side. This lesson shows how to guess that particular integral, and what an impulse on the right side does.
+
+## Complete solution = CF + PI
+
+```definition
+- For $a\,y'''' + b\,y'' + c\,y = R(x)$: $\;y = y_c + y_p$.
+- $y_c$, the **complementary function (CF)**, solves $ay'''' + by'' + cy = 0$ and holds both constants.
+- $y_p$, a **particular integral (PI)**, is any one function that gives $R(x)$. It has no constants.
+- Use the starting values only **after** adding $y_c$ and $y_p$.
+```
+
+| Right side $R(x)$ | Try for $y_p$ |
+|---|---|
+| a constant $k$ | a constant $A$; for $y'''' + by'' + cy = k$ with $c \ne 0$, $y_p = k/c$ |
+| $e^{ax}$ | $Ae^{ax}$; short cut $y_p = \dfrac{e^{ax}}{f(a)}$ where $f(m)$ is the auxiliary polynomial |
+| a polynomial of degree $n$ | a general polynomial of degree $n$ |
+| $\sin\omega x$ or $\cos\omega x$ | $A\cos\omega x + B\sin\omega x$ |
+
+```formula
+- **If the trial already solves the CF** (for example $a$ is a root of $f(m) = 0$), multiply the trial by $x$; for a double root, by $x^2$.
+- For $f(D)y = \sin\omega x$ with only even powers of $D$: $y_p = \dfrac{\sin\omega x}{f(-\omega^2)}$, if $f(-\omega^2) \ne 0$.
+```
+
+```example Worked example 1: a constant right side
+Find the general solution of $y'''' + 3y'' + 2y = 4$.
+:::given CF from $m^2 + 3m + 2 = 0$: $m = -1, -2$
+:::find the PI and add it
+:::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
+:::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+```
+
+```example Worked example 2: an exponential right side
+Find a particular integral of $y'''' - y = e^{2x}$.
+:::given $f(m) = m^2 - 1$ and $a = 2$
+:::find $y_p = \dfrac{e^{2x}}{f(2)}$
+:::step $f(2) = 4 - 1 = 3$.
+:::answer $\ans{y_p = \tfrac13 e^{2x}}$
+```
+
+```example Worked example 3: when the short cut fails
+Find a particular integral of $y'''' - y = e^{x}$.
+:::given $f(1) = 0$, because $e^{x}$ is already in the CF $C_1e^{x} + C_2e^{-x}$
+:::find $y_p = Axe^{x}$
+:::step $y_p'''' = A(2 + x)e^{x}$, so $y_p'''' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
+:::answer $\ans{y_p = \tfrac12 x e^{x}}$
+```
+
+```example Worked example 4: a sine right side
+Find a particular integral of $y'''' + 4y = \sin x$.
+:::given $f(D) = D^2 + 4$, with only even powers; $\omega = 1$
+:::find $\dfrac{\sin x}{f(-1)}$
+:::step $f(-1) = -1 + 4 = 3$.
+:::answer $\ans{y_p = \tfrac13\sin x}$
+```
+
+```example Worked example 5: a full initial value problem
+Solve $y'''' + 3y'' + 2y = 2$ with $y(0) = 0$ and $y''(0) = 0$.
+:::given $y = C_1e^{-x} + C_2e^{-2x} + 1$
+:::find $C_1, C_2$
+:::step $y(0) = C_1 + C_2 + 1 = 0$. $y''(0) = -C_1 - 2C_2 = 0$.
+So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
+:::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+```
+
+## Variation of parameters
+
+```formula
+- For $y'''' + p\,y'' + q\,y = R(x)$ with CF $C_1y_1 + C_2y_2$, find the **Wronskian** $W = y_1y_2'' - y_2y_1''$.
+- $y_p = -y_1\displaystyle\int \frac{y_2R}{W}\,dx + y_2\int \frac{y_1R}{W}\,dx$.
+- Use it when $R$ is not in the trial table, such as $\sec x$, $\tan x$ or $\dfrac{e^{x}}{x}$.
+```
+
+```example Worked example 6: a right side not in the table
+Find a particular integral of $y'''' + y = \sec x$.
+:::given $y_1 = \cos x$, $y_2 = \sin x$, $W = \cos^2 x + \sin^2 x = 1$
+:::find both integrals
+:::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
+$\int \cos x\sec x\,dx = x$.
+:::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+```
+
+## An impulse on the right side
+
+```formula
+- For $y'''' + b\,y'' + c\,y = \delta(t)$ (coefficient of $y''''$ equal to 1): across $t = 0$, $y$ does **not** jump, but $y''$ jumps by exactly 1.
+  So $y(0^+) = y(0^-)$ and $y''(0^+) = y''(0^-) + 1$.
+- If the coefficient of $y''''$ is $a$, the jump in $y''$ is $\dfrac1a$. For $k\,\delta(t)$ it is $\dfrac{k}{a}$.
+- A step input $u(t)$ makes no jump in $y$ or $y''$; only $y''''$ jumps.
+```
+
+```example Worked example 7: the jump made by an impulse
+$y'''' + 3y'' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y''(0^-) = 0$. Find $y(0^+)$ and $y''(0^+)$.
+:::given integrate both sides from $0^-$ to $0^+$: only $y''''$ and $\delta$ give anything
+:::find the jumps
+:::step $y''(0^+) - y''(0^-) = 1$. $y$ itself is continuous.
+:::answer $\ans{y(0^+) = 1, \; y''(0^+) = 1}$
+```
+
+```remember
+- PI for a constant right side $k$: just $k/c$ (the number in front of $y$).
+- First check whether the right side already appears in the CF; if it does, multiply your trial by $x$.
+- The constants $C_1, C_2$ live only in the CF. Fix them last, with the full $y$.
+```
+
+```watchout
+- Do not apply $y(0)$ and $y''(0)$ to the CF alone; add the PI first.
+- $\dfrac{e^{ax}}{f(a)}$ needs $f(a) \ne 0$.
+- After an impulse, $y''(0^+)$ is not $y''(0^-)$; after a step it is.
+```
+
+## Exercise 6D
+
+1. Find the PI of $y'''' + y'' + y = 3$.
+2. Find the PI of $y'''' + 2y'' + y = e^{x}$.
+3. Find the PI of $y'''' - 3y'' + 2y = e^{2x}$.
+4. Find the PI of $y'''' + 9y = \cos 2x$.
+5. Find the PI of $y'''' + y = x^2$.
+6. Solve $y'''' - y = 1$ with $y(0) = 0$, $y''(0) = 0$.
+7. Solve $y'''' + 4y = 8$ with $y(0) = 0$, $y''(0) = 0$.
+8. Find the PI of $y'''' + y = \tan x$ by variation of parameters.
+9. $y'''' + 4y'' + 4y = \delta(t)$, $y(0^-) = 0$, $y''(0^-) = -1$. Find $y''(0^+)$.
+10. $2y'''' + y = 6\,\delta(t)$, $y''(0^-) = 0$. Find $y''(0^+)$.
+
+**Answers:** 1. 3 2. $\tfrac14 e^{x}$ 3. $xe^{2x}$ 4. $\tfrac15\cos 2x$ 5. $x^2 - 2$ 6. $\cosh x - 1$ 7. $2 - 2\cos 2x$ 8. $-\cos x\,\ln|\sec x + \tan x|$ 9. 0 10. 3
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-cauchy-euler'), 1, 'Cauchy-Euler equations', 'A Cauchy-Euler equation has $x^2$ in front of $y''''$ and $x$ in front of $y''$. Here $e^{mx}$ does not work, but $y = x^m$ does, and the problem again becomes a quadratic in $m$.
+
+## Try $y = x^m$
+
+```definition
+- **Cauchy-Euler (equidimensional) equation:** $x^2y'''' + a\,x\,y'' + b\,y = 0$, with $a, b$ numbers, for $x > 0$.
+- The power of $x$ in each coefficient matches the order of the derivative it multiplies.
+```
+
+```formula
+- Put $y = x^m$: $\;y'' = mx^{m - 1}$, $\;y'''' = m(m - 1)x^{m - 2}$. Every term then carries $x^m$.
+- **Indicial equation:** $m(m - 1) + a\,m + b = 0$, that is $m^2 + (a - 1)m + b = 0$.
+```
+
+| Roots of the indicial equation | General solution |
+|---|---|
+| real and different, $m_1 \ne m_2$ | $y = C_1x^{m_1} + C_2x^{m_2}$ |
+| real and equal, $m$ | $y = x^{m}(C_1 + C_2\ln x)$ |
+| complex, $\alpha \pm i\beta$ | $y = x^{\alpha}\big(C_1\cos(\beta\ln x) + C_2\sin(\beta\ln x)\big)$ |
+
+```formula
+- **Another way:** put $x = e^z$. Then $xy'' = \dfrac{dy}{dz}$ and $x^2y'''' = \dfrac{d^2y}{dz^2} - \dfrac{dy}{dz}$, and the equation has constant coefficients in $z$. Use this for a right side that is not zero.
+- **To test an option:** put the option into the left side and see if it gives 0.
+```
+
+```example Worked example 1: two real powers
+Solve $x^2y'''' + xy'' - y = 0$.
+:::given $a = 1$, $b = -1$
+:::find the indicial roots
+:::step $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = \pm 1$.
+:::answer $\ans{y = C_1x + \dfrac{C_2}{x}}$
+```
+
+```example Worked example 2: another pair
+Solve $x^2y'''' - 2xy'' + 2y = 0$.
+:::given $a = -2$, $b = 2$
+:::find the indicial roots
+:::step $m(m - 1) - 2m + 2 = m^2 - 3m + 2 = 0$, so $m = 1, 2$.
+:::answer $\ans{y = C_1x + C_2x^2}$
+```
+
+```example Worked example 3: a repeated root
+Solve $x^2y'''' - xy'' + y = 0$.
+:::given $a = -1$, $b = 1$
+:::find the indicial roots
+:::step $m(m - 1) - m + 1 = m^2 - 2m + 1 = (m - 1)^2$, so $m = 1, 1$.
+:::answer $\ans{y = x(C_1 + C_2\ln x)}$
+```
+
+```example Worked example 4: complex roots
+Solve $x^2y'''' + xy'' + y = 0$.
+:::given $a = 1$, $b = 1$
+:::find the indicial roots
+:::step $m(m - 1) + m + 1 = m^2 + 1 = 0$, so $m = \pm i$ ($\alpha = 0$, $\beta = 1$).
+:::answer $\ans{y = C_1\cos(\ln x) + C_2\sin(\ln x)}$
+```
+
+```example Worked example 5: with starting values
+Solve $x^2y'''' - 2xy'' + 2y = 0$ with $y(1) = 0$ and $y''(1) = 1$.
+:::given from Worked example 2, $y = C_1x + C_2x^2$
+:::find $C_1, C_2$
+:::step $y(1) = C_1 + C_2 = 0$. $y''(1) = C_1 + 2C_2 = 1$.
+So $C_2 = 1$, $C_1 = -1$.
+:::answer $\ans{y = x^2 - x}$
+```
+
+```example Worked example 6: which option is a solution?
+Which of $x^2$, $x^3$, $x^{-2}$, $\ln x$ solves $x^2y'''' + 2xy'' - 6y = 0$?
+:::given $a = 2$, $b = -6$
+:::find the indicial roots
+:::step $m(m - 1) + 2m - 6 = m^2 + m - 6 = (m + 3)(m - 2) = 0$, so $m = 2$ or $-3$.
+The solutions are $x^2$ and $x^{-3}$.
+:::answer $\ans{x^2}$
+```
+
+```remember
+- See $x^2y''''$ and $x\,y''$ together: try $y = x^m$ at once.
+- Indicial equation: $m(m - 1) + am + b = 0$. Do not forget the $-1$ from $m(m - 1)$.
+- Where constant-coefficient answers have $e^{mx}$ and $x\,e^{mx}$, Cauchy-Euler answers have $x^m$ and $x^m\ln x$.
+```
+
+```watchout
+- $x^2y'''' + xy'' - y = 0$ has $m^2 - 1 = 0$, not $m^2 + m - 1 = 0$.
+- These solutions are for $x > 0$ (because of $\ln x$ and powers like $x^{-1}$).
+- If the coefficient of $y''$ is a plain number, not $x$ times a number, it is **not** Cauchy-Euler.
+```
+
+## Exercise 6E
+
+1. Solve $x^2y'''' - 2y = 0$.
+2. Solve $x^2y'''' + 3xy'' + y = 0$.
+3. Solve $x^2y'''' + xy'' + 4y = 0$.
+4. Solve $x^2y'''' - 3xy'' + 4y = 0$.
+5. Solve $x^2y'''' - 4xy'' + 6y = 0$.
+6. Solve $x^2y'''' + xy'' - 4y = 0$ with $y(1) = 2$, $y''(1) = 0$.
+7. Is $y = \ln x$ a solution of $x^2y'''' + xy'' = 0$?
+8. Write the indicial equation of $x^2y'''' + 5xy'' + 3y = 0$.
+9. Solve $x^2y'''' - xy'' + y = 0$ with $y(1) = 1$, $y''(1) = 2$.
+10. Which of $x$, $x^2$, $1/x$, $1/x^2$ solves $x^2y'''' + 4xy'' + 2y = 0$? (two answers)
+
+**Answers:** 1. $C_1x^2 + C_2x^{-1}$ 2. $x^{-1}(C_1 + C_2\ln x)$ 3. $C_1\cos(2\ln x) + C_2\sin(2\ln x)$ 4. $x^2(C_1 + C_2\ln x)$ 5. $C_1x^2 + C_2x^3$ 6. $x^2 + x^{-2}$ 7. Yes 8. $m^2 + 4m + 3 = 0$ 9. $x(1 + \ln x)$ 10. $1/x$ and $1/x^2$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-pde'), 1, 'Partial differential equations', 'A partial differential equation has an unknown that depends on two or more variables, such as temperature $u(x, t)$ along a rod. GATE EE mostly asks you to **recognise** the famous ones. The rest of this lesson shows how separation of variables turns one PDE into two ODEs that you already know how to solve.
+
+## The famous equations
+
+```definition
+- $u_x$ means $\dfrac{\partial u}{\partial x}$; $u_{xx}$ means $\dfrac{\partial^2 u}{\partial x^2}$; $\nabla^2u = u_{xx} + u_{yy}$ ($+\,u_{zz}$ in 3-D).
+- **Heat (diffusion) equation:** $u_t = c^2\nabla^2u$. First derivative in time.
+- **Wave equation:** $u_{tt} = c^2\nabla^2u$. Second derivative in time.
+- **Laplace''s equation:** $\nabla^2u = 0$. No time at all (a steady state).
+- **Poisson''s equation:** $\nabla^2u = f(x, y)$, Laplace with a source term.
+```
+
+```formula
+- **Type of** $A\,u_{xx} + B\,u_{xy} + C\,u_{yy} + (\text{lower terms}) = 0$, from $B^2 - 4AC$:
+  - $B^2 - 4AC < 0$: **elliptic** (Laplace, Poisson)
+  - $B^2 - 4AC = 0$: **parabolic** (heat)
+  - $B^2 - 4AC > 0$: **hyperbolic** (wave)
+- A function with $\nabla^2u = 0$ is called **harmonic**.
+```
+
+```example Worked example 1: name the equation
+Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ (d) $u_{xx} + u_{yy} = xy$
+:::given look at the time derivative and the right side
+:::find the names
+:::step (a) one $t$-derivative: heat. (b) two: wave. (c) no time, zero: Laplace. (d) no time, a source: Poisson.
+:::answer $\ans{\text{heat, wave, Laplace, Poisson}}$
+```
+
+```example Worked example 2: classify by $B^2 - 4AC$
+Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
+:::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
+:::find $B^2 - 4AC$ for each
+:::step (a) $16 - 16 = 0$ (b) $0 + 4 = 4$ (c) $0 - 4 = -4$.
+:::answer $\ans{\text{parabolic, hyperbolic, elliptic}}$
+```
+
+```example Worked example 3: is it harmonic?
+Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
+:::given $u_{xx} = e^{x}\cos y$ and $u_{yy} = -e^{x}\cos y$
+:::find $u_{xx} + u_{yy}$
+:::answer $\ans{0}$, so yes, $u$ is harmonic.
+```
+
+## Separation of variables
+
+```formula
+- Try $u(x, t) = X(x)\,T(t)$ and divide by $XT$. One side depends on $x$ only, the other on $t$ only, so both equal the same constant, written $-k^2$.
+- **Heat** $u_t = c^2u_{xx}$: $\;X'''' + k^2X = 0$ and $T'' + c^2k^2T = 0$, so $u = (A\cos kx + B\sin kx)\,e^{-c^2k^2t}$.
+- **Rod** $0 < x < L$ with both ends at 0: $k = \dfrac{n\pi}{L}$, and $u = \displaystyle\sum b_n \sin\frac{n\pi x}{L}\,e^{-c^2n^2\pi^2t/L^2}$.
+- **String** $u_{tt} = c^2u_{xx}$ with both ends fixed: $u = \displaystyle\sum \sin\frac{n\pi x}{L}\left(a_n\cos\frac{n\pi ct}{L} + b_n\sin\frac{n\pi ct}{L}\right)$.
+- **d''Alembert:** every solution of $u_{tt} = c^2u_{xx}$ has the form $f(x - ct) + g(x + ct)$.
+```
+
+```example Worked example 4: heat in a rod
+Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 0) = 3\sin x$. Find $u(\pi/2, 1)$.
+:::given $L = \pi$, $c = 1$; the start is one sine term with $n = 1$
+:::find $u(x, t)$
+:::step $u = 3\sin x\,e^{-t}$.
+At $x = \pi/2$, $t = 1$: $3 \times 1 \times e^{-1}$.
+:::answer $\ans{u(\pi/2, 1) = 3/e \approx 1.10}$
+```
+
+```example Worked example 5: a vibrating string
+Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ and $u_t(x, 0) = 0$.
+:::given $c = 2$, $L = \pi$; one term with $n = 1$; zero starting speed, so no sine-in-time part
+:::find $u(x, t)$
+:::answer $\ans{u = \sin x\cos 2t}$
+```
+
+```remember
+- Count the time derivatives: one is heat, two is wave, none is Laplace (or Poisson with a source).
+- Heat solutions **decay** with $e^{-(\dots)t}$; wave solutions **oscillate** with $\cos$ and $\sin$ in time.
+- Laplace: elliptic. Heat: parabolic. Wave: hyperbolic.
+```
+
+```watchout
+- The wave equation has $u_{tt} - c^2\nabla^2u = 0$: a **minus** between the time part and the space part. With a plus it would be elliptic.
+- In $B^2 - 4AC$, $B$ is the whole coefficient of $u_{xy}$ (not half of it).
+- $\nabla^2u = 0$ in 2-D still counts as Laplace''s equation, not Poisson''s.
+```
+
+## Exercise 6F
+
+1. Name $\dfrac{\partial u}{\partial t} = k\left(\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2}\right)$.
+2. Name $\dfrac{\partial^2 \phi}{\partial x^2} + \dfrac{\partial^2 \phi}{\partial y^2} + \dfrac{\partial^2 \phi}{\partial z^2} = -\dfrac{\rho}{\varepsilon}$.
+3. Classify $u_{xx} + 2u_{xy} + u_{yy} = 0$.
+4. Classify $u_{xx} + u_{xy} + u_{yy} = 0$.
+5. Classify $u_{xx} - 4u_{yy} = 0$.
+6. Is $u = x^2 - y^2$ harmonic?
+7. Is $u = x^2 + y^2$ harmonic?
+8. Solve $u_t = 2u_{xx}$, $0 < x < \pi$, ends at 0, $u(x, 0) = \sin 2x$.
+9. Solve $u_{tt} = u_{xx}$, $0 < x < \pi$, ends fixed, $u(x, 0) = 2\sin 3x$, $u_t(x, 0) = 0$.
+10. Is $u = \sin(x - 3t)$ a solution of $u_{tt} = 9u_{xx}$?
+
+**Answers:** 1. heat equation (2-D) 2. Poisson''s equation 3. parabolic 4. elliptic 5. hyperbolic 6. Yes 7. No ($\nabla^2u = 4$) 8. $u = e^{-8t}\sin 2x$ 9. $u = 2\sin 3x\cos 3t$ 10. Yes
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-chapter-summary'), 1, 'Differential equations at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- **Order** = highest derivative; **linear** = $y$ and its derivatives only to power 1, never multiplied together or inside another function. Coefficients may depend on $x$ or $t$.
+- **Separable:** $\int \dfrac{dy}{g(y)} = \int f(x)\,dx + C$. **Direct:** $y(x) = y(x_0) + \int_{x_0}^{x} f$.
+- **Linear first order** $y'' + Py = Q$: IF $= e^{\int P\,dx}$, $\;y\cdot\text{IF} = \int Q\cdot\text{IF}\,dx + C$. $\;y'' = ky \Rightarrow y = y(t_0)e^{k(t - t_0)}$.
+- **Unique solution** of $y'' + Py = Q$, $y(x_0) = y_0$: on the largest open interval round $x_0$ where $P$ and $Q$ are continuous.
+- **Constant coefficients** $ay'''' + by'' + cy = 0$: roots of $am^2 + bm + c = 0$ give $C_1e^{m_1x} + C_2e^{m_2x}$, or $(C_1 + C_2x)e^{mx}$, or $e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$.
+- **Right side not zero:** $y = $ CF $+$ PI; PI of $e^{ax}$ is $\dfrac{e^{ax}}{f(a)}$ (times $x$ if $f(a) = 0$); PI of a constant $k$ is $k/c$.
+- **Impulse** $\delta(t)$ in $y'''' + by'' + cy$: $y$ is continuous, $y''$ jumps by 1.
+- **Cauchy-Euler** $x^2y'''' + axy'' + by = 0$: $m(m - 1) + am + b = 0$; answers $x^{m}$, $x^m\ln x$, $x^\alpha\cos(\beta\ln x)$.
+- **PDEs:** heat $u_t = c^2\nabla^2u$ (parabolic), wave $u_{tt} = c^2\nabla^2u$ (hyperbolic), Laplace $\nabla^2u = 0$ (elliptic), Poisson $\nabla^2u = f$.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- Second-order, constant coefficients, two starting values, pick the solution: asked in 2010, 2014, 2015, 2016 (three times) and 2026. Check $y(0)$ and $y''(0)$ against each option.
+- The repeated root $(C_1 + C_2t)e^{mt}$ appears most of all (2016, three questions).
+- First-order linear equation with a starting value, then a number: 2012, 2015, 2020.
+- Linear or nonlinear, time-varying or not: 2024 and 2026.
+- Name the PDE: the wave equation (2019).
+- Interval where a unique solution is sure to exist (2017).
+- An impulse makes $y''$ jump by 1 (2012).
+- Cauchy-Euler, "which function is a solution": $x^2y'''' + xy'' - y = 0$ gives $x$ and $1/x$ (2014).
+- A chain of two equations solved one after the other (2025); an integral found by a numerical rule (2023).
+```
+
+### Traps
+
+```watchout
+- Repeated root: keep the $x$ in $(C_1 + C_2x)e^{mx}$.
+- Fix $C_1, C_2$ only after adding the particular integral.
+- Make the coefficient of $y''$ equal to 1 before reading $P$.
+- $t\,y''$ is linear (time-varying); $y\,y''$ is nonlinear.
+- The indicial equation has $m(m - 1)$, not $m^2$.
+- Heat has one time derivative, wave two.
+```
+
+### How marks are spread
+
+Differential equations carried 1 to 3 marks a paper in most GATE EE papers from 2010 to 2026: 3 marks in 2012, in the second 2016 session and in 2026, 2 marks in each 2015 session, and 1 or 2 marks in the other years. No question was tagged to this chapter in 2007 to 2009, 2013, the second 2017 paper, 2018, 2021 or 2022 (equations solved with the Laplace transform are counted in Signals and Control). Second-order equations with constant coefficients make up more than a third of all the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -11869,6 +12561,916 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is', 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is
+', '**Idea:** the right side depends on $x$ only, so integrate directly. See *What a differential equation is → Worked example 3*.
+
+**Steps:** $y = \displaystyle\int e^{-3x}\,dx = \frac{e^{-3x}}{-3} + K = -\frac13 e^{-3x} + K$. **(A)**.
+
+**Trap:** (C) multiplies by $-3$ instead of dividing (that is differentiating, not integrating). Check by differentiating (A): you get back $e^{-3x}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is'), stem_md = 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is
+', solution_md = '**Idea:** the right side depends on $x$ only, so integrate directly. See *What a differential equation is → Worked example 3*.
+
+**Steps:** $y = \displaystyle\int e^{-3x}\,dx = \frac{e^{-3x}}{-3} + K = -\frac13 e^{-3x} + K$. **(A)**.
+
+**Trap:** (C) multiplies by $-3$ instead of dividing (that is differentiating, not integrating). Check by differentiating (A): you get back $e^{-3x}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\dfrac13 e^{-3x} + K$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-\dfrac13 e^{3x} + K$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-3e^{-3x} + K$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-3e^{-x} + K$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following differential equation: $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$ Which one of the following options is correct?', 'Consider the following differential equation:
+
+$$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$
+
+Which one of the following options is correct?
+', '**Idea:** linear is about $y$, not $t$. See *What a differential equation is → Worked example 2*.
+
+**Steps:**
+- $y$, $y''$ and $y''''$ each appear to the first power and are never multiplied together: **linear**.
+- The coefficients $t^2$, $7t$, $8t$ change with $t$: time-varying, so (C) is false.
+- Only one independent variable $t$: an ODE, so (D) is false. Answer **(A)**.
+
+**Trap:** the $t^2$ and $8t$ do not make it nonlinear; only powers or products of $y$ and its derivatives would.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following differential equation: $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$ Which one of the following options is correct?'), stem_md = 'Consider the following differential equation:
+
+$$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$
+
+Which one of the following options is correct?
+', solution_md = '**Idea:** linear is about $y$, not $t$. See *What a differential equation is → Worked example 2*.
+
+**Steps:**
+- $y$, $y''$ and $y''''$ each appear to the first power and are never multiplied together: **linear**.
+- The coefficients $t^2$, $7t$, $8t$ change with $t$: time-varying, so (C) is false.
+- Only one independent variable $t$: an ODE, so (D) is false. Answer **(A)**.
+
+**Trap:** the $t^2$ and $8t$ do not make it nonlinear; only powers or products of $y$ and its derivatives would.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is a linear differential equation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is a nonlinear differential equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is a time-invariant differential equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is a second-order partial differential equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following differential equations is/are nonlinear?', 'Which of the following differential equations is/are nonlinear?
+', '**Idea:** look for $x$ times $x''$, or $x''$ inside another function. See *What a differential equation is → Worked example 2*.
+
+**Steps:**
+- (A) $t\,x + x''$: $t$ is not the unknown. Linear.
+- (B) $x\,\dfrac{dx}{dt}$: the unknown times its derivative. **Nonlinear**.
+- (C) $x\cos t - x''\sin t$: coefficients depend on $t$ only. Linear.
+- (D) $e^{dx/dt}$: the derivative inside an exponential. **Nonlinear**.
+- Answer: **(B) and (D)**.
+
+**Trap:** $\cos t$, $\sin t$, $e^{t}$ and $t^2$ are functions of the independent variable; they never make an equation nonlinear.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following differential equations is/are nonlinear?'), stem_md = 'Which of the following differential equations is/are nonlinear?
+', solution_md = '**Idea:** look for $x$ times $x''$, or $x''$ inside another function. See *What a differential equation is → Worked example 2*.
+
+**Steps:**
+- (A) $t\,x + x''$: $t$ is not the unknown. Linear.
+- (B) $x\,\dfrac{dx}{dt}$: the unknown times its derivative. **Nonlinear**.
+- (C) $x\cos t - x''\sin t$: coefficients depend on $t$ only. Linear.
+- (D) $e^{dx/dt}$: the derivative inside an exponential. **Nonlinear**.
+- Answer: **(B) and (D)**.
+
+**Trap:** $\cos t$, $\sin t$, $e^{t}$ and $t^2$ are functions of the independent variable; they never make an equation nonlinear.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$t\,x(t) + \dfrac{dx(t)}{dt} = t^2e^{t}, \quad x(0) = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac12 e^{t} + x(t)\dfrac{dx(t)}{dt} = 0, \quad x(0) = 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x(t)\cos t - \dfrac{dx(t)}{dt}\sin t = 1, \quad x(0) = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x(t) + e^{\left(\frac{dx(t)}{dt}\right)} = 1, \quad x(0) = 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(B) and (D) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(B) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(A) and (C) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(B), (C) and (D) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider ordinary differential equations given by $\dot x1(t) = 2x2(t)$ $\dot x2(t) = r(t)$ with initial conditions $x1(0) = 1$ and $x2(0) = 0$. If $r(t) =...', 'Consider ordinary differential equations given by
+
+$\dot x_1(t) = 2x_2(t)$
+
+$\dot x_2(t) = r(t)$
+
+with initial conditions $x_1(0) = 1$ and $x_2(0) = 0$.
+
+If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1$, $x_1(t) =$ __________ (round off to the nearest integer).
+', '**Idea:** solve the second equation first and feed it into the first. See *What a differential equation is → Worked example 6*.
+
+**Steps:**
+- For $t \ge 0$, $\dot x_2 = 1$ and $x_2(0) = 0$, so $x_2 = t$.
+- $\dot x_1 = 2t$, so $x_1 = 1 + t^2$.
+- $x_1(1) = 1 + 1 = 2$.
+
+**Trap:** 1 forgets the starting value $x_1(0) = 1$; 3 uses $x_1 = 1 + 2t$ (treating $x_2$ as 1 instead of $t$).
+', 'READY', 'NAT', 2, 2, 2, 'UNVERIFIED', 'gate-2025-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider ordinary differential equations given by $\dot x1(t) = 2x2(t)$ $\dot x2(t) = r(t)$ with initial conditions $x1(0) = 1$ and $x2(0) = 0$. If $r(t) =...'), stem_md = 'Consider ordinary differential equations given by
+
+$\dot x_1(t) = 2x_2(t)$
+
+$\dot x_2(t) = r(t)$
+
+with initial conditions $x_1(0) = 1$ and $x_2(0) = 0$.
+
+If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1$, $x_1(t) =$ __________ (round off to the nearest integer).
+', solution_md = '**Idea:** solve the second equation first and feed it into the first. See *What a differential equation is → Worked example 6*.
+
+**Steps:**
+- For $t \ge 0$, $\dot x_2 = 1$ and $x_2(0) = 0$, so $x_2 = t$.
+- $\dot x_1 = 2t$, so $x_1 = 1 + t^2$.
+- $x_1(1) = 1 + 1 = 2$.
+
+**Trap:** 1 forgets the starting value $x_1(0) = 1$; 3 uses $x_1 = 1 + 2t$ (treating $x_2$ as 1 instead of $t$).
+', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is (Round off to 2 decimal places). $$\frac{dy}{dt} =...', 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is __________ (Round off to 2 decimal places).
+
+$$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text{ and } y(0) = 0$$
+', '**Idea:** the right side depends on $t$ only, so $y(1) = \int_0^1$ of it; this integral has no neat closed form, so find it numerically. See *What a differential equation is → Worked example 7*.
+
+**Steps:**
+- $f(t) = \dfrac{e^{-0.01t}}{2 + 0.01t}$: $f(0) = 0.5$, $f(0.5) = \dfrac{0.99501}{2.005} = 0.49627$, $f(1) = \dfrac{0.99005}{2.01} = 0.49256$.
+- Simpson''s rule with $h = 0.5$: $\dfrac{0.5}{3}\big[0.5 + 4(0.49627) + 0.49256\big] = \dfrac{2.97764}{6} = 0.4963$.
+- Rounded to 2 decimals: **0.50**.
+
+**Trap:** because $\alpha$ is so small, $f(t)$ stays close to $\tfrac12$ all the way, which is a quick check on the answer.
+', 'READY', 'NAT', 0.49, 0.51, 2, 'UNVERIFIED', 'gate-2023-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is (Round off to 2 decimal places). $$\frac{dy}{dt} =...'), stem_md = 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is __________ (Round off to 2 decimal places).
+
+$$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text{ and } y(0) = 0$$
+', solution_md = '**Idea:** the right side depends on $t$ only, so $y(1) = \int_0^1$ of it; this integral has no neat closed form, so find it numerically. See *What a differential equation is → Worked example 7*.
+
+**Steps:**
+- $f(t) = \dfrac{e^{-0.01t}}{2 + 0.01t}$: $f(0) = 0.5$, $f(0.5) = \dfrac{0.99501}{2.005} = 0.49627$, $f(1) = \dfrac{0.99005}{2.01} = 0.49256$.
+- Simpson''s rule with $h = 0.5$: $\dfrac{0.5}{3}\big[0.5 + 4(0.49627) + 0.49256\big] = \dfrac{2.97764}{6} = 0.4963$.
+- Rounded to 2 decimals: **0.50**.
+
+**Trap:** because $\alpha$ is so small, $f(t)$ stays close to $\tfrac12$ all the way, which is a quick check on the answer.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.50', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.37', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-first-order-linear';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'With initial condition $x(1) = 0.5$, the solution of the differential equation $$t\frac{dx}{dt} + x = t$$ is', 'With initial condition $x(1) = 0.5$, the solution of the differential equation
+
+$$t\frac{dx}{dt} + x = t$$
+
+is
+', '**Idea:** the left side is the derivative of a product. See *Linear first-order equations → Worked example 2*.
+
+**Steps:**
+- $t\dfrac{dx}{dt} + x = \dfrac{d}{dt}(tx)$, so $tx = \dfrac{t^2}{2} + C$.
+- $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
+- $x = \dfrac{t}{2}$. **(D)**.
+
+**Trap:** (A), (B) and (C) all give $x(1) = 0.5$ too, so the starting value alone cannot decide; put each into the equation. For (D): $t \cdot \tfrac12 + \tfrac t2 = t$. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With initial condition $x(1) = 0.5$, the solution of the differential equation $$t\frac{dx}{dt} + x = t$$ is'), stem_md = 'With initial condition $x(1) = 0.5$, the solution of the differential equation
+
+$$t\frac{dx}{dt} + x = t$$
+
+is
+', solution_md = '**Idea:** the left side is the derivative of a product. See *Linear first-order equations → Worked example 2*.
+
+**Steps:**
+- $t\dfrac{dx}{dt} + x = \dfrac{d}{dt}(tx)$, so $tx = \dfrac{t^2}{2} + C$.
+- $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
+- $x = \dfrac{t}{2}$. **(D)**.
+
+**Trap:** (A), (B) and (C) all give $x(1) = 0.5$ too, so the starting value alone cannot decide; put each into the equation. For (D): $t \cdot \tfrac12 + \tfrac t2 = t$. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = t - \dfrac12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x = t^2 - \dfrac12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x = \dfrac{t^2}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = \dfrac{t}{2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-first-order-linear';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-q38';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q38')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is .', 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is __________.
+', '**Idea:** $i'' = ki$ gives $i(t) = i(t_0)\,e^{k(t - t_0)}$. See *Linear first-order equations → Worked example 4*.
+
+**Steps:**
+- $k = 0.2$, $t_0 = 4$: $i(t) = 10\,e^{0.2(t - 4)}$.
+- $i(-5) = 10\,e^{0.2(-9)} = 10\,e^{-1.8} = 10 \times 0.1653 = 1.65$.
+
+**Trap:** $\dfrac{di}{dt} - 0.2i = 0$ means **growth** ($i'' = +0.2i$), so going back in time $i$ gets smaller. 60.50 uses the wrong sign. Official key: 1.6 to 1.7.
+', 'READY', 'NAT', 1.6, 1.7, 1, 'OFFICIAL_KEY', 'gate-2015-s2-q38', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is .'), stem_md = 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is __________.
+', solution_md = '**Idea:** $i'' = ki$ gives $i(t) = i(t_0)\,e^{k(t - t_0)}$. See *Linear first-order equations → Worked example 4*.
+
+**Steps:**
+- $k = 0.2$, $t_0 = 4$: $i(t) = 10\,e^{0.2(t - 4)}$.
+- $i(-5) = 10\,e^{0.2(-9)} = 10\,e^{-1.8} = 10 \times 0.1653 = 1.65$.
+
+**Trap:** $\dfrac{di}{dt} - 0.2i = 0$ means **growth** ($i'' = +0.2i$), so going back in time $i$ gets smaller. 60.50 uses the wrong sign. Official key: 1.6 to 1.7.
+', status = 'READY', answer_type = 'NAT', nat_min = 1.6, nat_max = 1.7, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q38');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.65', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '60.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.07', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.37', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-first-order-linear';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is . $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$', 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is __________.
+
+$$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
+', '**Idea:** rewrite as $y'' + y = 2x$ and use the integrating factor $e^{x}$. See *Linear first-order equations → Worked example 3*.
+
+**Steps:**
+- $ye^{x} = \int 2x\,e^{x}\,dx = (2x - 2)e^{x} + C$, so $y = 2x - 2 + Ce^{-x}$.
+- $y(0) = -2 + C = 1$, so $C = 3$: $y = 2x - 2 + 3e^{-x}$.
+- At $x = \ln 2$: $e^{-x} = \tfrac12$, so $y = 2(0.6931) - 2 + 1.5 = 0.886$.
+
+**Trap:** forgetting the $-2$ from integrating by parts gives 1.886. Official key: 0.8774 to 0.8952.
+', 'READY', 'NAT', 0.8774, 0.8952, 2, 'OFFICIAL_KEY', 'gate-2020-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is . $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$'), stem_md = 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is __________.
+
+$$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
+', solution_md = '**Idea:** rewrite as $y'' + y = 2x$ and use the integrating factor $e^{x}$. See *Linear first-order equations → Worked example 3*.
+
+**Steps:**
+- $ye^{x} = \int 2x\,e^{x}\,dx = (2x - 2)e^{x} + C$, so $y = 2x - 2 + Ce^{-x}$.
+- $y(0) = -2 + C = 1$, so $C = 3$: $y = 2x - 2 + 3e^{-x}$.
+- At $x = \ln 2$: $e^{-x} = \tfrac12$, so $y = 2(0.6931) - 2 + 1.5 = 0.886$.
+
+**Trap:** forgetting the $-2$ from integrating by parts gives 1.886. Official key: 0.8774 to 0.8952.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.8774, nat_max = 0.8952, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.886', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.886', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.693', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-first-order-linear';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential...', 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential equation when $t$ belongs to the interval
+', '**Idea:** in standard form, $P$ and $Q$ must be continuous on an interval that contains the start point. See *Linear first-order equations → Worked example 5*.
+
+**Steps:**
+- Divide by $t^2 - 81$: $P = \dfrac{5t}{t^2 - 81}$, $Q = \dfrac{\sin t}{t^2 - 81}$. Both break at $t = \pm 9$.
+- The start point $t = 1$ lies in $(-9, 9)$, so a unique solution is sure on any open interval inside $(-9, 9)$ that contains 1.
+- (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
+
+**Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential...'), stem_md = 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential equation when $t$ belongs to the interval
+', solution_md = '**Idea:** in standard form, $P$ and $Q$ must be continuous on an interval that contains the start point. See *Linear first-order equations → Worked example 5*.
+
+**Steps:**
+- Divide by $t^2 - 81$: $P = \dfrac{5t}{t^2 - 81}$, $Q = \dfrac{\sin t}{t^2 - 81}$. Both break at $t = \pm 9$.
+- The start point $t = 1$ lies in $(-9, 9)$, so a unique solution is sure on any open interval inside $(-9, 9)$ that contains 1.
+- (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
+
+**Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$(-2, 2)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(-10, 10)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(-10, 2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(0, 10)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-q3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The solution for the differential equation $$\frac{d^2x}{dt^2} = -9x,$$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 1$, is', 'The solution for the differential equation
+
+$$\frac{d^2x}{dt^2} = -9x,$$
+
+with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, is
+', '**Idea:** $x'''' + 9x = 0$ has roots $\pm 3i$, so $x = C_1\cos 3t + C_2\sin 3t$. See *Linear equations with constant coefficients → Worked example 5*.
+
+**Steps:**
+- $x(0) = C_1 = 1$.
+- $x''(0) = 3C_2 = 1$, so $C_2 = \tfrac13$.
+- $x = \cos 3t + \tfrac13\sin 3t$. **(C)**.
+
+**Trap:** (B) and (D) also start at 1, but contain terms ($\tfrac23$, $t$) that do not solve $x'''' = -9x$. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution for the differential equation $$\frac{d^2x}{dt^2} = -9x,$$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 1$, is'), stem_md = 'The solution for the differential equation
+
+$$\frac{d^2x}{dt^2} = -9x,$$
+
+with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, is
+', solution_md = '**Idea:** $x'''' + 9x = 0$ has roots $\pm 3i$, so $x = C_1\cos 3t + C_2\sin 3t$. See *Linear equations with constant coefficients → Worked example 5*.
+
+**Steps:**
+- $x(0) = C_1 = 1$.
+- $x''(0) = 3C_2 = 1$, so $C_2 = \tfrac13$.
+- $x = \cos 3t + \tfrac13\sin 3t$. **(C)**.
+
+**Trap:** (B) and (D) also start at 1, but contain terms ($\tfrac23$, $t$) that do not solve $x'''' = -9x$. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$t^2 + t + 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin 3t + \frac13\cos 3t + \frac23$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\frac13\sin 3t + \cos 3t$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\cos 3t + t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 0$,...', 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 0$, the solution is
+', '**Idea:** two real roots. See *Linear equations with constant coefficients → Worked example 2*.
+
+**Steps:**
+- $m^2 + 6m + 8 = 0$, so $m = -2, -4$, and only (B) and (D) have these exponents.
+- $x = C_1e^{-2t} + C_2e^{-4t}$: $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$.
+- $C_1 = 2$, $C_2 = -1$: $x = 2e^{-2t} - e^{-4t}$. **(B)**.
+
+**Trap:** (D) has the right exponents but $x(0) = 3$. Check $x(0)$ in every option.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 0$,...'), stem_md = 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 0$, the solution is
+', solution_md = '**Idea:** two real roots. See *Linear equations with constant coefficients → Worked example 2*.
+
+**Steps:**
+- $m^2 + 6m + 8 = 0$, so $m = -2, -4$, and only (B) and (D) have these exponents.
+- $x = C_1e^{-2t} + C_2e^{-4t}$: $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$.
+- $C_1 = 2$, $C_2 = -1$: $x = 2e^{-2t} - e^{-4t}$. **(B)**.
+
+**Trap:** (D) has the right exponents but $x(0) = 3$. Check $x(0)$ in every option.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x(t) = 2e^{-6t} - e^{-2t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x(t) = 2e^{-2t} - e^{-4t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x(t) = -e^{-6t} + 2e^{-4t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x(t) = e^{-2t} + 2e^{-4t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-q37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$....', 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$. The value of $\dfrac{dy}{dt}(0)$ is __________.
+', '**Idea:** find $C_1, C_2$ from the two given values, then differentiate. See *Linear equations with constant coefficients → Worked example 4*.
+
+**Steps:**
+- $m^2 + 5m + 6 = 0$, so $m = -2, -3$: $y = C_1e^{-2t} + C_2e^{-3t}$.
+- $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e - 1}{e^3} = 3e^{-2} - e^{-3}$, which matches $C_1 = 3$, $C_2 = -1$. And $C_1 + C_2 = 2 = y(0)$.
+- $y''(0) = -2C_1 - 3C_2 = -6 + 3 = -3$.
+
+**Trap:** split the given $y(1)$ into $e^{-2}$ and $e^{-3}$ parts; then the constants can be read off. Official key: −3.
+', 'READY', 'NAT', -3, -3, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$....'), stem_md = 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$. The value of $\dfrac{dy}{dt}(0)$ is __________.
+', solution_md = '**Idea:** find $C_1, C_2$ from the two given values, then differentiate. See *Linear equations with constant coefficients → Worked example 4*.
+
+**Steps:**
+- $m^2 + 5m + 6 = 0$, so $m = -2, -3$: $y = C_1e^{-2t} + C_2e^{-3t}$.
+- $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e - 1}{e^3} = 3e^{-2} - e^{-3}$, which matches $C_1 = 3$, $C_2 = -1$. And $C_1 + C_2 = 2 = y(0)$.
+- $y''(0) = -2C_1 - 3C_2 = -6 + 3 = -3$.
+
+**Trap:** split the given $y(1)$ into $e^{-2}$ and $e^{-3}$ parts; then the constants can be read off. Official key: −3.
+', status = 'READY', answer_type = 'NAT', nat_min = -3, nat_max = -3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '-3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '-5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '-1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....', 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
+', '**Idea:** repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 4*.
+
+**Steps:**
+- $y(0) = C_1 = 1$.
+- $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
+- $y = (1 + 2t)e^{-t}$ and $y(2) = 5e^{-2}$. **(B)**.
+
+**Trap:** at $t = 2$ the factor is $e^{-2}$, which rules out (A) and (C) at once. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....'), stem_md = 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
+', solution_md = '**Idea:** repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 4*.
+
+**Steps:**
+- $y(0) = C_1 = 1$.
+- $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
+- $y = (1 + 2t)e^{-t}$ and $y(2) = 5e^{-2}$. **(B)**.
+
+**Trap:** at $t = 2$ the factor is $e^{-2}$, which rules out (A) and (C) at once. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$5e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$5e^{-2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$7e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$7e^{-2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...', 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes the unit step function),
+', '**Idea:** repeated root $-1$: $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+**Steps:**
+- $y(0) = C_1 = 0$.
+- $y''(0) = C_2 + (-1)C_1 = C_2 = 1$.
+- $y = te^{-t}$ for $t > 0$. **(A)**.
+
+**Trap:** only (A) starts at 0; (B) and (D) start at 1 and (C) at $-1$. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...'), stem_md = 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes the unit step function),
+', solution_md = '**Idea:** repeated root $-1$: $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+**Steps:**
+- $y(0) = C_1 = 0$.
+- $y''(0) = C_2 + (-1)C_1 = C_2 = 1$.
+- $y = te^{-t}$ for $t > 0$. **(A)**.
+
+**Trap:** only (A) starts at 0; (B) and (D) start at 1 and (C) at $-1$. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$te^{-t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(e^{-t} - te^{-t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(-e^{-t} + te^{-t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...', 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is __________.
+', '**Idea:** repeated root $+2$: $y = (C_1 + C_2x)e^{2x}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+**Steps:**
+- $y(0) = C_1 = 0$, so $y = C_2x\,e^{2x}$.
+- $y''(0) = C_2 + 2C_1 = C_2 = 1$.
+- $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
+
+**Trap:** the root is $+2$ here (note $-4y''$). 3.69 comes from writing $y''(0) = 2C_2$; 0 forgets the $C_2x$ term. Official key: 7.0 to 7.5.
+', 'READY', 'NAT', 7.0, 7.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...'), stem_md = 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is __________.
+', solution_md = '**Idea:** repeated root $+2$: $y = (C_1 + C_2x)e^{2x}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+**Steps:**
+- $y(0) = C_1 = 0$, so $y = C_2x\,e^{2x}$.
+- $y''(0) = C_2 + 2C_1 = C_2 = 1$.
+- $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
+
+**Trap:** the root is $+2$ here (note $-4y''$). 3.69 comes from writing $y''(0) = 2C_2$; 0 forgets the $C_2x$ term. Official key: 7.0 to 7.5.
+', status = 'READY', answer_type = 'NAT', nat_min = 7.0, nat_max = 7.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7.39', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.69', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.72', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the second-order differential equation $$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$ with initial conditions $$y(0) = 1, \qquad...', 'Consider the second-order differential equation
+
+$$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$
+
+with initial conditions
+
+$$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
+
+The solution is given by
+', '**Idea:** complex roots $\alpha \pm i\beta$, and $y''(0) = \alpha C_1 + \beta C_2$. See *Linear equations with constant coefficients → Worked example 6*.
+
+**Steps:**
+- $m^2 + m + 1 = 0$: $m = -\tfrac12 \pm i\tfrac{\sqrt3}{2}$, so $y = e^{-x/2}\big(C_1\cos\tfrac{\sqrt3 x}{2} + C_2\sin\tfrac{\sqrt3 x}{2}\big)$.
+- $y(0) = C_1 = 1$ (all four options pass this).
+- $y''(0) = -\tfrac12 + \tfrac{\sqrt3}{2}C_2 = 1$, so $C_2 = \tfrac{3}{\sqrt3} = \sqrt3$. **(A)**.
+
+**Trap:** (B) is the answer for $y''(0) = 0$; forgetting the $-\tfrac12$ from the decay gives $C_2 = \tfrac{2}{\sqrt3}$, which is not an option.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the second-order differential equation $$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$ with initial conditions $$y(0) = 1, \qquad...'), stem_md = 'Consider the second-order differential equation
+
+$$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$
+
+with initial conditions
+
+$$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
+
+The solution is given by
+', solution_md = '**Idea:** complex roots $\alpha \pm i\beta$, and $y''(0) = \alpha C_1 + \beta C_2$. See *Linear equations with constant coefficients → Worked example 6*.
+
+**Steps:**
+- $m^2 + m + 1 = 0$: $m = -\tfrac12 \pm i\tfrac{\sqrt3}{2}$, so $y = e^{-x/2}\big(C_1\cos\tfrac{\sqrt3 x}{2} + C_2\sin\tfrac{\sqrt3 x}{2}\big)$.
+- $y(0) = C_1 = 1$ (all four options pass this).
+- $y''(0) = -\tfrac12 + \tfrac{\sqrt3}{2}C_2 = 1$, so $C_2 = \tfrac{3}{\sqrt3} = \sqrt3$. **(A)**.
+
+**Trap:** (B) is the answer for $y''(0) = 0$; forgetting the $-\tfrac12$ from the decay gives $C_2 = \tfrac{2}{\sqrt3}$, which is not an option.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \frac{1}{\sqrt3}\sin\left(\frac{\sqrt3 x}{2}\right)\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) - \frac{1}{\sqrt3}\sin\left(\frac{\sqrt3 x}{2}\right)\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) - \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-particular-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the differential equation $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|{t=0^-} = -2 \text{ and }...', 'Consider the differential equation
+
+$$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|_{t=0^-} = -2 \text{ and } \left.\frac{dy}{dt}\right|_{t=0^-} = 0.$$
+
+The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
+', '**Idea:** an impulse makes $y''$ jump by 1 when the coefficient of $y''''$ is 1. See *Non-homogeneous equations and the particular integral → Worked example 7*.
+
+**Steps:**
+- Integrate both sides from $0^-$ to $0^+$. $y$ and $y''$ stay finite, so their integrals over zero width vanish.
+- Left: $y''(0^+) - y''(0^-)$. Right: $\int \delta = 1$.
+- $y''(0^+) = 0 + 1 = 1$. **(D)**.
+
+**Trap:** $y(0^-) = -2$ does not matter for this question; it would matter for $y''''(0^+)$. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|{t=0^-} = -2 \text{ and }...'), stem_md = 'Consider the differential equation
+
+$$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|_{t=0^-} = -2 \text{ and } \left.\frac{dy}{dt}\right|_{t=0^-} = 0.$$
+
+The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
+', solution_md = '**Idea:** an impulse makes $y''$ jump by 1 when the coefficient of $y''''$ is 1. See *Non-homogeneous equations and the particular integral → Worked example 7*.
+
+**Steps:**
+- Integrate both sides from $0^-$ to $0^+$. $y$ and $y''$ stay finite, so their integrals over zero width vanish.
+- Left: $y''(0^+) - y''(0^-)$. Right: $\int \delta = 1$.
+- $y''(0^+) = 0 + 1 = 1$. **(D)**.
+
+**Trap:** $y(0^-) = -2$ does not matter for this question; it would matter for $y''''(0^+)$. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-particular-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-cauchy-euler';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for...', 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for $x > 0$?
+', '**Idea:** a Cauchy-Euler equation; try $y = x^m$. See *Cauchy-Euler equations → Worked example 1*.
+
+**Steps:**
+- $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = 1$ or $-1$.
+- Solutions: $x$ and $x^{-1} = 1/x$. Only $1/x$ is offered. **(C)**.
+- Check: $y = x^{-1}$, $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$.
+
+**Trap:** $x^2$ gives $2x^2 + 2x^2 - x^2 = 3x^2 \ne 0$. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for...'), stem_md = 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for $x > 0$?
+', solution_md = '**Idea:** a Cauchy-Euler equation; try $y = x^m$. See *Cauchy-Euler equations → Worked example 1*.
+
+**Steps:**
+- $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = 1$ or $-1$.
+- Solutions: $x$ and $x^{-1} = 1/x$. Only $1/x$ is offered. **(C)**.
+- Check: $y = x^{-1}$, $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$.
+
+**Trap:** $x^2$ gives $2x^2 + 2x^2 - x^2 = 3x^2 \ne 0$. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{x}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/x$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\ln x$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-cauchy-euler');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-pde';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The partial differential equation $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial...', 'The partial differential equation
+
+$$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0; \text{ where } c \ne 0$$
+
+is known as
+', '**Idea:** count the time derivatives. See *Partial differential equations → Worked example 1*.
+
+**Steps:** it reads $u_{tt} = c^2(u_{xx} + u_{yy})$: a **second** derivative in time equal to $c^2\nabla^2u$. That is the wave equation. **(B)**.
+
+**Trap:** the heat equation has only $\dfrac{\partial u}{\partial t}$; Laplace and Poisson have no time derivative at all. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The partial differential equation $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial...'), stem_md = 'The partial differential equation
+
+$$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0; \text{ where } c \ne 0$$
+
+is known as
+', solution_md = '**Idea:** count the time derivatives. See *Partial differential equations → Worked example 1*.
+
+**Steps:** it reads $u_{tt} = c^2(u_{xx} + u_{yy})$: a **second** derivative in time equal to $c^2\nabla^2u$. That is the wave equation. **(B)**.
+
+**Trap:** the heat equation has only $\dfrac{\partial u}{\partial t}$; Laplace and Poisson have no time derivative at all. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'heat equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'wave equation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Poisson''s equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Laplace equation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-pde');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
@@ -11883,10 +13485,11 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineeri
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '30') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '33') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '34') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '31') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300', 'differential-equations-27') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

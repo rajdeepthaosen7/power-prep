@@ -1,0 +1,273 @@
+# Differential equations PYQs, part 2: constant coefficients, particular integrals, Cauchy-Euler, PDEs (Dec 2026).
+# GATE EE 2010-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S1-Q4, S2-Q8 and S2-Q30 moved here from content/gate-papers/2016-set1.yml and 2016-set2.yml (same keys),
+# now that their chapter is written.
+
+# ---------------- Linear equations with constant coefficients ----------------
+
+- key: gate-2014-s1-q3
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2014, q: "S1-Q3", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The solution for the differential equation
+
+    $$\frac{d^2x}{dt^2} = -9x,$$
+
+    with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, is
+  options:
+    - {label: A, md: '$t^2 + t + 1$'}
+    - {label: B, md: '$\sin 3t + \frac13\cos 3t + \frac23$'}
+    - {label: C, md: '$\frac13\sin 3t + \cos 3t$', correct: true}
+    - {label: D, md: '$\cos 3t + t$'}
+  solution: |
+    **Idea:** $x'' + 9x = 0$ has roots $\pm 3i$, so $x = C_1\cos 3t + C_2\sin 3t$. See *Linear equations with constant coefficients → Worked example 5*.
+
+    **Steps:**
+    - $x(0) = C_1 = 1$.
+    - $x'(0) = 3C_2 = 1$, so $C_2 = \tfrac13$.
+    - $x = \cos 3t + \tfrac13\sin 3t$. **(C)**.
+
+    **Trap:** (B) and (D) also start at 1, but contain terms ($\tfrac23$, $t$) that do not solve $x'' = -9x$. Official key: C.
+
+- key: gate-2010-29
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2010, q: "29", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 0$, the solution is
+  options:
+    - {label: A, md: '$x(t) = 2e^{-6t} - e^{-2t}$'}
+    - {label: B, md: '$x(t) = 2e^{-2t} - e^{-4t}$', correct: true}
+    - {label: C, md: '$x(t) = -e^{-6t} + 2e^{-4t}$'}
+    - {label: D, md: '$x(t) = e^{-2t} + 2e^{-4t}$'}
+  solution: |
+    **Idea:** two real roots. See *Linear equations with constant coefficients → Worked example 2*.
+
+    **Steps:**
+    - $m^2 + 6m + 8 = 0$, so $m = -2, -4$, and only (B) and (D) have these exponents.
+    - $x = C_1e^{-2t} + C_2e^{-4t}$: $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$.
+    - $C_1 = 2$, $C_2 = -1$: $x = 2e^{-2t} - e^{-4t}$. **(B)**.
+
+    **Trap:** (D) has the right exponents but $x(0) = 3$. Check $x(0)$ in every option.
+
+- key: gate-2015-s1-q37
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2015, q: "S1-Q37", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: -3, max: -3}
+  stem: |
+    A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$. The value of $\dfrac{dy}{dt}(0)$ is __________.
+  options:
+    - {label: A, md: '-3', correct: true}
+    - {label: B, md: '3'}
+    - {label: C, md: '-5'}
+    - {label: D, md: '-1'}
+  solution: |
+    **Idea:** find $C_1, C_2$ from the two given values, then differentiate. See *Linear equations with constant coefficients → Worked example 4*.
+
+    **Steps:**
+    - $m^2 + 5m + 6 = 0$, so $m = -2, -3$: $y = C_1e^{-2t} + C_2e^{-3t}$.
+    - $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e - 1}{e^3} = 3e^{-2} - e^{-3}$, which matches $C_1 = 3$, $C_2 = -1$. And $C_1 + C_2 = 2 = y(0)$.
+    - $y'(0) = -2C_1 - 3C_2 = -6 + 3 = -3$.
+
+    **Trap:** split the given $y(1)$ into $e^{-2}$ and $e^{-3}$ parts; then the constants can be read off. Official key: −3.
+
+- key: gate2016-s1-q4
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2016, q: "S1-Q4", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
+  options:
+    - {label: A, md: '$5e^{-1}$'}
+    - {label: B, md: '$5e^{-2}$', correct: true}
+    - {label: C, md: '$7e^{-1}$'}
+    - {label: D, md: '$7e^{-2}$'}
+  solution: |
+    **Idea:** repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 4*.
+
+    **Steps:**
+    - $y(0) = C_1 = 1$.
+    - $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
+    - $y = (1 + 2t)e^{-t}$ and $y(2) = 5e^{-2}$. **(B)**.
+
+    **Trap:** at $t = 2$ the factor is $e^{-2}$, which rules out (A) and (C) at once. Official key: B.
+
+- key: gate2016-s2-q8
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2016, q: "S2-Q8", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The solution of the differential equation, for $t > 0$, $y''(t) + 2y'(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y'(0) = 1$, is ($u(t)$ denotes the unit step function),
+  options:
+    - {label: A, md: '$te^{-t}u(t)$', correct: true}
+    - {label: B, md: '$(e^{-t} - te^{-t})u(t)$'}
+    - {label: C, md: '$(-e^{-t} + te^{-t})u(t)$'}
+    - {label: D, md: '$e^{-t}u(t)$'}
+  solution: |
+    **Idea:** repeated root $-1$: $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+    **Steps:**
+    - $y(0) = C_1 = 0$.
+    - $y'(0) = C_2 + (-1)C_1 = C_2 = 1$.
+    - $y = te^{-t}$ for $t > 0$. **(A)**.
+
+    **Trap:** only (A) starts at 0; (B) and (D) start at 1 and (C) at $-1$. Official key: A.
+
+- key: gate2016-s2-q30
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2016, q: "S2-Q30", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 7.0, max: 7.5}
+  stem: |
+    Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is __________.
+  options:
+    - {label: A, md: '7.39', correct: true}
+    - {label: B, md: '3.69'}
+    - {label: C, md: '2.72'}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** repeated root $+2$: $y = (C_1 + C_2x)e^{2x}$. See *Linear equations with constant coefficients → Worked example 3*.
+
+    **Steps:**
+    - $y(0) = C_1 = 0$, so $y = C_2x\,e^{2x}$.
+    - $y'(0) = C_2 + 2C_1 = C_2 = 1$.
+    - $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
+
+    **Trap:** the root is $+2$ here (note $-4y'$). 3.69 comes from writing $y'(0) = 2C_2$; 0 forgets the $C_2x$ term. Official key: 7.0 to 7.5.
+
+- key: gate-2026-50
+  topic: de-constant-coefficients
+  sources: [{code: GATE-2026, q: "50", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the second-order differential equation
+
+    $$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$
+
+    with initial conditions
+
+    $$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
+
+    The solution is given by
+  options:
+    - {label: A, md: '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$', correct: true}
+    - {label: B, md: '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \frac{1}{\sqrt3}\sin\left(\frac{\sqrt3 x}{2}\right)\right)$'}
+    - {label: C, md: '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) - \frac{1}{\sqrt3}\sin\left(\frac{\sqrt3 x}{2}\right)\right)$'}
+    - {label: D, md: '$y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) - \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$'}
+  solution: |
+    **Idea:** complex roots $\alpha \pm i\beta$, and $y'(0) = \alpha C_1 + \beta C_2$. See *Linear equations with constant coefficients → Worked example 6*.
+
+    **Steps:**
+    - $m^2 + m + 1 = 0$: $m = -\tfrac12 \pm i\tfrac{\sqrt3}{2}$, so $y = e^{-x/2}\big(C_1\cos\tfrac{\sqrt3 x}{2} + C_2\sin\tfrac{\sqrt3 x}{2}\big)$.
+    - $y(0) = C_1 = 1$ (all four options pass this).
+    - $y'(0) = -\tfrac12 + \tfrac{\sqrt3}{2}C_2 = 1$, so $C_2 = \tfrac{3}{\sqrt3} = \sqrt3$. **(A)**.
+
+    **Trap:** (B) is the answer for $y'(0) = 0$; forgetting the $-\tfrac12$ from the decay gives $C_2 = \tfrac{2}{\sqrt3}$, which is not an option.
+
+# ---------------- Non-homogeneous equations and the particular integral ----------------
+
+- key: gate-2012-39
+  topic: de-particular-integrals
+  sources: [{code: GATE-2012, q: "39", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the differential equation
+
+    $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|_{t=0^-} = -2 \text{ and } \left.\frac{dy}{dt}\right|_{t=0^-} = 0.$$
+
+    The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
+  options:
+    - {label: A, md: '$-2$'}
+    - {label: B, md: '$-1$'}
+    - {label: C, md: '0'}
+    - {label: D, md: '1', correct: true}
+  solution: |
+    **Idea:** an impulse makes $y'$ jump by 1 when the coefficient of $y''$ is 1. See *Non-homogeneous equations and the particular integral → Worked example 7*.
+
+    **Steps:**
+    - Integrate both sides from $0^-$ to $0^+$. $y$ and $y'$ stay finite, so their integrals over zero width vanish.
+    - Left: $y'(0^+) - y'(0^-)$. Right: $\int \delta = 1$.
+    - $y'(0^+) = 0 + 1 = 1$. **(D)**.
+
+    **Trap:** $y(0^-) = -2$ does not matter for this question; it would matter for $y''(0^+)$. Official key: D.
+
+# ---------------- Cauchy-Euler equations ----------------
+
+- key: gate-2014-s2-q5
+  topic: de-cauchy-euler
+  sources: [{code: GATE-2014, q: "S2-Q5", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for $x > 0$?
+  options:
+    - {label: A, md: '$e^{x}$'}
+    - {label: B, md: '$x^2$'}
+    - {label: C, md: '$1/x$', correct: true}
+    - {label: D, md: '$\ln x$'}
+  solution: |
+    **Idea:** a Cauchy-Euler equation; try $y = x^m$. See *Cauchy-Euler equations → Worked example 1*.
+
+    **Steps:**
+    - $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = 1$ or $-1$.
+    - Solutions: $x$ and $x^{-1} = 1/x$. Only $1/x$ is offered. **(C)**.
+    - Check: $y = x^{-1}$, $y' = -x^{-2}$, $y'' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$.
+
+    **Trap:** $x^2$ gives $2x^2 + 2x^2 - x^2 = 3x^2 \ne 0$. Official key: C.
+
+# ---------------- Partial differential equations ----------------
+
+- key: gate-2019-3
+  topic: de-pde
+  sources: [{code: GATE-2019, q: "3", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The partial differential equation
+
+    $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0; \text{ where } c \ne 0$$
+
+    is known as
+  options:
+    - {label: A, md: 'heat equation'}
+    - {label: B, md: 'wave equation', correct: true}
+    - {label: C, md: "Poisson's equation"}
+    - {label: D, md: 'Laplace equation'}
+  solution: |
+    **Idea:** count the time derivatives. See *Partial differential equations → Worked example 1*.
+
+    **Steps:** it reads $u_{tt} = c^2(u_{xx} + u_{yy})$: a **second** derivative in time equal to $c^2\nabla^2u$. That is the wave equation. **(B)**.
+
+    **Trap:** the heat equation has only $\dfrac{\partial u}{\partial t}$; Laplace and Poisson have no time derivative at all. Official key: B.

@@ -8,6 +8,7 @@
 # Q33 is written in Engineering Maths Ch3 (questions-2.yml), so it is not here.
 # Q9 and Q31 are written in Engineering Maths Ch4 (questions-2.yml), so they are not here.
 # Q6 is written in Engineering Maths Ch5 (questions-1.yml), so it is not here.
+# Q8 and Q30 are written in Engineering Maths Ch6 (questions-2.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -83,29 +84,6 @@ questions:
       3. Highest frequency $= 5 + 1 = 6$ kHz.
 
       **Answer: 6 kHz.**
-  - n: 8
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: differential-equations-27
-    stem: |
-      The solution of the differential equation, for $t > 0$, $y''(t) + 2y'(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y'(0) = 1$,
-      is ($u(t)$ denotes the unit step function),
-    options:
-      - {label: A, md: "$te^{-t}u(t)$", correct: true}
-      - {label: B, md: "$(e^{-t} - te^{-t})u(t)$"}
-      - {label: C, md: "$(-e^{-t} + te^{-t})u(t)$"}
-      - {label: D, md: "$e^{-t}u(t)$"}
-    solution: |
-      **Idea used:** the characteristic equation $m^2 + 2m + 1 = (m + 1)^2 = 0$ has a repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$.
-
-      1. $y(0) = C_1 = 0$.
-      2. $y = C_2 t e^{-t}$, so $y' = C_2(1 - t)e^{-t}$ and $y'(0) = C_2 = 1$.
-      3. $y = te^{-t}$ for $t > 0$.
-
-      **Without a calculator:** only (A) starts at 0 ($y(0) = 0$); (B) and (D) start at 1 and (C) at $-1$.
-
-      **Answer: (A).**
   - n: 10
     marks: 1
     type: MCQ
@@ -555,33 +533,6 @@ questions:
       band-limited, but that does not matter after multiplying.
 
       **Answer: (B).**
-  - n: 30
-    marks: 2
-    type: NAT
-    nat: {min: 7.0, max: 7.5}
-    difficulty: 2
-    topic: differential-equations-27
-    stem: |
-      Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions
-      $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is _________.
-    options:
-      - {label: A, md: "7.39", correct: true}
-      - {label: B, md: "3.69"}
-      - {label: C, md: "2.72"}
-      - {label: D, md: "0"}
-    solution: |
-      **Idea used:** repeated root $m$ gives $y = (A + Bx)e^{mx}$.
-
-      1. Auxiliary equation: $m^2 - 4m + 4 = 0$, so $(m - 2)^2 = 0$, $m = 2, 2$.
-      2. $y = (A + Bx)e^{2x}$.
-      3. $y(0) = A = 0$, so $y = Bx\,e^{2x}$.
-      4. $y' = B e^{2x}(1 + 2x)$; at $x = 0$: $y'(0) = B = 1$.
-      5. $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
-
-      **Without a calculator:** $e \approx 2.718$ and $e^2 \approx 7.39$ (worth remembering). Slips: 3.69 ($e^2/2$)
-      comes from writing $y'(0) = 2B$; 2.72 uses $e^{x}$; 0 forgets the $Bx$ term of a repeated root.
-
-      **Answer: 7.39.**
   - n: 34
     marks: 2
     type: NAT

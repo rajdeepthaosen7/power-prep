@@ -1,0 +1,124 @@
+When the right side is not zero, the answer has two parts: the **complementary function** (the answer to the zero-right-side equation, from the last lesson) and one **particular integral** that produces the right side. This lesson shows how to guess that particular integral, and what an impulse on the right side does.
+
+## Complete solution = CF + PI
+
+```definition
+- For $a\,y'' + b\,y' + c\,y = R(x)$: $\;y = y_c + y_p$.
+- $y_c$, the **complementary function (CF)**, solves $ay'' + by' + cy = 0$ and holds both constants.
+- $y_p$, a **particular integral (PI)**, is any one function that gives $R(x)$. It has no constants.
+- Use the starting values only **after** adding $y_c$ and $y_p$.
+```
+
+| Right side $R(x)$ | Try for $y_p$ |
+|---|---|
+| a constant $k$ | a constant $A$; for $y'' + by' + cy = k$ with $c \ne 0$, $y_p = k/c$ |
+| $e^{ax}$ | $Ae^{ax}$; short cut $y_p = \dfrac{e^{ax}}{f(a)}$ where $f(m)$ is the auxiliary polynomial |
+| a polynomial of degree $n$ | a general polynomial of degree $n$ |
+| $\sin\omega x$ or $\cos\omega x$ | $A\cos\omega x + B\sin\omega x$ |
+
+```formula
+- **If the trial already solves the CF** (for example $a$ is a root of $f(m) = 0$), multiply the trial by $x$; for a double root, by $x^2$.
+- For $f(D)y = \sin\omega x$ with only even powers of $D$: $y_p = \dfrac{\sin\omega x}{f(-\omega^2)}$, if $f(-\omega^2) \ne 0$.
+```
+
+```example Worked example 1: a constant right side
+Find the general solution of $y'' + 3y' + 2y = 4$.
+:::given CF from $m^2 + 3m + 2 = 0$: $m = -1, -2$
+:::find the PI and add it
+:::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
+:::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+```
+
+```example Worked example 2: an exponential right side
+Find a particular integral of $y'' - y = e^{2x}$.
+:::given $f(m) = m^2 - 1$ and $a = 2$
+:::find $y_p = \dfrac{e^{2x}}{f(2)}$
+:::step $f(2) = 4 - 1 = 3$.
+:::answer $\ans{y_p = \tfrac13 e^{2x}}$
+```
+
+```example Worked example 3: when the short cut fails
+Find a particular integral of $y'' - y = e^{x}$.
+:::given $f(1) = 0$, because $e^{x}$ is already in the CF $C_1e^{x} + C_2e^{-x}$
+:::find $y_p = Axe^{x}$
+:::step $y_p'' = A(2 + x)e^{x}$, so $y_p'' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
+:::answer $\ans{y_p = \tfrac12 x e^{x}}$
+```
+
+```example Worked example 4: a sine right side
+Find a particular integral of $y'' + 4y = \sin x$.
+:::given $f(D) = D^2 + 4$, with only even powers; $\omega = 1$
+:::find $\dfrac{\sin x}{f(-1)}$
+:::step $f(-1) = -1 + 4 = 3$.
+:::answer $\ans{y_p = \tfrac13\sin x}$
+```
+
+```example Worked example 5: a full initial value problem
+Solve $y'' + 3y' + 2y = 2$ with $y(0) = 0$ and $y'(0) = 0$.
+:::given $y = C_1e^{-x} + C_2e^{-2x} + 1$
+:::find $C_1, C_2$
+:::step $y(0) = C_1 + C_2 + 1 = 0$. $y'(0) = -C_1 - 2C_2 = 0$.
+So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
+:::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+```
+
+## Variation of parameters
+
+```formula
+- For $y'' + p\,y' + q\,y = R(x)$ with CF $C_1y_1 + C_2y_2$, find the **Wronskian** $W = y_1y_2' - y_2y_1'$.
+- $y_p = -y_1\displaystyle\int \frac{y_2R}{W}\,dx + y_2\int \frac{y_1R}{W}\,dx$.
+- Use it when $R$ is not in the trial table, such as $\sec x$, $\tan x$ or $\dfrac{e^{x}}{x}$.
+```
+
+```example Worked example 6: a right side not in the table
+Find a particular integral of $y'' + y = \sec x$.
+:::given $y_1 = \cos x$, $y_2 = \sin x$, $W = \cos^2 x + \sin^2 x = 1$
+:::find both integrals
+:::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
+$\int \cos x\sec x\,dx = x$.
+:::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+```
+
+## An impulse on the right side
+
+```formula
+- For $y'' + b\,y' + c\,y = \delta(t)$ (coefficient of $y''$ equal to 1): across $t = 0$, $y$ does **not** jump, but $y'$ jumps by exactly 1.
+  So $y(0^+) = y(0^-)$ and $y'(0^+) = y'(0^-) + 1$.
+- If the coefficient of $y''$ is $a$, the jump in $y'$ is $\dfrac1a$. For $k\,\delta(t)$ it is $\dfrac{k}{a}$.
+- A step input $u(t)$ makes no jump in $y$ or $y'$; only $y''$ jumps.
+```
+
+```example Worked example 7: the jump made by an impulse
+$y'' + 3y' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y'(0^-) = 0$. Find $y(0^+)$ and $y'(0^+)$.
+:::given integrate both sides from $0^-$ to $0^+$: only $y''$ and $\delta$ give anything
+:::find the jumps
+:::step $y'(0^+) - y'(0^-) = 1$. $y$ itself is continuous.
+:::answer $\ans{y(0^+) = 1, \; y'(0^+) = 1}$
+```
+
+```remember
+- PI for a constant right side $k$: just $k/c$ (the number in front of $y$).
+- First check whether the right side already appears in the CF; if it does, multiply your trial by $x$.
+- The constants $C_1, C_2$ live only in the CF. Fix them last, with the full $y$.
+```
+
+```watchout
+- Do not apply $y(0)$ and $y'(0)$ to the CF alone; add the PI first.
+- $\dfrac{e^{ax}}{f(a)}$ needs $f(a) \ne 0$.
+- After an impulse, $y'(0^+)$ is not $y'(0^-)$; after a step it is.
+```
+
+## Exercise 6D
+
+1. Find the PI of $y'' + y' + y = 3$.
+2. Find the PI of $y'' + 2y' + y = e^{x}$.
+3. Find the PI of $y'' - 3y' + 2y = e^{2x}$.
+4. Find the PI of $y'' + 9y = \cos 2x$.
+5. Find the PI of $y'' + y = x^2$.
+6. Solve $y'' - y = 1$ with $y(0) = 0$, $y'(0) = 0$.
+7. Solve $y'' + 4y = 8$ with $y(0) = 0$, $y'(0) = 0$.
+8. Find the PI of $y'' + y = \tan x$ by variation of parameters.
+9. $y'' + 4y' + 4y = \delta(t)$, $y(0^-) = 0$, $y'(0^-) = -1$. Find $y'(0^+)$.
+10. $2y'' + y = 6\,\delta(t)$, $y'(0^-) = 0$. Find $y'(0^+)$.
+
+**Answers:** 1. 3 2. $\tfrac14 e^{x}$ 3. $xe^{2x}$ 4. $\tfrac15\cos 2x$ 5. $x^2 - 2$ 6. $\cosh x - 1$ 7. $2 - 2\cos 2x$ 8. $-\cos x\,\ln|\sec x + \tan x|$ 9. 0 10. 3

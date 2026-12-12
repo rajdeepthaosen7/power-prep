@@ -22062,58 +22062,6 @@ show up as $-4s$ in the bottom, so (B) and (D) are out.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{5}{s + 5}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q4';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'differential-equations-27' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q4: unknown topic differential-equations-27'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q4: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....', 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation
-$\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-', '**Idea used:** for $y'''' + 2y'' + y = 0$ the characteristic equation is $m^2 + 2m + 1 = 0$, i.e. $(m + 1)^2 = 0$.
-A repeated root $m = -1$ gives $y = (C_1 + C_2 t)e^{-t}$.
-
-1. $y(0) = (C_1 + 0) \times 1 = 1$, so $C_1 = 1$.
-2. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $1 + C_2 = 3$ and $C_2 = 2$.
-3. $y(t) = (1 + 2t)e^{-t}$.
-4. $y(2) = (1 + 2 \times 2)e^{-2} = 5e^{-2}$.
-
-**Without a calculator:** the answer must carry $e^{-2}$ at $t = 2$ (the solution decays as $e^{-t}$), so only (B) or (D).
-The bracket grows by 2 for each unit of $t$: $1, 3, 5$. So $5e^{-2}$.
-
-**Answer: (B) $5e^{-2}$.**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q4', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....'), stem_md = 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation
-$\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-', solution_md = '**Idea used:** for $y'''' + 2y'' + y = 0$ the characteristic equation is $m^2 + 2m + 1 = 0$, i.e. $(m + 1)^2 = 0$.
-A repeated root $m = -1$ gives $y = (C_1 + C_2 t)e^{-t}$.
-
-1. $y(0) = (C_1 + 0) \times 1 = 1$, so $C_1 = 1$.
-2. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $1 + C_2 = 3$ and $C_2 = 2$.
-3. $y(t) = (1 + 2t)e^{-t}$.
-4. $y(2) = (1 + 2 \times 2)e^{-2} = 5e^{-2}$.
-
-**Without a calculator:** the answer must carry $e^{-2}$ at $t = 2$ (the solution decays as $e^{-t}$), so only (B) or (D).
-The bracket grows by 2 for each unit of $t$: $1, 3, 5$. So $5e^{-2}$.
-
-**Answer: (B) $5e^{-2}$.**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$5e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$5e^{-2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$7e^{-1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$7e^{-2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q6';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -24495,52 +24443,6 @@ is ________.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q8';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'differential-equations-27' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q8: unknown topic differential-equations-27'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q8: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...', 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$,
-is ($u(t)$ denotes the unit step function),
-', '**Idea used:** the characteristic equation $m^2 + 2m + 1 = (m + 1)^2 = 0$ has a repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$.
-
-1. $y(0) = C_1 = 0$.
-2. $y = C_2 t e^{-t}$, so $y'' = C_2(1 - t)e^{-t}$ and $y''(0) = C_2 = 1$.
-3. $y = te^{-t}$ for $t > 0$.
-
-**Without a calculator:** only (A) starts at 0 ($y(0) = 0$); (B) and (D) start at 1 and (C) at $-1$.
-
-**Answer: (A).**
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q8', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...'), stem_md = 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$,
-is ($u(t)$ denotes the unit step function),
-', solution_md = '**Idea used:** the characteristic equation $m^2 + 2m + 1 = (m + 1)^2 = 0$ has a repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$.
-
-1. $y(0) = C_1 = 0$.
-2. $y = C_2 t e^{-t}$, so $y'' = C_2(1 - t)e^{-t}$ and $y''(0) = C_2 = 1$.
-3. $y = te^{-t}$ for $t > 0$.
-
-**Without a calculator:** only (A) starts at 0 ($y(0) = 0$); (B) and (D) start at 1 and (C) at $-1$.
-
-**Answer: (A).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$te^{-t}u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(e^{-t} - te^{-t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(-e^{-t} + te^{-t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-t}u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -25514,58 +25416,6 @@ band-limited, but that does not matter after multiplying.
 <text x="382.0" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">y(t)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q30';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q30')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'differential-equations-27' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q30: unknown topic differential-equations-27'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q30: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...', 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions
-$y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is _________.
-', '**Idea used:** repeated root $m$ gives $y = (A + Bx)e^{mx}$.
-
-1. Auxiliary equation: $m^2 - 4m + 4 = 0$, so $(m - 2)^2 = 0$, $m = 2, 2$.
-2. $y = (A + Bx)e^{2x}$.
-3. $y(0) = A = 0$, so $y = Bx\,e^{2x}$.
-4. $y'' = B e^{2x}(1 + 2x)$; at $x = 0$: $y''(0) = B = 1$.
-5. $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
-
-**Without a calculator:** $e \approx 2.718$ and $e^2 \approx 7.39$ (worth remembering). Slips: 3.69 ($e^2/2$)
-comes from writing $y''(0) = 2B$; 2.72 uses $e^{x}$; 0 forgets the $Bx$ term of a repeated root.
-
-**Answer: 7.39.**
-', 'READY', 'NAT', 7.0, 7.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q30', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...'), stem_md = 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions
-$y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is _________.
-', solution_md = '**Idea used:** repeated root $m$ gives $y = (A + Bx)e^{mx}$.
-
-1. Auxiliary equation: $m^2 - 4m + 4 = 0$, so $(m - 2)^2 = 0$, $m = 2, 2$.
-2. $y = (A + Bx)e^{2x}$.
-3. $y(0) = A = 0$, so $y = Bx\,e^{2x}$.
-4. $y'' = B e^{2x}(1 + 2x)$; at $x = 0$: $y''(0) = B = 1$.
-5. $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
-
-**Without a calculator:** $e \approx 2.718$ and $e^2 \approx 7.39$ (worth remembering). Slips: 3.69 ($e^2/2$)
-comes from writing $y''(0) = 2B$; 2.72 uses $e^{x}$; 0 forgets the $Bx$ term of a repeated root.
-
-**Answer: 7.39.**
-', status = 'READY', answer_type = 'NAT', nat_min = 7.0, nat_max = 7.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7.39', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.69', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.72', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q34';
   IF qid IS NULL THEN

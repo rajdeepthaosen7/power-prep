@@ -1,0 +1,93 @@
+A first-order linear equation can always be solved by one trick: multiply by the **integrating factor**, and the left side becomes the derivative of a product. GATE uses this for decaying currents and voltages, and for "find $y$ at this point" questions.
+
+## The integrating factor
+
+```definition
+- **Standard form:** $\dfrac{dy}{dx} + P(x)\,y = Q(x)$. The coefficient of $\dfrac{dy}{dx}$ must be 1 first.
+- **Integrating factor (IF):** $e^{\int P\,dx}$.
+```
+
+```formula
+- $y \cdot \text{IF} = \displaystyle\int Q \cdot \text{IF}\,dx + C$.
+- **Product shortcut:** $x\dfrac{dy}{dx} + y = \dfrac{d}{dx}(xy)$, so $x y' + y = f(x)$ gives $xy = \int f\,dx + C$.
+- **Growth and decay:** $\dfrac{dy}{dt} = ky$ gives $y(t) = y(t_0)\,e^{k(t - t_0)}$. It works backwards in time too.
+- **Constant input:** $\dfrac{dy}{dt} + ay = b$ gives $y = \dfrac{b}{a} + \left(y(0) - \dfrac{b}{a}\right)e^{-at}$.
+```
+
+```example Worked example 1: constant input
+Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
+:::given $P = 1$, $Q = 1$, IF $= e^x$
+:::find $y(x)$
+:::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
+$y(0) = 1 + C = 0$, so $C = -1$.
+:::answer $\ans{y = 1 - e^{-x}}$
+```
+
+```example Worked example 2: the product shortcut
+Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
+:::given the left side is $\dfrac{d}{dx}(xy)$
+:::find $y(x)$
+:::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
+:::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+```
+
+```example Worked example 3: a ramp input
+Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
+:::given IF $= e^{2x}$
+:::find $y(x)$
+:::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
+$y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
+:::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+```
+
+```example Worked example 4: decay, forwards and backwards
+A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v(-2)$.
+:::given $v(t) = 10e^{-0.5t}$
+:::find both values
+:::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
+:::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+```
+
+## Where a unique solution exists
+
+```formula
+- Write the equation in standard form $y' + P(x)y = Q(x)$.
+- If $P$ and $Q$ are continuous on an open interval that contains $x_0$, the problem $y(x_0) = y_0$ has **exactly one** solution on that interval.
+- The interval ends where $P$ or $Q$ breaks down (usually where the old coefficient of $y'$ is zero).
+- Any smaller interval that still contains $x_0$ also works; an interval that crosses a break point does not.
+```
+
+```example Worked example 5: the interval for a unique solution
+On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?
+:::given divide by $x^2 - 4$: $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$
+:::find the break points and the piece holding $x_0 = 1$
+:::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
+:::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+```
+
+```remember
+- Make the coefficient of $y'$ equal to 1 before you read off $P$.
+- $y' - ky = 0$ (note the minus) means growth: $y = Ce^{kt}$.
+- Check your answer with the starting value, then with the equation.
+```
+
+```watchout
+- $e^{\int P\,dx}$, not $e^{P}$: with $P = 2x$ the IF is $e^{x^2}$.
+- For the existence question, the interval must contain the start point **and** no break point.
+- $i(4) = 10$ with $i' = 0.2i$: write $i = 10e^{0.2(t - 4)}$ straight away; do not solve for $C$ from $t = 0$.
+```
+
+## Exercise 6B
+
+1. Solve $y' + 3y = 0$ with $y(0) = 2$.
+2. Solve $y' + y = 2$ with $y(0) = 0$.
+3. Solve $y' - y = e^{x}$ with $y(0) = 0$.
+4. Solve $x y' + y = 2x$ with $y(1) = 3$.
+5. Solve $y' + y = x$ with $y(0) = 0$.
+6. $i' = -0.5i$ and $i(2) = 4$. Find $i(0)$.
+7. $\dfrac{dq}{dt} = 0.1q$ and $q(5) = 20$. Find $q(0)$ (2 decimals).
+8. Find the integrating factor of $y' + \dfrac{2}{x}y = x$.
+9. Solve $y' + \dfrac{2}{x}y = x$ for $x > 0$ with $y(1) = 0$.
+10. Give the largest interval for a unique solution of $(t - 3)y' + y = t$, $y(1) = 0$.
+
+**Answers:** 1. $2e^{-3x}$ 2. $2 - 2e^{-x}$ 3. $xe^{x}$ 4. $y = x + \tfrac2x$ 5. $x - 1 + e^{-x}$ 6. $4e \approx 10.87$ 7. $20e^{-0.5} \approx 12.13$ 8. $x^2$ 9. $y = \tfrac{x^2}{4} - \tfrac{1}{4x^2}$ 10. $t < 3$, that is $(-\infty, 3)$
