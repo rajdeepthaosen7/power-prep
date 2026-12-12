@@ -6,6 +6,7 @@
 # Q7 and Q32 are written in Engineering Maths Ch1 (questions-2.yml, questions-3.yml), so they are not here.
 # Q29 is written in Engineering Maths Ch2 (questions-2.yml), so it is not here.
 # Q33 is written in Engineering Maths Ch3 (questions-2.yml), so it is not here.
+# Q9 and Q31 are written in Engineering Maths Ch4 (questions-2.yml), so they are not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -128,31 +129,6 @@ questions:
       **Without a calculator:** only (A) starts at 0 ($y(0) = 0$); (B) and (D) start at 1 and (C) at $-1$.
 
       **Answer: (A).**
-  - n: 9
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    topic: vector-calculus-line-integral-26
-    stem: |
-      The value of the line integral
-      $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
-      along a path joining the origin (0, 0, 0) and the point (1, 1, 1) is
-    options:
-      - {label: A, md: "0"}
-      - {label: B, md: "2", correct: true}
-      - {label: C, md: "4"}
-      - {label: D, md: "6"}
-    solution: |
-      **Idea used:** if the integrand is an exact differential $d\phi$, the line integral depends only on the end points:
-      $\phi(\text{end}) - \phi(\text{start})$, whatever the path.
-
-      1. $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ (check: $\partial(x^2y^2)/\partial x = 2xy^2$, $\partial/\partial y = 2x^2y$).
-      2. $dz = d(z)$. So the integrand is $d\phi$ with $\phi = x^2y^2 + z$.
-      3. Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = (1 + 1) - 0 = 2$.
-
-      **Without a calculator:** "a path" without saying which one is the hint that the field is conservative.
-
-      **Answer: (B) 2.**
   - n: 10
     marks: 1
     type: MCQ
@@ -629,32 +605,6 @@ questions:
       comes from writing $y'(0) = 2B$; 2.72 uses $e^{x}$; 0 forgets the $Bx$ term of a repeated root.
 
       **Answer: 7.39.**
-  - n: 31
-    marks: 2
-    type: NAT
-    nat: {min: 4.40, max: 4.45}
-    difficulty: 2
-    topic: vector-calculus-line-integral-26
-    stem: |
-      The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to
-      $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
-    options:
-      - {label: A, md: "4.42", correct: true}
-      - {label: B, md: "3.58"}
-      - {label: C, md: "1.67"}
-      - {label: D, md: "2.75"}
-    solution: |
-      **Idea used:** put the path into $F$ and into $d\mathbf r$, then integrate $F \cdot d\mathbf r$ in $t$ from 0 to 1.
-
-      1. On the path: $x = t$, $y = t^2$, $z = t$. So $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
-      2. $F_x = 5xz = 5t^2$; $F_y = 3t^2 + 2t^2 = 5t^2$; $F_z = x^2 z = t^3$.
-      3. $F \cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
-      4. $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac{5}{3} + \frac{11}{4} = \frac{20 + 33}{12} = \frac{53}{12} \approx 4.42$.
-
-      **Without a calculator:** $53/12 = 4 + 5/12 \approx 4.42$. Slips: 3.58 takes $dy = dt$ (forgets the $2t$); 1.67 keeps only the
-      $x$ term; 2.75 keeps only the $t^3$ part.
-
-      **Answer: 4.42.**
   - n: 34
     marks: 2
     type: NAT

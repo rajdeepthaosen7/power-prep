@@ -1,0 +1,238 @@
+# Vector calculus PYQs, part 1: gradient and directional derivative, divergence and curl (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+
+# ---------------- Gradient and directional derivative ----------------
+
+- key: gate-2018-12
+  topic: vec-gradient
+  sources: [{code: GATE-2018, q: "12", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector $\mathbf p = \mathbf i + 2\mathbf j + 2\mathbf k$ is
+  options:
+    - {label: A, md: '1', correct: true}
+    - {label: B, md: '0.95'}
+    - {label: C, md: '0.93'}
+    - {label: D, md: '0.9'}
+  solution: |
+    **Idea:** directional derivative $= \nabla\Phi \cdot \hat{\mathbf p}$. See *Gradient and directional derivative → Worked example 2*.
+
+    **Steps:**
+    - $\nabla\Phi = (y^2 + 2zx,\; 2xy + z^2,\; 2yz + x^2)$.
+    - At $(2, -1, 1)$: $(1 + 4,\; -4 + 1,\; -2 + 4) = (5, -3, 2)$.
+    - $|\mathbf p| = \sqrt{1 + 4 + 4} = 3$, so $\hat{\mathbf p} = \tfrac13(1, 2, 2)$.
+    - $\nabla\Phi\cdot\hat{\mathbf p} = \tfrac13(5 - 6 + 4) = 1$. **(A)**.
+
+    **Trap:** each term of $\Phi$ gives two partial derivatives; $zx^2$ gives $2zx$ in $\Phi_x$ and $x^2$ in $\Phi_z$. Official key: A.
+
+- key: gate-2022-50
+  topic: vec-gradient
+  sources: [{code: GATE-2022, q: "50", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is
+  options:
+    - {label: A, md: '$20\hat\imath + 7\hat\jmath$'}
+    - {label: B, md: '$20\hat\imath + 7\hat\jmath + 12\hat k$', correct: true}
+    - {label: C, md: '$20\hat\imath + 12\hat k$'}
+    - {label: D, md: '$20\hat\imath$'}
+  solution: |
+    **Idea:** the fastest increase is along $\nabla f$. See *Gradient and directional derivative → Worked example 3*.
+
+    **Steps:**
+    - $\nabla f = (8x + 7y + 3z^2,\; 7x,\; 6xz)$.
+    - At $(1, 0, 2)$: $(8 + 0 + 12,\; 7,\; 12) = (20, 7, 12)$. **(B)**.
+
+    **Trap:** $y = 0$ at $P$ does not make $\partial f/\partial y$ zero; $\partial f/\partial y = 7x = 7$.
+
+- key: gate-2023-65
+  topic: vec-gradient
+  sources: [{code: GATE-2023, q: "65", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 10, max: 10}
+  stem: |
+    A quadratic function of two variables is given as
+
+    $$f(x_1, x_2) = x_1^2 + 2x_2^2 + 3x_1 + 3x_2 + x_1x_2 + 1$$
+
+    The magnitude of the maximum rate of change of the function at the point $(1, 1)$ is __________ (Round off to the nearest integer).
+  options:
+    - {label: A, md: '10', correct: true}
+    - {label: B, md: '14'}
+    - {label: C, md: '7'}
+    - {label: D, md: '100'}
+  solution: |
+    **Idea:** maximum rate of change $= |\nabla f|$. See *Gradient and directional derivative → Worked example 3*.
+
+    **Steps:**
+    - $\dfrac{\partial f}{\partial x_1} = 2x_1 + 3 + x_2 = 6$ at $(1, 1)$.
+    - $\dfrac{\partial f}{\partial x_2} = 4x_2 + 3 + x_1 = 8$ at $(1, 1)$.
+    - $|\nabla f| = \sqrt{36 + 64} = 10$.
+
+    **Trap:** 14 is $6 + 8$ (adding instead of using the length); 100 is $|\nabla f|^2$.
+
+- key: gate-2024-36
+  topic: vec-gradient
+  sources: [{code: GATE-2024, q: "36", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$ respectively. The directional derivative of the function $f(x, y, z) = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at the point $(x, y, z) = (1, 1, 1)$ in the direction of $\bar u$ is
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '$\dfrac{7}{5\sqrt2}$'}
+    - {label: C, md: '7', correct: true}
+    - {label: D, md: '21'}
+  solution: |
+    **Idea:** split the logs first, then $\nabla f\cdot\hat{\mathbf u}$. See *Gradient and directional derivative → Worked example 5*.
+
+    **Steps:**
+    - $f = 2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
+    - $\nabla f = \left(\tfrac5x, \tfrac3y, \tfrac4z\right) = (5, 3, 4)$ at $(1, 1, 1)$.
+    - $|\bar u| = \sqrt{4 + 1 + 4} = 3$, $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.
+    - $\nabla f\cdot\hat{\mathbf u} = \tfrac13(10 + 3 + 8) = 7$. **(C)**.
+
+    **Trap:** 21 forgets to divide by $|\bar u| = 3$. (B) divides by $|\nabla f| = 5\sqrt2$ instead.
+
+- key: gate-2025-53
+  topic: vec-gradient
+  sources: [{code: GATE-2025, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 0, max: 0}
+  stem: |
+    Let $(x, y) \in \Re^2$. The rate of change of the real valued function,
+
+    $$V(x, y) = x^2 + x + y^2 + 1$$
+
+    at the origin in the direction of the point $(1, 2)$ is __________ (round off to the nearest integer).
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '1'}
+    - {label: C, md: '2'}
+    - {label: D, md: '3'}
+  solution: |
+    **Idea:** directional derivative $= \nabla V\cdot\hat{\mathbf a}$, with $\mathbf a$ from the origin to $(1, 2)$. See *Gradient and directional derivative → Worked example 4*.
+
+    **Steps:**
+    - $\nabla V = (2x + 1, 2y) = (1, 0)$ at the origin.
+    - $\mathbf a = (1, 2)$, $|\mathbf a| = \sqrt5$, $\hat{\mathbf a} = \tfrac{1}{\sqrt5}(1, 2)$.
+    - Rate $= \dfrac{1 \cdot 1 + 0 \cdot 2}{\sqrt5} = \dfrac{1}{\sqrt5} \approx 0.447$.
+    - Rounded to the nearest integer: **0**.
+
+    **Trap:** 1 is $\nabla V\cdot\mathbf a$ without dividing by $|\mathbf a|$. The exact value is 0.447; the paper asked for the nearest integer, so the answer to enter is 0.
+
+# ---------------- Divergence and curl ----------------
+
+- key: gate-2007-11
+  topic: vec-divergence-curl
+  sources: [{code: GATE-2007, q: "11", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Divergence of the vector field
+
+    $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$
+
+    is
+  options:
+    - {label: A, md: '$2z\cos z^2$', correct: true}
+    - {label: B, md: '$\sin xy + 2z\cos z^2$'}
+    - {label: C, md: '$x\sin xy - \cos z$'}
+    - {label: D, md: 'none of these'}
+  solution: |
+    **Idea:** differentiate each component by its own variable only. See *Divergence and curl → Worked example 2*.
+
+    **Steps:**
+    - $\dfrac{\partial}{\partial x}\left[-x\cos xy - y\right] = -\cos xy + xy\sin xy$.
+    - $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy - xy\sin xy$.
+    - $\dfrac{\partial}{\partial z}\left[\sin z^2 + x^2 + y^2\right] = 2z\cos z^2$.
+    - Sum: the first two cancel, leaving $2z\cos z^2$. **(A)**.
+
+    **Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
+
+- key: gate-2010-2
+  topic: vec-divergence-curl
+  sources: [{code: GATE-2010, q: "2", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Divergence of the three-dimensional radial vector field $\vec r$ is
+  options:
+    - {label: A, md: '3', correct: true}
+    - {label: B, md: '$1/r$'}
+    - {label: C, md: '$\hat\imath + \hat\jmath + \hat k$'}
+    - {label: D, md: '$3(\hat\imath + \hat\jmath + \hat k)$'}
+  solution: |
+    **Idea:** $\vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k$. See the divergence formula box in *Divergence and curl*.
+
+    **Steps:** $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 3$. **(A)**.
+
+    **Trap:** a divergence is a scalar, so (C) and (D), which are vectors, cannot be right.
+
+- key: gate-2014-s3-q3
+  topic: vec-divergence-curl
+  sources: [{code: GATE-2014, q: "S3-Q3", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$, then $\mathbf v\cdot\nabla f$ is
+  options:
+    - {label: A, md: '$x^2y + y^2z + z^2x$', correct: true}
+    - {label: B, md: '$2xy + 2yz + 2zx$'}
+    - {label: C, md: '$x + y + z$'}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** $\nabla\cdot(f\mathbf v) = f\,(\nabla\cdot\mathbf v) + \mathbf v\cdot\nabla f$. See *Divergence and curl → Worked example 3*.
+
+    **Steps:**
+    - $\nabla\cdot\mathbf v = \dfrac{\partial y}{\partial x} + \dfrac{\partial z}{\partial y} + \dfrac{\partial x}{\partial z} = 0$.
+    - So $\mathbf v\cdot\nabla f = \nabla\cdot(f\mathbf v) = x^2y + y^2z + z^2x$. **(A)**.
+
+    Official key: A.
+
+- key: gate-2019-39
+  topic: vec-divergence-curl
+  sources: [{code: GATE-2019, q: "39", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 45, max: 45}
+  stem: |
+    If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is __________.
+  options:
+    - {label: A, md: '45', correct: true}
+    - {label: B, md: '27'}
+    - {label: C, md: '18'}
+    - {label: D, md: '9'}
+  solution: |
+    **Idea:** $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$. See *Divergence and curl → Worked example 3*.
+
+    **Steps:**
+    - At $(1, 1, 1)$: $u = 3$ and $\nabla\cdot\mathbf A = 2 + 3 + 4 = 9$, so $u\,\nabla\cdot\mathbf A = 27$.
+    - $\nabla u = (2x, 2y, 2z) = (2, 2, 2)$ and $\mathbf A = (2, 3, 4)$, so $\mathbf A\cdot\nabla u = 4 + 6 + 8 = 18$.
+    - Total $= 27 + 18 = 45$.
+
+    **Trap:** 27 and 18 are the two halves on their own. Official key: 45.

@@ -1,0 +1,118 @@
+A line integral adds up a vector field along a path. Think of pushing a trolley along a curved track while a wind blows: at each small step, only the part of the wind along the track helps or hurts. Adding all those small pieces gives the work done. Line integrals are the most asked vector calculus topic in GATE EE.
+
+## The line integral of a vector field
+
+```definition
+- **Line integral** of $\mathbf F$ along a curve $C$: $\quad \displaystyle\int_C \mathbf F\cdot d\mathbf r = \int_C (F_1\,dx + F_2\,dy + F_3\,dz)$, where $d\mathbf r = dx\,\mathbf i + dy\,\mathbf j + dz\,\mathbf k$.
+- If $C$ is a closed loop we write $\displaystyle\oint_C$. The circulation of $\mathbf F$ round $C$ is $\oint_C \mathbf F\cdot d\mathbf r$.
+- Reversing the direction of the path changes the sign of the answer.
+```
+
+```formula
+- **Method:** write the path in one parameter $t$, put $x(t), y(t), z(t)$ and $dx = x'(t)\,dt$ (and so on) into the integrand, then integrate in $t$.
+- **Straight segment** from $A$ to $B$: $\mathbf r(t) = A + t(B - A)$, $0 \le t \le 1$.
+- **Curve $y = g(x)$:** use $x$ as the parameter, $dy = g'(x)\,dx$.
+- **Circle** of radius $a$ (counter-clockwise): $x = a\cos t$, $y = a\sin t$, $0 \le t \le 2\pi$.
+- **Along the $x$-axis:** $y = z = 0$ and $dy = dz = 0$, so only $\int F_1(x, 0, 0)\,dx$ is left.
+```
+
+```example Worked example 1: a straight segment
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
+:::given $x = t$, $y = 2t$, $dx = dt$, $dy = 2\,dt$, $0 \le t \le 1$
+:::find $\int (x\,dx + y\,dy)$
+:::step Put in the path.
+$t\,dt + 2t \cdot 2\,dt = 5t\,dt$
+:::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+```
+
+```example Worked example 2: along an axis
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + xz\,\mathbf j + y^2\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 3$.
+:::given on the $x$-axis $y = z = 0$, $dy = dz = 0$
+:::find $\int F_1\,dx$
+:::step Only the $\mathbf i$ part counts, with $y = 0$.
+$\displaystyle\int_0^3 x^2\,dx$
+:::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+```
+
+```example Worked example 3: along a parabola
+Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
+:::given $y = x^2$, $dy = 2x\,dx$
+:::find the integral in $x$
+:::step Put in the curve.
+$x^2\,dx - x(2x\,dx) = -x^2\,dx$
+:::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+```
+
+```example Worked example 4: round a circle
+Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
+:::given $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$, $dy = \cos t\,dt$
+:::find $\int_0^{2\pi}(\dots)\,dt$
+:::step Put in.
+$-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
+:::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+```
+
+## Conservative fields: the short cut
+
+```formula
+- If $\mathbf F = \nabla\phi$ (equivalently $\nabla\times\mathbf F = \mathbf 0$), then $\displaystyle\int_A^B \mathbf F\cdot d\mathbf r = \phi(B) - \phi(A)$ for **every** path from $A$ to $B$.
+- Round any closed loop, such a field gives $\oint \mathbf F\cdot d\mathbf r = 0$.
+- **Test in two variables:** $P\,dx + Q\,dy$ is exact when $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$.
+- **Test in three variables:** $\nabla\times\mathbf F = \mathbf 0$.
+- $\displaystyle\int_C \nabla f\cdot d\mathbf r = f(\text{end}) - f(\text{start})$, however many pieces the path has.
+```
+
+```example Worked example 5: find the potential
+Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
+:::given try $\phi = x^2y + xz$
+:::find $\phi(1, 2, 3) - \phi(0, 0, 0)$
+:::step Check the guess.
+$\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
+:::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+```
+
+```example Worked example 6: a gradient over a broken path
+$f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0) \to (1, 1, 0) \to (2, 1, 0) \to (2, 1, 3)$.
+:::given a gradient field, so only the end points matter
+:::find $f(2, 1, 3) - f(1, 0, 0)$
+:::step End values.
+$f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
+:::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+```
+
+```example Worked example 7: a curve given in $t$
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
+:::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
+:::find $\int yz\,dx$
+:::step Put in.
+$t^2 \cdot t^3\,dt = t^5\,dt$
+:::answer $\ans{\tfrac16}$
+```
+
+```remember
+- Before doing any work, test whether the field is conservative. If it is, use end points only.
+- Words like "along any path" or "evaluated over the contour made of segments" with a gradient field are a hint that the answer is $\phi(B) - \phi(A)$.
+- A conservative field round a closed loop gives 0.
+- Along an axis, the other coordinates and their differentials are zero.
+```
+
+```watchout
+- Do not forget $dy = g'(x)\,dx$ on a curve; leaving $dy$ as $dx$ is the usual wrong option.
+- Watch the direction: from $B$ to $A$ is minus the answer from $A$ to $B$.
+- A field like $-y\,\mathbf i + x\,\mathbf j$ is **not** conservative, so its closed-loop integral is not 0.
+```
+
+## Exercise 4C
+
+1. Find $\int (x\,dx + y\,dy)$ from $(0, 0)$ to $(3, 4)$ along any path.
+2. Find $\oint (y\,dx + x\,dy)$ counter-clockwise round the unit circle.
+3. Find $\int (x^2\,dx + xy\,dy)$ along $y = x$ from $(0, 0)$ to $(1, 1)$.
+4. Find $\int \mathbf F\cdot d\mathbf r$ for $\mathbf F = z\,\mathbf i + x\,\mathbf j + y\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 5$.
+5. Find $\oint (y\,dx - x\,dy)$ counter-clockwise round the circle of radius 2 centred at the origin.
+6. Show that $3x^2y\,dx + (x^3 + 1)\,dy$ is exact and integrate it from $(0, 0)$ to $(1, 2)$.
+7. Find $\int \nabla(xyz)\cdot d\mathbf r$ from $(0, 0, 0)$ to $(1, 2, 3)$.
+8. Find $\int x\,dx$ along $y = x^2$ from $x = 0$ to $x = 2$.
+9. Find $\int y\,dx$ along the straight line from $(0, 0)$ to $(2, 4)$.
+10. Find $\oint yz\,dx$ counter-clockwise round $x^2 + y^2 = 4$ in the plane $z = 1$.
+
+**Answers:** 1. 12.5 2. 0 3. $\tfrac23$ 4. 0 5. $-8\pi$ 6. 4 7. 6 8. 2 9. 4 10. $-4\pi$
