@@ -22066,54 +22066,6 @@ never above zero there, and it is zero at both ends.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q2';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'matrices-eigenvalues-eigenvectors-245' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q2: unknown topic matrices-eigenvalues-eigenvectors-245'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q2: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is .', 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ____.
-', '**Idea used:** the sum of the eigenvalues equals the trace (sum of the diagonal elements).
-
-1. Every row is the same, so the rank is 1. A rank-1 matrix has only **one** non-zero eigenvalue; the other two are 0.
-2. Trace $= 1 + 1 + 1 = 3$.
-3. Sum of eigenvalues $= \lambda + 0 + 0 = 3$, so $\lambda = 3$.
-
-**Check:** multiply the matrix by $[1, 1, 1]^T$: each row gives $1 + 1 + 1 = 3$, so the result is $3 \times [1, 1, 1]^T$. The eigenvalue is 3.
-
-**Without a calculator:** an $n \times n$ matrix of all ones has eigenvalues $n, 0, 0, \dots$ Here $n = 3$.
-
-**Answer: 3.**
-', 'READY', 'NAT', 3, 3, 1, 'OFFICIAL_KEY', 'gate2016-s1-q2', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is .'), stem_md = 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ____.
-', solution_md = '**Idea used:** the sum of the eigenvalues equals the trace (sum of the diagonal elements).
-
-1. Every row is the same, so the rank is 1. A rank-1 matrix has only **one** non-zero eigenvalue; the other two are 0.
-2. Trace $= 1 + 1 + 1 = 3$.
-3. Sum of eigenvalues $= \lambda + 0 + 0 = 3$, so $\lambda = 3$.
-
-**Check:** multiply the matrix by $[1, 1, 1]^T$: each row gives $1 + 1 + 1 = 3$, so the result is $3 \times [1, 1, 1]^T$. The eigenvalue is 3.
-
-**Without a calculator:** an $n \times n$ matrix of all ones has eigenvalues $n, 0, 0, \dots$ Here $n = 3$.
-
-**Answer: 3.**
-', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt{3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -23190,98 +23142,6 @@ Multiply by $\alpha$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.71', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.41', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q28';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q28')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'matrices-eigenvalues-eigenvectors-245' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q28: unknown topic matrices-eigenvalues-eigenvectors-245'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q28: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Let the eigenvalues of a 2 x 2 matrix $A$ be 1, $-2$ with eigenvectors $x1$ and $x2$ respectively. Then the eigenvalues and eigenvectors of the matrix $A^2...', 'Let the eigenvalues of a 2 x 2 matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and
-eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
-', '**Idea used:** if $Ax = \lambda x$, then for any polynomial $p$, $p(A)\,x = p(\lambda)\,x$. Same eigenvector, eigenvalue $p(\lambda)$.
-
-1. $p(\lambda) = \lambda^2 - 3\lambda + 4$.
-2. For $\lambda = 1$: $1 - 3 + 4 = 2$, eigenvector $x_1$.
-3. For $\lambda = -2$: $4 + 6 + 4 = 14$, eigenvector $x_2$.
-
-**Without a calculator:** eigenvectors never change under a polynomial of the same matrix, so (B) and (D) are out at once.
-Then one substitution, $(-2)^2 - 3(-2) + 4 = 14$, rules out (C).
-
-**Answer: (A).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q28', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let the eigenvalues of a 2 x 2 matrix $A$ be 1, $-2$ with eigenvectors $x1$ and $x2$ respectively. Then the eigenvalues and eigenvectors of the matrix $A^2...'), stem_md = 'Let the eigenvalues of a 2 x 2 matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and
-eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
-', solution_md = '**Idea used:** if $Ax = \lambda x$, then for any polynomial $p$, $p(A)\,x = p(\lambda)\,x$. Same eigenvector, eigenvalue $p(\lambda)$.
-
-1. $p(\lambda) = \lambda^2 - 3\lambda + 4$.
-2. For $\lambda = 1$: $1 - 3 + 4 = 2$, eigenvector $x_1$.
-3. For $\lambda = -2$: $4 + 6 + 4 = 14$, eigenvector $x_2$.
-
-**Without a calculator:** eigenvectors never change under a polynomial of the same matrix, so (B) and (D) are out at once.
-Then one substitution, $(-2)^2 - 3(-2) + 4 = 14$, rules out (C).
-
-**Answer: (A).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2, 14; $x_1$, $x_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2, 14; $x_1 + x_2$, $x_1 - x_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2, 0; $x_1$, $x_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2, 0; $x_1 + x_2$, $x_1 - x_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q29';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q29')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'matrices-rank-linear-equations-276' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q29: unknown topic matrices-rank-linear-equations-276'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q29: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?', 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
-', '**Idea used:** for a real matrix, $A^TA$ has the same rank as $A$.
-
-**Why:** if $A^TAx = 0$, then $x^TA^TAx = \lVert Ax \rVert^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have exactly the same null space,
-and (both having 3 columns) the same rank.
-
-1. rank($A$) = 2.
-2. So rank($A^TA$) = 2. ($A^TA$ is $3 \times 3$, but only rank 2.)
-
-**Answer: (B).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q29', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?'), stem_md = 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
-', solution_md = '**Idea used:** for a real matrix, $A^TA$ has the same rank as $A$.
-
-**Why:** if $A^TAx = 0$, then $x^TA^TAx = \lVert Ax \rVert^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have exactly the same null space,
-and (both having 3 columns) the same rank.
-
-1. rank($A$) = 2.
-2. So rank($A^TA$) = 2. ($A^TA$ is $3 \times 3$, but only rank 2.)
-
-**Answer: (B).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Rank of $A^TA$ is less than 2.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Rank of $A^TA$ is equal to 2.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Rank of $A^TA$ is greater than 2.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Rank of $A^TA$ can be any number between 1 and 3.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q30';
@@ -24905,56 +24765,6 @@ And sums of continuous functions are continuous.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(z)$ is neither continuous nor analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q7';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'matrices-eigenvalues-eigenvectors-245' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q7: unknown topic matrices-eigenvalues-eigenvectors-245'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q7: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are', 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
-', '**Idea used:** if $Px = \lambda x$, then $P^3x = \lambda^3 x$. Since $P^3 = P$, every eigenvalue satisfies $\lambda^3 = \lambda$.
-
-1. $\lambda^3 - \lambda = 0$ gives $\lambda(\lambda - 1)(\lambda + 1) = 0$.
-2. So each eigenvalue is one of $0, 1, -1$.
-3. (B) and (C) have complex values (cube roots of $\pm 1$), which do not satisfy $\lambda^3 = \lambda$. Out.
-4. Both (A) $1, 1, -1$ and (D) $0, 1, -1$ use only allowed values. Either can happen: for example
-   $\mathrm{diag}(1, 1, -1)$ and $\mathrm{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
-
-**Note:** the question does not give enough to choose between (A) and (D), so the official key accepted **both**. Either is marked
-right here.
-
-**Answer: (A) or (D).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q7', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are'), stem_md = 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
-', solution_md = '**Idea used:** if $Px = \lambda x$, then $P^3x = \lambda^3 x$. Since $P^3 = P$, every eigenvalue satisfies $\lambda^3 = \lambda$.
-
-1. $\lambda^3 - \lambda = 0$ gives $\lambda(\lambda - 1)(\lambda + 1) = 0$.
-2. So each eigenvalue is one of $0, 1, -1$.
-3. (B) and (C) have complex values (cube roots of $\pm 1$), which do not satisfy $\lambda^3 = \lambda$. Out.
-4. Both (A) $1, 1, -1$ and (D) $0, 1, -1$ use only allowed values. Either can happen: for example
-   $\mathrm{diag}(1, 1, -1)$ and $\mathrm{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
-
-**Note:** the question does not give enough to choose between (A) and (D), so the official key accepted **both**. Either is marked
-right here.
-
-**Answer: (A) or (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1, 1, -1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1,\ 0.5 + j0.866,\ 0.5 - j0.866$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1,\ -0.5 + j0.866,\ -0.5 - j0.866$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0, 1, -1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q8';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -26177,64 +25987,6 @@ $x$ term; 2.75 keeps only the $t^3$ part.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.58', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.75', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q32';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q32')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'matrices-eigenvalues-eigenvectors-245' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q32: unknown topic matrices-eigenvalues-eigenvectors-245'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q32: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$...', 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$
-such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
-', '**Idea used:** $P$ is symmetric. Along an eigenvector, $P$ just stretches by its eigenvalue $\lambda$. So the unit circle in
-$(a, b)$ comes from a radius of $1/\lambda$ in $(x, y)$ along that eigenvector.
-
-1. Eigenvalues of $P$: $(3 - \lambda)^2 = 1$, so $\lambda = 4$ and $\lambda = 2$.
-2. $\lambda = 4$: eigenvector $(1, 1)$. $\lambda = 2$: eigenvector $(1, -1)$.
-3. Along $(1, 1)$ the stretch is 4, so the point on $S$ is only $1/4$ from the origin.
-4. Along $(1, -1)$ the stretch is 2, so the point on $S$ is $1/2$ from the origin.
-5. Different radii, so an ellipse. The **shorter** semi-axis ($1/4$) is along $(1, 1)$: that is the **minor** axis.
-
-**Check:** directly, $a^2 + b^2 = (3x + y)^2 + (x + 3y)^2 = 10x^2 + 12xy + 10y^2 = 1$. Along $x = y$: $32x^2 = 1$, so the
-distance is $\sqrt{2x^2} = 1/4$.
-
-**Without a calculator:** big stretch, short axis. Option C is the trap of thinking "bigger eigenvalue, bigger axis".
-
-**Answer: (D).**
-', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s2-q32', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$...'), stem_md = 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$
-such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
-', solution_md = '**Idea used:** $P$ is symmetric. Along an eigenvector, $P$ just stretches by its eigenvalue $\lambda$. So the unit circle in
-$(a, b)$ comes from a radius of $1/\lambda$ in $(x, y)$ along that eigenvector.
-
-1. Eigenvalues of $P$: $(3 - \lambda)^2 = 1$, so $\lambda = 4$ and $\lambda = 2$.
-2. $\lambda = 4$: eigenvector $(1, 1)$. $\lambda = 2$: eigenvector $(1, -1)$.
-3. Along $(1, 1)$ the stretch is 4, so the point on $S$ is only $1/4$ from the origin.
-4. Along $(1, -1)$ the stretch is 2, so the point on $S$ is $1/2$ from the origin.
-5. Different radii, so an ellipse. The **shorter** semi-axis ($1/4$) is along $(1, 1)$: that is the **minor** axis.
-
-**Check:** directly, $a^2 + b^2 = (3x + y)^2 + (x + 3y)^2 = 10x^2 + 12xy + 10y^2 = 1$. Along $x = y$: $32x^2 = 1$, so the
-distance is $\sqrt{2x^2} = 1/4$.
-
-**Without a calculator:** big stretch, short axis. Option C is the trap of thinking "bigger eigenvalue, bigger axis".
-
-**Answer: (D).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a circle of radius $\sqrt{10}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a circle of radius $\dfrac{1}{\sqrt{10}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an ellipse with major axis along $(1, 1)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an ellipse with minor axis along $(1, 1)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q33';

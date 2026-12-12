@@ -1,0 +1,163 @@
+A **matrix** is a set of numbers arranged in rows and columns inside brackets. In electrical engineering a matrix stores the coefficients of many equations at once: node equations, the $Y_{bus}$ of a power system, the $A$ matrix of a state model. GATE asks about matrices in almost every paper, so this chapter starts from zero and goes step by step.
+
+## What a matrix is
+
+```definition
+- **Matrix:** numbers arranged in $m$ rows (across) and $n$ columns (down). Example: $A = \begin{bmatrix} 2 & 5 & 1 \\ 0 & 3 & 4 \end{bmatrix}$ has 2 rows and 3 columns.
+- **Order:** "rows × columns", written $m \times n$. The matrix above is of order $2 \times 3$.
+- **Element $a_{ij}$:** the number in row $i$ and column $j$. Above, $a_{12} = 5$ (row 1, column 2) and $a_{23} = 4$.
+- **Square matrix:** same number of rows and columns ($n \times n$). Its **main diagonal** is $a_{11}, a_{22}, \dots, a_{nn}$ (top-left to bottom-right).
+```
+
+```example Worked example 1: building a matrix from a rule
+Write the $2 \times 2$ matrix with $a_{ij} = i + 2j$.
+:::given $\given{a_{ij} = i + 2j}$, $i = 1, 2$ and $j = 1, 2$
+:::find the matrix
+:::step Row 1: $i = 1$.
+$a_{11} = 1 + 2 = 3$, $a_{12} = 1 + 4 = 5$
+:::step Row 2: $i = 2$.
+$a_{21} = 2 + 2 = 4$, $a_{22} = 2 + 4 = 6$
+:::answer $\ans{A = \begin{bmatrix} 3 & 5 \\ 4 & 6 \end{bmatrix}}$
+```
+
+## Types of matrices
+
+| Name | What it looks like | Example |
+|---|---|---|
+| Row matrix | only one row ($1 \times n$) | $[1 \;\; 4 \;\; 7]$ |
+| Column matrix (column vector) | only one column ($n \times 1$) | $\begin{bmatrix} 2 \\ 5 \end{bmatrix}$ |
+| Zero (null) matrix $O$ | every element 0 | $\begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$ |
+| Diagonal matrix | square; every element off the main diagonal is 0 | $\begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$ |
+| Scalar matrix | diagonal, with all diagonal elements equal | $\begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}$ |
+| Identity (unit) matrix $I$ | diagonal, with every diagonal element 1 | $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ |
+| Upper triangular | square; every element **below** the diagonal is 0 | $\begin{bmatrix} 1 & 4 \\ 0 & 3 \end{bmatrix}$ |
+| Lower triangular | square; every element **above** the diagonal is 0 | $\begin{bmatrix} 1 & 0 \\ 4 & 3 \end{bmatrix}$ |
+
+## Adding matrices and multiplying by a number
+
+- Two matrices can be added only if they have the **same order**. Add the elements in the same places: $(A + B)_{ij} = a_{ij} + b_{ij}$.
+- Multiplying by a number $k$ (a **scalar**) multiplies **every** element by $k$.
+
+## Multiplying two matrices
+
+$AB$ is defined only when the **number of columns of $A$ = number of rows of $B$**. If $A$ is $m \times n$ and $B$ is $n \times p$, then $AB$ is $m \times p$.
+
+```formula
+- Element in row $i$, column $j$ of $AB$ = (row $i$ of $A$) · (column $j$ of $B$): multiply in pairs and add.
+- $(m \times n)(n \times p) = (m \times p)$. The two inside numbers must match; the outside numbers give the order.
+- $AB \ne BA$ in general. $A(BC) = (AB)C$. $A(B + C) = AB + AC$. $AI = IA = A$.
+```
+
+```example Worked example 2: multiplying two 2 × 2 matrices
+Find $AB$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 1 & 5 \end{bmatrix}$.
+:::given $\given{A}$ and $\given{B}$, both $2 \times 2$
+:::find $\find{AB}$
+:::step Row 1 of A with column 1 of B.
+$1 \times 2 + 2 \times 1 = 4$
+:::step Row 1 of A with column 2 of B.
+$1 \times 0 + 2 \times 5 = 10$
+:::step Row 2 of A with column 1 of B.
+$3 \times 2 + 4 \times 1 = 10$
+:::step Row 2 of A with column 2 of B.
+$3 \times 0 + 4 \times 5 = 20$
+:::answer $\ans{AB = \begin{bmatrix} 4 & 10 \\ 10 & 20 \end{bmatrix}}$
+Check $BA$ yourself: it is $\begin{bmatrix} 2 & 4 \\ 16 & 22 \end{bmatrix}$, which is different. Order matters.
+```
+
+```example Worked example 3: a column times a row
+$x = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$. Find $x^T x$ and $x x^T$.
+:::given $\given{x}$ is $3 \times 1$, so $x^T = [1 \;\; 2 \;\; 3]$ is $1 \times 3$
+:::find $\find{x^Tx}$ and $\find{xx^T}$
+:::step $x^Tx$ is $(1 \times 3)(3 \times 1) = 1 \times 1$: a single number.
+$1 + 4 + 9 = 14$
+:::step $xx^T$ is $(3 \times 1)(1 \times 3) = 3 \times 3$. Row $i$ = $x_i$ times the row $[1 \;\; 2 \;\; 3]$.
+row 1: $[1 \;\; 2 \;\; 3]$, row 2: $[2 \;\; 4 \;\; 6]$, row 3: $[3 \;\; 6 \;\; 9]$
+:::answer $\ans{x^Tx = 14}$ (the square of the length of $x$); $\ans{xx^T}$ is a $3 \times 3$ matrix whose rows are all multiples of one row.
+This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank topic.
+```
+
+## Transpose and trace
+
+```definition
+- **Transpose $A^T$:** rows become columns. $(A^T)_{ij} = a_{ji}$. A $2 \times 3$ matrix has a $3 \times 2$ transpose.
+- **Trace:** for a square matrix, the sum of the main-diagonal elements. $\text{tr}\begin{bmatrix} 3 & 1 \\ 7 & -5 \end{bmatrix} = 3 + (-5) = -2$.
+```
+
+```formula
+- $(A^T)^T = A$, $\quad (A + B)^T = A^T + B^T$, $\quad (kA)^T = kA^T$, $\quad (AB)^T = B^TA^T$ (order reverses).
+- $\text{tr}(A + B) = \text{tr}A + \text{tr}B$, $\quad \text{tr}(kA) = k\,\text{tr}A$, $\quad \text{tr}(AB) = \text{tr}(BA)$.
+```
+
+## Symmetric and skew-symmetric matrices
+
+```definition
+- **Symmetric:** $A^T = A$, that is $a_{ij} = a_{ji}$. The matrix is a mirror image about its main diagonal. Example: $\begin{bmatrix} 2 & 7 \\ 7 & 1 \end{bmatrix}$.
+- **Skew-symmetric:** $A^T = -A$, that is $a_{ij} = -a_{ji}$. Putting $i = j$ gives $a_{ii} = -a_{ii}$, so **every diagonal element is 0**. Example: $\begin{bmatrix} 0 & 3 \\ -3 & 0 \end{bmatrix}$.
+```
+
+```formula
+- Any square $A$ = symmetric part + skew part: $A = \tfrac12(A + A^T) + \tfrac12(A - A^T)$.
+- $AA^T$ and $A^TA$ are always symmetric.
+- For a real skew-symmetric $A$ and any real column $x$: $x^TAx = 0$.
+```
+
+Why is $x^TAx = 0$ for a skew-symmetric $A$? The number $x^TAx$ is $1 \times 1$, so it equals its own transpose: $x^TAx = (x^TAx)^T = x^TA^Tx = -x^TAx$. A number that equals its own negative is 0.
+
+```example Worked example 4: symmetric or skew-symmetric? (GATE 2022 style)
+$A$ is $3 \times 3$ with $a_{ij} = (i - j)^3$. What type is it?
+:::given $\given{a_{ij} = (i - j)^3}$
+:::find the type of $A$
+:::step Diagonal: $i = j$.
+$a_{ii} = 0^3 = 0$
+:::step Swap $i$ and $j$.
+$a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$
+:::answer $\ans{A^T = -A}$: $A$ is **skew-symmetric**. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$.
+```
+
+## Matrices with complex numbers
+
+For complex matrices, the **conjugate transpose** $A^* = \bar A^T$ (take the conjugate of every element, then transpose) plays the role of the transpose.
+
+```definition
+- **Hermitian:** $A^* = A$. Diagonal elements are real. A real symmetric matrix is Hermitian.
+- **Skew-Hermitian:** $A^* = -A$. Diagonal elements are 0 or purely imaginary.
+- **Unitary:** $A^*A = I$. A real unitary matrix is called **orthogonal** ($A^TA = I$).
+```
+
+## Powers of a matrix
+
+For a square matrix, $A^2 = AA$, $A^3 = AAA$, and so on. Some special names:
+
+```definition
+- **Idempotent:** $A^2 = A$. Example: $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$.
+- **Involutory:** $A^2 = I$. Example: $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$.
+- **Nilpotent:** $A^k = O$ for some whole number $k$. Example: $\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ (its square is $O$).
+```
+
+```remember
+- $AB$ needs (columns of $A$) = (rows of $B$); the answer has the rows of $A$ and the columns of $B$.
+- $AB \ne BA$ in general, and $AB = O$ does **not** mean $A = O$ or $B = O$.
+- $(AB)^T = B^TA^T$: the order reverses.
+- Skew-symmetric: diagonal all zero, and $x^TAx = 0$.
+- $x^Tx$ is a number (length squared); $xx^T$ is a matrix of rank 1.
+```
+
+```watchout
+- $(A + B)^2 = A^2 + AB + BA + B^2$, not $A^2 + 2AB + B^2$, unless $AB = BA$.
+- A $2 \times 3$ matrix has no trace, no determinant and no inverse: those need a square matrix.
+```
+
+## Exercise 1A
+
+1. Write the $2 \times 3$ matrix with $a_{ij} = 2i - j$.
+2. $A = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$, $B = \begin{bmatrix} 1 & 4 \\ 2 & -2 \end{bmatrix}$. Find $AB$ and $BA$.
+3. If $A$ is $3 \times 4$ and $B$ is $4 \times 2$, what is the order of $AB$? Is $BA$ defined?
+4. Find the trace of $\begin{bmatrix} 4 & 9 & 1 \\ 2 & -6 & 0 \\ 5 & 3 & 7 \end{bmatrix}$.
+5. Write $A = \begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$ as a symmetric matrix plus a skew-symmetric matrix.
+6. Show that $A = \begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}$ is idempotent.
+7. $u = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$. Find $u^Tu$ and $uu^T$.
+8. $A = \begin{bmatrix} 0 & 4 \\ -4 & 0 \end{bmatrix}$ and $x = \begin{bmatrix} 3 \\ 7 \end{bmatrix}$. Find $x^TAx$ without long working.
+9. Find $A^2$ and $A^3$ for $A = \begin{bmatrix} 0 & 2 & 5 \\ 0 & 0 & 3 \\ 0 & 0 & 0 \end{bmatrix}$. What kind of matrix is $A$?
+10. For which value of $k$ is $\begin{bmatrix} 0 & k & 2 \\ -3 & 0 & -1 \\ -2 & 1 & 0 \end{bmatrix}$ skew-symmetric?
+
+**Answers:** 1. $\begin{bmatrix} 1 & 0 & -1 \\ 3 & 2 & 1 \end{bmatrix}$ 2. $AB = \begin{bmatrix} 0 & 10 \\ 6 & -6 \end{bmatrix}$, $BA = \begin{bmatrix} 2 & 11 \\ 4 & -8 \end{bmatrix}$ 3. $3 \times 2$; $BA$ is not defined ($2 \ne 3$) 4. 5 5. $\begin{bmatrix} 3 & 3 \\ 3 & 2 \end{bmatrix} + \begin{bmatrix} 0 & 2 \\ -2 & 0 \end{bmatrix}$ 6. $A^2 = \begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix} = A$ 7. $u^Tu = 5$, $uu^T = \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix}$ 8. 0 ($A$ is skew-symmetric) 9. $A^2 = \begin{bmatrix} 0 & 0 & 6 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, $A^3 = O$; nilpotent 10. $k = 3$

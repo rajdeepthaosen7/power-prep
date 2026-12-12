@@ -5,7 +5,7 @@
 # Already in chapter files, so not here: 1.1, 1.3, 1.4, 1.5, 1.8, 1.9, 1.11, 1.12, 1.14, 1.18, 1.19, 1.23, 1.24, 1.25,
 #   2.6, 2.13; and these three, which APSC copied word for word, are now sources of the APSC questions:
 #   1.20 (APGCL 2023 Q82), 1.21 (APGCL 2023 Q16), 2.9 (UTO 2025 Q32).
-# Left out: maths 1.15, 1.16, 1.17, 2.15, 2.16 (not in the APSC Paper I syllabus); 2.1 (with the source polarities
+# Maths 1.15, 1.16, 1.17 are in the GATE maths book (Engineering Maths Ch1). Left out: maths 2.15, 2.16 (not yet written); 2.1 (with the source polarities
 #   printed in our copy no option is right, so the figure cannot be trusted); 2.2 (the dot marks of the coupled coils
 #   cannot be read); 2.17 (with the printed resistor values no option is right).
 # 2.21 to 2.25 were matching questions with no options in the paper; we added four options (the right match plus three

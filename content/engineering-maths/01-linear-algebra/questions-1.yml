@@ -1,0 +1,528 @@
+# Linear algebra PYQs, part 1: matrix basics, determinants and the inverse, rank and systems of equations (Dec 2026).
+# GATE EE 1995-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
+# NAT questions carry 4 options and MSQs carry mcq_options so they can be used in the APSC-style mock (one answer only).
+
+# ---------------- Matrices: types and operations ----------------
+
+- key: gate-2022-20
+  topic: la-matrix-basics
+  sources: [{code: GATE-2022, q: "20", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let a $3 \times 3$ matrix $A$ have elements $a_{ij} = (i - j)^3$, where $i$ is the row and $j$ is the column. The matrix $A$ is
+  options:
+    - {label: A, md: 'symmetric'}
+    - {label: B, md: 'skew-symmetric', correct: true}
+    - {label: C, md: 'unitary'}
+    - {label: D, md: 'null'}
+  solution: |
+    **Idea:** swap $i$ and $j$ and see what happens to the element.
+
+    **Steps:** $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$, so $A^T = -A$: **skew-symmetric (B)**. The diagonal is $(i - i)^3 = 0$, as a skew-symmetric matrix needs. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$, which is not zero, so (D) is wrong.
+
+    **Trap:** an odd power keeps the minus sign; with $(i - j)^2$ the matrix would be symmetric.
+
+- key: gate-2026-35
+  topic: la-matrix-basics
+  sources: [{code: GATE-2026, q: "35", marks: 1}]
+  type: NAT
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 0, max: 0}
+  stem: |
+    Let $A$ be an $m \times m$ skew-symmetric matrix with real entries, and $x$ be a real column vector such that $x^Tx = 1$. The value of $x^TAx$ is ________ (in integer).
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '1'}
+    - {label: C, md: '-1'}
+    - {label: D, md: '$m$'}
+  solution: |
+    **Idea:** $x^TAx$ is a single number, so it equals its own transpose.
+
+    **Steps:** $x^TAx = (x^TAx)^T = x^TA^Tx = -x^TAx$, because $A^T = -A$. A number equal to its own negative is **0**. The condition $x^Tx = 1$ does not matter.
+
+    **Also remember:** for a real symmetric matrix, $x^TAx$ is the "quadratic form" and can be anything.
+
+- key: gate-2025-14
+  topic: la-matrix-basics
+  sources: [{code: GATE-2025, q: "14", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $P = \begin{bmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Then $P^2$ is equal to
+  options:
+    - {label: A, md: '$2P - I$', correct: true}
+    - {label: B, md: '$P$'}
+    - {label: C, md: '$I$'}
+    - {label: D, md: '$P + I$'}
+  solution: |
+    **Idea:** multiply it out, then compare with each option.
+
+    ```example Working
+    :::given $\given{P}$
+    :::find $\find{P^2}$
+    :::step Row 1 of $P$ times each column.
+    $[4 - 1, \; 2 + 0, \; 0] = [3, \; 2, \; 0]$
+    :::step Row 2.
+    $[-2, \; -1, \; 0]$
+    :::step Row 3.
+    $[0, \; 0, \; 1]$
+    :::step $2P - I$: double every element, then take 1 off the diagonal.
+    $\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
+    :::answer $\ans{P^2 = 2P - I}$ (A).
+    ```
+
+    **Faster way:** the top-left $2 \times 2$ block has trace 2 and determinant 1, so by Cayley-Hamilton it satisfies $B^2 = 2B - I$; the corner 1 also satisfies $1 = 2 - 1$.
+
+# ---------------- Determinants and the inverse ----------------
+
+- key: gate-2002-1-21
+  topic: la-determinants-inverse
+  sources: [{code: GATE-2002, q: "1.21", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The determinant of the matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{bmatrix}$ is
+  options:
+    - {label: A, md: '100'}
+    - {label: B, md: '200'}
+    - {label: C, md: '1', correct: true}
+    - {label: D, md: '300'}
+  solution: |
+    **Idea:** the matrix is lower triangular, so its determinant is the product of the diagonal.
+
+    **Steps:** $1 \times 1 \times 1 \times 1 = $ **1 (C)**.
+
+    **Trap:** the large numbers below the diagonal are there to distract you.
+
+- key: gate-1995-1-25
+  topic: la-determinants-inverse
+  sources: [{code: GATE-1995, q: "1.25", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The inverse of the matrix $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ is:
+  options:
+    - {label: A, md: '$\begin{bmatrix} 1 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 1 & 1 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} 0 & 1 & 1 \\ -1 & -1 & 1 \\ 1 & 0 & 1 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} 2 & 2 & -2 \\ -2 & 2 & -2 \\ 0 & 2 & 2 \end{bmatrix}$'}
+    - {label: D, md: '$\begin{bmatrix} \frac12 & \frac12 & -\frac12 \\ -\frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 \end{bmatrix}$', correct: true}
+  solution: |
+    **Idea:** $|S| = 2$, so every element of $S^{-1}$ is (cofactor) ÷ 2. This is *Determinants and the inverse → Worked example 5*.
+
+    **Steps:** $|S|$ along row 3 $= 1 \times (1 \cdot 1 - (-1) \cdot 1) = 2$. The adjoint (transposed cofactors) is $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$; dividing by 2 gives **(D)**.
+
+    **Quick test in the exam:** (A) has a zero row, so it has no inverse and cannot be one. Multiply row 3 of $S$, $[0, 0, 1]$, by the options: $S S^{-1}$ must have row 3 $= [0, 0, 1]$, so row 3 of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has that.
+
+- key: gate-2005-42
+  topic: la-determinants-inverse
+  sources: [{code: GATE-2005, q: "42", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If $R = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & -1 \\ 2 & 3 & 2 \end{bmatrix}$, the top row of $R^{-1}$ is:
+  options:
+    - {label: A, md: '$[5 \;\; 6 \;\; 4]$'}
+    - {label: B, md: '$[5 \;\; -3 \;\; 1]$', correct: true}
+    - {label: C, md: '$[2 \;\; 0 \;\; -1]$'}
+    - {label: D, md: '$[2 \;\; -1 \;\; \frac12]$'}
+  solution: |
+    **Idea:** the top row of $R^{-1}$ is the first **column** of cofactors divided by $|R|$ (the adjoint is the transpose).
+
+    ```example Working
+    :::given $\given{R}$
+    :::find top row of $\find{R^{-1}}$
+    :::step $|R|$ along row 1: $1(1 \cdot 2 - (-1) \cdot 3) - 0 + (-1)(2 \cdot 3 - 1 \cdot 2)$.
+    $5 - 4 = 1$
+    :::step $C_{11} = +(1 \cdot 2 - (-1)(3))$.
+    $5$
+    :::step $C_{21} = -(0 \cdot 2 - (-1)(3))$.
+    $-3$
+    :::step $C_{31} = +(0 \cdot (-1) - (-1)(1))$.
+    $1$
+    :::answer Top row $= [5, -3, 1] \div 1 = \ans{[5 \;\; -3 \;\; 1]}$ (B).
+    Check: top row of $R^{-1}$ times column 1 of $R$: $5 - 6 + 2 = 1$.
+    ```
+
+    **Trap:** taking the cofactors of the first **row** gives $[5, -6, 4]$, close to option (A). The adjoint is transposed.
+
+- key: gate-2024-11
+  topic: la-determinants-inverse
+  sources: [{code: GATE-2024, q: "11", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following matrices has an inverse?
+  options:
+    - {label: A, md: '$\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 0.5 & 2 & 4 \end{bmatrix}$'}
+    - {label: B, md: '$\begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 2 & 9 \end{bmatrix}$'}
+    - {label: C, md: '$\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$', correct: true}
+    - {label: D, md: '$\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 3 & 12 & 24 \end{bmatrix}$'}
+  solution: |
+    **Idea:** a matrix has an inverse only if its determinant is not zero. A row that is a multiple of another row makes the determinant zero.
+
+    **Steps:** (A) row 3 $= 0.5 \times$ row 1. (B) row 2 $= 2 \times$ row 1. (D) row 3 $= 3 \times$ row 1. All three are singular. (C): along column 1, $1(16 - 4) + 1(8 - 32) = 12 - 24 = -12 \ne 0$. So **(C)**.
+
+- key: gate-2019-26
+  topic: la-determinants-inverse
+  sources: [{code: GATE-2019, q: "26", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider a $2 \times 2$ matrix $M = [v_1 \;\; v_2]$, where, $v_1$ and $v_2$ are the column vectors. Suppose $M^{-1} = \begin{bmatrix} u_1^T \\ u_2^T \end{bmatrix}$, where $u_1^T$ and $u_2^T$ are the row vectors. Consider the following statements:
+
+    Statement 1: $u_1^Tv_1 = 1$ and $u_2^Tv_2 = 1$
+
+    Statement 2: $u_1^Tv_2 = 0$ and $u_2^Tv_1 = 0$
+
+    Which of the following options is correct?
+  options:
+    - {label: A, md: 'Statement 1 is true and statement 2 is false'}
+    - {label: B, md: 'Statement 2 is true and statement 1 is false'}
+    - {label: C, md: 'Both the statements are true', correct: true}
+    - {label: D, md: 'Both the statements are false'}
+  solution: |
+    **Idea:** $M^{-1}M = I$, and the element in row $i$, column $j$ of this product is (row $i$ of $M^{-1}$)(column $j$ of $M$) $= u_i^Tv_j$.
+
+    **Steps:** $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. The diagonal gives statement 1 and the off-diagonal gives statement 2: **both true (C)**.
+
+# ---------------- Rank, linear independence and systems of equations ----------------
+
+- key: gate-1998-1-15
+  topic: la-rank-equations
+  sources: [{code: GATE-1998, q: "1.15", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A set of linear equations is represented by the matrix equation $Ax = b$. The necessary condition for the existence of a solution for this system is:
+  options:
+    - {label: A, md: '$A$ must be invertible'}
+    - {label: B, md: '$b$ must be linearly dependent on the columns of $A$', correct: true}
+    - {label: C, md: '$b$ must be linearly independent of the columns of $A$'}
+    - {label: D, md: 'None of the above'}
+  solution: |
+    **Idea:** $Ax$ is a combination of the columns of $A$: $Ax = x_1(\text{col}_1) + x_2(\text{col}_2) + \dots$
+
+    **Steps:** $Ax = b$ can be solved only if $b$ can be built from the columns of $A$, that is, $b$ is linearly dependent on them (then $r(A) = r(A|b)$). So **(B)**.
+
+    **Trap:** an invertible $A$ is enough for a solution but not needed: many singular systems still have (infinitely many) solutions.
+
+- key: gate-2005-9
+  topic: la-rank-equations
+  sources: [{code: GATE-2005, q: "9", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the matrix equation $Px = q$, which of the following is a necessary condition for the existence of at least one solution for the unknown vector $x$?
+  options:
+    - {label: A, md: 'Augmented matrix $[P \; q]$ must have the same rank as matrix $P$', correct: true}
+    - {label: B, md: 'Vector $q$ must have only non-zero elements'}
+    - {label: C, md: 'Matrix $P$ must be singular'}
+    - {label: D, md: 'Matrix $P$ must be square'}
+  solution: |
+    **Idea:** the rank test: a system is consistent exactly when $r(P) = r([P \; q])$.
+
+    **Steps:** that is **(A)**. A zero $q$ is fine (the homogeneous system always has $x = 0$), $P$ need not be singular, and $P$ need not be square.
+
+- key: gate-2013-25
+  topic: la-rank-equations
+  sources: [{code: GATE-2013, q: "25", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The equation $\begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ has
+  options:
+    - {label: A, md: 'no solution'}
+    - {label: B, md: 'only one solution $\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$'}
+    - {label: C, md: 'non-zero unique solution'}
+    - {label: D, md: 'multiple solutions', correct: true}
+  solution: |
+    **Idea:** a homogeneous system has non-zero solutions when the determinant is zero.
+
+    **Steps:** $|A| = 2(-1) - (-2)(1) = 0$. Row 1 is twice row 2, so both equations say $x_1 = x_2$. Every $[k, k]^T$ is a solution: **multiple solutions (D)**.
+
+    **Trap:** (A) is impossible for $Ax = 0$: $x = 0$ always works.
+
+- key: gate-2014-s1-q1
+  topic: la-rank-equations
+  sources: [{code: GATE-2014, q: "S1-Q1", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Given a system of equations:
+
+    $x + 2y + 2z = b_1$
+
+    $5x + y + 3z = b_2$
+
+    Which of the following is true regarding its solutions
+  options:
+    - {label: A, md: 'The system has a unique solution for any given $b_1$ and $b_2$'}
+    - {label: B, md: 'The system will have infinitely many solutions for any given $b_1$ and $b_2$', correct: true}
+    - {label: C, md: 'Whether or not a solution exists depends on the given $b_1$ and $b_2$'}
+    - {label: D, md: 'The system would have no solution for any values of $b_1$ and $b_2$'}
+  solution: |
+    **Idea:** 2 equations, 3 unknowns. This is *Rank, linear independence and systems of equations → Worked example 4*.
+
+    **Steps:** the rows $[1, 2, 2]$ and $[5, 1, 3]$ are not multiples, so $r(A) = 2$. The augmented matrix has only 2 rows, so $r(A|b) = 2$ whatever $b_1, b_2$ are. Equal ranks, but $2 < 3$ unknowns: **infinitely many solutions for any $b_1, b_2$ (B)**. Official key: B.
+
+    **Trap:** fewer equations than unknowns can never give a unique solution.
+
+- key: gate-2014-s3-q1
+  topic: la-rank-equations
+  sources: [{code: GATE-2014, q: "S3-Q1", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Two matrices $A$ and $B$ are given below:
+
+    $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$; $\quad B = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix}$
+
+    If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
+  options:
+    - {label: A, md: '$N/2$'}
+    - {label: B, md: '$N - 1$'}
+    - {label: C, md: '$N$', correct: true}
+    - {label: D, md: '$2N$'}
+  solution: |
+    **Idea:** spot that $B = AA^T$, and $r(AA^T) = r(A)$ for a real matrix.
+
+    **Steps:** $AA^T = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\begin{bmatrix} p & r \\ q & s \end{bmatrix} = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix} = B$. So the rank of $B$ is **$N$ (C)**. Official key: C.
+
+    **Also remember:** $|B| = |A|^2$, so $B$ is singular exactly when $A$ is.
+
+- key: gate-2015-s2-q12
+  topic: la-rank-equations
+  sources: [{code: GATE-2015, q: "S2-Q12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    We have a set of 3 linear equations in 3 unknowns. '$X \equiv Y$' means $X$ and $Y$ are equivalent statements and '$X \not\equiv Y$' means $X$ and $Y$ are not equivalent statements.
+
+    P: There is a unique solution.
+
+    Q: The equations are linearly independent.
+
+    R: All eigenvalues of the coefficient matrix are nonzero.
+
+    S: The determinant of the coefficient matrix is nonzero.
+
+    Which one of the following is TRUE?
+  options:
+    - {label: A, md: '$P \equiv Q \equiv R \equiv S$', correct: true}
+    - {label: B, md: '$P \equiv R \not\equiv Q \equiv S$'}
+    - {label: C, md: '$P \equiv Q \not\equiv R \equiv S$'}
+    - {label: D, md: '$P \not\equiv Q \not\equiv R \not\equiv S$'}
+  solution: |
+    **Idea:** for a square system, all the "good" properties go together.
+
+    **Steps:** unique solution $\iff |A| \ne 0$ $\iff$ rows (equations) independent $\iff$ no eigenvalue is 0 (because $|A|$ is the product of the eigenvalues). All four are equivalent: **(A)**. Official key: A.
+
+- key: gate2016-s1-q29
+  topic: la-rank-equations
+  sources: [{code: GATE-2016, q: "S1-Q29", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
+  options:
+    - {label: A, md: 'Rank of $A^TA$ is less than 2.'}
+    - {label: B, md: 'Rank of $A^TA$ is equal to 2.', correct: true}
+    - {label: C, md: 'Rank of $A^TA$ is greater than 2.'}
+    - {label: D, md: 'Rank of $A^TA$ can be any number between 1 and 3.'}
+  solution: |
+    **Idea:** for a real matrix, $r(A^TA) = r(A)$.
+
+    **Steps:** $A^TA$ is $3 \times 3$, but its rank stays equal to the rank of $A$: **2 (B)**.
+
+    **Why:** if $A^TAx = 0$ then $x^TA^TAx = \|Ax\|^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have the same null space and hence the same rank. Official key: B.
+
+- key: gate-2008-6
+  topic: la-rank-equations
+  sources: [{code: GATE-2008, q: "6", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If the rank of a $(5 \times 6)$ matrix $Q$ is 4, then which one of the following statements is correct?
+  options:
+    - {label: A, md: '$Q$ will have four linearly independent rows and four linearly independent columns', correct: true}
+    - {label: B, md: '$Q$ will have four linearly independent rows and five linearly independent columns'}
+    - {label: C, md: '$QQ^T$ will be invertible'}
+    - {label: D, md: '$Q^TQ$ will be invertible'}
+  solution: |
+    **Idea:** rank = number of independent rows = number of independent columns.
+
+    **Steps:** rank 4 means exactly four independent rows and four independent columns: **(A)**. $QQ^T$ is $5 \times 5$ with rank 4 and $Q^TQ$ is $6 \times 6$ with rank 4, so neither is invertible.
+
+- key: gate-2007-12
+  topic: la-rank-equations
+  sources: [{code: GATE-2007, q: "12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $x = [x_1 \; x_2 \; \dots \; x_n]^T$ is an $n$-tuple nonzero vector. The $n \times n$ matrix $V = xx^T$
+  options:
+    - {label: A, md: 'has rank zero'}
+    - {label: B, md: 'has rank 1', correct: true}
+    - {label: C, md: 'is orthogonal'}
+    - {label: D, md: 'has rank $n$'}
+  solution: |
+    **Idea:** row $i$ of $xx^T$ is $x_i$ times the same row $x^T$.
+
+    **Steps:** every row is a multiple of $x^T$ and $x \ne 0$, so exactly one independent row: **rank 1 (B)**. See *Matrices: types and operations → Worked example 3*.
+
+    **Also remember:** the eigenvalues of $xx^T$ are $x^Tx$ and $n - 1$ zeros.
+
+- key: gate-2010-30
+  topic: la-rank-equations
+  sources: [{code: GATE-2010, q: "30", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the set of equations
+
+    $x_1 + 2x_2 + x_3 + 4x_4 = 2$
+
+    $3x_1 + 6x_2 + 3x_3 + 12x_4 = 6$
+
+    the following statement is true:
+  options:
+    - {label: A, md: 'Only the trivial solution $x_1 = x_2 = x_3 = x_4 = 0$ exists.'}
+    - {label: B, md: 'There are no solutions.'}
+    - {label: C, md: 'A unique non-trivial solution exists.'}
+    - {label: D, md: 'Multiple non-trivial solutions exist.', correct: true}
+  solution: |
+    **Idea:** the second equation is 3 times the first, right-hand side included.
+
+    **Steps:** $r(A) = r(A|b) = 1 < 4$ unknowns, so $4 - 1 = 3$ free variables: **multiple non-trivial solutions (D)**. For example $x_1 = 2$, the rest 0.
+
+    **Trap:** $x = 0$ is not a solution here at all, because the right-hand side is not zero.
+
+- key: gate-2019-24
+  topic: la-rank-equations
+  sources: [{code: GATE-2019, q: "24", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 3, max: 3}
+  stem: |
+    The rank of the matrix, $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, is ________.
+  options:
+    - {label: A, md: '1'}
+    - {label: B, md: '2'}
+    - {label: C, md: '3', correct: true}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** a $3 \times 3$ matrix with a non-zero determinant has rank 3.
+
+    **Steps:** $|M| = 0 - 1(0 - 1) + 1(1 - 0) = 2 \ne 0$, so the rank is **3**. This is *Rank, linear independence and systems of equations → Worked example 2*.
+
+- key: gate-2025-13
+  topic: la-rank-equations
+  sources: [{code: GATE-2025, q: "13", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $A = \begin{bmatrix} 1 & 1 & 1 \\ -1 & -1 & -1 \\ 0 & 1 & -1 \end{bmatrix}$, and $b = \begin{bmatrix} 1/3 \\ -1/3 \\ 0 \end{bmatrix}$. Then, the system of linear equations $Ax = b$ has
+  options:
+    - {label: A, md: 'a unique solution.'}
+    - {label: B, md: 'infinitely many solutions.', correct: true}
+    - {label: C, md: 'a finite number of solutions.'}
+    - {label: D, md: 'no solution.'}
+  solution: |
+    **Idea:** compare $r(A)$ and $r(A|b)$.
+
+    **Steps:** row 2 of $A$ is $-1 \times$ row 1, and its right-hand side $-\tfrac13$ is also $-1 \times \tfrac13$. So row 2 of $[A|b]$ is a copy of row 1 and adds nothing. Rows 1 and 3 are independent, so $r(A) = r(A|b) = 2 < 3$: **infinitely many solutions (B)**.
+
+    **Trap:** a linear system never has "a finite number (more than one)" of solutions: it has 0, 1 or infinitely many.
+
+- key: gate-2026-49
+  topic: la-rank-equations
+  sources: [{code: GATE-2026, q: "49", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is ALWAYS correct for $p$ column vectors having $n$ real-valued entries?
+  options:
+    - {label: A, md: 'If $p > n$, then the vectors must be linearly dependent.', correct: true}
+    - {label: B, md: 'If $p > n$, then the vectors must be linearly independent.'}
+    - {label: C, md: 'If $p = n$, then the vectors must be orthogonal.'}
+    - {label: D, md: 'If $p < n$, then the vectors must be linearly independent.'}
+  solution: |
+    **Idea:** the rank of an $n \times p$ matrix is at most $n$.
+
+    **Steps:** put the $p$ vectors as columns of an $n \times p$ matrix. Its rank is at most $n$, so when $p > n$ not all columns can be independent: **(A)**. (C) and (D) fail for simple examples such as two equal vectors.
+
+- key: gate-2026-56
+  topic: la-rank-equations
+  sources: [{code: GATE-2026, q: "56", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following statements is/are correct?
+  options:
+    - {label: A, md: '$A^{-1}$ exists.', correct: true}
+    - {label: B, md: '$A^m x = b$ also has a unique solution for $m = 1, 2, 3, \dots$', correct: true}
+    - {label: C, md: '$\text{rank}(A) = \text{rank}(A^m)$ for $m = 1, 2, 3, \dots$', correct: true}
+    - {label: D, md: '$\text{rank}(A) < \text{rank}([A|b])$'}
+  mcq_options:
+    - {label: A, md: '(A), (B) and (C) only', correct: true}
+    - {label: B, md: '(A) and (B) only'}
+    - {label: C, md: '(A) and (D) only'}
+    - {label: D, md: '(A) only'}
+  solution: |
+    **Idea:** a square system has a unique solution exactly when $|A| \ne 0$.
+
+    **Steps:**
+    - (A) true: $|A| \ne 0$, so $A^{-1}$ exists.
+    - (B) true: $|A^m| = |A|^m \ne 0$, so $A^m$ is also invertible and $A^mx = b$ has one solution.
+    - (C) true: $A$ and $A^m$ are both $n \times n$ and invertible, so both have rank $n$.
+    - (D) false: $r(A) < r(A|b)$ means **no** solution.
+
+    Answer: **A, B and C**.
