@@ -35,9 +35,9 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2016', 'GATE', '
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q1.3: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with...', 'A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both
-connected across the output (in parallel with each other). The time constant of the network after the switch is
-closed is
+    VALUES (subj, tid, 'The time constant of the network shown in the figure is', 'The time constant of the network shown in the figure is
+
+![A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with each other).](fig:q-gate1992-1-3)
 ', '**Idea used:** $\tau = R_{th}C$, where $R_{th}$ is the resistance seen by the capacitor with the source replaced by a short.
 
 1. Seen from C: R (to the shorted source) in parallel with 2R.
@@ -46,9 +46,9 @@ closed is
 **Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with...'), stem_md = 'A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both
-connected across the output (in parallel with each other). The time constant of the network after the switch is
-closed is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The time constant of the network shown in the figure is'), stem_md = 'The time constant of the network shown in the figure is
+
+![A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with each other).](fig:q-gate1992-1-3)
 ', solution_md = '**Idea used:** $\tau = R_{th}C$, where $R_{th}$ is the resistance seen by the capacitor with the source replaced by a short.
 
 1. Seen from C: R (to the shorted source) in parallel with 2R.
@@ -64,6 +64,34 @@ closed is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{RC}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2RC}{3}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1992-1-3', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 200">
+<line x1="45.0" y1="50.0" x2="45.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="45.0" y1="114.0" x2="45.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="32.0" y1="106.0" x2="58.0" y2="106.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="38.0" y1="114.0" x2="52.0" y2="114.0" stroke="currentColor" stroke-width="3"/>
+<text x="63.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 V</text>
+<line x1="45.0" y1="50.0" x2="75.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="75.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="115.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="78.0" y1="50.0" x2="111.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="118.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="140.0,50.0 153.8,50.0 156.0,55.0 160.6,45.0 165.2,55.0 169.8,45.0 174.4,55.0 179.0,45.0 181.2,50.0 195.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="168.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="195.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="50.0" r="3" fill="currentColor"/>
+<polyline points="230.0,50.0 230.0,80.0 225.0,85.0 235.0,95.0 225.0,105.0 235.0,115.0 225.0,125.0 235.0,135.0 230.0,140.0 230.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="244.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2R</text>
+<circle cx="230.0" cy="170.0" r="3" fill="currentColor"/>
+<line x1="320.0" y1="50.0" x2="320.0" y2="104.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="104.0" x2="320.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="309.0" y1="106.0" x2="331.0" y2="106.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="309.0" y1="114.0" x2="331.0" y2="114.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="114.0" x2="320.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="116.0" x2="320.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="336.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="45.0" y1="170.0" x2="320.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q1.8';
   IF qid IS NULL THEN

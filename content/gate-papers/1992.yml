@@ -17,9 +17,9 @@ questions:
     topic: ec5-first-order
     status: REVIEWED
     stem: |
-      A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both
-      connected across the output (in parallel with each other). The time constant of the network after the switch is
-      closed is
+      The time constant of the network shown in the figure is
+
+      ![A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with each other).](fig:q-gate1992-1-3)
     options:
       - {label: A, md: '2RC'}
       - {label: B, md: '3RC'}
