@@ -28,9 +28,9 @@ Open items the owner has asked to keep. Newest first. Tick when done.
   mixing all five crash rounds plus the basics chapters (generation, cables, magnetic basics, digital basics...).
 - [x] **Crash course: skipped figure questions** (added 7 Dec 2026, done 9 Dec 2026; see content/crash/README.md): about 60-70 GATE 1-mark questions across Rounds 1-5 were
   skipped because they need a circuit diagram or plot (lists in content/crash/README.md). Crop or redraw the figures and add them.
-- [ ] **Paper II current affairs: waiting for the owner's SPM Academy monthly magazines** (added 7 Dec 2026).
-  Owner will dump the SPM monthly current-affairs magazines first; build the 2026 current-affairs chapter (Assam, national,
-  international, sports, awards, who's who) from them, then fill gaps with web search. Note it in DUMP.md when they arrive.
+- [ ] **Paper II current affairs** (added 7 Dec 2026). Assam part done 12 Dec 2026: the owner dumped 11 Assam monthly magazines
+  (Jan-Nov 2026, DUMP.md); notes 04-07 and 66 MCQs in the Assam GK chapter. Still to do: national and international current
+  affairs 2026 (needs the SPM Academy national magazines or web search), the 2025 Assam Baibhav/Saurav/Gaurav winners, December 2026 news.
 - [ ] **Paper II (GS) crash course** (started 7 Dec 2026, owner's focus now): new subject `general-studies`; EI, English,
   aptitude, static GK (Assam first), current affairs 2026; 2023 GS PYQs + our questions; full 100-Q Paper II mocks.
 - [ ] **GATE PYQ plan** (added 27 Nov 2026): practise every GATE EE paper 1992-2026 (prepare and test mode, retest list).

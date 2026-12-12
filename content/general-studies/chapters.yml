@@ -52,12 +52,16 @@ chapters:
   - slug: assam-gk
     name: Assam GK
     sort: 6
-    description: Ahom kingdom and freedom struggle; Assamese literature, Jnanpith winners, poets' titles; Sankardev and culture; rivers, national parks and sanctuaries.
+    description: Ahom kingdom and freedom struggle; Assamese literature, Jnanpith winners, poets' titles; Sankardev and culture; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
     dir: 06-assam-gk
     topics:
       - {slug: gs-as-history, name: "History of Assam", note: 01-history.md}
       - {slug: gs-as-culture, name: "Literature and culture", note: 02-literature-culture.md}
       - {slug: gs-as-geography, name: "Geography and wildlife", note: 03-geography-wildlife.md}
+      - {slug: gs-as-ca-polity, name: "Current affairs 2026: polity, government and schemes", note: 04-ca-polity-schemes.md}
+      - {slug: gs-as-ca-economy, name: "Current affairs 2026: economy, infrastructure and energy", note: 05-ca-economy-infrastructure.md}
+      - {slug: gs-as-ca-environment, name: "Current affairs 2026: environment and wildlife", note: 06-ca-environment-wildlife.md}
+      - {slug: gs-as-ca-culture, name: "Current affairs 2026: culture, people, awards and sports", note: 07-ca-culture-awards-sports.md}
   - slug: static-gk
     name: General knowledge
     sort: 7

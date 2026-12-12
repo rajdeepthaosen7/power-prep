@@ -1,0 +1,1093 @@
+# Our own APSC-style MCQs on Assam current affairs, January-November 2026 (Paper II GK).
+# Facts from the owner's monthly Assam magazines (ASOM BIXEX + WAC Jan-Jun 2026, Assam Pedia Jul-Nov 2026; see DUMP.md).
+# Every fact of the four current-affairs notes that APSC is likely to ask appears at least once. Shown only in tests.
+
+# ---------- Polity, government and schemes (gs-as-ca-polity) ----------
+- key: asca-p-001
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the 2026 Assam Legislative Assembly election, polling in Assam was held on
+  options:
+    - {label: A, md: "9 April 2026, in a single phase", correct: true}
+    - {label: B, md: "23 April 2026, in two phases"}
+    - {label: C, md: "4 May 2026, in three phases"}
+    - {label: D, md: "27 March 2026, in a single phase"}
+  solution: |
+    **Idea:** Assam (with Kerala and Puducherry) voted in **one phase on 9 April 2026**; counting was on **4 May 2026**.
+
+    **Also remember:** turnout 85.91 %, the highest ever in Assam.
+
+- key: asca-p-002
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who was elected Speaker of the 16th Assam Legislative Assembly in May 2026?
+  options:
+    - {label: A, md: "Chandra Mohan Patowary"}
+    - {label: B, md: "Biswajit Daimary"}
+    - {label: C, md: "Ranjeet Kumar Dass", correct: true}
+    - {label: D, md: "Wazed Ali Choudhury"}
+  solution: |
+    **Idea:** **Ranjeet Kumar Dass** (Bhowanipur–Sorbhog) became Speaker; he had been Speaker once before (2016–17).
+
+    **Trap:** Chandra Mohan Patowary was only the **pro tem** Speaker; Wazed Ali Choudhury is the **Leader of the Opposition**.
+
+- key: asca-p-003
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who has been recognised as the Leader of the Opposition in the 16th Assam Legislative Assembly?
+  options:
+    - {label: A, md: "Debabrata Saikia"}
+    - {label: B, md: "Rakibul Hussain"}
+    - {label: C, md: "Akhil Gogoi"}
+    - {label: D, md: "Wazed Ali Choudhury", correct: true}
+  solution: |
+    **Idea:** six-time Congress MLA **Wazed Ali Choudhury** was recognised as LoP by Speaker Ranjeet Kumar Dass (June 2026).
+
+- key: asca-p-004
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    With the Uniform Civil Code, Assam, 2026, Assam became the third State to pass a UCC law. The other two States are
+  options:
+    - {label: A, md: "Goa and Uttarakhand"}
+    - {label: B, md: "Gujarat and Maharashtra"}
+    - {label: C, md: "Uttarakhand and Gujarat", correct: true}
+    - {label: D, md: "Uttar Pradesh and Uttarakhand"}
+  solution: |
+    **Idea:** **Uttarakhand** (first) and **Gujarat**, then **Assam** (Bill passed 27 May 2026).
+
+    **Also remember:** Scheduled Tribes are kept out of the Assam UCC. Goa has had its own Portuguese-era civil code since before 1961; it was not passed as a new UCC law.
+
+- key: asca-p-005
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which group is kept outside the Uniform Civil Code, Assam, 2026?
+  options:
+    - {label: A, md: "Tea garden communities"}
+    - {label: B, md: "Scheduled Tribes", correct: true}
+    - {label: C, md: "Government employees"}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea:** the Act exempts **Scheduled Tribes** (hill and plain) to protect their customary laws.
+
+- key: asca-p-006
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which language was added in 2026 as the fourth language of business of the Assam Legislative Assembly?
+  options:
+    - {label: A, md: "Bengali"}
+    - {label: B, md: "Bodo"}
+    - {label: C, md: "Hindi", correct: true}
+    - {label: D, md: "Nepali"}
+  solution: |
+    **Idea:** the Assembly now works in **Assamese, English, Bodo and Hindi**; Hindi is the new (fourth) one.
+
+- key: asca-p-007
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Under the Babu Asoni scheme of the Assam Government, an eligible boy student in a post-graduate course gets
+  options:
+    - {label: A, md: "Rs 1,000 per month"}
+    - {label: B, md: "Rs 1,500 per month"}
+    - {label: C, md: "Rs 2,000 per month", correct: true}
+    - {label: D, md: "Rs 2,500 per month"}
+  solution: |
+    **Idea:** Babu Asoni (from 1 February 2026; family income below Rs 4 lakh): **Rs 1,000/month for UG, Rs 2,000/month for PG**.
+
+    **Also remember:** Nijut Moina is the girls' scheme; Rs 1,500/month goes to Udasin Bhakats; Rs 2,500/month is Jibon Prerana.
+
+- key: asca-p-008
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026 the Assam Government started monthly financial help of Rs 1,500 for Udasin Bhakats. Udasin Bhakats are
+  options:
+    - {label: A, md: "Married devotees living in villages"}
+    - {label: B, md: "Celibate monks living in the Satras", correct: true}
+    - {label: C, md: "Priests of the Kamakhya temple"}
+    - {label: D, md: "Bhaona actors of Majuli"}
+  solution: |
+    **Idea:** *udasin* = detached; they are **celibate (non-householder) monks of the Satras**. About 620 are covered.
+
+- key: asca-p-009
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Under the Chief Minister's Atmanirbhar Asom Abhijan 2.0, a beneficiary in the professional category (engineer, MBBS, etc.) gets
+  options:
+    - {label: A, md: "Rs 1 lakh"}
+    - {label: B, md: "Rs 2 lakh"}
+    - {label: C, md: "Rs 3 lakh"}
+    - {label: D, md: "Rs 5 lakh", correct: true}
+  solution: |
+    **Idea:** CMAAA 2.0: **Rs 2 lakh** in the general category, **Rs 5 lakh** in the professional category.
+
+- key: asca-p-010
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    "Swagat Satirtha 2.0", launched by the Assam Government in 2026, is
+  options:
+    - {label: A, md: "A pilgrimage scheme for senior citizens"}
+    - {label: B, md: "A grievance portal of the Assam Police"}
+    - {label: C, md: "A tourism portal for foreign visitors"}
+    - {label: D, md: "An online mutual transfer portal for Grade III and IV State employees", correct: true}
+  solution: |
+    **Idea:** *satirtha* = colleague; the portal lets Grade III and IV employees find a partner for a **mutual transfer**, paperless.
+
+- key: asca-p-011
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The first official boundary pillar between Assam and Arunachal Pradesh under the Namsai Declaration was erected in 2026 at
+  options:
+    - {label: A, md: "Seijosa", correct: true}
+    - {label: B, md: "Bandardewa"}
+    - {label: C, md: "Likabali"}
+    - {label: D, md: "Bhalukpong"}
+  solution: |
+    **Idea:** the first pillar went up at **Seijosa** (Pakke Kessang district, Arunachal), facing Biswanath district of Assam. The Namsai Declaration was signed in **July 2022**.
+
+- key: asca-p-012
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Vibrant Villages Programme-II was launched in February 2026 by Union Home Minister Amit Shah from
+  options:
+    - {label: A, md: "Kibithoo, Arunachal Pradesh"}
+    - {label: B, md: "Nathanpur, Cachar (Assam)", correct: true}
+    - {label: C, md: "Mankachar, Dhubri (Assam)"}
+    - {label: D, md: "Moreh, Manipur"}
+  solution: |
+    **Idea:** VVP-II (for border villages beyond the northern border) was launched from **Nathanpur village in Cachar**. VVP-I began in 2023.
+
+- key: asca-p-013
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026, Assam became the first State in India to
+  options:
+    - {label: A, md: "Constitute the 8th State Pay Commission", correct: true}
+    - {label: B, md: "Pass a Uniform Civil Code"}
+    - {label: C, md: "Hold an all-women Cabinet meeting"}
+    - {label: D, md: "Abolish the Legislative Council"}
+  solution: |
+    **Idea:** Assam was the **first State to set up the 8th State Pay Commission** (January 2026). Assam has no Legislative Council, and it was the **third** State with a UCC.
+
+    **Also remember:** the 8th **Central** Pay Commission is headed by **Justice Ranjana Prakash Desai**.
+
+- key: asca-p-014
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026 the European Union countries withdrew their negative travel advisory for Assam except for three districts still under AFSPA. These districts are
+  options:
+    - {label: A, md: "Tinsukia, Dibrugarh and Charaideo"}
+    - {label: B, md: "Kokrajhar, Chirang and Baksa"}
+    - {label: C, md: "Karbi Anglong, Dima Hasao and Cachar"}
+    - {label: D, md: "Charaideo, Tinsukia and Sivasagar", correct: true}
+  solution: |
+    **Idea:** AFSPA stays only in **Charaideo, Tinsukia and Sivasagar** (Upper Assam).
+
+- key: asca-p-015
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Gram Panchayat of Assam stood first in India in the Nanaji Deshmukh Sarvottam Panchayat Satat Vikas Puraskar (National Panchayat Awards 2025)?
+  options:
+    - {label: A, md: "Dhekiajuli (Sonitpur)"}
+    - {label: B, md: "Kamalabari (Majuli)"}
+    - {label: C, md: "New Napam (Sonitpur)", correct: true}
+    - {label: D, md: "Borjhar (Kamrup)"}
+  solution: |
+    **Idea:** **New Napam GP (Sonitpur)** came first nationally and gets Rs 1.5 crore. Assam won three awards in all.
+
+- key: asca-p-016
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    According to the RBI data cited in January 2026, which statement about Assam's economy (FY 2020 to FY 2025) is correct?
+  options:
+    - {label: A, md: "Its GSDP grew slower than the national average"}
+    - {label: B, md: "It was the fastest-growing State economy in India", correct: true}
+    - {label: C, md: "Agriculture contributes more than half of its GSDP"}
+    - {label: D, md: "Its per capita income fell"}
+  solution: |
+    **Idea:** RBI data: Assam's GSDP grew about **45 %** against about 29 % nationally — the **fastest-growing State**; per capita income rose 54 %. **Services** give more than half of GSDP.
+
+- key: asca-p-017
+  topic: gs-as-ca-polity
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's first government-sector Proton Beam Therapy centre for cancer is to be set up at
+  options:
+    - {label: A, md: "AIIMS Guwahati"}
+    - {label: B, md: "Dr B. Borooah Cancer Institute"}
+    - {label: C, md: "Assam Medical College, Dibrugarh"}
+    - {label: D, md: "Gauhati Medical College and Hospital", correct: true}
+  solution: |
+    **Idea:** the first government proton beam therapy centre will be at **GMCH, Guwahati**; Assam becomes the third State with proton therapy.
+
+# ---------- Economy, infrastructure and energy (gs-as-ca-economy) ----------
+- key: asca-p-018
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's first underwater twin-tube rail-cum-road tunnel, approved in 2026, will go under the Brahmaputra between
+  options:
+    - {label: A, md: "Guwahati and North Guwahati"}
+    - {label: B, md: "Gohpur and Numaligarh", correct: true}
+    - {label: C, md: "Dhubri and Phulbari"}
+    - {label: D, md: "Jorhat and Majuli"}
+  solution: |
+    **Idea:** **Gohpur (NH-15) – Numaligarh (NH-715)**, Rs 18,662 crore; 240 km by road becomes 34 km, about 20 minutes.
+
+- key: asca-p-019
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Kumar Bhaskar Varma Setu, opened in February 2026, connects Guwahati with North Guwahati. It is the first project in the Northeast funded by
+  options:
+    - {label: A, md: "the Asian Development Bank"}
+    - {label: B, md: "the World Bank"}
+    - {label: C, md: "the New Development Bank (BRICS)", correct: true}
+    - {label: D, md: "JICA"}
+  solution: |
+    **Idea:** the bridge was built with help from the **New Development Bank** (the BRICS bank) — its first project in the Northeast.
+
+- key: asca-p-020
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's first Vande Bharat sleeper train, flagged off by the Prime Minister on 17 January 2026, runs between
+  options:
+    - {label: A, md: "New Delhi and Guwahati"}
+    - {label: B, md: "Dibrugarh and Lucknow"}
+    - {label: C, md: "New Jalpaiguri and Guwahati"}
+    - {label: D, md: "Howrah and Guwahati (Kamakhya)", correct: true}
+  solution: |
+    **Idea:** **Howrah – Kamakhya**. New Jalpaiguri–Guwahati (2023) was the first (chair-car) Vande Bharat of the NE; Dibrugarh–Lucknow is an Amrit Bharat train.
+
+- key: asca-p-021
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Kaziranga Elevated Corridor project, whose Bhoomi Pujan was done by the Prime Minister in January 2026, is on which highway?
+  options:
+    - {label: A, md: "NH-15, Gohpur–Biswanath Chariali"}
+    - {label: B, md: "NH-715, Kaliabor–Numaligarh", correct: true}
+    - {label: C, md: "NH-27, Nagaon–Lumding"}
+    - {label: D, md: "NH-37, Jorhat–Dibrugarh"}
+  solution: |
+    **Idea:** 4-laning of **NH-715 Kaliabor–Numaligarh** with a **34.5 km elevated** section so rhinos and elephants can cross to the Karbi hills in floods.
+
+- key: asca-p-022
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Maharaj Prithu Flyover, opened in March 2026 and called the longest flyover in Northeast India, is in
+  options:
+    - {label: A, md: "Silchar"}
+    - {label: B, md: "Dibrugarh"}
+    - {label: C, md: "Guwahati", correct: true}
+    - {label: D, md: "Jorhat"}
+  solution: |
+    **Idea:** about 4.2 km, four lanes, in **Guwahati**, built by PWD (Roads), Assam.
+
+- key: asca-p-023
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of the following was NOT among the five greenfield airport sites for which Assam signed a study MoU with the Airports Authority of India in 2026?
+  options:
+    - {label: A, md: "Majuli"}
+    - {label: B, md: "Umrangso"}
+    - {label: C, md: "Charaideo"}
+    - {label: D, md: "Bongaigaon", correct: true}
+  solution: |
+    **Idea:** the five sites are **Manas, Umrangso, Charaideo, Diphu and Majuli**. Bongaigaon is not one.
+
+- key: asca-p-024
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Four new river lighthouses are to be built along National Waterway-2 in Assam at
+  options:
+    - {label: A, md: "Bogibeel, Silghat, Pandu and Biswanathghat", correct: true}
+    - {label: B, md: "Bogibeel, Nimatighat, Pandu and Dhubri"}
+    - {label: C, md: "Jogighopa, Silghat, Neamati and Sadiya"}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea:** **Bogibeel, Silghat, Pandu and Biswanathghat** — lighthouse tourism on the Brahmaputra.
+
+- key: asca-p-025
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Assam's first utility-scale solar power plant (70 MW), opened in January 2026, is at
+  options:
+    - {label: A, md: "Amguri, Sivasagar"}
+    - {label: B, md: "Namrup, Dibrugarh"}
+    - {label: C, md: "Barchala, Sonitpur"}
+    - {label: D, md: "Khudigaon, Bilasipara (Dhubri)", correct: true}
+  solution: |
+    **Idea:** **Khudigaon near Bilasipara** (Dhubri), 70 MW, about 141 million units a year. Barchala (Sonitpur, 50 MW) was the next one under construction.
+
+- key: asca-p-026
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Subansiri Lower Hydroelectric Project, whose units were being commissioned in 2026, has a total capacity of
+  options:
+    - {label: A, md: "600 MW (6 × 100 MW)"}
+    - {label: B, md: "1,000 MW (4 × 250 MW)"}
+    - {label: C, md: "2,000 MW (8 × 250 MW)", correct: true}
+    - {label: D, md: "2,880 MW (12 × 240 MW)"}
+  solution: |
+    **Idea:** NHPC's **2,000 MW = 8 × 250 MW** plant at **Gerukamukh** on the Assam–Arunachal border; it will be India's largest hydro plant. Unit 3 made it 750 MW in March 2026.
+
+    **Check by hand:** 8 × 250 = 2,000.
+
+- key: asca-p-027
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In September 2026 Oil India Limited reported the first hydrocarbon find on the north bank of the Brahmaputra at
+  options:
+    - {label: A, md: "Kobo Chapori, Jonai (Dhemaji)", correct: true}
+    - {label: B, md: "Baghjan, Tinsukia"}
+    - {label: C, md: "Lakwa, Sivasagar"}
+    - {label: D, md: "Khoraghat, Golaghat"}
+  solution: |
+    **Idea:** **Kobo Chapori in Jonai** (Dhemaji); the crude is **heavy**, so special extraction methods are needed.
+
+- key: asca-p-028
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Paradip–Numaligarh crude oil pipeline crosses under the Brahmaputra between
+  options:
+    - {label: A, md: "Afalamukh (Majuli) and Nimatighat (Jorhat)", correct: true}
+    - {label: B, md: "Silghat and Tezpur"}
+    - {label: C, md: "Pandu and North Guwahati"}
+    - {label: D, md: "Bogibeel and Dibrugarh"}
+  solution: |
+    **Idea:** a 4,058 m horizontal directional drilling from **Afalamukh (Majuli) to Nimatighat (Jorhat)**. The pipeline (1,635 km) feeds the Numaligarh refinery, being expanded from 3 to 9 MMTPA.
+
+- key: asca-p-029
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Adani Power's 3,200 MW ultra-supercritical thermal power plant, whose foundation stone was laid in September 2026, is at
+  options:
+    - {label: A, md: "Bongaigaon"}
+    - {label: B, md: "Chapar, Dhubri", correct: true}
+    - {label: C, md: "Margherita, Tinsukia"}
+    - {label: D, md: "Lakwa, Sivasagar"}
+  solution: |
+    **Idea:** **Chapar (Dhubri)**, 4 × 800 MW = 3,200 MW, about Rs 48,000 crore.
+
+- key: asca-p-030
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's first commercially produced matcha tea was sold in 2026 by which tea estate of Assam?
+  options:
+    - {label: A, md: "Halmari Tea Estate"}
+    - {label: B, md: "Deckiajuli Tea Estate"}
+    - {label: C, md: "Bholaguri Tea Estate"}
+    - {label: D, md: "Chota Tingrai Tea Estate", correct: true}
+  solution: |
+    **Idea:** **Chota Tingrai TE (Tinsukia)** sold the first batch at Rs 3,000/kg at the Guwahati Tea Auction Centre. Matcha comes from shade-grown tea leaves.
+
+    **Trap:** Deckiajuli set a 2026 price record for ordinary (BP) tea; Bholaguri is where *Joymoti* was filmed.
+
+- key: asca-p-031
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Under the Tea (Marketing) Control Order, re-enforced by the Tea Board in 2026, every registered tea manufacturer must sell at least what share of its yearly production through public auctions?
+  options:
+    - {label: A, md: "25 %"}
+    - {label: B, md: "40 %"}
+    - {label: C, md: "50 %", correct: true}
+    - {label: D, md: "75 %"}
+  solution: |
+    **Idea:** at least **50 %** through public auction (Tea Marketing Control Order 2003, amended 2015; the Tea Board re-enforced it in 2026).
+
+- key: asca-p-032
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Mission Senehjori, launched in June 2026 with an outlay of Rs 411 crore, is meant for
+  options:
+    - {label: A, md: "Assam's Muga silk industry", correct: true}
+    - {label: B, md: "Small tea growers"}
+    - {label: C, md: "River dolphin conservation"}
+    - {label: D, md: "Bamboo-based industries"}
+  solution: |
+    **Idea:** it covers the whole **Muga silk** value chain (rearing to export), launched by DoNER minister Jyotiraditya Scindia. Muga silk comes from *Antheraea assamensis*.
+
+- key: asca-p-033
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of the following products of Assam received the Geographical Indication (GI) tag in June 2026?
+    1. Bihu Pepa
+    2. Deuri handloom products
+    3. Karbi Anglong handloom products
+    4. Assam bamboo craft
+  options:
+    - {label: A, md: "1 and 2 only"}
+    - {label: B, md: "2, 3 and 4 only"}
+    - {label: C, md: "1, 3 and 4 only"}
+    - {label: D, md: "1, 2, 3 and 4", correct: true}
+  solution: |
+    **Idea:** all four got GI status together (supported by NABARD).
+
+- key: asca-p-034
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The first export consignment of GI-tagged Joha rice from Assam (March 2026) went to
+  options:
+    - {label: A, md: "the UAE and Saudi Arabia"}
+    - {label: B, md: "the UK and Italy", correct: true}
+    - {label: C, md: "the USA and Canada"}
+    - {label: D, md: "Bangladesh and Nepal"}
+  solution: |
+    **Idea:** 25 tonnes to the **UK and Italy**, facilitated by **APEDA** (Ministry of Commerce and Industry).
+
+- key: asca-p-035
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Assam's first Science City, opened in March 2026, is located at
+  options:
+    - {label: A, md: "Tepesia, Sonapur", correct: true}
+    - {label: B, md: "Khanapara, Guwahati"}
+    - {label: C, md: "Jorhat"}
+    - {label: D, md: "Tezpur"}
+  solution: |
+    **Idea:** Science City Guwahati at **Tepesia, Sonapur**, built with the National Council of Science Museums. It is the first in Assam, not the first in the NE.
+
+- key: asca-p-036
+  topic: gs-as-ca-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In NITI Aayog's Export Preparedness Index 2024 (released January 2026), Assam was ranked
+  options:
+    - {label: A, md: "8th"}
+    - {label: B, md: "16th"}
+    - {label: C, md: "24th", correct: true}
+    - {label: D, md: "32nd"}
+  solution: |
+    **Idea:** **24th of 36** States and UTs; **tea** is more than half of Assam's merchandise exports. The index is made by **NITI Aayog**, not the Commerce Ministry.
+
+# ---------- Environment and wildlife (gs-as-ca-environment) ----------
+- key: asca-p-037
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's first satellite-tagged Ganges softshell turtle was released in 2026 in
+  options:
+    - {label: A, md: "Manas National Park"}
+    - {label: B, md: "Dibru-Saikhowa National Park"}
+    - {label: C, md: "Pobitora Wildlife Sanctuary"}
+    - {label: D, md: "Kaziranga National Park", correct: true}
+  solution: |
+    **Idea:** released in **Kaziranga** on Endangered Species Day (third Friday of May).
+
+- key: asca-p-038
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A Royal Bengal tiger was camera-trapped in January 2026 in Dibru-Saikhowa National Park. Which statement about the park is NOT correct?
+  options:
+    - {label: A, md: "It lies in Tinsukia and Dibrugarh districts"}
+    - {label: B, md: "It is known for feral horses"}
+    - {label: C, md: "It is a notified Tiger Reserve", correct: true}
+    - {label: D, md: "It was the first tiger record there in about 30 years"}
+  solution: |
+    **Idea:** Dibru-Saikhowa is a **National Park (1999)** and **Biosphere Reserve (1997)**, **not** a Tiger Reserve. Assam's tiger reserves are Kaziranga, Manas, Nameri and Orang.
+
+- key: asca-p-039
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In June 2026, captive-bred pygmy hogs were released into the wild at
+  options:
+    - {label: A, md: "Orang National Park"}
+    - {label: B, md: "Kuribeel grasslands, Manas National Park", correct: true}
+    - {label: C, md: "Laokhowa Wildlife Sanctuary"}
+    - {label: D, md: "Nameri National Park"}
+  solution: |
+    **Idea:** 15 hogs in the **Kuribeel** grasslands of **Manas** under the Pygmy Hog Conservation Programme (78 released there since 2020). The pygmy hog is **Endangered**.
+
+- key: asca-p-040
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which wetland of Assam has been proposed (November 2026) to become the State's second Ramsar site?
+  options:
+    - {label: A, md: "Son Beel"}
+    - {label: B, md: "Chandubi Lake"}
+    - {label: C, md: "Roumari–Donduwa wetland complex", correct: true}
+    - {label: D, md: "Urpad Beel"}
+  solution: |
+    **Idea:** **Roumari–Donduwa** in the **Laokhowa Wildlife Sanctuary** (Kaziranga Tiger Reserve). Assam's only Ramsar site so far is **Deepor Beel (2002)**.
+
+- key: asca-p-041
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Borjuli wetland, notified as a Biodiversity Heritage Site in 2026, is in which district, and why?
+  options:
+    - {label: A, md: "Sonitpur; to conserve wild rice (*Oryza rufipogon*)", correct: true}
+    - {label: B, md: "Majuli; to conserve migratory birds"}
+    - {label: C, md: "Dima Hasao; to conserve tortoises"}
+    - {label: D, md: "Kamrup; to conserve river dolphins"}
+  solution: |
+    **Idea:** **Borjuli (Sonitpur)** protects **wild rice**, the wild ancestor of cultivated rice (*Oryza sativa*).
+
+- key: asca-p-042
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    *Osbeckia zubeengargiana*, a new species named after singer Zubeen Garg in 2026, is a
+  options:
+    - {label: A, md: "Butterfly from Arunachal Pradesh"}
+    - {label: B, md: "Ginger lily from Meghalaya"}
+    - {label: C, md: "Frog from Nagaland"}
+    - {label: D, md: "Flowering plant from Manas National Park", correct: true}
+  solution: |
+    **Idea:** a **flowering plant** (family Melastomataceae) found in the grasslands of **Manas NP**.
+
+    **Trap:** the butterfly is *Euthalia zubeengargi* (Arunachal) and the ginger lily is *Hedychium zubeengargianum* (Shillong).
+
+- key: asca-p-043
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    According to the International Rhino Foundation's State of the Rhino report 2026, how many greater one-horned rhinos were known to be poached in Assam in 2025?
+  options:
+    - {label: A, md: "None", correct: true}
+    - {label: B, md: "2"}
+    - {label: C, md: "7"}
+    - {label: D, md: "About 30"}
+  solution: |
+    **Idea:** **zero** known poaching in 2025 (as also in 2022). About 30 a year were poached in the mid-2010s.
+
+- key: asca-p-044
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026, wild water buffaloes from Assam were translocated to which protected area to revive its grasslands?
+  options:
+    - {label: A, md: "Kanha Tiger Reserve, Madhya Pradesh", correct: true}
+    - {label: B, md: "Jim Corbett National Park, Uttarakhand"}
+    - {label: C, md: "Dudhwa National Park, Uttar Pradesh"}
+    - {label: D, md: "Simlipal, Odisha"}
+  solution: |
+    **Idea:** to **Kanha** (central India), chosen for its grasslands, water and low disturbance.
+
+- key: asca-p-045
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Hollongapar Gibbon Wildlife Sanctuary was in the news in 2026 because
+  options:
+    - {label: A, md: "a new primate species was found there"}
+    - {label: B, md: "a gibbon was electrocuted on the railway line cutting it, and later a gibbon used an artificial canopy bridge", correct: true}
+    - {label: C, md: "it was upgraded to a National Park"}
+    - {label: D, md: "it became a Ramsar site"}
+  solution: |
+    **Idea:** a 1.65 km railway line cuts the sanctuary (Mariani, Jorhat). A hoolock gibbon died on the electrified track (February); in May a gibbon was first seen using one of the six canopy bridges.
+
+- key: asca-p-046
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Gangetic river dolphin, threatened in the Kulsi river channel, is the city animal of
+  options:
+    - {label: A, md: "Dibrugarh"}
+    - {label: B, md: "Dhubri"}
+    - {label: C, md: "Tezpur"}
+    - {label: D, md: "Guwahati", correct: true}
+  solution: |
+    **Idea:** the dolphin (*Platanista gangetica*, National Aquatic Animal since 2009, Endangered) is **Guwahati's city animal**. The Kulsi (Kamrup) dolphins are threatened by a proposed 55 MW hydro project.
+
+- key: asca-p-047
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    About what fraction of Assam's land area is flood-prone (Rashtriya Barh Ayog assessment, quoted in 2026)?
+  options:
+    - {label: A, md: "About one-tenth"}
+    - {label: B, md: "About one-fifth"}
+    - {label: C, md: "About two-fifths", correct: true}
+    - {label: D, md: "About three-quarters"}
+  solution: |
+    **Idea:** 31,500 sq km out of about 78,400 sq km is **39.6 %**, about **two-fifths**. That is about 9.4 % of India's flood-prone area.
+
+    **Check by hand:** 31,500 ÷ 78,400 ≈ 0.4.
+
+- key: asca-p-048
+  topic: gs-as-ca-environment
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Glaw Lake, designated a Ramsar site in 2026 (India's 101st), is in
+  options:
+    - {label: A, md: "Assam"}
+    - {label: B, md: "Arunachal Pradesh", correct: true}
+    - {label: C, md: "Sikkim"}
+    - {label: D, md: "Mizoram"}
+  solution: |
+    **Idea:** **Arunachal's first Ramsar site**, in Lohit district inside the Kamlang Tiger Reserve.
+
+# ---------- Culture, people, awards and sports (gs-as-ca-culture) ----------
+- key: asca-p-049
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who became the first chess Grandmaster from Assam (and the Northeast) in March 2026?
+  options:
+    - {label: A, md: "Mayank Chakraborty", correct: true}
+    - {label: B, md: "Tirthank Pegu"}
+    - {label: C, md: "Dhruba Jyoti Dutta"}
+    - {label: D, md: "Bhargav Kalita"}
+  solution: |
+    **Idea:** **Mayank Chakraborty**, aged 16, India's 94th GM.
+
+- key: asca-p-050
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Rupamoni Gorh made news in May 2026 as
+  options:
+    - {label: A, md: "the first woman paratrooper from Assam"}
+    - {label: B, md: "the first Assamese woman to swim the English Channel"}
+    - {label: C, md: "the first woman Finance Minister of Assam"}
+    - {label: D, md: "the first woman from Assam to climb Mount Everest", correct: true}
+  solution: |
+    **Idea:** Rupamoni Gorh of Lakhimpur reached the top of **Everest on 21 May 2026** with an ITBP all-women team.
+
+    **Trap:** the first woman paratrooper is Major Dwipannita Kalita; the first woman Finance Minister is Ajanta Neog.
+
+- key: asca-p-051
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    At the Asian Games 2026 held in Aichi–Nagoya, Lovlina Borgohain won
+  options:
+    - {label: A, md: "Gold in women's 75 kg boxing", correct: true}
+    - {label: B, md: "Silver in women's 69 kg boxing"}
+    - {label: C, md: "Bronze in women's 75 kg boxing"}
+    - {label: D, md: "Gold in women's 64 kg boxing"}
+  solution: |
+    **Idea:** **gold, 75 kg**. Earlier in 2026 she won **silver** at the Glasgow Commonwealth Games, and her Olympic bronze (Tokyo 2020) was in 69 kg.
+
+- key: asca-p-052
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Assamese film won the award for Best Assamese Film at the 72nd National Film Awards (announced July 2026)?
+  options:
+    - {label: A, md: "Not a Hero"}
+    - {label: B, md: "Juiphool", correct: true}
+    - {label: C, md: "Aakuti"}
+    - {label: D, md: "Sabda Nishabda Kolahal"}
+  solution: |
+    **Idea:** **_Juiphool_** by Jadumoni Dutta (two mothers on the Assam–Nagaland border).
+
+    **Trap:** *Not a Hero* (Rima Das) won at the Berlin and Melbourne festivals; *Sabda Nishabda Kolahal* won the State film award for 2021.
+
+- key: asca-p-053
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Rima Das' film *Not a Hero* received the Crystal Bear Special Mention in 2026 at the
+  options:
+    - {label: A, md: "Cannes Film Festival"}
+    - {label: B, md: "Toronto International Film Festival"}
+    - {label: C, md: "Venice Film Festival"}
+    - {label: D, md: "Berlin International Film Festival", correct: true}
+  solution: |
+    **Idea:** the **Crystal Bear** is a Berlinale award, given by the children's jury of the Generation Kplus section.
+
+- key: asca-p-054
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who won the Sahitya Akademi Award 2025 for Assamese (announced March 2026)?
+  options:
+    - {label: A, md: "Devabrat Das", correct: true}
+    - {label: B, md: "Arup Kumar Dutta"}
+    - {label: C, md: "Anis Uz Zaman"}
+    - {label: D, md: "Santanoo Tamuly"}
+  solution: |
+    **Idea:** **Devabrat Das** for the novel *Karhi Khelar Sadhu*. Sahaisuli Brahma won for Bodo.
+
+- key: asca-p-055
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of the following from Assam received the Padma Shri 2026 for Sattriya dance?
+  options:
+    - {label: A, md: "Haricharan Saikia", correct: true}
+    - {label: B, md: "Nuruddin Ahmed"}
+    - {label: C, md: "Jogesh Deuri"}
+    - {label: D, md: "Pokhila Lekthepi"}
+  solution: |
+    **Idea:** **Haricharan Saikia** (Sattriya, six-decade career). Nuruddin Ahmed: theatre set design; Jogesh Deuri: sericulture; Pokhila Lekthepi: Karbi folk songs.
+
+- key: asca-p-056
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who is the first recipient of the Bharat Ratna Dr Bhupen Hazarika Award instituted by the Assam Cabinet in October 2026?
+  options:
+    - {label: A, md: "Asha Bhosle"}
+    - {label: B, md: "Usha Mangeshkar", correct: true}
+    - {label: C, md: "Zubeen Garg"}
+    - {label: D, md: "A. R. Rahman"}
+  solution: |
+    **Idea:** **Usha Mangeshkar**. The award (Rs 10 lakh, once every three years) is for national or international names in music, arts or cinema.
+
+- key: asca-p-057
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Asam Sahitya Sabha posthumously conferred the title "Sangeet Sudhakar" in 2026 on
+  options:
+    - {label: A, md: "Bhupen Hazarika"}
+    - {label: B, md: "Khagen Mahanta"}
+    - {label: C, md: "Jayanta Hazarika"}
+    - {label: D, md: "Zubeen Garg", correct: true}
+  solution: |
+    **Idea:** **Zubeen Garg**; his songs are to be called "**Zubeen Sangeet**" and a *Zubeen Garg Rachanavali* is planned.
+
+- key: asca-p-058
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which is the highest State civilian award of Assam?
+  options:
+    - {label: A, md: "Assam Gaurav"}
+    - {label: B, md: "Assam Saurav"}
+    - {label: C, md: "Assam Baibhav", correct: true}
+    - {label: D, md: "Assam Ratna"}
+  solution: |
+    **Idea:** **Assam Baibhav** (one a year, Rs 5 lakh) > Assam Saurav (three, Rs 4 lakh) > Assam Gaurav (fifteen, Rs 3 lakh). They replaced **Assam Ratna** in 2021.
+
+- key: asca-p-059
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026 India nominated which site of Assam for the UNESCO World Heritage list (cultural)?
+  options:
+    - {label: A, md: "Charaideo Moidams"}
+    - {label: B, md: "Rangpur–Sivasagar historic ensemble", correct: true}
+    - {label: C, md: "Majuli river island"}
+    - {label: D, md: "Madan Kamdev temple ruins"}
+  solution: |
+    **Idea:** the **Ahom capital ensemble of Rangpur–Sivasagar** (Rang Ghar, Talatal Ghar, Joysagar, Sivasagar temples, Namdang stone bridge).
+
+    **Trap:** Charaideo Moidams are already a World Heritage Site (2024).
+
+- key: asca-p-060
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Where is the Centre of Excellence for the classical language Assamese being set up?
+  options:
+    - {label: A, md: "Gauhati University"}
+    - {label: B, md: "Dibrugarh University"}
+    - {label: C, md: "Tezpur University", correct: true}
+    - {label: D, md: "Cotton University"}
+  solution: |
+    **Idea:** **Tezpur University**. Assamese got classical status on **3 October 2024** with Marathi, Bengali, Pali and Prakrit.
+
+- key: asca-p-061
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A Guinness World Record attempt with 10,000 Bodo dancers performing Bagurumba was held on 17 January 2026 at
+  options:
+    - {label: A, md: "Kokrajhar"}
+    - {label: B, md: "Diphu"}
+    - {label: C, md: "Udalguri"}
+    - {label: D, md: "Sarusajai Stadium, Guwahati", correct: true}
+  solution: |
+    **Idea:** at **Sarusajai (Guwahati)** during the PM's visit. Bagurumba is the Bodo "butterfly dance" of the Bwisagu festival.
+
+    **Trap:** Diphu hosted the 15,000-dancer **Nimso Kerung** record for Karbi Anglong's 75th year.
+
+- key: asca-p-062
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Silpi Diwas, observed in Assam on 17 January, marks
+  options:
+    - {label: A, md: "the birth anniversary of Bhupen Hazarika"}
+    - {label: B, md: "the death anniversary of Jyoti Prasad Agarwala", correct: true}
+    - {label: C, md: "the death anniversary of Bishnu Prasad Rabha"}
+    - {label: D, md: "the release of the film Joymoti"}
+  solution: |
+    **Idea:** **Rupkonwar Jyoti Prasad Agarwala** died on **17 January 1951**. His *Joymoti* (released 10 March 1935) was the first Assamese film.
+
+- key: asca-p-063
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Vrindavani Vastra, to be brought to Guwahati on loan from 2027, is now kept at
+  options:
+    - {label: A, md: "the Victoria and Albert Museum"}
+    - {label: B, md: "the Louvre"}
+    - {label: C, md: "the National Museum, New Delhi"}
+    - {label: D, md: "the British Museum", correct: true}
+  solution: |
+    **Idea:** the 16th-century silk textile of Sankardeva's time is with the **British Museum**, which will lend it for **18 months** to a new museum in Guwahati.
+
+- key: asca-p-064
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Tirthank Pegu of Jorhat made history at the 2026 Youth Olympic Games (Dakar) by
+  options:
+    - {label: A, md: "winning India's first boxing gold at the YOG"}
+    - {label: B, md: "becoming the first Indian male swimmer to win a YOG medal", correct: true}
+    - {label: C, md: "winning a gold in archery"}
+    - {label: D, md: "setting a world record in 100 m freestyle"}
+  solution: |
+    **Idea:** bronze in **200 m butterfly** — the first Indian male swimmer with a YOG medal. Before him, the only YOG medallist from Assam was Shiva Thapa (boxing silver, 2010).
+
+- key: asca-p-065
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Ashmita Chaliha won her first BWF World Tour title in August 2026 at the
+  options:
+    - {label: A, md: "Korea Masters Super 300", correct: true}
+    - {label: B, md: "Syed Modi International"}
+    - {label: C, md: "Indonesia Open"}
+    - {label: D, md: "Guwahati Masters"}
+  solution: |
+    **Idea:** **Korea Masters** (Super 300), women's singles — the first Indian woman to win it.
+
+- key: asca-p-066
+  topic: gs-as-ca-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The birthplace of Srimanta Sankardeva, redeveloped and opened in December 2025 as the "Mahapurush Srimanta Sankardeva Abhirbhav Kshetra", is
+  options:
+    - {label: A, md: "Barpeta Satra"}
+    - {label: B, md: "Bhelaguri, Kalgachia"}
+    - {label: C, md: "Patbausi, Barpeta"}
+    - {label: D, md: "Batadrava Than, Nagaon", correct: true}
+  solution: |
+    **Idea:** **Batadrava (Nagaon district)**, opened by Union Home Minister Amit Shah on 29 December 2025. The set designer of the project, Nuruddin Ahmed, got the Padma Shri in 2026.
