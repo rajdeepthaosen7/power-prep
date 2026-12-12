@@ -585,10 +585,9 @@ sections:
   items:
   - text: '8085 microprocessor: architecture, instructions, interfacing'
     topics:
-    - 8085-instructions-128
-    - 8085-instructions-flags-129
-    - 8085-interfacing-address-decoding-254
-    - computer-memory-hierarchy-217
-    - microcontroller-flags-after-add-354
-    - microprocessor-interrupts-and-bus-request-198
+    - mp1-architecture
+    - mp1-instructions
+    - mp1-stack-programs
+    - mp1-interfacing
+    - mp1-chapter-summary
     note: Not in the GATE EE syllabus, but APGCL 2023 asked 2 questions on it. Keep a short revision.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 220">
+<rect x="30" y="30" width="110" height="150" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="85.0" y="50.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">8085</text>
+<text x="130.0" y="80.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A15–A8</text>
+<text x="130.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">AD7–AD0</text>
+<text x="130.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ALE</text>
+<line x1="140.0" y1="80.0" x2="430.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="436.0,80.0 429.0,76.5 429.0,83.5" fill="currentColor"/>
+<text x="445.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">A15–A8 (high address)</text>
+<rect x="240" y="100" width="90" height="50" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="285.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Latch</text>
+<text x="285.0" y="135.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(74LS373)</text>
+<line x1="140.0" y1="120.0" x2="240.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="190.0" cy="120.0" r="3" stroke="currentColor" fill="currentColor" stroke-width="1.4"/>
+<polyline points="190.0,120.0 190.0,185.0 430.0,185.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="436.0,185.0 429.0,181.5 429.0,188.5" fill="currentColor"/>
+<text x="445.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D7–D0 (data, later in the cycle)</text>
+<line x1="330.0" y1="125.0" x2="430.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="436.0,125.0 429.0,121.5 429.0,128.5" fill="currentColor"/>
+<text x="445.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">A7–A0 (low address)</text>
+<polyline points="140.0,160.0 285.0,160.0 285.0,150.0" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="150.0" y="205.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ALE = 1: the latch takes the address byte</text>
+</svg>

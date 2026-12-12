@@ -4,9 +4,10 @@
 # Q2 had blanks and no options: number answers are NAT with four options we added; answers with two blanks or words are
 # MCQ with four options we added.
 # Already in chapter files, so not here: 1.4, 1.5, 1.7, 1.9, 1.10, 1.11, 1.13, 1.14, 1.15, 1.19, 1.20, 1.21, 1.22, 2.3, 2.5.
-# Left out: 1.12 (microprocessor: no 8085 topic yet); 1.16 (mathematics); 1.25 (options misprinted in our copy: they repeat
+# Left out: 1.16 (mathematics); 1.25 (options misprinted in our copy: they repeat
 #   those of 1.24); 2.2, 2.4, 2.6, 2.9, 2.10, 2.11, 2.13, 2.14 (the figure cannot be read safely in our scan); 2.18
 #   (whether "conductors" means armature or compensating conductors changes the answer).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.12.
 paper: {source: GATE-1997, q_prefix: "", key_prefix: gate1997, title: "GATE EE 1997"}
 questions:
   - n: "1.1"

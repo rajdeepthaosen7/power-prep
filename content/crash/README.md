@@ -38,12 +38,14 @@ Read this file first in a new session; it is the progress file (saves quota).
 | 2 | PS faults (sym + unsym), single-phase transformer, Fourier series/transform, Routh + root locus, bridges & potentiometers, combinational circuits, choppers & inverters, transients, time-varying fields | 98 in 3 mocks (91 new + 7 GATE 2016 reused); full notes, 33 topics | Done 7 Dec 2026 |
 | 3 | PS protection & breakers, 3-phase transformers, induction motor + control, LTI/convolution, frequency response, instrument transformers & CRO/digital, sequential circuits, diode rectifiers, sinusoidal steady state & resonance, conductors/capacitance | 127 in 4 mocks; full notes, 34 topics | Done 7 Dec 2026 |
 | 4 | PS line parameters, power flow & compensation, per-unit, stability; AC windings, synchronous generator & grid; sampling/DTFT, z-transform; compensators, state space; transducers; diodes, transistors; AC controllers & SVC, drives; AC power, three-phase | 94 in 3 mocks; full notes, 35 topics | Done 7 Dec 2026 |
+| 6 (Revision) | Old GATE EE 1992-2006 1-mark questions (all subjects) and the new 8085 chapter | 241 in 6 mocks (231 from `content/gate-papers/`, 10 from 8085); 8085 notes, 4 topics + summary | Done 12 Dec 2026 |
 | 5+ | Remaining chapters, then full mixed papers | | |
 
 Skipped in Round 1 (figure unclear or answer not sure; add later): GATE 2011 Q12, GATE 2012 Q5, GATE 2015 S1-Q22,
 GATE 2015 S2-Q24, GATE 2020 Q3, GATE 2000 Q1.3, GATE 2002 Q1.7, GATE 2003 Q4, GATE 2005 Q1.
-(8 Dec 2026: GATE 1992-2006 are now all in `content/gate-papers/<year>.yml`, scans included. Their 1-mark questions are
-not in any crash mock yet: add them to the revision mocks, reusing the keys `gate<year>-q<n>`.)
+(8 Dec 2026: GATE 1992-2006 are now all in `content/gate-papers/<year>.yml`, scans included. 12 Dec 2026: all their
+1-mark questions that were in no mock (231) are in Round 6, `crash-r6-m1` to `crash-r6-m6`, about 40 each, every subject
+mixed in each mock; the 10 one-mark 8085 questions are spread over the same mocks.)
 
 Round 2 (7 Dec 2026): generators `/home/claude/work/crash/r2_ps.py`, `r2_em.py`, `r2_rest.py` (lib `r2_lib.py`, chapter wiring
 `add_ch.py`), source finder `/home/claude/work/r2/kw.py` + `g.py`. Leftover old-topic questions are moved by
@@ -80,3 +82,9 @@ Not yet in any round (basics chapters, high value for APSC one-liners): generati
 | 5 | PS distribution, load flow, economic dispatch, LFC, HVDC; Circuits node-mesh, coupled circuits, two-port; AD logic families & converters | 33 in 1 mock; full notes, 15 topics | Done 7 Dec 2026 |
 
 Round 5 (7 Dec 2026): generators `r5_ps.py`, `r5_rest.py` (lib `r5_lib.py`). All syllabus chapters now have full notes. Next: revision mocks mixing all rounds (31 Dec - 2 Jan).
+
+Round 6 / Revision (12 Dec 2026): old GATE 1-mark questions plus the new 8085 chapter (`content/8085-microprocessor/`:
+full notes in 4 topics + summary, 28 PYQs: GATE 1992-2023 and APGCL 2023 Q83, Q84). The mocks were dealt subject by
+subject so each has about the same mix; seed 20261231. APGCL Q84 is REVIEWED (APSC's provisional key says D; XRA A sets
+the zero flag, as GATE 1995 Q1.20 also has it). Left out: GATE 2004 Q70 (as printed, no option fits).
+The full 100-question APSC-style revision papers (TODO list) are still to be made; these mocks can feed them.

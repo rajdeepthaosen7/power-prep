@@ -1,0 +1,22 @@
+# 8085 Microprocessor (subject slug: 8085-microprocessor) - chapter plan.
+# Not in the APGCL AM 2026 syllabus wording, but APGCL 2023 asked two 8085 questions (Q83, Q84), so it is kept (CLAUDE.md).
+# One chapter: architecture, instructions and flags, stack and programs, interrupts and interfacing.
+# `topics` are new topics written for this portal (notes + questions).
+
+subject: 8085-microprocessor
+chapters:
+  - slug: the-8085
+    name: The 8085 microprocessor
+    sort: 1
+    description: Registers, flags and buses; instruction groups and how each affects the flags; stack, subroutines and tracing small programs; interrupts, memory-mapped and I/O-mapped interfacing, address decoding.
+    dir: 01-8085
+    topics:
+      - {slug: mp1-architecture, name: "Architecture, registers and buses", note: 01-architecture.md}
+      - {slug: mp1-instructions, name: "Instructions and flags", note: 02-instructions-flags.md}
+      - {slug: mp1-stack-programs, name: "Stack, subroutines and tracing programs", note: 03-stack-programs.md}
+      - {slug: mp1-interfacing, name: "Interrupts and interfacing", note: 04-interrupts-interfacing.md}
+      - {slug: mp1-chapter-summary, name: "Chapter at a glance", note: 05-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [8085-instructions-128, 8085-instructions-flags-129, 8085-interfacing-address-decoding-254,
+                           microprocessor-interrupts-and-bus-request-198, computer-memory-hierarchy-217,
+                           microcontroller-flags-after-add-354]

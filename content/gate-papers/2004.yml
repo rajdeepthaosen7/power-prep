@@ -4,7 +4,8 @@
 # Already written in chapter files, so not here: Q3, Q9, Q13, Q14, Q15, Q19, Q20, Q22, Q24, Q25, Q26, Q28, Q29, Q30,
 #   Q31, Q32, Q33, Q35, Q37, Q52, Q66, Q72, Q79, Q81, Q85.
 # Left out: Q12 (the figure shows no source voltages, so the sequence cannot be read from it), Q68 (the options are
-#   waveform drawings), Q70 (8085 microprocessor program, not in the APSC syllabus).
+#   waveform drawings), Q70 (8085 program: RLC does not change the
+#   Z flag, so as printed the loop never ends with any option's value).
 # Q64: the GATE Forum copy prints option (a) as 1000 rad/s; the paper's option is 10000 rad/s (examside.com copy), and
 #   that is the value the circuit gives.
 paper: {source: GATE-2004, q_prefix: "", key_prefix: gate2004, title: "GATE EE 2004"}

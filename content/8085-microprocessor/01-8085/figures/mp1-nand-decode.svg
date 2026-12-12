@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 150">
+<text x="200.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Chip select from a NAND gate</text>
+<path d="M 150 30 L 205.0 30 A 50.0 50.0 0 0 1 205.0 130 L 150 130 Z" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="260.0" cy="80.0" r="5" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="40.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">15</tspan></text>
+<line x1="70.0" y1="48.0" x2="140.0" y2="48.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="145.0" cy="48.0" r="5" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="40.0" y="69.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">14</tspan></text>
+<line x1="70.0" y1="69.0" x2="150.0" y2="69.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">13</tspan></text>
+<line x1="70.0" y1="90.0" x2="150.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">12</tspan></text>
+<line x1="70.0" y1="111.0" x2="150.0" y2="111.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="265.0" y1="80.0" x2="315.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="335.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CS</text><line x1="326.9" y1="70.2" x2="343.1" y2="70.2" stroke="currentColor" fill="none" stroke-width="1.1"/>
+</svg>

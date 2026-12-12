@@ -6,7 +6,8 @@
 #   2.14 (APGCL 2023 Q98).
 # Left out: 1.8 (the magnetization curves cannot be told apart in our copy); 1.21 (MUX input 3 is not shown);
 #   2.4 (the options are garbled in our copy); 2.11 (with the given data no option fits); 2.12 (P1 and P3 come out
-#   equal, so the figure in our copy does not settle one answer); 2.20 (8085 program).
+#   equal, so the figure in our copy does not settle one answer).
+# 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 2.20.
 paper: {source: GATE-2001, q_prefix: "", key_prefix: gate2001, title: "GATE EE 2001"}
 questions:
   - n: "1.5"
