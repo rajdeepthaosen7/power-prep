@@ -62,7 +62,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Uniform, exponential and normal', 'prob-continuous-distributions', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Statistics: averages, spread and estimates', 'prob-statistics', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Probability and statistics at a glance', 'prob-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Gradient and directional derivative', 'vec-gradient', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Divergence and curl', 'vec-divergence-curl', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Line integrals', 'vec-line-integrals', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Flux and the divergence theorem', 'vec-gauss-divergence', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Green''s and Stokes'' theorems', 'vec-green-stokes', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Vector calculus at a glance', 'vec-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('differential-equations-27');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348');
@@ -2847,6 +2852,608 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How marks are spread
 
 Probability and statistics carries about 2 marks in a GATE EE paper. A question on a pdf (find the constant or a probability) or on dice, coins and balls comes almost every year; mean and variance of a random signal, and the binomial or geometric distribution, come most years; estimators and regression come now and then.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-gradient'), 1, 'Gradient and directional derivative', 'Vector calculus studies quantities that change from point to point in space, like the temperature in a room (one number at each point) or the electric field around a charge (an arrow at each point). The first tool is the **gradient**. It tells you, at each point, which way the quantity climbs fastest and how steep that climb is. In EE you meet it as $\mathbf E = -\nabla V$.
+
+## Scalar fields, vector fields and the del operator
+
+```definition
+- **Scalar field $\phi(x, y, z)$:** a number at each point (temperature, potential $V$).
+- **Vector field $\mathbf F(x, y, z) = F_1\mathbf i + F_2\mathbf j + F_3\mathbf k$:** an arrow at each point (velocity, electric field). $F_1, F_2, F_3$ are its components.
+- **Del operator:** $\nabla = \mathbf i\dfrac{\partial}{\partial x} + \mathbf j\dfrac{\partial}{\partial y} + \mathbf k\dfrac{\partial}{\partial z}$. On its own it does nothing; it acts on a field.
+- **Position vector:** $\mathbf r = x\mathbf i + y\mathbf j + z\mathbf k$, with length $r = \sqrt{x^2 + y^2 + z^2}$.
+```
+
+## Gradient
+
+```formula
+- **Gradient:** $\nabla\phi = \dfrac{\partial\phi}{\partial x}\mathbf i + \dfrac{\partial\phi}{\partial y}\mathbf j + \dfrac{\partial\phi}{\partial z}\mathbf k$. It is a **vector**.
+- $\nabla\phi$ points in the direction in which $\phi$ **increases fastest**. $-\nabla\phi$ is the direction of fastest decrease.
+- **Maximum rate of change** of $\phi$ at a point $= |\nabla\phi|$ at that point.
+- $\nabla\phi$ is **normal (perpendicular)** to the surface $\phi(x, y, z) = c$. Unit normal: $\hat{\mathbf n} = \dfrac{\nabla\phi}{|\nabla\phi|}$.
+- $\nabla(\phi\psi) = \phi\nabla\psi + \psi\nabla\phi$, $\quad \nabla r = \dfrac{\mathbf r}{r}$ (the unit radial vector).
+```
+
+```example Worked example 1: a gradient at a point
+Find $\nabla\phi$ for $\phi = x^2y + yz^3$ at $(1, 2, 1)$.
+:::given $\phi = x^2y + yz^3$
+:::find $\nabla\phi$ at $(1, 2, 1)$
+:::step Partial derivatives.
+$\phi_x = 2xy$, $\quad \phi_y = x^2 + z^3$, $\quad \phi_z = 3yz^2$
+:::step Put in $(1, 2, 1)$.
+$\phi_x = 4$, $\quad \phi_y = 1 + 1 = 2$, $\quad \phi_z = 6$
+:::answer $\ans{\nabla\phi = 4\mathbf i + 2\mathbf j + 6\mathbf k}$
+```
+
+## Directional derivative
+
+```formula
+- **Directional derivative** of $\phi$ in the direction of a vector $\mathbf a$: $\quad D_{\mathbf a}\phi = \nabla\phi \cdot \hat{\mathbf a} = \nabla\phi \cdot \dfrac{\mathbf a}{|\mathbf a|}$.
+- It is the rate of change of $\phi$ per unit distance moved along $\mathbf a$.
+- Largest value $|\nabla\phi|$ (along $\nabla\phi$); zero along any direction perpendicular to $\nabla\phi$.
+- "Towards the point $Q$" from the point $P$ means $\mathbf a = Q - P$.
+```
+
+```example Worked example 2: directional derivative
+Find the directional derivative of $\phi = x^2 + y^2 + z^2$ at $(1, 1, 1)$ in the direction of $\mathbf i + 2\mathbf j + 2\mathbf k$.
+:::given $\nabla\phi = 2x\mathbf i + 2y\mathbf j + 2z\mathbf k = (2, 2, 2)$ at the point
+:::find $\nabla\phi \cdot \hat{\mathbf a}$
+:::step Make the direction a unit vector.
+$|\mathbf a| = \sqrt{1 + 4 + 4} = 3$, $\quad \hat{\mathbf a} = \tfrac13(1, 2, 2)$
+:::step Dot product.
+$\tfrac13(2 \cdot 1 + 2 \cdot 2 + 2 \cdot 2) = \tfrac{10}{3}$
+:::answer $\ans{\tfrac{10}{3} \approx 3.33}$
+```
+
+```example Worked example 3: the fastest climb
+For $\phi = xy + yz + zx$ at $(1, 2, 3)$, find the direction of fastest increase and the maximum rate of change.
+:::given $\nabla\phi = (y + z)\mathbf i + (x + z)\mathbf j + (x + y)\mathbf k$
+:::find direction and $|\nabla\phi|$
+:::step Put in the point.
+$\nabla\phi = 5\mathbf i + 4\mathbf j + 3\mathbf k$
+:::step Its length.
+$|\nabla\phi| = \sqrt{25 + 16 + 9} = \sqrt{50} = 5\sqrt2$
+:::answer $\ans{\text{direction } 5\mathbf i + 4\mathbf j + 3\mathbf k, \text{ maximum rate } 5\sqrt2 \approx 7.07}$
+```
+
+```example Worked example 4: towards a point (two variables)
+Find the rate of change of $f(x, y) = x^2 + 3y$ at $(1, 1)$ in the direction towards the point $(4, 5)$.
+:::given $\nabla f = (2x, 3) = (2, 3)$ at $(1, 1)$
+:::find $\nabla f \cdot \hat{\mathbf a}$
+:::step Direction from $(1, 1)$ to $(4, 5)$.
+$\mathbf a = (3, 4)$, $\quad |\mathbf a| = 5$, $\quad \hat{\mathbf a} = (0.6, 0.8)$
+:::step Dot product.
+$2(0.6) + 3(0.8) = 1.2 + 2.4$
+:::answer $\ans{3.6}$
+```
+
+```example Worked example 5: logs, split first
+Find the directional derivative of $\phi = \ln(x^2y^3z)$ at $(1, 1, 1)$ along $\mathbf i + 2\mathbf j + 2\mathbf k$.
+:::given $\phi = 2\ln x + 3\ln y + \ln z$ (split the log first)
+:::find $\nabla\phi \cdot \hat{\mathbf a}$
+:::step Gradient.
+$\nabla\phi = \left(\tfrac2x, \tfrac3y, \tfrac1z\right) = (2, 3, 1)$ at $(1, 1, 1)$
+:::step Unit direction $\tfrac13(1, 2, 2)$.
+$\tfrac13(2 + 6 + 2)$
+:::answer $\ans{\tfrac{10}{3}}$
+```
+
+```example Worked example 6: unit normal to a surface
+Find the unit normal to the sphere $x^2 + y^2 + z^2 = 9$ at $(1, 2, 2)$.
+:::given $\phi = x^2 + y^2 + z^2$, $\nabla\phi = (2x, 2y, 2z)$
+:::find $\nabla\phi / |\nabla\phi|$
+:::step At the point.
+$\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
+:::answer $\ans{\hat{\mathbf n} = \tfrac13(\mathbf i + 2\mathbf j + 2\mathbf k)}$, which points straight out from the centre, as it should.
+```
+
+```remember
+- Gradient = vector of first partial derivatives.
+- Directional derivative $= \nabla\phi \cdot$ (**unit** vector).
+- Maximum rate of change $= |\nabla\phi|$; its direction is $\nabla\phi$ itself.
+- With logs, split $\ln(x^a y^b z^c) = a\ln x + b\ln y + c\ln z$ before differentiating.
+```
+
+```watchout
+- Forgetting to divide by $|\mathbf a|$ is the most common slip. GATE options often include the answer without that division.
+- "Towards the point $Q$" uses $Q - P$, not $Q$ itself (they are the same only when $P$ is the origin).
+- The gradient acts on a scalar and gives a vector. Divergence (next lesson) acts on a vector and gives a scalar.
+```
+
+## Exercise 4A
+
+1. Find $\nabla\phi$ for $\phi = 3x^2y - y^3z^2$ at $(1, -2, -1)$.
+2. Find the directional derivative of $\phi = xyz$ at $(1, 1, 1)$ along $\mathbf i + \mathbf j + \mathbf k$.
+3. Find the maximum rate of change of $\phi = x^2 + y^2 - z$ at $(1, 2, 0)$.
+4. In which direction does $\phi = x^2yz$ increase fastest at $(1, 1, 2)$?
+5. Find the unit normal to the plane $2x + y - 2z = 5$.
+6. Find the rate of change of $f = x^2 + y^2$ at $(1, 1)$ towards the point $(4, 5)$.
+7. Find $\nabla r$, where $r = \sqrt{x^2 + y^2 + z^2}$.
+8. Along which direction is the directional derivative of $\phi = x^2 - y^2$ at $(1, 1)$ equal to zero?
+9. Find $\nabla\phi$ for $\phi = \ln(xy^2z^3)$ at $(1, 1, 1)$.
+10. $\phi = ax^2 + y$ has maximum rate of change 5 at $(1, 0)$. Find $a > 0$.
+
+**Answers:** 1. $-12\mathbf i - 9\mathbf j - 16\mathbf k$ 2. $\sqrt3$ 3. $\sqrt{21}$ 4. $4\mathbf i + 2\mathbf j + \mathbf k$ 5. $\tfrac13(2\mathbf i + \mathbf j - 2\mathbf k)$ 6. $2.8$ 7. $\dfrac{\mathbf r}{r}$ 8. along $\pm\tfrac{1}{\sqrt2}(\mathbf i + \mathbf j)$ 9. $\mathbf i + 2\mathbf j + 3\mathbf k$ 10. $\sqrt6$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-divergence-curl'), 1, 'Divergence and curl', 'The gradient turns a scalar field into a vector field. Now we go the other way and ask two questions about a vector field. How much does it spread out from a point? That is the **divergence**. How much does it swirl around a point? That is the **curl**. In EE, $\nabla\cdot\mathbf D = \rho$ and $\nabla\times\mathbf H = \mathbf J$ are exactly these two ideas.
+
+## Divergence
+
+```definition
+- **Divergence** of $\mathbf F = F_1\mathbf i + F_2\mathbf j + F_3\mathbf k$: $\quad \nabla\cdot\mathbf F = \dfrac{\partial F_1}{\partial x} + \dfrac{\partial F_2}{\partial y} + \dfrac{\partial F_3}{\partial z}$. It is a **scalar**.
+- Positive divergence: the field flows out of the point (a source). Negative: flows in (a sink).
+- **Solenoidal field:** $\nabla\cdot\mathbf F = 0$ everywhere (nothing created or lost, like a magnetic field).
+```
+
+```formula
+- $\nabla\cdot\mathbf r = 1 + 1 + 1 = 3$ for $\mathbf r = x\mathbf i + y\mathbf j + z\mathbf k$.
+- $\nabla\cdot(\phi\mathbf F) = \phi\,(\nabla\cdot\mathbf F) + \mathbf F\cdot\nabla\phi$.
+- **Laplacian:** $\nabla^2\phi = \nabla\cdot(\nabla\phi) = \phi_{xx} + \phi_{yy} + \phi_{zz}$.
+- Each component is differentiated only with respect to its **own** variable: $F_1$ by $x$, $F_2$ by $y$, $F_3$ by $z$.
+```
+
+```example Worked example 1: divergence at a point
+Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + xz^2\,\mathbf k$ at $(1, 1, 1)$.
+:::given $F_1 = x^2y$, $F_2 = yz$, $F_3 = xz^2$
+:::find $\nabla\cdot\mathbf F$ at $(1, 1, 1)$
+:::step Differentiate each component by its own variable.
+$\dfrac{\partial F_1}{\partial x} = 2xy$, $\quad \dfrac{\partial F_2}{\partial y} = z$, $\quad \dfrac{\partial F_3}{\partial z} = 2xz$
+:::answer $\ans{2 + 1 + 2 = 5}$
+```
+
+```example Worked example 2: terms that cancel
+Find $\nabla\cdot\mathbf F$ for $\mathbf F = (x\sin y)\,\mathbf i + (\cos y)\,\mathbf j + z^3\,\mathbf k$.
+:::given $F_1 = x\sin y$, $F_2 = \cos y$, $F_3 = z^3$
+:::find $\nabla\cdot\mathbf F$
+:::step Each part.
+$\dfrac{\partial F_1}{\partial x} = \sin y$, $\quad \dfrac{\partial F_2}{\partial y} = -\sin y$, $\quad \dfrac{\partial F_3}{\partial z} = 3z^2$
+:::answer $\ans{\nabla\cdot\mathbf F = 3z^2}$. The first two cancel; GATE likes fields built this way.
+```
+
+```example Worked example 3: divergence of a product
+$\mathbf A = x\mathbf i + y\mathbf j + z\mathbf k$ and $u = x^2 + y^2 + z^2$. Find $\nabla\cdot(u\mathbf A)$ at $(1, 1, 1)$.
+:::given $\nabla\cdot\mathbf A = 3$, $\nabla u = (2x, 2y, 2z)$
+:::find $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$
+:::step First term.
+$u\,\nabla\cdot\mathbf A = 3 \times 3 = 9$
+:::step Second term.
+$\mathbf A\cdot\nabla u = 2x^2 + 2y^2 + 2z^2 = 6$
+:::answer $\ans{15}$. Direct check: $u\mathbf A = (xu, yu, zu)$ and $\sum \partial(xu)/\partial x = 3u + 2u = 5u = 15$.
+```
+
+```example Worked example 4: making a field solenoidal
+Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + az)\,\mathbf k$ is solenoidal.
+:::given $\nabla\cdot\mathbf F = 1 + 1 + a$
+:::find $a$ with $\nabla\cdot\mathbf F = 0$
+:::answer $\ans{a = -2}$
+```
+
+## Curl
+
+```definition
+- **Curl** of $\mathbf F$: $\quad \nabla\times\mathbf F = \begin{vmatrix} \mathbf i & \mathbf j & \mathbf k \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ F_1 & F_2 & F_3 \end{vmatrix}$. It is a **vector**.
+- Written out: $\nabla\times\mathbf F = \left(\dfrac{\partial F_3}{\partial y} - \dfrac{\partial F_2}{\partial z}\right)\mathbf i + \left(\dfrac{\partial F_1}{\partial z} - \dfrac{\partial F_3}{\partial x}\right)\mathbf j + \left(\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y}\right)\mathbf k$.
+- **Irrotational field:** $\nabla\times\mathbf F = \mathbf 0$. Then $\mathbf F = \nabla\phi$ for some scalar $\phi$ (the **potential**), and $\mathbf F$ is called **conservative**.
+```
+
+```formula
+- $\nabla\times\mathbf r = \mathbf 0$.
+- $\nabla\times(\nabla\phi) = \mathbf 0$ always (a gradient never swirls).
+- $\nabla\cdot(\nabla\times\mathbf F) = 0$ always (a curl never spreads).
+- $\nabla\times(\phi\mathbf F) = \phi\,(\nabla\times\mathbf F) + \nabla\phi\times\mathbf F$.
+```
+
+```example Worked example 5: a field that does not swirl
+Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy\,\mathbf k$. Find a potential if one exists.
+:::given $F_1 = yz$, $F_2 = zx$, $F_3 = xy$
+:::find $\nabla\times\mathbf F$
+:::step The three components.
+$\mathbf i: x - x = 0$, $\quad \mathbf j: y - y = 0$, $\quad \mathbf k: z - z = 0$
+:::answer $\ans{\nabla\times\mathbf F = \mathbf 0}$, so $\mathbf F$ is irrotational with potential $\phi = xyz$ (check: $\nabla(xyz) = (yz, zx, xy)$).
+```
+
+```example Worked example 6: a field that swirls
+Find $\nabla\times\mathbf F$ for $\mathbf F = -y\,\mathbf i + x\,\mathbf j$.
+:::given $F_1 = -y$, $F_2 = x$, $F_3 = 0$
+:::find $\nabla\times\mathbf F$
+:::step Only the $\mathbf k$ part survives.
+$\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y} = 1 - (-1) = 2$
+:::answer $\ans{\nabla\times\mathbf F = 2\mathbf k}$. This field turns round the $z$-axis, like water in a bucket being stirred.
+```
+
+```remember
+- Divergence: vector in, scalar out. Curl: vector in, vector out. Gradient: scalar in, vector out.
+- $\nabla\cdot\mathbf r = 3$, $\nabla\times\mathbf r = \mathbf 0$.
+- curl grad $= \mathbf 0$ and div curl $= 0$ for every field.
+- For $\nabla\cdot(u\mathbf A)$, use $u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$.
+```
+
+```watchout
+- In the divergence, $F_1$ is differentiated by $x$ only. A $y$ or $z$ inside $F_1$ is a constant there.
+- The $\mathbf j$ component of the curl is $\dfrac{\partial F_1}{\partial z} - \dfrac{\partial F_3}{\partial x}$; the sign is easy to get wrong if you expand the determinant carelessly.
+- The divergence of a vector is a number, not a vector, so an option like $\mathbf i + \mathbf j + \mathbf k$ for $\nabla\cdot\mathbf r$ is wrong on sight.
+```
+
+## Exercise 4B
+
+1. Find $\nabla\cdot\mathbf F$ for $\mathbf F = 3x^2\,\mathbf i + 5xy^2\,\mathbf j + xyz^3\,\mathbf k$ at $(1, 2, 3)$.
+2. Find $\nabla\times\mathbf F$ for $\mathbf F = x^2y\,\mathbf i - 2xz\,\mathbf j + 2yz\,\mathbf k$ at $(1, 0, 2)$.
+3. Is $\mathbf F = (y + z)\,\mathbf i + (z + x)\,\mathbf j + (x + y)\,\mathbf k$ irrotational? If so, find a potential.
+4. Find $\nabla\cdot\mathbf r$ and $\nabla\times\mathbf r$.
+5. Find $a$ so that $\mathbf F = (ax + y)\,\mathbf i + (2y - z)\,\mathbf j + (x + 3z)\,\mathbf k$ is solenoidal.
+6. Find $\nabla^2\phi$ for $\phi = x^2 + y^2 + z^2$.
+7. $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$ and $f = xyz$. Find $\mathbf v\cdot\nabla f$ and $\nabla\cdot(f\mathbf v)$.
+8. What is $\nabla\cdot(\nabla\times\mathbf F)$ for any field $\mathbf F$?
+9. $\mathbf A = x\mathbf i + 2y\mathbf j + 3z\mathbf k$ and $u = xyz$. Find $\nabla\cdot(u\mathbf A)$ at $(1, 1, 1)$.
+10. Find $\nabla\times\mathbf F$ for $\mathbf F = y^2\,\mathbf i$.
+
+**Answers:** 1. 80 2. $6\mathbf i - 5\mathbf k$ 3. Yes; $\phi = xy + yz + zx$ 4. 3 and $\mathbf 0$ 5. $-5$ 6. 6 7. both equal $x^2y + y^2z + z^2x$ (because $\nabla\cdot\mathbf v = 0$) 8. 0 9. 12 10. $-2y\,\mathbf k$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), 1, 'Line integrals', 'A line integral adds up a vector field along a path. Think of pushing a trolley along a curved track while a wind blows: at each small step, only the part of the wind along the track helps or hurts. Adding all those small pieces gives the work done. Line integrals are the most asked vector calculus topic in GATE EE.
+
+## The line integral of a vector field
+
+```definition
+- **Line integral** of $\mathbf F$ along a curve $C$: $\quad \displaystyle\int_C \mathbf F\cdot d\mathbf r = \int_C (F_1\,dx + F_2\,dy + F_3\,dz)$, where $d\mathbf r = dx\,\mathbf i + dy\,\mathbf j + dz\,\mathbf k$.
+- If $C$ is a closed loop we write $\displaystyle\oint_C$. The circulation of $\mathbf F$ round $C$ is $\oint_C \mathbf F\cdot d\mathbf r$.
+- Reversing the direction of the path changes the sign of the answer.
+```
+
+```formula
+- **Method:** write the path in one parameter $t$, put $x(t), y(t), z(t)$ and $dx = x''(t)\,dt$ (and so on) into the integrand, then integrate in $t$.
+- **Straight segment** from $A$ to $B$: $\mathbf r(t) = A + t(B - A)$, $0 \le t \le 1$.
+- **Curve $y = g(x)$:** use $x$ as the parameter, $dy = g''(x)\,dx$.
+- **Circle** of radius $a$ (counter-clockwise): $x = a\cos t$, $y = a\sin t$, $0 \le t \le 2\pi$.
+- **Along the $x$-axis:** $y = z = 0$ and $dy = dz = 0$, so only $\int F_1(x, 0, 0)\,dx$ is left.
+```
+
+```example Worked example 1: a straight segment
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
+:::given $x = t$, $y = 2t$, $dx = dt$, $dy = 2\,dt$, $0 \le t \le 1$
+:::find $\int (x\,dx + y\,dy)$
+:::step Put in the path.
+$t\,dt + 2t \cdot 2\,dt = 5t\,dt$
+:::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+```
+
+```example Worked example 2: along an axis
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + xz\,\mathbf j + y^2\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 3$.
+:::given on the $x$-axis $y = z = 0$, $dy = dz = 0$
+:::find $\int F_1\,dx$
+:::step Only the $\mathbf i$ part counts, with $y = 0$.
+$\displaystyle\int_0^3 x^2\,dx$
+:::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+```
+
+```example Worked example 3: along a parabola
+Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
+:::given $y = x^2$, $dy = 2x\,dx$
+:::find the integral in $x$
+:::step Put in the curve.
+$x^2\,dx - x(2x\,dx) = -x^2\,dx$
+:::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+```
+
+```example Worked example 4: round a circle
+Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
+:::given $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$, $dy = \cos t\,dt$
+:::find $\int_0^{2\pi}(\dots)\,dt$
+:::step Put in.
+$-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
+:::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+```
+
+## Conservative fields: the short cut
+
+```formula
+- If $\mathbf F = \nabla\phi$ (equivalently $\nabla\times\mathbf F = \mathbf 0$), then $\displaystyle\int_A^B \mathbf F\cdot d\mathbf r = \phi(B) - \phi(A)$ for **every** path from $A$ to $B$.
+- Round any closed loop, such a field gives $\oint \mathbf F\cdot d\mathbf r = 0$.
+- **Test in two variables:** $P\,dx + Q\,dy$ is exact when $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$.
+- **Test in three variables:** $\nabla\times\mathbf F = \mathbf 0$.
+- $\displaystyle\int_C \nabla f\cdot d\mathbf r = f(\text{end}) - f(\text{start})$, however many pieces the path has.
+```
+
+```example Worked example 5: find the potential
+Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
+:::given try $\phi = x^2y + xz$
+:::find $\phi(1, 2, 3) - \phi(0, 0, 0)$
+:::step Check the guess.
+$\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
+:::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+```
+
+```example Worked example 6: a gradient over a broken path
+$f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0) \to (1, 1, 0) \to (2, 1, 0) \to (2, 1, 3)$.
+:::given a gradient field, so only the end points matter
+:::find $f(2, 1, 3) - f(1, 0, 0)$
+:::step End values.
+$f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
+:::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+```
+
+```example Worked example 7: a curve given in $t$
+Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
+:::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
+:::find $\int yz\,dx$
+:::step Put in.
+$t^2 \cdot t^3\,dt = t^5\,dt$
+:::answer $\ans{\tfrac16}$
+```
+
+```remember
+- Before doing any work, test whether the field is conservative. If it is, use end points only.
+- Words like "along any path" or "evaluated over the contour made of segments" with a gradient field are a hint that the answer is $\phi(B) - \phi(A)$.
+- A conservative field round a closed loop gives 0.
+- Along an axis, the other coordinates and their differentials are zero.
+```
+
+```watchout
+- Do not forget $dy = g''(x)\,dx$ on a curve; leaving $dy$ as $dx$ is the usual wrong option.
+- Watch the direction: from $B$ to $A$ is minus the answer from $A$ to $B$.
+- A field like $-y\,\mathbf i + x\,\mathbf j$ is **not** conservative, so its closed-loop integral is not 0.
+```
+
+## Exercise 4C
+
+1. Find $\int (x\,dx + y\,dy)$ from $(0, 0)$ to $(3, 4)$ along any path.
+2. Find $\oint (y\,dx + x\,dy)$ counter-clockwise round the unit circle.
+3. Find $\int (x^2\,dx + xy\,dy)$ along $y = x$ from $(0, 0)$ to $(1, 1)$.
+4. Find $\int \mathbf F\cdot d\mathbf r$ for $\mathbf F = z\,\mathbf i + x\,\mathbf j + y\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 5$.
+5. Find $\oint (y\,dx - x\,dy)$ counter-clockwise round the circle of radius 2 centred at the origin.
+6. Show that $3x^2y\,dx + (x^3 + 1)\,dy$ is exact and integrate it from $(0, 0)$ to $(1, 2)$.
+7. Find $\int \nabla(xyz)\cdot d\mathbf r$ from $(0, 0, 0)$ to $(1, 2, 3)$.
+8. Find $\int x\,dx$ along $y = x^2$ from $x = 0$ to $x = 2$.
+9. Find $\int y\,dx$ along the straight line from $(0, 0)$ to $(2, 4)$.
+10. Find $\oint yz\,dx$ counter-clockwise round $x^2 + y^2 = 4$ in the plane $z = 1$.
+
+**Answers:** 1. 12.5 2. 0 3. $\tfrac23$ 4. 0 5. $-8\pi$ 6. 4 7. 6 8. 2 9. 4 10. $-4\pi$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-gauss-divergence'), 1, 'Flux and the divergence theorem', 'A surface integral measures how much of a vector field passes through a surface, like the amount of water flowing through a net held in a stream. This is called **flux**. When the surface is closed (a sphere, a cube, a cylinder with its lids), the **divergence theorem of Gauss** turns that flux into a much easier volume integral of the divergence.
+
+## Flux through a surface
+
+```definition
+- **Flux** of $\mathbf F$ through a surface $S$: $\quad \displaystyle\iint_S \mathbf F\cdot d\mathbf S = \iint_S \mathbf F\cdot\hat{\mathbf n}\,dS$, where $\hat{\mathbf n}$ is the unit normal to the surface.
+- For a closed surface we write $\displaystyle\oiint_S$ and always take $\hat{\mathbf n}$ pointing **outwards**.
+- On a flat face the normal is simple: the top face $z = 1$ of a box has $\hat{\mathbf n} = \mathbf k$, the bottom face $z = 0$ has $\hat{\mathbf n} = -\mathbf k$.
+```
+
+## The divergence theorem (Gauss)
+
+```formula
+- $\displaystyle\oiint_S \mathbf F\cdot d\mathbf S = \iiint_V (\nabla\cdot\mathbf F)\,dV$, where $V$ is the volume inside the closed surface $S$.
+- In words: total flux out of a closed surface $=$ total divergence inside it.
+- If $\nabla\cdot\mathbf F$ is a constant $c$: flux $= c \times$ (volume).
+- If $\nabla\cdot\mathbf F = 0$: the flux out of **any** closed surface is 0.
+- Volumes: sphere $\tfrac43\pi a^3$, cube of side $a$: $a^3$, cylinder $\pi a^2 h$.
+- In EE: Gauss''s law $\oiint \mathbf D\cdot d\mathbf S = Q$ is the same idea with $\nabla\cdot\mathbf D = \rho$.
+```
+
+```example Worked example 1: the radial field through a sphere
+Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred at the origin.
+:::given $\nabla\cdot\mathbf r = 3$
+:::find $\iiint 3\,dV$
+:::step Divergence theorem.
+$3 \times \tfrac43\pi a^3$
+:::answer $\ans{4\pi a^3}$. Direct check: on the sphere $\mathbf r\cdot\hat{\mathbf n} = a$, and the area is $4\pi a^2$, so the flux is $a \cdot 4\pi a^2$.
+```
+
+```example Worked example 2: a constant divergence in a cube
+Find $\iiint_V (\nabla\cdot\mathbf F)\,dV$ for $\mathbf F = 2x\,\mathbf i + 3y\,\mathbf j + z\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
+:::given $\nabla\cdot\mathbf F = 2 + 3 + 1 = 6$
+:::find $6 \times$ volume
+:::answer $\ans{6 \times 1 = 6}$
+```
+
+```example Worked example 3: zero divergence
+Find the flux of $\mathbf F = y^2\,\mathbf i + x^2\,\mathbf j + 4\,\mathbf k$ out of any closed surface.
+:::given $F_1$ has no $x$, $F_2$ has no $y$, $F_3$ has no $z$
+:::find $\nabla\cdot\mathbf F$
+:::step Divergence.
+$0 + 0 + 0 = 0$
+:::answer $\ans{0}$, for a sphere, a cube or any other closed surface.
+```
+
+```example Worked example 4: a divergence that changes
+Find $\oiint \mathbf F\cdot d\mathbf S$ for $\mathbf F = x^2\,\mathbf i + y^2\,\mathbf j + z^2\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
+:::given $\nabla\cdot\mathbf F = 2x + 2y + 2z$
+:::find $\iiint (2x + 2y + 2z)\,dV$
+:::step One term at a time.
+$\displaystyle\iiint 2x\,dV = 2 \cdot \tfrac12 \cdot 1 \cdot 1 = 1$, and the same for $y$ and $z$
+:::answer $\ans{3}$
+```
+
+```example Worked example 5: one face on its own
+For $\mathbf F = x\,\mathbf i + y\,\mathbf j + z\,\mathbf k$, find the flux through the top face $z = 1$ of the unit cube, and then the total flux out of the cube.
+:::given on the top face $\hat{\mathbf n} = \mathbf k$, $z = 1$, area 1
+:::find $\iint z\,dA$ on the top, and $\iiint 3\,dV$
+:::step Top face.
+$\mathbf F\cdot\mathbf k = z = 1$, so the flux $= 1 \times 1 = 1$
+:::step Whole cube.
+$\nabla\cdot\mathbf F = 3$, volume 1
+:::answer $\ans{1 \text{ through the top}, \; 3 \text{ in total}}$. The three faces through the origin give 0 (on $x = 0$, $\mathbf F\cdot(-\mathbf i) = -x = 0$), and the three far faces give 1 each.
+```
+
+```example Worked example 6: a cylinder
+Find the flux of $\mathbf F = x\,\mathbf i + y\,\mathbf j$ out of the closed cylinder of radius 2 and height 3.
+:::given $\nabla\cdot\mathbf F = 2$
+:::find $2 \times \pi a^2 h$
+:::answer $\ans{2 \times \pi \cdot 4 \cdot 3 = 24\pi}$
+```
+
+```remember
+- Closed surface: always try the divergence theorem first.
+- Constant divergence: flux $=$ divergence $\times$ volume.
+- If each component is free of its own variable (like $\sin y\,\mathbf i + \cos x\,\mathbf j + 5\,\mathbf k$), the divergence is 0 and the closed-surface flux is 0.
+```
+
+```watchout
+- The divergence theorem needs a **closed** surface. For an open surface (one face, a hemisphere with no base) you must either integrate directly or close it and subtract.
+- The normal is outward. A face on the "minus" side of the box has $\hat{\mathbf n} = -\mathbf i$, $-\mathbf j$ or $-\mathbf k$.
+- Do not confuse the divergence theorem (surface $\leftrightarrow$ volume) with Stokes'' theorem (line $\leftrightarrow$ surface).
+```
+
+## Exercise 4D
+
+1. Find $\oiint \mathbf r\cdot d\mathbf S$ over the sphere of radius 2.
+2. Find the flux of $\mathbf F = 3x\,\mathbf i + 2y\,\mathbf j - z\,\mathbf k$ out of the unit cube.
+3. Find the flux of $\mathbf F = (y - z)\,\mathbf i + (z - x)\,\mathbf j + (x - y)\,\mathbf k$ out of any closed surface.
+4. Find the flux of $\mathbf F = x^3\,\mathbf i + y^3\,\mathbf j + z^3\,\mathbf k$ out of the unit cube $0 \le x, y, z \le 1$.
+5. Find the flux of $\mathbf F = 4x\,\mathbf i - 2y^2\,\mathbf j + z^2\,\mathbf k$ out of the unit cube $0 \le x, y, z \le 1$.
+6. Find the flux of $\mathbf r$ out of the closed cylinder of radius 1 and height 2.
+7. Find the flux of $\mathbf F = z\,\mathbf k$ out of the sphere of radius $a$.
+8. Find the flux of the constant field $\mathbf F = 5\,\mathbf k$ out of a sphere.
+
+**Answers:** 1. $32\pi$ 2. 4 3. 0 4. 3 5. 3 6. $6\pi$ 7. $\tfrac43\pi a^3$ 8. 0
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-green-stokes'), 1, 'Green''s and Stokes'' theorems', 'Lesson 4 linked a closed surface to the volume inside it. This lesson links a closed **curve** to the surface it encloses. In the plane this is **Green''s theorem**; in space it is **Stokes'' theorem**. Both say the same thing: the total swirl inside a loop equals the circulation round the loop. GATE asks both for direct use and for matching the theorem names to their formulas.
+
+## Green''s theorem in the plane
+
+```formula
+- $\displaystyle\oint_C (P\,dx + Q\,dy) = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy$
+- $C$ is a closed curve taken **counter-clockwise**, and $R$ is the region inside it.
+- **Area of $R$** $= \displaystyle\iint_R dx\,dy = \oint_C x\,dy = -\oint_C y\,dx = \frac12\oint_C (x\,dy - y\,dx)$.
+- Clockwise round the curve changes every sign above.
+```
+
+```example Worked example 1: twice the area
+Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
+:::given $P = -y$, $Q = x$
+:::find $\iint \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA$
+:::step The integrand.
+$1 - (-1) = 2$
+:::answer $\ans{2 \times \pi \cdot 3^2 = 18\pi}$
+```
+
+```example Worked example 2: area of an ellipse
+Use $\tfrac12\oint (x\,dy - y\,dx)$ to find the area inside $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$.
+:::given $x = a\cos t$, $y = b\sin t$, $0 \le t \le 2\pi$
+:::find $\tfrac12\int_0^{2\pi}(x\,y'' - y\,x'')\,dt$
+:::step Put in.
+$x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$
+:::answer $\ans{\tfrac12 \cdot ab \cdot 2\pi = \pi ab}$
+```
+
+```example Worked example 3: a square
+Find $\oint_C (x^2 - y)\,dx + (x + y^2)\,dy$ counter-clockwise round the square with corners $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$.
+:::given $P = x^2 - y$, $Q = x + y^2$
+:::find $\iint (Q_x - P_y)\,dA$
+:::step The integrand.
+$1 - (-1) = 2$
+:::answer $\ans{2 \times 1 = 2}$. Doing the four sides one by one gives the same answer with much more work.
+```
+
+## Stokes'' theorem
+
+```formula
+- $\displaystyle\oint_C \mathbf F\cdot d\mathbf r = \iint_S (\nabla\times\mathbf F)\cdot d\mathbf S$, where $S$ is any surface whose edge is $C$.
+- The direction round $C$ and the normal of $S$ follow the right-hand rule: fingers along $C$, thumb along $\hat{\mathbf n}$. Counter-clockwise seen from above means $\hat{\mathbf n} = \mathbf k$.
+- If $\nabla\times\mathbf F = \mathbf 0$, the circulation round every closed loop is 0.
+- Green''s theorem is Stokes'' theorem for a flat region in the $xy$-plane.
+```
+
+```example Worked example 4: Stokes on a circle in a plane
+Find $\oint_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ counter-clockwise round $x^2 + y^2 = 1$ in the plane $z = 1$.
+:::given $\nabla\times\mathbf F = \left(0, \dfrac{\partial(yz)}{\partial z}, -\dfrac{\partial(yz)}{\partial y}\right) = (0, y, -z)$
+:::find $\iint (\nabla\times\mathbf F)\cdot\mathbf k\,dA$ over the disc
+:::step On the disc $z = 1$, $\hat{\mathbf n} = \mathbf k$.
+$(\nabla\times\mathbf F)\cdot\mathbf k = -z = -1$
+:::answer $\ans{-1 \times \pi = -\pi}$. Line check: on $z = 1$ the integral is $\oint y\,dx = -(\text{area}) = -\pi$.
+```
+
+```example Worked example 5: a gradient field round a loop
+Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
+:::given $\nabla\times(\nabla\phi) = \mathbf 0$
+:::find the circulation
+:::answer $\ans{0}$
+```
+
+## The four integral theorems side by side
+
+```formula
+- **Gauss''s law (electrostatics):** $\oiint_S \mathbf D\cdot d\mathbf S = Q$ (charge enclosed).
+- **Divergence theorem:** $\iiint_V (\nabla\cdot\mathbf A)\,dV = \oiint_S \mathbf A\cdot d\mathbf S$.
+- **Stokes'' theorem:** $\iint_S (\nabla\times\mathbf A)\cdot d\mathbf S = \oint_C \mathbf A\cdot d\mathbf l$.
+- **Cauchy''s integral theorem (complex numbers, Chapter 5):** $\oint_C f(z)\,dz = 0$ when $f$ is analytic inside and on $C$.
+```
+
+```example Worked example 6: matching by shape
+Which theorem has a **curl** on one side and a **closed line integral** on the other?
+:::given divergence $\leftrightarrow$ volume and closed surface; curl $\leftrightarrow$ surface and closed line
+:::find the name
+:::answer $\ans{\text{Stokes'' theorem}}$. Look at what is integrated: a volume integral of a divergence is Gauss''s divergence theorem; $\oint f(z)\,dz$ is Cauchy.
+```
+
+```remember
+- Green: $\oint (P\,dx + Q\,dy) = \iint (Q_x - P_y)\,dA$, counter-clockwise.
+- Area $= \oint x\,dy = -\oint y\,dx = \tfrac12\oint(x\,dy - y\,dx)$. So $\oint y\,dx$ alone gives **minus** the area.
+- Stokes: circulation round a loop $=$ flux of the curl through any surface on that loop.
+- Gauss divergence: closed surface $\leftrightarrow$ volume. Stokes: closed curve $\leftrightarrow$ surface.
+```
+
+```watchout
+- The sign in Green''s theorem is $Q_x - P_y$, not $P_y - Q_x$.
+- $\oint y\,dx$ counter-clockwise is negative (minus the area). This is a favourite trap.
+- Clockwise curves flip the sign of every result in this lesson.
+```
+
+## Exercise 4E
+
+1. Use Green''s theorem to find $\oint (x\,dy - y\,dx)$ counter-clockwise round the circle of radius 2.
+2. Find $\oint (2x - y)\,dx + (x + 3y)\,dy$ counter-clockwise round the unit circle.
+3. Use $\oint x\,dy$ to find the area of a circle of radius $a$.
+4. Find $\oint y\,dx$ counter-clockwise round the unit square $0 \le x, y \le 1$.
+5. Find $\oint (x^2\,dx + y^2\,dy)$ round any closed curve.
+6. Use Stokes'' theorem to find $\oint (-y\,dx + x\,dy)$ counter-clockwise round the unit circle in the plane $z = 0$.
+7. Which theorem changes a closed surface integral into a volume integral?
+8. Find $\oint (3y\,dx + 2x\,dy)$ counter-clockwise round the triangle with corners $(0, 0)$, $(2, 0)$, $(0, 2)$.
+
+**Answers:** 1. $8\pi$ 2. $2\pi$ 3. $\pi a^2$ 4. $-1$ 5. 0 6. $2\pi$ 7. Gauss''s divergence theorem 8. $-2$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-chapter-summary'), 1, 'Vector calculus at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- $\nabla\phi = (\phi_x, \phi_y, \phi_z)$. Directional derivative $= \nabla\phi\cdot\hat{\mathbf a}$. Maximum rate $= |\nabla\phi|$, along $\nabla\phi$.
+- Unit normal to $\phi = c$: $\nabla\phi/|\nabla\phi|$.
+- $\nabla\cdot\mathbf F = \partial_x F_1 + \partial_y F_2 + \partial_z F_3$ (scalar). $\nabla\times\mathbf F$ = the determinant (vector).
+- $\nabla\cdot\mathbf r = 3$, $\nabla\times\mathbf r = \mathbf 0$, $\nabla\times\nabla\phi = \mathbf 0$, $\nabla\cdot(\nabla\times\mathbf F) = 0$.
+- $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$.
+- Line integral: $\int_C (F_1\,dx + F_2\,dy + F_3\,dz)$; put in the path in one parameter.
+- Conservative ($\nabla\times\mathbf F = \mathbf 0$, or $P_y = Q_x$): $\int_A^B \mathbf F\cdot d\mathbf r = \phi(B) - \phi(A)$; closed loop gives 0.
+- Divergence theorem: $\oiint_S \mathbf F\cdot d\mathbf S = \iiint_V \nabla\cdot\mathbf F\,dV$.
+- Green: $\oint (P\,dx + Q\,dy) = \iint (Q_x - P_y)\,dA$. Area $= \oint x\,dy = -\oint y\,dx = \tfrac12\oint(x\,dy - y\,dx)$.
+- Stokes: $\oint_C \mathbf F\cdot d\mathbf r = \iint_S (\nabla\times\mathbf F)\cdot d\mathbf S$.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- A directional derivative at a point, with the direction given as a vector or "towards a point".
+- The direction of fastest increase is just $\nabla f$ at the point; its size is the maximum rate.
+- Line integrals of exact differentials or of $\nabla f$: use end points only (asked in 2016, 2018 and 2019).
+- A line integral along an axis where $F_1$ carries a factor $y$ or $z$ is 0.
+- Closed-surface flux of a field with constant (or zero) divergence: divergence $\times$ volume.
+- Which expression is **not** the area: $\oint y\,dx$ (it is minus the area).
+- Matching Gauss, divergence, Stokes and Cauchy to their formulas.
+```
+
+### Traps
+
+```watchout
+- Use the **unit** vector in a directional derivative.
+- "Towards $Q$ from $P$" uses $Q - P$.
+- On a curve, $dy = g''(x)\,dx$; do not drop the $g''(x)$.
+- $\oint y\,dx$ counter-clockwise is negative.
+- The divergence theorem needs a closed surface with the outward normal.
+- Divergence gives a number; an option written as a vector cannot be a divergence.
+```
+
+### How marks are spread
+
+Vector calculus has carried about 2 marks a paper in GATE EE from 2021 to 2026 (2022 alone had three 2-mark questions), and about 1.5 marks a paper before that. Line integrals and directional derivatives make up most of the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -8579,6 +9186,992 @@ Which of the following statements is true?
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-statistics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector...', 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector $\mathbf p = \mathbf i + 2\mathbf j + 2\mathbf k$ is
+', '**Idea:** directional derivative $= \nabla\Phi \cdot \hat{\mathbf p}$. See *Gradient and directional derivative → Worked example 2*.
+
+**Steps:**
+- $\nabla\Phi = (y^2 + 2zx,\; 2xy + z^2,\; 2yz + x^2)$.
+- At $(2, -1, 1)$: $(1 + 4,\; -4 + 1,\; -2 + 4) = (5, -3, 2)$.
+- $|\mathbf p| = \sqrt{1 + 4 + 4} = 3$, so $\hat{\mathbf p} = \tfrac13(1, 2, 2)$.
+- $\nabla\Phi\cdot\hat{\mathbf p} = \tfrac13(5 - 6 + 4) = 1$. **(A)**.
+
+**Trap:** each term of $\Phi$ gives two partial derivatives; $zx^2$ gives $2zx$ in $\Phi_x$ and $x^2$ in $\Phi_z$. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector...'), stem_md = 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector $\mathbf p = \mathbf i + 2\mathbf j + 2\mathbf k$ is
+', solution_md = '**Idea:** directional derivative $= \nabla\Phi \cdot \hat{\mathbf p}$. See *Gradient and directional derivative → Worked example 2*.
+
+**Steps:**
+- $\nabla\Phi = (y^2 + 2zx,\; 2xy + z^2,\; 2yz + x^2)$.
+- At $(2, -1, 1)$: $(1 + 4,\; -4 + 1,\; -2 + 4) = (5, -3, 2)$.
+- $|\mathbf p| = \sqrt{1 + 4 + 4} = 3$, so $\hat{\mathbf p} = \tfrac13(1, 2, 2)$.
+- $\nabla\Phi\cdot\hat{\mathbf p} = \tfrac13(5 - 6 + 4) = 1$. **(A)**.
+
+**Trap:** each term of $\Phi$ gives two partial derivatives; $zx^2$ gives $2zx$ in $\Phi_x$ and $x^2$ in $\Phi_z$. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.95', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.93', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gradient');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is', 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is
+', '**Idea:** the fastest increase is along $\nabla f$. See *Gradient and directional derivative → Worked example 3*.
+
+**Steps:**
+- $\nabla f = (8x + 7y + 3z^2,\; 7x,\; 6xz)$.
+- At $(1, 0, 2)$: $(8 + 0 + 12,\; 7,\; 12) = (20, 7, 12)$. **(B)**.
+
+**Trap:** $y = 0$ at $P$ does not make $\partial f/\partial y$ zero; $\partial f/\partial y = 7x = 7$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is'), stem_md = 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is
+', solution_md = '**Idea:** the fastest increase is along $\nabla f$. See *Gradient and directional derivative → Worked example 3*.
+
+**Steps:**
+- $\nabla f = (8x + 7y + 3z^2,\; 7x,\; 6xz)$.
+- At $(1, 0, 2)$: $(8 + 0 + 12,\; 7,\; 12) = (20, 7, 12)$. **(B)**.
+
+**Trap:** $y = 0$ at $P$ does not make $\partial f/\partial y$ zero; $\partial f/\partial y = 7x = 7$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$20\hat\imath + 7\hat\jmath$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$20\hat\imath + 7\hat\jmath + 12\hat k$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$20\hat\imath + 12\hat k$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$20\hat\imath$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gradient');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-65';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '65')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A quadratic function of two variables is given as $$f(x1, x2) = x1^2 + 2x2^2 + 3x1 + 3x2 + x1x2 + 1$$ The magnitude of the maximum rate of change of the...', 'A quadratic function of two variables is given as
+
+$$f(x_1, x_2) = x_1^2 + 2x_2^2 + 3x_1 + 3x_2 + x_1x_2 + 1$$
+
+The magnitude of the maximum rate of change of the function at the point $(1, 1)$ is __________ (Round off to the nearest integer).
+', '**Idea:** maximum rate of change $= |\nabla f|$. See *Gradient and directional derivative → Worked example 3*.
+
+**Steps:**
+- $\dfrac{\partial f}{\partial x_1} = 2x_1 + 3 + x_2 = 6$ at $(1, 1)$.
+- $\dfrac{\partial f}{\partial x_2} = 4x_2 + 3 + x_1 = 8$ at $(1, 1)$.
+- $|\nabla f| = \sqrt{36 + 64} = 10$.
+
+**Trap:** 14 is $6 + 8$ (adding instead of using the length); 100 is $|\nabla f|^2$.
+', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2023-65', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A quadratic function of two variables is given as $$f(x1, x2) = x1^2 + 2x2^2 + 3x1 + 3x2 + x1x2 + 1$$ The magnitude of the maximum rate of change of the...'), stem_md = 'A quadratic function of two variables is given as
+
+$$f(x_1, x_2) = x_1^2 + 2x_2^2 + 3x_1 + 3x_2 + x_1x_2 + 1$$
+
+The magnitude of the maximum rate of change of the function at the point $(1, 1)$ is __________ (Round off to the nearest integer).
+', solution_md = '**Idea:** maximum rate of change $= |\nabla f|$. See *Gradient and directional derivative → Worked example 3*.
+
+**Steps:**
+- $\dfrac{\partial f}{\partial x_1} = 2x_1 + 3 + x_2 = 6$ at $(1, 1)$.
+- $\dfrac{\partial f}{\partial x_2} = 4x_2 + 3 + x_1 = 8$ at $(1, 1)$.
+- $|\nabla f| = \sqrt{36 + 64} = 10$.
+
+**Trap:** 14 is $6 + 8$ (adding instead of using the length); 100 is $|\nabla f|^2$.
+', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('65');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gradient');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$...', 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$ respectively. The directional derivative of the function $f(x, y, z) = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at the point $(x, y, z) = (1, 1, 1)$ in the direction of $\bar u$ is
+', '**Idea:** split the logs first, then $\nabla f\cdot\hat{\mathbf u}$. See *Gradient and directional derivative → Worked example 5*.
+
+**Steps:**
+- $f = 2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
+- $\nabla f = \left(\tfrac5x, \tfrac3y, \tfrac4z\right) = (5, 3, 4)$ at $(1, 1, 1)$.
+- $|\bar u| = \sqrt{4 + 1 + 4} = 3$, $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.
+- $\nabla f\cdot\hat{\mathbf u} = \tfrac13(10 + 3 + 8) = 7$. **(C)**.
+
+**Trap:** 21 forgets to divide by $|\bar u| = 3$. (B) divides by $|\nabla f| = 5\sqrt2$ instead.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$...'), stem_md = 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$ respectively. The directional derivative of the function $f(x, y, z) = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at the point $(x, y, z) = (1, 1, 1)$ in the direction of $\bar u$ is
+', solution_md = '**Idea:** split the logs first, then $\nabla f\cdot\hat{\mathbf u}$. See *Gradient and directional derivative → Worked example 5*.
+
+**Steps:**
+- $f = 2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
+- $\nabla f = \left(\tfrac5x, \tfrac3y, \tfrac4z\right) = (5, 3, 4)$ at $(1, 1, 1)$.
+- $|\bar u| = \sqrt{4 + 1 + 4} = 3$, $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.
+- $\nabla f\cdot\hat{\mathbf u} = \tfrac13(10 + 3 + 8) = 7$. **(C)**.
+
+**Trap:** 21 forgets to divide by $|\bar u| = 3$. (B) divides by $|\nabla f| = 5\sqrt2$ instead.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{7}{5\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '21', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gradient');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function, $$V(x, y) = x^2 + x + y^2 + 1$$ at the origin in the direction of the point $(1, 2)$...', 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function,
+
+$$V(x, y) = x^2 + x + y^2 + 1$$
+
+at the origin in the direction of the point $(1, 2)$ is __________ (round off to the nearest integer).
+', '**Idea:** directional derivative $= \nabla V\cdot\hat{\mathbf a}$, with $\mathbf a$ from the origin to $(1, 2)$. See *Gradient and directional derivative → Worked example 4*.
+
+**Steps:**
+- $\nabla V = (2x + 1, 2y) = (1, 0)$ at the origin.
+- $\mathbf a = (1, 2)$, $|\mathbf a| = \sqrt5$, $\hat{\mathbf a} = \tfrac{1}{\sqrt5}(1, 2)$.
+- Rate $= \dfrac{1 \cdot 1 + 0 \cdot 2}{\sqrt5} = \dfrac{1}{\sqrt5} \approx 0.447$.
+- Rounded to the nearest integer: **0**.
+
+**Trap:** 1 is $\nabla V\cdot\mathbf a$ without dividing by $|\mathbf a|$. The exact value is 0.447; the paper asked for the nearest integer, so the answer to enter is 0.
+', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-2025-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function, $$V(x, y) = x^2 + x + y^2 + 1$$ at the origin in the direction of the point $(1, 2)$...'), stem_md = 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function,
+
+$$V(x, y) = x^2 + x + y^2 + 1$$
+
+at the origin in the direction of the point $(1, 2)$ is __________ (round off to the nearest integer).
+', solution_md = '**Idea:** directional derivative $= \nabla V\cdot\hat{\mathbf a}$, with $\mathbf a$ from the origin to $(1, 2)$. See *Gradient and directional derivative → Worked example 4*.
+
+**Steps:**
+- $\nabla V = (2x + 1, 2y) = (1, 0)$ at the origin.
+- $\mathbf a = (1, 2)$, $|\mathbf a| = \sqrt5$, $\hat{\mathbf a} = \tfrac{1}{\sqrt5}(1, 2)$.
+- Rate $= \dfrac{1 \cdot 1 + 0 \cdot 2}{\sqrt5} = \dfrac{1}{\sqrt5} \approx 0.447$.
+- Rounded to the nearest integer: **0**.
+
+**Trap:** 1 is $\nabla V\cdot\mathbf a$ without dividing by $|\mathbf a|$. The exact value is 0.447; the paper asked for the nearest integer, so the answer to enter is 0.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gradient');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-divergence-curl';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Divergence of the vector field $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$ is', 'Divergence of the vector field
+
+$$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$
+
+is
+', '**Idea:** differentiate each component by its own variable only. See *Divergence and curl → Worked example 2*.
+
+**Steps:**
+- $\dfrac{\partial}{\partial x}\left[-x\cos xy - y\right] = -\cos xy + xy\sin xy$.
+- $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy - xy\sin xy$.
+- $\dfrac{\partial}{\partial z}\left[\sin z^2 + x^2 + y^2\right] = 2z\cos z^2$.
+- Sum: the first two cancel, leaving $2z\cos z^2$. **(A)**.
+
+**Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Divergence of the vector field $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$ is'), stem_md = 'Divergence of the vector field
+
+$$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$
+
+is
+', solution_md = '**Idea:** differentiate each component by its own variable only. See *Divergence and curl → Worked example 2*.
+
+**Steps:**
+- $\dfrac{\partial}{\partial x}\left[-x\cos xy - y\right] = -\cos xy + xy\sin xy$.
+- $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy - xy\sin xy$.
+- $\dfrac{\partial}{\partial z}\left[\sin z^2 + x^2 + y^2\right] = 2z\cos z^2$.
+- Sum: the first two cancel, leaving $2z\cos z^2$. **(A)**.
+
+**Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2z\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin xy + 2z\cos z^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x\sin xy - \cos z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-divergence-curl');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-divergence-curl';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Divergence of the three-dimensional radial vector field $\vec r$ is', 'Divergence of the three-dimensional radial vector field $\vec r$ is
+', '**Idea:** $\vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k$. See the divergence formula box in *Divergence and curl*.
+
+**Steps:** $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 3$. **(A)**.
+
+**Trap:** a divergence is a scalar, so (C) and (D), which are vectors, cannot be right.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Divergence of the three-dimensional radial vector field $\vec r$ is'), stem_md = 'Divergence of the three-dimensional radial vector field $\vec r$ is
+', solution_md = '**Idea:** $\vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k$. See the divergence formula box in *Divergence and curl*.
+
+**Steps:** $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 3$. **(A)**.
+
+**Trap:** a divergence is a scalar, so (C) and (D), which are vectors, cannot be right.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1/r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\hat\imath + \hat\jmath + \hat k$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3(\hat\imath + \hat\jmath + \hat k)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-divergence-curl');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-divergence-curl';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-q3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i +...', 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$, then $\mathbf v\cdot\nabla f$ is
+', '**Idea:** $\nabla\cdot(f\mathbf v) = f\,(\nabla\cdot\mathbf v) + \mathbf v\cdot\nabla f$. See *Divergence and curl → Worked example 3*.
+
+**Steps:**
+- $\nabla\cdot\mathbf v = \dfrac{\partial y}{\partial x} + \dfrac{\partial z}{\partial y} + \dfrac{\partial x}{\partial z} = 0$.
+- So $\mathbf v\cdot\nabla f = \nabla\cdot(f\mathbf v) = x^2y + y^2z + z^2x$. **(A)**.
+
+Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i +...'), stem_md = 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$, then $\mathbf v\cdot\nabla f$ is
+', solution_md = '**Idea:** $\nabla\cdot(f\mathbf v) = f\,(\nabla\cdot\mathbf v) + \mathbf v\cdot\nabla f$. See *Divergence and curl → Worked example 3*.
+
+**Steps:**
+- $\nabla\cdot\mathbf v = \dfrac{\partial y}{\partial x} + \dfrac{\partial z}{\partial y} + \dfrac{\partial x}{\partial z} = 0$.
+- So $\mathbf v\cdot\nabla f = \nabla\cdot(f\mathbf v) = x^2y + y^2z + z^2x$. **(A)**.
+
+Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x^2y + y^2z + z^2x$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2xy + 2yz + 2zx$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x + y + z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-divergence-curl');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-divergence-curl';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is .', 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is __________.
+', '**Idea:** $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$. See *Divergence and curl → Worked example 3*.
+
+**Steps:**
+- At $(1, 1, 1)$: $u = 3$ and $\nabla\cdot\mathbf A = 2 + 3 + 4 = 9$, so $u\,\nabla\cdot\mathbf A = 27$.
+- $\nabla u = (2x, 2y, 2z) = (2, 2, 2)$ and $\mathbf A = (2, 3, 4)$, so $\mathbf A\cdot\nabla u = 4 + 6 + 8 = 18$.
+- Total $= 27 + 18 = 45$.
+
+**Trap:** 27 and 18 are the two halves on their own. Official key: 45.
+', 'READY', 'NAT', 45, 45, 2, 'OFFICIAL_KEY', 'gate-2019-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is .'), stem_md = 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is __________.
+', solution_md = '**Idea:** $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$. See *Divergence and curl → Worked example 3*.
+
+**Steps:**
+- At $(1, 1, 1)$: $u = 3$ and $\nabla\cdot\mathbf A = 2 + 3 + 4 = 9$, so $u\,\nabla\cdot\mathbf A = 27$.
+- $\nabla u = (2x, 2y, 2z) = (2, 2, 2)$ and $\mathbf A = (2, 3, 4)$, so $\mathbf A\cdot\nabla u = 4 + 6 + 8 = 18$.
+- Total $= 27 + 18 = 45$.
+
+**Trap:** 27 and 18 are the two halves on their own. Official key: 45.
+', status = 'READY', answer_type = 'NAT', nat_min = 45, nat_max = 45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '45', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '27', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-divergence-curl');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Given a vector field $\vec F = y^2x\,\hat ax - yz\,\hat ay - x^2\,\hat az$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the...', 'Given a vector field $\vec F = y^2x\,\hat a_x - yz\,\hat a_y - x^2\,\hat a_z$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the $x$-axis from $x = 1$ to $x = 2$ is
+', '**Idea:** on the $x$-axis, $y = z = 0$ and $d\vec l = dx\,\hat a_x$. See *Line integrals → Worked example 2*.
+
+**Steps:**
+- Only the $\hat a_x$ part counts: $F_x = y^2x = 0$ on the $x$-axis.
+- So $\int_1^2 0\,dx = 0$. **(B)**.
+
+**Trap:** 2.33 is $\int_1^2 x^2\,dx$, taking the $\hat a_z$ part, which is at right angles to the path.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given a vector field $\vec F = y^2x\,\hat ax - yz\,\hat ay - x^2\,\hat az$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the...'), stem_md = 'Given a vector field $\vec F = y^2x\,\hat a_x - yz\,\hat a_y - x^2\,\hat a_z$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the $x$-axis from $x = 1$ to $x = 2$ is
+', solution_md = '**Idea:** on the $x$-axis, $y = z = 0$ and $d\vec l = dx\,\hat a_x$. See *Line integrals → Worked example 2*.
+
+**Steps:**
+- Only the $\hat a_x$ part counts: $F_x = y^2x = 0$ on the $x$-axis.
+- So $\int_1^2 0\,dx = 0$. **(B)**.
+
+**Trap:** 2.33 is $\int_1^2 x^2\,dx$, taking the $\hat a_z$ part, which is at right angles to the path.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2.33$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', '$F(x, y) = (x^2 + xy)\,\hat ax + (y^2 + xy)\,\hat ay$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to', '$F(x, y) = (x^2 + xy)\,\hat a_x + (y^2 + xy)\,\hat a_y$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to
+', '**Idea:** write $y$ in terms of $x$ on the line, then integrate in $x$. See *Line integrals → Worked example 1*.
+
+**Steps:**
+- The line is $y = 2 - x$, so $dy = -dx$, and $x$ goes from 0 to 2.
+- $F\cdot d\mathbf r = (x^2 + xy)\,dx + (y^2 + xy)\,dy = (x^2 + xy - y^2 - xy)\,dx = (x^2 - y^2)\,dx$.
+- $x^2 - (2 - x)^2 = 4x - 4$.
+- $\displaystyle\int_0^2 (4x - 4)\,dx = 8 - 8 = 0$. **(D)**.
+
+**Trap:** this field is not a gradient, so you cannot skip the path. The answer is 0 only for this line.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$F(x, y) = (x^2 + xy)\,\hat ax + (y^2 + xy)\,\hat ay$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to'), stem_md = '$F(x, y) = (x^2 + xy)\,\hat a_x + (y^2 + xy)\,\hat a_y$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to
+', solution_md = '**Idea:** write $y$ in terms of $x$ on the line, then integrate in $x$. See *Line integrals → Worked example 1*.
+
+**Steps:**
+- The line is $y = 2 - x$, so $dy = -dx$, and $x$ goes from 0 to 2.
+- $F\cdot d\mathbf r = (x^2 + xy)\,dx + (y^2 + xy)\,dy = (x^2 + xy - y^2 - xy)\,dx = (x^2 - y^2)\,dx$.
+- $x^2 - (2 - x)^2 = 4x - 4$.
+- $\displaystyle\int_0^2 (4x - 4)\,dx = 8 - 8 = 0$. **(D)**.
+
+**Trap:** this field is not a gradient, so you cannot skip the path. The answer is 0 only for this line.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-8$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $\vec ax$ and $\vec ay$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by $$\vec F = \vec ax\,y - \vec ay\,x$$...', 'Let $\vec a_x$ and $\vec a_y$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by
+
+$$\vec F = \vec a_x\,y - \vec a_y\,x$$
+
+The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
+
+*(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+', '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
+
+**Steps:**
+- $\vec F\cdot d\vec l = y\,dx - x\,dy = x^2\,dx - x(2x\,dx) = -x^2\,dx$.
+- $\displaystyle\int_{-1}^{2} -x^2\,dx = -\left[\frac{x^3}{3}\right]_{-1}^{2} = -\frac{8 + 1}{3} = -3$.
+
+**Trap:** the lower limit is $x = -1$, not 0; starting at 0 gives $-8/3 \approx -2.67$. Official key: $-3.05$ to $-2.95$.
+', 'READY', 'NAT', -3.05, -2.95, 2, 'OFFICIAL_KEY', 'gate-2020-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\vec ax$ and $\vec ay$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by $$\vec F = \vec ax\,y - \vec ay\,x$$...'), stem_md = 'Let $\vec a_x$ and $\vec a_y$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by
+
+$$\vec F = \vec a_x\,y - \vec a_y\,x$$
+
+The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
+
+*(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+', solution_md = '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
+
+**Steps:**
+- $\vec F\cdot d\vec l = y\,dx - x\,dy = x^2\,dx - x(2x\,dx) = -x^2\,dx$.
+- $\displaystyle\int_{-1}^{2} -x^2\,dx = -\left[\frac{x^3}{3}\right]_{-1}^{2} = -\frac{8 + 1}{3} = -3$.
+
+**Trap:** the lower limit is $x = -1$, not 0; starting at 0 gives $-8/3 \approx -2.67$. Official key: $-3.05$ to $-2.95$.
+', status = 'READY', answer_type = 'NAT', nat_min = -3.05, nat_max = -2.95, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized...', 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
+', '**Idea:** put the path into $F$ and into $d\mathbf r$, then integrate in $t$ from 0 to 1. See *Line integrals → Worked example 7*.
+
+**Steps:**
+- On the path: $x = t$, $y = t^2$, $z = t$, so $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
+- $F_x = 5t^2$, $F_y = 3t^2 + 2t^2 = 5t^2$, $F_z = t^3$.
+- $F\cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
+- $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac53 + \frac{11}{4} = \frac{53}{12} \approx 4.42$.
+
+**Trap:** 3.58 takes $dy = dt$ and forgets the $2t$. Official key: 4.40 to 4.45.
+', 'READY', 'NAT', 4.4, 4.45, 2, 'OFFICIAL_KEY', 'gate2016-s2-q31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized...'), stem_md = 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
+', solution_md = '**Idea:** put the path into $F$ and into $d\mathbf r$, then integrate in $t$ from 0 to 1. See *Line integrals → Worked example 7*.
+
+**Steps:**
+- On the path: $x = t$, $y = t^2$, $z = t$, so $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
+- $F_x = 5t^2$, $F_y = 3t^2 + 2t^2 = 5t^2$, $F_z = t^3$.
+- $F\cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
+- $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac53 + \frac{11}{4} = \frac{53}{12} \approx 4.42$.
+
+**Trap:** 3.58 takes $dy = dt$ and forgets the $2t$. Official key: 4.40 to 4.45.
+', status = 'READY', answer_type = 'NAT', nat_min = 4.4, nat_max = 4.45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q31', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.42', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3.58', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.75', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the line integral $$\intC \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is', 'The value of the line integral
+
+$$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
+
+along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
+', '**Idea:** the integrand is an exact differential $d\phi$, so the answer is $\phi(\text{end}) - \phi(\text{start})$ on any path. See *Line integrals → Worked example 5*.
+
+**Steps:**
+- $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ and $dz = d(z)$, so $\phi = x^2y^2 + z$.
+- Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = 2 - 0 = 2$. **(B)**.
+
+**Trap:** "a path" without saying which one is the hint that the field is a gradient. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the line integral $$\intC \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is'), stem_md = 'The value of the line integral
+
+$$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
+
+along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
+', solution_md = '**Idea:** the integrand is an exact differential $d\phi$, so the answer is $\phi(\text{end}) - \phi(\text{start})$ on any path. See *Line integrals → Worked example 5*.
+
+**Steps:**
+- $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ and $dz = d(z)$, so $\phi = x^2y^2 + z$.
+- Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = 2 - 0 = 2$. **(B)**.
+
+**Trap:** "a path" without saying which one is the hint that the field is a gradient. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-42';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral $$\intC...', 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral
+
+$$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
+
+is __________ (up to 2 decimal places).
+
+*(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+', '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
+
+**Steps:**
+- Try $\phi = xy^2 + x^2y$: $\phi_x = y^2 + 2xy$ and $\phi_y = 2xy + x^2$. Both match.
+- Value $= \phi(0, 3) - \phi(3, 0) = 0 - 0 = 0$.
+
+**Trap:** putting $x = 3\cos\theta$, $y = 3\sin\theta$ works but takes much longer and invites slips. Official key: 0.
+', 'READY', 'NAT', 0, 0, 2, 'OFFICIAL_KEY', 'gate-2018-42', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral $$\intC...'), stem_md = 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral
+
+$$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
+
+is __________ (up to 2 decimal places).
+
+*(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+', solution_md = '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
+
+**Steps:**
+- Try $\phi = xy^2 + x^2y$: $\phi_x = y^2 + 2xy$ and $\phi_y = 2xy + x^2$. Both match.
+- Value $= \phi(0, 3) - \phi(3, 0) = 0 - 0 = 0$.
+
+**Trap:** putting $x = 3\cos\theta$, $y = 3\sin\theta$ works but takes much longer and invites slips. Official key: 0.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-9$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\intC \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2)...', 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\int_C \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2) \to (2, -3, 2) \to (2, 6, 2) \to (2, 6, -1)$ is __________.
+', '**Idea:** the line integral of a gradient is $f(\text{end}) - f(\text{start})$; the corners in between do not matter. See *Line integrals → Worked example 6*.
+
+**Steps:**
+- $f(2, 6, -1) = 16 + 108 - 4 = 120$.
+- $f(-3, -3, 2) = -54 + 27 + 8 = -19$.
+- Value $= 120 - (-19) = 139$.
+
+**Trap:** 101 is $120 + (-19)$. Official key: 139.
+', 'READY', 'NAT', 139, 139, 1, 'OFFICIAL_KEY', 'gate-2019-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\intC \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2)...'), stem_md = 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\int_C \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2) \to (2, -3, 2) \to (2, 6, 2) \to (2, 6, -1)$ is __________.
+', solution_md = '**Idea:** the line integral of a gradient is $f(\text{end}) - f(\text{start})$; the corners in between do not matter. See *Line integrals → Worked example 6*.
+
+**Steps:**
+- $f(2, 6, -1) = 16 + 108 - 4 = 120$.
+- $f(-3, -3, 2) = -54 + 27 + 8 = -19$.
+- Value $= 120 - (-19) = 139$.
+
+**Trap:** 101 is $120 + (-19)$. Official key: 139.
+', status = 'READY', answer_type = 'NAT', nat_min = 139, nat_max = 139, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '139', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '120', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-19$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gauss-divergence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-52';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '52')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiintV (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by...', 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiint_V (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by the unit cube defined by $0 \le x \le 1$, $0 \le y \le 1$, and $0 \le z \le 1$, is
+', '**Idea:** a constant divergence times the volume. See *Flux and the divergence theorem → Worked example 2*.
+
+**Steps:**
+- $\nabla\cdot\vec E = 2 + 5 + 3 = 10$, the same at every point.
+- Volume of the unit cube $= 1$, so the integral is $10 \times 1 = 10$. **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-52', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiintV (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by...'), stem_md = 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiint_V (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by the unit cube defined by $0 \le x \le 1$, $0 \le y \le 1$, and $0 \le z \le 1$, is
+', solution_md = '**Idea:** a constant divergence times the volume. See *Flux and the divergence theorem → Worked example 2*.
+
+**Steps:**
+- $\nabla\cdot\vec E = 2 + 5 + 3 = 10$, the same at every point.
+- Volume of the unit cube $= 1$, so the integral is $10 \times 1 = 10$. **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gauss-divergence');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gauss-divergence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiintS \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$...', 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiint_S \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$ centered at the origin evaluates to __________ (Round off to one decimal place).
+', '**Idea:** closed surface, so use the divergence theorem. See *Flux and the divergence theorem → Worked example 3*.
+
+**Steps:**
+- $\nabla\cdot\vec F = \dfrac{\partial}{\partial x}\sin y + \dfrac{\partial}{\partial y}\cos x + \dfrac{\partial}{\partial z}5 = 0$.
+- So the flux out of the sphere is $\iiint 0\,dV = 0.0$.
+
+**Trap:** each part depends only on the *other* variables, so every partial derivative is zero. 20.9 is $5 \times \tfrac43\pi$, a wrong guess at "5 times the volume".
+', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2026-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiintS \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$...'), stem_md = 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiint_S \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$ centered at the origin evaluates to __________ (Round off to one decimal place).
+', solution_md = '**Idea:** closed surface, so use the divergence theorem. See *Flux and the divergence theorem → Worked example 3*.
+
+**Steps:**
+- $\nabla\cdot\vec F = \dfrac{\partial}{\partial x}\sin y + \dfrac{\partial}{\partial y}\cos x + \dfrac{\partial}{\partial z}5 = 0$.
+- So the flux out of the sphere is $\iiint 0\,dV = 0.0$.
+
+**Trap:** each part depends only on the *other* variables, so every partial derivative is zero. 20.9 is $5 \times \tfrac43\pi$, a wrong guess at "5 times the volume".
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '62.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-gauss-divergence');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-green-stokes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-q28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is', 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is
+', '**Idea:** at $z = 1$, $F\cdot d\mathbf r = y\,dx$; use Green''s theorem or go round the circle. See *Green''s and Stokes'' theorems → Worked example 4*.
+
+**Steps:**
+- On the circle, $z = 1$, so the integral is $\oint y\,dx$.
+- Green''s theorem with $P = y$, $Q = 0$: $\oint y\,dx = \iint (0 - 1)\,dA = -(\text{area}) = -\pi$. **(B)**.
+- Check: $x = \cos t$, $y = \sin t$ gives $\int_0^{2\pi} \sin t\,(-\sin t)\,dt = -\pi$.
+
+**Trap:** $+\pi$ is the clockwise answer. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is'), stem_md = 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is
+', solution_md = '**Idea:** at $z = 1$, $F\cdot d\mathbf r = y\,dx$; use Green''s theorem or go round the circle. See *Green''s and Stokes'' theorems → Worked example 4*.
+
+**Steps:**
+- On the circle, $z = 1$, so the integral is $\oint y\,dx$.
+- Green''s theorem with $P = y$, $Q = 0$: $\oint y\,dx = \iint (0 - 1)\,dA = -(\text{area}) = -\pi$. **(B)**.
+- Check: $x = \cos t$, $y = \sin t$ gives $\int_0^{2\pi} \sin t\,(-\sin t)\,dt = -\pi$.
+
+**Trap:** $+\pi$ is the clockwise answer. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-green-stokes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-green-stokes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-51';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '51')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following...', 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following expressions does not represent the area of the region $R$?
+', '**Idea:** Green''s theorem turns each loop integral into an area integral. See *Green''s and Stokes'' theorems → Worked example 2*.
+
+**Steps:**
+- $\oint x\,dy = \iint (1 - 0)\,dA = $ area. So (B) is the area.
+- $\oint y\,dx = \iint (0 - 1)\,dA = -$area. So (C) is **minus** the area.
+- $\tfrac12\oint (x\,dy - y\,dx) = \tfrac12\iint (1 + 1)\,dA = $ area. So (D) is the area.
+- The answer is **(C)**.
+
+**Trap:** the sign matters; going counter-clockwise, area $= -\oint y\,dx$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-51', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following...'), stem_md = 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following expressions does not represent the area of the region $R$?
+', solution_md = '**Idea:** Green''s theorem turns each loop integral into an area integral. See *Green''s and Stokes'' theorems → Worked example 2*.
+
+**Steps:**
+- $\oint x\,dy = \iint (1 - 0)\,dA = $ area. So (B) is the area.
+- $\oint y\,dx = \iint (0 - 1)\,dA = -$area. So (C) is **minus** the area.
+- $\tfrac12\oint (x\,dy - y\,dx) = \tfrac12\iint (1 + 1)\,dA = $ area. So (D) is the area.
+- The answer is **(C)**.
+
+**Trap:** the sign matters; going counter-clockwise, area $= -\oint y\,dx$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\iint_R dx\,dy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\oint_C x\,dy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\oint_C y\,dx$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\frac12\oint_C (x\,dy - y\,dx)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-green-stokes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-green-stokes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-q13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the following. | | | |---|---| | P. Stokes''s Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ | | Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ | |...', 'Match the following.
+
+| | |
+|---|---|
+| P. Stokes''s Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ |
+| Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ |
+| R. Divergence Theorem | 3. $\iiint (\nabla\cdot\mathbf A)\,dv = \oiint \mathbf A\cdot d\mathbf s$ |
+| S. Cauchy''s Integral Theorem | 4. $\iint (\nabla\times\mathbf A)\cdot d\mathbf s = \oint \mathbf A\cdot d\mathbf l$ |
+', '**Idea:** know each theorem by its shape. See *Green''s and Stokes'' theorems → Worked example 6*.
+
+**Steps:**
+- Stokes: curl over a surface = line integral round its edge → 4.
+- Gauss''s law: flux of $\mathbf D$ = charge enclosed → 1.
+- Divergence theorem: divergence in a volume = flux out of its surface → 3.
+- Cauchy: loop integral of an analytic function is 0 → 2.
+- So P-4, Q-1, R-3, S-2. **(B)**.
+
+**Trap:** "Gauss''s Theorem" here means Gauss''s law of electrostatics (item 1), and the divergence theorem is listed separately. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-q13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following. | | | |---|---| | P. Stokes''s Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ | | Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ | |...'), stem_md = 'Match the following.
+
+| | |
+|---|---|
+| P. Stokes''s Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ |
+| Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ |
+| R. Divergence Theorem | 3. $\iiint (\nabla\cdot\mathbf A)\,dv = \oiint \mathbf A\cdot d\mathbf s$ |
+| S. Cauchy''s Integral Theorem | 4. $\iint (\nabla\times\mathbf A)\cdot d\mathbf s = \oint \mathbf A\cdot d\mathbf l$ |
+', solution_md = '**Idea:** know each theorem by its shape. See *Green''s and Stokes'' theorems → Worked example 6*.
+
+**Steps:**
+- Stokes: curl over a surface = line integral round its edge → 4.
+- Gauss''s law: flux of $\mathbf D$ = charge enclosed → 1.
+- Divergence theorem: divergence in a volume = flux out of its surface → 3.
+- Cauchy: loop integral of an analytic function is 0 → 2.
+- So P-4, Q-1, R-3, S-2. **(B)**.
+
+**Trap:** "Gauss''s Theorem" here means Gauss''s law of electrostatics (item 1), and the divergence theorem is listed separately. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'P-2 Q-1 R-4 S-3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'P-4 Q-1 R-3 S-2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'P-4 Q-3 R-1 S-2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'P-3 Q-4 R-2 S-1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-green-stokes');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
@@ -8590,10 +10183,11 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineeri
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '35') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '36') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2014' AND qs.q_no = 'S3-Q27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '30') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

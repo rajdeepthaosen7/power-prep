@@ -1,0 +1,324 @@
+# Vector calculus PYQs, part 2: line integrals, flux and the divergence theorem, Green's and Stokes' theorems (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S2-Q9 and S2-Q31 moved here from content/gate-papers/2016-set2.yml (same keys), now that their chapter is written.
+
+# ---------------- Line integrals ----------------
+
+- key: gate-2013-24
+  topic: vec-line-integrals
+  sources: [{code: GATE-2013, q: "24", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Given a vector field $\vec F = y^2x\,\hat a_x - yz\,\hat a_y - x^2\,\hat a_z$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the $x$-axis from $x = 1$ to $x = 2$ is
+  options:
+    - {label: A, md: '$-2.33$'}
+    - {label: B, md: '0', correct: true}
+    - {label: C, md: '2.33'}
+    - {label: D, md: '7'}
+  solution: |
+    **Idea:** on the $x$-axis, $y = z = 0$ and $d\vec l = dx\,\hat a_x$. See *Line integrals → Worked example 2*.
+
+    **Steps:**
+    - Only the $\hat a_x$ part counts: $F_x = y^2x = 0$ on the $x$-axis.
+    - So $\int_1^2 0\,dx = 0$. **(B)**.
+
+    **Trap:** 2.33 is $\int_1^2 x^2\,dx$, taking the $\hat a_z$ part, which is at right angles to the path.
+
+- key: gate-2009-40
+  topic: vec-line-integrals
+  sources: [{code: GATE-2009, q: "40", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    $F(x, y) = (x^2 + xy)\,\hat a_x + (y^2 + xy)\,\hat a_y$. It's line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to
+  options:
+    - {label: A, md: '$-8$'}
+    - {label: B, md: '4'}
+    - {label: C, md: '8'}
+    - {label: D, md: '0', correct: true}
+  solution: |
+    **Idea:** write $y$ in terms of $x$ on the line, then integrate in $x$. See *Line integrals → Worked example 1*.
+
+    **Steps:**
+    - The line is $y = 2 - x$, so $dy = -dx$, and $x$ goes from 0 to 2.
+    - $F\cdot d\mathbf r = (x^2 + xy)\,dx + (y^2 + xy)\,dy = (x^2 + xy - y^2 - xy)\,dx = (x^2 - y^2)\,dx$.
+    - $x^2 - (2 - x)^2 = 4x - 4$.
+    - $\displaystyle\int_0^2 (4x - 4)\,dx = 8 - 8 = 0$. **(D)**.
+
+    **Trap:** this field is not a gradient, so you cannot skip the path. The answer is 0 only for this line.
+
+- key: gate-2020-44
+  topic: vec-line-integrals
+  sources: [{code: GATE-2020, q: "44", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: -3.05, max: -2.95}
+  stem: |
+    Let $\vec a_x$ and $\vec a_y$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by
+
+    $$\vec F = \vec a_x\,y - \vec a_y\,x$$
+
+    The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
+
+    *(Figure: the parabola $y = x^2$ from the point $(-1, 1)$ through the origin to the point $(2, 4)$.)*
+  options:
+    - {label: A, md: '$-3$', correct: true}
+    - {label: B, md: '3'}
+    - {label: C, md: '$-9$'}
+    - {label: D, md: '0'}
+  solution: |
+    **Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
+
+    **Steps:**
+    - $\vec F\cdot d\vec l = y\,dx - x\,dy = x^2\,dx - x(2x\,dx) = -x^2\,dx$.
+    - $\displaystyle\int_{-1}^{2} -x^2\,dx = -\left[\frac{x^3}{3}\right]_{-1}^{2} = -\frac{8 + 1}{3} = -3$.
+
+    **Trap:** the lower limit is $x = -1$, not 0; starting at 0 gives $-8/3 \approx -2.67$. Official key: $-3.05$ to $-2.95$.
+
+- key: gate2016-s2-q31
+  topic: vec-line-integrals
+  sources: [{code: GATE-2016, q: "S2-Q31", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 4.4, max: 4.45}
+  stem: |
+    The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
+  options:
+    - {label: A, md: '4.42', correct: true}
+    - {label: B, md: '3.58'}
+    - {label: C, md: '1.67'}
+    - {label: D, md: '2.75'}
+  solution: |
+    **Idea:** put the path into $F$ and into $d\mathbf r$, then integrate in $t$ from 0 to 1. See *Line integrals → Worked example 7*.
+
+    **Steps:**
+    - On the path: $x = t$, $y = t^2$, $z = t$, so $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
+    - $F_x = 5t^2$, $F_y = 3t^2 + 2t^2 = 5t^2$, $F_z = t^3$.
+    - $F\cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
+    - $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac53 + \frac{11}{4} = \frac{53}{12} \approx 4.42$.
+
+    **Trap:** 3.58 takes $dy = dt$ and forgets the $2t$. Official key: 4.40 to 4.45.
+
+- key: gate2016-s2-q9
+  topic: vec-line-integrals
+  sources: [{code: GATE-2016, q: "S2-Q9", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the line integral
+
+    $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
+
+    along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '2', correct: true}
+    - {label: C, md: '4'}
+    - {label: D, md: '6'}
+  solution: |
+    **Idea:** the integrand is an exact differential $d\phi$, so the answer is $\phi(\text{end}) - \phi(\text{start})$ on any path. See *Line integrals → Worked example 5*.
+
+    **Steps:**
+    - $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ and $dz = d(z)$, so $\phi = x^2y^2 + z$.
+    - Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = 2 - 0 = 2$. **(B)**.
+
+    **Trap:** "a path" without saying which one is the hint that the field is a gradient. Official key: B.
+
+- key: gate-2018-42
+  topic: vec-line-integrals
+  sources: [{code: GATE-2018, q: "42", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 0, max: 0}
+  stem: |
+    As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral
+
+    $$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
+
+    is __________ (up to 2 decimal places).
+
+    *(Figure: the quarter circle of radius 3 in the first quadrant, from $(3, 0)$ to $(0, 3)$.)*
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '9'}
+    - {label: C, md: '18'}
+    - {label: D, md: '$-9$'}
+  solution: |
+    **Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
+
+    **Steps:**
+    - Try $\phi = xy^2 + x^2y$: $\phi_x = y^2 + 2xy$ and $\phi_y = 2xy + x^2$. Both match.
+    - Value $= \phi(0, 3) - \phi(3, 0) = 0 - 0 = 0$.
+
+    **Trap:** putting $x = 3\cos\theta$, $y = 3\sin\theta$ works but takes much longer and invites slips. Official key: 0.
+
+- key: gate-2019-18
+  topic: vec-line-integrals
+  sources: [{code: GATE-2019, q: "18", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  nat: {min: 139, max: 139}
+  stem: |
+    If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\int_C \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2) \to (2, -3, 2) \to (2, 6, 2) \to (2, 6, -1)$ is __________.
+  options:
+    - {label: A, md: '139', correct: true}
+    - {label: B, md: '120'}
+    - {label: C, md: '$-19$'}
+    - {label: D, md: '101'}
+  solution: |
+    **Idea:** the line integral of a gradient is $f(\text{end}) - f(\text{start})$; the corners in between do not matter. See *Line integrals → Worked example 6*.
+
+    **Steps:**
+    - $f(2, 6, -1) = 16 + 108 - 4 = 120$.
+    - $f(-3, -3, 2) = -54 + 27 + 8 = -19$.
+    - Value $= 120 - (-19) = 139$.
+
+    **Trap:** 101 is $120 + (-19)$. Official key: 139.
+
+# ---------------- Flux and the divergence theorem ----------------
+
+- key: gate-2022-52
+  topic: vec-gauss-divergence
+  sources: [{code: GATE-2022, q: "52", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiint_V (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by the unit cube defined by $0 \le x \le 1$, $0 \le y \le 1$, and $0 \le z \le 1$, is
+  options:
+    - {label: A, md: '3'}
+    - {label: B, md: '8'}
+    - {label: C, md: '10', correct: true}
+    - {label: D, md: '5'}
+  solution: |
+    **Idea:** a constant divergence times the volume. See *Flux and the divergence theorem → Worked example 2*.
+
+    **Steps:**
+    - $\nabla\cdot\vec E = 2 + 5 + 3 = 10$, the same at every point.
+    - Volume of the unit cube $= 1$, so the integral is $10 \times 1 = 10$. **(C)**.
+
+- key: gate-2026-32
+  topic: vec-gauss-divergence
+  sources: [{code: GATE-2026, q: "32", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 0, max: 0}
+  stem: |
+    Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiint_S \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$ centered at the origin evaluates to __________ (Round off to one decimal place).
+  options:
+    - {label: A, md: '0.0', correct: true}
+    - {label: B, md: '5.0'}
+    - {label: C, md: '20.9'}
+    - {label: D, md: '62.8'}
+  solution: |
+    **Idea:** closed surface, so use the divergence theorem. See *Flux and the divergence theorem → Worked example 3*.
+
+    **Steps:**
+    - $\nabla\cdot\vec F = \dfrac{\partial}{\partial x}\sin y + \dfrac{\partial}{\partial y}\cos x + \dfrac{\partial}{\partial z}5 = 0$.
+    - So the flux out of the sphere is $\iiint 0\,dV = 0.0$.
+
+    **Trap:** each part depends only on the *other* variables, so every partial derivative is zero. 20.9 is $5 \times \tfrac43\pi$, a wrong guess at "5 times the volume".
+
+# ---------------- Green's and Stokes' theorems ----------------
+
+- key: gate-2014-s1-q28
+  topic: vec-green-stokes
+  sources: [{code: GATE-2014, q: "S1-Q28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is
+  options:
+    - {label: A, md: '$-2\pi$'}
+    - {label: B, md: '$-\pi$', correct: true}
+    - {label: C, md: '$\pi$'}
+    - {label: D, md: '$2\pi$'}
+  solution: |
+    **Idea:** at $z = 1$, $F\cdot d\mathbf r = y\,dx$; use Green's theorem or go round the circle. See *Green's and Stokes' theorems → Worked example 4*.
+
+    **Steps:**
+    - On the circle, $z = 1$, so the integral is $\oint y\,dx$.
+    - Green's theorem with $P = y$, $Q = 0$: $\oint y\,dx = \iint (0 - 1)\,dA = -(\text{area}) = -\pi$. **(B)**.
+    - Check: $x = \cos t$, $y = \sin t$ gives $\int_0^{2\pi} \sin t\,(-\sin t)\,dt = -\pi$.
+
+    **Trap:** $+\pi$ is the clockwise answer. Official key: B.
+
+- key: gate-2022-51
+  topic: vec-green-stokes
+  sources: [{code: GATE-2022, q: "51", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following expressions does not represent the area of the region $R$?
+  options:
+    - {label: A, md: '$\iint_R dx\,dy$'}
+    - {label: B, md: '$\oint_C x\,dy$'}
+    - {label: C, md: '$\oint_C y\,dx$', correct: true}
+    - {label: D, md: '$\frac12\oint_C (x\,dy - y\,dx)$'}
+  solution: |
+    **Idea:** Green's theorem turns each loop integral into an area integral. See *Green's and Stokes' theorems → Worked example 2*.
+
+    **Steps:**
+    - $\oint x\,dy = \iint (1 - 0)\,dA = $ area. So (B) is the area.
+    - $\oint y\,dx = \iint (0 - 1)\,dA = -$area. So (C) is **minus** the area.
+    - $\tfrac12\oint (x\,dy - y\,dx) = \tfrac12\iint (1 + 1)\,dA = $ area. So (D) is the area.
+    - The answer is **(C)**.
+
+    **Trap:** the sign matters; going counter-clockwise, area $= -\oint y\,dx$.
+
+- key: gate-2015-s2-q13
+  topic: vec-green-stokes
+  sources: [{code: GATE-2015, q: "S2-Q13", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Match the following.
+
+    | | |
+    |---|---|
+    | P. Stokes's Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ |
+    | Q. Gauss's Theorem | 2. $\oint f(z)\,dz = 0$ |
+    | R. Divergence Theorem | 3. $\iiint (\nabla\cdot\mathbf A)\,dv = \oiint \mathbf A\cdot d\mathbf s$ |
+    | S. Cauchy's Integral Theorem | 4. $\iint (\nabla\times\mathbf A)\cdot d\mathbf s = \oint \mathbf A\cdot d\mathbf l$ |
+  options:
+    - {label: A, md: 'P-2 Q-1 R-4 S-3'}
+    - {label: B, md: 'P-4 Q-1 R-3 S-2', correct: true}
+    - {label: C, md: 'P-4 Q-3 R-1 S-2'}
+    - {label: D, md: 'P-3 Q-4 R-2 S-1'}
+  solution: |
+    **Idea:** know each theorem by its shape. See *Green's and Stokes' theorems → Worked example 6*.
+
+    **Steps:**
+    - Stokes: curl over a surface = line integral round its edge → 4.
+    - Gauss's law: flux of $\mathbf D$ = charge enclosed → 1.
+    - Divergence theorem: divergence in a volume = flux out of its surface → 3.
+    - Cauchy: loop integral of an analytic function is 0 → 2.
+    - So P-4, Q-1, R-3, S-2. **(B)**.
+
+    **Trap:** "Gauss's Theorem" here means Gauss's law of electrostatics (item 1), and the divergence theorem is listed separately. Official key: B.

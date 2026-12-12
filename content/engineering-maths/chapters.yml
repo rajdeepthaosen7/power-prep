@@ -75,9 +75,18 @@ chapters:
     name: Vector calculus
     sort: 4
     description: Gradient and directional derivative, divergence and curl, line integrals, and the theorems of Gauss, Stokes and Green.
-    legacy_topics: [vector-calculus-line-integral-26, vector-calculus-divergence-175, vector-calculus-divergence-theorem-343,
-                    vector-calculus-gradient-directional-derivative-342, vector-calculus-directional-derivative-308,
-                    vector-calculus-integral-theorems-277]
+    dir: 04-vector-calculus
+    topics:
+      - {slug: vec-gradient, name: "Gradient and directional derivative", note: 01-gradient.md}
+      - {slug: vec-divergence-curl, name: "Divergence and curl", note: 02-divergence-curl.md}
+      - {slug: vec-line-integrals, name: "Line integrals", note: 03-line-integrals.md}
+      - {slug: vec-gauss-divergence, name: "Flux and the divergence theorem", note: 04-gauss-divergence.md}
+      - {slug: vec-green-stokes, name: "Green's and Stokes' theorems", note: 05-green-stokes.md}
+      - {slug: vec-chapter-summary, name: "Vector calculus at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [vector-calculus-line-integral-26, vector-calculus-divergence-175, vector-calculus-divergence-theorem-343,
+                           vector-calculus-gradient-directional-derivative-342, vector-calculus-directional-derivative-308,
+                           vector-calculus-integral-theorems-277]
 
   - slug: complex-variables
     name: Complex variables
@@ -118,3 +127,5 @@ fixes:
   # GATE 2014 S3-Q27 (stacked laminations, mean and variance of the core thickness) is left out of the question files:
   # the official key's variance does not follow from the numbers given; it is tagged here so it sits under the right topic
   - {source: GATE-2014, q: "S3-Q27", topic: prob-statistics}
+  # APDCL 2023 Q30 (a line integral): paper text not in this repo yet, so a tagged skeleton
+  - {source: APDCL-2023, q: "30", topic: vec-line-integrals}
