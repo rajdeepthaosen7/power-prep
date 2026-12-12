@@ -1,0 +1,256 @@
+# Complex variables PYQs, part 1: complex numbers, analytic functions (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S2-Q6 moved here from content/gate-papers/2016-set2.yml (same key), now that its chapter is written.
+
+# ---------------- Complex numbers and the complex plane ----------------
+
+- key: gate-2012-2
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2012, q: "2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    If $x = \sqrt{-1}$, then the value of $x^x$ is
+  options:
+    - {label: A, md: '$e^{-\pi/2}$', correct: true}
+    - {label: B, md: '$e^{\pi/2}$'}
+    - {label: C, md: '$x$'}
+    - {label: D, md: '1'}
+  solution: |
+    **Idea:** $x^x = i^i = e^{i\ln i}$. See *Complex numbers and the complex plane → Worked example 6*.
+
+    **Steps:**
+    - $i = e^{i\pi/2}$, so the principal value of $\ln i$ is $i\dfrac\pi2$.
+    - $i\ln i = i \cdot i\dfrac\pi2 = -\dfrac\pi2$.
+    - $i^i = e^{-\pi/2}$. **(A)**.
+
+    **Trap:** (B) loses the minus sign from $i \times i = -1$. Official key: A.
+
+- key: gate-2013-23
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2013, q: "23", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Square roots of $-i$, where $i = \sqrt{-1}$, are
+  options:
+    - {label: A, md: '$i, -i$'}
+    - {label: B, md: '$\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right),\;\; \cos\left(\frac{3\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right)$', correct: true}
+    - {label: C, md: '$\cos\left(\frac{\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right),\;\; \cos\left(\frac{3\pi}{4}\right) + i\sin\left(\frac{\pi}{4}\right)$'}
+    - {label: D, md: '$\cos\left(\frac{3\pi}{4}\right) + i\sin\left(-\frac{3\pi}{4}\right),\;\; \cos\left(-\frac{3\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right)$'}
+  solution: |
+    **Idea:** halve the angle, then add $\pi$ for the second root. See *Complex numbers and the complex plane → Worked example 4*.
+
+    **Steps:**
+    - $-i = e^{-i\pi/2}$, modulus 1.
+    - First root: $e^{-i\pi/4} = \cos\left(-\tfrac\pi4\right) + i\sin\left(-\tfrac\pi4\right)$.
+    - Second root: $e^{i(-\pi/4 + \pi)} = e^{i3\pi/4}$. **(B)**.
+
+    **Trap:** the two square roots must be negatives of each other. Work out (C): its first number is $\tfrac{1}{\sqrt2}(1 + i) = e^{i\pi/4}$, whose square is $+i$, not $-i$. (D) has the same fault, and (A) squares to $-1$.
+
+- key: gate-2014-s1-q5
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2014, q: "S1-Q5", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^*$ where $z^*$ denotes the complex conjugate of $z$. The $f(z)$ maps $S$ to which one of the following in the complex plane
+  options:
+    - {label: A, md: 'unit circle'}
+    - {label: B, md: 'horizontal axis line segment from origin to $(1, 0)$'}
+    - {label: C, md: 'the point $(1, 0)$', correct: true}
+    - {label: D, md: 'the entire horizontal axis'}
+  solution: |
+    **Idea:** $z z^* = |z|^2$. See *Complex numbers and the complex plane → Worked example 3*.
+
+    **Steps:** on $S$, $|z| = 1$, so $f(z) = 1$ for every point. The whole circle goes to the single point $1$, that is $(1, 0)$. **(C)**.
+
+    Official key: C.
+
+- key: gate-2014-s2-q4
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2014, q: "S2-Q4", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are
+  options:
+    - {label: A, md: 'purely imaginary.'}
+    - {label: B, md: 'real and non-negative.', correct: true}
+    - {label: C, md: 'on the unit circle.'}
+    - {label: D, md: 'equal in real and imaginary parts.'}
+  solution: |
+    **Idea:** $1^i = e^{i\ln 1}$ and $\ln 1$ has many values. See *Complex numbers and the complex plane → Worked example 6*.
+
+    **Steps:**
+    - $1 = e^{i2k\pi}$, so $\ln 1 = i2k\pi$ for $k = 0, \pm1, \pm2, \dots$
+    - $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$.
+    - Each value is a positive real number ($1$, $e^{-2\pi}$, $e^{2\pi}$, ...). **(B)**.
+
+    **Trap:** only $k = 0$ gives a value on the unit circle, so (C) is not true of **all** the values. Official key: B.
+
+- key: gate-2011-14
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2011, q: "14", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A point $z$ has been plotted in the complex plane, as shown in figure below.
+
+    *(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+
+    The plot of the complex number $y = \dfrac{1}{z}$ is
+
+    *(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
+  options:
+    - {label: A, md: '$y$ inside the unit circle, in the fourth quadrant'}
+    - {label: B, md: '$y$ outside the unit circle, in the third quadrant'}
+    - {label: C, md: '$y$ inside the unit circle, in the second quadrant'}
+    - {label: D, md: '$y$ outside the unit circle, in the fourth quadrant', correct: true}
+  solution: |
+    **Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
+
+    **Steps:**
+    - $z$ is inside the unit circle, so $r < 1$ and $\dfrac1r > 1$: $y$ is **outside**.
+    - $z$ is in the first quadrant, $0 < \theta < \tfrac\pi2$, so $-\theta$ puts $y$ in the **fourth** quadrant. **(D)**.
+
+    **Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
+
+- key: gate-2017_1-2
+  topic: cv-complex-numbers
+  sources: [{code: GATE-2017_1, q: "2", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    For a complex number $z$, $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is
+  options:
+    - {label: A, md: '$-2i$'}
+    - {label: B, md: '$-i$'}
+    - {label: C, md: '$i$'}
+    - {label: D, md: '$2i$', correct: true}
+  solution: |
+    **Idea:** both top and bottom are 0 at $z = i$, so factor out $(z - i)$. See *Complex numbers and the complex plane → Worked example 7*.
+
+    **Steps:**
+    - Top: $z^2 + 1 = (z - i)(z + i)$.
+    - Bottom: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
+    - Cancel $(z - i)$: $\dfrac{z + i}{z^2 + 2}$. At $z = i$: $\dfrac{2i}{-1 + 2} = 2i$. **(D)**.
+
+    **Trap:** group the bottom as $z^2(z - i) + 2(z - i)$; expanding it any other way hides the common factor. Official key: D.
+
+# ---------------- Analytic functions and the Cauchy-Riemann equations ----------------
+
+- key: gate2016-s2-q6
+  topic: cv-analytic-functions
+  sources: [{code: GATE-2016, q: "S2-Q6", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the following is TRUE?
+  options:
+    - {label: A, md: '$f(z)$ is both continuous and analytic'}
+    - {label: B, md: '$f(z)$ is continuous but not analytic', correct: true}
+    - {label: C, md: '$f(z)$ is not continuous but is analytic'}
+    - {label: D, md: '$f(z)$ is neither continuous nor analytic'}
+  solution: |
+    **Idea:** write $f$ in $x$ and $y$, then test the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked example 3*.
+
+    **Steps:**
+    - $f = (x + jy) + (x - jy) = 2x$, so $u = 2x$, $v = 0$.
+    - $2x$ is continuous everywhere.
+    - $u_x = 2$ but $v_y = 0$, so CR fails everywhere: not analytic. **(B)**.
+
+    **Trap:** a real-valued function can be analytic only if it is a constant. Official key: B.
+
+- key: gate-2015-s2-q11
+  topic: cv-analytic-functions
+  sources: [{code: GATE-2015, q: "S2-Q11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?
+  options:
+    - {label: A, md: 'If $f(z)$ is differentiable at $z_0$, then $g(z)$ and $h(z)$ are also differentiable at $z_0$.'}
+    - {label: B, md: 'If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.', correct: true}
+    - {label: C, md: 'If $f(z)$ is continuous at $z_0$, then it is differentiable at $z_0$.'}
+    - {label: D, md: 'If $f(z)$ is differentiable at $z_0$, then so are its real and imaginary parts.'}
+  solution: |
+    **Idea:** the sum of two differentiable functions is differentiable; the reverse is not true. See the rules box and the *remember* box in *Analytic functions and the Cauchy-Riemann equations*.
+
+    **Steps:**
+    - (A) is false: take $g = \bar z$ and $h = -\bar z$. Neither is differentiable, but $f = 0$ is.
+    - (B) is true: $f'(z_0) = g'(z_0) + h'(z_0)$.
+    - (C) is false: $\bar z$ is continuous but not differentiable.
+    - (D) is false: for $f = z$, the real part $x$ is real-valued and not differentiable as a function of $z$. **(B)**.
+
+    Official key: B.
+
+- key: gate-2019-4
+  topic: cv-analytic-functions
+  sources: [{code: GATE-2019, q: "4", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which one of the following functions is analytic in the region $|z| \le 1$?
+  options:
+    - {label: A, md: '$\dfrac{z^2 - 1}{z}$'}
+    - {label: B, md: '$\dfrac{z^2 - 1}{z + 2}$', correct: true}
+    - {label: C, md: '$\dfrac{z^2 - 1}{z - 0.5}$'}
+    - {label: D, md: '$\dfrac{z^2 - 1}{z + j0.5}$'}
+  solution: |
+    **Idea:** a quotient is analytic except where its bottom is zero. See *Analytic functions and the Cauchy-Riemann equations → Worked example 4*.
+
+    **Steps:** the bottoms are zero at $0$, $-2$, $0.5$ and $-j0.5$. Only $-2$ (modulus 2) lies outside $|z| \le 1$. **(B)**.
+
+    Official key: B.
+
+- key: gate-2024-30
+  topic: cv-analytic-functions
+  sources: [{code: GATE-2024, q: "30", marks: 1}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Which of the following complex functions is/are analytic on the complex plane?
+  options:
+    - {label: A, md: '$f(z) = j\,\text{Re}(z)$'}
+    - {label: B, md: '$f(z) = \text{Im}(z)$'}
+    - {label: C, md: '$f(z) = e^{|z|}$'}
+    - {label: D, md: '$f(z) = z^2 - z$', correct: true}
+  mcq_options:
+    - {label: A, md: '(D) only', correct: true}
+    - {label: B, md: '(A) and (D) only'}
+    - {label: C, md: '(C) and (D) only'}
+    - {label: D, md: '(A), (B) and (D) only'}
+  solution: |
+    **Idea:** test each with the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked examples 2 and 3*.
+
+    **Steps:**
+    - (A) $jx$: $u = 0$, $v = x$. $u_y = 0$ but $-v_x = -1$. Not analytic.
+    - (B) $y$: $u = y$, $v = 0$. $u_y = 1 \ne -v_x = 0$. Not analytic.
+    - (C) $e^{|z|}$ is real-valued and not constant. Not analytic.
+    - (D) a polynomial in $z$: analytic everywhere.
+    - Answer: **(D) only**.
+
+    **Trap:** $\text{Re}(z)$, $\text{Im}(z)$ and $|z|$ are smooth in $x$ and $y$, but that is not enough; CR must hold.

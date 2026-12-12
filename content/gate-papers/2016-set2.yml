@@ -7,6 +7,7 @@
 # Q29 is written in Engineering Maths Ch2 (questions-2.yml), so it is not here.
 # Q33 is written in Engineering Maths Ch3 (questions-2.yml), so it is not here.
 # Q9 and Q31 are written in Engineering Maths Ch4 (questions-2.yml), so they are not here.
+# Q6 is written in Engineering Maths Ch5 (questions-1.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -82,30 +83,6 @@ questions:
       3. Highest frequency $= 5 + 1 = 6$ kHz.
 
       **Answer: 6 kHz.**
-  - n: 6
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    topic: complex-variables-analytic-functions-29
-    stem: |
-      Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the
-      following is TRUE?
-    options:
-      - {label: A, md: "$f(z)$ is both continuous and analytic"}
-      - {label: B, md: "$f(z)$ is continuous but not analytic", correct: true}
-      - {label: C, md: "$f(z)$ is not continuous but is analytic"}
-      - {label: D, md: "$f(z)$ is neither continuous nor analytic"}
-    solution: |
-      **Idea used:** write $z = x + jy$ and test the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$.
-
-      1. $f = (x + jy) + (x - jy) = 2x$. So $u = 2x$ and $v = 0$.
-      2. $2x$ is a polynomial, so $f$ is **continuous** everywhere.
-      3. $u_x = 2$ but $v_y = 0$. Cauchy-Riemann fails everywhere, so $f$ is **not analytic** anywhere.
-
-      **Without a calculator:** any function that contains $z^*$ in an essential way (here it does not cancel) is not analytic.
-      And sums of continuous functions are continuous.
-
-      **Answer: (B).**
   - n: 8
     marks: 1
     type: MCQ

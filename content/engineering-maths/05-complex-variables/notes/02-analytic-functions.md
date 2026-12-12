@@ -1,0 +1,99 @@
+A function of $z$ is **analytic** when it has a derivative at every point of a region, with the same value whichever way you approach the point. That one demand is strong: it gives the Cauchy-Riemann equations, and every theorem in the rest of this chapter rests on it. GATE asks "which of these is analytic?" almost every other year.
+
+## Derivative and analytic functions
+
+```definition
+- Write $f(z) = u(x, y) + i\,v(x, y)$, with $u$ and $v$ real.
+- $f$ is **differentiable** at $z_0$ if $f'(z_0) = \displaystyle\lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$ exists and is the same from every direction.
+- $f$ is **analytic** at $z_0$ if it is differentiable at every point of some small disc round $z_0$. It is analytic in a region if it is analytic at every point of the region.
+- An **entire** function is analytic in the whole plane: polynomials, $e^z$, $\sin z$, $\cos z$.
+- A **singular point** is a point where $f$ stops being analytic, such as $z = a$ for $\dfrac{1}{z - a}$.
+```
+
+```formula
+- **Cauchy-Riemann (CR) equations:** $\quad u_x = v_y, \qquad u_y = -v_x$.
+- If $u, v$ have continuous partial derivatives and satisfy CR in a region, $f$ is analytic there, and $f'(z) = u_x + i\,v_x$.
+- **Rules:** sums, differences, products and compositions of analytic functions are analytic. A quotient $p(z)/q(z)$ is analytic except where $q(z) = 0$.
+- **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace's equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
+```
+
+```example Worked example 1: $z^2$ passes the test
+Check the CR equations for $f(z) = z^2$.
+:::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
+:::find $u_x, v_y, u_y, v_x$
+:::step Partial derivatives.
+$u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
+:::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f'(z) = u_x + iv_x = 2x + 2iy = 2z$.
+```
+
+```example Worked example 2: $\bar z$ fails
+Is $f(z) = \bar z$ analytic?
+:::given $\bar z = x - iy$, so $u = x$, $v = -y$
+:::find $u_x$ and $v_y$
+:::step First CR equation.
+$u_x = 1$ but $v_y = -1$
+:::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+```
+
+```example Worked example 3: a real-valued function
+Is $f(z) = z + \bar z$ analytic? Is it continuous?
+:::given $z + \bar z = 2x$, so $u = 2x$, $v = 0$
+:::find CR
+:::step $u_x = 2$, $v_y = 0$.
+They are never equal.
+:::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+```
+
+```remember
+- A function that is **real-valued** (like $\text{Re}(z)$, $\text{Im}(z)$, $|z|$, $|z|^2$, $e^{|z|}$) has $v = 0$, so CR forces $u_x = u_y = 0$: it is analytic only if it is a constant.
+- A function that really depends on $\bar z$ (the $\bar z$ does not cancel) is not analytic.
+- Continuous does **not** mean differentiable. Differentiable does mean continuous.
+- The real and imaginary parts of a differentiable function need **not** be differentiable as functions of $z$ (they are real-valued).
+```
+
+```example Worked example 4: analytic inside a disc
+Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfrac{1}{z - 0.5i}$, $\;\dfrac{z}{z - 3}$?
+:::given each is analytic except where its bottom is zero
+:::find which singular point lies outside the disc
+:::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
+Only $3$ lies outside $|z| \le 1$.
+:::answer $\ans{\dfrac{z}{z - 3}}$
+```
+
+```example Worked example 5: find the harmonic conjugate
+Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
+:::given $u_{xx} = 2$, $u_{yy} = -2$, sum 0, so $u$ is harmonic
+:::find $v$ with $v_y = u_x$, $v_x = -u_y$
+:::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g'(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
+$v = 2xy + 2y$
+:::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+```
+
+```example Worked example 6: choose the constants
+Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
+:::given $u = x^2 + ay^2$, $v = bxy$
+:::find CR
+:::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
+:::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+```
+
+```watchout
+- Check **both** CR equations; one alone is not enough.
+- "Continuous" and "analytic" are different questions; answer each one.
+- A function with a singular point only outside the region is still analytic **in** that region.
+```
+
+## Exercise 5B
+
+1. Is $f(z) = e^z$ analytic? Find $f'(z)$ from $u_x + iv_x$.
+2. Is $f(z) = |z|^2$ analytic anywhere except possibly at one point? At which point does it have a derivative?
+3. Is $f(z) = \text{Re}(z)$ analytic?
+4. Find the singular points of $\dfrac{z + 1}{z^2 + 4}$.
+5. Which of $\dfrac{1}{z - 2}$, $\dfrac{1}{z + 0.5}$, $\dfrac{1}{z}$ is analytic in $|z| < 1$?
+6. Show that $u = 2xy$ is harmonic and find a harmonic conjugate $v$.
+7. Find $k$ so that $u = x^3 + kxy^2$ is harmonic.
+8. $f(z) = x + ay + i(bx + y)$. Find $a$ and $b$ so that $f$ is analytic.
+9. Is $f(z) = z\bar z + z$ analytic?
+10. True or false: if $g$ and $h$ are analytic at $z_0$, then $gh$ is analytic at $z_0$.
+
+**Answers:** 1. Yes, $f'(z) = e^z$ 2. No; only at $z = 0$ 3. No 4. $z = \pm 2i$ 5. $\dfrac{1}{z - 2}$ 6. $v = y^2 - x^2$ 7. $k = -3$ 8. $a = -b$, any $b$ (for example $a = -1$, $b = 1$) 9. No 10. True
