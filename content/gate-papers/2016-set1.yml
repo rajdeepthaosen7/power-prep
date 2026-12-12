@@ -7,6 +7,7 @@
 # Q13 and Q38 are written in EMF Ch1 (questions-1.yml, questions-2.yml), so they are not here.
 # Q2, Q28 and Q29 are written in Engineering Maths Ch1 (questions-1.yml, questions-2.yml), so they are not here.
 # Q1 and Q27 are written in Engineering Maths Ch2 (questions-1.yml, questions-3.yml), so they are not here.
+# Q26 is written in Engineering Maths Ch3 (questions-1.yml), so it is not here.
 paper: {source: GATE-2016, q_prefix: "S1-Q", key_prefix: gate2016-s1, title: "GATE EE 2016, Set 1"}
 questions:
   - n: 3
@@ -452,36 +453,6 @@ questions:
       nearly rectangular shape.
 
       **Answer: (C).**
-  - n: 26
-    marks: 2
-    type: NAT
-    nat: {min: 0.2, max: 0.2}
-    difficulty: 2
-    topic: probability-31
-    stem: |
-      Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
-      candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
-    options:
-      - {label: A, md: "0.0625"}
-      - {label: B, md: "0.2", correct: true}
-      - {label: C, md: "0.25"}
-      - {label: D, md: "0.1"}
-    solution: |
-      **Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
-      taken as equally likely. The order of the pens does not matter and a colour may repeat.
-
-      1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
-         - All three the same: 4 ways (BBB, LLL, GGG, RRR).
-         - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
-         - All three different: choose 3 of the 4 colours: 4 ways.
-         - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
-      2. Favourable (all the same colour) $= 4$.
-      3. Probability $= 4 \div 20 = 0.2$.
-
-      **Note:** if each pen's colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
-      GATE's key used the colour-set count, 0.2.
-
-      **Answer: 0.2.**
   - n: 30
     marks: 2
     type: MCQ

@@ -55,7 +55,13 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Series and Taylor expansion', 'cal-series', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Algebra toolkit: polynomials, equations and circles', 'cal-algebra-tools', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'calculus'), 'Calculus at a glance', 'cal-chapter-summary', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Counting and basic probability', 'prob-counting-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Conditional probability, independence and Bayes', 'prob-conditional-bayes', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Random variables, mean and variance', 'prob-random-variables', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Binomial, geometric and Poisson', 'prob-discrete-distributions', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Uniform, exponential and normal', 'prob-continuous-distributions', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Statistics: averages, spread and estimates', 'prob-statistics', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'probability-statistics'), 'Probability and statistics at a glance', 'prob-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('differential-equations-27');
@@ -2063,6 +2069,784 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How marks are spread
 
 Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes almost every year; definite integrals and continuity or differentiability come most years; double integrals, series and roots of polynomials come now and then.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), 1, 'Counting and basic probability', 'Probability is a number between 0 and 1 that says how likely something is. In GATE EE this chapter gives about 2 marks a paper, and most questions are short: dice, coins, balls in a box, or a random signal. This first lesson covers the words, the counting tools and the basic rules. Almost every later question uses them.
+
+## Words we use
+
+```definition
+- **Experiment:** something whose result we cannot say in advance (tossing a coin, rolling a die).
+- **Outcome:** one possible result. **Sample space $S$:** the set of all outcomes.
+- **Event:** a set of outcomes we care about, for example "an even number shows".
+- **Equally likely outcomes:** every outcome has the same chance (a fair coin, a fair die).
+- **Complement $A''$:** "not $A$". **$A \cup B$:** "$A$ or $B$ or both". **$A \cap B$:** "both $A$ and $B$".
+- **Mutually exclusive:** $A$ and $B$ cannot happen together, so $P(A \cap B) = 0$.
+```
+
+```formula
+- **Classical probability (equally likely outcomes):** $P(A) = \dfrac{\text{number of outcomes in } A}{\text{total number of outcomes}}$.
+- $0 \le P(A) \le 1$, $\quad P(S) = 1$, $\quad P(A'') = 1 - P(A)$.
+- **Addition rule:** $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. If $A, B$ are mutually exclusive: $P(A \cup B) = P(A) + P(B)$.
+- **Not equally likely:** $P(A)$ = sum of the probabilities of the outcomes in $A$. All outcome probabilities add up to 1.
+```
+
+## Counting tools
+
+```formula
+- **Multiplication principle:** a job in two steps with $m$ and $n$ ways: $m \times n$ ways.
+- **Permutations (order matters):** $^nP_r = \dfrac{n!}{(n - r)!}$. All $n$ things in a row: $n!$.
+- **Combinations (order does not matter):** $^nC_r = \dbinom{n}{r} = \dfrac{n!}{r!\,(n - r)!}$. Also $\dbinom{n}{r} = \dbinom{n}{n - r}$.
+- **Repetition allowed, order matters:** $n^r$ (for example $6^3 = 216$ results for three dice).
+- **Repetition allowed, order does not matter** ($r$ items from $n$ kinds): $\dbinom{n + r - 1}{r}$.
+- $n$ coin tosses: $2^n$ outcomes. Number with exactly $k$ heads: $\dbinom{n}{k}$.
+```
+
+```example Worked example 1: one die
+A fair die is rolled. Find the probability of getting a number greater than 4.
+:::given 6 equally likely outcomes $\{1, 2, 3, 4, 5, 6\}$
+:::find $P(\text{number} > 4)$
+:::step Favourable outcomes.
+$\{5, 6\}$, that is 2 outcomes
+:::answer $\ans{P = \dfrac{2}{6} = \dfrac13}$
+```
+
+```example Worked example 2: two dice
+Two fair dice are rolled. Find the probability that the sum is 7.
+:::given $6 \times 6 = 36$ equally likely ordered pairs
+:::find $P(\text{sum} = 7)$
+:::step Pairs with sum 7.
+$(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$: 6 pairs
+:::answer $\ans{P = \dfrac{6}{36} = \dfrac16}$
+```
+
+```example Worked example 3: complement ("at least one")
+A fair coin is tossed 4 times. Find the probability of at least one head.
+:::given $2^4 = 16$ outcomes, only one of them (TTTT) has no head
+:::find $P(\text{at least one head})$
+:::step Use the complement.
+$P(\text{no head}) = \dfrac{1}{16}$
+:::answer $\ans{P = 1 - \dfrac{1}{16} = \dfrac{15}{16}}$. "At least one" is almost always easier through "none".
+```
+
+```example Worked example 4: a die that is not fair
+On a loaded die, the chance of face $n$ is proportional to $n$. Find the chance of an even face.
+:::given $P(n) = kn$ for $n = 1, \dots, 6$
+:::find $P(\text{even})$
+:::step All probabilities add up to 1.
+$k(1 + 2 + \dots + 6) = 21k = 1$, so $k = \dfrac1{21}$
+:::step Add the even faces.
+$\dfrac{2 + 4 + 6}{21} = \dfrac{12}{21}$
+:::answer $\ans{P(\text{even}) = \dfrac47}$
+```
+
+```example Worked example 5: choosing a committee
+From 5 men and 4 women, 3 people are chosen at random. Find the probability that exactly 2 are women.
+:::given total ways $\binom{9}{3} = 84$
+:::find $P(\text{exactly 2 women})$
+:::step Choose 2 of the 4 women and 1 of the 5 men.
+$\binom42 \times \binom51 = 6 \times 5 = 30$
+:::answer $\ans{P = \dfrac{30}{84} = \dfrac{5}{14}}$
+```
+
+```example Worked example 6: the birthday type question
+Four people are in a room. Each was born on one of the 7 days of the week, all days equally likely. Find the probability that at least two share the same day.
+:::given $7^4$ equally likely ways to give each person a day
+:::find $P(\text{at least two share})$
+:::step Count the ways with all days different: $7 \times 6 \times 5 \times 4$.
+$P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
+:::answer $\ans{P(\text{at least two share}) \approx 1 - 0.35 = 0.65}$
+```
+
+```remember
+- "At least one", "at least two share": find the chance of "none" or "all different", then take it away from 1.
+- With order: permutations. Without order: combinations. Ask "does swapping two items give a new result?".
+- For a die or coin that is not fair, first find the constant so that all chances add up to 1.
+```
+
+```watchout
+- Ordered or not? "Values 1, 5 and 6 on three dice" can mean in that order (one way) or in any order (6 ways). Look at the options to see which one the paper means.
+- Mutually exclusive is not the same as independent (see the next lesson).
+- When outcomes are not equally likely, you cannot just count. Add their probabilities.
+```
+
+## Exercise 3A
+
+1. A fair die is rolled. Find the probability of a prime number.
+2. Two fair dice are rolled. Find the probability that the sum is 10 or more.
+3. A coin is tossed 3 times. Find the probability of exactly 2 heads.
+4. A card is drawn from a pack of 52. Find the probability that it is a king or a heart.
+5. A box has 6 red and 4 blue balls. Two balls are drawn together. Find the probability that both are red.
+6. In how many ways can 5 people stand in a row?
+7. On a loaded die, $P(n) \propto n^2$. Find $P(6)$.
+8. Three people each pick a number from 1 to 10 at random. Find the probability that all three numbers are different.
+9. A fair coin is tossed 5 times. Find the probability of at least one tail.
+10. $P(A) = 0.5$, $P(B) = 0.4$, $P(A \cap B) = 0.2$. Find $P(A \cup B)$ and $P(\text{neither})$.
+
+**Answers:** 1. $\tfrac12$ 2. $\tfrac16$ 3. $\tfrac38$ 4. $\tfrac{4}{13}$ 5. $\tfrac13$ 6. 120 7. $\tfrac{36}{91}$ 8. $0.72$ 9. $\tfrac{31}{32}$ 10. $0.7$, $0.3$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-conditional-bayes'), 1, 'Conditional probability, independence and Bayes', 'Often we already know something about the result, for example "the first ball drawn was white". Then the chances of the rest change. This is conditional probability. With it come three tools that GATE uses again and again: the multiplication rule, independence and Bayes'' theorem.
+
+## Conditional probability and independence
+
+```definition
+- **Conditional probability $P(A \mid B)$:** the probability of $A$ when we know that $B$ has happened. Read it as "$A$ given $B$".
+- **Independent events:** knowing that $B$ happened does not change the chance of $A$, so $P(A \mid B) = P(A)$.
+- Tosses of a coin and rolls of a die are independent of each other. Draws **without putting back** are not.
+```
+
+```formula
+- $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$, $\quad P(B) > 0$.
+- **Multiplication rule:** $P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)$.
+- **Independence test:** $A$, $B$ independent $\iff P(A \cap B) = P(A)\,P(B)$.
+- For independent events: $P(A \cap B \cap C) = P(A)P(B)P(C)$ and $P(\text{none}) = (1 - P(A))(1 - P(B))\cdots$
+```
+
+```example Worked example 1: drawing without putting back
+A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
+:::given first draw from 8 balls, second draw from the 7 that are left
+:::find $P(\text{red, red})$
+:::step First red.
+$\dfrac58$
+:::step Second red, given the first was red (4 red of 7 left).
+$\dfrac47$
+:::answer $\ans{P = \dfrac58 \times \dfrac47 = \dfrac{5}{14}}$
+```
+
+```example Worked example 2: a condition that changes the count
+Two dice are rolled and the sum is 8. Find the probability that one of them shows 6.
+:::given the pairs with sum 8: $(2,6), (3,5), (4,4), (5,3), (6,2)$, 5 pairs
+:::find $P(\text{a } 6 \mid \text{sum} = 8)$
+:::step Pairs with a 6 among these.
+$(2,6), (6,2)$
+:::answer $\ans{P = \dfrac25}$. The condition makes the 5 pairs our new sample space.
+```
+
+```example Worked example 3: is it independent?
+For two switches, $P(A \text{ works}) = 0.6$, $P(B \text{ works}) = 0.5$ and $P(\text{both work}) = 0.3$. Are they independent?
+:::given $P(A)P(B) = 0.6 \times 0.5 = 0.3$
+:::find whether $P(A \cap B) = P(A)P(B)$
+:::step Compare.
+$0.3 = 0.3$
+:::answer $\ans{\text{Yes, independent}}$. If the product had not matched, they would be dependent.
+```
+
+```example Worked example 4: taking turns (a geometric series)
+A and B take turns to toss a fair coin, A first. Whoever gets the first head wins. Find the chance that A wins.
+:::given each toss gives a head with $p = \tfrac12$
+:::find $P(\text{A wins})$
+:::step A wins on toss 1, 3, 5, ... Each round of two tails multiplies by $\tfrac14$.
+$P = \dfrac12 + \dfrac14\cdot\dfrac12 + \left(\dfrac14\right)^2\dfrac12 + \cdots$
+:::step Sum of a geometric series $\dfrac{a}{1 - r}$.
+$\dfrac{1/2}{1 - 1/4} = \dfrac23$
+:::answer $\ans{P(\text{A wins}) = \dfrac23}$. Short cut: $P = \dfrac{p}{1 - q^2}$ with $q = 1 - p$.
+```
+
+## Total probability and Bayes'' theorem
+
+```formula
+- **Total probability:** if $B_1, B_2, \dots, B_n$ split the sample space (one and only one of them happens), then
+  $P(A) = P(B_1)P(A \mid B_1) + P(B_2)P(A \mid B_2) + \dots + P(B_n)P(A \mid B_n)$.
+- **Bayes'' theorem:** $P(B_i \mid A) = \dfrac{P(B_i)\,P(A \mid B_i)}{P(A)}$.
+- Use total probability for "what is the chance of $A$?". Use Bayes for "$A$ happened; which cause was it?".
+```
+
+```example Worked example 5: a ball removed without looking
+A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.
+:::given the first ball is white with $\tfrac4{10}$, black with $\tfrac6{10}$
+:::find $P(\text{second white})$
+:::step Total probability over the two cases.
+$\dfrac{4}{10}\cdot\dfrac39 + \dfrac{6}{10}\cdot\dfrac49 = \dfrac{12 + 24}{90}$
+:::answer $\ans{P = \dfrac{36}{90} = \dfrac25}$, the same as before. A ball we did not look at changes nothing.
+```
+
+```example Worked example 6: Bayes with two machines
+Machine M1 makes 60% of the bulbs and 2% of its bulbs are faulty. Machine M2 makes 40% and 5% of its bulbs are faulty. A bulb is found faulty. Find the chance that M2 made it.
+:::given $P(M_1) = 0.6$, $P(F \mid M_1) = 0.02$, $P(M_2) = 0.4$, $P(F \mid M_2) = 0.05$
+:::find $P(M_2 \mid F)$
+:::step Total probability of a faulty bulb.
+$P(F) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$
+:::step Bayes.
+$P(M_2 \mid F) = \dfrac{0.020}{0.032}$
+:::answer $\ans{P(M_2 \mid F) = 0.625}$
+```
+
+```remember
+- "Given that ..." means conditional probability: shrink the sample space to what is given.
+- Drawing without putting back: multiply the chances step by step, changing the counts each time.
+- An unseen ball that is thrown away does not change the chance for the next draw.
+- Repeated independent tries until a success: the chances form a geometric series, $\sum ar^k = \dfrac{a}{1 - r}$.
+```
+
+```watchout
+- $P(A \mid B)$ and $P(B \mid A)$ are different. Bayes turns one into the other.
+- Mutually exclusive events (with positive chances) are never independent: if one happens, the other cannot.
+- To test independence from a table, find the single-event chances by adding rows or columns first.
+```
+
+## Exercise 3B
+
+1. $P(A) = 0.4$, $P(B) = 0.5$, $P(A \cap B) = 0.2$. Find $P(A \mid B)$. Are $A$ and $B$ independent?
+2. Two cards are drawn without putting back from a pack of 52. Find the probability that both are aces.
+3. A die is rolled and the result is even. Find the probability that it is 6.
+4. A fair coin is tossed until the first head. Find the probability that it takes exactly 3 tosses.
+5. Two independent switches close with probability 0.9 each. Find the chance that at least one closes.
+6. A and B take turns rolling a fair die, A first. The first to roll a 6 wins. Find $P(\text{A wins})$.
+7. Box 1 has 2 red, 3 blue balls; box 2 has 4 red, 1 blue. A box is chosen at random and a ball is drawn. Find $P(\text{red})$.
+8. In question 7 the ball is red. Find the chance that it came from box 2.
+9. A test finds a disease with probability 0.95 when it is present and gives a false alarm with probability 0.1. 2% of people have the disease. A person tests positive. Find the chance that the person has the disease (2 decimals).
+10. Two coins: $P(HH) = 0.25$, $P(HT) = 0.25$, $P(TH) = 0.25$, $P(TT) = 0.25$. Are the tosses independent?
+
+**Answers:** 1. $0.4$; yes 2. $\tfrac{1}{221}$ 3. $\tfrac13$ 4. $\tfrac18$ 5. $0.99$ 6. $\tfrac{6}{11}$ 7. $\tfrac35$ 8. $\tfrac23$ 9. $0.16$ 10. yes
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables'), 1, 'Random variables, mean and variance', 'A random variable turns each outcome into a number: the number of heads, the life of a bulb, the noise voltage at an instant. Once we have numbers we can talk about the average (mean) and the spread (variance). These two ideas are behind most GATE probability questions, and in EE they appear as the mean square and the rms value of a random signal.
+
+## Discrete and continuous random variables
+
+```definition
+- **Random variable $X$:** a rule that gives a number to each outcome.
+- **Discrete:** takes separate values $x_1, x_2, \dots$ with probabilities $p_i = P(X = x_i)$ (the **pmf**). All $p_i \ge 0$ and $\sum p_i = 1$.
+- **Continuous:** takes any value in an interval. It has a **probability density function (pdf)** $f(x) \ge 0$ with $\displaystyle\int_{-\infty}^{\infty} f(x)\,dx = 1$.
+- **Cumulative distribution function (CDF):** $F(x) = P(X \le x)$. It rises from 0 to 1 and never goes down.
+```
+
+```formula
+- Continuous: $P(a < X < b) = \displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$. A single point has probability 0, so $<$ and $\le$ give the same answer.
+- $f(x) = F''(x)$, $\quad F(x) = \displaystyle\int_{-\infty}^{x} f(t)\,dt$.
+- To find an unknown constant in a pdf: set the total area equal to 1.
+```
+
+## Mean, variance and rms
+
+```formula
+- **Mean (expected value):** $E[X] = \sum x_i p_i$ (discrete), $\quad E[X] = \displaystyle\int x f(x)\,dx$ (continuous). Also written $\mu$.
+- **Expectation of a function:** $E[g(X)] = \sum g(x_i)p_i$ or $\displaystyle\int g(x) f(x)\,dx$. For example $E[X^2]$ is the **mean square**.
+- **Variance:** $\operatorname{Var}(X) = E[(X - \mu)^2] = E[X^2] - (E[X])^2$. **Standard deviation** $\sigma = \sqrt{\operatorname{Var}(X)}$.
+- **rms value** $= \sqrt{E[X^2]}$. If the mean is 0, then mean square $=$ variance and rms $=$ standard deviation.
+- $E[aX + b] = aE[X] + b$, $\quad \operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$.
+- $E[X + Y] = E[X] + E[Y]$ always. $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ when $X$, $Y$ are independent.
+```
+
+```example Worked example 1: mean and variance of a die
+$X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
+:::given $p_i = \tfrac16$ for $x = 1, \dots, 6$
+:::find $E[X]$, $\operatorname{Var}(X)$
+:::step Mean.
+$E[X] = \dfrac{1 + 2 + \dots + 6}{6} = \dfrac{21}{6} = 3.5$
+:::step Mean square.
+$E[X^2] = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$
+:::answer $\ans{\operatorname{Var}(X) = \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92}$
+```
+
+```example Worked example 2: a constant in a pdf
+$f(x) = kx$ for $0 < x < 2$, and 0 otherwise. Find $k$, $E[X]$ and $P(X < 1)$.
+:::given total area must be 1
+:::find $k$, $E[X]$, $P(X < 1)$
+:::step Area.
+$\displaystyle\int_0^2 kx\,dx = 2k = 1 \Rightarrow k = \tfrac12$
+:::step Mean.
+$E[X] = \displaystyle\int_0^2 x\cdot\tfrac{x}{2}\,dx = \dfrac{8}{6} = \dfrac43$
+:::step Probability.
+$P(X < 1) = \displaystyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac14$
+:::answer $\ans{k = \tfrac12, \; E[X] = \tfrac43, \; P(X < 1) = \tfrac14}$
+```
+
+```example Worked example 3: rms of a random signal
+A noise voltage is uniform between $-2$ V and $+2$ V. Find its rms value.
+:::given $f(v) = \tfrac14$ on $(-2, 2)$, mean 0
+:::find $\sqrt{E[V^2]}$
+:::step Mean square.
+$E[V^2] = \displaystyle\int_{-2}^{2} v^2 \cdot \tfrac14\,dv = \tfrac14 \cdot \dfrac{16}{3} = \dfrac43$
+:::answer $\ans{\text{rms} = \sqrt{4/3} = \dfrac{2}{\sqrt3} \approx 1.155 \text{ V}}$. In general, uniform on $(-a, a)$ has rms $\dfrac{a}{\sqrt3}$.
+```
+
+```example Worked example 4: a mean that comes in pieces
+A bus comes every 10 minutes. You arrive at a random time. Find your expected wait.
+:::given arrival uniform over the 10 minutes, wait $= 10 - t$
+:::find $E[\text{wait}]$
+:::step The wait is uniform between 0 and 10.
+$E = \dfrac{0 + 10}{2}$
+:::answer $\ans{5 \text{ minutes}}$. If part of a cycle gives no wait at all, split the cycle: $E = \sum P(\text{part}) \times (\text{average wait in that part})$.
+```
+
+## A function of a random variable
+
+```formula
+- **Discrete:** list each value of $Y = g(X)$ and add the chances of all $x$ that give it. $Y$ is uniform only if every value of $Y$ gets the same chance.
+- **Continuous, $g$ increasing:** $F_Y(y) = P(g(X) \le y) = F_X(g^{-1}(y))$, then $f_Y(y) = F_Y''(y)$.
+- Short form: $f_Y(y) = f_X(x)\left|\dfrac{dx}{dy}\right|$ with $x = g^{-1}(y)$.
+```
+
+```example Worked example 5: the pdf of $Y = \sqrt{X}$
+$X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
+:::given $F_X(x) = x$ on $(0, 1)$
+:::find $f_Y(y)$
+:::step CDF of $Y$ for $0 < y < 1$.
+$F_Y(y) = P(\sqrt X \le y) = P(X \le y^2) = y^2$
+:::step Differentiate.
+$f_Y(y) = 2y$
+:::answer $\ans{f_Y(y) = 2y, \; 0 < y < 1}$. Check: $\int_0^1 2y\,dy = 1$.
+```
+
+## Two random variables together
+
+```formula
+- **Joint pmf:** $p(x, y) = P(X = x, Y = y)$. **Marginal:** $P(X = x) = \sum_y p(x, y)$ (add along a row).
+- **Conditional:** $P(Y = y \mid X = x) = \dfrac{p(x, y)}{P(X = x)}$, $\quad E[Y \mid X = x] = \sum_y y\,P(Y = y \mid X = x)$.
+- **Independent:** $p(x, y) = P(X = x)P(Y = y)$ for every pair.
+- **Covariance:** $\operatorname{Cov}(X, Y) = E[XY] - E[X]E[Y]$. **Correlation coefficient:** $\rho = \dfrac{\operatorname{Cov}(X, Y)}{\sigma_X\sigma_Y}$, with $-1 \le \rho \le 1$.
+- **Best multiple:** $E[(X - \alpha Y)^2]$ is smallest when $\alpha = \dfrac{E[XY]}{E[Y^2]}$.
+```
+
+```example Worked example 6: a conditional mean from a table
+$P(X = 0, Y = 0) = 0.1$, $P(X = 0, Y = 1) = 0.3$, $P(X = 1, Y = 0) = 0.2$, $P(X = 1, Y = 1) = 0.4$. Find $E[Y \mid X = 1]$.
+:::given the row $X = 1$: $0.2$ and $0.4$
+:::find $E[Y \mid X = 1]$
+:::step Marginal.
+$P(X = 1) = 0.2 + 0.4 = 0.6$
+:::step Conditional chance of $Y = 1$.
+$P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
+:::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
+```
+
+```example Worked example 7: minimising a mean square
+$E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
+:::given $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2 E[Y^2] = 5 - 4\alpha + 4\alpha^2$
+:::find the minimising $\alpha$
+:::step Set the derivative with respect to $\alpha$ to 0.
+$-4 + 8\alpha = 0$
+:::answer $\ans{\alpha = \tfrac12}$, which is $\dfrac{E[XY]}{E[Y^2]} = \dfrac24$.
+```
+
+```remember
+- Find a missing constant from "total probability $= 1$" before anything else.
+- $\operatorname{Var} = E[X^2] - (E[X])^2$ is the quickest way.
+- Zero mean: mean square $=$ variance, rms $=$ standard deviation.
+- Uniform on $(-a, a)$: variance $\tfrac{a^2}{3}$, rms $\tfrac{a}{\sqrt3}$.
+```
+
+```watchout
+- $E[X^2] \ne (E[X])^2$ in general. Their difference is the variance.
+- $\operatorname{Var}(aX) = a^2\operatorname{Var}(X)$, not $a\operatorname{Var}(X)$.
+- For $Y = X^2$ do not just put $\sqrt y$ into $f_X$; go through the CDF (or multiply by $|dx/dy|$).
+```
+
+## Exercise 3C
+
+1. $X$ takes values 0, 1, 2 with chances $0.2, 0.5, 0.3$. Find $E[X]$ and $\operatorname{Var}(X)$.
+2. $f(x) = c x^2$ on $0 < x < 3$. Find $c$.
+3. For the pdf in question 2, find $P(X > 2)$.
+4. $X$ is uniform on $(0, 4)$. Find $E[X^2]$.
+5. A zero-mean noise has variance 9 mV$^2$. Find its rms value.
+6. $E[X] = 2$, $\operatorname{Var}(X) = 3$. Find $E[3X + 1]$ and $\operatorname{Var}(3X + 1)$.
+7. $X$ is uniform on $(0, 1)$ and $Y = 2X + 1$. Find the pdf of $Y$.
+8. $X$ is uniform on $\{-2, -1, 0, 1, 2\}$. Is $Y = X^2$ uniform? Give the pmf of $Y$.
+9. In Worked example 6, find $E[Y \mid X = 0]$.
+10. $E[XY] = 3$, $E[Y^2] = 12$. Find the $\alpha$ that minimises $E[(X - \alpha Y)^2]$.
+
+**Answers:** 1. $1.1$, $0.49$ 2. $\tfrac19$ 3. $\tfrac{19}{27}$ 4. $\tfrac{16}{3}$ 5. 3 mV 6. 7, 27 7. $\tfrac12$ on $(1, 3)$ 8. No: $P(0) = 0.2$, $P(1) = 0.4$, $P(4) = 0.4$ 9. $0.75$ 10. $0.25$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), 1, 'Binomial, geometric and Poisson', 'Some random variables come up so often that they have names. This lesson covers three counting ones: the **binomial** (how many successes in $n$ tries), the **geometric** (how many tries until the first success) and the **Poisson** (how many rare events). For each one, learn the formula, the mean and the variance. GATE often asks only for the mean.
+
+## Binomial distribution
+
+```definition
+- **Bernoulli trial:** one try with two results, success (chance $p$) or failure (chance $q = 1 - p$).
+- **Binomial:** $X$ = number of successes in $n$ independent Bernoulli trials with the same $p$. Written $X \sim B(n, p)$.
+```
+
+```formula
+- $P(X = k) = \dbinom{n}{k} p^k q^{\,n - k}$, $\quad k = 0, 1, \dots, n$.
+- Mean $E[X] = np$, $\quad$ Variance $= npq$.
+- $P(X \ge 1) = 1 - q^n$, $\quad P(X \ge 2) = 1 - q^n - npq^{\,n - 1}$.
+- With $n$ tosses of a fair coin, heads $-$ tails $= 2(\text{heads}) - n$, so the difference always has the **same parity** (odd or even) as $n$.
+```
+
+```example Worked example 1: exactly $k$ successes
+A fair die is rolled 4 times. Find the probability of exactly two sixes.
+:::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
+:::find $P(X = 2)$
+:::step Formula.
+$\dbinom42\left(\tfrac16\right)^2\left(\tfrac56\right)^2 = 6 \cdot \dfrac{1}{36}\cdot\dfrac{25}{36}$
+:::answer $\ans{P = \dfrac{150}{1296} \approx 0.116}$
+```
+
+```example Worked example 2: two or more faulty items
+Each fuse is faulty with probability 0.1. In a pack of 10, find the probability of two or more faulty fuses.
+:::given $n = 10$, $p = 0.1$, $q = 0.9$
+:::find $P(X \ge 2)$
+:::step Zero and one faulty.
+$P(0) = 0.9^{10} \approx 0.349$, $\quad P(1) = 10(0.1)(0.9)^9 \approx 0.387$
+:::answer $\ans{P(X \ge 2) \approx 1 - 0.349 - 0.387 = 0.264}$
+```
+
+```example Worked example 3: a difference that cannot happen
+A fair coin is tossed 6 times. Find the probability that heads $-$ tails $= 3$.
+:::given heads $+$ tails $= 6$
+:::find $P(\text{heads} - \text{tails} = 3)$
+:::step Add the two equations: $2(\text{heads}) = 9$.
+heads $= 4.5$, not a whole number
+:::answer $\ans{P = 0}$
+```
+
+## Geometric distribution
+
+```definition
+- $X$ = number of the trial on which the **first** success comes, when trials are independent with success chance $p$.
+```
+
+```formula
+- $P(X = k) = q^{\,k - 1}p$, $\quad k = 1, 2, 3, \dots$
+- Mean $E[X] = \dfrac1p$, $\quad$ Variance $= \dfrac{q}{p^2}$.
+- $P(X > k) = q^k$ (the first $k$ tries all fail).
+- Fair coin, first head on an odd toss: $\dfrac{1/2}{1 - 1/4} = \dfrac23$.
+```
+
+```example Worked example 4: expected number of tries
+A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
+:::given $p = 0.2$
+:::find $E[X]$
+:::answer $\ans{E[X] = \dfrac{1}{0.2} = 5 \text{ tries}}$
+```
+
+```example Worked example 5: from the mean back to a chance
+The expected number of tosses for the first head of a coin is 5. Find the chance that the first head comes on the third toss.
+:::given $\dfrac1p = 5$, so $p = 0.2$, $q = 0.8$
+:::find $P(X = 3)$
+:::step Two tails, then a head.
+$q^2p = 0.64 \times 0.2$
+:::answer $\ans{P(X = 3) = 0.128}$
+```
+
+## Poisson distribution
+
+```definition
+- Counts events that happen at random at an average rate $\lambda$ in a fixed time or space: calls per minute, faults per km of cable.
+- **Poisson approximation:** a binomial with large $n$ and small $p$ is close to a Poisson with $\lambda = np$.
+```
+
+```formula
+- $P(X = k) = \dfrac{e^{-\lambda}\lambda^k}{k!}$, $\quad k = 0, 1, 2, \dots$
+- Mean $= \lambda$, $\quad$ Variance $= \lambda$ (mean and variance are equal).
+- $P(X \ge 1) = 1 - e^{-\lambda}$, $\quad P(X \ge 2) = 1 - e^{-\lambda}(1 + \lambda)$.
+```
+
+```example Worked example 6: Poisson in place of binomial
+1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
+:::given $\lambda = np = 200 \times 0.01 = 2$
+:::find $P(X \ge 1)$
+:::step None faulty.
+$P(0) = e^{-2} \approx 0.135$
+:::answer $\ans{P(X \ge 1) \approx 0.865}$
+```
+
+```remember
+- Fixed number of tries, count the successes: binomial. Count tries until the first success: geometric. Rare events at a rate: Poisson.
+- Means: binomial $np$, geometric $\tfrac1p$, Poisson $\lambda$.
+- "At least two" $= 1 - P(0) - P(1)$.
+```
+
+```watchout
+- The geometric mean $\tfrac1p$ counts the successful try too. "Failures before the first success" has mean $\tfrac{q}{p}$.
+- A quantity that must be a whole number (like a count of heads) makes some events impossible. Check this before calculating.
+- If the number of tries is capped (for example "at most 3 tosses"), it is no longer a plain geometric: write the few cases out.
+```
+
+## Exercise 3D
+
+1. A fair coin is tossed 5 times. Find $P(\text{exactly 3 heads})$.
+2. $X \sim B(10, 0.3)$. Find the mean and variance.
+3. Each bulb fails in a year with probability 0.05. Of 20 bulbs, find $P(\text{none fails})$ (3 decimals).
+4. In question 3, find $P(\text{two or more fail})$ (3 decimals).
+5. A fair die is rolled until the first six. Find the expected number of rolls.
+6. In question 5, find the probability that the first six comes after the third roll.
+7. The mean of a binomial is 4 and its variance is 3. Find $n$ and $p$.
+8. Calls come at an average of 3 per minute (Poisson). Find $P(\text{no call in a minute})$.
+9. In question 8, find $P(\text{at most one call})$.
+10. A fair coin is tossed 7 times. Find $P(\text{heads} - \text{tails} = 2)$.
+
+**Answers:** 1. $\tfrac{5}{16}$ 2. 3, $2.1$ 3. $0.358$ 4. $0.264$ 5. 6 6. $\tfrac{125}{216}$ 7. $n = 16$, $p = \tfrac14$ 8. $e^{-3} \approx 0.050$ 9. $4e^{-3} \approx 0.199$ 10. 0
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions'), 1, 'Uniform, exponential and normal', 'For continuous random variables, GATE EE keeps coming back to three shapes: the flat **uniform**, the falling **exponential** (and its two-sided form), and the bell-shaped **normal** (Gaussian). Most questions are "find the constant" or "find a probability", and both come down to finding an area.
+
+## Uniform distribution
+
+```formula
+- $X \sim U(a, b)$: $\; f(x) = \dfrac{1}{b - a}$ for $a < x < b$, and 0 outside.
+- $P(c < X < d) = \dfrac{d - c}{b - a}$ (the length of the piece divided by the full length, for $a \le c < d \le b$).
+- Mean $= \dfrac{a + b}{2}$, $\quad$ Variance $= \dfrac{(b - a)^2}{12}$, $\quad E[X^n] = \dfrac{1}{b - a}\displaystyle\int_a^b x^n dx$.
+- **Two independent uniforms:** $P(\max(X, Y) < t) = P(X < t)\,P(Y < t)$ and $P(\min(X, Y) > t) = P(X > t)\,P(Y > t)$.
+```
+
+```example Worked example 1: a uniform probability
+$X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
+:::given length of the interval $= 8$
+:::find $P(X > 1)$, $E[X]$
+:::step The piece from 1 to 6 has length 5.
+$P(X > 1) = \dfrac58$
+:::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+```
+
+```example Worked example 2: the larger of two uniforms
+$X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
+:::given $P(X < 1.5) = \dfrac{1.5}{2} = 0.75$, the same for $Y$
+:::find $P(\max < 1.5)$
+:::step The larger is below 1.5 only if both are.
+$0.75 \times 0.75$
+:::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+```
+
+```example Worked example 3: a pdf built from pieces
+$f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
+:::given two flat pieces
+:::find total area, then $P(1 < X < 4)$
+:::step Total area.
+$0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
+:::step Area from 1 to 4.
+$0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
+:::answer $\ans{P(1 < X < 4) = 0.5}$
+```
+
+## Exponential distribution
+
+```formula
+- $f(x) = \lambda e^{-\lambda x}$ for $x > 0$ (0 for $x < 0$), $\lambda > 0$.
+- $P(X > t) = e^{-\lambda t}$, $\quad P(X \le t) = 1 - e^{-\lambda t}$.
+- Mean $= \dfrac1\lambda$, $\quad$ Variance $= \dfrac{1}{\lambda^2}$.
+- **No memory:** $P(X > s + t \mid X > s) = P(X > t)$.
+- **Useful integral:** $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$, $\quad \displaystyle\int_0^\infty x^n e^{-cx}dx = \dfrac{n!}{c^{n + 1}}$.
+- **Two-sided (Laplace) form:** $f(x) = a e^{-c|x|}$ has total area $\dfrac{2a}{c}$, so $a = \dfrac{c}{2}$.
+```
+
+```example Worked example 4: life of a component
+The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
+:::given $\lambda = \dfrac14$
+:::find $P(X > 2)$
+:::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+```
+
+```example Worked example 5: a two-sided density
+$f(x) = a e^{-3|x|}$ for all $x$. Find $a$ and $P(X > 1)$.
+:::given area of each side $= \dfrac{a}{3}$
+:::find $a$, $P(X > 1)$
+:::step Total area $= \dfrac{2a}{3} = 1$.
+$a = \dfrac32$
+:::step Right tail.
+$\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
+:::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+```
+
+## Normal (Gaussian) distribution
+
+```formula
+- $X \sim N(\mu, \sigma^2)$: $\; f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/(2\sigma^2)}$. Bell shaped, symmetric about $\mu$.
+- Mean $= $ median $=$ mode $= \mu$. Variance $= \sigma^2$.
+- **Standardise:** $Z = \dfrac{X - \mu}{\sigma}$ is $N(0, 1)$. $P(X < x) = P\left(Z < \dfrac{x - \mu}{\sigma}\right)$.
+- **68 - 95 - 99.7 rule:** within $1\sigma$, $2\sigma$, $3\sigma$ of the mean lie about 68%, 95%, 99.7% of the values.
+- $P(X < \mu) = P(X > \mu) = 0.5$.
+- Sum of independent normals is normal: means add, variances add.
+```
+
+```example Worked example 6: using the 68 - 95 rule
+Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
+:::given $\mu = 100$, $\sigma = 2$
+:::find $P(96 < X < 104)$
+:::step 96 and 104 are $2\sigma$ below and above the mean.
+$z = \pm 2$
+:::answer $\ans{\text{about } 95\%}$
+```
+
+```remember
+- Uniform: probability $=$ length ratio. Exponential: $P(X > t) = e^{-\lambda t}$. Normal: standardise.
+- Find a missing constant by making the total area 1, using symmetry where you can.
+- For "max of two independent" multiply the "below" chances; for "min" multiply the "above" chances.
+```
+
+```watchout
+- For $|x|$ in a pdf, split at 0: the area on each side is the same.
+- The uniform pdf height is $\tfrac{1}{b - a}$, not 1 (unless the interval has length 1).
+- $\lambda$ is a rate; the mean is $\tfrac1\lambda$, not $\lambda$.
+```
+
+## Exercise 3E
+
+1. $X$ is uniform on $(0, 5)$. Find $P(1 < X < 3)$ and $\operatorname{Var}(X)$.
+2. $X$ is uniform on $(0, 1)$. Find $E[X^4]$.
+3. $X$ and $Y$ are independent and uniform on $(0, 1)$. Find $P(\max(X, Y) < 0.6)$.
+4. In question 3, find $P(\min(X, Y) > 0.6)$.
+5. $f(x) = e^{-x}$ for $x > 0$. Find $P(X > 2)$ and $P(1 < X < 2)$ (3 decimals).
+6. The time between calls is exponential with mean 5 minutes. Find $P(\text{wait} < 5 \text{ minutes})$ (3 decimals).
+7. $f(x) = a e^{-|x|}$. Find $a$ and $P(X \le 0)$.
+8. $f(x) = k$ for $-1 < x < 1$ and $\tfrac{k}{2}$ for $1 < |x| < 3$ (0 elsewhere). Find $k$.
+9. $X \sim N(50, 25)$. About what fraction of values is above 60?
+10. $X \sim N(\mu, \sigma^2)$. Find $P(X > \mu)$.
+
+**Answers:** 1. $0.4$, $\tfrac{25}{12}$ 2. $\tfrac15$ 3. $0.36$ 4. $0.16$ 5. $0.135$, $0.233$ 6. $0.632$ 7. $\tfrac12$, $\tfrac12$ 8. $\tfrac14$ 9. about $2.5\%$ 10. $0.5$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), 1, 'Statistics: averages, spread and estimates', 'Statistics works the other way round from probability: we have data and want to describe it or guess the true values behind it. The GATE EE syllabus lists mean, median, mode, standard deviation, and correlation and regression. Questions are few but quick, so these are easy marks.
+
+## Mean, median and mode of data
+
+```formula
+- **Mean:** $\bar x = \dfrac{x_1 + x_2 + \dots + x_n}{n}$. With frequencies $f_i$: $\bar x = \dfrac{\sum f_i x_i}{\sum f_i}$.
+- **Median:** the middle value after sorting. $n$ odd: the $\tfrac{n + 1}{2}$-th value. $n$ even: the average of the two middle values.
+- **Mode:** the value that occurs most often.
+- For a moderately skewed set: Mode $\approx 3\,\text{Median} - 2\,\text{Mean}$.
+```
+
+```example Worked example 1: mean, median and mode
+Find the mean, median and mode of 4, 7, 2, 7, 9, 3.
+:::given sorted data: 2, 3, 4, 7, 7, 9 ($n = 6$)
+:::find mean, median, mode
+:::step Mean.
+$\dfrac{32}{6} \approx 5.33$
+:::step Median: average of the 3rd and 4th values.
+$\dfrac{4 + 7}{2} = 5.5$
+:::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+```
+
+## Spread: variance and standard deviation
+
+```formula
+- **Variance of data:** $\sigma^2 = \dfrac{1}{n}\sum (x_i - \bar x)^2 = \dfrac{1}{n}\sum x_i^2 - \bar x^2$. Standard deviation $\sigma = \sqrt{\sigma^2}$.
+- Adding a constant to every value does not change the spread. Multiplying every value by $a$ multiplies $\sigma$ by $|a|$.
+- **Sum of independent parts:** total mean $=$ sum of the means; total variance $=$ sum of the variances.
+- **The same part copied $n$ times** ($n$ times one value): mean $\times n$, variance $\times n^2$.
+```
+
+```example Worked example 2: standard deviation of data
+Find the standard deviation of 2, 4, 6, 8.
+:::given $\bar x = 5$
+:::find $\sigma$
+:::step Squares of the differences from the mean.
+$9 + 1 + 1 + 9 = 20$
+:::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+```
+
+```example Worked example 3: stacking independent pieces
+A stack has 50 independent plates. Each is 2 mm thick on average with variance 0.01 mm$^2$. Find the mean and standard deviation of the stack height.
+:::given 50 independent parts, each with mean 2 and variance 0.01
+:::find mean and $\sigma$ of the total
+:::step Means add and variances add.
+mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
+:::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+```
+
+## Estimating from a sample
+
+```definition
+- **Population:** all the values. **Sample:** the $n$ values we actually measure.
+- **Estimator:** a rule that turns the sample into a guess, like $\bar x$ for the mean.
+- **Unbiased estimator:** its average over many samples equals the true value: $E[\hat\theta] = \theta$.
+```
+
+```formula
+- $\bar x$ is an unbiased estimator of the mean $\mu$.
+- **True mean known** (for example 0): $\dfrac1n\sum (x_i - \mu)^2$ is unbiased for $\sigma^2$.
+- **True mean not known** (we use $\bar x$): $s^2 = \dfrac{1}{n - 1}\sum (x_i - \bar x)^2$ is unbiased. Dividing by $n$ here gives a value slightly too small on average.
+- An unbiased estimate of $\sigma^2$ does **not** make its square root an unbiased estimate of $\sigma$.
+```
+
+```example Worked example 4: which divisor?
+Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
+:::given $E[x_i^2] = \sigma^2$ because the mean is 0
+:::find $E[A]$ and $E[B]$
+:::step Expectation of a sum.
+$E\left[\sum x_i^2\right] = 100\sigma^2$
+:::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+```
+
+## Correlation and regression
+
+```formula
+- **Correlation coefficient:** $r = \dfrac{\sum (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum (x_i - \bar x)^2 \sum (y_i - \bar y)^2}}$, $\quad -1 \le r \le 1$.
+- $r = 1$: points on a rising straight line; $r = -1$: on a falling line; $r = 0$: no straight-line link.
+- **Regression line of $y$ on $x$:** $y - \bar y = b_{yx}(x - \bar x)$ with $b_{yx} = r\dfrac{\sigma_y}{\sigma_x}$.
+- **Regression line of $x$ on $y$:** $x - \bar x = b_{xy}(y - \bar y)$ with $b_{xy} = r\dfrac{\sigma_x}{\sigma_y}$.
+- $r^2 = b_{yx}\,b_{xy}$, and $r$ has the same sign as both slopes. Both lines pass through $(\bar x, \bar y)$.
+```
+
+```example Worked example 5: from the two slopes to $r$
+The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
+:::given both slopes are positive
+:::find $r$
+:::step $r^2 = 0.8 \times 0.45$.
+$r^2 = 0.36$
+:::answer $\ans{r = +0.6}$ (positive, like the slopes).
+```
+
+```remember
+- Mean, median and mode are equal for a symmetric single-peaked set (like the normal curve).
+- Independent parts: means add, variances add (standard deviations do not add).
+- Known mean: divide by $n$. Mean estimated from the data: divide by $n - 1$.
+- $r^2 = b_{yx}b_{xy}$, and the regression lines cross at $(\bar x, \bar y)$.
+```
+
+```watchout
+- Do not add standard deviations; add variances and then take the square root.
+- An even number of values has two middle values: average them for the median.
+- $r$ near 0 means no straight-line link; there may still be a curved one.
+```
+
+## Exercise 3F
+
+1. Find the mean and median of 5, 1, 8, 3, 3.
+2. Find the mode of 2, 4, 4, 5, 5, 5, 6.
+3. Find the variance of 1, 3, 5, 7.
+4. Every value of a data set is multiplied by 3. What happens to the standard deviation?
+5. A cable has 10 independent sections, each with resistance mean $2\ \Omega$ and variance $0.04\ \Omega^2$. Find the mean and variance of the total.
+6. The mean of 4 numbers is 6. Three of them are 4, 5 and 9. Find the fourth.
+7. Samples with true mean 0: is $\dfrac1n\sum x_i^2$ an unbiased estimate of the variance?
+8. $b_{yx} = -0.5$ and $b_{xy} = -0.32$. Find $r$.
+9. $\bar x = 10$, $\bar y = 20$, $b_{yx} = 1.5$. Find the predicted $y$ when $x = 12$.
+10. Mean $= 40$, median $= 42$. Estimate the mode.
+
+**Answers:** 1. 4, 3 2. 5 3. 5 4. it is multiplied by 3 5. $20\ \Omega$, $0.4\ \Omega^2$ 6. 6 7. yes 8. $-0.4$ 9. 23 10. 46
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-chapter-summary'), 1, 'Probability and statistics at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- Classical: $P(A) = \dfrac{\text{favourable}}{\text{total}}$. $P(A'') = 1 - P(A)$. $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+- Counting: $^nP_r = \dfrac{n!}{(n - r)!}$, $\; ^nC_r = \dfrac{n!}{r!(n - r)!}$, repetition with order $n^r$, repetition without order $\binom{n + r - 1}{r}$.
+- Conditional: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$. Independent: $P(A \cap B) = P(A)P(B)$.
+- Total probability $P(A) = \sum P(B_i)P(A \mid B_i)$; Bayes $P(B_i \mid A) = \dfrac{P(B_i)P(A \mid B_i)}{P(A)}$.
+- $E[X] = \sum x p$ or $\int x f$. $\operatorname{Var} = E[X^2] - (E[X])^2$. rms $= \sqrt{E[X^2]}$.
+- $E[aX + b] = aE[X] + b$, $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$. Independent: variances add.
+- $Y = g(X)$: go through the CDF, $f_Y = f_X\,|dx/dy|$.
+- $E[Y \mid X = x] = \sum y\,\dfrac{p(x, y)}{P(X = x)}$. $E[(X - \alpha Y)^2]$ smallest at $\alpha = \dfrac{E[XY]}{E[Y^2]}$.
+- Binomial $\binom nk p^k q^{n - k}$: mean $np$, variance $npq$. Geometric $q^{k - 1}p$: mean $\tfrac1p$. Poisson $\dfrac{e^{-\lambda}\lambda^k}{k!}$: mean $=$ variance $= \lambda$.
+- Uniform $(a, b)$: mean $\tfrac{a + b}{2}$, variance $\tfrac{(b - a)^2}{12}$. Exponential: $P(X > t) = e^{-\lambda t}$, mean $\tfrac1\lambda$. $ae^{-c|x|}$: $a = \tfrac c2$.
+- Normal: $Z = \dfrac{X - \mu}{\sigma}$; 68 - 95 - 99.7 rule.
+- Statistics: unbiased $\sigma^2$ estimate divides by $n$ (mean known) or $n - 1$ (mean estimated). $r^2 = b_{yx}b_{xy}$.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- "At least one" or "at least two the same": use $1 - P(\text{none})$ or $1 - P(\text{all different})$.
+- A ball thrown away unseen does not change the chance for the next draw.
+- Taking turns until a first success: a geometric series. Fair coin, first head on an odd toss: $\tfrac23$; fair die, first six: the starter wins with $\tfrac{6}{11}$.
+- Uniform on $(-a, a)$: rms $= \tfrac{a}{\sqrt3}$. Zero mean: rms $=$ standard deviation.
+- Expected tosses until the first head: $\tfrac1p$.
+- Max of two independent variables below $t$: multiply the two "below $t$" chances.
+- For a pdf with an unknown constant, set the total area to 1 first.
+- A one-to-one function of a uniform discrete variable is still uniform; a squaring that sends two values to one is not.
+```
+
+### Traps
+
+```watchout
+- Ordered or unordered? Check the options to see which counting the paper means.
+- $P(A \mid B) \ne P(B \mid A)$.
+- $\operatorname{Var}(aX) = a^2\operatorname{Var}(X)$; standard deviations do not add, variances do (when independent).
+- Heads $-$ tails has the same parity as the number of tosses; an impossible value has probability 0.
+- The uniform pdf height is $\tfrac{1}{b - a}$.
+```
+
+### How marks are spread
+
+Probability and statistics carries about 2 marks in a GATE EE paper. A question on a pdf (find the constant or a probability) or on dice, coins and balls comes almost every year; mean and variance of a random signal, and the binomial or geometric distribution, come most years; estimators and regression come now and then.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -6473,6 +7257,1328 @@ Official key: 1.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A loaded dice has following probability distribution of occurrences | Dice value | 1 | 2 | 3 | 4 | 5 | 6 | |---|---|---|---|---|---|---| | Probability | 1/4...', 'A loaded dice has following probability distribution of occurrences
+
+| Dice value | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Probability | 1/4 | 1/8 | 1/8 | 1/8 | 1/8 | 1/4 |
+
+If three identical dice as the above are thrown, the probability of occurrence of values 1, 5 and 6 on the three dice is
+', '**Idea:** the dice are independent, so multiply the chances. See *Counting and basic probability → Worked example 4*.
+
+**Steps:**
+- Read as "the first die shows 1, the second 5, the third 6": $\tfrac14 \times \tfrac18 \times \tfrac14 = \tfrac{1}{128}$. **(C)**.
+- Check (A): $3, 4, 5$ gives $\left(\tfrac18\right)^3 = \tfrac{1}{512}$. Check (B): $1, 2, 5$ gives $\tfrac14 \cdot \tfrac18 \cdot \tfrac18 = \tfrac{1}{256}$. Neither equals $\tfrac{1}{128}$.
+
+**Trap:** if the values could come in any order, multiply by $3! = 6$ to get $\tfrac{6}{128} = \tfrac{3}{64}$. That is not an option, so the paper means one fixed order. (D) is just the sum $\tfrac14 + \tfrac18 + \tfrac14$, which is wrong because the dice must all happen together.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A loaded dice has following probability distribution of occurrences | Dice value | 1 | 2 | 3 | 4 | 5 | 6 | |---|---|---|---|---|---|---| | Probability | 1/4...'), stem_md = 'A loaded dice has following probability distribution of occurrences
+
+| Dice value | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Probability | 1/4 | 1/8 | 1/8 | 1/8 | 1/8 | 1/4 |
+
+If three identical dice as the above are thrown, the probability of occurrence of values 1, 5 and 6 on the three dice is
+', solution_md = '**Idea:** the dice are independent, so multiply the chances. See *Counting and basic probability → Worked example 4*.
+
+**Steps:**
+- Read as "the first die shows 1, the second 5, the third 6": $\tfrac14 \times \tfrac18 \times \tfrac14 = \tfrac{1}{128}$. **(C)**.
+- Check (A): $3, 4, 5$ gives $\left(\tfrac18\right)^3 = \tfrac{1}{512}$. Check (B): $1, 2, 5$ gives $\tfrac14 \cdot \tfrac18 \cdot \tfrac18 = \tfrac{1}{256}$. Neither equals $\tfrac{1}{128}$.
+
+**Trap:** if the values could come in any order, multiply by $3! = 6$ to get $\tfrac{6}{128} = \tfrac{3}{64}$. That is not an option, so the paper means one fixed order. (D) is just the sum $\tfrac14 + \tfrac18 + \tfrac14$, which is wrong because the dice must all happen together.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'same as that of occurrence of 3, 4, 5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'same as that of occurrence of 1, 2, 5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/128$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$5/8$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the...', 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the room being born on the same date of the month, even if in different years, e.g. 1980 and 1985. What is the smallest $N$ so that the probability of this event exceeds 0.5?
+', '**Idea:** find the chance that all dates are different, then take it away from 1. See *Counting and basic probability → Worked example 6*.
+
+**Steps:** $P(\text{all different}) = \dfrac{30}{30}\cdot\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$
+- $N = 6$: $P(\text{all different}) = \dfrac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26 \cdot 25}{30^6} \approx 0.586$, so $P(\text{share}) \approx 0.414$.
+- $N = 7$: multiply by $\tfrac{24}{30}$: $0.586 \times 0.8 \approx 0.469$, so $P(\text{share}) \approx 0.531 > 0.5$.
+
+Smallest $N = 7$. **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the...'), stem_md = 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the room being born on the same date of the month, even if in different years, e.g. 1980 and 1985. What is the smallest $N$ so that the probability of this event exceeds 0.5?
+', solution_md = '**Idea:** find the chance that all dates are different, then take it away from 1. See *Counting and basic probability → Worked example 6*.
+
+**Steps:** $P(\text{all different}) = \dfrac{30}{30}\cdot\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$
+- $N = 6$: $P(\text{all different}) = \dfrac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26 \cdot 25}{30^6} \approx 0.586$, so $P(\text{share}) \approx 0.414$.
+- $N = 7$: multiply by $\tfrac{24}{30}$: $0.586 \times 0.8 \approx 0.469$, so $P(\text{share}) \approx 0.531 > 0.5$.
+
+Smallest $N = 7$. **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three...', 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three dots showing up is ________.
+', '**Idea:** write $P(n) = kn$ and make all six chances add up to 1. See *Counting and basic probability → Worked example 4*.
+
+**Steps:** $k(1 + 2 + 3 + 4 + 5 + 6) = 21k = 1$, so $k = \tfrac{1}{21}$. Then $P(3) = \tfrac{3}{21} = \tfrac17 \approx 0.143$.
+
+**Trap:** $\tfrac16 \approx 0.167$ is the fair die. If the chance were proportional to $n^2$ the answer would be $\tfrac{9}{91} \approx 0.099$. Official key: 0.13 to 0.15.
+', 'READY', 'NAT', 0.13, 0.15, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three...'), stem_md = 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three dots showing up is ________.
+', solution_md = '**Idea:** write $P(n) = kn$ and make all six chances add up to 1. See *Counting and basic probability → Worked example 4*.
+
+**Steps:** $k(1 + 2 + 3 + 4 + 5 + 6) = 21k = 1$, so $k = \tfrac{1}{21}$. Then $P(3) = \tfrac{3}{21} = \tfrac17 \approx 0.143$.
+
+**Trap:** $\tfrac16 \approx 0.167$ is the fair die. If the chance were proportional to $n^2$ the answer would be $\tfrac{9}{91} \approx 0.099$. Official key: 0.13 to 0.15.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.13, nat_max = 0.15, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.143$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.167$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.099$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the candidate could bring....', 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
+candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
+', '**Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
+taken as equally likely. The order of the pens does not matter and a colour may repeat. See *Counting and basic probability → Counting tools*.
+
+1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
+   - All three the same: 4 ways (BBB, LLL, GGG, RRR).
+   - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
+   - All three different: choose 3 of the 4 colours: 4 ways.
+   - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
+2. Favourable (all the same colour) $= 4$.
+3. Probability $= 4 \div 20 = 0.2$.
+
+**Note:** if each pen''s colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
+GATE''s key used the colour-set count, 0.2.
+
+**Answer: 0.2.**
+', 'READY', 'NAT', 0.2, 0.2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the candidate could bring....'), stem_md = 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
+candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
+', solution_md = '**Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
+taken as equally likely. The order of the pens does not matter and a colour may repeat. See *Counting and basic probability → Counting tools*.
+
+1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
+   - All three the same: 4 ways (BBB, LLL, GGG, RRR).
+   - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
+   - All three different: choose 3 of the 4 colours: 4 ways.
+   - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
+2. Favourable (all the same colour) $= 4$.
+3. Probability $= 4 \div 20 = 0.2$.
+
+**Note:** if each pen''s colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
+GATE''s key used the colour-set count, 0.2.
+
+**Answer: 0.2.**
+', status = 'READY', answer_type = 'NAT', nat_min = 0.2, nat_max = 0.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.0625', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is...', 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is white, the probability that the second removed ball is red is
+', '**Idea:** once the first ball (white) is out, count what is left. See *Conditional probability, independence and Bayes → Worked example 1*.
+
+**Steps:** left in the box: 3 white and 3 red, 6 balls. $P(\text{red}) = \tfrac36 = \tfrac12$. **(C)**.
+
+**Trap:** $\tfrac37$ (B) is the chance of red on the first draw; it ignores the ball already removed.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is...'), stem_md = 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is white, the probability that the second removed ball is red is
+', solution_md = '**Idea:** once the first ball (white) is out, count what is left. See *Conditional probability, independence and Bayes → Worked example 1*.
+
+**Steps:** left in the box: 3 white and 3 red, 6 balls. $P(\text{red}) = \tfrac36 = \tfrac12$. **(C)**.
+
+**Trap:** $\tfrac37$ (B) is the chance of red on the first draw; it ignores the ball already removed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1/3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$3/7$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4/7$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to...', 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to get a red ball in the second draw is
+', '**Idea:** total probability over the colour of the unseen first ball. See *Conditional probability, independence and Bayes → Worked example 5*.
+
+**Steps:** $P(\text{red second}) = \tfrac12 \cdot \tfrac49 + \tfrac12 \cdot \tfrac59 = \tfrac{4 + 5}{18} = \tfrac12$. **(A)**.
+
+**Short cut:** a ball thrown away without looking gives no information, so the chance stays $\tfrac{5}{10}$. (B) and (C) are the two cases on their own. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017_2-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to...'), stem_md = 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to get a red ball in the second draw is
+', solution_md = '**Idea:** total probability over the colour of the unseen first ball. See *Conditional probability, independence and Bayes → Worked example 5*.
+
+**Steps:** $P(\text{red second}) = \tfrac12 \cdot \tfrac49 + \tfrac12 \cdot \tfrac59 = \tfrac{4 + 5}{18} = \tfrac12$. **(A)**.
+
+**Short cut:** a ball thrown away without looking gives no information, so the chance stays $\tfrac{5}{10}$. (B) and (C) are the two cases on their own. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac12$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac49$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac59$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac69$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-q37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Two coins R and S are tossed. The 4 joint events $HRHS$, $TRTS$, $HRTS$, $TRHS$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$...', 'Two coins R and S are tossed. The 4 joint events $H_RH_S$, $T_RT_S$, $H_RT_S$, $T_RH_S$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$ represents head and $T$ represents tail. Which one of the following is TRUE?
+', '**Idea:** get each coin''s own chance by adding, then test $P(H_RH_S) = P(H_R)P(H_S)$. See *Conditional probability, independence and Bayes → Worked example 3*.
+
+**Steps:**
+- $P(H_R) = 0.28 + 0.30 = 0.58$, so R is not fair. $P(H_S) = 0.28 + 0.24 = 0.52$, so S is not fair. (B) and (C) are false.
+- $P(H_R)P(H_S) = 0.58 \times 0.52 = 0.3016 \ne 0.28$. Not independent, so the tosses are **dependent**. **(D)**.
+
+Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two coins R and S are tossed. The 4 joint events $HRHS$, $TRTS$, $HRTS$, $TRHS$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$...'), stem_md = 'Two coins R and S are tossed. The 4 joint events $H_RH_S$, $T_RT_S$, $H_RT_S$, $T_RH_S$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$ represents head and $T$ represents tail. Which one of the following is TRUE?
+', solution_md = '**Idea:** get each coin''s own chance by adding, then test $P(H_RH_S) = P(H_R)P(H_S)$. See *Conditional probability, independence and Bayes → Worked example 3*.
+
+**Steps:**
+- $P(H_R) = 0.28 + 0.30 = 0.58$, so R is not fair. $P(H_S) = 0.28 + 0.24 = 0.52$, so S is not fair. (B) and (C) are false.
+- $P(H_R)P(H_S) = 0.58 \times 0.52 = 0.3016 \ne 0.28$. Not independent, so the tosses are **dependent**. **(D)**.
+
+Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The coin tosses are independent.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'R is fair, S is not.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'S is fair, R is not.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The coin tosses are dependent.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-q39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the...', 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the probability that A wins the game is
+', '**Idea:** A wins on roll 1, 3, 5, ...; this is a geometric series. See *Conditional probability, independence and Bayes → Worked example 4*.
+
+**Steps:** with $p = \tfrac16$, $q = \tfrac56$:
+$P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{1 - 25/36} = \dfrac{1/6}{11/36} = \dfrac{6}{11}$. **(D)**.
+
+**Check:** B wins with $\tfrac{5}{11}$ (option A), and the two add to 1. Starting first is an advantage, so the answer must be above $\tfrac12$. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the...'), stem_md = 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the probability that A wins the game is
+', solution_md = '**Idea:** A wins on roll 1, 3, 5, ...; this is a geometric series. See *Conditional probability, independence and Bayes → Worked example 4*.
+
+**Steps:** with $p = \tfrac16$, $q = \tfrac56$:
+$P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{1 - 25/36} = \dfrac{1/6}{11/36} = \dfrac{6}{11}$. **(D)**.
+
+**Check:** B wins with $\tfrac{5}{11}$ (option A), and the two add to 1. Starting first is an advantage, so the answer must be above $\tfrac12$. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$5/11$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$7/13$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$6/11$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is', 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is
+', '**Idea:** the first head on toss $k$ has chance $\left(\tfrac12\right)^k$; add the odd $k$. See *Conditional probability, independence and Bayes → Worked example 4*.
+
+**Steps:** $\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \dfrac{1/2}{1 - 1/4} = \dfrac23$. **(C)**.
+
+**Check:** even number of tosses $= \tfrac14 + \tfrac1{16} + \cdots = \tfrac13$, and $\tfrac23 + \tfrac13 = 1$. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is'), stem_md = 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is
+', solution_md = '**Idea:** the first head on toss $k$ has chance $\left(\tfrac12\right)^k$; add the odd $k$. See *Conditional probability, independence and Bayes → Worked example 4*.
+
+**Steps:** $\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \dfrac{1/2}{1 - 1/4} = \dfrac23$. **(C)**.
+
+**Check:** even number of tosses $= \tfrac14 + \tfrac1{16} + \cdots = \tfrac13$, and $\tfrac23 + \tfrac13 = 1$. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1/3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2/3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be', '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be
+', '**Idea:** $E[g(X)] = \int g(x)f(x)\,dx$ with $f(x) = 1$ on $(0, 1)$. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:** $E[X^3] = \displaystyle\int_0^1 x^3\,dx = \tfrac14$. **(C)**.
+
+**Trap:** $(E[X])^3 = \left(\tfrac12\right)^3 = \tfrac18$ (B). The mean of a cube is not the cube of the mean.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be'), stem_md = '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be
+', solution_md = '**Idea:** $E[g(X)] = \int g(x)f(x)\,dx$ with $f(x) = 1$ on $(0, 1)$. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:** $E[X^3] = \displaystyle\int_0^1 x^3\,dx = \tfrac14$. **(C)**.
+
+**Trap:** $(E[X])^3 = \left(\tfrac12\right)^3 = \tfrac18$ (B). The mean of a cube is not the cube of the mean.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1/8$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of...', 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of the signal is
+', '**Idea:** rms $= \sqrt{E[X^2]}$ with $f(x) = \tfrac{1}{2a}$ on $(-a, a)$. See *Random variables, mean and variance → Worked example 3*.
+
+**Steps:** $E[X^2] = \dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\cdot\dfrac{2a^3}{3} = \dfrac{a^2}{3}$. rms $= \dfrac{a}{\sqrt3}$. **(A)**.
+
+**Trap:** $\tfrac{a}{\sqrt2}$ (B) is the rms of a sine wave of peak $a$, not of a uniform random signal.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of...'), stem_md = 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of the signal is
+', solution_md = '**Idea:** rms $= \sqrt{E[X^2]}$ with $f(x) = \tfrac{1}{2a}$ on $(-a, a)$. See *Random variables, mean and variance → Worked example 3*.
+
+**Steps:** $E[X^2] = \dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\cdot\dfrac{2a^3}{3} = \dfrac{a^2}{3}$. rms $= \dfrac{a}{\sqrt3}$. **(A)**.
+
+**Trap:** $\tfrac{a}{\sqrt2}$ (B) is the rms of a sine wave of peak $a$, not of a uniform random signal.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{a}{\sqrt3}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{a}{\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$a\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$a\sqrt3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle...', 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle stops). Consider that the arrival time of vehicles at the junction is uniformly distributed over 5 minute cycle. The expected waiting time (in minutes) for the vehicle at the junction is ________
+', '**Idea:** split the cycle into the part with no wait and the part with a wait. See *Random variables, mean and variance → Worked example 4*.
+
+**Steps:**
+- Green (chance $\tfrac25$): wait 0.
+- Red (chance $\tfrac35$): the arrival is uniform over the 3 red minutes, so the wait is uniform between 0 and 3, average 1.5.
+- $E[\text{wait}] = \tfrac25 \times 0 + \tfrac35 \times 1.5 = 0.9$ minutes.
+
+**Trap:** 1.5 (B) forgets the green part. Official key: 0.9.
+', 'READY', 'NAT', 0.9, 0.9, 2, 'OFFICIAL_KEY', 'gate-2017_2-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle...'), stem_md = 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle stops). Consider that the arrival time of vehicles at the junction is uniformly distributed over 5 minute cycle. The expected waiting time (in minutes) for the vehicle at the junction is ________
+', solution_md = '**Idea:** split the cycle into the part with no wait and the part with a wait. See *Random variables, mean and variance → Worked example 4*.
+
+**Steps:**
+- Green (chance $\tfrac25$): wait 0.
+- Red (chance $\tfrac35$): the arrival is uniform over the 3 red minutes, so the wait is uniform between 0 and 3, average 1.5.
+- $E[\text{wait}] = \tfrac25 \times 0 + \tfrac35 \times 1.5 = 0.9$ minutes.
+
+**Trap:** 1.5 (B) forgets the green part. Official key: 0.9.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.9, nat_max = 0.9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.9$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1.2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads....', 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads. The value of $\text{var}\{Y\}$, where $\text{var}\{\cdot\}$ denotes the variance, equals
+', '**Idea:** he stops at the first head, so $Y$ is either 1 or 0. Then use $\operatorname{Var} = E[Y^2] - (E[Y])^2$. See *Random variables, mean and variance → Worked example 1*.
+
+**Steps:**
+- $Y = 0$ only if all 3 tosses are tails: $P = \tfrac18$. So $P(Y = 1) = \tfrac78$.
+- $E[Y] = \tfrac78$, $E[Y^2] = \tfrac78$ (because $1^2 = 1$).
+- $\operatorname{Var}(Y) = \tfrac78 - \tfrac{49}{64} = \tfrac{56 - 49}{64} = \tfrac{7}{64}$. **(C)**.
+
+**Trap:** (A) is the mean and (B) is the square of the mean. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_2-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads....'), stem_md = 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads. The value of $\text{var}\{Y\}$, where $\text{var}\{\cdot\}$ denotes the variance, equals
+', solution_md = '**Idea:** he stops at the first head, so $Y$ is either 1 or 0. Then use $\operatorname{Var} = E[Y^2] - (E[Y])^2$. See *Random variables, mean and variance → Worked example 1*.
+
+**Steps:**
+- $Y = 0$ only if all 3 tosses are tails: $P = \tfrac18$. So $P(Y = 1) = \tfrac78$.
+- $E[Y] = \tfrac78$, $E[Y^2] = \tfrac78$ (because $1^2 = 1$).
+- $\operatorname{Var}(Y) = \tfrac78 - \tfrac{49}{64} = \tfrac{56 - 49}{64} = \tfrac{7}{64}$. **(C)**.
+
+**Trap:** (A) is the mean and (B) is the square of the mean. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac78$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{49}{64}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{7}{64}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{105}{64}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a...', 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a capacitance. The standard deviation of the random process is
+', '**Idea:** with zero mean, variance $= E[X^2] - 0 =$ mean square. See the mean and variance formula box in *Random variables, mean and variance*.
+
+**Steps:** variance $= \dfrac{kT}{C}$, so standard deviation $= \sqrt{\dfrac{kT}{C}}$. **(B)**.
+
+**Trap:** (A) is the variance, not the standard deviation. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a...'), stem_md = 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a capacitance. The standard deviation of the random process is
+', solution_md = '**Idea:** with zero mean, variance $= E[X^2] - 0 =$ mean square. See the mean and variance formula box in *Random variables, mean and variance*.
+
+**Steps:** variance $= \dfrac{kT}{C}$, so standard deviation $= \sqrt{\dfrac{kT}{C}}$. **(B)**.
+
+**Trap:** (A) is the variance, not the standard deviation. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{kT}{C}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sqrt{\dfrac{kT}{C}}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{C}{kT}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{\sqrt{kT}}{C}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
+', '**Idea:** each of the 21 values of $X$ has chance $\tfrac{1}{21}$. A new variable stays uniform only if no two values of $X$ go to the same value. See *Random variables, mean and variance → A function of a random variable*.
+
+**Steps:**
+- (A) $X^2$: $-3$ and $3$ both give 9, so $P(9) = \tfrac{2}{21}$ but $P(0) = \tfrac{1}{21}$. Not uniform.
+- (B) $X^3$: different $X$ give different cubes. Uniform on 21 values.
+- (C) $X - 5$ runs from $-15$ to $5$; $-5$ and $5$ both give 25, but $-15$ gives 225 alone. Not uniform.
+- (D) $X + 10$ runs from 0 to 20, all non-negative, so squaring keeps them different. Uniform.
+
+Answer: **(B) and (D)**.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...'), stem_md = 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
+', solution_md = '**Idea:** each of the 21 values of $X$ has chance $\tfrac{1}{21}$. A new variable stays uniform only if no two values of $X$ go to the same value. See *Random variables, mean and variance → A function of a random variable*.
+
+**Steps:**
+- (A) $X^2$: $-3$ and $3$ both give 9, so $P(9) = \tfrac{2}{21}$ but $P(0) = \tfrac{1}{21}$. Not uniform.
+- (B) $X^3$: different $X$ give different cubes. Uniform on 21 values.
+- (C) $X - 5$ runs from $-15$ to $5$; $-5$ and $5$ both give 25, but $-15$ gives 225 alone. Not uniform.
+- (D) $X + 10$ runs from 0 to 20, all non-negative, so squaring keeps them different. Uniform.
+
+Answer: **(B) and (D)**.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$X^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$X^3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(X - 5)^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(X + 10)^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(B) and (D) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(B) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(A) and (B) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(B), (C) and (D) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider discrete random variables $X$ and $Y$ with probabilities as follows: $P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) =...', 'Consider discrete random variables $X$ and $Y$ with probabilities as follows:
+
+$P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) = \tfrac18$,
+
+$P(X = 0 \text{ and } Y = 1) = \tfrac12$, $\quad P(X = 1 \text{ and } Y = 1) = \tfrac18$.
+
+Given $X = 1$, the expected value of $Y$ is
+', '**Idea:** keep only the cases with $X = 1$ and divide by their total. See *Random variables, mean and variance → Worked example 6*.
+
+**Steps:**
+- $P(X = 1) = \tfrac18 + \tfrac18 = \tfrac14$.
+- $P(Y = 1 \mid X = 1) = \dfrac{1/8}{1/4} = \tfrac12$.
+- $E[Y \mid X = 1] = 0 \cdot \tfrac12 + 1 \cdot \tfrac12 = \tfrac12$. **(B)**.
+
+**Trap:** (C) uses the joint chance $\tfrac18$ without dividing by $P(X = 1)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider discrete random variables $X$ and $Y$ with probabilities as follows: $P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) =...'), stem_md = 'Consider discrete random variables $X$ and $Y$ with probabilities as follows:
+
+$P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) = \tfrac18$,
+
+$P(X = 0 \text{ and } Y = 1) = \tfrac12$, $\quad P(X = 1 \text{ and } Y = 1) = \tfrac18$.
+
+Given $X = 1$, the expected value of $Y$ is
+', solution_md = '**Idea:** keep only the cases with $X = 1$ and divide by their total. See *Random variables, mean and variance → Worked example 6*.
+
+**Steps:**
+- $P(X = 1) = \tfrac18 + \tfrac18 = \tfrac14$.
+- $P(Y = 1 \mid X = 1) = \dfrac{1/8}{1/4} = \tfrac12$.
+- $E[Y \mid X = 1] = 0 \cdot \tfrac12 + 1 \cdot \tfrac12 = \tfrac12$. **(B)**.
+
+**Trap:** (C) uses the joint chance $\tfrac18$ without dividing by $P(X = 1)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac14$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac12$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac18$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac13$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...', 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
+', '**Idea:** find the CDF of $Y$ first, then differentiate. See *Random variables, mean and variance → Worked example 5*.
+
+**Steps:** for $0 < y \le 1$: $F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$. So $P_Y(y) = \dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$. **(A)**.
+
+**Check:** $\displaystyle\int_0^1 \frac{dy}{2\sqrt y} = 1$. (B) would mean $Y$ is still uniform, which is false: squaring pushes values towards 0. (D) is the pdf of $\sqrt X$, the other way round.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...'), stem_md = 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
+', solution_md = '**Idea:** find the CDF of $Y$ first, then differentiate. See *Random variables, mean and variance → Worked example 5*.
+
+**Steps:** for $0 < y \le 1$: $F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$. So $P_Y(y) = \dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$. **(A)**.
+
+**Check:** $\displaystyle\int_0^1 \frac{dy}{2\sqrt y} = 1$. (B) would mean $Y$ is still uniform, which is false: squaring pushes values towards 0. (D) is the pdf of $\sqrt X$, the other way round.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_Y(y) = \dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$, 0 otherwise', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_Y(y) = 1$ for $y \in (0, 1]$, 0 otherwise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_Y(y) = 1.5\sqrt y$ for $y \in (0, 1]$, 0 otherwise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_Y(y) = 2y$ for $y \in (0, 1]$, 0 otherwise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-random-variables';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-64';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '64')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the...', 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the expectation operator. The value of $\alpha$ that minimizes $E\left((X - \alpha Y)^2\right)$ is __________ (Round off to one decimal place)
+', '**Idea:** expand the square and set the derivative with respect to $\alpha$ to 0. See *Random variables, mean and variance → Worked example 7*.
+
+**Steps:** $E((X - \alpha Y)^2) = E(X^2) - 2\alpha E(XY) + \alpha^2E(Y^2) = 4 - 1.8\alpha + 9\alpha^2$.
+Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
+
+**Note:** $E(X)$ and $E(Y)$ are not needed. The rule is $\alpha = \dfrac{E(XY)}{E(Y^2)} = \dfrac{0.9}{9}$. Option (B) is $\tfrac{E(X)}{E(Y)}$, a common wrong guess.
+', 'READY', 'NAT', 0.1, 0.1, 2, 'UNVERIFIED', 'gate-2026-64', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the...'), stem_md = 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the expectation operator. The value of $\alpha$ that minimizes $E\left((X - \alpha Y)^2\right)$ is __________ (Round off to one decimal place)
+', solution_md = '**Idea:** expand the square and set the derivative with respect to $\alpha$ to 0. See *Random variables, mean and variance → Worked example 7*.
+
+**Steps:** $E((X - \alpha Y)^2) = E(X^2) - 2\alpha E(XY) + \alpha^2E(Y^2) = 4 - 1.8\alpha + 9\alpha^2$.
+Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
+
+**Note:** $E(X)$ and $E(Y)$ are not needed. The rule is $\alpha = \dfrac{E(XY)}{E(Y^2)} = \dfrac{0.9}{9}$. Option (B) is $\tfrac{E(X)}{E(Y)}$, a common wrong guess.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-random-variables');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-discrete-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-q27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is', 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is
+', '**Idea:** with $h$ heads and $t$ tails, $h + t = n$, so $h - t = 2h - n$. See *Binomial, geometric and Poisson → Worked example 3*.
+
+**Steps:** set $2h - n = n - 3$, so $h = n - \tfrac32$. That is not a whole number, so this can never happen. Probability $= 0$. **(B)**.
+
+**Check the other sign too:** $t - h = n - 3$ gives $h = \tfrac32$, also not whole. Rule: $h - t$ always has the same parity (odd or even) as $n$, and $n - 3$ has the opposite parity. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is'), stem_md = 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is
+', solution_md = '**Idea:** with $h$ heads and $t$ tails, $h + t = n$, so $h - t = 2h - n$. See *Binomial, geometric and Poisson → Worked example 3*.
+
+**Steps:** set $2h - n = n - 3$, so $h = n - \tfrac32$. That is not a whole number, so this can never happen. Probability $= 0$. **(B)**.
+
+**Check the other sign too:** $t - h = n - 3$ gives $h = \tfrac32$, also not whole. Rule: $h - t$ always has the same parity (odd or even) as $n$, and $n - 3$ has the opposite parity. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2^{-n}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\binom{n}{n-3}\,2^{-n}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2^{-n+3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-discrete-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-discrete-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the...', 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the circuit (round off to two decimal places) is __________.
+', '**Idea:** "two or more" $= 1 - P(0) - P(1)$. See *Binomial, geometric and Poisson → Worked example 2*.
+
+**Steps (binomial, $n = 50$, $p = 0.02$):**
+- $P(0) = 0.98^{50} \approx 0.364$.
+- $P(1) = 50 \times 0.02 \times 0.98^{49} \approx 0.372$.
+- $P(\ge 2) = 1 - 0.364 - 0.372 \approx 0.264 \approx 0.26$.
+
+**Poisson check:** $\lambda = np = 1$: $1 - e^{-1} - e^{-1} = 1 - 0.736 = 0.264$. Same answer.
+
+**Trap:** 0.74 (B) is $P(0) + P(1)$, the chance of *at most one*; 0.36 (C) is just $P(0)$. Official key: 0.25 to 0.27.
+', 'READY', 'NAT', 0.25, 0.27, 2, 'OFFICIAL_KEY', 'gate-2019-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the...'), stem_md = 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the circuit (round off to two decimal places) is __________.
+', solution_md = '**Idea:** "two or more" $= 1 - P(0) - P(1)$. See *Binomial, geometric and Poisson → Worked example 2*.
+
+**Steps (binomial, $n = 50$, $p = 0.02$):**
+- $P(0) = 0.98^{50} \approx 0.364$.
+- $P(1) = 50 \times 0.02 \times 0.98^{49} \approx 0.372$.
+- $P(\ge 2) = 1 - 0.364 - 0.372 \approx 0.264 \approx 0.26$.
+
+**Poisson check:** $\lambda = np = 1$: $1 - e^{-1} - e^{-1} = 1 - 0.736 = 0.264$. Same answer.
+
+**Trap:** 0.74 (B) is $P(0) + P(1)$, the chance of *at most one*; 0.36 (C) is just $P(0)$. Official key: 0.25 to 0.27.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.25, nat_max = 0.27, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.26$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.74$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.18$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-discrete-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-discrete-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected...', 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected number of tosses required is
+', '**Idea:** the number of tosses up to and including the first head is geometric, with mean $\tfrac1p$. See *Binomial, geometric and Poisson → Worked example 4*.
+
+**Steps:** $E[N] = \displaystyle\sum_{k\ge1} k(1-p)^{k-1}p = \dfrac{p}{p^2} = \dfrac1p$. **(C)**.
+
+**Check:** a fair coin ($p = \tfrac12$) needs 2 tosses on average. **Trap:** $(1-p)/p$ (B) counts only the tails *before* the head. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2021-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected...'), stem_md = 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected number of tosses required is
+', solution_md = '**Idea:** the number of tosses up to and including the first head is geometric, with mean $\tfrac1p$. See *Binomial, geometric and Poisson → Worked example 4*.
+
+**Steps:** $E[N] = \displaystyle\sum_{k\ge1} k(1-p)^{k-1}p = \dfrac{p}{p^2} = \dfrac1p$. **(C)**.
+
+**Check:** a fair coin ($p = \tfrac12$) needs 2 tosses on average. **Trap:** $(1-p)/p$ (B) counts only the tails *before* the head. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$p/(1-p)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(1-p)/p$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/p$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1/p^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-discrete-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-discrete-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the...', 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the second trial is __________ (Round off to 3 decimal places).
+', '**Idea:** geometric mean $= \tfrac1p = 4$, so $p = \tfrac14$. See *Binomial, geometric and Poisson → Worked example 5*.
+
+**Steps:** first head on trial 2 means tail then head: $(1 - p)p = \tfrac34 \times \tfrac14 = \tfrac{3}{16} = 0.1875 \approx 0.188$.
+
+**Trap:** 0.250 (B) is the head on the first trial; 0.141 (C) is the head on the third trial, $\left(\tfrac34\right)^2\tfrac14$.
+', 'READY', 'NAT', 0.187, 0.188, 2, 'UNVERIFIED', 'gate-2023-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the...'), stem_md = 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the second trial is __________ (Round off to 3 decimal places).
+', solution_md = '**Idea:** geometric mean $= \tfrac1p = 4$, so $p = \tfrac14$. See *Binomial, geometric and Poisson → Worked example 5*.
+
+**Steps:** first head on trial 2 means tail then head: $(1 - p)p = \tfrac34 \times \tfrac14 = \tfrac{3}{16} = 0.1875 \approx 0.188$.
+
+**Trap:** 0.250 (B) is the head on the first trial; 0.141 (C) is the head on the third trial, $\left(\tfrac34\right)^2\tfrac14$.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.187, nat_max = 0.188, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.188$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.250$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.141$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.063$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-discrete-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is', 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is
+', '**Idea:** the larger one is below $\tfrac12$ only if *both* are below $\tfrac12$. See *Uniform, exponential and normal → Worked example 2*.
+
+**Steps:** $P(X < \tfrac12) = \dfrac{\tfrac12 - (-1)}{2} = \tfrac34$. Same for $Y$. Independent, so $P = \tfrac34 \times \tfrac34 = \tfrac{9}{16}$. **(B)**.
+
+**Trap:** (A) is the chance for one variable alone. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is'), stem_md = 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is
+', solution_md = '**Idea:** the larger one is below $\tfrac12$ only if *both* are below $\tfrac12$. See *Uniform, exponential and normal → Worked example 2*.
+
+**Steps:** $P(X < \tfrac12) = \dfrac{\tfrac12 - (-1)}{2} = \tfrac34$. Same for $Y$. Independent, so $P = \tfrac34 \times \tfrac34 = \tfrac{9}{16}$. **(B)**.
+
+**Trap:** (A) is the chance for one variable alone. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$9/16$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2/3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X 1\}$ is', 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X > 1\}$ is
+', '**Idea:** for an exponential, $P(X > a) = e^{-\lambda a}$. See *Uniform, exponential and normal → Worked example 4*.
+
+**Steps:** $P(X > 1) = \displaystyle\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.368$. **(A)**.
+
+**Trap:** 0.632 (C) is $P(X < 1) = 1 - e^{-1}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X 1\}$ is'), stem_md = 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X > 1\}$ is
+', solution_md = '**Idea:** for an exponential, $P(X > a) = e^{-\lambda a}$. See *Uniform, exponential and normal → Worked example 4*.
+
+**Steps:** $P(X > 1) = \displaystyle\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.368$. **(A)**.
+
+**Trap:** 0.632 (C) is $P(X < 1) = 1 - e^{-1}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.368', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.632', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $X$ be a random variable with probability density function $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0,...', 'Let $X$ be a random variable with probability density function
+
+$$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0, & \text{otherwise} \end{cases}$$
+
+The probability $P(0.5 < X < 5)$ is __________.
+', '**Idea:** probability = area under the pdf; add the pieces, and stop where $f$ becomes 0. See *Uniform, exponential and normal → Worked example 3*.
+
+**Steps:**
+- From 0.5 to 1: $0.2 \times 0.5 = 0.1$.
+- From 1 to 4: $0.1 \times 3 = 0.3$.
+- From 4 to 5: $f = 0$, nothing.
+- Total $= 0.4$.
+
+**Check the pdf is valid:** $0.2 \times 2 + 0.1 \times 6 = 1$. **Trap:** 0.5 (B) runs the 0.1 strip on to 5. Official key: 0.35 to 0.45.
+', 'READY', 'NAT', 0.35, 0.45, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ be a random variable with probability density function $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0,...'), stem_md = 'Let $X$ be a random variable with probability density function
+
+$$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0, & \text{otherwise} \end{cases}$$
+
+The probability $P(0.5 < X < 5)$ is __________.
+', solution_md = '**Idea:** probability = area under the pdf; add the pieces, and stop where $f$ becomes 0. See *Uniform, exponential and normal → Worked example 3*.
+
+**Steps:**
+- From 0.5 to 1: $0.2 \times 0.5 = 0.1$.
+- From 1 to 4: $0.1 \times 3 = 0.3$.
+- From 4 to 5: $f = 0$, nothing.
+- Total $= 0.4$.
+
+**Check the pdf is valid:** $0.2 \times 2 + 0.1 \times 6 = 1$. **Trap:** 0.5 (B) runs the 0.1 strip on to 5. Official key: 0.35 to 0.45.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.35, nat_max = 0.45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.45$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-q4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb...', 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb are 1 and 2 years respectively, then the value of $k$ is __________.
+', '**Idea:** total area under the pdf, from the minimum to the maximum lifetime, is 1. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:** $\displaystyle\int_1^2 kx^2\,dx = k\cdot\dfrac{8 - 1}{3} = \dfrac{7k}{3} = 1$, so $k = \dfrac37 \approx 0.43$.
+
+**Trap:** integrating from 0 to 2 gives $k = \tfrac38 = 0.375$ (B). The bulb never fails before 1 year, so the lower limit is 1. Official key: 0.4 to 0.5.
+', 'READY', 'NAT', 0.4, 0.5, 1, 'OFFICIAL_KEY', 'gate-2014-s3-q4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb...'), stem_md = 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb are 1 and 2 years respectively, then the value of $k$ is __________.
+', solution_md = '**Idea:** total area under the pdf, from the minimum to the maximum lifetime, is 1. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:** $\displaystyle\int_1^2 kx^2\,dx = k\cdot\dfrac{8 - 1}{3} = \dfrac{7k}{3} = 1$, so $k = \dfrac37 \approx 0.43$.
+
+**Trap:** integrating from 0 to 2 gives $k = \tfrac38 = 0.375$ (B). The bulb never fails before 1 year, so the lower limit is 1. Official key: 0.4 to 0.5.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.4, nat_max = 0.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.43$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.375$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.33$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-q11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A random variable $X$ has probability density function $f(x)$ as given below: $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise}...', 'A random variable $X$ has probability density function $f(x)$ as given below:
+
+$$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$$
+
+If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
+', '**Idea:** two unknowns, two facts: area = 1 and mean = $\tfrac23$. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:**
+- Area: $a + \tfrac{b}{2} = 1$.
+- Mean: $\displaystyle\int_0^1 x(a + bx)\,dx = \tfrac{a}{2} + \tfrac{b}{3} = \tfrac23$.
+- From the first, $a = 1 - \tfrac b2$. Put in the second: $\tfrac12 - \tfrac b4 + \tfrac b3 = \tfrac23$, so $\tfrac{b}{12} = \tfrac16$, $b = 2$, $a = 0$.
+- $f(x) = 2x$. $\Pr[X < 0.5] = \displaystyle\int_0^{0.5} 2x\,dx = 0.25$.
+
+Official key: 0.25.
+', 'READY', 'NAT', 0.25, 0.25, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A random variable $X$ has probability density function $f(x)$ as given below: $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise}...'), stem_md = 'A random variable $X$ has probability density function $f(x)$ as given below:
+
+$$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$$
+
+If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
+', solution_md = '**Idea:** two unknowns, two facts: area = 1 and mean = $\tfrac23$. See *Random variables, mean and variance → Worked example 2*.
+
+**Steps:**
+- Area: $a + \tfrac{b}{2} = 1$.
+- Mean: $\displaystyle\int_0^1 x(a + bx)\,dx = \tfrac{a}{2} + \tfrac{b}{3} = \tfrac23$.
+- From the first, $a = 1 - \tfrac b2$. Put in the second: $\tfrac12 - \tfrac b4 + \tfrac b3 = \tfrac23$, so $\tfrac{b}{12} = \tfrac16$, $b = 2$, $a = 0$.
+- $f(x) = 2x$. $\Pr[X < 0.5] = \displaystyle\int_0^{0.5} 2x\,dx = 0.25$.
+
+Official key: 0.25.
+', status = 'READY', answer_type = 'NAT', nat_min = 0.25, nat_max = 0.25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0.25$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.75$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.375$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let the probability density function of a random variable, $X$, be given as: $$fX(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$ where $u(x)$ is the unit...', 'Let the probability density function of a random variable, $X$, be given as:
+
+$$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
+
+where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
+', '**Idea:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$. See *Uniform, exponential and normal → Worked example 5*.
+
+**Steps:**
+1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
+2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
+3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
+4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
+
+**Without a calculator:** the right half already has area $\tfrac12$, so the left half must have $\tfrac12$ too; that is both answers at once.
+
+**Trap:** option B sets $a/4 = 1$, forgetting the right half. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let the probability density function of a random variable, $X$, be given as: $$fX(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$ where $u(x)$ is the unit...'), stem_md = 'Let the probability density function of a random variable, $X$, be given as:
+
+$$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
+
+where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
+', solution_md = '**Idea:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$. See *Uniform, exponential and normal → Worked example 5*.
+
+**Steps:**
+1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
+2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
+3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
+4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
+
+**Without a calculator:** the right half already has area $\tfrac12$, so the left half must have $\tfrac12$ too; that is both answers at once.
+
+**Trap:** option B sets $a/4 = 1$, forgetting the right half. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2,\ \dfrac{1}{2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$4,\ \dfrac{1}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2,\ \dfrac{1}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4,\ \dfrac{1}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-continuous-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let the probability density function of a random variable $x$ be given as $$f(x) = a\,e^{-2|x|}$$ The value of ''$a$'' is .', 'Let the probability density function of a random variable $x$ be given as
+
+$$f(x) = a\,e^{-2|x|}$$
+
+The value of ''$a$'' is __________.
+', '**Idea:** $f$ is even, so the area is twice the area on $x > 0$. See *Uniform, exponential and normal → Worked example 5*.
+
+**Steps:** $2\displaystyle\int_0^\infty a e^{-2x}\,dx = 2 \cdot \dfrac{a}{2} = a = 1$.
+
+**Rule:** for $a e^{-c|x|}$, $a = \tfrac{c}{2}$. **Trap:** forgetting the left half gives $a = 2$ (B).
+', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-2022-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let the probability density function of a random variable $x$ be given as $$f(x) = a\,e^{-2|x|}$$ The value of ''$a$'' is .'), stem_md = 'Let the probability density function of a random variable $x$ be given as
+
+$$f(x) = a\,e^{-2|x|}$$
+
+The value of ''$a$'' is __________.
+', solution_md = '**Idea:** $f$ is even, so the area is twice the area on $x > 0$. See *Uniform, exponential and normal → Worked example 5*.
+
+**Steps:** $2\displaystyle\int_0^\infty a e^{-2x}\,dx = 2 \cdot \dfrac{a}{2} = a = 1$.
+
+**Rule:** for $a e^{-c|x|}$, $a = \tfrac{c}{2}$. **Trap:** forgetting the left half gives $a = 2$ (B).
+', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-continuous-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-statistics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation...', 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation $\sigma_0$.
+
+The $\sigma_0$ is estimated by randomly drawing out 10,000 numbers of samples ($x_n$). The estimates $\hat\sigma_1, \hat\sigma_2$ are computed in the following two ways.
+
+$$\hat\sigma_1^2 = \frac{1}{10000}\sum_{n=1}^{10000} x_n^2 \qquad \hat\sigma_2^2 = \frac{1}{9999}\sum_{n=1}^{10000} x_n^2$$
+
+Which of the following statements is true?
+', '**Idea:** the mean is *known* to be 0 and is not estimated from the data, so dividing by $n$ is already unbiased. See *Statistics: averages, spread and estimates → Worked example 4*.
+
+**Steps:**
+- $E(x_n^2) = \sigma_0^2$ for each sample (mean 0).
+- $E(\hat\sigma_1^2) = \dfrac{1}{10000}\cdot 10000\,\sigma_0^2 = \sigma_0^2$. **(C)** is true.
+- $E(\hat\sigma_2^2) = \dfrac{10000}{9999}\sigma_0^2 \ne \sigma_0^2$, so (A) is false. $\hat\sigma_2$ is always a little bigger than $\hat\sigma_1$, so (D) is false.
+- (B): a square root does not pass through an expectation, so even an unbiased variance gives a slightly low $E(\hat\sigma)$.
+
+**Trap:** "divide by $n - 1$" is only right when the mean is worked out from the same samples.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation...'), stem_md = 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation $\sigma_0$.
+
+The $\sigma_0$ is estimated by randomly drawing out 10,000 numbers of samples ($x_n$). The estimates $\hat\sigma_1, \hat\sigma_2$ are computed in the following two ways.
+
+$$\hat\sigma_1^2 = \frac{1}{10000}\sum_{n=1}^{10000} x_n^2 \qquad \hat\sigma_2^2 = \frac{1}{9999}\sum_{n=1}^{10000} x_n^2$$
+
+Which of the following statements is true?
+', solution_md = '**Idea:** the mean is *known* to be 0 and is not estimated from the data, so dividing by $n$ is already unbiased. See *Statistics: averages, spread and estimates → Worked example 4*.
+
+**Steps:**
+- $E(x_n^2) = \sigma_0^2$ for each sample (mean 0).
+- $E(\hat\sigma_1^2) = \dfrac{1}{10000}\cdot 10000\,\sigma_0^2 = \sigma_0^2$. **(C)** is true.
+- $E(\hat\sigma_2^2) = \dfrac{10000}{9999}\sigma_0^2 \ne \sigma_0^2$, so (A) is false. $\hat\sigma_2$ is always a little bigger than $\hat\sigma_1$, so (D) is false.
+- (B): a square root does not pass through an expectation, so even an unbiased variance gives a slightly low $E(\hat\sigma)$.
+
+**Trap:** "divide by $n - 1$" is only right when the mean is worked out from the same samples.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$E(\hat\sigma_2^2) = \sigma_0^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$E(\hat\sigma_2) = \sigma_0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$E(\hat\sigma_1^2) = \sigma_0^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$E(\hat\sigma_1) = E(\hat\sigma_2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-statistics');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
@@ -6481,10 +8587,13 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineeri
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2007' AND qs.q_no = '78') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '29') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '32') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '35') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '36') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2014' AND qs.q_no = 'S3-Q27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;
